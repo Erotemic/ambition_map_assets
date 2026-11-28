@@ -1539,6 +1539,7 @@ def wheelworks():
         *barrow_gate("wheel_weight_bolt", 1232, g, off, "barrow_latch_weight", "the counterweight bolt"),
         *barrow_gate("wheel_sluice_bolt", 1392, g, f"world.switch_on {SLUICE}",
                      "barrow_latch_water", "the sluice grille"),
+        burial_enemy("wheelworks_washer", "barrow_washing_machine", 1740, g, 50, 76),
         burial_enemy("wheelworks_shambler", "barrow_shambler", 745, g, 30, 54),
         burial_enemy("wheelworks_sewing_machine", "barrow_sewing_machine", 1160, g, 56, 72),
         burial_enemy("wheelworks_vacuum", "barrow_vacuum", 1550, g, 32, 64),
