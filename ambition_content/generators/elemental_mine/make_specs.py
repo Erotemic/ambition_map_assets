@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the Elemental Mine and its local passages in science.ldtk."""
+"""Write the Elemental Mine and its Hall of Bosses practice arena."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -9,8 +9,8 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[4] / "tools" / "ambition_ldtk_tools" / "specs"))
 
-from district_kit import (WALL, WORLDS, breakable_wall, door, edge, entity, ledge, make_rooms,
-                          prop, resident, room, sign, solid, start, water)
+from district_kit import (SANDBOX_LDTK, WALL, WORLDS, add_entities, breakable_wall, door, edge,
+                          entity, ledge, make_rooms, prop, resident, room, run, sign, solid, start, water)
 
 WORLD = WORLDS / "science.ldtk"
 OWNER = "game/ambition_map_assets/ambition_content/generators/elemental_mine/make_specs.py"
@@ -22,9 +22,17 @@ BASIN = "science_mine_basin"
 POCKET = "science_mine_pocket"
 LOWER = "science_mine_lower"
 LODE = "science_mine_lode"
+HALL = "hall_of_bosses"
+HALL_LODE = "hall_mother_lode_arena"
+HALL_DOOR = "hall_to_mother_lode"
+HALL_RETURN = "hall_mother_lode_return"
+HALL_BOSS = "hall.mother_lode"
 RELIEF = "elemental_mine_relief"
 RETURN = "elemental_mine_service_release"
 BOSS = "elemental_mine.mother_lode"
+LODE_SIZE = (2304, 896)
+LODE_FLOOR = 720
+LODE_LANDING = 656
 
 ROOMS_AT = {
     YARD: ((-4672, 6880), (2112, 832)),
@@ -34,7 +42,8 @@ ROOMS_AT = {
     BASIN: ((-6560, 8960), (1792, 784)),
     POCKET: ((-7808, 9024), (1248, 608)),
     LOWER: ((-4768, 9376), (1840, 720)),
-    LODE: ((-7072, 10096), (2304, 896)),
+    LODE: ((-7072, 10096), LODE_SIZE),
+    HALL_LODE: ((-10048, 10096), LODE_SIZE),
 }
 
 
@@ -269,11 +278,12 @@ def lower():
     return build(LOWER, "THE LOWER WORKINGS", e, deep=True, danger=True)
 
 
-def lode():
-    w, h, g = 2304, 896, 720
-    e = [
+def lode_arena(placement, entrance):
+    w, h = LODE_SIZE
+    g = LODE_FLOOR
+    return [
         *shell(w, h), floor(w, g, h),
-        solid("ledge_by_entry", 16, 656, 320, 64),
+        solid("ledge_by_entry", 16, LODE_LANDING, 320, 64),
         ledge("entry_step", 336, 688, 124),
         ledge("west_crystal_shelf", 736, g - 76, 176),
         ledge("east_crystal_shelf", 1256, g - 76, 176),
@@ -284,7 +294,7 @@ def lode():
         solid("cavern_far_eave", 1904, 64, 400, 128),
         scene("mine_lode_echo", 383, g, 162, 196),
         scene("mine_lode_echo", 1480, g, 179, 220),
-        door("lode_to_lower", "up to the lower workings", 92, 656, LOWER, "lower_to_lode"),
+        entrance,
         scene("mine_bismuth", 711, g, 226, 145),
         scene("mine_silver_vein", 980, g, 336, 208),
         scene("mine_bismuth", 1238, g, 212, 154),
@@ -292,18 +302,55 @@ def lode():
         light("lode_blue_reflection", 1112, 514, 420, "#afdef6"),
         light("lode_crown_reflection", 1455, 540, 300, "#d2abc8"),
         entity("BossSpawn", 1012, g - 136, 148, 136, name="Mother Lode", brain="PhaseScript:mother_lode",
-               encounter_id=BOSS),
+               encounter_id=placement),
+    ]
+
+
+def lode():
+    g = LODE_FLOOR
+    entrance = door("lode_to_lower", "up to the lower workings", 92, LODE_LANDING, LOWER, "lower_to_lode")
+    e = lode_arena(BOSS, entrance) + [
         *screen("mine_listening_screen", 1712, g, "the fractured seam", f"boss.cleared {BOSS}"),
         entity("NpcSpawn", 1920, g - 120, 152, 120, character_id="npc_mine_lode_core",
                dialogue_id="mine_mother_lode", prompt="Listen at the seam"),
         chest(2144, g, "the loose ore the miners can weigh", 65),
         light("lode_echo_light", 1988, 586, 300, "#ead5a8"),
-        start(LODE, 204, 656),
+        start(LODE, 204, LODE_LANDING),
     ]
     return build(LODE, "THE LISTENING CAVERN", e, deep=True, danger=True, zoom=0.85)
 
 
-ROOMS = (yard, shaft, assay, vent, basin, pocket, lower, lode)
+def hall_lode():
+    entrance = door(HALL_RETURN, "back to the hall", 92, LODE_LANDING, HALL, HALL_DOOR)
+    e = lode_arena(HALL_BOSS, entrance) + [start(HALL_LODE, 204, LODE_LANDING)]
+    return build(HALL_LODE, "MOTHER LODE (PRACTICE)", e, deep=True, extra="\n    practice: true,", zoom=0.85)
+
+
+HALL_DOOR_YAML = f"""level_id: {HALL}
+entities:
+  - type: LoadingZone
+    px: [1032, 384]
+    size: [48, 96]
+    fields:
+      id: {HALL_DOOR}
+      name: "to Mother Lode"
+      activation: Door
+      target_room: {HALL_LODE}
+      target_zone: {HALL_RETURN}
+      bidirectional: true
+  - type: Switch
+    px: [1092, 448]
+    size: [24, 32]
+    fields:
+      id: hall_mother_lode_life_switch
+      name: "Mother Lode life switch"
+      prompt: "Revive or defeat Mother Lode"
+      target_encounter: {HALL_BOSS}
+      action: BossLife
+"""
+
+
+ROOMS = (yard, shaft, assay, vent, basin, pocket, lower, lode, hall_lode)
 
 
 def main(argv):
@@ -323,7 +370,16 @@ def main(argv):
         raise SystemExit(f"Unknown room: {sorted(unknown)}")
     if "--apply" not in argv:
         return 0
-    return make_rooms(WORLD, specs, keep_position=True, overwrite_hand_edits="--overwrite-hand-edits" in argv)
+    if code := make_rooms(WORLD, specs, keep_position=True, overwrite_hand_edits="--overwrite-hand-edits" in argv):
+        return code
+    if not only or HALL_LODE in only:
+        if code := add_entities(HALL_DOOR_YAML, SANDBOX_LDTK, out / "hall_mother_lode.yaml", unless=HALL_DOOR):
+            return code
+        code, _ = run("validate", str(SANDBOX_LDTK))
+        if code:
+            return code
+    code, _ = run("validate", str(WORLD))
+    return code
 
 
 if __name__ == "__main__":
