@@ -47,11 +47,13 @@ ROOMS_AT = {
 }
 
 
-def build(rid, name, entities, *, deep=False, danger=False, extra="", zoom=None):
+def build(rid, name, entities, *, deep=False, danger=False, extra="", zoom=None, charted=True):
     at, size = ROOMS_AT[rid]
     surface = rid == YARD
     if not surface:
-        extra += '\n    map_path: "The Elemental Mine",'
+        # The Hall's practice copy is not a room of the mine's chart.
+        if charted:
+            extra += '\n    map_path: "The Elemental Mine",'
         extra += '\n    darkness: 35, ambient: "#121b25",' if deep else '\n    darkness: 18, ambient: "#132027",'
     theme = "eureka" if surface else ("mine_lode" if deep else "mine_cut")
     return rid, room(rid, entities, at=at, size=size, biome=theme, parallax_theme=theme,
@@ -323,7 +325,8 @@ def lode():
 def hall_lode():
     entrance = door(HALL_RETURN, "back to the hall", 92, LODE_LANDING, HALL, HALL_DOOR)
     e = lode_arena(HALL_BOSS, entrance) + [start(HALL_LODE, 204, LODE_LANDING)]
-    return build(HALL_LODE, "MOTHER LODE (PRACTICE)", e, deep=True, extra="\n    practice: true,", zoom=0.85)
+    return build(HALL_LODE, "MOTHER LODE (PRACTICE)", e, deep=True, extra="\n    practice: true,", zoom=0.85,
+                 charted=False)
 
 
 HALL_DOOR_YAML = f"""level_id: {HALL}
