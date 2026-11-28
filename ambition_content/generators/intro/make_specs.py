@@ -1297,16 +1297,43 @@ def shaft_exit(zone, name, shaft, y, to_room, to_zone):
 def shaft_steps(rid, name, shaft, floor, tops):
     """Put alternate ledges on each side of the shaft."""
     centre = sum(shaft) // 2
-    check_reach(rid, [("floor", floor), *((name, top) for top in tops), ("shaft", 0)])
+    # The exit is entered once the body's top reaches its bottom: as if
+    # standing a body's height under it.
+    check_reach(rid, [("floor", floor), *((name, top) for top in tops), ("shaft", WALL + 2 * ARRIVAL_HALF_H)])
+    # A body standing on the top step, or put there arriving from above, must
+    # be under the roof the exit is cut through: in the slot it touches the
+    # exit (and is sent back up) and cannot walk off the step past the slot's
+    # sides; with its head at the roof's underside it catches on the slot's
+    # corner. Ledges are drawn on the 16 px grid.
+    if tops[-1] // 16 * 16 < ROOF + 2 * ARRIVAL_HALF_H + 16:
+        raise SystemExit(f"{rid}: {name}'s top step at {tops[-1]} stands a body in the roof's slot")
     offsets = [(-112, 16)[i % 2] for i in range(len(tops) - 1)] + [-48]
     return [ledge(f"{name}_{i}", centre + offset, top, 96)
             for i, (offset, top) in enumerate(zip(offsets, tops))]
 
 
-def drop_shaft_steps(name, shaft, tops):
-    """Leave a clear drop on the east side of the ledges."""
+#: A crypt's roof: a floor shaft's exit above is cut through it.
+ROOF = 64
+#: Where the engine puts a body that arrives through a floor exit: the exit's
+#: centre, this far above the room's bottom (`rooms::spawn::EDGE_ARRIVAL_INSET`).
+FLOOR_ARRIVAL_INSET = 92
+#: Half the arriving body's box, with a margin.
+ARRIVAL_HALF_W, ARRIVAL_HALF_H = 20, 24
+
+
+def drop_shaft_steps(name, shaft, tops, room_h):
+    """Leave a clear drop on the east side of the ledges.
+
+    A body that comes up the shaft from below is placed over the exit's
+    centre. A step that crosses that place ends short of it, so the arrival
+    is not pushed out into the drop, and the steps under it catch it.
+    """
     left, right = shaft
-    return [ledge(f"{name}_{i}", left, top, right - left - 48)
+    centre = (left + right) // 2
+    arrival_y = room_h - FLOOR_ARRIVAL_INSET
+    crosses = lambda top: top < arrival_y + ARRIVAL_HALF_H and top + 16 > arrival_y - ARRIVAL_HALF_H
+    return [ledge(f"{name}_{i}", left, top,
+                  (centre - ARRIVAL_HALF_W - left) if crosses(top) else right - left - 48)
             for i, top in enumerate(tops)]
 
 
@@ -1316,9 +1343,9 @@ def chamber_shell(w, h, west, east, roof_slot):
     shell = [solid("west_end", 0, 0, WALL, west_end),
              solid("east_end", w - WALL, 0, WALL, east_end)]
     if roof_slot is None:
-        return shell + [solid("roof", 0, 0, w, 64)]
+        return shell + [solid("roof", 0, 0, w, ROOF)]
     left, right = roof_slot
-    return shell + [solid("roof_west", 0, 0, left, 64), solid("roof_east", right, 0, w - right, 64)]
+    return shell + [solid("roof_west", 0, 0, left, ROOF), solid("roof_east", right, 0, w - right, ROOF)]
 
 
 def torch(name, x, y, radius=240):
@@ -1374,7 +1401,7 @@ def barrow():
         solid("pit_bottom", b0, bb, b1 - b0, h - bb),
         ledge("pit_slab", BARROW_SLAB[0], BARROW_SLAB[2], BARROW_SLAB[1] - BARROW_SLAB[0]),
         solid("grave_floor", g0, gy, BARROW_SHAFT[0] - g0, h - gy),
-        *drop_shaft_steps("grave_shaft_step", BARROW_SHAFT, (gy + 16, gy + 64, gy + 128)),
+        *drop_shaft_steps("grave_shaft_step", BARROW_SHAFT, (gy + 16, gy + 64, gy + 128), h),
         solid("grave_floor_east", BARROW_SHAFT[1], gy, g1 - BARROW_SHAFT[1], h - gy),
         object_art("fantasy_grave_niche", 1280, gy, 128, 112),
         object_art("fantasy_grave_niche", 1590, gy, 128, 112),
@@ -1478,10 +1505,10 @@ def tally_vault():
     left, right = TALLY_WHEEL_SHAFT
     e = [
         solid("tally_floor", 0, g, left, TALLY_H - g),
-        *drop_shaft_steps("tally_shaft_step", TALLY_WHEEL_SHAFT, (g + 16, g + 64, g + 112)),
+        *drop_shaft_steps("tally_shaft_step", TALLY_WHEEL_SHAFT, (g + 16, g + 64, g + 112), TALLY_H),
         solid("tally_floor_east", right, g, TALLY_W - right, TALLY_H - g),
         shaft_exit("tally_to_barrow", "up to the family graves", TALLY_BARROW_SHAFT, 0, BARROW, "barrow_to_tally"),
-        *shaft_steps(rid, "family_grave_corbel", TALLY_BARROW_SHAFT, g, (384, 320, 256, 192, 128, 64)),
+        *shaft_steps(rid, "family_grave_corbel", TALLY_BARROW_SHAFT, g, (384, 320, 256, 192, 128)),
         torch("family_grave_corbel_lamp", 208, 158, 250),
         edge("tally_to_watch", "through to the watch mound", 0, g, WATCH_CRYPT, "watch_to_tally"),
         barrow_shrine(rid, "the candle bench", 438, g),
@@ -1517,7 +1544,7 @@ def wheelworks():
     e = [
         solid("wheelworks_floor", 0, g, 1856, 128),
         shaft_exit("wheelworks_to_tally", "up to the tally vault", WHEEL_SHAFT, 0, TALLY_VAULT, "tally_to_wheelworks"),
-        *shaft_steps(rid, "wheelworks_entry_corbel", WHEEL_SHAFT, g, (448, 384, 320, 256, 192, 128, 64)),
+        *shaft_steps(rid, "wheelworks_entry_corbel", WHEEL_SHAFT, g, (448, 384, 320, 256, 192, 128)),
         torch("wheelworks_entry_corbel_lamp", 224, 186, 290),
         ledge("wheel_step_west", 344, 464, 110),
         ledge("wheel_landing_west", 426, 416, 82),
