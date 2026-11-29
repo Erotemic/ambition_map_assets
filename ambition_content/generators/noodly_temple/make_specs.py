@@ -88,15 +88,23 @@ WALL = 16
 #: A door (a `LockWall`) is this wide and this tall, and so is its opening.
 GATE_W, GATE_H = 32, 128
 
-# The room origins and sizes. The main floor meets the stair at world y 1280.
+# The wings meet the nave at the walk height of each gallery.
+MAIN_FLOOR = 1280
+LOW_GALLERY = 640
+HIGH_GALLERY = -176
+NAVE_TOP = HIGH_GALLERY - 192
+NAVE_X, NAVE_W = 68800, 1600
+NAVE_EAST = NAVE_X + NAVE_W
+CISTERN_DECK = 768
+BELFRY_LADDERS = ((512, 224, 816), (624, 688, 1376))
 ROOMS_AT = {
     "noodly_narthex": (67840, 800, 960, 512),
-    "noodly_nave": (68800, 288, 1600, 1024),
-    "noodly_scullery": (70400, 672, 1408, 640),
-    "noodly_cistern": (66048, 128, 1600, 896),
-    "noodly_belfry": (67648, -672, 1152, 1408),
-    "noodly_reliquary": (71808, 416, 1280, 640),
-    "noodly_sanctum": (70400, -96, 960, 768),
+    "noodly_nave": (NAVE_X, NAVE_TOP, NAVE_W, MAIN_FLOOR + 32 - NAVE_TOP),
+    "noodly_scullery": (NAVE_EAST, MAIN_FLOOR - 608, 1408, 640),
+    "noodly_cistern": (NAVE_X - 1600, LOW_GALLERY - CISTERN_DECK, 1600, 896),
+    "noodly_belfry": (NAVE_X - 1152, HIGH_GALLERY - 1376, 1152, 1408),
+    "noodly_reliquary": (NAVE_EAST, LOW_GALLERY - 608, 1280, 640),
+    "noodly_sanctum": (NAVE_EAST, HIGH_GALLERY - 736, 960, 768),
 }
 PASSAGE_H = 128
 
@@ -125,8 +133,14 @@ def ledge(name, x, y, w):
     return f'( type: "OneWayPlatform", px: [{x}, {y}], size: [{w}, 16], fields: ( name: "{name}" ) ),'
 
 
-def hazard(name, x, y, w, h=16):
-    return f'( type: "HazardBlock", px: [{x}, {y}], size: [{w}, {h}], fields: ( name: "{name}" ) ),'
+def prop(name, kind, x, y, w, h):
+    return (f'( type: "Prop", px: [{x}, {y}], size: [{w}, {h}], fields: '
+            f'( name: "{name}", kind: "{kind}" ) ),')
+
+
+def sauce_tray(name, x, y):
+    return (f'( type: "DamageVolume", px: [{x}, {y}], size: [96, 16], fields: '
+            f'( name: "{name}", damage: 2.0 ) ),')
 
 
 def door(zone, name, x, floor_y, to_room, to_zone):
@@ -218,6 +232,18 @@ def fight(room, encounter, floor, again_x=140, lock_x=176, trigger_x=320):
     ]
 
 
+def passage_wall(name, x, floor, landings=()):
+    """Build a wall with an opening above each landing."""
+    y = WALL
+    out = []
+    for landing in landings:
+        out.append(solid(f"{name}_{y}", x, y, WALL, landing - PASSAGE_H - y))
+        y = landing
+    if y < floor:
+        out.append(solid(f"{name}_{y}", x, y, WALL, floor - y))
+    return out
+
+
 def shell(w, h, *, west_open=False, east_open=False):
     floor = h - 32
     return floor, [
@@ -300,57 +326,67 @@ def narthex():
     return rid, room(rid, e, "The Noodly Temple. Each seal has a key, and each key is hidden.", connect)
 
 
-def chapel(rid, name, west, top, doors, zone, door_name, to_room, to_zone, label):
-    """A chapel in a wall of the nave: a room 160 high whose one opening, to
-    the hall, is shut by `doors` (a list of keys, from the hall inward). Its
-    way out to another room is at its far end."""
+def chapel(rid, name, west, floor, keys, to_room, to_zone, label):
+    """Put each key gate between the hall and the side passage."""
     _, _, w, _ = ROOMS_AT[rid]
-    # How far the chapel goes into the wall: each door more is 96 deeper.
-    depth = 240 + 96 * (len(doors) - 1)
-    out = []
+    top = floor - 160
+    depth = 240 + 96 * (len(keys) - 1)
     if west:
-        # `mouth` is the door at the hall. The floor goes 96 past it: a porch.
         mouth = WALL + depth
         roof_x, floor_x = WALL, WALL
-        gate_xs = [mouth - 96 * i for i in range(len(doors))]
-        door_x, sign_x = 64, mouth + 150
+        gate_xs = [mouth - 96 * i for i in range(len(keys))]
+        edge_x, sign_x = 0, mouth + 86
     else:
         mouth = w - WALL - depth - GATE_W
         roof_x, floor_x = mouth, mouth - 96
-        gate_xs = [mouth + 96 * i for i in range(len(doors))]
-        door_x, sign_x = w - WALL - 96, mouth - 120
-    out.append(solid(f"{name}_roof", roof_x, top - 32, depth + GATE_W, 32))
-    out.append(solid(f"{name}_floor", floor_x, top + 160, depth + GATE_W + 96, 32))
-    for i, (gx, key_id) in enumerate(zip(gate_xs, doors)):
+        gate_xs = [mouth + 96 * i for i in range(len(keys))]
+        edge_x, sign_x = w - WALL, mouth - 366
+    out = [
+        solid(f"{name}_roof", roof_x, top - 32, depth + GATE_W, 32),
+        solid(f"{name}_floor", floor_x, floor, depth + GATE_W + 96, 32),
+    ]
+    for i, (gx, key_id) in enumerate(zip(gate_xs, keys)):
         out.append(solid(f"{name}_lintel_{i}", gx, top, GATE_W, 32))
         out.append(key_door(f"{rid}_{name}_door_{i}", key_id, gx, top + 32))
-    out.append(door(zone, door_name, door_x, top + 160, to_room, to_zone))
-    out.append(sign(rid, name, label, sign_x, top - 64, 280))
+    out.append(passage(f"{rid}_{name}", f"to the {name}", edge_x, floor, to_room, to_zone))
+    out.append(sign(rid, name, label, sign_x, floor - 68, 280))
     return out
 
 
 def nave():
     rid = "noodly_nave"
     _, _, w, h = ROOMS_AT[rid]
-    floor, e = shell(w, h, west_open=True, east_open=True)
-    e += [
+    floor = h - 32
+    middle = LOW_GALLERY - NAVE_TOP
+    upper = HIGH_GALLERY - NAVE_TOP
+    landings = (upper, middle, floor)
+    e = [
+        solid("floor", 0, floor, w, 32),
+        solid("ceiling", 0, 0, w, WALL),
+        *passage_wall("left_wall", 0, floor, landings),
+        *passage_wall("right_wall", w - WALL, floor, landings),
         f'( type: "PlayerStart", px: [110, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
         passage(f"{rid}_west", "to the narthex", 0, floor, "noodly_narthex", "noodly_narthex_east"),
         passage(f"{rid}_east", "to the scullery", w - WALL, floor, "noodly_scullery", "noodly_scullery_west"),
         f'( type: "ShrineSpawn", px: [778, {floor - 80}], size: [44, 80], fields: ( id: "{rid}_shrine", name: "the shrine of the nave" ) ),',
+        prop("Nave signs and stonework", "noodly_nave_fixtures", 365, 69, 870, 1579),
     ]
-    e += chapel(rid, "cistern", True, 576, ["marinara"], f"{rid}_cistern", "to the cistern", "noodly_cistern",
-                "noodly_cistern_west", "The cistern")
-    e += chapel(rid, "belfry", True, 256, ["marinara"], f"{rid}_belfry", "to the belfry", "noodly_belfry",
-                "noodly_belfry_door", "The belfry")
-    e += chapel(rid, "reliquary", False, 576, ["pesto", "parmesan"], f"{rid}_reliquary", "to the reliquary",
-                "noodly_reliquary", "noodly_reliquary_west", "The reliquary")
-    e += chapel(rid, "sanctum", False, 256, ["colander"], f"{rid}_sanctum", "to the sanctum", "noodly_sanctum",
-                "noodly_sanctum_entry", "The sanctum")
-    # Steps up the hall, for a body that does not fly.
-    for n, (x, y) in enumerate(((432, 880), (1008, 880), (720, 784), (480, 672), (960, 672), (720, 560), (480, 448),
-                                 (960, 448), (720, 336), (480, 224), (960, 224))):
-        e.append(ledge(f"step_{n}", x, y, 160))
+    e += chapel(rid, "cistern", True, middle, ["marinara"], "noodly_cistern", "noodly_cistern_east", "The cistern")
+    e += chapel(rid, "belfry", True, upper, ["marinara"], "noodly_belfry", "noodly_belfry_east", "The belfry")
+    e += chapel(rid, "reliquary", False, middle, ["pesto", "parmesan"], "noodly_reliquary",
+                "noodly_reliquary_west", "The reliquary")
+    e += chapel(rid, "sanctum", False, upper, ["colander"], "noodly_sanctum", "noodly_sanctum_entry", "The sanctum")
+    # Two stair routes meet at each gallery. The rest connects the routes.
+    for start, end in ((floor, middle), (middle, upper)):
+        for index, y in enumerate(range(start - 96, end, -96)):
+            left = 416 + (index % 2) * 96
+            right = w - left - 176
+            e.extend((ledge(f"left_step_{y}", left, y, 176), ledge(f"right_step_{y}", right, y, 176)))
+    # Each gallery has two gaps. Drop to the steps or jump across the gap.
+    for name, y, end in (("middle", middle, 1136), ("upper", upper, 1232)):
+        for index, (left, right) in enumerate(((368, 592), (688, 912), (1008, end))):
+            e.append(ledge(f"{name}_gallery_{index}", left, y, right - left))
+    e.append(ledge("gallery_rest", 560, middle - 384, 480))
     return rid, room(rid, e, "The nave. The shrine keeps your place.", title_at=(800, floor - 170))
 
 
@@ -384,12 +420,19 @@ def scullery():
 def cistern():
     rid = "noodly_cistern"
     _, _, w, h = ROOMS_AT[rid]
-    floor, e = shell(w, h)
-    # The deck: the dry floor that a body walks on and that each gate stands
-    # on. The pools are pits in it, down to the floor of the room. No gate is
-    # at a pool: the game has no water that flows, so a gate that held water
-    # back would open on water that stays where it is.
-    deck = 768
+    floor = h - 32
+    deck = CISTERN_DECK
+
+    def east(offset, width=0):
+        return w - offset - width
+
+    e = [
+        solid("floor", 0, floor, w, 32),
+        solid("ceiling", 0, 0, w, WALL),
+        *passage_wall("left_wall", 0, floor),
+        *passage_wall("right_wall", w - WALL, floor, (deck,)),
+    ]
+    # The deck connects the east entrance to the wheel gates and pools.
     pools = ((336, 448), (560, 704), (832, 992), (1216, 1424))
     a, b, c = "noodly_wheel_a", "noodly_wheel_b", "noodly_wheel_c"
     on = "world.switch_on {}".format
@@ -399,58 +442,59 @@ def cistern():
     shut_by = "temple_gate_wheel_{}_shut".format
     x = WALL
     for n, (x0, x1) in enumerate(pools):
-        e.append(solid(f"deck_{n}", x, deck, x0 - x, floor - deck))
-        e.append(f'( type: "WaterVolume", px: [{x0}, {deck + 16}], size: [{x1 - x0}, {floor - deck - 16}], fields: ( id: "{rid}_pool_{n}", name: "a pool" ) ),')
+        e.append(solid(f"deck_{n}", east(x0), deck, x0 - x, floor - deck))
+        e.append(f'( type: "WaterVolume", px: [{east(x1)}, {deck + 16}], size: [{x1 - x0}, {floor - deck - 16}], fields: ( id: "{rid}_pool_{n}", name: "a pool" ) ),')
         x = x1
-    e.append(solid(f"deck_{len(pools)}", x, deck, w - WALL - x, floor - deck))
+    e.append(solid(f"deck_{len(pools)}", WALL, deck, w - WALL - x, floor - deck))
     e += [
-        f'( type: "PlayerStart", px: [96, {deck - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
-        door(f"{rid}_west", "to the nave", 32, deck, "noodly_nave", "noodly_nave_cistern"),
+        f'( type: "PlayerStart", px: [{east(96, 28)}, {deck - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
+        passage(f"{rid}_east", "to the nave", w - WALL, deck, "noodly_nave", "noodly_nave_cistern"),
         # The landing: as tall as the room. Wheel I is in it, by its pool.
-        lever(a, "wheel I", "Turn wheel I", 270, deck),
-        sign(rid, "wheel_a", "Wheel I", 282, deck - 80, 120),
+        lever(a, "wheel I", "Turn wheel I", east(270, 24), deck),
+        sign(rid, "wheel_a", "Wheel I", east(282), deck - 80, 120),
         # The wall of the landing: the high gate (wheel II) and the low gate
         # (wheel I).
-        solid("landing_wall_top", 480, WALL, GATE_W, 224),
-        gate(f"{rid}_gate_high", "the high gate", 480, 240, on(b), opened_by(2)),
-        solid("landing_wall_mid", 480, 368, GATE_W, 272),
-        gate(f"{rid}_gate_low", "the low gate", 480, 640, on(a), opened_by(1)),
-        sign(rid, "high", "II opens", 420, 200, 120),
-        sign(rid, "low", "I opens", 420, 600, 120),
+        solid("landing_wall_top", east(480, GATE_W), WALL, GATE_W, 224),
+        gate(f"{rid}_gate_high", "the high gate", east(480, GATE_W), 240, on(b), opened_by(2)),
+        solid("landing_wall_mid", east(480, GATE_W), 368, GATE_W, 272),
+        gate(f"{rid}_gate_low", "the low gate", east(480, GATE_W), 640, on(a), opened_by(1)),
+        sign(rid, "high", "II opens", east(420), 200, 120),
+        sign(rid, "low", "I opens", east(420), 600, 120),
         # The floor between the gallery and the basin, with the well in it.
-        solid("gallery_floor_west", 512, 368, 432, 32),
-        solid("gallery_floor_east", 1040, 368, 128, 32),
+        solid("gallery_floor_east", east(512, 432), 368, 432, 32),
+        solid("gallery_floor_west", east(1040, 128), 368, 128, 32),
         # The gallery: wheel III, and the gate of the well (shut by wheel I).
-        lever(c, "wheel III", "Turn wheel III", 690, 368),
-        sign(rid, "wheel_c", "Wheel III", 702, 288, 120),
-        solid("well_wall_top", 912, WALL, GATE_W, 224),
-        gate(f"{rid}_gate_well", "the gate of the well", 912, 240, off(a), shut_by(1)),
-        sign(rid, "well", "I shuts", 850, 200, 120),
-        solid("well_back", 1040, WALL, 128, 352),
+        lever(c, "wheel III", "Turn wheel III", east(690, 24), 368),
+        sign(rid, "wheel_c", "Wheel III", east(702), 288, 120),
+        solid("well_wall_top", east(912, GATE_W), WALL, GATE_W, 224),
+        gate(f"{rid}_gate_well", "the gate of the well", east(912, GATE_W), 240, off(a), shut_by(1)),
+        sign(rid, "well", "I shuts", east(850), 200, 120),
+        solid("well_back", east(1040, 128), WALL, 128, 352),
         # The basin: two pools, and wheel II on the deck between them.
-        lever(b, "wheel II", "Turn wheel II", 756, deck),
-        sign(rid, "wheel_b", "Wheel II", 768, deck - 80, 120),
+        lever(b, "wheel II", "Turn wheel II", east(756, 24), deck),
+        sign(rid, "wheel_b", "Wheel II", east(768), deck - 80, 120),
         # The lock: two gates in a row (shut by wheel I, opened by wheel III).
-        solid("lock_roof", 1040, 400, 128, 240),
-        gate(f"{rid}_gate_lock_a", "the first gate of the lock", 1040, 640, off(a), shut_by(1)),
-        gate(f"{rid}_gate_lock_b", "the second gate of the lock", 1136, 640, on(c), opened_by(3)),
-        sign(rid, "lock", "I shuts. III opens.", 1000, 600, 200),
+        solid("lock_roof", east(1040, 128), 400, 128, 240),
+        gate(f"{rid}_gate_lock_a", "the first gate of the lock", east(1040, GATE_W), 640, off(a), shut_by(1)),
+        gate(f"{rid}_gate_lock_b", "the second gate of the lock", east(1136, GATE_W), 640, on(c), opened_by(3)),
+        sign(rid, "lock", "I shuts. III opens.", east(1000), 600, 200),
         # The vault: as tall as the room. The key is on a shelf in it.
-        ledge("key_shelf", 1296, 304, 160),
-        key("pesto", 1376, 260),
+        ledge("key_shelf", east(1296, 160), 304, 160),
+        key("pesto", east(1376), 260),
         # A cell with a gold door, for the end of the level.
-        solid("cell_roof", 1456, 560, w - WALL - 1456, 32),
-        solid("cell_wall", 1456, 592, GATE_W, 48),
-        key_door(f"{rid}_cell_door", "parmesan", 1456, 640),
-        chest("the hoard of the cistern", "currency:200", 1496, deck),
+        solid("cell_roof", WALL, 560, w - WALL - 1456, 32),
+        solid("cell_wall", east(1456, GATE_W), 592, GATE_W, 48),
+        key_door(f"{rid}_cell_door", "parmesan", east(1456, GATE_W), 640),
+        chest("the hoard of the cistern", "currency:200", east(1496, 76), deck),
         # By the pools: a pool noodle on the landing, and one on the shelf of
         # the vault.
-        pool_noodle(rid, 1, 150, deck),
-        pool_noodle(rid, 2, 1298, 304),
-        sign(rid, "noodle", "A pool noodle. Attack takes it.", 190, deck - 130, 260),
-        enemy(rid, 1, "npc_fsm_noodling", 720, 190),
-        enemy(rid, 2, "npc_fsm_noodling", 860, 560),
-        enemy(rid, 3, "npc_fsm_noodling", 1340, 480),
+        pool_noodle(rid, 1, east(150, 72), deck),
+        pool_noodle(rid, 2, east(1298, 72), 304),
+        sign(rid, "noodle", "A pool noodle. Attack takes it.", east(190), deck - 130, 260),
+        enemy(rid, 1, "npc_fsm_noodling", east(720, BOX["npc_fsm_noodling"][0]), 190),
+        enemy(rid, 2, "npc_fsm_noodling", east(860, BOX["npc_fsm_noodling"][0]), 560),
+        enemy(rid, 3, "npc_fsm_noodling", east(1340, BOX["npc_fsm_noodling"][0]), 480),
+        prop("Cistern pipes and valves", "noodly_cistern_plumbing", 143, 125, 1197, 739),
     ]
     return rid, room(rid, e, "The cistern. A wheel that opens one gate shuts another.")
 
@@ -458,14 +502,15 @@ def cistern():
 def belfry():
     rid = "noodly_belfry"
     _, _, w, h = ROOMS_AT[rid]
-    floor, e = shell(w, h)
+    floor, e = shell(w, h, east_open=True)
+    passage_top = floor - PASSAGE_H
     bells = [f"noodly_bell_{n}" for n in (1, 2, 3)]
     # A bell that was rung stays rung: the flag of a lever that was used.
     rung = "switch_{}_used".format
     seal = "temple_gate_bell"
     e += [
         f'( type: "PlayerStart", px: [470, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
-        door(f"{rid}_door", "to the nave", 552, floor, "noodly_nave", "noodly_nave_belfry"),
+        passage(f"{rid}_east", "to the nave", w - WALL, floor, "noodly_nave", "noodly_nave_belfry"),
         # West of the shaft: the high room (a green door) and the low room (a
         # wall that breaks), in solid stone.
         solid("west_top", WALL, WALL, 384, 304),
@@ -481,7 +526,7 @@ def belfry():
         # of the meatballs.
         solid("east_top", 752, WALL, w - WALL - 752, 208),
         solid("east_mid", 752, 384, w - WALL - 752, 256),
-        solid("east_low", 752, 800, w - WALL - 752, floor - 800),
+        solid("east_low", 752, 800, w - WALL - 752, passage_top - 800),
         solid("east_wall_top", 720, WALL, GATE_W, 240),
         gate(f"{rid}_seal_1", "the first seal", 720, 256, rung(bells[0]), seal),
         solid("seal_lintel_2", 816, 224, GATE_W, 32),
@@ -490,7 +535,8 @@ def belfry():
         gate(f"{rid}_seal_3", "the third seal", 912, 256, rung(bells[2]), seal),
         key("parmesan", 1040, 330),
         solid("east_wall_mid", 720, 384, GATE_W, 288),
-        solid("east_wall_low", 720, 800, GATE_W, floor - 800),
+        solid("east_wall_low", 720, 800, GATE_W, passage_top - 800),
+        prop("Belfry bells and guide rails", "noodly_belfry_fixtures", 101, 216, 1017, 1160),
         # The low bell, behind the cracked wall.
         lever(bells[0], "the low bell", "Ring the low bell", 90, 1216, action="ToggleFlag"),
         enemy(rid, 1, "npc_spaghetti_event", 230, 1216, brain="medium_striker"),
@@ -514,23 +560,29 @@ def belfry():
     # Steps up the shaft, from side to side.
     for n, y in enumerate(range(1264, 240, -112)):
         e.append(ledge(f"step_{n}", 432 if n % 2 == 0 else 592, y, 128))
+    e.extend((ledge("bell_approach", 656, 768, 64), ledge("ladder_landing", 560, 816, 96)))
     return rid, room(rid, e, "The belfry. Three bells.", title_at=(576, floor - 190))
 
 
 def reliquary():
     rid = "noodly_reliquary"
     _, _, w, h = ROOMS_AT[rid]
-    floor, e = shell(w, h)
+    floor, e = shell(w, h, west_open=True)
     vigil = f"{rid}_vigil"
     e += fight(rid, vigil, floor)
     e += [
         f'( type: "PlayerStart", px: [96, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
-        door(f"{rid}_west", "to the nave", 32, floor, "noodly_nave", "noodly_nave_reliquary"),
+        passage(f"{rid}_west", "to the nave", 0, floor, "noodly_nave", "noodly_nave_reliquary"),
+        prop("Reliquary stalls and vault", "noodly_reliquary_fixtures", 310, 294, 926, 314),
         ledge("stall_a", 448, 464, 144),
         ledge("stall_b", 768, 464, 144),
         ledge("stall_c", 608, 336, 144),
-        hazard("sauce_a", 480, floor - 16, 96),
-        hazard("sauce_b", 784, floor - 16, 96),
+        ledge("stall_west_top", 528, 400, 112),
+        ledge("stall_east_top", 720, 400, 128),
+        ledge("stall_west_step", 384, 544, 80),
+        ledge("stall_east_step", 896, 544, 96),
+        sauce_tray("the west sauce tray", 480, floor - 16),
+        sauce_tray("the east sauce tray", 784, floor - 16),
         solid("vault_wall", 1056, WALL, GATE_W, 464),
         gate(f"{rid}_vault_door", "the grille of the vault", 1056, 480, f"encounter.cleared {vigil}", "temple_gate_iron"),
         key("colander", 1168, floor - 60),
@@ -545,21 +597,22 @@ def sanctum():
     floor = h - 32
     e = [
         solid("floor", 0, floor, w, 32),
-        solid("left_wall", 0, 0, WALL, floor),
+        solid("left_wall", 0, 0, WALL, floor - PASSAGE_H),
         solid("right_wall", w - WALL, 0, WALL, floor),
         solid("ceiling", WALL, 0, w - 2 * WALL, WALL),
         # The hall of `flying_spaghetti_monster_arena`: a ledge by each wall.
         ledge("ledge_left", 96, 592, 192),
         ledge("ledge_right", 672, 592, 192),
         f'( type: "PlayerStart", px: [96, {floor - 64}], size: [24, 48], fields: ( name: "{rid}_spawn" ) ),',
-        door(f"{rid}_entry", "to the nave", 160, floor, "noodly_nave", "noodly_nave_sanctum"),
+        passage(f"{rid}_entry", "to the nave", 0, floor, "noodly_nave", "noodly_nave_sanctum"),
+        prop("Sanctum stone and balconies", "noodly_sanctum_fixtures", 48, 78, 864, 658),
         ('( type: "BossSpawn", px: [480, 240], size: [168, 150], fields: ( name: "Flying Spaghetti Monster", '
          'brain: "PhaseScript:flying_spaghetti_monster_boss", encounter_id: "noodly_temple.fsm" ) ),'),
     ]
     return rid, room(rid, e, "The sanctum.", music=BOSS_MUSIC)
 
 
-ROOMS = (narthex, nave, scullery, cistern, belfry, reliquary, sanctum)
+ROOMS = (narthex, nave, scullery, belfry, sanctum, cistern, reliquary)
 
 
 def hub_door_is_placed():
@@ -595,6 +648,13 @@ def main(argv):
             # is not whole until the last room is made: before that, it is
             # enough that the room was written.
             if done.returncode != 0 and (path == made[-1] or "wrote new level" not in done.stdout + done.stderr):
+                return done.returncode
+        for x, top, bottom in BELFRY_LADDERS:
+            done = subprocess.run([sys.executable, "-m", "ambition_ldtk_tools", "intgrid", "paint",
+                                   "--ldtk", str(LDTK), "--level", "noodly_belfry", "--layer", "Climbable",
+                                   "--value", "1", "--px", f"{x},{top}", "--size", f"32,{bottom - top}",
+                                   "--no-repair"], cwd=TOOLS)
+            if done.returncode:
                 return done.returncode
     return 0
 
