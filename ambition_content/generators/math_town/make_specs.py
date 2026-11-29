@@ -65,6 +65,9 @@ INTRO_LDTK = default_worlds_dir() / "intro.ldtk"
 
 BIOME = "math_town"
 MUSIC = "math_town_day"
+#: Monty Carlo's game show: the ballroom and the closets behind its doors,
+#: so the show's music carries through a door into what it hides.
+SHOW_MUSIC = "the_cost_is_correct"
 BG = "#BFD7EE"
 WALL = 16
 
@@ -949,7 +952,7 @@ def hotel_ballroom():
         f'( type: "NpcSpawn", px: [{230 - 16}, {floor - 64}], size: [32, 64], fields: ( character_id: "npc_math_monty", '
         f'brain_override: "stand_still", prompt: "Talk", dialogue_id: "hotel_monty_carlo" ) ),',
     ]
-    return rid, room(rid, e, "Hylbert's Hotel: the ballroom. Tonight: three doors.", theme=INTERIOR)
+    return rid, room(rid, e, "Hylbert's Hotel: the ballroom. Tonight: three doors.", theme=INTERIOR, music=SHOW_MUSIC)
 
 
 def prize(character, dialogue, prompt, x, w, h, floor, flag):
@@ -986,7 +989,7 @@ def hotel_closet(k):
             prize("npc_math_goat", "hotel_show_goat", "Look at the goat", gx, gw, gh, floor, MONTY_GOAT.format(n)),
             prize("npc_math_car", "hotel_show_car", "Look at the car", cx, cw, ch, floor, MONTY_CAR.format(n)),
         ]
-        return rid, room(rid, e, f"Behind door number {n}.", theme=INTERIOR)
+        return rid, room(rid, e, f"Behind door number {n}.", theme=INTERIOR, music=SHOW_MUSIC)
     return make
 
 
