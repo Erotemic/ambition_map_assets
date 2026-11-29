@@ -400,6 +400,8 @@ OCHRE = "history_painted_cave_hands_on_the_wall"
 FLOATING = "history_japan_floating_world"
 #: Polynesia after Rapa Nui: island reggae, the Pacific's own pop.
 PACIFIC = "history_pacific_island_reggae"
+#: The end of slavery in the Americas: the Haitian Revolution, Palmares, Rio 1888.
+LIBERTY = "history_liberty_batucada"
 #: Kongo and Ndongo: Congolese rumba, its guitars' 'sebene'.
 SEBENE = "history_central_africa_sebene"
 MUSIC = {
@@ -447,8 +449,8 @@ MUSIC = {
     "history_company_raj": SOUTH_ASIA,
     "history_ekushey": SOUTH_ASIA,
     "history_amazonia": AMERICAS,
-    "history_palmares": AMERICAS,
-    "history_rio_1888": AMERICAS,
+    "history_palmares": LIBERTY,
+    "history_rio_1888": LIBERTY,
     "history_angkor": SE_ASIA,
     BOROBUDUR: SE_ASIA,
     "history_new_guinea_highlands": OCEANIA,
@@ -464,7 +466,7 @@ MUSIC = {
     "history_olmec_heartland": AMERICAS,
     "history_maya_city": AMERICAS,
     "history_taino_islands": AMERICAS,
-    "history_haitian_revolution": AMERICAS,
+    "history_haitian_revolution": LIBERTY,
     "history_lapita_voyagers": OCEANIA,
     "history_wayfinders": OCEANIA,
     "history_rapa_nui": OCEANIA,
@@ -3444,7 +3446,9 @@ def haitian_revolution():
     rid = "history_haitian_revolution"
     e = [
         start(rid, 160, FLOOR),
-        pad("haiti_landing", "off the ship", 420, FLOOR),
+        # A one-way arrival from the fort: it draws as scene art, not as a door (681b0ef, made in LDtk first).
+        entity("LoadingZone", 420, FLOOR - 96, 48, 96, id="haiti_landing", name="off the ship", activation="Door",
+               target_room="", target_zone="", bidirectional=False, presentation="SceneArt"),
         prop_at("cane_1", "history_sugarcane", 340, FLOOR, 96, 128),
         prop_at("sugar_works", "history_sugar_works", 620, FLOOR, 256, 192),
         prop_at("cane_2", "history_sugarcane", 860, FLOOR, 96, 128),
