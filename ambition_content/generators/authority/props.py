@@ -1,7 +1,8 @@
 """The scenery of the Central Hub's rooms. `scenery()` lists the large
 background structures before the room's other entities. Independent street
 furniture is placed using `bench()` and `lamp()`, along with its associated
-collision or emitter.
+collision or emitter. Freight is also independent scenery, placed by its
+box base rather than baked into the catwalk.
 
 The art is the sprite tools' `targets/props/authority_props.py`, drawn in
 each room's own coordinates over the walk lines `make_specs.py` places (the
@@ -42,7 +43,31 @@ SCENERY = {
 
 def scenery(rid: str) -> list[str]:
     """The `Prop` entities of room `rid`'s scenery, furthest back first."""
-    return [piece(kind, x, y, *rest) for kind, x, y, *rest in SCENERY.get(rid, ())]
+    entities = [piece(kind, x, y, *rest) for kind, x, y, *rest in SCENERY.get(rid, ())]
+    if rid == "authority_concourse":
+        # Same freight cluster, now four named cargo instances. The upper
+        # small box sits wholly on the large crate and is no longer clipped
+        # by the catwalk's frame. Cargo is decorative until gameplay opts in.
+        entities += [
+            freight("catwalk_crate_a", 1380, 512),
+            freight("catwalk_crate_b", 1446, 512, size="small"),
+            freight("catwalk_crate_stack", 1386, 456, size="small"),
+            freight("catwalk_case", 1520, 512, size="case"),
+        ]
+    return entities
+
+
+# Frame-local left and bottom anchors match the art's local dimensions.
+FREIGHT_FRAMES = {
+    "large": ("authority_freight_crate", 4, 60),
+    "small": ("authority_freight_crate_small", 4, 44),
+    "case": ("authority_freight_case", 4, 48),
+}
+
+
+def freight(name, x, bottom, *, size="large"):
+    kind, left, foot = FREIGHT_FRAMES[size]
+    return piece(kind, x - left, bottom - foot, name=name)
 
 
 # Frame-local placement anchors of the reusable sprite targets, not their
