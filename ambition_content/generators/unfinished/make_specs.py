@@ -147,6 +147,7 @@ def staging():
         resident("npc_unfinished_subclause_surveyor", "unfinished_surveyor", 1050, FLOOR, w=28, h=40),
         sign("staging_sign_dust", 1440, 260, "PARDON OUR DUST: A WORLD IS UNDER CONSTRUCTION", 460),
         # The scaffold.
+        resident("npc_unfinished_geppetto_builder", "unfinished_geppetto_builder", 1900, DECKS[0], w=28, h=40),
         *[ledge(f"scaffold_deck_{n}", s0 - 6, top, s1 - s0 + 12) for n, top in enumerate(DECKS)],
         *[ledge(f"scaffold_{name}", left, top, right - left) for name, left, right, top in SCAFFOLD_STEPS],
         sign("staging_sign_soon", (s0 + s1) // 2, DECKS[1] + 44, "EXPECTED COMPLETION: SOON", 260),
@@ -169,6 +170,7 @@ def draft():
         solid("painter_platform", p0, ptop, p1 - p0, 24),
         resident("npc_unfinished_subclause_painter", "unfinished_painter", 1590, ptop, w=28, h=40),
         *[ledge(name, x0, top, x1 - x0) for name, x0, x1, top in INSPECTION_DECKS],
+        resident("npc_unfinished_geppetto_tester", "unfinished_geppetto_tester", 830, 800, w=28, h=40),
         sign("draft_sign_idea", 1800, 820, "NOT YET BUILT. PLEASE DO NOT STAND ON THE IDEA.", 460),
         # The built corner at the east end.
         solid("built_corner", CORNER, FLOOR, w - CORNER, h - FLOOR),
@@ -212,6 +214,7 @@ def site_office():
         sign("office_sign_todo_sky", 1080, 190, "TODO: SKY (EAST)", 260),
         sign("office_sign_todo_rest", 1080, 222, "TODO: THE REST", 260),
         sign("office_sign_done", 1080, 254, "DONE: THIS SIGN", 260),
+        resident("npc_unfinished_geppetto_planner", "unfinished_geppetto_planner", 1080, OFFICE_WORKTOP, w=28, h=40),
         resident("npc_unfinished_placeholder", "unfinished_placeholder", 900, g),
     ]
     return build(rid, e, "THE SITE OFFICE", "unfinished", parallax_theme="unfinished_office",
