@@ -171,8 +171,9 @@ def works():
         *gates.as_ron(gates.terminal("Works Gate", "automaton_gate_terminal", 400, FLOOR)),
         start(rid, 520, FLOOR),
         sign("works_sign_gate", 300, FLOOR - 360, "CELLS: THE WORKS", 240),
-        # The Escapement Cafe.
+        # The Escapement Cafe and its keeper.
         sign("works_sign_cafe", 790, 176, "THE ESCAPEMENT CAFE", 300),
+        resident("npc_automaton_cafe_keeper", "automaton_cafe_keeper", 830, FLOOR, w=36, h=58),
         # Busy Beaver and his stair of blocks.
         resident("npc_busy_beaver", "automaton_busy_beaver", 1500, FLOOR, w=48, h=72),
         *[ledge(f"block_step_{n}", x0, top, STAIR_END - x0) for n, (x0, top) in enumerate(STAIRS)],
