@@ -284,7 +284,7 @@ def hamlet():
         sign("hamlet_sign_bakery", 810, 380, "CRUMB'S", 280),
         sign("hamlet_sign_bread", 810, 406, "Bread for the castle, bread for us.", 280),
     ]
-    return HAMLET, room(HAMLET, e, at=(-W - ALLOT_W - w, 0), size=(w, H), biome="evil_forest", music="argand_waltz",
+    return HAMLET, room(HAMLET, e, at=(-W - ALLOT_W - w, 0), size=(w, H), biome="evil_forest", music="crooked_lantern",
                         bg="#3A0E0E", title="LOWER GODWIN", generator=GENERATOR)
 
 
@@ -319,7 +319,7 @@ def bakery():
         sign("bakery_sign_hamlet_loaves", 548, 124, "HAMLET LOAVES", 200),
         sign("bakery_sign_gazette", 864, 147, "THE LOWER GODWIN GAZETTE", 228),
     ]
-    return BAKERY, room(BAKERY, e, at=BAKERY_AT, size=(w, h), biome="castle_godwin", music="argand_waltz", bg="#2A1A14",
+    return BAKERY, room(BAKERY, e, at=BAKERY_AT, size=(w, h), biome="castle_godwin", music="crooked_lantern", bg="#2A1A14",
                         title="CRUMB'S BAKERY", generator=GENERATOR)
 
 
@@ -348,7 +348,7 @@ def inn():
         sign("inn_map_road", 219, 214, "ROAD", 60),
         sign("inn_map_crypt", 219, 238, "CRYPT", 60),
     ]
-    return INN, room(INN, e, at=INN_AT, size=(w, h), biome="castle_godwin", music="argand_waltz", bg="#2A1A14",
+    return INN, room(INN, e, at=INN_AT, size=(w, h), biome="castle_godwin", music="crooked_lantern", bg="#2A1A14",
                      title="THE CROOKED LANTERN", generator=GENERATOR)
 
 
