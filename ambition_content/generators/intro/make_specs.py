@@ -1216,7 +1216,7 @@ MOUND = (1600, 1856, 2112, 2368, MOOR_FLOOR - 96)
 BARROW_DOOR_X = 1552
 #: Goblin scavengers in pairs: (x, character).
 SCAVENGERS = [(700, "npc_goblin_scavenger"), (780, "npc_goblin_scavenger"),
-              (2560, "npc_goblin_scavenger"), (2640, "npc_goblin_forest_spear")]
+              (2560, "npc_goblin_scavenger"), (2640, "npc_lab_raider")]
 
 
 def scavenger(rid, n, x, floor, character):
@@ -1259,6 +1259,7 @@ def moor():
         *stake_board("moor_sign_barrow", 1120, g, "THE BARROW", "KNOCK. NOBODY WILL."),
         slope("mound_west", m0, g, m1, mt),
         solid("mound_top", m1, mt, m2 - m1, h - mt),
+        enemy("moor_mound_spearman", "npc_goblin_forest_spear", (m1 + m2) // 2, mt, 32, 48),
         slope("mound_east", m2, mt, m3, g),
         solid("heather_east", m3, g, w - m3, h - g),
         dress("hill_fell_rocks", 2900 - 300, g, 3),
