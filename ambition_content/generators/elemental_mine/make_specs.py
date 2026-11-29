@@ -57,7 +57,7 @@ def build(rid, name, entities, *, deep=False, danger=False, extra="", zoom=None,
         extra += '\n    darkness: 35, ambient: "#121b25",' if deep else '\n    darkness: 18, ambient: "#132027",'
     theme = "eureka" if surface else ("mine_lode" if deep else "mine_cut")
     return rid, room(rid, entities, at=at, size=size, biome=theme, parallax_theme=theme,
-                     music="scaling_laws" if surface else ("vault_in_the_dark" if deep else "graphite_and_rain"),
+                     music="scaling_laws" if surface else "elemental_mine_deep_shift",
                      bg="#a9d3f0" if surface else "#1c262c", title=name, generator=OWNER,
                      zoom=zoom, extra=extra, dangerous=danger)
 
