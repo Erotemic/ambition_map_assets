@@ -768,6 +768,8 @@ def millstream():
         edge("millstream_from_lane", "up the bank path to the lane", 0, g, LANE, "lane_to_millstream"),
         # The west bank, with a dry hollow under it behind a cracked wall.
         solid("west_bank", 0, g, 420, h - g),
+        npc("faerie_neutral", "fantasy_stream_faerie", "Talk to the stream faerie", 362, g - 22,
+            brain="stand_still", w=24, h=32),
         solid("hollow_roof", 420, g, s0 - 420, 16),
         solid("hollow_floor", 420, s_bed, s0 - 420, h - s_bed),
         entity("BreakablePlatform", s0 - 16, g + 16, 16, s_bed - g - 16, id="millstream_cracked_wall",
@@ -794,6 +796,7 @@ def millstream():
         piece("hill_village_mill", 1500, 220),
         # The miller, on the bank by his door.
         npc("npc_valley_miller", "valley_miller", "Talk to the miller", 1440, g),
+        npc("centaur", "fantasy_millstream_centaur", "Talk to the woodland centaur", 1936, g, w=80, h=84),
         ledge("mill_porch", 1520, g - 48, 160),
         ledge("mill_upper_floor", 1600, g - 112, 220),
         ledge("mill_loft_window", 1720, g - 176, 120),
@@ -891,11 +894,13 @@ def village():
         # Plough's, where the board sends people about lost things.
         npc("npc_valley_trader", "valley_trader", "Talk to the trader", 1000, g),
         npc("npc_valley_innkeeper", "valley_innkeeper", "Talk to the innkeeper", 1580, g),
+        npc("minotaur_ash", "fantasy_hobford_minotaur", "Talk to the ash minotaur", 1760, g, w=48, h=88),
         # The valley's adventurers, in fantasy kit with the gate's imports: the
         # knight with her laser sword reads the board for work; the hedge
         # wizard with his calculator stands at the cottage door.
         npc("npc_valley_knight", "valley_knight", "Talk to the knight", 1960, g),
         npc("npc_valley_wizard", "valley_wizard", "Talk to the wizard", 600, g),
+        npc("gnome", "fantasy_hobford_gnome", "Talk to the gnome", 320, g, w=28, h=40),
         # On the smithy's front under the thatch, in two lines over its door.
         sign("hobford_sign_smithy", 1077, g - 100, "GATE GOODS", 100),
         sign("hobford_sign_goods", 1077, g - 82, "OIL, SALT, BATTERIES", 170),
@@ -973,6 +978,8 @@ def woods():
         solid("root_2", 992, g - 48, 80, 48),
         piece("hill_woods_root", 992, g - 48, name="root 2"),
         npc("npc_bob", "bob_woods", "Talk to Bob", BOB_X, g),
+        npc("faerie", "fantasy_woodland_faerie", "Talk to the woodland faerie", 1376, g - 22,
+            brain="stand_still", w=24, h=32),
         *stake_board("woods_sign_camp", BOB_X + 150, g, "SURVEY CAMP", "HANDS OFF THE STAFF"),
         *[ledge(f"hollow_oak_{n}", x, y, 96) for n, (x, y) in enumerate(HOLLOW)],
         # Between the oak's roots, a gap a body fits down: the salt run.
@@ -1703,6 +1710,7 @@ def mountain_ascent():
         edge("ascent_to_pass", "toward the high pass", 0, 240, MOUNTAIN_PASS, "pass_to_ascent"),
         door("ascent_to_lane", "down to the workshop trail", 2260, 640, LANE, "lane_to_mountain"),
         npc("npc_fantasy_trail_keeper", "fantasy_trail_keeper", "Talk to Mara", 1260, 448, brain="townsfolk_roam"),
+        npc("centaur_ranger", "fantasy_ridge_centaur", "Talk to the trail centaur", 1160, 448, w=80, h=84),
         object_art("fantasy_pines", 1110, 448, 146, 158),
         object_art("fantasy_strata", 1680, 528, 142, 120),
         object_art("fantasy_strata", 1912, 600, 142, 120),
@@ -1739,12 +1747,14 @@ def mountain_shelter():
     rid, g = MOUNTAIN_SHELTER, 352
     at, (w, h) = ROOMS_AT[rid]
     e = [
-        *chamber_shell(w, h),
+        *chamber_shell(w, h, west=None, east=None, roof_slot=None),
         solid("shelter_west", 0, g, 480, h - g),
         solid("shelter_pool", 480, g + 32, 320, h - g - 32),
         solid("shelter_east", 800, g, w - 800, h - g),
         door("shelter_to_pass", "back out to the pass", 64, g, MOUNTAIN_PASS, "pass_to_shelter"),
         npc("npc_fantasy_wayfarer", "fantasy_wayfarer", "Talk to Anwen", 327, g),
+        npc("faerie_trail", "fantasy_shelter_faerie", "Talk to the trail faerie", 710, g + 12,
+            brain="stand_still", w=24, h=32),
         object_art("fantasy_strata", 590, g + 32, 144, 112),
         sign("shelter_mark", 365, 235, "KEEP A LOG DRY FOR THE NEXT TRAVELER.", 360),
         torch("shelter_fire", 225, 283), torch("shelter_far_lamp", 843, 260),
@@ -1794,6 +1804,9 @@ def brackenford():
         npc("npc_fantasy_broker", "fantasy_broker", "Talk to Nell", 1718, g, brain="townsfolk_roam"),
         npc("npc_fantasy_cooper", "fantasy_cooper", "Talk to Tom", 842, g, brain="townsfolk_roam"),
         npc("npc_fantasy_knight", "fantasy_knight", "Talk to Sir Cumference", 487, g, brain="townsfolk_roam"),
+        npc("minotaur", "fantasy_brackenford_minotaur", "Talk to the minotaur", 672, g, w=48, h=88),
+        npc("gnome_tinker", "fantasy_tinker_gnome", "Talk to the tinker", 1320, g, w=28, h=42),
+        npc("gnome_forager", "fantasy_forager_gnome", "Talk to the forager", 2095, g, w=28, h=38),
         hen(rid, 1, 957, g), hen(rid, 2, 1255, g),
         *stake_board("brackenford_road_board", 2305, g, "BRACKENFORD", "BREAD AT THE INN"),
         *stake_board("brackenford_west_board", 220, g, "THE OLD WATCH", "KEEP OUT OF THE PEN"),
