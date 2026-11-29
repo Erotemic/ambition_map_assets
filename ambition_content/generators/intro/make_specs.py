@@ -1695,11 +1695,12 @@ def mountain_road(rid, flats):
     return path
 
 
-def mountain_outdoors(rid, e, title, *, dangerous=False, alpine=True):
+def mountain_outdoors(rid, e, title, *, dangerous=False, alpine=True, extra=""):
     at, size = ROOMS_AT[rid]
+    backdrop = "mountain_pass" if alpine else "hobford_gateside"
     return rid, room(rid, e, at=at, size=size, biome=COUNTRY_LOOK, music=COUNTRY_MUSIC,
                      bg="#afc7d9", title=title, generator=GENERATOR, dangerous=dangerous,
-                     extra='\n    backdrop: "hobford_gateside",' if not alpine else '\n    backdrop: "mountain_pass",')
+                     extra=f'\n    backdrop: "{backdrop}",{extra}')
 
 
 def mountain_ascent():
@@ -1758,6 +1759,7 @@ def mountain_shelter():
         object_art("fantasy_strata", 590, g + 32, 144, 112),
         sign("shelter_mark", 365, 235, "KEEP A LOG DRY FOR THE NEXT TRAVELER.", 360),
         torch("shelter_fire", 225, 283), torch("shelter_far_lamp", 843, 260),
+        entity("PickupSpawn", 376, g - 28, 24, 24, name="shelter oil", kind="health:2"),
         entity("ChestSpawn", 928, g - 58, 76, 58, name="the travelers' tin", reward="currency:6"),
         start(rid, 138, g),
     ]
@@ -1807,6 +1809,7 @@ def brackenford():
         npc("minotaur", "fantasy_brackenford_minotaur", "Talk to the minotaur", 672, g, w=48, h=88),
         npc("gnome_tinker", "fantasy_tinker_gnome", "Talk to the tinker", 1320, g, w=28, h=42),
         npc("gnome_forager", "fantasy_forager_gnome", "Talk to the forager", 2095, g, w=28, h=38),
+        entity("PickupSpawn", 2152, g - 28, 24, 24, name="oil for the pass", kind="health:2"),
         hen(rid, 1, 957, g), hen(rid, 2, 1255, g),
         *stake_board("brackenford_road_board", 2305, g, "BRACKENFORD", "BREAD AT THE INN"),
         *stake_board("brackenford_west_board", 220, g, "THE OLD WATCH", "KEEP OUT OF THE PEN"),
@@ -1823,16 +1826,21 @@ def old_watch():
         edge("old_watch_to_brackenford", "back to Brackenford", w - WALL, g, BRACKENFORD, "brackenford_to_watch"),
         solid("ruin_threshold", 608, g - 48, 80, 48),
         solid("watch_fold_wall", 688, g - 48, 48, 48),
+        ledge("watch_entry_lookout", 1328, g - 64, 112),
+        object_art("fantasy_strata", 1328, g, 112, 64),
         object_art("fantasy_grave_niche", 374, 366, 128, 112),
         object_art("fantasy_strata", 550, g, 140, 94),
         piece("hill_fell_fold_wall", 688, g - 48),
-        enemy("old_watch_bellback", "fantasy_bellback", 804, g, 66, 54),
-        enemy("old_watch_treant", "treant", 1190, g, 68, 108),
+        object_art("fantasy_grave_niche", 782, g, 128, 112),
+        enemy("old_watch_bellback", "fantasy_bellback", 220, 352, 66, 54),
+        enemy("old_watch_treant", "treant", 974, g, 68, 108),
         entity("ChestSpawn", 110, 352 - 58, 76, 58, name="the watch's toll box", reward="currency:14"),
-        sign("old_watch_bell_sign", 1120, 268, "PLEASE DO NOT RING THE GOAT.", 360),
+        *stake_board("old_watch_waymark", 1480, g, "THE OLD WATCH", "MIND THE ROOTS"),
+        *stake_board("old_watch_bell_sign", 445, 386, "BELLBACK'S PEN", "PLEASE DO NOT RING"),
         start(rid, 1450, g),
     ]
-    return mountain_outdoors(rid, e, "THE OLD WATCH", dangerous=True, alpine=False)
+    return mountain_outdoors(rid, e, "THE OLD WATCH", dangerous=True, alpine=False,
+                             extra='\n    entity_identity_fields: {"EnemySpawn": "name"},')
 
 
 # ------------------------------------------- the town under the gate stack
