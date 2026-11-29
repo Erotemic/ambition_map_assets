@@ -113,7 +113,7 @@ def builders(kit):
 
     def finish(rid, e, title):
         return rid, kit.room(rid, e, title, theme="math_haunted",
-                             bg="#20142B", music="math_town_night")
+                             bg="#20142B", music="hylbert_haunted_wing")
 
     def landing():
         rid, floor = LANDING, FLOORS[LANDING]
