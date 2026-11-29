@@ -1369,7 +1369,7 @@ def object_art(kind, x, floor, w, h):
 
 def crypt(rid, entities, title, *, west=None, east=None, roof_slot=None, lighting=UNDERGROUND_DARK):
     _, (w, h) = ROOMS_AT[rid]
-    return build(rid, chamber_shell(w, h, west, east, roof_slot) + entities, title, "vault_in_the_dark", look="barrow_vault",
+    return build(rid, chamber_shell(w, h, west, east, roof_slot) + entities, title, "hobford_barrow", look="barrow_vault",
                  bg="#181b23", dangerous=True,
                  extra=lighting + '\n    map_path: "The Barrows",')
 
@@ -1655,7 +1655,7 @@ def hall_royal_tomb():
         door(HALL_TOMB_ENTRY, "back to the hall", 48, g, HALL, HALL_DOOR),
         start(HALL_TOMB, 150, g),
     ]
-    return HALL_TOMB, room(HALL_TOMB, e, at=at, size=size, biome="barrow_vault", music="vault_in_the_dark",
+    return HALL_TOMB, room(HALL_TOMB, e, at=at, size=size, biome="barrow_vault", music="hobford_barrow",
                            bg="#181b23", title="THE BARROW KING (PRACTICE)", generator=GENERATOR,
                            extra=TOMB_LIGHT + "\n    practice: true,")
 
