@@ -985,7 +985,7 @@ def woods():
         # A ranger on the goblins' trail, short of their lookout.
         npc("npc_valley_ranger", "valley_ranger", "Talk to the ranger", 1980, g),
         enemy("woods_trunk_spider", "giant_spider", 760, g - 64, 58, 45),
-        enemy(f"{rid}_raider_1", "npc_goblin_forest_spear", 2160, g, 32, 48),
+        raider(rid, 1, 2160, g),
         edge("woods_to_meadow", "up the hill path to the gate", w - WALL, g, MEADOW, "meadow_from_woods"),
         start(rid, 120, g),
     ]
@@ -1216,7 +1216,7 @@ MOUND = (1600, 1856, 2112, 2368, MOOR_FLOOR - 96)
 BARROW_DOOR_X = 1552
 #: Goblin scavengers in pairs: (x, character).
 SCAVENGERS = [(700, "npc_goblin_scavenger"), (780, "npc_goblin_scavenger"),
-              (2560, "npc_goblin_scavenger"), (2640, "npc_lab_raider")]
+              (2560, "npc_goblin_scavenger"), (2640, "npc_goblin_forest_spear")]
 
 
 def scavenger(rid, n, x, floor, character):
