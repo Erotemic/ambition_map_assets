@@ -14,14 +14,14 @@ names the top left of its frame in its room: the numbers are the art's (its
 from __future__ import annotations
 
 from district_scenery import piece
-from district_kit import entity, ledge
+from district_kit import entity, ledge, solid
 
 #: Room -> [(kind, frame x, frame y)], furthest back first.
 SCENERY = {
     "authority_concourse": [
         ("authority_baggage_wall_west", 8, 696),
         ("authority_baggage_wall_east", 1176, 696),
-        ("authority_baggage_hall", 16, 704),
+        ("authority_baggage_hall", 360, 696),
         ("authority_baggage_lift_shaft", 1100, 598),
         ("authority_stairwell", 1720, 620),
         ("authority_catwalk", 940, 470),
@@ -36,14 +36,21 @@ SCENERY = {
     ],
     "authority_manifest_office": [
         ("authority_filing_cabinets", 1210, 32),
-        ("authority_office_counter", 200, 150),
+        ("authority_office_pigeonholes", 916, 266),
+        ("authority_serving_board", 516, 156),
+        ("authority_ticket_dispenser", 224, 482),
     ],
 }
 
 
 def scenery(rid: str) -> list[str]:
     """The `Prop` entities of room `rid`'s scenery, furthest back first."""
-    entities = [piece(kind, x, y, *rest) for kind, x, y, *rest in SCENERY.get(rid, ())]
+    entities = []
+    for kind, x, y, *rest in SCENERY.get(rid, ()):
+        entities.append(piece(kind, x, y, *rest))
+        if kind == "authority_baggage_hall":
+            # Place the machinery before the lift and staircase foreground.
+            entities.extend(baggage_equipment())
     if rid == "authority_concourse":
         # Same freight cluster, now four named cargo instances. The upper
         # small box sits wholly on the large crate and is no longer clipped
@@ -102,3 +109,134 @@ def lamp(name, x, floor, *, bannered=False):
         entity("LightSource", x - 16, frame_y + LAMP_GLASS_Y - 16, 32, 32,
                name=f"{name}_light", radius=220.0, color="#ffdeb0", intensity=0.8),
     ]
+
+
+# Office furniture anchors are frame-local, matching authority_props.py.
+# Individual chair visuals share the existing continuous row collider until
+# the game supports sitting/occupancy. Other rooms can place one chair alone.
+OFFICE_CHAIR_LEFT = 4
+OFFICE_CHAIR_WIDTH = 50
+OFFICE_CHAIR_SEAT_Y = 48
+OFFICE_CHAIR_FOOT_Y = 84
+OFFICE_COUNTER_LEFT = 4
+OFFICE_COUNTER_TOP = 124
+OFFICE_COUNTER_WIDTH = 336
+OFFICE_COUNTER_HEIGHT = 80
+OFFICE_CABINET_LEFT = 4
+OFFICE_CABINET_TOP = 4
+OFFICE_TRAY_LEFT = 4
+OFFICE_TRAY_TOP = 4
+
+
+def office_chair(name, x, floor):
+    """One chair, placed by the left edge of its seat and floor."""
+    return piece("authority_office_chair", x - OFFICE_CHAIR_LEFT,
+                 floor - OFFICE_CHAIR_FOOT_Y, name=name)
+
+
+def office_chair_row(name, x, end, seat, floor):
+    """Separate chair instances; a continuous seat line avoids seams."""
+    count, remainder = divmod(end - x, OFFICE_CHAIR_WIDTH)
+    if remainder or floor - OFFICE_CHAIR_FOOT_Y + OFFICE_CHAIR_SEAT_Y != seat:
+        raise ValueError("chair row must match the authored seat line")
+    return [office_chair(f"{name}_{i + 1}", x + i * OFFICE_CHAIR_WIDTH, floor)
+            for i in range(count)] + [ledge(name, x, seat, end - x)]
+
+
+def office_service_counter(name, x, end, top, floor):
+    """Place the desk and its original walkable counter surface."""
+    if (end - x, floor - top) != (OFFICE_COUNTER_WIDTH, OFFICE_COUNTER_HEIGHT):
+        raise ValueError("counter geometry does not match its walk line")
+    return [piece("authority_office_counter", x - OFFICE_COUNTER_LEFT,
+                  top - OFFICE_COUNTER_TOP),
+            ledge(name, x, top, OFFICE_COUNTER_WIDTH)]
+
+
+def office_stamp(name, x, top):
+    """The stamp's base rests on its counter, not the room floor."""
+    return piece("authority_office_stamp", x - 38, top - 80, name=name)
+
+
+OFFICE_CABINET_SIZES = {
+    "low": ("authority_filing_cabinet_low", 160, 128),
+    "tall": ("authority_filing_cabinet_tall", 184, 256),
+}
+
+
+def office_cabinet(name, x, end, top, floor, *, size):
+    kind, width, height = OFFICE_CABINET_SIZES[size]
+    if (end - x, floor - top) != (width, height):
+        raise ValueError("cabinet geometry does not match its collider")
+    return [piece(kind, x - OFFICE_CABINET_LEFT, top - OFFICE_CABINET_TOP,
+                  name=f"{name}_art"), solid(name, x, top, width, height)]
+
+
+def office_file_tray(name, x, end, top):
+    if end - x != 80:
+        raise ValueError("file tray geometry does not match its walk line")
+    return [piece("authority_file_tray", x - OFFICE_TRAY_LEFT, top - OFFICE_TRAY_TOP,
+                  name=f"{name}_art"), ledge(name, x, top, 80)]
+
+# Baggage equipment uses the same frame-local contact anchors as the art.
+BAGGAGE_CASES = {"valise": (50, 32), "roller": (40, 40), "trunk": (56, 30),
+                 "canvas_case": (44, 36), "tech_case": (60, 28)}
+BAGGAGE_CART_LEFT = 4
+BAGGAGE_CART_FOOT = 78
+BAGGAGE_CART_LOAD = 30
+BAGGAGE_CONVEYOR_LEFT = 4
+BAGGAGE_CONVEYOR_TOP = 4
+BAGGAGE_LAMP_X = 24
+BAGGAGE_LAMP_MOUNT = 4
+BAGGAGE_LAMP_GLASS = 16
+
+
+def luggage(name, x, bottom, *, style):
+    """Place a reusable case by its left edge and the surface it rests on."""
+    _, height = BAGGAGE_CASES[style]
+    return piece(f"authority_luggage_{style}", x - 4, bottom - 10 - height, name=name)
+
+
+def baggage_cart(name, x, floor, *, loads=()):
+    """Empty cart plus independently placed luggage, ordered behind its rim."""
+    y = floor - BAGGAGE_CART_FOOT
+    result = [luggage(f"{name}_load_{i+1}", x + dx, y + BAGGAGE_CART_LOAD, style=style)
+              for i, (dx, style) in enumerate(loads)]
+    return result + [piece("authority_baggage_cart", x - BAGGAGE_CART_LEFT, y, name=name)]
+
+
+def baggage_ceiling_lamp(name, x, ceiling):
+    """The lamp and its actual warm light follow the mounting point."""
+    y = ceiling - BAGGAGE_LAMP_MOUNT
+    return [piece("authority_baggage_ceiling_lamp", x - BAGGAGE_LAMP_X, y, name=name),
+            entity("LightSource", x - 12, y + BAGGAGE_LAMP_GLASS - 12, 24, 24,
+                   name=f"{name}_light", radius=155.0, color="#ffdeb0", intensity=0.65)]
+
+
+def baggage_equipment():
+    """Lost Baggage equipment, from the back wall to the foreground.
+
+    Preserve the previous hall layout and conveyor's y=984 walk line.
+    No luggage collision, moving belt, or claw AI is introduced here.
+    """
+    ceiling, floor, belt = 704, 1024, 984
+    out = []
+    for i, x in enumerate((200,560,1045,1330,1600)):
+        out += baggage_ceiling_lamp(f"baggage_lamp_{i+1}", x, ceiling)
+    out += [piece("authority_baggage_conveyor", 300 - BAGGAGE_CONVEYOR_LEFT,
+                  belt - BAGGAGE_CONVEYOR_TOP, name="baggage_conveyor_art"),
+            piece("authority_baggage_claw", 596, 700, name="baggage_loading_claw")]
+    for i, (x,style) in enumerate(((420,"valise"),(560,"roller"),(700,"trunk"),
+                                   (980,"canvas_case"),(1060,"tech_case"))):
+        # Last case ends at the belt's actual end rather than overhanging
+        # into the moving lift's path.
+        out.append(luggage(f"baggage_belt_case_{i+1}", x, belt, style=style))
+    out.append(piece("authority_baggage_nest", 840 - 40, belt - 48, name="baggage_primeval_nest"))
+    out += baggage_cart("baggage_cart_west", 40, floor, loads=((9,"roller"),(55,"canvas_case")))
+    out += baggage_cart("baggage_cart_east", 160, floor, loads=((6,"valise"),(60,"roller")))
+    out += [piece("authority_baggage_shelf", 1296, 760, name="lost_baggage_shelves"),
+            luggage("lost_baggage_case_a", 1330, 904, style="valise"),
+            luggage("lost_baggage_case_b", 1390, 904, style="roller"),
+            freight("lost_baggage_crate", 1450, 904, size="small"),
+            piece("authority_baggage_counter", 1282, 946, name="lost_baggage_counter"),
+            piece("authority_baggage_bell", 1340 - 17, 950 - 20, name="lost_baggage_bell")]
+    return out
