@@ -1,6 +1,7 @@
-"""The scenery of the Central Hub's rooms: `Prop` entities (art, no
-collision) that `make_specs.py` lists before each room's other entities, so
-they draw behind.
+"""The scenery of the Central Hub's rooms. `scenery()` lists the large
+background structures before the room's other entities. Independent street
+furniture is placed using `bench()` and `lamp()`, along with its associated
+collision or emitter.
 
 The art is the sprite tools' `targets/props/authority_props.py`, drawn in
 each room's own coordinates over the walk lines `make_specs.py` places (the
@@ -12,6 +13,7 @@ names the top left of its frame in its room: the numbers are the art's (its
 from __future__ import annotations
 
 from district_scenery import piece
+from district_kit import entity, ledge
 
 #: Room -> [(kind, frame x, frame y)], furthest back first.
 SCENERY = {
@@ -41,3 +43,37 @@ SCENERY = {
 def scenery(rid: str) -> list[str]:
     """The `Prop` entities of room `rid`'s scenery, furthest back first."""
     return [piece(kind, x, y, *rest) for kind, x, y, *rest in SCENERY.get(rid, ())]
+
+
+# Frame-local placement anchors of the reusable sprite targets, not their
+# cropped alpha bounding boxes. Match authority_props.py. Each placed object
+# owns its companion gameplay/presentation entity through one authoring call.
+BENCH_LEFT = 4
+BENCH_WIDTH = 100
+BENCH_SEAT_Y = 40
+BENCH_FOOT_Y = 76
+LAMP_X = 20
+LAMP_FOOT_Y = 256
+LAMP_GLASS_Y = 38
+
+
+def bench(name, x, floor):
+    """Place one bench by the left end of its seat and the floor beneath it."""
+    frame_x, frame_y = x - BENCH_LEFT, floor - BENCH_FOOT_Y
+    return [
+        piece("authority_bench", frame_x, frame_y, name=f"{name}_art"),
+        # Keep the existing one-way step up to the garden. A future seating
+        # affordance should use this same seat line, not the image AABB.
+        ledge(name, x, frame_y + BENCH_SEAT_Y, BENCH_WIDTH),
+    ]
+
+
+def lamp(name, x, floor, *, bannered=False):
+    """Place a lamp by its pole foot; the emitter follows its glass panes."""
+    frame_x, frame_y = x - LAMP_X, floor - LAMP_FOOT_Y
+    kind = "authority_banner_lamp_post" if bannered else "authority_lamp_post"
+    return [
+        piece(kind, frame_x, frame_y, name=name),
+        entity("LightSource", x - 16, frame_y + LAMP_GLASS_Y - 16, 32, 32,
+               name=f"{name}_light", radius=220.0, color="#ffdeb0", intensity=0.8),
+    ]

@@ -52,7 +52,7 @@ from district_kit import WALL, WORLDS, door, edge, ensure_world, entity, ledge, 
 
 import gates  # noqa: E402
 from blurbs import BLURB  # noqa: E402
-from props import scenery  # noqa: E402
+from props import bench, lamp, scenery  # noqa: E402
 
 WORLD = WORLDS / "authority.ldtk"
 GENERATOR = "game/ambition_map_assets/ambition_content/generators/authority/make_specs.py"
@@ -88,7 +88,8 @@ BALCONY = (16, 520, 448)
 PLAZA_STEPS = ((520, 600, 512), (600, 680, 576))
 CLOCK_WALK = (512, 1056, 448)
 PLANTER = (1040, 1360, 576)
-BENCHES = ((940, 1040, 604), (1360, 1460, 604))
+BENCHES = (940, 1360)  # left seat edges; bench() owns height and width
+PLAZA_LAMPS = (840, 1580)  # pole centres; lamp() owns the emitter offset
 BOUGH = (1120, 1280, 448)
 GARDEN_PERCH = (1280, 1392, 512)
 OFFICE_DOOR_X = 2206
@@ -189,7 +190,8 @@ def plaza():
         sign("plaza_sign_authority", 268, 100, "THE GATE AUTHORITY", 320),
         # The blossom tree: its planter, the benches, and a step to the bough.
         solid("planter", p0, ptop, p1 - p0, FLOOR - ptop),
-        *[ledge(f"bench_{n}", x0, top, x1 - x0) for n, (x0, x1, top) in enumerate(BENCHES)],
+        *[e for n, x in enumerate(BENCHES) for e in bench(f"bench_{n}", x, FLOOR)],
+        *[e for n, x in enumerate(PLAZA_LAMPS) for e in lamp(f"plaza_lamp_{n}", x, FLOOR, bannered=True)],
         ledge("garden_perch", g0, perch_top, g1 - g0),
         ledge("blossom_bough", o0, bough, o1 - o0),
         chest("a pressed blossom", "currency:30", 1162, bough),
