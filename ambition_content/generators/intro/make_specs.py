@@ -545,7 +545,7 @@ def lane():
         entity("LockWall", 128, hi - 208, 32, 96, id="fantasy_high_trail_gate", name="the washed-out mountain stair",
                gated_by="fantasy_high_trail_open", look="temple_gate_iron"),
         door("lane_to_mountain", "the trail above the workshop", 48, hi - 112, MOUNTAIN_ASCENT, "ascent_to_lane"),
-        sign("lane_high_trail_sign", 330, hi - 155, "HIGH PASS / STAIR CLOSED", 250),
+        sign("lane_high_trail_sign", 330, hi - 155, "HIGH PASS / CHECK WITH SURVEY", 250),
         entity("LockWall", SURVEY_LINE_X, hi - 24, 16, 24, id=SURVEY_LINE, name="the survey line",
                gated_by="bob_field_survey_received"),
         *stake_board("lane_sign_line", SURVEY_LINE_X - 110, hi, "SURVEY LINE", "DON'T STEP ON IT"),
@@ -984,7 +984,8 @@ def woods():
         hen(rid, 1, 1880, g, dialogue="hobford_lost_hen"),
         # A ranger on the goblins' trail, short of their lookout.
         npc("npc_valley_ranger", "valley_ranger", "Talk to the ranger", 1980, g),
-        raider(rid, 1, 2160, g),
+        enemy("woods_trunk_spider", "giant_spider", 760, g - 64, 58, 45),
+        enemy(f"{rid}_raider_1", "npc_goblin_forest_spear", 2160, g, 32, 48),
         edge("woods_to_meadow", "up the hill path to the gate", w - WALL, g, MEADOW, "meadow_from_woods"),
         start(rid, 120, g),
     ]
@@ -1081,6 +1082,8 @@ def salt_run():
         water(f"{rid}_race", x0, race_top - depth, x1 - x0, depth),
         slug(rid, 1, 1000, race_top),
         slug(rid, 2, 1300, race_top),
+        enemy("salt_run_rat", "giant_rat", 1820, 352, 40, 32),
+        enemy("salt_run_plague_rat", "plague_rat", 3950, 400, 60, 50),
         # Under the inn, the smugglers' tally on the wall.
         sign("salt_run_sign_tally", 2100, 352 - 150, "IN CHALK: 112 SACKS. 0 TOLLS.", 360),
         *[part for n, (x, y) in enumerate(LAMPS) for part in lamp(n, x, y)],
@@ -1283,8 +1286,8 @@ COUNTERWEIGHT = "barrow_counterweight"
 SLUICE = "barrow_sluice"
 
 
-def burial_enemy(name, character, x, floor, w, h):
-    return entity("EnemySpawn", x - w // 2, floor - h, w, h, name=name,
+def enemy(name, character, x, feet_y, w, h):
+    return entity("EnemySpawn", x - w // 2, feet_y - h, w, h, name=name,
                   character_id=character, respawn="OnRoomReenter")
 
 
@@ -1397,7 +1400,7 @@ def barrow():
         sign("barrow_sign_door", 380, 128, "THE CROWN RESTS BELOW. THE HOUSEHOLDS REST HERE.", 580),
         object_art("barrow_arch", 84, BARROW_STEPS[0][2], 156, 192),
         object_art("fantasy_grave_niche", 615, 400, 128, 112),
-        burial_enemy("barrow_stair_shambler", "barrow_shambler", 855, 400, 30, 54),
+        enemy("barrow_stair_shambler", "barrow_shambler", 855, 400, 30, 54),
         solid("pit_bottom", b0, bb, b1 - b0, h - bb),
         ledge("pit_slab", BARROW_SLAB[0], BARROW_SLAB[2], BARROW_SLAB[1] - BARROW_SLAB[0]),
         solid("grave_floor", g0, gy, BARROW_SHAFT[0] - g0, h - gy),
@@ -1406,7 +1409,7 @@ def barrow():
         object_art("fantasy_grave_niche", 1280, gy, 128, 112),
         object_art("fantasy_grave_niche", 1590, gy, 128, 112),
         solid("fallen_arch", 1432, gy - 144, 176, 72),
-        burial_enemy("barrow_arch_crawler", "barrow_crawler", 1490, gy, 58, 30),
+        enemy("barrow_arch_crawler", "barrow_crawler", 1490, gy, 58, 30),
         edge("barrow_to_votive", "through the votive passage", w - WALL, gy, VOTIVE, "votive_to_barrow"),
         shaft_exit("barrow_to_tally", "down to the tally vault", BARROW_SHAFT, h - WALL, TALLY_VAULT, "tally_to_barrow"),
         sign("barrow_tally_marker", 1880, gy - 120, "TALLY VAULT BELOW", 224),
@@ -1455,8 +1458,8 @@ def votive_crypt():
         edge("votive_to_barrow", "through to the family graves", 0, g, BARROW, "barrow_to_votive"),
         object_art("fantasy_grave_niche", 460, g + 48, 128, 112),
         object_art("fantasy_grave_niche", 670, g + 48, 128, 112),
-        burial_enemy("votive_lamp_enemy", "barrow_table_lamp", 360, g, 28, 48),
-        burial_enemy("votive_shambler", "barrow_shambler", 722, g + 48, 30, 54),
+        enemy("votive_lamp_enemy", "barrow_table_lamp", 360, g, 28, 48),
+        enemy("votive_shambler", "barrow_shambler", 722, g + 48, 30, 54),
         ledge("offering_step", 580, g, 160),
         ledge("warden_shelf", 752, g - 64, 176),
         object_art("barrow_arch", 762, g - 64, 152, 160),
@@ -1487,10 +1490,10 @@ def watch_crypt():
         ledge("watch_step", 574, g - 48, 96),
         ledge("watch_corbels", 680, g - 104, 108),
         entity("ChestSpawn", 822, g - 218, 76, 58, name="the watch's lamp fund", reward="currency:10"),
-        burial_enemy("watch_dryer", "barrow_hair_dryer", 490, g, 48, 62),
-        burial_enemy("watch_crawler", "barrow_crawler", 832, g, 58, 30),
-        burial_enemy("watch_ceramic_lamp", "barrow_ceramic_lamp", 1065, g, 28, 48),
-        burial_enemy("watch_guard", "barrow_wight", 1198, g, 36, 64),
+        enemy("watch_dryer", "barrow_hair_dryer", 490, g, 48, 62),
+        enemy("watch_crawler", "barrow_crawler", 832, g, 58, 30),
+        enemy("watch_ceramic_lamp", "barrow_ceramic_lamp", 1065, g, 28, 48),
+        enemy("watch_guard", "barrow_wight", 1198, g, 36, 64),
         edge("watch_to_tally", "through the broken service passage", WATCH_W - WALL, g, TALLY_VAULT, "tally_to_watch"),
         sign("watch_inscription", 470, 236, "THE WATCH KEEPS THE WEST DOOR.", 380),
         torch("watch_entrance_lamp", 316, 324), torch("watch_alcove_lamp", 1110, 324),
@@ -1519,10 +1522,10 @@ def tally_vault():
         object_art("fantasy_junk_heap", 770, g - 48, 160, 100),
         object_art("barrow_salvage_stack", 1192, g, 184, 156),
         object_art("fantasy_junk_heap", 1488, g, 170, 106),
-        burial_enemy("tally_microwave", "barrow_microwave", 850, g - 48, 48, 48),
-        burial_enemy("tally_wight", "barrow_wight", 1024, g, 36, 64),
-        burial_enemy("tally_toaster", "barrow_toaster", 1408, g, 42, 38),
-        burial_enemy("tally_blender", "barrow_blender", 1584, g, 32, 60),
+        enemy("tally_microwave", "barrow_microwave", 850, g - 48, 48, 48),
+        enemy("tally_wight", "barrow_wight", 1024, g, 36, 64),
+        enemy("tally_toaster", "barrow_toaster", 1408, g, 42, 38),
+        enemy("tally_blender", "barrow_blender", 1584, g, 32, 60),
         *barrow_gate("barrow_bronze_seal", 1144, g, f"inventory.holds {WARD_KEY}",
                      "barrow_bronze_seal", "requires the bronze ward key"),
         *barrow_gate("barrow_crown_seal", 1712, g, f"inventory.holds {CROWN_KEY}",
@@ -1567,10 +1570,10 @@ def wheelworks():
         *barrow_gate("wheel_weight_bolt", 1232, g, off, "barrow_latch_weight", "the counterweight bolt"),
         *barrow_gate("wheel_sluice_bolt", 1392, g, f"world.switch_on {SLUICE}",
                      "barrow_latch_water", "the sluice grille"),
-        burial_enemy("wheelworks_washer", "barrow_washing_machine", 1740, g, 50, 76),
-        burial_enemy("wheelworks_shambler", "barrow_shambler", 745, g, 30, 54),
-        burial_enemy("wheelworks_sewing_machine", "barrow_sewing_machine", 1160, g, 56, 72),
-        burial_enemy("wheelworks_vacuum", "barrow_vacuum", 1550, g, 32, 64),
+        enemy("wheelworks_washer", "barrow_washing_machine", 1740, g, 50, 76),
+        enemy("wheelworks_shambler", "barrow_shambler", 745, g, 30, 54),
+        enemy("wheelworks_sewing_machine", "barrow_sewing_machine", 1160, g, 56, 72),
+        enemy("wheelworks_vacuum", "barrow_vacuum", 1550, g, 32, 64),
         edge("wheelworks_to_reliquary", "into the reliquary", WHEEL_W - WALL, g, RELIQUARY, "reliquary_to_wheelworks"),
         torch("wheel_west_torch", 276, 388, 236), torch("wheel_upper_torch", 576, 278, 150),
         torch("wheel_east_torch", 941, 390, 226),
@@ -1590,7 +1593,7 @@ def reliquary():
         ledge("reliquary_shelf", 576, g - 48, 204),
         object_art("fantasy_grave_niche", 610, g - 48, 134, 120),
         object_art("barrow_sarcophagus", 847, g, 174, 105),
-        burial_enemy("reliquary_refrigerator", "barrow_refrigerator", 866, g, 52, 106),
+        enemy("reliquary_refrigerator", "barrow_refrigerator", 866, g, 52, 106),
         ledge("reliquary_footrest", 968, g - 32, 156),
         *barrow_gate("reliquary_screen", 1256, g, f"encounter.cleared {RELIQUARY_ENCOUNTER}",
                      "temple_gate_iron", "the watchers' grille"),
@@ -1705,9 +1708,10 @@ def mountain_ascent():
         solid("ridge_fold_wall", 344, 192, 48, 48),
         piece("hill_fell_fold_wall", 344, 192),
         *stake_board("ascent_waymark", 2130, 640, "HIGH PASS", "KEEP TO THE STONE ROAD"),
+        enemy("workshop_ridge_imp", "imp", 296, 174, 32, 32),
         start(rid, 2200, 640),
     ]
-    return mountain_outdoors(rid, e, "THE WORKSHOP RIDGE")
+    return mountain_outdoors(rid, e, "THE WORKSHOP RIDGE", dangerous=True)
 
 
 def mountain_pass():
@@ -1724,9 +1728,10 @@ def mountain_pass():
         sheep(243, 304),
         entity("CameraZone", 647, 0, 464, 320, id="high_pass_overlook", name="the divide", mode="Default",
                target_offset_y=-116, zoom=0.85),
+        enemy("high_pass_greater_imp", "greater_imp", 1360, 232, 44, 50),
         start(rid, 1940, 560),
     ]
-    return mountain_outdoors(rid, e, "THE HIGH PASS")
+    return mountain_outdoors(rid, e, "THE HIGH PASS", dangerous=True)
 
 
 def mountain_shelter():
@@ -1762,9 +1767,11 @@ def mountain_descent():
         object_art("fantasy_pines", 116, 880, 146, 158),
         piece("hill_fell_gorse", 930, 624),
         sheep(203, 880), sheep(989, 656),
+        enemy("alder_descent_gargoyle", "gargoyle", 1848, 448, 48, 72),
+        enemy("alder_descent_manticore", "manticore", 1080, 656, 78, 76),
         start(rid, 2570, 256),
     ]
-    return mountain_outdoors(rid, e, "THE ALDER DESCENT")
+    return mountain_outdoors(rid, e, "THE ALDER DESCENT", dangerous=True)
 
 
 def brackenford():
@@ -1805,7 +1812,8 @@ def old_watch():
         object_art("fantasy_grave_niche", 374, 366, 128, 112),
         object_art("fantasy_strata", 550, g, 140, 94),
         piece("hill_fell_fold_wall", 688, g - 48),
-        burial_enemy("old_watch_bellback", "fantasy_bellback", 804, g, 66, 54),
+        enemy("old_watch_bellback", "fantasy_bellback", 804, g, 66, 54),
+        enemy("old_watch_treant", "treant", 1190, g, 68, 108),
         entity("ChestSpawn", 110, 352 - 58, 76, 58, name="the watch's toll box", reward="currency:14"),
         sign("old_watch_bell_sign", 1120, 268, "PLEASE DO NOT RING THE GOAT.", 360),
         start(rid, 1450, g),

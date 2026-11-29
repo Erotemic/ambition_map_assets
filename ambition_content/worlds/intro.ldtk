@@ -11,7 +11,7 @@
 	"iid": "ambition-intro-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 108801,
+	"nextUid": 108983,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "GridVania",
@@ -18509,9 +18509,9 @@
 									"id": "V_String",
 									"params": ["lane_high_trail_sign"]
 								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "HIGH PASS / STAIR CLOSED", "__tile": null, "defUid": 3016, "realEditorValues": [{
+								{ "__identifier": "text", "__type": "String", "__value": "HIGH PASS / CHECK WITH SURVEY", "__tile": null, "defUid": 3016, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["HIGH PASS / STAIR CLOSED"]
+									"params": ["HIGH PASS / CHECK WITH SURVEY"]
 								}] },
 								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
 							]
@@ -29411,6 +29411,35 @@
 						},
 						{
 							"__identifier": "EnemySpawn",
+							"__grid": [45,25],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF6B6B",
+							"__worldX": 10459,
+							"__worldY": 3219,
+							"iid": "EnemySpawn-108900",
+							"width": 58,
+							"height": 45,
+							"defUid": 2008,
+							"px": [731,403],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "woods_trunk_spider", "__tile": null, "defUid": 3018, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["woods_trunk_spider"]
+								}] },
+								{ "__identifier": "character_id", "__type": "String", "__value": "giant_spider", "__tile": null, "defUid": 104930, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["giant_spider"]
+								}] },
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 104932, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReenter"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "EnemySpawn",
 							"__grid": [134,29],
 							"__pivot": [0,0],
 							"__tags": [],
@@ -29428,13 +29457,9 @@
 									"id": "V_String",
 									"params": ["intro_woods_raider_1"]
 								}] },
-								{ "__identifier": "brain", "__type": "String", "__value": "medium_striker", "__tile": null, "defUid": 3019, "realEditorValues": [{
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_goblin_forest_spear", "__tile": null, "defUid": 104930, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["medium_striker"]
-								}] },
-								{ "__identifier": "character_id", "__type": "String", "__value": "npc_lab_raider", "__tile": null, "defUid": 104930, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["npc_lab_raider"]
+									"params": ["npc_goblin_forest_spear"]
 								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 104932, "realEditorValues": [{
 									"id": "V_String",
@@ -34515,6 +34540,64 @@
 								{ "__identifier": "disposition", "__type": "String", "__value": "Peaceful", "__tile": null, "defUid": 104931, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Peaceful"]
+								}] },
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 104932, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReenter"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "EnemySpawn",
+							"__grid": [112,20],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF6B6B",
+							"__worldX": 7128,
+							"__worldY": 3776,
+							"iid": "EnemySpawn-108919",
+							"width": 40,
+							"height": 32,
+							"defUid": 2008,
+							"px": [1800,320],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "salt_run_rat", "__tile": null, "defUid": 3018, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["salt_run_rat"]
+								}] },
+								{ "__identifier": "character_id", "__type": "String", "__value": "giant_rat", "__tile": null, "defUid": 104930, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["giant_rat"]
+								}] },
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 104932, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReenter"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "EnemySpawn",
+							"__grid": [245,21],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF6B6B",
+							"__worldX": 9248,
+							"__worldY": 3806,
+							"iid": "EnemySpawn-108920",
+							"width": 60,
+							"height": 50,
+							"defUid": 2008,
+							"px": [3920,350],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "salt_run_plague_rat", "__tile": null, "defUid": 3018, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["salt_run_plague_rat"]
+								}] },
+								{ "__identifier": "character_id", "__type": "String", "__value": "plague_rat", "__tile": null, "defUid": 104930, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["plague_rat"]
 								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 104932, "realEditorValues": [{
 									"id": "V_String",
@@ -44901,6 +44984,10 @@
 				{ "__identifier": "backdrop", "__type": "String", "__value": "mountain_pass", "__tile": null, "defUid": 105766, "realEditorValues": [{
 					"id": "V_String",
 					"params": ["mountain_pass"]
+				}] },
+				{ "__identifier": "dangerous", "__type": "Bool", "__value": true, "__tile": null, "defUid": 105007, "realEditorValues": [{
+					"id": "V_Bool",
+					"params": [ true ]
 				}] }
 			],
 			"layerInstances": [
@@ -45557,6 +45644,35 @@
 							]
 						},
 						{
+							"__identifier": "EnemySpawn",
+							"__grid": [17,8],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF6B6B",
+							"__worldX": -2120,
+							"__worldY": 1486,
+							"iid": "EnemySpawn-108816",
+							"width": 32,
+							"height": 32,
+							"defUid": 2008,
+							"px": [280,142],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "workshop_ridge_imp", "__tile": null, "defUid": 3018, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["workshop_ridge_imp"]
+								}] },
+								{ "__identifier": "character_id", "__type": "String", "__value": "imp", "__tile": null, "defUid": 104930, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["imp"]
+								}] },
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 104932, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReenter"]
+								}] }
+							]
+						},
+						{
 							"__identifier": "PlayerStart",
 							"__grid": [136,37],
 							"__pivot": [0,0],
@@ -46109,6 +46225,10 @@
 				{ "__identifier": "backdrop", "__type": "String", "__value": "mountain_pass", "__tile": null, "defUid": 105766, "realEditorValues": [{
 					"id": "V_String",
 					"params": ["mountain_pass"]
+				}] },
+				{ "__identifier": "dangerous", "__type": "Bool", "__value": true, "__tile": null, "defUid": 105007, "realEditorValues": [{
+					"id": "V_Bool",
+					"params": [ true ]
 				}] }
 			],
 			"layerInstances": [
@@ -46665,6 +46785,35 @@
 								{ "__identifier": "dialogue_id", "__type": "String", "__value": "hobford_sheep", "__tile": null, "defUid": 3014, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["hobford_sheep"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "EnemySpawn",
+							"__grid": [83,11],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF6B6B",
+							"__worldX": -3110,
+							"__worldY": 1206,
+							"iid": "EnemySpawn-108836",
+							"width": 44,
+							"height": 50,
+							"defUid": 2008,
+							"px": [1338,182],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "high_pass_greater_imp", "__tile": null, "defUid": 3018, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["high_pass_greater_imp"]
+								}] },
+								{ "__identifier": "character_id", "__type": "String", "__value": "greater_imp", "__tile": null, "defUid": 104930, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["greater_imp"]
+								}] },
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 104932, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReenter"]
 								}] }
 							]
 						},
@@ -47733,6 +47882,10 @@
 				{ "__identifier": "backdrop", "__type": "String", "__value": "mountain_pass", "__tile": null, "defUid": 105766, "realEditorValues": [{
 					"id": "V_String",
 					"params": ["mountain_pass"]
+				}] },
+				{ "__identifier": "dangerous", "__type": "Bool", "__value": true, "__tile": null, "defUid": 105007, "realEditorValues": [{
+					"id": "V_Bool",
+					"params": [ true ]
 				}] }
 			],
 			"layerInstances": [
@@ -48487,6 +48640,64 @@
 								{ "__identifier": "dialogue_id", "__type": "String", "__value": "hobford_sheep", "__tile": null, "defUid": 3014, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["hobford_sheep"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "EnemySpawn",
+							"__grid": [114,23],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF6B6B",
+							"__worldX": -5312,
+							"__worldY": 1448,
+							"iid": "EnemySpawn-108957",
+							"width": 48,
+							"height": 72,
+							"defUid": 2008,
+							"px": [1824,376],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "alder_descent_gargoyle", "__tile": null, "defUid": 3018, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["alder_descent_gargoyle"]
+								}] },
+								{ "__identifier": "character_id", "__type": "String", "__value": "gargoyle", "__tile": null, "defUid": 104930, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["gargoyle"]
+								}] },
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 104932, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReenter"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "EnemySpawn",
+							"__grid": [65,36],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF6B6B",
+							"__worldX": -6095,
+							"__worldY": 1652,
+							"iid": "EnemySpawn-108859",
+							"width": 78,
+							"height": 76,
+							"defUid": 2008,
+							"px": [1041,580],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "alder_descent_manticore", "__tile": null, "defUid": 3018, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["alder_descent_manticore"]
+								}] },
+								{ "__identifier": "character_id", "__type": "String", "__value": "manticore", "__tile": null, "defUid": 104930, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["manticore"]
+								}] },
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 104932, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReenter"]
 								}] }
 							]
 						},
@@ -50847,6 +51058,35 @@
 								{ "__identifier": "character_id", "__type": "String", "__value": "fantasy_bellback", "__tile": null, "defUid": 104930, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["fantasy_bellback"]
+								}] },
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 104932, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReenter"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "EnemySpawn",
+							"__grid": [72,19],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF6B6B",
+							"__worldX": -10268,
+							"__worldY": 1844,
+							"iid": "EnemySpawn-108974",
+							"width": 68,
+							"height": 108,
+							"defUid": 2008,
+							"px": [1156,308],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "old_watch_treant", "__tile": null, "defUid": 3018, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["old_watch_treant"]
+								}] },
+								{ "__identifier": "character_id", "__type": "String", "__value": "treant", "__tile": null, "defUid": 104930, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["treant"]
 								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 104932, "realEditorValues": [{
 									"id": "V_String",
