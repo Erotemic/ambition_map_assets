@@ -11,7 +11,7 @@
 	"iid": "ambition-authority-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 1808686,
+	"nextUid": 1808757,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -7488,6 +7488,194 @@
 					"tilesetUid": null
 				}
 			]
+		},
+		{
+			"identifier": "LightSource",
+			"uid": 1808690,
+			"tags": [],
+			"exportToToc": false,
+			"allowOutOfBounds": true,
+			"doc": "A lamp: what a dark room's light map draws (DR2). radius 0 = the box's larger side; color #rrggbb, empty = a warm lamp; intensity 0..1.",
+			"tileOpacity": 1.0,
+			"lineOpacity": 1.0,
+			"fillOpacity": 0.08,
+			"hollow": false,
+			"color": "#FFD27A",
+			"renderMode": "Rectangle",
+			"showName": true,
+			"tilesetId": null,
+			"tileRenderMode": "FitInside",
+			"tileRect": null,
+			"uiTileRect": null,
+			"nineSliceBorders": [],
+			"maxCount": 0,
+			"limitScope": "PerLevel",
+			"limitBehavior": "MoveLastOne",
+			"pivotX": 0,
+			"pivotY": 0,
+			"tileId": null,
+			"width": 32,
+			"height": 32,
+			"resizableX": true,
+			"resizableY": true,
+			"minWidth": null,
+			"maxWidth": null,
+			"minHeight": null,
+			"maxHeight": null,
+			"keepAspectRatio": false,
+			"fieldDefs": [
+				{
+					"identifier": "radius",
+					"doc": null,
+					"__type": "Float",
+					"uid": 1808686,
+					"type": "F_Float",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": { "id": "V_Float", "params": [0.0] },
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
+				},
+				{
+					"identifier": "color",
+					"doc": null,
+					"__type": "String",
+					"uid": 1808687,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": {
+						"id": "V_String",
+						"params": [""]
+					},
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
+				},
+				{
+					"identifier": "intensity",
+					"doc": null,
+					"__type": "Float",
+					"uid": 1808688,
+					"type": "F_Float",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": { "id": "V_Float", "params": [1.0] },
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
+				},
+				{
+					"identifier": "name",
+					"doc": null,
+					"__type": "String",
+					"uid": 1808689,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
+				}
+			]
 		}
 	], "tilesets": [
 		{
@@ -8974,18 +9162,18 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [2,44],
+							"__grid": [22,44],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 40,
-							"__worldY": 704,
+							"__worldX": 363,
+							"__worldY": 708,
 							"iid": "Prop-1808493",
-							"width": 1580,
-							"height": 320,
+							"width": 754,
+							"height": 316,
 							"defUid": 4351,
-							"px": [40,704],
+							"px": [363,708],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "authority_baggage_hall", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -8999,18 +9187,803 @@
 						},
 						{
 							"__identifier": "Prop",
+							"__grid": [11,44],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 180,
+							"__worldY": 704,
+							"iid": "Prop-1808692",
+							"width": 40,
+							"height": 16,
+							"defUid": 4351,
+							"px": [180,704],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "baggage_lamp_1", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["baggage_lamp_1"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_baggage_ceiling_lamp", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_baggage_ceiling_lamp"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "LightSource",
+							"__grid": [11,44],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFD27A",
+							"__worldX": 188,
+							"__worldY": 704,
+							"iid": "LightSource-1808693",
+							"width": 24,
+							"height": 24,
+							"defUid": 1808690,
+							"px": [188,704],
+							"fieldInstances": [
+								{ "__identifier": "radius", "__type": "Float", "__value": 155.0, "__tile": null, "defUid": 1808686, "realEditorValues": [{ "id": "V_Float", "params": [155.0] }] },
+								{ "__identifier": "color", "__type": "String", "__value": "#ffdeb0", "__tile": null, "defUid": 1808687, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["#ffdeb0"]
+								}] },
+								{ "__identifier": "intensity", "__type": "Float", "__value": 0.65, "__tile": null, "defUid": 1808688, "realEditorValues": [{ "id": "V_Float", "params": [0.65] }] },
+								{ "__identifier": "name", "__type": "String", "__value": "baggage_lamp_1_light", "__tile": null, "defUid": 1808689, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["baggage_lamp_1_light"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [33,44],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 540,
+							"__worldY": 704,
+							"iid": "Prop-1808694",
+							"width": 40,
+							"height": 16,
+							"defUid": 4351,
+							"px": [540,704],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "baggage_lamp_2", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["baggage_lamp_2"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_baggage_ceiling_lamp", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_baggage_ceiling_lamp"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "LightSource",
+							"__grid": [34,44],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFD27A",
+							"__worldX": 548,
+							"__worldY": 704,
+							"iid": "LightSource-1808695",
+							"width": 24,
+							"height": 24,
+							"defUid": 1808690,
+							"px": [548,704],
+							"fieldInstances": [
+								{ "__identifier": "radius", "__type": "Float", "__value": 155.0, "__tile": null, "defUid": 1808686, "realEditorValues": [{ "id": "V_Float", "params": [155.0] }] },
+								{ "__identifier": "color", "__type": "String", "__value": "#ffdeb0", "__tile": null, "defUid": 1808687, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["#ffdeb0"]
+								}] },
+								{ "__identifier": "intensity", "__type": "Float", "__value": 0.65, "__tile": null, "defUid": 1808688, "realEditorValues": [{ "id": "V_Float", "params": [0.65] }] },
+								{ "__identifier": "name", "__type": "String", "__value": "baggage_lamp_2_light", "__tile": null, "defUid": 1808689, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["baggage_lamp_2_light"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [64,44],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1025,
+							"__worldY": 704,
+							"iid": "Prop-1808696",
+							"width": 40,
+							"height": 16,
+							"defUid": 4351,
+							"px": [1025,704],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "baggage_lamp_3", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["baggage_lamp_3"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_baggage_ceiling_lamp", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_baggage_ceiling_lamp"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "LightSource",
+							"__grid": [64,44],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFD27A",
+							"__worldX": 1033,
+							"__worldY": 704,
+							"iid": "LightSource-1808697",
+							"width": 24,
+							"height": 24,
+							"defUid": 1808690,
+							"px": [1033,704],
+							"fieldInstances": [
+								{ "__identifier": "radius", "__type": "Float", "__value": 155.0, "__tile": null, "defUid": 1808686, "realEditorValues": [{ "id": "V_Float", "params": [155.0] }] },
+								{ "__identifier": "color", "__type": "String", "__value": "#ffdeb0", "__tile": null, "defUid": 1808687, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["#ffdeb0"]
+								}] },
+								{ "__identifier": "intensity", "__type": "Float", "__value": 0.65, "__tile": null, "defUid": 1808688, "realEditorValues": [{ "id": "V_Float", "params": [0.65] }] },
+								{ "__identifier": "name", "__type": "String", "__value": "baggage_lamp_3_light", "__tile": null, "defUid": 1808689, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["baggage_lamp_3_light"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [81,44],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1310,
+							"__worldY": 704,
+							"iid": "Prop-1808698",
+							"width": 40,
+							"height": 16,
+							"defUid": 4351,
+							"px": [1310,704],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "baggage_lamp_4", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["baggage_lamp_4"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_baggage_ceiling_lamp", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_baggage_ceiling_lamp"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "LightSource",
+							"__grid": [82,44],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFD27A",
+							"__worldX": 1318,
+							"__worldY": 704,
+							"iid": "LightSource-1808699",
+							"width": 24,
+							"height": 24,
+							"defUid": 1808690,
+							"px": [1318,704],
+							"fieldInstances": [
+								{ "__identifier": "radius", "__type": "Float", "__value": 155.0, "__tile": null, "defUid": 1808686, "realEditorValues": [{ "id": "V_Float", "params": [155.0] }] },
+								{ "__identifier": "color", "__type": "String", "__value": "#ffdeb0", "__tile": null, "defUid": 1808687, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["#ffdeb0"]
+								}] },
+								{ "__identifier": "intensity", "__type": "Float", "__value": 0.65, "__tile": null, "defUid": 1808688, "realEditorValues": [{ "id": "V_Float", "params": [0.65] }] },
+								{ "__identifier": "name", "__type": "String", "__value": "baggage_lamp_4_light", "__tile": null, "defUid": 1808689, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["baggage_lamp_4_light"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [98,44],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1580,
+							"__worldY": 704,
+							"iid": "Prop-1808700",
+							"width": 40,
+							"height": 16,
+							"defUid": 4351,
+							"px": [1580,704],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "baggage_lamp_5", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["baggage_lamp_5"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_baggage_ceiling_lamp", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_baggage_ceiling_lamp"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "LightSource",
+							"__grid": [99,44],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFD27A",
+							"__worldX": 1588,
+							"__worldY": 704,
+							"iid": "LightSource-1808701",
+							"width": 24,
+							"height": 24,
+							"defUid": 1808690,
+							"px": [1588,704],
+							"fieldInstances": [
+								{ "__identifier": "radius", "__type": "Float", "__value": 155.0, "__tile": null, "defUid": 1808686, "realEditorValues": [{ "id": "V_Float", "params": [155.0] }] },
+								{ "__identifier": "color", "__type": "String", "__value": "#ffdeb0", "__tile": null, "defUid": 1808687, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["#ffdeb0"]
+								}] },
+								{ "__identifier": "intensity", "__type": "Float", "__value": 0.65, "__tile": null, "defUid": 1808688, "realEditorValues": [{ "id": "V_Float", "params": [0.65] }] },
+								{ "__identifier": "name", "__type": "String", "__value": "baggage_lamp_5_light", "__tile": null, "defUid": 1808689, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["baggage_lamp_5_light"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [18,61],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 300,
+							"__worldY": 984,
+							"iid": "Prop-1808702",
+							"width": 820,
+							"height": 40,
+							"defUid": 4351,
+							"px": [300,984],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "baggage_conveyor_art", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["baggage_conveyor_art"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_baggage_conveyor", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_baggage_conveyor"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [37,44],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 600,
+							"__worldY": 704,
+							"iid": "Prop-1808703",
+							"width": 400,
+							"height": 183,
+							"defUid": 4351,
+							"px": [600,704],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "baggage_loading_claw", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["baggage_loading_claw"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_baggage_claw", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_baggage_claw"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [19,56],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 314,
+							"__worldY": 911,
+							"iid": "Prop-1808704",
+							"width": 98,
+							"height": 72,
+							"defUid": 4351,
+							"px": [314,911],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "baggage_gobel5", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["baggage_gobel5"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "math_luggage_gobel5_open", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["math_luggage_gobel5_open"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [26,59],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 420,
+							"__worldY": 946,
+							"iid": "Prop-1808705",
+							"width": 52,
+							"height": 39,
+							"defUid": 4351,
+							"px": [420,946],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "baggage_belt_case_1", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["baggage_belt_case_1"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_luggage_valise", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_luggage_valise"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [32,56],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 526,
+							"__worldY": 900,
+							"iid": "Prop-1808706",
+							"width": 114,
+							"height": 83,
+							"defUid": 4351,
+							"px": [526,900],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "baggage_belt_case_2", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["baggage_belt_case_2"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "math_luggage_gobel10_open", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["math_luggage_gobel10_open"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [41,55],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 666,
+							"__worldY": 895,
+							"iid": "Prop-1808707",
+							"width": 120,
+							"height": 89,
+							"defUid": 4351,
+							"px": [666,895],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "baggage_belt_case_3", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["baggage_belt_case_3"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "math_luggage_bidwell17_open", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["math_luggage_bidwell17_open"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [58,55],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 928,
+							"__worldY": 895,
+							"iid": "Prop-1808708",
+							"width": 120,
+							"height": 89,
+							"defUid": 4351,
+							"px": [928,895],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "baggage_belt_case_4", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["baggage_belt_case_4"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "math_luggage_trump11_open", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["math_luggage_trump11_open"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [66,59],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1060,
+							"__worldY": 950,
+							"iid": "Prop-1808709",
+							"width": 62,
+							"height": 35,
+							"defUid": 4351,
+							"px": [1060,950],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "baggage_belt_case_5", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["baggage_belt_case_5"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_luggage_tech_case", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_luggage_tech_case"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [50,58],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 802,
+							"__worldY": 940,
+							"iid": "Prop-1808710",
+							"width": 75,
+							"height": 44,
+							"defUid": 4351,
+							"px": [802,940],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "baggage_primeval_nest", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["baggage_primeval_nest"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_baggage_nest", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_baggage_nest"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [3,58],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 48,
+							"__worldY": 930,
+							"iid": "Prop-1808711",
+							"width": 42,
+							"height": 47,
+							"defUid": 4351,
+							"px": [48,930],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "baggage_cart_west_load_1", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["baggage_cart_west_load_1"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_luggage_roller", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_luggage_roller"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [5,58],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 94,
+							"__worldY": 934,
+							"iid": "Prop-1808712",
+							"width": 46,
+							"height": 43,
+							"defUid": 4351,
+							"px": [94,934],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "baggage_cart_west_load_2", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["baggage_cart_west_load_2"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_luggage_canvas_case", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_luggage_canvas_case"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [2,59],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 37,
+							"__worldY": 955,
+							"iid": "Prop-1808713",
+							"width": 114,
+							"height": 70,
+							"defUid": 4351,
+							"px": [37,955],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "baggage_cart_west", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["baggage_cart_west"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_baggage_cart", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_baggage_cart"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [10,58],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 166,
+							"__worldY": 938,
+							"iid": "Prop-1808714",
+							"width": 52,
+							"height": 39,
+							"defUid": 4351,
+							"px": [166,938],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "baggage_cart_east_load_1", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["baggage_cart_east_load_1"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_luggage_valise", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_luggage_valise"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [13,58],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 220,
+							"__worldY": 930,
+							"iid": "Prop-1808715",
+							"width": 42,
+							"height": 47,
+							"defUid": 4351,
+							"px": [220,930],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "baggage_cart_east_load_2", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["baggage_cart_east_load_2"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_luggage_roller", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_luggage_roller"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [9,59],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 157,
+							"__worldY": 955,
+							"iid": "Prop-1808716",
+							"width": 114,
+							"height": 70,
+							"defUid": 4351,
+							"px": [157,955],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "baggage_cart_east", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["baggage_cart_east"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_baggage_cart", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_baggage_cart"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [81,47],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1300,
+							"__worldY": 762,
+							"iid": "Prop-1808717",
+							"width": 280,
+							"height": 192,
+							"defUid": 4351,
+							"px": [1300,762],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "lost_baggage_shelves", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["lost_baggage_shelves"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_baggage_shelf", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_baggage_shelf"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [83,54],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1330,
+							"__worldY": 866,
+							"iid": "Prop-1808718",
+							"width": 52,
+							"height": 39,
+							"defUid": 4351,
+							"px": [1330,866],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "lost_baggage_case_a", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["lost_baggage_case_a"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_luggage_valise", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_luggage_valise"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [86,53],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1390,
+							"__worldY": 858,
+							"iid": "Prop-1808719",
+							"width": 42,
+							"height": 47,
+							"defUid": 4351,
+							"px": [1390,858],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "lost_baggage_case_b", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["lost_baggage_case_b"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_luggage_roller", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_luggage_roller"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [90,54],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1449,
+							"__worldY": 864,
+							"iid": "Prop-1808720",
+							"width": 50,
+							"height": 40,
+							"defUid": 4351,
+							"px": [1449,864],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "lost_baggage_crate", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["lost_baggage_crate"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_freight_crate_small", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_freight_crate_small"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [80,59],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1286,
+							"__worldY": 950,
+							"iid": "Prop-1808721",
+							"width": 308,
+							"height": 74,
+							"defUid": 4351,
+							"px": [1286,950],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "lost_baggage_counter", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["lost_baggage_counter"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_baggage_counter", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_baggage_counter"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [82,58],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1327,
+							"__worldY": 930,
+							"iid": "Prop-1808722",
+							"width": 26,
+							"height": 20,
+							"defUid": 4351,
+							"px": [1327,930],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "lost_baggage_bell", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["lost_baggage_bell"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_baggage_bell", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_baggage_bell"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
 							"__grid": [69,37],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 1116,
-							"__worldY": 598,
+							"__worldX": 1115,
+							"__worldY": 600,
 							"iid": "Prop-1808664",
-							"width": 168,
-							"height": 410,
+							"width": 170,
+							"height": 408,
 							"defUid": 4351,
-							"px": [1116,598],
+							"px": [1115,600],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "authority_baggage_lift_shaft", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -9049,18 +10022,18 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [59,29],
+							"__grid": [60,29],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 959,
-							"__worldY": 470,
+							"__worldX": 960,
+							"__worldY": 474,
 							"iid": "Prop-1808495",
-							"width": 762,
-							"height": 170,
+							"width": 760,
+							"height": 166,
 							"defUid": 4351,
-							"px": [959,470],
+							"px": [960,474],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "authority_catwalk", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -9079,13 +10052,13 @@
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 626,
+							"__worldX": 625,
 							"__worldY": 414,
 							"iid": "Prop-1808496",
-							"width": 268,
+							"width": 270,
 							"height": 226,
 							"defUid": 4351,
-							"px": [626,414],
+							"px": [625,414],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "authority_info_booth", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -9094,6 +10067,106 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "authority_info_booth", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["authority_info_booth"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [86,28],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1379,
+							"__worldY": 456,
+							"iid": "Prop-1808726",
+							"width": 62,
+							"height": 56,
+							"defUid": 4351,
+							"px": [1379,456],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "catwalk_crate_a", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["catwalk_crate_a"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_freight_crate", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_freight_crate"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [90,29],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1445,
+							"__worldY": 472,
+							"iid": "Prop-1808727",
+							"width": 50,
+							"height": 40,
+							"defUid": 4351,
+							"px": [1445,472],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "catwalk_crate_b", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["catwalk_crate_b"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_freight_crate_small", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_freight_crate_small"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [86,26],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1385,
+							"__worldY": 416,
+							"iid": "Prop-1808728",
+							"width": 50,
+							"height": 40,
+							"defUid": 4351,
+							"px": [1385,416],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "catwalk_crate_stack", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["catwalk_crate_stack"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_freight_crate_small", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_freight_crate_small"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [95,29],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1520,
+							"__worldY": 468,
+							"iid": "Prop-1808729",
+							"width": 60,
+							"height": 44,
+							"defUid": 4351,
+							"px": [1520,468],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "catwalk_case", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["catwalk_case"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_freight_case", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_freight_case"]
 								}] }
 							]
 						},
@@ -9633,18 +10706,18 @@
 						},
 						{
 							"__identifier": "DebugLabel",
-							"__grid": [42,5],
+							"__grid": [31,5],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FFFFFF",
-							"__worldX": 680,
+							"__worldX": 504,
 							"__worldY": 88,
 							"iid": "DebugLabel-1808514",
-							"width": 1041,
+							"width": 1392,
 							"height": 24,
 							"defUid": 2007,
-							"px": [680,88],
+							"px": [504,88],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "authority_concourse_blurb_1", "__tile": null, "defUid": 3015, "realEditorValues": [{
 									"id": "V_String",
@@ -10705,18 +11778,18 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [1,9],
+							"__grid": [0,9],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 2416,
+							"__worldX": 2414,
 							"__worldY": 150,
 							"iid": "Prop-1808523",
-							"width": 664,
+							"width": 666,
 							"height": 490,
 							"defUid": 4351,
-							"px": [16,150],
+							"px": [14,150],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "authority_clock_arcade", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -10730,18 +11803,18 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [51,10],
+							"__grid": [57,10],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 3228,
-							"__worldY": 160,
+							"__worldX": 3314,
+							"__worldY": 174,
 							"iid": "Prop-1808524",
-							"width": 806,
-							"height": 480,
+							"width": 598,
+							"height": 466,
 							"defUid": 4351,
-							"px": [828,160],
+							"px": [914,174],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "authority_blossom_tree", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -10760,13 +11833,13 @@
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 4020,
-							"__worldY": 430,
+							"__worldX": 4017,
+							"__worldY": 429,
 							"iid": "Prop-1808525",
-							"width": 400,
-							"height": 210,
+							"width": 406,
+							"height": 211,
 							"defUid": 4351,
-							"px": [1620,430],
+							"px": [1617,429],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "authority_notice_board", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -10786,12 +11859,12 @@
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": 4506,
-							"__worldY": 360,
+							"__worldY": 358,
 							"iid": "Prop-1808526",
-							"width": 248,
-							"height": 280,
+							"width": 250,
+							"height": 282,
 							"defUid": 4351,
-							"px": [2106,360],
+							"px": [2106,358],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "authority_manifest_portico", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -10914,6 +11987,160 @@
 									"params": ["THE GATE AUTHORITY"]
 								}] },
 								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [58,35],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3340,
+							"__worldY": 568,
+							"iid": "Prop-1808734",
+							"width": 100,
+							"height": 72,
+							"defUid": 4351,
+							"px": [940,568],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "bench_0_art", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["bench_0_art"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_bench", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_bench"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [85,35],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3760,
+							"__worldY": 568,
+							"iid": "Prop-1808735",
+							"width": 100,
+							"height": 72,
+							"defUid": 4351,
+							"px": [1360,568],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "bench_1_art", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["bench_1_art"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_bench", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_bench"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [51,24],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3222,
+							"__worldY": 387,
+							"iid": "Prop-1808736",
+							"width": 74,
+							"height": 254,
+							"defUid": 4351,
+							"px": [822,387],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "plaza_lamp_0", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["plaza_lamp_0"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_banner_lamp_post", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_banner_lamp_post"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "LightSource",
+							"__grid": [51,25],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFD27A",
+							"__worldX": 3224,
+							"__worldY": 406,
+							"iid": "LightSource-1808737",
+							"width": 32,
+							"height": 32,
+							"defUid": 1808690,
+							"px": [824,406],
+							"fieldInstances": [
+								{ "__identifier": "radius", "__type": "Float", "__value": 220.0, "__tile": null, "defUid": 1808686, "realEditorValues": [{ "id": "V_Float", "params": [220.0] }] },
+								{ "__identifier": "color", "__type": "String", "__value": "#ffdeb0", "__tile": null, "defUid": 1808687, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["#ffdeb0"]
+								}] },
+								{ "__identifier": "intensity", "__type": "Float", "__value": 0.8, "__tile": null, "defUid": 1808688, "realEditorValues": [{ "id": "V_Float", "params": [0.8] }] },
+								{ "__identifier": "name", "__type": "String", "__value": "plaza_lamp_0_light", "__tile": null, "defUid": 1808689, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["plaza_lamp_0_light"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [97,24],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3962,
+							"__worldY": 387,
+							"iid": "Prop-1808738",
+							"width": 74,
+							"height": 254,
+							"defUid": 4351,
+							"px": [1562,387],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "plaza_lamp_1", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["plaza_lamp_1"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_banner_lamp_post", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_banner_lamp_post"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "LightSource",
+							"__grid": [97,25],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFD27A",
+							"__worldX": 3964,
+							"__worldY": 406,
+							"iid": "LightSource-1808739",
+							"width": 32,
+							"height": 32,
+							"defUid": 1808690,
+							"px": [1564,406],
+							"fieldInstances": [
+								{ "__identifier": "radius", "__type": "Float", "__value": 220.0, "__tile": null, "defUid": 1808686, "realEditorValues": [{ "id": "V_Float", "params": [220.0] }] },
+								{ "__identifier": "color", "__type": "String", "__value": "#ffdeb0", "__tile": null, "defUid": 1808687, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["#ffdeb0"]
+								}] },
+								{ "__identifier": "intensity", "__type": "Float", "__value": 0.8, "__tile": null, "defUid": 1808688, "realEditorValues": [{ "id": "V_Float", "params": [0.8] }] },
+								{ "__identifier": "name", "__type": "String", "__value": "plaza_lamp_1_light", "__tile": null, "defUid": 1808689, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["plaza_lamp_1_light"]
+								}] }
 							]
 						},
 						{
@@ -11918,18 +13145,18 @@
 					"entityInstances": [
 						{
 							"__identifier": "Prop",
-							"__grid": [76,2],
+							"__grid": [77,2],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 4422,
+							"__worldX": 4435,
 							"__worldY": -760,
 							"iid": "Prop-1808547",
-							"width": 362,
+							"width": 349,
 							"height": 600,
 							"defUid": 4351,
-							"px": [1222,40],
+							"px": [1235,40],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "authority_filing_cabinets", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -11943,26 +13170,76 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [14,10],
+							"__grid": [57,16],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 3436,
-							"__worldY": -640,
-							"iid": "Prop-1808548",
-							"width": 996,
-							"height": 480,
+							"__worldX": 4119,
+							"__worldY": -530,
+							"iid": "Prop-1808741",
+							"width": 290,
+							"height": 138,
 							"defUid": 4351,
-							"px": [236,160],
+							"px": [919,270],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "authority_office_counter", "__tile": null, "defUid": 4349, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "authority_office_pigeonholes", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["authority_office_counter"]
+									"params": ["authority_office_pigeonholes"]
 								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "authority_office_counter", "__tile": null, "defUid": 4350, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_office_pigeonholes", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["authority_office_counter"]
+									"params": ["authority_office_pigeonholes"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [32,10],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3719,
+							"__worldY": -640,
+							"iid": "Prop-1808742",
+							"width": 262,
+							"height": 141,
+							"defUid": 4351,
+							"px": [519,160],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "authority_serving_board", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_serving_board"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_serving_board", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_serving_board"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [14,30],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3431,
+							"__worldY": -314,
+							"iid": "Prop-1808743",
+							"width": 58,
+							"height": 154,
+							"defUid": 4351,
+							"px": [231,486],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "authority_ticket_dispenser", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_ticket_dispenser"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_ticket_dispenser", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_ticket_dispenser"]
 								}] }
 							]
 						},
@@ -12073,6 +13350,256 @@
 							]
 						},
 						{
+							"__identifier": "Prop",
+							"__grid": [26,35],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3620,
+							"__worldY": -240,
+							"iid": "Prop-1808744",
+							"width": 50,
+							"height": 80,
+							"defUid": 4351,
+							"px": [420,560],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "chairs_1", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["chairs_1"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_office_chair", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_office_chair"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [29,35],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3670,
+							"__worldY": -240,
+							"iid": "Prop-1808745",
+							"width": 50,
+							"height": 80,
+							"defUid": 4351,
+							"px": [470,560],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "chairs_2", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["chairs_2"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_office_chair", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_office_chair"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [32,35],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3720,
+							"__worldY": -240,
+							"iid": "Prop-1808746",
+							"width": 50,
+							"height": 80,
+							"defUid": 4351,
+							"px": [520,560],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "chairs_3", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["chairs_3"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_office_chair", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_office_chair"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [35,35],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3770,
+							"__worldY": -240,
+							"iid": "Prop-1808747",
+							"width": 50,
+							"height": 80,
+							"defUid": 4351,
+							"px": [570,560],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "chairs_4", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["chairs_4"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_office_chair", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_office_chair"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [38,35],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3820,
+							"__worldY": -240,
+							"iid": "Prop-1808748",
+							"width": 50,
+							"height": 80,
+							"defUid": 4351,
+							"px": [620,560],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "chairs_5", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["chairs_5"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_office_chair", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_office_chair"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [41,35],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3870,
+							"__worldY": -240,
+							"iid": "Prop-1808749",
+							"width": 50,
+							"height": 80,
+							"defUid": 4351,
+							"px": [670,560],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "chairs_6", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["chairs_6"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_office_chair", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_office_chair"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [45,35],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3920,
+							"__worldY": -240,
+							"iid": "Prop-1808750",
+							"width": 50,
+							"height": 80,
+							"defUid": 4351,
+							"px": [720,560],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "chairs_7", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["chairs_7"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_office_chair", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_office_chair"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [48,35],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3970,
+							"__worldY": -240,
+							"iid": "Prop-1808751",
+							"width": 50,
+							"height": 80,
+							"defUid": 4351,
+							"px": [770,560],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "chairs_8", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["chairs_8"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_office_chair", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_office_chair"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [56,27],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 4096,
+							"__worldY": -360,
+							"iid": "Prop-1808548",
+							"width": 336,
+							"height": 201,
+							"defUid": 4351,
+							"px": [896,440],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "authority_office_counter", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_office_counter"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_office_counter", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_office_counter"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [70,30],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 4330,
+							"__worldY": -314,
+							"iid": "Prop-1808753",
+							"width": 60,
+							"height": 74,
+							"defUid": 4351,
+							"px": [1130,486],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "registrar_stamp", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["registrar_stamp"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_office_stamp", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_office_stamp"]
+								}] }
+							]
+						},
+						{
 							"__identifier": "NpcSpawn",
 							"__grid": [65,36],
 							"__pivot": [0,0],
@@ -12126,6 +13653,81 @@
 									"params": ["CORRECTED"]
 								}] },
 								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [77,32],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 4440,
+							"__worldY": -288,
+							"iid": "Prop-1808754",
+							"width": 160,
+							"height": 128,
+							"defUid": 4351,
+							"px": [1240,512],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "cabinet_0_art", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["cabinet_0_art"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_filing_cabinet_low", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_filing_cabinet_low"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [87,24],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 4600,
+							"__worldY": -416,
+							"iid": "Prop-1808755",
+							"width": 184,
+							"height": 256,
+							"defUid": 4351,
+							"px": [1400,384],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "cabinet_1_art", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["cabinet_1_art"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_filing_cabinet_tall", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_filing_cabinet_tall"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [82,28],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 4512,
+							"__worldY": -352,
+							"iid": "Prop-1808756",
+							"width": 80,
+							"height": 42,
+							"defUid": 4351,
+							"px": [1312,448],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "extended_file_tray_art", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["extended_file_tray_art"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_file_tray", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_file_tray"]
+								}] }
 							]
 						},
 						{

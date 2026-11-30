@@ -196,6 +196,17 @@ def luggage(name, x, bottom, *, style):
     return piece(f"authority_luggage_{style}", x - 4, bottom - 10 - height, name=name)
 
 
+def math_packing_case(name, hinge_x, bottom, *, packing="bidwell17", opened=True):
+    """Math Town specimen case, placed by invariant hinge and foot anchors.
+
+    The open cover projects left of the hinge; the box stays in place in
+    both appearances. These offsets match math_packing_luggage.py's frame.
+    """
+    state = "open" if opened else "closed"
+    return piece(f"math_luggage_{packing}_{state}", hinge_x - 50,
+                 bottom - 100, name=name)
+
+
 def baggage_cart(name, x, floor, *, loads=()):
     """Empty cart plus independently placed luggage, ordered behind its rim."""
     y = floor - BAGGAGE_CART_FOOT
@@ -225,11 +236,13 @@ def baggage_equipment():
     out += [piece("authority_baggage_conveyor", 300 - BAGGAGE_CONVEYOR_LEFT,
                   belt - BAGGAGE_CONVEYOR_TOP, name="baggage_conveyor_art"),
             piece("authority_baggage_claw", 596, 700, name="baggage_loading_claw")]
-    for i, (x,style) in enumerate(((420,"valise"),(560,"roller"),(700,"trunk"),
-                                   (980,"canvas_case"),(1060,"tech_case"))):
-        # Last case ends at the belt's actual end rather than overhanging
-        # into the moving lift's path.
-        out.append(luggage(f"baggage_belt_case_{i+1}", x, belt, style=style))
+    out += [math_packing_case("baggage_gobel5", 352, belt, packing="gobel5"),
+            luggage("baggage_belt_case_1", 420, belt, style="valise"),
+            math_packing_case("baggage_belt_case_2", 570, belt, packing="gobel10"),
+            math_packing_case("baggage_belt_case_3", 712, belt),
+            math_packing_case("baggage_belt_case_4", 974, belt, packing="trump11"),
+            # Last case clears the moving lift's path.
+            luggage("baggage_belt_case_5", 1060, belt, style="tech_case")]
     out.append(piece("authority_baggage_nest", 840 - 40, belt - 48, name="baggage_primeval_nest"))
     out += baggage_cart("baggage_cart_west", 40, floor, loads=((9,"roller"),(55,"canvas_case")))
     out += baggage_cart("baggage_cart_east", 160, floor, loads=((6,"valise"),(60,"roller")))
