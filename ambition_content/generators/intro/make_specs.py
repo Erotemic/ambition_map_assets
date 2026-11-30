@@ -54,7 +54,7 @@ SPEC_OUT.mkdir(exist_ok=True)
 sys.path.insert(0, str(TOOL_SPECS))
 
 from district_kit import (  # noqa: E402
-    SANDBOX_LDTK, WALL, WORLDS, add_entities, door, entity, ledge, make_rooms, paint, room, run, sign, solid, start, water,
+    SANDBOX_LDTK, WALL, WORLDS, add_entities, door, entity, ledge, make_rooms, paint, room, run, sign, solid, start, supports, water,
 )
 from district_scenery import piece  # noqa: E402
 
@@ -723,7 +723,7 @@ def siding():
         *[solid(n, x0, top, x1 - x0, g - top) for n, x0, x1, top in FREIGHT],
         *[piece("hill_freight_crates", x0, top, name=f"freight {n}") for n, x0, x1, top in FREIGHT],
         *[ledge(n, x0, top, x1 - x0) for n, x0, x1, top in PALLETS],
-        *[piece("hill_loading_stage", x0, top, name=f"loading stage {n}") for n, x0, x1, top in PALLETS],
+        *[supports(x0, top, x1 - x0, g - top) for n, x0, x1, top in PALLETS],
         # The platform's notice, its words on its board.
         piece("hill_siding_notice", 450, g - 112, name="the platform notice"),
         sign("siding_sign_platform", 570, g - 106, "FREIGHT ONLY", 120),
@@ -1493,7 +1493,7 @@ def watch_crypt():
         door("watch_to_field", "out to the cairnfield", 64, g, CAIRNFIELD, "cairnfield_to_watch"),
         object_art("barrow_arch", 96, g, 144, 180),
         object_art("fantasy_grave_niche", 338, g, 128, 112),
-        piece("hill_loading_stage", 552, g - 56),
+        supports(552, g - 56, 160, 56),
         solid("fallen_doorhead", 762, g - 160, 160, 80),
         ledge("watch_step", 574, g - 48, 96),
         ledge("watch_corbels", 680, g - 104, 108),

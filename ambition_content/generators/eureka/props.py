@@ -51,7 +51,6 @@ SCENERY = {
         ("eureka_lab_coil_west", 388, 132),
         ("eureka_lab_coil_east", 796, 144),
         ("eureka_lab_discharge", 318, 60),
-        ("eureka_lab_gantries", 318, 254),
         ("eureka_lab_van_de_graaff", 90, 356),
         ("eureka_lab_crate", 192, 432),
         ("eureka_lab_workbench", 992, 464),
