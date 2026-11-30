@@ -1013,9 +1013,10 @@ def hotel_closet(k):
             prize("npc_math_car", "hotel_show_car", "Look at the car", cx, cw, ch, floor, MONTY_CAR.format(n)),
             new_car(n, floor),
         ]
-        # The whole showroom on screen: the zoom is more than any view preset
-        # needs, and the camera's fit to the room cuts it to 1600 x 900.
-        return rid, room(rid, e, f"Behind door number {n}.", theme=INTERIOR, music=SHOW_MUSIC, zoom=3.0)
+        # The view is twice the player's, so the car is seen as it comes at
+        # them. The camera stops a zoom out where the view fills the room, so
+        # a large view preset shows the showroom and nothing past its walls.
+        return rid, room(rid, e, f"Behind door number {n}.", theme=INTERIOR, music=SHOW_MUSIC, zoom=2.0)
     return make
 
 
