@@ -42,7 +42,7 @@ SCENERY = {
         ("port_lamp_post", 1612, 664),
         # The drain's hole in the street (seen when its grate is open).
         ("port_drain_shaft", 1682, 762),
-        ("port_net_alley", 1948, 450),
+        ("port_net_alley_nets", 1956, 466),
     ],
     "pirate_port_tavern": [
         ("port_tavern_room", 16, 32),
@@ -103,6 +103,7 @@ def cove_scenery_yaml(generator: str) -> str:
 SUPPORTS = {
     "pirate_port_waterfront": [
         (400, 560, 256, 208),  # port_waterfront_stair
+        (1952, 454, 192, 314),  # the net-sorting decks
     ],
     "pirate_port_docks": [
         (4, 232, 879, 696),  # port_gantry

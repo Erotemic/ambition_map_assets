@@ -20,7 +20,7 @@ SCENERY = {
         ("frontier_pad_freighter", 1280, 280),
         ("frontier_pad_booth", 624, 480),
         ("frontier_pad_cargo", 976, 500),
-        ("frontier_pad_loading_walk", 530, 482),
+        ("frontier_pad_weighing_scale", 548, 580),
     ],
     "frontier_main_street": [
         ("frontier_saloon_front", 150, 150),
@@ -28,7 +28,8 @@ SCENERY = {
         ("frontier_water_tower", 1040, 200),
         ("frontier_livery_front", 1600, 160),
         ("frontier_assay_front", 2140, 200),
-        ("frontier_water_tower_service_walk", 1436, 386),
+        ("frontier_water_tower_pump_pipe", 1432, 412),
+        ("frontier_boardwalk_crate", 1612, 538),
     ],
     "frontier_wet_whistle": [
         ("frontier_saloon_room", 16, 32),
@@ -49,7 +50,7 @@ SCENERY = {
         ("frontier_corral_west", 16, 300),
         ("frontier_corral_east", 1200, 300),
     ],
-    "frontier_saddle_lookout": [("frontier_lookout_post", 256, 180)],
+    "frontier_saddle_lookout": [("frontier_lookout_summit", 950, 194)],
     # The first slice (`targets/props/frontier_slice_props.py`).
     "frontier_siding_station": [("frontier_siding_station_house", 536, 370)],
     "frontier_siding_street": [
@@ -89,7 +90,7 @@ SCENERY = {
     ],
     "frontier_clinker_yard": [
         ("frontier_yard_tracks", 0, 1240, 1.0),
-        ("frontier_tipple_road", 480, 330, 1.0),
+        ("frontier_tipple_shed", 2120, 334, 1.0),
     ],
     "frontier_clinker_works": [
         ("frontier_furnace_house", 90, 0),
@@ -101,7 +102,12 @@ SCENERY = {
         ("frontier_row_pump", 850, 408),
         ("frontier_row_shacks_east", 1580, 450),
     ],
-    "frontier_clinker_railhead": [("frontier_railhead_grade", 0, 600, 1.0)],
+    "frontier_clinker_railhead": [
+        ("frontier_railhead_notice", 280, 612),
+        ("frontier_railhead_signal", 1402, 994),
+        ("frontier_railhead_water_tower", 2050, 1036, 1.0),
+        ("frontier_railhead_street_rails", 1196, 1184, 1.0),
+    ],
 }
 
 
@@ -111,6 +117,23 @@ SCENERY = {
 SUPPORTS = {
     "frontier_landing_pad": [
         (1752, 484, 200, 158),  # frontier_pad_service_steps
+        # The loading walks: the first runs on into the booth's roof, the
+        # second rests on the red cargo case.
+        (848, 512, 128, 128, True, True),
+        (1200, 496, 96, 80, True, True),
+    ],
+    "frontier_main_street": [
+        (1440, 400, 224, 208),  # the water tower's service walks
+    ],
+    "frontier_saddle_lookout": [
+        (272, 300, 560, 212),  # the survey decks
+        (880, 256, 240, 128, False),  # the shelter's roof
+    ],
+    "frontier_clinker_yard": [
+        (480, 330, 1920, 1080),  # the tipple road and its landing
+    ],
+    "frontier_clinker_railhead": [
+        (0, 618, 2400, 802),  # the tramway grade, its landing and steps
     ],
 }
 

@@ -59,6 +59,7 @@ sys.path.insert(0, str(TOOL_SPECS / "gate_network"))
 sys.path.insert(0, str(TOOL_SPECS))
 import gates  # noqa: E402
 import haunted_wing  # noqa: E402
+from district_kit import supports  # noqa: E402
 
 MATH_LDTK = default_worlds_dir() / "math.ldtk"
 INTRO_LDTK = default_worlds_dir() / "intro.ldtk"
@@ -681,7 +682,8 @@ def surveyors_office():
     e += [
         f'( type: "PlayerStart", px: [96, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
         piece("office_map", "math_office_map", 130, floor - 120),
-        piece("office_gallery", "math_office_gallery", gallery_x, floor),
+        piece("office_map_shelves", "math_office_map_shelves", gallery_x, floor),
+        supports(gallery_x + 20, gallery_top - 16, 360, floor - gallery_top + 16),  # the gallery
         still("office_gallery_floor", gallery_x + 20, gallery_top, 380 - 20, 4),
         piece("office_drafting", "math_office_drafting", 470, floor),
         piece("office_cabinet", "math_office_cabinet", 620, floor),

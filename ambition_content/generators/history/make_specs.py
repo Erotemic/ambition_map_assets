@@ -60,7 +60,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(TOOL_SPECS))
 sys.path.insert(0, str(TOOL_SPECS / "gate_network"))
 
-from district_kit import WALL, WORLDS, edge, ensure_world, entity, door, ledge, make_rooms, pad, prop, resident, room, run, sign, solid, start, water  # noqa: E402
+from district_kit import WALL, WORLDS, edge, ensure_world, entity, door, ledge, make_rooms, pad, prop, resident, room, run, sign, solid, start, supports, water  # noqa: E402
 from district_scenery import piece  # noqa: E402
 
 import gates  # noqa: E402
@@ -1557,7 +1557,7 @@ def celtic_frontier():
     crest = FLOOR - 240
     landing = FLOOR - 64
     e = [
-        piece("history_hillfort_walk", 1072, 302),
+        supports(1072, 302, 1252, FLOOR - 302),  # the rampart's decks and its east ramp
         start(rid, 160, FLOOR),
         prop_at("palisade_1", "history_palisade", 380, FLOOR, 128, 96),
         npc("history_boudic_car", 600, FLOOR, 70),
@@ -1566,7 +1566,7 @@ def celtic_frontier():
         ledge("hillfort_b", 1300, FLOOR - 160, 192),
         ledge("hillfort_c", 1520, crest, 192),
         entity("SurfaceChain", 1664, crest - 16, 16, 16, name="hillfort_east_ramp",
-               points=f"1664,{crest}; 1696,{crest}; 2240,{landing}; 2320,{landing}", visual="none"),
+               points=f"1664,{crest}; 1696,{crest}; 2240,{landing}; 2320,{landing}"),
         enemy(rid, 1, "steppe_wolf", 1700, FLOOR),
         sign("celtic_sign", 1400, 140, "THE CELTIC FRONTIER: hillforts, torcs and a very long wall", 560),
         enemy(rid, 2, "vandal", 1584, crest),

@@ -190,8 +190,14 @@ def draft():
         f'( kind: "Ladder", px: [{x}, {top}], size: [32, {bottom - top}] ),'
         for x, top, bottom in INSPECTION_LADDERS
     )
+    # The inspection decks hang from the slabs over them: a hanger from each
+    # slab's underside down through its deck (Structure posts).
+    hangers = " ".join(
+        f'( kind: "Post", px: [{x}, {top}], size: [16, {bottom - top}] ),'
+        for x, top, bottom in ((720, 672, 816), (816, 672, 816), (1072, 608, 784), (1248, 672, 784), (1344, 672, 784))
+    )
     return build(rid, e, "THE DRAFT", "unfinished_void", dangerous=True,
-                 extra=f"\n    intgrid: (climbable: [{ladders}]),")
+                 extra=f"\n    intgrid: (structure: [{hangers}], climbable: [{ladders}]),")
 
 
 def site_office():

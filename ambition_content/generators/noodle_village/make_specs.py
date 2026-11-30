@@ -349,8 +349,10 @@ def terraces():
         else:
             e.append(ground(f"field_{n}", x0, x1, top, h))
     # The high field: lasagne terraces, each 64 over the one before it.
+    # Each stands on posts down to the terrace or the field under it.
     for n in range(11):
         e.append(ledge(f"terrace_{n}", 32 + 160 * n, 896 - 64 * n, 192))
+        e.append(supports(32 + 160 * n, 880 - 64 * n, 192, h - 880 + 64 * n, rails=False))
     e += [
         solid("threshing_floor", 1792, TERRACES_HIGH_EDGE, w - 1792, 32),
         entity("MovingPlatform", TERRACES_LIFT_LEFT, TERRACES_LIFT_BOTTOM, 96, 16,
@@ -449,6 +451,7 @@ def flats():
         start(rid, 120, g),
         *[ledge(name, left, top, right - left) for name, left, right, top in FLATS_WALK],
         piece("noodle_fizzy_flats_fixtures", 16, 288, px=1.25),
+        supports(800, 368, 816, 144),  # the sampling walk's decks
         resident("npc_weird_hermit", "noodle_fizzy_hermit", 330, g),
         sign("flats_sign_hermit", 330, g - 150, "HERMITAGE. No mints. No visitors. (One visitor.)", 420),
         sign("flats_sign_spring", 640, g - 110, "SODA SPRING. FIZZY. Do not drink, do not swim, do not add mints.", 520),

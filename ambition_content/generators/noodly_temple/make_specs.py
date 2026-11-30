@@ -73,6 +73,7 @@ TOOLS = TOOL_ROOT
 if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
+from ambition_ldtk_tools.area.structure import beam, intgrid_ron, post  # noqa: E402
 from ambition_ldtk_tools.ldtk.paths import default_sandbox_ldtk, default_worlds_dir  # noqa: E402
 
 #: The noodle dimension's world file: the rooms of the temple.
@@ -254,7 +255,7 @@ def shell(w, h, *, west_open=False, east_open=False):
     ]
 
 
-def room(rid, entities, label, connect=(), music=MUSIC, title_at=(240, 32)):
+def room(rid, entities, label, connect=(), music=MUSIC, title_at=(240, 32), structure=()):
     world_x, world_y, w, h = ROOMS_AT[rid]
     body = "\n        ".join(list(entities) + [
         f'( type: "CameraZone", px: [0, 0], size: [{w}, {h}], fields: ( id: "{rid}_camera", name: "{rid}_camera", mode: "Default" ) ),',
@@ -273,7 +274,7 @@ def room(rid, entities, label, connect=(), music=MUSIC, title_at=(240, 32)):
     bg_color: "{BG}",
     biome: "{BIOME}",
     parallax_theme: "{BIOME}",
-    music_track: "{music}",
+    music_track: "{music}",{"" if not structure else chr(10) + "    " + intgrid_ron(structure=list(structure))}
     entities: [
         {body}
     ],
@@ -588,7 +589,13 @@ def reliquary():
         key("colander", 1168, floor - 60),
         sign(rid, "vault", "The vault opens when the vigil ends.", 860, floor - 190, 320),
     ]
-    return rid, room(rid, e, "The reliquary. His own keep watch here.")
+    # The stalls hang from a beam on two posts, each from two hangers clear
+    # of the stalls over it; the two low steps stand on short posts.
+    hung = ((448, 496, 464), (544, 592, 400), (624, 720, 336), (768, 832, 400), (864, 896, 464))
+    cells = [beam(400, 288, 592), post(400, 288, floor), post(960, 288, floor)]
+    cells += [post(x, 304, top + 16) for a, b, top in hung for x in (a, b)]
+    cells += [post(x, 544, floor) for x in (384, 448, 896, 976)]
+    return rid, room(rid, e, "The reliquary. His own keep watch here.", structure=cells)
 
 
 def sanctum():

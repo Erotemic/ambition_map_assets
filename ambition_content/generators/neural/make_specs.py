@@ -215,7 +215,10 @@ def cathedral():
         # First impressions: the halo that becomes horns in the eastern nave.
         flier(rid, "halo_horns_effect", 0, 1870, 940, 56, 56),
     ]
-    return build(rid, e, "THE NEURAL CATHEDRAL", "neural", dangerous=True)
+    # The gallery hangs from the vault on four fibres (Structure posts).
+    fibres = " ".join(f'( kind: "Post", px: [{x}, 32], size: [16, {gallery + 16 - 32}] ),' for x in (624, 816, 1008, 1216))
+    return build(rid, e, "THE NEURAL CATHEDRAL", "neural", dangerous=True,
+                 extra=f"\n    intgrid: (structure: [{fibres}]),")
 
 
 def weights():
