@@ -130,9 +130,13 @@ ROOMS_AT = {
     LIFT: (11600, 640, 1600),
     # The ballroom, through a door west of the front desk, and its closets.
     BALLROOM: (12400, 1280, 576),
-    CLOSETS[0]: (13760, 480, 320),
-    CLOSETS[1]: (14320, 480, 320),
-    CLOSETS[2]: (14880, 480, 320),
+    # Each closet is a showroom: the car behind its door drives at a
+    # contestant who won it (A NEW CAR!, `docs/planning/game/bosses.md`).
+    # The shape of the screen, so the camera shows all of it: both portal
+    # ends and the whole of a charge.
+    CLOSETS[0]: (13760, 1600, 912),
+    CLOSETS[1]: (13760 + 2000, 1600, 912),
+    CLOSETS[2]: (13760 + 4000, 1600, 912),
     # 160 wider than its art at the east end: ground past the mine's hole for
     # whoever comes in from the meadow (the hole was 48 from the edge, and
     # an arrival fell straight down it).
@@ -228,12 +232,13 @@ def gate(ring, portal, zone, x, floor, to_room, to_zone, name):
 DANGEROUS = {"math_zeno_aqueduct", *haunted_wing.ROOMS_AT}
 
 
-def room(rid, entities, label_text, theme=BIOME, *, bg=BG, music=MUSIC):
+def room(rid, entities, label_text, theme=BIOME, *, bg=BG, music=MUSIC, zoom=None):
     world_x, w, h = ROOMS_AT[rid]
     danger = "\n    dangerous: true," if rid in DANGEROUS else ""
     world_y = ROOMS_Y.get(rid, 0)
+    zoomed = f", zoom: {zoom}" if zoom else ""
     fixtures = [
-        f'( type: "CameraZone", px: [0, 0], size: [{w}, {h}], fields: ( id: "{rid}_camera", name: "{rid}_camera", mode: "Default" ) ),',
+        f'( type: "CameraZone", px: [0, 0], size: [{w}, {h}], fields: ( id: "{rid}_camera", name: "{rid}_camera", mode: "Default"{zoomed} ) ),',
     ]
     if label_text:
         fixtures.append(label(f"{rid}_label", 70, 40, label_text, min(900, w - 140)))
@@ -901,17 +906,25 @@ STAGE_DOORS = (360, 616, 872)
 #: behind it (a goat or the car). The prize case is open for a winner.
 MONTY_OPEN, MONTY_GOAT, MONTY_CAR = "monty_open_{}", "monty_goat_{}", "monty_car_{}"
 MONTY_WON = "monty_won"
+#: Door k hid the car of a round the contestant won: the car is awake.
+MONTY_PRIZE = "monty_prize_{}"
+#: The car's placement in closet k (its save key).
+NEW_CAR = "hylbert_hotel.new_car_{}"
+NEW_CAR_SIZE = (290, 68)
 #: The prize case east of the stage (x, w, h on the floor) and the chest in
 #: it (x, w, h), on the case's base (the art's), inside the case on each
 #: side so that a body outside does not touch it.
 PRIZE_CASE = (1000, 96, 88)
 PRIZE_CHEST = (1010, 76, 58)
 PRIZE_BASE = 10
-#: A closet: its curtain (x0 to the east wall, floor to ceiling), and where
-#: the goat and the car stand behind it (x, w, h: their placements).
+#: A closet: its curtain (x0, its width, floor to ceiling), and where the
+#: goat and the car stand behind it (x, w, h: their placements). The won car
+#: waits at the far end of the showroom.
 CLOSET_CURTAIN_X = 160
-CLOSET_GOAT = (250, 100, 80)
-CLOSET_CAR = (200, 210, 90)
+CLOSET_CURTAIN_W = 96
+CLOSET_GOAT = (750, 100, 80)
+CLOSET_CAR = (695, 210, 90)
+CLOSET_NEW_CAR_X = 1250
 
 
 def lock_wall(wall_id, name, x, y, w, h, gated_by, look):
@@ -963,9 +976,19 @@ def prize(character, dialogue, prompt, x, w, h, floor, flag):
             f'prompt: "{prompt}", dialogue_id: "{dialogue}", present_when: "world.flag_set {flag}" ) ),')
 
 
+def new_car(n, floor):
+    """The car of closet n, awake: a boss placement present only when the
+    contestant won the car behind door n (`math.yarn` sets the flag)."""
+    w, h = NEW_CAR_SIZE
+    return (f'( type: "BossSpawn", px: [{CLOSET_NEW_CAR_X}, {floor - h}], size: [{w}, {h}], '
+            f'fields: ( name: "A NEW CAR!", brain: "PhaseScript:new_car", encounter_id: "{NEW_CAR.format(n)}", '
+            f'present_when: "world.flag_set {MONTY_PRIZE.format(n)}" ) ),')
+
+
 def hotel_closet(k):
-    """Behind stage door k: a small room, its curtain, and behind the curtain
-    a goat or the car. The curtain is a `LockWall` that stands until the
+    """Behind stage door k: a showroom, its curtain, and behind the curtain
+    a goat or the car. A contestant who won the car finds it awake: the car
+    drives at them (A NEW CAR!). The curtain is a `LockWall` that stands until the
     host opens door k. The goat and the car are actors (`npc_math_goat`,
     `npc_math_car`) placed `present_when` the round says they are behind
     door k, which it says only once the door is open. So the closet shows
@@ -984,12 +1007,15 @@ def hotel_closet(k):
             solid("east_wall", w - WALL, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
             door(f"{rid}_door", "back to the stage", 40, floor, BALLROOM, f"{BALLROOM}_door_{k + 1}"),
             f'( type: "PlayerStart", px: [110, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
-            lock_wall(f"{rid}_curtain", f"the curtain of door number {n}", CLOSET_CURTAIN_X, INSIDE_CEILING, w - WALL - CLOSET_CURTAIN_X,
+            lock_wall(f"{rid}_curtain", f"the curtain of door number {n}", CLOSET_CURTAIN_X, INSIDE_CEILING, CLOSET_CURTAIN_W,
                       floor - INSIDE_CEILING, f"world.flag_set {MONTY_OPEN.format(n)}", "math_closet_curtain"),
             prize("npc_math_goat", "hotel_show_goat", "Look at the goat", gx, gw, gh, floor, MONTY_GOAT.format(n)),
             prize("npc_math_car", "hotel_show_car", "Look at the car", cx, cw, ch, floor, MONTY_CAR.format(n)),
+            new_car(n, floor),
         ]
-        return rid, room(rid, e, f"Behind door number {n}.", theme=INTERIOR, music=SHOW_MUSIC)
+        # The whole showroom on screen: the zoom is more than any view preset
+        # needs, and the camera's fit to the room cuts it to 1600 x 900.
+        return rid, room(rid, e, f"Behind door number {n}.", theme=INTERIOR, music=SHOW_MUSIC, zoom=3.0)
     return make
 
 
