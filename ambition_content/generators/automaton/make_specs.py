@@ -217,6 +217,10 @@ def life():
         edge("life_to_arena", "east, to the Cell-ular Arena", w - WALL, ttop, ARENA, "arena_to_life"),
         sign("life_sign_panel", 2220, 56, "RULE 90, FROM ONE LIVE CELL", 300),
         chest("a fixed point", "currency:50", 2290, ttop),
+        # Deadlock patrols the floor east of the central pillar.
+        entity("EnemySpawn", 1820, FIELD_FLOOR - 65, 40, 65,
+               name="automaton_life_deadlock_0", brain="combatant",
+               character_id="deadlock", respawn="OnRoomReenter"),
         # Spaceships.
         flier(rid, "life_spaceship", 0, 1000, 640),
         flier(rid, "life_spaceship", 1, 1700, 720),
