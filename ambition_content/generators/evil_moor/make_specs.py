@@ -248,12 +248,43 @@ def allotments():
                        bg="#3A0E0E", title="THE CASTLE ALLOTMENTS", generator=GENERATOR)
 
 
+# Default arrangement only: each named scenery object is a separate LDtk Prop.
+# The room's one-way platforms, door zones and text remain independent entities.
+HAMLET_PIECES = (
+    ("hamlet_cottage_a", 100, 482),
+    ("hamlet_cottage_b", 352, 496),
+    ("hamlet_bakery", 678, 450),
+    ("hamlet_bakery_door", 829, 594),
+    ("hamlet_bakery_hanging_sign", 911, 520),
+    ("hamlet_washing_line", 297, 549),
+    ("hamlet_town_notice", 238, 389),
+    ("hamlet_flour_bin", 543, 608),
+    ("hamlet_flour_rack", 606, 544),
+    ("hamlet_bakery_loft", 686, 496),
+    ("hamlet_west_landing", 926, 496),
+    ("hamlet_bakery_notice", 655, 368),
+    ("hamlet_well", 1456, 541),
+    ("hamlet_well_bucket", 1488, 580),
+    ("hamlet_stocks", 1592, 604),
+    ("hamlet_stocks_notice", 1542, 546),
+    ("hamlet_crier_platform", 1262, 592),
+    ("hamlet_east_landing", 1150, 528),
+    ("hamlet_curfew_notice", 1122, 403),
+    ("hamlet_bell_support", 1385, 519),
+    ("hamlet_curfew_bell", 1386, 523),
+    ("hamlet_decree_board", 1732, 514),
+    ("hamlet_decree_notice", 1658, 464),
+    ("hamlet_closed_cottage", 1938, 484),
+    ("hamlet_closed_door", 2063, 594),
+    ("hamlet_turnip_cart", 2227, 588),
+)
+
+
 def hamlet():
     w = HAMLET_W
     p0, p1, py = HAMLET_PLATFORM
     e = [
-        piece("hamlet_west", 90, 352, name="hamlet_west"),
-        piece("hamlet_east", 1120, 400, name="hamlet_east"),
+        *[piece(kind, x, y, name=kind) for kind, x, y in HAMLET_PIECES],
         solid("ground", 0, FLOOR, w, H - FLOOR),
         solid("west_wall", 0, 0, WALL, FLOOR),
         solid("east_wall", w - WALL, 0, WALL, FLOOR - 112),
