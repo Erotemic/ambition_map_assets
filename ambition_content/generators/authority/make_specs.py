@@ -52,7 +52,8 @@ from district_kit import WALL, WORLDS, door, edge, ensure_world, entity, ledge, 
 
 import gates  # noqa: E402
 from blurbs import BLURB  # noqa: E402
-from props import bench, lamp, scenery  # noqa: E402
+from props import (bench, lamp, scenery, office_chair_row, office_service_counter,
+                   office_stamp, office_cabinet, office_file_tray)  # noqa: E402
 
 WORLD = WORLDS / "authority.ldtk"
 GENERATOR = "game/ambition_map_assets/ambition_content/generators/authority/make_specs.py"
@@ -221,12 +222,15 @@ def manifest_office():
         start(rid, 150, FLOOR),
         sign("office_sign_ticket", 260, 448, "TAKE A NUMBER", 200),
         sign("office_sign_serving", 650, 238, "NOW SERVING: 4,096", 240),
-        ledge("chairs", a0, seat, a1 - a0),
-        ledge("sorting_counter", c0, counter_top, c1 - c0),
+        *office_chair_row("chairs", a0, a1, seat, FLOOR),
+        *office_service_counter("sorting_counter", c0, c1, counter_top, FLOOR),
+        office_stamp("registrar_stamp", 1160, counter_top),
         resident("npc_authority_registrar", "authority_registrar", 1060, FLOOR),
         sign("office_sign_corrected", 1160, 420, "CORRECTED", 160),
-        *[solid(f"cabinet_{n}", x0, top, x1 - x0, FLOOR - top) for n, (x0, x1, top) in enumerate(CABINETS)],
-        ledge("extended_file_tray", t0, tray_top, t1 - t0),
+        *[part for n, (x0, x1, top) in enumerate(CABINETS)
+          for part in office_cabinet(f"cabinet_{n}", x0, x1, top, FLOOR,
+                                      size=("low", "tall")[n])],
+        *office_file_tray("extended_file_tray", t0, t1, tray_top),
         chest("a corrected record", "currency:40", 1450, CABINETS[1][2]),
     ]
     return build(rid, e, "THE MANIFEST OFFICE", "authority_hall")
