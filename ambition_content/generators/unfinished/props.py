@@ -11,6 +11,7 @@ numbers are the art's (its `PIECES` frames); change them with it.
 from __future__ import annotations
 
 from district_scenery import piece
+from district_kit import supports
 
 #: Room -> [(kind, frame x, frame y)], furthest back first.
 SCENERY = {
@@ -18,7 +19,7 @@ SCENERY = {
         ("unfinished_half_trees", 1170, 330),
         ("unfinished_site_cabin", 580, 440),
         ("unfinished_survey_post", 920, 520),
-        ("unfinished_scaffold", 1632, 330),
+        ("unfinished_scaffold_dressing", 1800, 364),
     ],
     "unfinished_draft": [
         ("unfinished_cranes", 680, 24),
@@ -33,6 +34,16 @@ SCENERY = {
 }
 
 
+#: Room -> the boxes of its built structures: the walks in each box get
+#: posts, braces and railings on the room's Structure layer at `area create`
+#: (`district_kit.supports`). A built structure is cells, not a prop.
+SUPPORTS = {
+    "unfinished_staging": [
+        (1648, 340, 672, 300),  # unfinished_scaffold
+    ],
+}
+
+
 def scenery(rid: str) -> list[str]:
     """The `Prop` entities of room `rid`'s scenery, furthest back first."""
-    return [piece(kind, x, y, *rest) for kind, x, y, *rest in SCENERY.get(rid, ())]
+    return [piece(kind, x, y, *rest) for kind, x, y, *rest in SCENERY.get(rid, ())] + [supports(*box) for box in SUPPORTS.get(rid, ())]

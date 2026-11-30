@@ -62,10 +62,12 @@ if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
 from ambition_ldtk_tools.ldtk.paths import default_worlds_dir  # noqa: E402
+from ambition_ldtk_tools.area.structure import intgrid_ron, trestle  # noqa: E402
 
 sys.path.insert(0, str(TOOL_SPECS))
 sys.path.insert(0, str(TOOL_SPECS / "gate_network"))
 from district_scenery import body_box, piece  # noqa: E402
+from district_kit import supports  # noqa: E402
 import gates  # noqa: E402
 
 EVIL_LDTK = default_worlds_dir() / "evil.ldtk"
@@ -265,9 +267,10 @@ def standing(name, kind, x, floor):
             f'size: [{round(bw / PROP_PX)}, {round(bh / PROP_PX)}], fields: ( name: "{name}", kind: "{kind}" ) ),')
 
 
-def room(rid, entities, label_text, theme, music, bg, cameras=None):
+def room(rid, entities, label_text, theme, music, bg, cameras=None, structure=()):
     """A room's spec. `cameras`: its camera zones; one over the whole room
-    when none are given."""
+    when none are given. `structure`: the posts, beams and railings of its
+    galleries (`ambition_ldtk_tools.area.structure`)."""
     world_x, w, h = ROOMS_AT[rid]
     world_y = ROOMS_Y.get(rid, 0)
     cameras = cameras or [f'( type: "CameraZone", px: [0, 0], size: [{w}, {h}], fields: ( id: "{rid}_camera", name: "{rid}_camera", mode: "Default" ) ),']
@@ -287,6 +290,7 @@ def room(rid, entities, label_text, theme, music, bg, cameras=None):
     biome: "{theme}",
     parallax_theme: "{theme}",
     music_track: "{music}",
+    {intgrid_ron(structure=list(structure))}
     entities: [
         {body}
     ],
@@ -295,8 +299,8 @@ def room(rid, entities, label_text, theme, music, bg, cameras=None):
 """
 
 
-def castle(rid, entities, label_text, theme=CASTLE_THEME, music=CASTLE_MUSIC):
-    return room(rid, entities, label_text, theme, music, CASTLE_BG)
+def castle(rid, entities, label_text, theme=CASTLE_THEME, music=CASTLE_MUSIC, structure=()):
+    return room(rid, entities, label_text, theme, music, CASTLE_BG, structure=structure)
 
 
 def shell(rid, ground=64, ceiling=48):
@@ -389,7 +393,6 @@ def gatehouse():
         edge(f"{rid}_east", "on to the barracks", w - WALL, floor, BARRACKS, f"{BARRACKS}_west"),
         # The guard post at the gate, the posters, a searchlight at the far door.
         standing("guard_post", "castle_guard_post", 200, floor),
-        standing("gatehouse_gallery", "castle_gatehouse_gallery", 512, floor),
         standing("wanted_robot", "castle_wanted_poster", 420, floor - 150),
         standing("poster_obey", "castle_propaganda_poster_a", 830, floor - 170),
         standing("poster_papers", "castle_propaganda_poster_c", 1110, floor - 120),
@@ -417,7 +420,16 @@ def gatehouse():
         lock_wall(f"{rid}_drain_mouth", pit_x, floor, pit_w, pit_d, f"world.switch_on {DRAIN_LEVER}", "the cracked floor over the old drain",
                   look="castle_cracked_floor"),
     ]
-    return rid, castle(rid, e, "Castle Godwin: the gatehouse.", music=GATEHOUSE_MUSIC)
+    # The dais and the gallery stand on steel trestles; the gallery has a rail.
+    holes = ((pit_x, pit_x + pit_w), (s0, s1))
+    structure = [
+        *trestle(560, floor - 64, 192, floor, skip=holes),
+        *trestle(752, floor - 112, 112, floor, skip=holes),
+        *trestle(880, floor - 160, 224, floor, rails=True, skip=holes),
+        *trestle(1104, floor - 208, 80, floor, skip=holes),
+        *trestle(1200, floor - 256, 192, floor, rails=True, skip=holes),
+    ]
+    return rid, castle(rid, e, "Castle Godwin: the gatehouse.", music=GATEHOUSE_MUSIC, structure=structure)
 
 
 def barracks():
@@ -450,7 +462,7 @@ def barracks():
               ledge(f"bunk_{i}_low", x, floor - 112, 224), ledge(f"bunk_{i}_high", x, floor - 224, 224)]
     e += [
         standing("lockers_west", "castle_locker_row", 160, floor),
-        standing("barracks_bunk_walks", "castle_barracks_bunk_walks", 272, floor),
+        supports(287, 591, 1362, 113),
         standing("mess_table", "castle_mess_table", 1250, floor),
         standing("lockers_east", "castle_locker_row", 1900, floor),
         standing("poster_order", "castle_propaganda_poster_b", 880, floor - 260),
@@ -505,7 +517,7 @@ def tower():
         solid("top_floor", w - 384, top_floor, 384 - WALL, 32),
         edge(f"{rid}_top", "into the great hall", w - WALL, top_floor, GREAT_HALL, f"{GREAT_HALL}_west"),
         edge(f"{rid}_foot", "into the workshop", w - WALL, floor, WORKSHOP, "workshop_west"),
-        piece("castle_lab_service_tower", 16, 216, 1.0),
+        supports(16, 237, 874, 1491),
     ]
     walks = (
         (160, 1552, 288), (576, 1376, 288), (160, 1200, 704),
@@ -553,7 +565,7 @@ def great_hall():
         (f'( type: "EncounterTrigger", px: [320, 48], size: [64, {floor - 48}], fields: ( id: "{MUSTER}", '
          f'name: "{MUSTER}_trigger", camera_zoom: 1.2 ) ),'),
         lever(f"{rid}_again", "the gong of the muster", "Strike the gong", 128, floor, target=MUSTER),
-        piece("castle_muster_galleries", 368, 432, 1.0),
+        supports(400, 447, 1120, 385),
         ledge("gallery_west", 448, floor - 192, 320),
         ledge("gallery_east", w - 768, floor - 192, 320),
         solid("dais", w // 2 - 160, floor - 48, 320, 48),

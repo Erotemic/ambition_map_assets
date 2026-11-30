@@ -75,7 +75,7 @@ sys.path.insert(0, str(TOOL_SPECS))
 sys.path.insert(0, str(TOOL_SPECS / "gate_network"))
 
 from district_kit import (  # noqa: E402
-    WALL, WORLDS, door, edge, entity, ledge, make_rooms, paint, resident, room, run, sign, solid, start,
+    WALL, WORLDS, door, edge, entity, ledge, make_rooms, paint, resident, room, run, sign, solid, start, supports,
 )
 from district_scenery import piece  # noqa: E402
 import gates  # noqa: E402
@@ -405,7 +405,7 @@ def stair():
         door("noodle_temple_stair_door", "into the Noodly Temple", STAIR_DOOR_X, landing, NARTHEX, NARTHEX_DOOR),
         start(rid, 200, foot),
         *[ledge(name, left, top, right - left) for name, left, right, top in STAIR_OVERLOOK],
-        piece("noodle_temple_stair_fixtures", 16, 88, px=1.25),
+        supports(74, 90, 1830, 550),
         chest("a pilgrim's offering", "currency:30", STAIR_REST_LEFT + 80, STAIR_REST_TOP),
         sign("stair_sign_door", STAIR_DOOR_X - 60, landing - 170, "THE NOODLY TEMPLE. Colanders may be worn.", 400),
         parrot(rid, 1, 1100, 260),

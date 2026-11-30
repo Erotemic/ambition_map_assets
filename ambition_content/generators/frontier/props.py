@@ -11,6 +11,7 @@ piece names the top left of its frame in its room: the numbers are the art's
 from __future__ import annotations
 
 from district_scenery import piece
+from district_kit import supports
 
 #: Room -> [(kind, frame x, frame y[, the sheet's pixels to a world unit])],
 #: furthest back first. The big pieces are drawn at 1 px a unit, the rest at 2.
@@ -20,7 +21,6 @@ SCENERY = {
         ("frontier_pad_booth", 624, 480),
         ("frontier_pad_cargo", 976, 500),
         ("frontier_pad_loading_walk", 530, 482),
-        ("frontier_pad_service_steps", 1736, 480),
     ],
     "frontier_main_street": [
         ("frontier_saloon_front", 150, 150),
@@ -105,6 +105,16 @@ SCENERY = {
 }
 
 
+#: Room -> the boxes of its built structures: the walks in each box get
+#: posts, braces and railings on the room's Structure layer at `area create`
+#: (`district_kit.supports`). A built structure is cells, not a prop.
+SUPPORTS = {
+    "frontier_landing_pad": [
+        (1752, 484, 200, 158),  # frontier_pad_service_steps
+    ],
+}
+
+
 def scenery(rid: str) -> list[str]:
     """The `Prop` entities of room `rid`'s scenery, furthest back first."""
-    return [piece(kind, x, y, *rest) for kind, x, y, *rest in SCENERY.get(rid, ())]
+    return [piece(kind, x, y, *rest) for kind, x, y, *rest in SCENERY.get(rid, ())] + [supports(*box) for box in SUPPORTS.get(rid, ())]

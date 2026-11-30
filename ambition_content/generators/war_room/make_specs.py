@@ -37,7 +37,7 @@ SPEC_OUT = Path(tempfile.gettempdir()) / "ambition_war_room_specs"
 SPEC_OUT.mkdir(exist_ok=True)
 sys.path.insert(0, str(TOOL_SPECS))
 
-from district_kit import SANDBOX_LDTK, WALL, WORLDS, add_entities, door, entity, ledge, make_rooms, room, run, sign, solid, start  # noqa: E402
+from district_kit import SANDBOX_LDTK, WALL, WORLDS, add_entities, door, entity, ledge, make_rooms, room, run, sign, solid, start, supports  # noqa: E402
 from district_scenery import piece  # noqa: E402
 
 WORLD = WORLDS / "evil.ldtk"
@@ -76,7 +76,7 @@ def war_room():
         solid("west_wall", 0, 32, WALL, FLOOR - 32),
         solid("east_wall", w - WALL, 32, WALL, FLOOR - 32),
         piece("war_room_command_wall", 16, 32, px=1),
-        piece("war_room_galleries", 416, 416, px=1),
+        supports(432, 432, 1056, 272),
         door(ENTRY, "back to the hall", 48, FLOOR, HALL, HALL_DOOR),
         start(ROOM, 150, FLOOR),
         *[ledge(f"war_room_step_{i}", left, top, right - left)

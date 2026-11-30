@@ -11,6 +11,7 @@ room: the numbers are the art's (its `PIECES` frames); change them with it.
 from __future__ import annotations
 
 from district_scenery import piece
+from district_kit import supports
 
 #: Room -> [(kind, frame x, frame y)], furthest back first.
 SCENERY = {
@@ -32,11 +33,20 @@ SCENERY = {
     ],
     "neural_echo_chamber": [
         ("neural_echo_screens", 16, 32),
-        ("neural_echo_viewing_balcony", 240, 268),
+    ],
+}
+
+
+#: Room -> the boxes of its built structures: the walks in each box get
+#: posts, braces and railings on the room's Structure layer at `area create`
+#: (`district_kit.supports`). A built structure is cells, not a prop.
+SUPPORTS = {
+    "neural_echo_chamber": [
+        (256, 299, 864, 213),  # neural_echo_viewing_balcony
     ],
 }
 
 
 def scenery(rid: str) -> list[str]:
     """The `Prop` entities of room `rid`'s scenery, furthest back first."""
-    return [piece(kind, x, y, *rest) for kind, x, y, *rest in SCENERY.get(rid, ())]
+    return [piece(kind, x, y, *rest) for kind, x, y, *rest in SCENERY.get(rid, ())] + [supports(*box) for box in SUPPORTS.get(rid, ())]

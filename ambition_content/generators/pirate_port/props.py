@@ -12,6 +12,7 @@ clutter) names each place.
 from __future__ import annotations
 
 from district_scenery import piece
+from district_kit import supports
 
 #: Room -> [(kind, frame x, frame y)], furthest back first.
 SCENERY = {
@@ -35,7 +36,6 @@ SCENERY = {
         ("port_waterfront_west", 0, 160),
         ("port_waterfront_middle", 540, 140),
         ("port_tavern_front", 1080, 160),
-        ("port_waterfront_stair", 396, 560),
         ("port_chandler_stall", 750, 630),
         ("port_chandlery", 1660, 420),
         ("port_net_loft", 2076, 356),
@@ -55,16 +55,15 @@ SCENERY = {
     # The Lighthouse Point (`targets/props/pirate_lighthouse_props.py`).
     "pirate_lighthouse_point": [("point_cottage", 290, 760), ("point_lighthouse", 420, 200)],
     "pirate_port_docks": [
-        ("port_gantry", 0, 220),
         ("port_warehouse", 828, 440),
         ("port_brig", 1496, 196),
         ("port_dock_clutter", 250, 728),
         ("port_lamp_post", 2636, 664),
         ("port_cove_entrance", 2664, 568),
-        ("port_east_pier_supports", 1616, 768),
         ("port_swim_landing", 832, 732),
         ("port_swim_landing", 1616, 732),
         ("port_swim_landing", 2624, 732),
+        ("port_gantry_crane", 784, 224),
     ],
 }
 
@@ -75,8 +74,8 @@ SCENERY = {
 COVE = "pirate_cove"
 COVE_SCENERY = [
     ("cove_cave", 0, 0),
-    ("cove_ledges", 300, 0),
     ("cove_doorways", 40, 438),
+    ("cove_skyship_pennant", 760, 180),
     ("cove_dressing", 120, 498),
 ]
 
@@ -98,6 +97,20 @@ def cove_scenery_yaml(generator: str) -> str:
     return f"# The pirate cove's scenery. Written by {generator}.\nlevel_id: {COVE}\nentities:\n" + "\n".join(rows) + "\n"
 
 
+#: Room -> the boxes of its built structures: the walks in each box get
+#: posts, braces and railings on the room's Structure layer at `area create`
+#: (`district_kit.supports`). A built structure is cells, not a prop.
+SUPPORTS = {
+    "pirate_port_waterfront": [
+        (400, 560, 256, 208),  # port_waterfront_stair
+    ],
+    "pirate_port_docks": [
+        (4, 232, 879, 696),  # port_gantry
+        (1616, 768, 1200, 160),  # port_east_pier_supports
+    ],
+}
+
+
 def scenery(room_id: str) -> list[str]:
     """The prop entity lines of `room_id`."""
-    return [piece(kind, x, y, name=f"{kind}_{i}") for i, (kind, x, y) in enumerate(SCENERY.get(room_id, []))]
+    return [piece(kind, x, y, name=f"{kind}_{i}") for i, (kind, x, y) in enumerate(SCENERY.get(room_id, []))] + [supports(*box) for box in SUPPORTS.get(room_id, ())]

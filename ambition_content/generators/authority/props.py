@@ -14,7 +14,7 @@ names the top left of its frame in its room: the numbers are the art's (its
 from __future__ import annotations
 
 from district_scenery import piece
-from district_kit import entity, ledge, solid
+from district_kit import entity, ledge, solid, supports
 
 #: Room -> [(kind, frame x, frame y)], furthest back first.
 SCENERY = {
@@ -23,12 +23,9 @@ SCENERY = {
         ("authority_baggage_wall_east", 1176, 696),
         ("authority_baggage_hall", 360, 696),
         ("authority_baggage_lift_shaft", 1100, 598),
-        ("authority_stairwell", 1720, 620),
-        ("authority_catwalk", 940, 470),
         ("authority_info_booth", 620, 400),
     ],
     "authority_plaza": [
-        ("authority_clock_walk", 508, 394),
         ("authority_clock_arcade", 0, 140),
         ("authority_blossom_tree", 780, 160),
         ("authority_notice_board", 1610, 420),
@@ -39,6 +36,20 @@ SCENERY = {
         ("authority_office_pigeonholes", 916, 266),
         ("authority_serving_board", 516, 156),
         ("authority_ticket_dispenser", 224, 482),
+    ],
+}
+
+
+#: Room -> the boxes of its built structures: the walks in each box get
+#: posts, braces and railings on the room's Structure layer at `area create`
+#: (`district_kit.supports`). A built structure is cells, not a prop.
+SUPPORTS = {
+    "authority_concourse": [
+        (1740, 640, 400, 384),  # authority_stairwell
+        (960, 474, 760, 166),  # authority_catwalk
+    ],
+    "authority_plaza": [
+        (512, 400, 544, 240),  # authority_clock_walk
     ],
 }
 
@@ -61,6 +72,7 @@ def scenery(rid: str) -> list[str]:
             freight("catwalk_crate_stack", 1386, 456, size="small"),
             freight("catwalk_case", 1520, 512, size="case"),
         ]
+    entities += [supports(*box) for box in SUPPORTS.get(rid, ())]
     return entities
 
 
