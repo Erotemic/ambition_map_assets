@@ -132,7 +132,7 @@ ROOMS_AT = {
     # stage, the shape of the screen, so the camera shows all of it: the
     # three doors, the host, and the whole of A NEW CAR's charge
     # (`docs/planning/game/monty-show-exhibition.md`).
-    BALLROOM: (12400, 1600, 912),
+    BALLROOM: (12400, 1440, 800),
     # 160 wider than its art at the east end: ground past the mine's hole for
     # whoever comes in from the meadow (the hole was 48 from the edge, and
     # an arrival fell straight down it).
@@ -899,9 +899,9 @@ def hotel_lift():
 #: The stage (`math_ballroom_props.py` draws on these numbers): each
 #: alcove's centre, its half width and its top; the header over it, which
 #: the raised panel rolls up behind; and the frame of bulbs round it.
-ALCOVES = (560, 900, 1240)
-ALCOVE_HALF, ALCOVE_TOP = 150, 638
-HEADER_TOP, HEADER_HALF, HEADER_BOTTOM = 400, 160, 652
+ALCOVES = (540, 880, 1220)
+ALCOVE_HALF, ALCOVE_TOP = 150, 526
+HEADER_TOP, HEADER_HALF, HEADER_BOTTOM = 288, 160, 540
 LIGHTS_HALF = 176
 #: The game show's flags. `math.yarn` deals a round: the door that hides the
 #: car (`monty_car_is_N`), the contestant's pick and the door the host will
@@ -919,14 +919,14 @@ NEW_CAR_SIZE = (290, 68)
 #: Behind a door: the goat, and the parked car (w, h).
 SHOW_GOAT = (100, 80)
 SHOW_CAR = (210, 90)
-#: The prize case east of the stage (x, w, h on the floor) and the chest in
+#: The prize case west of the doors (x, w, h on the floor) and the chest in
 #: it, on the case's base, inside the case on each side so that a body
 #: outside does not touch it.
-PRIZE_CASE = (1450, 96, 88)
-PRIZE_CHEST = (1460, 76, 58)
+PRIZE_CASE = (150, 96, 88)
+PRIZE_CHEST = (160, 76, 58)
 PRIZE_BASE = 10
-#: Where the host stands, west of the doors.
-MONTY_X = 260
+#: Where the host stands, between the prize case and the doors.
+MONTY_X = 300
 
 
 def lock_wall(wall_id, name, x, y, w, h, gated_by, look):
@@ -946,7 +946,7 @@ def prize(character, dialogue, prompt, cx, size, floor, flag):
     room is live)."""
     w, h = size
     return (f'( type: "NpcSpawn", px: [{cx - w // 2}, {floor - h}], size: [{w}, {h}], fields: ( character_id: "{character}", '
-            f'prompt: "{prompt}", dialogue_id: "{dialogue}", present_when: "world.flag_set {flag}" ) ),')
+            f'prompt: "{prompt}", dialogue_id: "{dialogue}", present_when: "world.flag_set {flag}", arrives_in: "Behind" ) ),')
 
 
 def new_car(n, floor):
@@ -957,7 +957,8 @@ def new_car(n, floor):
     cx = ALCOVES[n - 1]
     return (f'( type: "BossSpawn", px: [{cx - w // 2}, {floor - h}], size: [{w}, {h}], '
             f'fields: ( name: "A NEW CAR!", brain: "PhaseScript:new_car", encounter_id: "{NEW_CAR.format(n)}", '
-            f'present_when: "world.flag_set {MONTY_PRIZE.format(n)}", wakes_when: "world.flag_set {MONTY_CAR_GO}" ) ),')
+            f'present_when: "world.flag_set {MONTY_PRIZE.format(n)}", wakes_when: "world.flag_set {MONTY_CAR_GO}", '
+            f'arrives_in: "Behind" ) ),')
 
 
 def hotel_ballroom():
@@ -978,7 +979,7 @@ def hotel_ballroom():
         solid("east_wall", w - WALL, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
         door(f"{rid}_door", "back to the lobby", 40, floor, LOBBY, f"{LOBBY}_ballroom"),
         f'( type: "PlayerStart", px: [120, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
-        label("ballroom_sign", 520, 200, "TONIGHT: PICK A DOOR. THEN SWITCH. ALWAYS SWITCH.", 560),
+        label("ballroom_sign", ALCOVES[1] - 280, 210, "TONIGHT: PICK A DOOR. THEN SWITCH. ALWAYS SWITCH.", 560),
         label("ballroom_sign_prize", PRIZE_CASE[0] - 20, floor - PRIZE_CASE[2] - 40, "TONIGHT'S PRIZE", 140),
         # The prize case: it opens when a round is won, and the next round
         # shuts it.
@@ -990,8 +991,11 @@ def hotel_ballroom():
         f'( type: "NpcSpawn", px: [{MONTY_X - 16}, {floor - 64}], size: [32, 64], fields: ( character_id: "npc_math_monty", '
         f'brain_override: "stand_still", prompt: "Talk", dialogue_id: "hotel_monty_carlo" ) ),',
     ]
-    # Behind each door, what the round put there; then the door's panel, its
-    # header and its bulbs, in that order, so each draws over the one before.
+    # Behind each door, what the round put there, which arrives behind the
+    # playable plane (`arrives_in`); then the door's panel, its header and
+    # its bulbs, in that order, so each draws over the one before. They are
+    # drawn over those backdrop bodies and under the cast (`prop_sheets.ron`
+    # `over: BackdropBodies`), so the player and the host are in front.
     for n, cx in enumerate(ALCOVES, 1):
         e += [
             prize("npc_math_goat", "hotel_show_goat", "Look at the goat", cx, SHOW_GOAT, floor, MONTY_GOAT.format(n)),
@@ -1004,9 +1008,9 @@ def hotel_ballroom():
             prop(f"show_header_{n}", f"math_show_header_{n}", cx - HEADER_HALF, HEADER_TOP, 2 * HEADER_HALF, HEADER_BOTTOM - HEADER_TOP),
             prop(f"show_lights_{n}", "math_show_lights", cx - LIGHTS_HALF, HEADER_BOTTOM - 24, 2 * LIGHTS_HALF, floor - HEADER_BOTTOM + 24),
         ]
-    # The camera shows the whole stage: the room is the shape of the screen
-    # at twice the player's view.
-    return rid, room(rid, e, "Hylbert's Hotel: the ballroom. Tonight: three doors.", theme=INTERIOR, music=SHOW_MUSIC, zoom=2.0)
+    # The camera is a little closer than the stage: at 1.6 times the
+    # player's view it shows 1280 by 720 of the 1440 by 800 room.
+    return rid, room(rid, e, "Hylbert's Hotel: the ballroom. Tonight: three doors.", theme=INTERIOR, music=SHOW_MUSIC, zoom=1.6)
 
 
 #: The woods (the art, `targets/props/math_woods_props.py`, is drawn on
