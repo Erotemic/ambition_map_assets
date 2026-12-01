@@ -84,7 +84,6 @@ LOBBY, CORRIDOR, LIFT = "math_hotel_lobby", "math_hotel_corridor", "math_hotel_l
 #: The hotel's ballroom (a game show of three doors) and the closets behind
 #: its doors: a goat, a car, a goat.
 BALLROOM = "math_hotel_ballroom"
-CLOSETS = ("math_hotel_door_1", "math_hotel_door_2", "math_hotel_door_3")
 #: Out of town east of the summit (Jon, 2026-10-30: "out of town zones with
 #: enemies"): the Fractal Woods.
 WOODS = "math_fractal_woods"
@@ -129,15 +128,11 @@ ROOMS_AT = {
     CORRIDOR: (8500 + 1280, 1600, 448),
     # The lift's shaft, behind the lobby's lift gate (a door: it is inside).
     LIFT: (11600, 640, 1600),
-    # The ballroom, through a door west of the front desk, and its closets.
-    BALLROOM: (12400, 1280, 576),
-    # Each closet is a showroom: the car behind its door drives at a
-    # contestant who won it (A NEW CAR!, `docs/planning/game/bosses.md`).
-    # The shape of the screen, so the camera shows all of it: both portal
-    # ends and the whole of a charge.
-    CLOSETS[0]: (13760, 1600, 912),
-    CLOSETS[1]: (13760 + 2000, 1600, 912),
-    CLOSETS[2]: (13760 + 4000, 1600, 912),
+    # The ballroom, through a door west of the front desk: one game-show
+    # stage, the shape of the screen, so the camera shows all of it: the
+    # three doors, the host, and the whole of A NEW CAR's charge
+    # (`docs/planning/game/monty-show-exhibition.md`).
+    BALLROOM: (12400, 1600, 912),
     # 160 wider than its art at the east end: ground past the mine's hole for
     # whoever comes in from the meadow (the hole was 48 from the edge, and
     # an arrival fell straight down it).
@@ -156,7 +151,7 @@ ROOMS_Y = {
     HALL: ROOMS_AT[STREET][2],
     # The buildings' insides (doors: anywhere in the world) are under the
     # town, out of the way of the woods east of the summit.
-    **{rid: INSIDES_Y for rid in (CAFE, OFFICE, OBSERVATORY, LOBBY, LIFT, BALLROOM, *CLOSETS)},
+    **{rid: INSIDES_Y for rid in (CAFE, OFFICE, OBSERVATORY, LOBBY, LIFT, BALLROOM)},
     CORRIDOR: INSIDES_Y + (576 - 64) - (448 - 64),
     # The woods' floor (y 704) level with the summit (the street's y 560).
     WOODS: 560 - 704,
@@ -901,32 +896,37 @@ def hotel_lift():
     return rid, room(rid, e, "Hylbert's Hotel: the lift. It only goes up.", theme=INTERIOR)
 
 
-#: The ballroom's stage doors (x), one to each closet.
-STAGE_DOORS = (360, 616, 872)
-#: The game show's flags (`math.yarn` `hotel_monty_carlo` sets them; each
-#: round clears them first). Door k: its curtain is open, and what stands
-#: behind it (a goat or the car). The prize case is open for a winner.
+#: The stage (`math_ballroom_props.py` draws on these numbers): each
+#: alcove's centre, its half width and its top; the header over it, which
+#: the raised panel rolls up behind; and the frame of bulbs round it.
+ALCOVES = (560, 900, 1240)
+ALCOVE_HALF, ALCOVE_TOP = 150, 638
+HEADER_TOP, HEADER_HALF, HEADER_BOTTOM = 400, 160, 652
+LIGHTS_HALF = 176
+#: The game show's flags. `math.yarn` deals a round: the door that hides the
+#: car (`monty_car_is_N`), the contestant's pick and the door the host will
+#: open, then the final door. The room story (`rhai/monty_show.rhai`) opens
+#: the doors on stage and sets what stands behind each: a goat, the parked
+#: car of a lost round, or the prize car of a won one, which wakes when its
+#: reveal is over (`monty_car_go`).
 MONTY_OPEN, MONTY_GOAT, MONTY_CAR = "monty_open_{}", "monty_goat_{}", "monty_car_{}"
 MONTY_WON = "monty_won"
-#: Door k hid the car of a round the contestant won: the car is awake.
 MONTY_PRIZE = "monty_prize_{}"
-#: The car's placement in closet k (its save key).
+MONTY_CAR_GO = "monty_car_go"
+#: The prize car of door n (its save key) and its body box.
 NEW_CAR = "hylbert_hotel.new_car_{}"
 NEW_CAR_SIZE = (290, 68)
+#: Behind a door: the goat, and the parked car (w, h).
+SHOW_GOAT = (100, 80)
+SHOW_CAR = (210, 90)
 #: The prize case east of the stage (x, w, h on the floor) and the chest in
-#: it (x, w, h), on the case's base (the art's), inside the case on each
-#: side so that a body outside does not touch it.
-PRIZE_CASE = (1000, 96, 88)
-PRIZE_CHEST = (1010, 76, 58)
+#: it, on the case's base, inside the case on each side so that a body
+#: outside does not touch it.
+PRIZE_CASE = (1450, 96, 88)
+PRIZE_CHEST = (1460, 76, 58)
 PRIZE_BASE = 10
-#: A closet: its curtain (x0, its width, floor to ceiling), and where the
-#: goat and the car stand behind it (x, w, h: their placements). The won car
-#: waits at the far end of the showroom.
-CLOSET_CURTAIN_X = 160
-CLOSET_CURTAIN_W = 96
-CLOSET_GOAT = (750, 100, 80)
-CLOSET_CAR = (695, 210, 90)
-CLOSET_NEW_CAR_X = 1250
+#: Where the host stands, west of the doors.
+MONTY_X = 260
 
 
 def lock_wall(wall_id, name, x, y, w, h, gated_by, look):
@@ -936,26 +936,49 @@ def lock_wall(wall_id, name, x, y, w, h, gated_by, look):
             f'gated_by: "{gated_by}", look: "{look}" ) ),')
 
 
+def prop(name, kind, x, y, w, h):
+    return f'( type: "Prop", px: [{x}, {y}], size: [{w}, {h}], fields: ( name: "{name}", kind: "{kind}" ) ),'
+
+
+def prize(character, dialogue, prompt, cx, size, floor, flag):
+    """What stands behind a door: an actor on the stage only while the
+    round's `flag` is set (`present_when`: it arrives and leaves while the
+    room is live)."""
+    w, h = size
+    return (f'( type: "NpcSpawn", px: [{cx - w // 2}, {floor - h}], size: [{w}, {h}], fields: ( character_id: "{character}", '
+            f'prompt: "{prompt}", dialogue_id: "{dialogue}", present_when: "world.flag_set {flag}" ) ),')
+
+
+def new_car(n, floor):
+    """The prize car of door n: a boss placement on the stage while the
+    contestant has won the car behind door n, asleep until its reveal is
+    over."""
+    w, h = NEW_CAR_SIZE
+    cx = ALCOVES[n - 1]
+    return (f'( type: "BossSpawn", px: [{cx - w // 2}, {floor - h}], size: [{w}, {h}], '
+            f'fields: ( name: "A NEW CAR!", brain: "PhaseScript:new_car", encounter_id: "{NEW_CAR.format(n)}", '
+            f'present_when: "world.flag_set {MONTY_PRIZE.format(n)}", wakes_when: "world.flag_set {MONTY_CAR_GO}" ) ),')
+
+
 def hotel_ballroom():
-    """The hotel's ballroom, made a game show: three doors on the stage, a
-    closet behind each, and the host. Each round he hides the car behind one
-    door; the closets show what is behind them only when he opens them. A
-    winner takes the chest in the prize case. Out of the lobby by the door
-    west of the desk."""
+    """The hotel's ballroom, made a game-show stage: three numbered doors in
+    the back wall, each a roller panel over an alcove, and the host. A round
+    is a show: the host opens a goat door, the contestant stays or switches,
+    and the final door goes up on a goat or on A NEW CAR, which drives out
+    and is fought on this stage. A winner takes the chest in the prize case.
+    Out of the lobby by the door west of the desk."""
     rid = BALLROOM
     _, w, h = ROOMS_AT[rid]
     floor = h - INSIDE_FLOOR
     e = [
-        f'( type: "Prop", px: [16, {INSIDE_CEILING}], size: [{w - 32}, {floor - INSIDE_CEILING}], fields: ( name: "ballroom_stage", kind: "math_ballroom_room" ) ),',
+        prop("show_stage", "math_show_stage", 16, INSIDE_CEILING, w - 32, floor - INSIDE_CEILING),
         solid("floor", 0, floor, w, INSIDE_FLOOR),
         solid("ceiling", 0, 0, w, INSIDE_CEILING),
         solid("west_wall", 0, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
         solid("east_wall", w - WALL, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
         door(f"{rid}_door", "back to the lobby", 40, floor, LOBBY, f"{LOBBY}_ballroom"),
         f'( type: "PlayerStart", px: [120, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
-        *[door(f"{rid}_door_{k + 1}", f"door number {k + 1}", x, floor, CLOSETS[k], f"{CLOSETS[k]}_door") for k, x in enumerate(STAGE_DOORS)],
-        label("ballroom_sign", 360, 80, "TONIGHT: PICK A DOOR. THEN SWITCH. ALWAYS SWITCH.", 560),
-        label("ballroom_sign_odds", 940, 270, "STAY 1/3   SWITCH 2/3", 300),
+        label("ballroom_sign", 520, 200, "TONIGHT: PICK A DOOR. THEN SWITCH. ALWAYS SWITCH.", 560),
         label("ballroom_sign_prize", PRIZE_CASE[0] - 20, floor - PRIZE_CASE[2] - 40, "TONIGHT'S PRIZE", 140),
         # The prize case: it opens when a round is won, and the next round
         # shuts it.
@@ -963,63 +986,27 @@ def hotel_ballroom():
          f'fields: ( name: "the prize money", reward: "currency:200" ) ),'),
         lock_wall("math_hotel_prize_case", "the prize case", PRIZE_CASE[0], floor - PRIZE_CASE[2], PRIZE_CASE[1], PRIZE_CASE[2],
                   f"world.flag_set {MONTY_WON}", "math_prize_case"),
-        # The host, west of the stage (`math.yarn` `hotel_monty_carlo`).
-        f'( type: "NpcSpawn", px: [{230 - 16}, {floor - 64}], size: [32, 64], fields: ( character_id: "npc_math_monty", '
+        # The host, west of the doors (`math.yarn` `hotel_monty_carlo`).
+        f'( type: "NpcSpawn", px: [{MONTY_X - 16}, {floor - 64}], size: [32, 64], fields: ( character_id: "npc_math_monty", '
         f'brain_override: "stand_still", prompt: "Talk", dialogue_id: "hotel_monty_carlo" ) ),',
     ]
-    return rid, room(rid, e, "Hylbert's Hotel: the ballroom. Tonight: three doors.", theme=INTERIOR, music=SHOW_MUSIC)
-
-
-def prize(character, dialogue, prompt, x, w, h, floor, flag):
-    """What stands behind a door: an actor in its closet only while the
-    round's `flag` is set (`present_when`, answered when the closet is
-    built)."""
-    return (f'( type: "NpcSpawn", px: [{x}, {floor - h}], size: [{w}, {h}], fields: ( character_id: "{character}", '
-            f'prompt: "{prompt}", dialogue_id: "{dialogue}", present_when: "world.flag_set {flag}" ) ),')
-
-
-def new_car(n, floor):
-    """The car of closet n, awake: a boss placement present only when the
-    contestant won the car behind door n (`math.yarn` sets the flag)."""
-    w, h = NEW_CAR_SIZE
-    return (f'( type: "BossSpawn", px: [{CLOSET_NEW_CAR_X}, {floor - h}], size: [{w}, {h}], '
-            f'fields: ( name: "A NEW CAR!", brain: "PhaseScript:new_car", encounter_id: "{NEW_CAR.format(n)}", '
-            f'present_when: "world.flag_set {MONTY_PRIZE.format(n)}" ) ),')
-
-
-def hotel_closet(k):
-    """Behind stage door k: a showroom, its curtain, and behind the curtain
-    a goat or the car. A contestant who won the car finds it awake: the car
-    drives at them (A NEW CAR!). The curtain is a `LockWall` that stands until the
-    host opens door k. The goat and the car are actors (`npc_math_goat`,
-    `npc_math_car`) placed `present_when` the round says they are behind
-    door k, which it says only once the door is open. So the closet shows
-    nothing of the round before the door is opened."""
-    def make():
-        rid = CLOSETS[k]
-        _, w, h = ROOMS_AT[rid]
-        floor = h - INSIDE_FLOOR
-        n = k + 1
-        gx, gw, gh = CLOSET_GOAT
-        cx, cw, ch = CLOSET_CAR
-        e = [
-            solid("floor", 0, floor, w, INSIDE_FLOOR),
-            solid("ceiling", 0, 0, w, INSIDE_CEILING),
-            solid("west_wall", 0, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
-            solid("east_wall", w - WALL, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
-            door(f"{rid}_door", "back to the stage", 40, floor, BALLROOM, f"{BALLROOM}_door_{k + 1}"),
-            f'( type: "PlayerStart", px: [110, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
-            lock_wall(f"{rid}_curtain", f"the curtain of door number {n}", CLOSET_CURTAIN_X, INSIDE_CEILING, CLOSET_CURTAIN_W,
-                      floor - INSIDE_CEILING, f"world.flag_set {MONTY_OPEN.format(n)}", "math_closet_curtain"),
-            prize("npc_math_goat", "hotel_show_goat", "Look at the goat", gx, gw, gh, floor, MONTY_GOAT.format(n)),
-            prize("npc_math_car", "hotel_show_car", "Look at the car", cx, cw, ch, floor, MONTY_CAR.format(n)),
+    # Behind each door, what the round put there; then the door's panel, its
+    # header and its bulbs, in that order, so each draws over the one before.
+    for n, cx in enumerate(ALCOVES, 1):
+        e += [
+            prize("npc_math_goat", "hotel_show_goat", "Look at the goat", cx, SHOW_GOAT, floor, MONTY_GOAT.format(n)),
+            prize("npc_math_car", "hotel_show_car", "Look at the car", cx, SHOW_CAR, floor, MONTY_CAR.format(n)),
             new_car(n, floor),
         ]
-        # The view is twice the player's, so the car is seen as it comes at
-        # them. The camera stops a zoom out where the view fills the room, so
-        # a large view preset shows the showroom and nothing past its walls.
-        return rid, room(rid, e, f"Behind door number {n}.", theme=INTERIOR, music=SHOW_MUSIC, zoom=2.0)
-    return make
+    for n, cx in enumerate(ALCOVES, 1):
+        e += [
+            prop(f"show_panel_{n}", f"math_show_panel_{n}", cx - ALCOVE_HALF, ALCOVE_TOP, 2 * ALCOVE_HALF, floor - ALCOVE_TOP),
+            prop(f"show_header_{n}", f"math_show_header_{n}", cx - HEADER_HALF, HEADER_TOP, 2 * HEADER_HALF, HEADER_BOTTOM - HEADER_TOP),
+            prop(f"show_lights_{n}", "math_show_lights", cx - LIGHTS_HALF, HEADER_BOTTOM - 24, 2 * LIGHTS_HALF, floor - HEADER_BOTTOM + 24),
+        ]
+    # The camera shows the whole stage: the room is the shape of the screen
+    # at twice the player's view.
+    return rid, room(rid, e, "Hylbert's Hotel: the ballroom. Tonight: three doors.", theme=INTERIOR, music=SHOW_MUSIC, zoom=2.0)
 
 
 #: The woods (the art, `targets/props/math_woods_props.py`, is drawn on
@@ -1325,7 +1312,7 @@ def fibonacci_meadow():
 
 # The meadow before the woods: the woods grew east into where it was.
 ROOMS = (gate_hall, street, cafe, surveyors_office, observatory, zeno_aqueduct, hotel_lobby, hotel_corridor, hotel_lift,
-         hotel_ballroom, *[hotel_closet(k) for k in range(3)], fibonacci_meadow, fractal_woods,
+         hotel_ballroom, fibonacci_meadow, fractal_woods,
          mobius_mine, fractal_roots, conjectures, tower_of_hanoi)
 ROOMS += haunted_wing.builders(sys.modules[__name__])
 
