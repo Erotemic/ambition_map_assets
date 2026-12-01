@@ -503,8 +503,9 @@ def floor_hole(zone, x0, x1, floor, h, to_room, to_zone, name):
 
 
 def void_room(rid, e, at, size, title, music, dangerous=False):
+    # The backdrop varies by room; keep the Void terrain and its dressing.
     return rid, room(rid, e, at=at, size=size, biome=VOID_BIOME, music=music, bg=VOID_BG, title=title, generator=GENERATOR,
-                     dangerous=dangerous)
+                     dangerous=dangerous, extra=f'\n    backdrop: "{rid.removeprefix("magical_")}",')
 
 
 def void_fighter(rid: str, character: str, x: int, floor: int, brain: str = "") -> str:
