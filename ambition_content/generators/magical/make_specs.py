@@ -503,8 +503,10 @@ def floor_hole(zone, x0, x1, floor, h, to_room, to_zone, name):
 
 
 def void_room(rid, e, at, size, title, music, dangerous=False):
+    """A room of the Void. Its terrain is the Void's; its background is its
+    own place in the Void (`magical_void_rift` shows `void_rift`)."""
     return rid, room(rid, e, at=at, size=size, biome=VOID_BIOME, music=music, bg=VOID_BG, title=title, generator=GENERATOR,
-                     dangerous=dangerous)
+                     dangerous=dangerous, parallax_theme=rid.replace("magical_", "", 1))
 
 
 def void_fighter(rid: str, character: str, x: int, floor: int, brain: str = "") -> str:
