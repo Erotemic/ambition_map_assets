@@ -63,6 +63,7 @@ from district_kit import supports  # noqa: E402
 
 MATH_LDTK = default_worlds_dir() / "math.ldtk"
 INTRO_LDTK = default_worlds_dir() / "intro.ldtk"
+SANDBOX_LDTK = default_worlds_dir() / "sandbox.ldtk"
 
 BIOME = "math_town"
 MUSIC = "math_town_day"
@@ -84,6 +85,13 @@ LOBBY, CORRIDOR, LIFT = "math_hotel_lobby", "math_hotel_corridor", "math_hotel_l
 #: The hotel's ballroom (a game show of three doors) and the closets behind
 #: its doors: a goat, a car, a goat.
 BALLROOM = "math_hotel_ballroom"
+#: The Hall of Bosses' practice copy of the stage, with only A NEW CAR on it,
+#: behind a door of the hall (Jon, 2026-11-11: every boss has a copy there).
+HALL_STAGE = "hall_new_car_stage"
+HALL_STAGE_DOOR = "hall_to_new_car"
+HALL_STAGE_RETURN = "hall_new_car_return"
+HALL_NEW_CAR = "hall.new_car"
+BOSS_HALL = "hall_of_bosses"
 #: Out of town east of the summit (Jon, 2026-10-30: "out of town zones with
 #: enemies"): the Fractal Woods.
 WOODS = "math_fractal_woods"
@@ -133,6 +141,7 @@ ROOMS_AT = {
     # three doors, the host, and the whole of A NEW CAR's charge
     # (`docs/planning/game/monty-show-exhibition.md`).
     BALLROOM: (12400, 1440, 800),
+    HALL_STAGE: (14000, 1440, 800),
     # 160 wider than its art at the east end: ground past the mine's hole for
     # whoever comes in from the meadow (the hole was 48 from the edge, and
     # an arrival fell straight down it).
@@ -151,7 +160,7 @@ ROOMS_Y = {
     HALL: ROOMS_AT[STREET][2],
     # The buildings' insides (doors: anywhere in the world) are under the
     # town, out of the way of the woods east of the summit.
-    **{rid: INSIDES_Y for rid in (CAFE, OFFICE, OBSERVATORY, LOBBY, LIFT, BALLROOM)},
+    **{rid: INSIDES_Y for rid in (CAFE, OFFICE, OBSERVATORY, LOBBY, LIFT, BALLROOM, HALL_STAGE)},
     CORRIDOR: INSIDES_Y + (576 - 64) - (448 - 64),
     # The woods' floor (y 704) level with the summit (the street's y 560).
     WOODS: 560 - 704,
@@ -228,9 +237,11 @@ def gate(ring, portal, zone, x, floor, to_room, to_zone, name):
 DANGEROUS = {"math_zeno_aqueduct", *haunted_wing.ROOMS_AT}
 
 
-def room(rid, entities, label_text, theme=BIOME, *, bg=BG, music=MUSIC, zoom=None):
+def room(rid, entities, label_text, theme=BIOME, *, bg=BG, music=MUSIC, zoom=None, practice=False):
     world_x, w, h = ROOMS_AT[rid]
     danger = "\n    dangerous: true," if rid in DANGEROUS else ""
+    if practice:
+        danger += "\n    practice: true,"
     world_y = ROOMS_Y.get(rid, 0)
     zoomed = f", zoom: {zoom}" if zoom else ""
     fixtures = [
@@ -961,6 +972,31 @@ def new_car(n, floor):
             f'arrives_in: "Behind" ) ),')
 
 
+def stage_shell(rid, floor):
+    """The stage's backdrop, floor, ceiling and walls."""
+    _, w, _ = ROOMS_AT[rid]
+    return [
+        prop("show_stage", "math_show_stage", 16, INSIDE_CEILING, w - 32, floor - INSIDE_CEILING),
+        solid("floor", 0, floor, w, INSIDE_FLOOR),
+        solid("ceiling", 0, 0, w, INSIDE_CEILING),
+        solid("west_wall", 0, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
+        solid("east_wall", w - WALL, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
+    ]
+
+
+def stage_doors(floor):
+    """Each door's panel, its header and its bulbs, in that order, so each
+    draws over the one before."""
+    e = []
+    for n, cx in enumerate(ALCOVES, 1):
+        e += [
+            prop(f"show_panel_{n}", f"math_show_panel_{n}", cx - ALCOVE_HALF, ALCOVE_TOP, 2 * ALCOVE_HALF, floor - ALCOVE_TOP),
+            prop(f"show_header_{n}", f"math_show_header_{n}", cx - HEADER_HALF, HEADER_TOP, 2 * HEADER_HALF, HEADER_BOTTOM - HEADER_TOP),
+            prop(f"show_lights_{n}", "math_show_lights", cx - LIGHTS_HALF, HEADER_BOTTOM - 24, 2 * LIGHTS_HALF, floor - HEADER_BOTTOM + 24),
+        ]
+    return e
+
+
 def hotel_ballroom():
     """The hotel's ballroom, made a game-show stage: three numbered doors in
     the back wall, each a roller panel over an alcove, and the host. A round
@@ -971,12 +1007,7 @@ def hotel_ballroom():
     rid = BALLROOM
     _, w, h = ROOMS_AT[rid]
     floor = h - INSIDE_FLOOR
-    e = [
-        prop("show_stage", "math_show_stage", 16, INSIDE_CEILING, w - 32, floor - INSIDE_CEILING),
-        solid("floor", 0, floor, w, INSIDE_FLOOR),
-        solid("ceiling", 0, 0, w, INSIDE_CEILING),
-        solid("west_wall", 0, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
-        solid("east_wall", w - WALL, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
+    e = stage_shell(rid, floor) + [
         door(f"{rid}_door", "back to the lobby", 40, floor, LOBBY, f"{LOBBY}_ballroom"),
         f'( type: "PlayerStart", px: [120, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
         label("ballroom_sign", ALCOVES[1] - 280, 210, "TONIGHT: PICK A DOOR. THEN SWITCH. ALWAYS SWITCH.", 560),
@@ -1002,15 +1033,54 @@ def hotel_ballroom():
             prize("npc_math_car", "hotel_show_car", "Look at the car", cx, SHOW_CAR, floor, MONTY_CAR.format(n)),
             new_car(n, floor),
         ]
-    for n, cx in enumerate(ALCOVES, 1):
-        e += [
-            prop(f"show_panel_{n}", f"math_show_panel_{n}", cx - ALCOVE_HALF, ALCOVE_TOP, 2 * ALCOVE_HALF, floor - ALCOVE_TOP),
-            prop(f"show_header_{n}", f"math_show_header_{n}", cx - HEADER_HALF, HEADER_TOP, 2 * HEADER_HALF, HEADER_BOTTOM - HEADER_TOP),
-            prop(f"show_lights_{n}", "math_show_lights", cx - LIGHTS_HALF, HEADER_BOTTOM - 24, 2 * LIGHTS_HALF, floor - HEADER_BOTTOM + 24),
-        ]
+    e += stage_doors(floor)
     # The camera is a little closer than the stage: at 1.6 times the
     # player's view it shows 1280 by 720 of the 1440 by 800 room.
     return rid, room(rid, e, "Hylbert's Hotel: the ballroom. Tonight: three doors.", theme=INTERIOR, music=SHOW_MUSIC, zoom=1.6)
+
+
+def hall_stage():
+    """The Hall of Bosses' copy of the stage: no host and no show, only
+    A NEW CAR in front of the middle door, which wakes when the player comes
+    near. Its door goes back to the hall."""
+    rid = HALL_STAGE
+    _, w, h = ROOMS_AT[rid]
+    floor = h - INSIDE_FLOOR
+    cw, ch = NEW_CAR_SIZE
+    e = stage_shell(rid, floor) + stage_doors(floor) + [
+        door(HALL_STAGE_RETURN, "back to the hall", 40, floor, BOSS_HALL, HALL_STAGE_DOOR),
+        f'( type: "PlayerStart", px: [120, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
+        (f'( type: "BossSpawn", px: [{ALCOVES[1] - cw // 2}, {floor - ch}], size: [{cw}, {ch}], '
+         f'fields: ( name: "A NEW CAR!", brain: "PhaseScript:new_car", encounter_id: "{HALL_NEW_CAR}" ) ),'),
+    ]
+    return rid, room(rid, e, "A NEW CAR! (practice)", theme=INTERIOR, music=SHOW_MUSIC, zoom=1.6, practice=True)
+
+
+#: The hall's door to the practice stage and the switch that revives or
+#: defeats its car, on the hall's floor east of the overflow door.
+HALL_STAGE_DOOR_YAML = f"""# Written by game/ambition_map_assets/ambition_content/generators/math_town/make_specs.py. Change the script, not this file.
+level_id: {BOSS_HALL}
+entities:
+  - type: LoadingZone
+    px: [1508, 384]
+    size: [48, 96]
+    fields:
+      id: {HALL_STAGE_DOOR}
+      name: "to A NEW CAR!"
+      activation: Door
+      target_room: {HALL_STAGE}
+      target_zone: {HALL_STAGE_RETURN}
+      bidirectional: true
+  - type: Switch
+    px: [1566, 448]
+    size: [24, 32]
+    fields:
+      id: hall_new_car_life_switch
+      name: "A NEW CAR! life switch"
+      prompt: "Revive or defeat A NEW CAR!"
+      target_encounter: {HALL_NEW_CAR}
+      action: BossLife
+"""
 
 
 #: The woods (the art, `targets/props/math_woods_props.py`, is drawn on
@@ -1316,7 +1386,7 @@ def fibonacci_meadow():
 
 # The meadow before the woods: the woods grew east into where it was.
 ROOMS = (gate_hall, street, cafe, surveyors_office, observatory, zeno_aqueduct, hotel_lobby, hotel_corridor, hotel_lift,
-         hotel_ballroom, fibonacci_meadow, fractal_woods,
+         hotel_ballroom, hall_stage, fibonacci_meadow, fractal_woods,
          mobius_mine, fractal_roots, conjectures, tower_of_hanoi)
 ROOMS += haunted_wing.builders(sys.modules[__name__])
 
@@ -1435,12 +1505,18 @@ def main(argv):
             code, _ = run("entity", "add", str(gate_path), "--ldtk", str(INTRO_LDTK), "--in-place")
             if code != 0:
                 return code
+        if HALL_STAGE_DOOR not in SANDBOX_LDTK.read_text():
+            door_path = SPEC_OUT / "hall_new_car_door.yaml"
+            door_path.write_text(HALL_STAGE_DOOR_YAML)
+            code, _ = run("entity", "add", str(door_path), "--ldtk", str(SANDBOX_LDTK), "--in-place")
+            if code != 0:
+                return code
         for room_id, layer, value, (x, y), (w, h) in PAINT:
             code, _ = run("intgrid", "paint", "--ldtk", str(MATH_LDTK), "--level", room_id, "--layer", layer,
                           "--value", str(value), "--px", f"{x},{y}", "--size", f"{w},{h}")
             if code != 0:
                 return code
-        for world in (MATH_LDTK, INTRO_LDTK):
+        for world in (MATH_LDTK, INTRO_LDTK, SANDBOX_LDTK):
             code, _ = run("validate", str(world))
             if code != 0:
                 return code
