@@ -360,6 +360,7 @@ def livery():
         # Gus Bell, by the stalls.
         resident("npc_frontier_liveryman", "frontier_liveryman", 300, floor),
         ledge("livery_hayloft", 560, loft, 480),
+        resident("mechanical_bull", "frontier_mechanical_bull", 785, loft, w=120, h=86),
         ledge("livery_east_bales", 1008, floor - 64, w - WALL - 1008),
         sign("livery_sign_rules", 300, 120, "MULES BY THE DAY. RETURN WITH THE SAME NUMBER OF LEGS.", 560),
     ]
@@ -655,6 +656,7 @@ def sprocket_row():
         ledge("yard_parts_rack", 1216, floor - 64, 96),
         solid("boiler", 1312, floor - 112, 176, 48),
         ledge("yard_valve_bench", 1488, floor - 64, 96),
+        resident("train_robber", "frontier_train_robber", 1730, floor, w=220, h=132),
         # The workshops' rolling gate across the street's end.
         sign("sprocket_sign_gate", 1800, floor - 230, "WORKSHOPS: CLOSED FOR STOCKTAKE", 380),
     ]
