@@ -33,6 +33,7 @@ SCENERY = {
     ],
     "frontier_wet_whistle": [
         ("frontier_saloon_room", 16, 32),
+        ("frontier_upright_piano", 1098, 382),
         ("frontier_saloon_balcony_walk", 128, 318),
     ],
     "frontier_livery": [("frontier_livery_room", 16, 32)],
