@@ -11,7 +11,7 @@
 	"iid": "ambition-sandbox-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 8686,
+	"nextUid": 8731,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -11446,6 +11446,41 @@
 									"id": "V_String",
 									"params": ["hub_gallery_plaques"]
 								}] }
+							]
+						},
+						{
+							"__identifier": "LoadingZone",
+							"__grid": [32,55],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFD166",
+							"__worldX": 526,
+							"__worldY": 880,
+							"iid": "LoadingZone-8686",
+							"width": 48,
+							"height": 96,
+							"defUid": 2002,
+							"px": [526,880],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "door_lock_lab_door", "__tile": null, "defUid": 3002, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["door_lock_lab_door"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "to the door lock lab", "__tile": null, "defUid": 3003, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["to the door lock lab"]
+								}] },
+								{ "__identifier": "activation", "__type": "String", "__value": "Door", "__tile": null, "defUid": 3004, "realEditorValues": [] },
+								{ "__identifier": "target_room", "__type": "String", "__value": "door_lock_lab", "__tile": null, "defUid": 3005, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["door_lock_lab"]
+								}] },
+								{ "__identifier": "target_zone", "__type": "String", "__value": "lab_hub_door", "__tile": null, "defUid": 3006, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["lab_hub_door"]
+								}] },
+								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
 							]
 						}
 					]
@@ -90160,19 +90195,54 @@
 					"gridTiles": [],
 					"entityInstances": [
 						{
+							"__identifier": "LoadingZone",
+							"__grid": [2,10],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFD166",
+							"__worldX": 90152,
+							"__worldY": 160,
+							"iid": "LoadingZone-8690",
+							"width": 48,
+							"height": 96,
+							"defUid": 2002,
+							"px": [40,160],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "lab_hub_door", "__tile": null, "defUid": 3002, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["lab_hub_door"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "back to the hub", "__tile": null, "defUid": 3003, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["back to the hub"]
+								}] },
+								{ "__identifier": "activation", "__type": "String", "__value": "Door", "__tile": null, "defUid": 3004, "realEditorValues": [] },
+								{ "__identifier": "target_room", "__type": "String", "__value": "central_hub_complex", "__tile": null, "defUid": 3005, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["central_hub_complex"]
+								}] },
+								{ "__identifier": "target_zone", "__type": "String", "__value": "door_lock_lab_door", "__tile": null, "defUid": 3006, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["door_lock_lab_door"]
+								}] },
+								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
+							]
+						},
+						{
 							"__identifier": "PlayerStart",
-							"__grid": [6,13],
+							"__grid": [7,13],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#41D1FF",
-							"__worldX": 90218,
+							"__worldX": 90238,
 							"__worldY": 210,
-							"iid": "PlayerStart-8639",
+							"iid": "PlayerStart-8691",
 							"width": 28,
 							"height": 46,
 							"defUid": 2000,
-							"px": [106,210],
+							"px": [126,210],
 							"fieldInstances": [{ "__identifier": "name", "__type": "String", "__value": "door_lock_lab_spawn", "__tile": null, "defUid": 3000, "realEditorValues": [{
 								"id": "V_String",
 								"params": ["door_lock_lab_spawn"]
@@ -90180,26 +90250,26 @@
 						},
 						{
 							"__identifier": "DebugLabel",
-							"__grid": [1,5],
+							"__grid": [23,5],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FFFFFF",
-							"__worldX": 90132,
+							"__worldX": 90492,
 							"__worldY": 80,
-							"iid": "DebugLabel-8640",
+							"iid": "DebugLabel-8719",
 							"width": 360,
 							"height": 24,
 							"defUid": 2007,
-							"px": [20,80],
+							"px": [380,80],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "lab sign", "__tile": null, "defUid": 3015, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["lab sign"]
 								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "Bars wait for the lever. The chained door wants its key.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+								{ "__identifier": "text", "__type": "String", "__value": "The lever lifts the bars. The key opens the chains; a switch locks them again.", "__tile": null, "defUid": 3016, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["Bars wait for the lever. The chained door wants its key."]
+									"params": ["The lever lifts the bars. The key opens the chains; a switch locks them again."]
 								}] },
 								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
 							]
@@ -90295,7 +90365,11 @@
 									"id": "V_String",
 									"params": ["item:barrowwardkey"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReload", "__tile": null, "defUid": 6899, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "String", "__value": "AfterSeconds", "__tile": null, "defUid": 6899, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["AfterSeconds"]
+								}] },
+								{ "__identifier": "respawn_seconds", "__type": "Float", "__value": 3.0, "__tile": null, "defUid": 6900, "realEditorValues": [{ "id": "V_Float", "params": [3.0] }] },
 								{ "__identifier": "sprite", "__type": "String", "__value": "barrow_ward_key", "__tile": null, "defUid": 7408, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["barrow_ward_key"]
@@ -90335,6 +90409,39 @@
 									"params": ["keyed_back"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "Switch",
+							"__grid": [62,13],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFC857",
+							"__worldX": 91112,
+							"__worldY": 220,
+							"iid": "Switch-8697",
+							"width": 28,
+							"height": 36,
+							"defUid": 4051,
+							"px": [1000,220],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "door_lock_lab_reset", "__tile": null, "defUid": 4046, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["door_lock_lab_reset"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "the lock reset", "__tile": null, "defUid": 4047, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["the lock reset"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Lock the chained door again", "__tile": null, "defUid": 4048, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Lock the chained door again"]
+								}] },
+								{ "__identifier": "action", "__type": "String", "__value": "ResetDoorLocks", "__tile": null, "defUid": 4050, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["ResetDoorLocks"]
+								}] }
 							]
 						},
 						{
@@ -91382,6 +91489,43 @@
 									"params": ["lab_key_door"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "Switch",
+							"__grid": [20,13],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFC857",
+							"__worldX": 90976,
+							"__worldY": 604,
+							"iid": "Switch-8709",
+							"width": 28,
+							"height": 36,
+							"defUid": 4051,
+							"px": [320,220],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "door_lock_lab_keyed_reset", "__tile": null, "defUid": 4046, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["door_lock_lab_keyed_reset"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "the far lock reset", "__tile": null, "defUid": 4047, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["the far lock reset"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Lock the chained door again", "__tile": null, "defUid": 4048, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Lock the chained door again"]
+								}] },
+								{ "__identifier": "target_encounter", "__type": "String", "__value": "lab_key_door", "__tile": null, "defUid": 4049, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["lab_key_door"]
+								}] },
+								{ "__identifier": "action", "__type": "String", "__value": "ResetDoorLocks", "__tile": null, "defUid": 4050, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["ResetDoorLocks"]
+								}] }
 							]
 						}
 					]
