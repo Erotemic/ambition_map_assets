@@ -11,7 +11,7 @@
 	"iid": "ambition-sandbox-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 8636,
+	"nextUid": 8644,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -77321,9 +77321,9 @@
 							"defUid": 4351,
 							"px": [171,186],
 							"fieldInstances": [
-								{ "__identifier": "kind", "__type": "String", "__value": "history_lapita_pot", "__tile": null, "defUid": 4350, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "ceramic_terracotta_pot", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["history_lapita_pot"]
+									"params": ["ceramic_terracotta_pot"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "lab_lapita_pot", "__tile": null, "defUid": 8601, "realEditorValues": [{
 									"id": "V_String",
@@ -77354,9 +77354,9 @@
 							"defUid": 4351,
 							"px": [245,181],
 							"fieldInstances": [
-								{ "__identifier": "kind", "__type": "String", "__value": "history_flame_pot", "__tile": null, "defUid": 4350, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "ceramic_red_slip_pot", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["history_flame_pot"]
+									"params": ["ceramic_red_slip_pot"]
 								}] },
 								{ "__identifier": "reward_amount", "__type": "Int", "__value": 3, "__tile": null, "defUid": 8598, "realEditorValues": [{ "id": "V_Int", "params": [3] }] },
 								{ "__identifier": "id", "__type": "String", "__value": "lab_flame_pot", "__tile": null, "defUid": 8601, "realEditorValues": [{
@@ -77392,9 +77392,9 @@
 							"defUid": 4351,
 							"px": [320,178],
 							"fieldInstances": [
-								{ "__identifier": "kind", "__type": "String", "__value": "fracture_olive_jar", "__tile": null, "defUid": 4350, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "ceramic_green_stoneware_jar", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["fracture_olive_jar"]
+									"params": ["ceramic_green_stoneware_jar"]
 								}] },
 								{ "__identifier": "reward_item", "__type": "String", "__value": "healthcell", "__tile": null, "defUid": 8599, "realEditorValues": [{
 									"id": "V_String",
@@ -77415,6 +77415,10 @@
 								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 8612, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReload"]
+								}] },
+								{ "__identifier": "fracture_style", "__type": "LocalEnum.FractureStyle", "__value": "AuthoredPresentation", "__tile": null, "defUid": 8625, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["AuthoredPresentation"]
 								}] }
 							],
 							"__worldX": 86336,
@@ -77878,6 +77882,39 @@
 									"params": ["Pogo orb"]
 								}] },
 								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [30,6],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 86510,
+							"__worldY": 111,
+							"iid": "Prop-8636",
+							"width": 43,
+							"height": 41,
+							"defUid": 4351,
+							"px": [494,111],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "ceramic_lidded_crock", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["ceramic_lidded_crock"]
+								}] },
+								{ "__identifier": "id", "__type": "String", "__value": "lab_shelf_crock", "__tile": null, "defUid": 8601, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["lab_shelf_crock"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 8602, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 8612, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] }
 							]
 						}
 					]
@@ -78362,6 +78399,234 @@
 							],
 							"__worldX": 87368,
 							"__worldY": 161
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [1,5],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 87003,
+							"__worldY": 83,
+							"iid": "DebugLabel-8637",
+							"width": 224,
+							"height": 24,
+							"defUid": 2007,
+							"px": [27,83],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "lab_ceramics_sign", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["lab_ceramics_sign"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "Ceramic samples", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Ceramic samples"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [2,10],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 87009,
+							"__worldY": 166,
+							"iid": "Prop-8638",
+							"width": 44,
+							"height": 58,
+							"defUid": 4351,
+							"px": [33,166],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "ceramic_storage_urn", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["ceramic_storage_urn"]
+								}] },
+								{ "__identifier": "id", "__type": "String", "__value": "lab_ceramic_urn", "__tile": null, "defUid": 8601, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["lab_ceramic_urn"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 8602, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 8612, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [5,10],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 87065,
+							"__worldY": 168,
+							"iid": "Prop-8639",
+							"width": 39,
+							"height": 56,
+							"defUid": 4351,
+							"px": [89,168],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "ceramic_footed_amphora", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["ceramic_footed_amphora"]
+								}] },
+								{ "__identifier": "id", "__type": "String", "__value": "lab_ceramic_amphora", "__tile": null, "defUid": 8601, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["lab_ceramic_amphora"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 8602, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 8612, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
+								{ "__identifier": "fracture_style", "__type": "LocalEnum.FractureStyle", "__value": "AuthoredPresentation", "__tile": null, "defUid": 8625, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["AuthoredPresentation"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [8,11],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 87118,
+							"__worldY": 183,
+							"iid": "Prop-8640",
+							"width": 40,
+							"height": 41,
+							"defUid": 4351,
+							"px": [142,183],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "ceramic_water_pitcher", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["ceramic_water_pitcher"]
+								}] },
+								{ "__identifier": "id", "__type": "String", "__value": "lab_ceramic_pitcher", "__tile": null, "defUid": 8601, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["lab_ceramic_pitcher"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 8602, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 8612, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [12,11],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 87181,
+							"__worldY": 185,
+							"iid": "Prop-8641",
+							"width": 27,
+							"height": 39,
+							"defUid": 4351,
+							"px": [205,185],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "ceramic_sake_flask", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["ceramic_sake_flask"]
+								}] },
+								{ "__identifier": "id", "__type": "String", "__value": "lab_ceramic_flask", "__tile": null, "defUid": 8601, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["lab_ceramic_flask"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 8602, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 8612, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [29,12],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 87443,
+							"__worldY": 197,
+							"iid": "Prop-8642",
+							"width": 47,
+							"height": 27,
+							"defUid": 4351,
+							"px": [467,197],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "ceramic_wide_bowl", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["ceramic_wide_bowl"]
+								}] },
+								{ "__identifier": "id", "__type": "String", "__value": "lab_ceramic_bowl", "__tile": null, "defUid": 8601, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["lab_ceramic_bowl"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 8602, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 8612, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [35,10],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 87539,
+							"__worldY": 175,
+							"iid": "Prop-8643",
+							"width": 34,
+							"height": 49,
+							"defUid": 4351,
+							"px": [563,175],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "ceramic_porcelain_vase", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["ceramic_porcelain_vase"]
+								}] },
+								{ "__identifier": "id", "__type": "String", "__value": "lab_ceramic_vase", "__tile": null, "defUid": 8601, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["lab_ceramic_vase"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 8602, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 8612, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] }
+							]
 						}
 					]
 				},
