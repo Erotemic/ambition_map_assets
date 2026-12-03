@@ -640,7 +640,7 @@ def shoulders():
         # The entry and the pad that breaks.
         solid("entry_ledge", WALL, entry_y, 288, WALL),
         entity("BreakablePlatform", 304, entry_y, 160, 16, name="spawn_descent_pad", max_hp=3, collision="Solid",
-               trigger="OnStand", respawn="Never"),
+               trigger="OnStand", respawn="Never", break_banner=True),
         entity("PlayerStart", 368, 162, 28, 46, name=f"{rid}_spawn"),
         entity("LoadingZone", 0, entry_y - entry_height, WALL, entry_height, id="shoulders_entry",
                name="to the Approach", activation="EdgeExit", target_room=APPROACH,

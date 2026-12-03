@@ -521,7 +521,7 @@ def belfry():
         key_door(f"{rid}_high_door", "pesto", 400, 352),
         solid("west_wall_mid", 400, 480, GATE_W, 608),
         (f'( type: "BreakablePlatform", px: [400, 1088], size: [{GATE_W}, {GATE_H}], fields: ( name: "a cracked wall", '
-         f'max_hp: 3.0, respawn: "Never", collision: "Solid", trigger: "OnHit" ) ),'),
+         f'max_hp: 3.0, respawn: "Never", collision: "Solid", trigger: "OnHit", reward: "Currency", reward_amount: 2, break_banner: true ) ),'),
         solid("west_wall_low", 400, 1216, GATE_W, floor - 1216),
         # East of the shaft: the vault of the key (three seals) and the room
         # of the meatballs.

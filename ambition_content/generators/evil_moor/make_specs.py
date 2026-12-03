@@ -526,7 +526,8 @@ def catacombs():
         # The way west, bricked over and cracked: hit it through (`secret_`:
         # the map shows the ossuary only once it is found).
         breakable_wall("evil_catacombs_cracked_wall", WALL, g - 112, 32, 112, look="catacombs_cracked_wall", hp=3,
-                       name="a cracked wall, a draught through it"),
+                       name="a cracked wall, a draught through it",
+                       reward="Currency", reward_amount=2, break_banner=True),
         edge("secret_catacombs_west", "through the broken wall", 0, g, OSSUARY, "secret_ossuary_east"),
         solid("east_wall", w - WALL, 32, WALL, g - 112 - 32),
         entity("LoadingZone", s0, 0, s1 - s0, 16, id="catacombs_up", name="up the shaft to the allotments",

@@ -9,7 +9,7 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[4] / "tools" / "ambition_ldtk_tools" / "specs"))
 
-from district_kit import (SANDBOX_LDTK, WALL, WORLDS, add_entities, breakable_wall, door, edge,
+from district_kit import (SANDBOX_LDTK, WALL, WORLDS, add_entities, breakable_prop, breakable_wall, door, edge,
                           entity, ledge, make_rooms, prop, resident, room, run, sign, solid, start, water)
 
 WORLD = WORLDS / "science.ldtk"
@@ -244,9 +244,13 @@ def pocket():
         *shell(w, h), floor(w, g, h),
         door("pocket_to_basin", "out to the settling basin", 1008, g, BASIN, "basin_to_pocket"),
         solid("pocket_rock_lintel", 510, 64, 48, 304),
-        breakable_wall("mine_sample_wall", 510, 368, 48, 112, look="mine_seam_wall", hp=3, name="the cracked seam"),
+        breakable_wall("mine_sample_wall", 510, 368, 48, 112, look="mine_seam_wall", hp=3, name="the cracked seam",
+                       reward="Currency", reward_amount=2, break_banner=True),
         scene("mine_bismuth", 200, g, 272, 178),
         scene("mine_brace", 596, g, 200, 260),
+        breakable_prop("sample_stope_ore", "mine_silver_vein", 828, g, 76, 58, max_hp=3,
+                       fracture_progress="Depletion", material="stone", respawn="OnRoomReload",
+                       reward="ByDamageCurrency", reward_amount=5),
         chest(192, g, "the old crew's sample locker", 24),
         sign("pocket_etching", 340, 255, "SHIFT 18 · LEFT A LITTLE FOR THE NEXT CREW", 400),
         light("pocket_lamp", 405, 352, 196, "#a2d6e9"), start(POCKET, 952, g),

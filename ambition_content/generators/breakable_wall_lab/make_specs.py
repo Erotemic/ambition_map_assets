@@ -61,7 +61,8 @@ def specs() -> dict[str, str]:
         start(LAB, 120, FLOOR),
         sign("lab sign", 320, CEILING + 16, "Hit the cracked wall until it breaks"),
         breakable_wall(WALL_ID, WALL_X, CEILING, WALL_W, FLOOR - CEILING, look="castle_cracked_wall", hp=3,
-                       name="the cracked wall"),
+                       name="the cracked wall",
+                       reward="Currency", reward_amount=2, break_banner=True),
         edge("lab_east", "to the room behind the wall", W - 16, FLOOR, SECRET, "secret_west"),
     ]
     secret = shell(SW, west_open=True, east_open=False) + [

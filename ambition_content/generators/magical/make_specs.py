@@ -536,6 +536,7 @@ def rift():
         *ground_at(g, h, 0, w, (RIFT_WEST_HOLE, POOL, RIFT_EAST_HOLE)),
         entity("HazardBlock", POOL[0], g + 24, POOL[1] - POOL[0], h - g - 24, name="the void, standing"),
         *[entity("BreakablePlatform", x, g, 60, 16, name=f"rift_shard_{i}", max_hp=1.0, collision="Solid", trigger="OnStand",
+                 break_banner=True,
                  respawn="AfterSeconds", respawn_seconds=2.5, look="rift_shard") for i, x in enumerate(SHARDS)],
         # The high way over it, for those who would rather not stand on
         # anything the void can take.
@@ -628,7 +629,8 @@ def heart():
         # The west wall is a wall above, and below a wall that breaks (a
         # secret: the nursery is behind it).
         solid("west_wall", 0, top, WALL, g - 96 - top),
-        breakable_wall("heart_nursery_wall", WALL, g - 96, 32, 96, look="void_crack_wall", hp=3, name="a crack in the dark"),
+        breakable_wall("heart_nursery_wall", WALL, g - 96, 32, 96, look="void_crack_wall", hp=3, name="a crack in the dark",
+                       reward="Currency", reward_amount=2, break_banner=True),
         edge("heart_west", "through the crack", 0, g, NURSERY, "nursery_east"),
         solid("east_wall", w - WALL, top, WALL, g - 96 - top),
         shaft_up("heart_up", *GALLERY_HOLE, GALLERY, "gallery_down", "up to the gallery"),

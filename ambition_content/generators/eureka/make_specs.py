@@ -618,7 +618,8 @@ def plant():
         # save) over the way west (`secret_`: the map shows the first lab
         # only once it is found).
         breakable_wall("eureka_plant_bricked_door", WALL, g - 112, 32, 112, look="plant_bricked_door", hp=3,
-                       name="a bricked door, LAB 0 over it"),
+                       name="a bricked door, LAB 0 over it",
+                       reward="Currency", reward_amount=2, break_banner=True),
         edge("secret_plant_west", "through the bricked door", 0, g, FIRST_LAB, "secret_first_lab_east"),
         start(rid, s1 + 120, g),
         *[walk(f"plant_walk_{i}", a, y, b - a) for i, (a, b, y) in enumerate(PLANT_WALKS)],

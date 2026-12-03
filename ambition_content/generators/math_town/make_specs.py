@@ -1215,7 +1215,7 @@ def fractal_roots():
         # conjectures only once they are found).
         (f'( type: "BreakablePlatform", px: [{WALL}, {g - 112}], size: [32, 112], fields: ( id: "math_roots_cracked_wall", '
          f'name: "a cracked wall, chalk dust in the crack", max_hp: 3.0, respawn: "Persistent", collision: "Solid", trigger: "OnHit", '
-         f'look: "roots_cracked_wall" ) ),'),
+         f'look: "roots_cracked_wall", reward: "Currency", reward_amount: 2, break_banner: true ) ),'),
         edge(f"secret_{rid}_west", "through the cracked wall", 0, g - 96, 96, CONJECTURES, f"secret_{CONJECTURES}_east"),
         solid("east_wall", w - WALL, top, WALL, g - 112 - top),
         edge(f"{rid}_east", "east into the mine", w - WALL, g - 96, 96, MINE, f"{MINE}_west"),

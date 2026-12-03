@@ -54,7 +54,7 @@ SPEC_OUT.mkdir(exist_ok=True)
 sys.path.insert(0, str(TOOL_SPECS))
 
 from district_kit import (  # noqa: E402
-    SANDBOX_LDTK, WALL, WORLDS, add_entities, door, entity, ledge, make_rooms, paint, room, run, sign, solid, start, supports, water,
+    SANDBOX_LDTK, WALL, WORLDS, add_entities, breakable_prop, door, entity, ledge, make_rooms, paint, room, run, sign, solid, start, supports, water,
 )
 from district_scenery import piece  # noqa: E402
 
@@ -467,7 +467,8 @@ def workshop():
                cutscene="intro_raid_at_the_door"),
         entity("BreakablePlatform", BARN_DOOR_X, g - DOOR_H, 24, DOOR_H,
                id="intro_barn_door", name="the barn door", max_hp=4.0, respawn="Persistent",
-               collision="Solid", trigger="OnHit"),
+               collision="Solid", trigger="OnHit",
+               reward="Currency", reward_amount=2, break_banner=True),
         *slate("workshop_sign_door", BARN_DOOR_X - 160, 116, "TEST IN PROGRESS. DOOR BARRED.", 300),
         # Inside the barn the camera stops at the barn's front wall, so the
         # yard is out of shot until Scout goes out into it: the raiders come
@@ -773,7 +774,8 @@ def millstream():
         solid("hollow_roof", 420, g, s0 - 420, 16),
         solid("hollow_floor", 420, s_bed, s0 - 420, h - s_bed),
         entity("BreakablePlatform", s0 - 16, g + 16, 16, s_bed - g - 16, id="millstream_cracked_wall",
-               name="a cracked wall", max_hp=3.0, respawn="Persistent", collision="Solid", trigger="OnHit"),
+               name="a cracked wall", max_hp=3.0, respawn="Persistent", collision="Solid", trigger="OnHit",
+               reward="Currency", reward_amount=2, break_banner=True),
         entity("PickupSpawn", 440, s_bed - 28, 24, 24, name="a jar of coins", kind="currency:25"),
         # At the back of the hollow, a hatch: the salt run under the valley.
         entity("LoadingZone", 424, s_bed - 80, 48, 80, id="millstream_to_salt_run", name="down the hatch",
@@ -1469,13 +1471,18 @@ def votive_crypt():
         enemy("votive_lamp_enemy", "barrow_table_lamp", 360, g, 28, 48),
         enemy("votive_shambler", "barrow_shambler", 722, g + 48, 30, 54),
         ledge("offering_step", 580, g, 160),
+        breakable_prop("votive_jar_west", "history_flame_pot", 283, g, 32, 43, respawn="OnRoomReload"),
+        breakable_prop("votive_jar_offering", "fracture_olive_jar", 598, g, 35, 46,
+                       respawn="OnRoomReload", reward="Currency", reward_amount=3),
+        breakable_prop("votive_jar_niche", "history_lapita_pot", 796, g + 48, 32, 39, respawn="OnRoomReload"),
         ledge("warden_shelf", 752, g - 64, 176),
         object_art("barrow_arch", 762, g - 64, 152, 160),
         entity("PickupSpawn", 824, g - 96, 32, 32, name="the bronze ward key",
                kind=f"item:{WARD_KEY}", respawn="Never", sprite="barrow_ward_key"),
         solid("votive_collapse_top", 992, 64, 48, g - 64 - 112),
         entity("BreakablePlatform", 992, g - 112, 48, 112, id="barrow_votive_rubble", name="fallen masonry",
-               max_hp=2.0, respawn="Persistent", collision="Solid", trigger="OnHit"),
+               max_hp=2.0, respawn="Persistent", collision="Solid", trigger="OnHit",
+               reward="Currency", reward_amount=2, break_banner=True),
         entity("ChestSpawn", 1064, g - 58, 76, 58, name="the votive bowl", reward="currency:8"),
         object_art("fantasy_strata", 1104, g, 112, 72),
         sign("votive_inscription", 390, 278, "THE WARDEN KEEPS HIS BRONZE WITH THE OFFERINGS.", 520),
@@ -1928,7 +1935,8 @@ def culvert():
         # Behind a cracked wall at the west end of the middle walk: a dry
         # corner somebody keeps things in.
         entity("BreakablePlatform", 240, upper + 32, 32, mid - upper - 32, id="culvert_cracked_wall",
-               name="a cracked wall", max_hp=3.0, respawn="Persistent", collision="Solid", trigger="OnHit"),
+               name="a cracked wall", max_hp=3.0, respawn="Persistent", collision="Solid", trigger="OnHit",
+               reward="Currency", reward_amount=2, break_banner=True),
         entity("PickupSpawn", 108, mid - 34 - 4, 24, 24, name="a can of oil", kind="health:2"),
         solid("sump_bed", 720, bed, 1360 - 720, h - bed),
         sump(rid, 0, 720, bed - 48, 1360, bed),
