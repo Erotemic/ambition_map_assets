@@ -89,14 +89,14 @@ way along the face).
    recorded (`boss.cleared gnu_ton_handle.gnu_ton`), the other until GNU2's
    (`boss.cleared gnu_ton_handle.gnu2`).
 
-   **GNU2's cell (2026-11-19, GNUTON-GNU2-FINALE).** The room is LDtk-owned
-   (`science.generated.json`), so its cell was authored in the LDtk file and
-   `shoulders()` here does not have it. The camera shows the top 1280 px
-   of the room. The arena floor is solid from y 1248 to 1344. The cell is
+   The arena and the cell are authored in `science.ldtk`. The three tree
+   platforms have apple placements above them. When GNU-ton calls the rain,
+   the game uses those placements to locate the branches and portal mouths.
+   The camera shows the top 1280 px of the room. The arena floor is solid from y 1248 to 1344. The cell is
    below it at x 96 to 960 and y 1344 to 2240. GNU2 (`gnu_ton_handle.gnu2`,
    `PhaseScript:gnu2`, `wakes_after` GNU-ton) sleeps near the west wall
    until he enrages. Then GNU2 opens
-   a pair of portals, one in the cell's west wall and one in the hall's west
+   a pair of portals, one in the cell's east wall and one in the hall's west
    wall, and walks into the hall (`ambition_content_modules::gnu2`).
    The hall's copy (`gnu_ton_arena`, `sandbox.ldtk`) has the same cell, as
    `hall.gnu2`.

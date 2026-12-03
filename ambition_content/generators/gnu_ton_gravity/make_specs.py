@@ -78,10 +78,6 @@ HUB_ROOM = "central_hub_complex"
 HUB_DOOR = "gnu_ton_handle_hub_door"
 HUB_ARRIVAL = "gnu_ton_handle_hub_arrival"
 
-#: GNU-ton's placement in the main game. His progress is saved under this id;
-#: the hall's copy is `hall.gnu_ton`.
-GNU_TON_PLACEMENT = "gnu_ton_handle.gnu_ton"
-
 #: The gravity works are open trusses of the orbital station, under glass,
 #: with the planet below (Jon, 2026-10-24: a space station space biome).
 PUZZLE_BIOME = "orbital_truss"
@@ -97,7 +93,6 @@ ROOMS_AT = {
     HALL: (11008, -768, 2560, 1024),
     GALLERY: (13568, -1232, 2560, 960),
     APPROACH: (16128, -1680, 1280, 1408),
-    ARENA: (17408, -1536, 1920, 1280),
 }
 
 
@@ -195,10 +190,7 @@ PROPS = {
     # the vault), and the heap on the real floor where every mistake ends.
     WELL: (("well_east_study", 1074, 1080), ("well_west_parlour", 320, 600), ("well_vault_table", 360, 48),
            ("well_mistakes", 270, 1466)),
-    # `targets/props/gnu_ton_shoulders_props.py`: the space apple trees his
-    # apple rain falls from, each on a rock moored to the ceiling.
-    ARENA: (("shoulders_apple_tree_west", 550, 16), ("shoulders_apple_tree_middle", 992, 16),
-            ("shoulders_apple_tree_east", 1436, 16)),
+
 }
 
 #: A line of writing in a hall, by its room: (name, x, y, text, width).
@@ -610,82 +602,9 @@ def approach():
     return rid, room(rid, e, "THE APPROACH: HE STANDS ON THE SHOULDERS OF A GIANT", title_y=landing_y + 64)
 
 
-def shoulders():
-    """5. THE SHOULDERS OF GIANTS — GNU-ton's arena.
+# The arena is authored directly in science.ldtk.
+ROOMS = (orchard, vector_well, conservation_hall, inversion_gallery, approach)
 
-    The hall's arena (`gnu_ton_arena`, `sandbox.ldtk`), as it is: the same
-    floor, walls, two low steps, giant and rider, so his fight is the fight of
-    the hall. You come in at the top and the pad under you breaks. His placement
-    is `gnu_ton_handle.gnu_ton`. The way out is a door home in an alcove
-    past the east wall, behind a grille that his defeat opens.
-    """
-    rid = ARENA
-    _, _, w, h = ROOMS_AT[rid]
-    floor = 1248
-    east = 1776
-    alcove_top = 1136
-    entry_y, entry_height = 208, 128
-    e = [
-        solid("floor", 0, floor, w, h - floor),
-        solid("ceiling", 0, 0, w, 16),
-        solid("left_wall", 0, WALL, WALL, entry_y - entry_height - WALL),
-        solid("left_wall_below_entry", 0, entry_y, WALL, floor - entry_y),
-        # The east wall stands where the hall's does: the fight measures it.
-        solid("east_wall", east, 16, 16, alcove_top - 16),
-        solid("alcove_roof", east + 16, alcove_top - 32, w - east - 16, 32),
-        solid("alcove_back", w - 16, 16, 16, floor - 16),
-        entity("LockWall", east, alcove_top, 16, floor - alcove_top, id="shoulders_exit_grille",
-               name="the grille of the way home", gated_by=f"boss.cleared {GNU_TON_PLACEMENT}", look="temple_gate_iron"),
-        door("shoulders_home_door", "home to the hub", east + 40, floor, HUB_ROOM, HUB_DOOR, bidirectional=False),
-        # The entry and the pad that breaks.
-        solid("entry_ledge", WALL, entry_y, 288, WALL),
-        entity("BreakablePlatform", 304, entry_y, 160, 16, name="spawn_descent_pad", max_hp=3, collision="Solid",
-               trigger="OnStand", respawn="Never", break_banner=True),
-        entity("PlayerStart", 368, 162, 28, 46, name=f"{rid}_spawn"),
-        entity("LoadingZone", 0, entry_y - entry_height, WALL, entry_height, id="shoulders_entry",
-               name="to the Approach", activation="EdgeExit", target_room=APPROACH,
-               target_zone="approach_arena_door", bidirectional=True),
-        # Two low steps at the walls, and no more (Jon, 2026-10-24: "avoid too
-        # many platforms in the room, because the mechanism to get onto the
-        # boss should be the shoulders, back and portals"). The giant walks
-        # the hall; its back is reached up the slope from its rump, or
-        # through the pair of its hammer.
-        ledge("perch_left_low", 176, 1120, 160),
-        ledge("perch_right_low", 1456, 1120, 160),
-        # The giant and its rider, as in the hall.
-        entity("EnemySpawn", 581, 784, 630, 464, ref="giant_gnu_mount", name="Giant GNU", brain="giant_gnu",
-               character_id="npc_giant_gnu", disposition="Peaceful", respawn="OnRoomReenter", depth_plane="Behind"),
-        entity("BossSpawn", 1125, 692, 54, 96, name="GNU-ton", brain="PhaseScript:gnu_ton_rider",
-               mounted_on="giant_gnu_mount", encounter_id=GNU_TON_PLACEMENT),
-    ]
-    world_x, world_y, _, _ = ROOMS_AT[rid]
-    body = "\n        ".join(e + dressing(rid) + [
-        camera(rid, w, h, 1.25),
-        label(f"{rid}_title", 128, 1216, "GNU-TON: STAND ON THE SHOULDERS OF A GIANT; STRIKE A FIST WHILE IT IS STUCK", 1536),
-    ])
-    return rid, f"""// Written by game/ambition_map_assets/ambition_content/generators/gnu_ton_gravity/make_specs.py. Change the script, not this file.
-(
-    id: "{rid}",
-    level_id: "{rid}",
-    world_x: {world_x},
-    world_y: {world_y},
-    px_wid: {w},
-    px_hei: {h},
-    fill_collision: "empty",
-    biome: "{PUZZLE_BIOME}",
-    parallax_theme: "{PUZZLE_PARALLAX}",
-    music_track: "standing_on_shoulders_v2",
-    ambient_profile: "hum",
-    visual_theme: "default",
-    entities: [
-        {body}
-    ],
-    connect_to: [],
-)
-"""
-
-
-ROOMS = (orchard, vector_well, conservation_hall, inversion_gallery, approach, shoulders)
 
 HUB_DOOR_YAML = f"""# The hub's door to the GNU-ton gravity handle: one door, both ways, with the
 # orchard's door. Written by game/ambition_map_assets/ambition_content/generators/gnu_ton_gravity/make_specs.py.
