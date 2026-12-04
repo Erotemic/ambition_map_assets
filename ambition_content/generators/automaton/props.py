@@ -16,6 +16,15 @@ from district_scenery import piece
 SCENERY = {
     "automaton_works": [
         ("automaton_cafe", 560, 200),
+        ("automaton_cafe_door", 755, 519),
+        ("automaton_cafe_chair_left", 584, 579),
+        ("automaton_cafe_chair_right", 672, 579),
+        ("automaton_cafe_chair_left", 884, 579),
+        ("automaton_cafe_chair_right", 972, 579),
+        ("automaton_cafe_table", 608, 587),
+        ("automaton_cafe_table", 908, 587),
+        ("automaton_cafe_cup", 633, 581),
+        ("automaton_cafe_cup", 933, 581),
         ("automaton_waterwheel", 1040, 250),
         ("automaton_clock_tower", 1940, 30),
         ("automaton_block_stairs", 1396, 376),

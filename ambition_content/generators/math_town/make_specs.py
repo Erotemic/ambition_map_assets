@@ -411,10 +411,7 @@ HOUSE_WALKS = {
 }
 
 
-#: Where each house front one can go into paints its door: the middle of the
-#: door across the frame, and its height (world units; the house's margin
-#: included). The numbers are the art's (`math_town_facades`): change them
-#: with it. The arcade has no door: one goes in under its third arch.
+#: Door centre and height within each facade frame.
 HOUSE_DOORS = {
     "math_house_gable": (24 + 170 - 42, 64),
     "math_house_arcade": (24 + 2.5 * 210 / 4, 72),
@@ -448,9 +445,8 @@ CLIFF_HOME_LIGHTS = {"wide": (75, 38), "narrow": (38, 86)}
 BAY_LAMP, BAY_WINDOW = (80, 15), (114, 54)
 
 
-def painted_door(zone, name, cx, floor, h, to_room, to_zone):
-    """A door `h` tall centred on `cx`: the game draws its door as tall as
-    the zone, so this one covers the door the house front paints."""
+def facade_door(zone, name, cx, floor, h, to_room, to_zone):
+    """Place a loading door at the opening in a facade."""
     w = round(h * DOOR_ASPECT)
     return (f'( type: "LoadingZone", px: [{round(cx - w / 2)}, {floor - h}], size: [{w}, {h}], fields: ( id: "{zone}", name: "{name}", '
             f'activation: "Door", target_room: "{to_room}", target_zone: "{to_zone}", bidirectional: true ) ),')
@@ -546,7 +542,7 @@ def street():
     # Hylbert's Hotel, in the passage's third bay: its front over the bay, and
     # its door over the revolving door the front paints.
     e.append(framed("hylbert_hotel_front", "math_hotel_entrance", HOTEL_BAY_X, TUNNEL_TOP))
-    e.append(painted_door(f"{LOBBY}_street", "into Hylbert's Hotel", HOTEL_BAY_X + 80, STREET_Y, 82, LOBBY, f"{LOBBY}_door"))
+    e.append(facade_door(f"{LOBBY}_street", "into Hylbert's Hotel", HOTEL_BAY_X + 80, STREET_Y, 82, LOBBY, f"{LOBBY}_door"))
     e.append(label("hotel_sign", HOTEL_BAY_X - 70, TUNNEL_TOP - 34, "HYLBERT'S HOTEL: no vacancy (vacancy)", 300))
     # Homes in the rock of each cliff.
     for name, kind, x, y in [
@@ -571,8 +567,7 @@ def street():
     e.append(solid("stair_parapet", STAIR_X, landing_y - 48, 16, 48))
     # The houses: the street's, then the first terrace's, the surveyor's
     # office on the second, the observatory on the summit.
-    # The doors into the houses one can go into, over the doors their fronts
-    # paint (`HOUSE_DOORS`).
+    # Each entrance has its own door at the facade opening.
     for prefix, kind, x, ground, room_id in [
         ("cafe_house", "math_house_gable", CLIFF1 + 48, T1, CAFE),
         ("surveyors_office", "math_house_arcade", CLIFF2 + 48, T2, OFFICE),
@@ -580,7 +575,7 @@ def street():
     ]:
         _, (fx, _fy) = standing(prefix, kind, x, ground)
         cx, door_h = HOUSE_DOORS[kind]
-        e.append(painted_door(f"{room_id}_street", f"into the {room_id.removeprefix('math_').replace('_', ' ')}", fx + cx, ground, door_h, room_id, f"{room_id}_door"))
+        e.append(facade_door(f"{room_id}_street", f"into the {room_id.removeprefix('math_').replace('_', ' ')}", fx + cx, ground, door_h, room_id, f"{room_id}_door"))
     e += [
         *house("rose_house", "math_house_rose", 192, STREET_Y),
         *house("dome_house", "math_house_dome", 432, STREET_Y),

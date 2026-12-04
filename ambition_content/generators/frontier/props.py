@@ -15,6 +15,8 @@ from district_kit import supports
 
 #: Room -> [(kind, frame x, frame y[, the sheet's pixels to a world unit])],
 #: furthest back first. The big pieces are drawn at 1 px a unit, the rest at 2.
+REFINERY_STEPS = ((936, 640), (1760, 512), (1872, 384))
+
 SCENERY = {
     "frontier_landing_pad": [
         ("frontier_pad_freighter", 1280, 280),
@@ -28,6 +30,11 @@ SCENERY = {
         ("frontier_water_tower", 1040, 200),
         ("frontier_livery_front", 1600, 160),
         ("frontier_assay_front", 2140, 200),
+        ("frontier_store_door", 858, 516),
+        ("frontier_assay_door", 2294, 516),
+        ("frontier_store_crate", 1078, 580),
+        ("frontier_store_parcel", 1082, 558),
+        ("frontier_assay_antenna", 2556, 222),
         ("frontier_water_tower_pump_pipe", 1432, 412),
         ("frontier_boardwalk_crate", 1612, 538),
     ],
@@ -40,6 +47,7 @@ SCENERY = {
     "frontier_refinery": [
         ("frontier_refinery_tanks", 780, 420),
         ("frontier_cracking_tower", 1660, 0),
+        *(("frontier_refinery_step", x, y - 24) for x, y in REFINERY_STEPS),
     ],
     "frontier_ore_corral": [
         ("frontier_corral_fence", 280, 280),
@@ -141,4 +149,8 @@ SUPPORTS = {
 
 def scenery(rid: str) -> list[str]:
     """The `Prop` entities of room `rid`'s scenery, furthest back first."""
-    return [piece(kind, x, y, *rest) for kind, x, y, *rest in SCENERY.get(rid, ())] + [supports(*box) for box in SUPPORTS.get(rid, ())]
+    props = [piece(kind, x, y, *rest) for kind, x, y, *rest in SCENERY.get(rid, ())]
+    if rid == "frontier_main_street":
+        props.append(piece("frontier_saloon_barrel", 166, 582, id="frontier_saloon_barrel",
+                           breakable=True, respawn="OnRoomReload"))
+    return props + [supports(*box) for box in SUPPORTS.get(rid, ())]

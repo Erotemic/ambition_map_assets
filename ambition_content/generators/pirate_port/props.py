@@ -15,6 +15,8 @@ from district_scenery import piece
 from district_kit import supports
 
 #: Room -> [(kind, frame x, frame y)], furthest back first.
+TAVERN_STEPS = ((152, 320), (212, 272))
+
 SCENERY = {
     "pirate_port_gate_plaza": [
         ("port_harbour_house", 990, 120),
@@ -46,6 +48,7 @@ SCENERY = {
     ],
     "pirate_port_tavern": [
         ("port_tavern_room", 16, 32),
+        *(("port_tavern_step", x, y) for x, y in TAVERN_STEPS),
     ],
     # The sail loft (`targets/props/pirate_loft_props.py`).
     "pirate_sail_loft": [("sail_loft_room", 16, 32)],

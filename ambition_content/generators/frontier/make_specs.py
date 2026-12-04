@@ -63,7 +63,7 @@ from district_kit import SANDBOX_LDTK, WALL, WORLDS, add_entities, door, edge, e
 
 import gates  # noqa: E402
 from blurbs import BLURB  # noqa: E402
-from props import scenery  # noqa: E402
+from props import REFINERY_STEPS, scenery  # noqa: E402
 
 WORLD = WORLDS / "frontier.ldtk"
 GENERATOR = "game/ambition_map_assets/ambition_content/generators/frontier/make_specs.py"
@@ -401,12 +401,8 @@ def refinery():
         sign("refinery_sign_shift", 1440, t1 - 300, "THE SHIFT STARTS AT THE WHISTLE", 360),
         sign("refinery_sign_corral", 2480, shelf - 200, "ORE CORRAL  -  MARSHAL'S BUSINESS", 360),
     ]
-    ladders = f"""
-    intgrid: (climbable: [
-        (kind: "Ladder", px: [912, {t2}], size: [32, {t1 - t2}]),
-        (kind: "Ladder", px: [1840, {t2 - 256}], size: [32, 256]),
-    ]),"""
-    return build(rid, e, "THE REFINERY", REFINERY_MUSIC, dangerous=True, biome="frontier_refinery", extra=ladders)
+    e.extend(ledge(f"refinery_step_{i}", x, y, 72) for i, (x, y) in enumerate(REFINERY_STEPS))
+    return build(rid, e, "THE REFINERY", REFINERY_MUSIC, dangerous=True, biome="frontier_refinery")
 
 
 def corral_floor_plan(rid, placement, west_way):
