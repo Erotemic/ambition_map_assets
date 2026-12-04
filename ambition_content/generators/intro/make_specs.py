@@ -1870,7 +1870,8 @@ def bell_cistern():
                  lighting='\n    darkness: 49,\n    ambient: "#253134",')
 
 
-def royal_tomb_floor(placement):
+def royal_tomb_floor(placement, ids="royal"):
+    """The king's arena; `ids` prefixes its breakables, whose ids are global."""
     g = ROYAL_FLOOR
     e = [
         solid("tomb_floor", 0, g, ROYAL_W, ROYAL_H - g),
@@ -1885,9 +1886,9 @@ def royal_tomb_floor(placement):
         sign("royal_vigil_inscription", 332, g - 154, "JUMP THE TREMORS. LEAVE THE LAMP'S MARKS.", 496),
         *salvage_parts(placement, 1000, g),
         object_art("fantasy_junk_heap", 1126, g, 96, 60),
-        breakable_prop("royal_west_urn", "barrow_ossuary_jar", 429, g, 47, 53,
+        breakable_prop(f"{ids}_west_urn", "barrow_ossuary_jar", 429, g, 47, 53,
                        respawn="OnRoomReload"),
-        breakable_prop("royal_east_urn", "barrow_funeral_urn", 1137, g, 39, 50,
+        breakable_prop(f"{ids}_east_urn", "barrow_funeral_urn", 1137, g, 39, 50,
                        respawn="OnRoomReload"),
         torch("royal_vestibule_lamp", 244, 292),
         torch("royal_aisle_lamp", 512, 232, 300),
@@ -1915,7 +1916,7 @@ def hall_royal_tomb():
     """Give the hall its own king and a door back."""
     g = ROYAL_FLOOR
     at, size = ROOMS_AT[HALL_TOMB]
-    e = chamber_shell(*size, None, None, None) + royal_tomb_floor(HALL_KING) + [
+    e = chamber_shell(*size, None, None, None) + royal_tomb_floor(HALL_KING, ids="hall_royal") + [
         door(HALL_TOMB_ENTRY, "back to the hall", 48, g, HALL, HALL_DOOR),
         start(HALL_TOMB, 150, g),
     ]
