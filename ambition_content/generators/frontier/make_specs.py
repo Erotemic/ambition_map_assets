@@ -968,7 +968,7 @@ def main(argv):
     if code and "already" not in out:
         return code
     # Nor has its SurfaceChain the `fill` field the slopes use (Hobford's
-    # rooms added it to intro.ldtk the same way).
+    # rooms added it to fantasy.ldtk the same way).
     code, out = run("def", "update-entity", "SurfaceChain", str(WORLD), "--add-field", "fill:Bool:false", "--in-place")
     if code and "already" not in out and "duplicate" not in out.lower():
         return code

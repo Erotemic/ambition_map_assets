@@ -7,7 +7,7 @@
 Run it from the repository root.
 
 The Ninja Village is a mountain village of the ninja dimension, its own world
-file (`pvn.ldtk`, the PvN dimension of pirates and ninjas). Gate address SILENT arrives at its gate shrine.
+file (`pirates_and_ninjas.ldtk`, the PvN dimension of pirates and ninjas). Gate address SILENT arrives at its gate shrine.
 The design is in `README.md` here. In short:
 
 - `ninja_village_gate_shrine`: the shrine where the ring stands (Agent GATE
@@ -53,7 +53,7 @@ import props  # noqa: E402  (this directory's scenery)
 
 #: The PvN dimension's world file (Jon, 2026-10-29: the pirate and ninja
 #: dimensions are one): the port and the village are both in it.
-WORLD_LDTK = WORLDS / "pvn.ldtk"
+WORLD_LDTK = WORLDS / "pirates_and_ninjas.ldtk"
 UID_OFFSET = 700000
 GENERATOR = "game/ambition_map_assets/ambition_content/generators/ninja_village/make_specs.py"
 
@@ -86,7 +86,7 @@ VILLAGE_MUSIC = "morning_on_the_eaves"
 FOREST_MUSIC = "the_last_lantern"
 DOJO_MUSIC = "nine_rooftops"
 
-#: The village is 10000 px under the port in the PvN world file (`pvn.ldtk`):
+#: The village is 10000 px under the port in the PvN world file (`pirates_and_ninjas.ldtk`):
 #: the two were laid out each in its own file, from the same corner.
 VILLAGE_Y = 10000
 #: Under the street and the shrine: the hidden way. Down a loose board in

@@ -63,7 +63,7 @@ from country_houses import (  # noqa: E402
     build_house, framed_walk, front, prop as house_prop, threshold,
 )
 
-WORLD_LDTK = WORLDS / "intro.ldtk"
+WORLD_LDTK = WORLDS / "fantasy.ldtk"
 GENERATOR = "game/ambition_map_assets/ambition_content/generators/intro/make_specs.py"
 
 WORKSHOP = "intro_wake_room"

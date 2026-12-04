@@ -7,7 +7,7 @@
 Run it from the repository root.
 
 The Pirate Port is a seafaring town of the pirate dimension, its own world
-file (`pvn.ldtk`, the PvN dimension of pirates and ninjas). Gate address SAILING arrives in its gate plaza.
+file (`pirates_and_ninjas.ldtk`, the PvN dimension of pirates and ninjas). Gate address SAILING arrives in its gate plaza.
 The design is in `README.md` here. In short:
 
 - `pirate_port_gate_plaza`: the gate plaza. Travellers arrive at the ring
@@ -53,7 +53,7 @@ import props  # noqa: E402  (this directory's scenery)
 
 #: The PvN dimension's world file (Jon, 2026-10-29: the pirate and ninja
 #: dimensions are one): the port and the village are both in it.
-WORLD_LDTK = WORLDS / "pvn.ldtk"
+WORLD_LDTK = WORLDS / "pirates_and_ninjas.ldtk"
 UID_OFFSET = 600000
 GENERATOR = "game/ambition_map_assets/ambition_content/generators/pirate_port/make_specs.py"
 

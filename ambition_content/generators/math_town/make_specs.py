@@ -29,7 +29,7 @@ The hall's gate is a dialed ring of the gate network (address TANGENT,
 `data/gate_network.ron`), with its terminal beside the cradle; LEGAL, the
 way home, is written on it.
 
-And in the Home dimension, in `gate_stack_lower` (`intro.ldtk`, the gate
+And in the Home dimension, in `gate_stack_lower` (`fantasy.ldtk`, the gate
 station by the creator's lab), Ring 7: a dialed ring tuned to the Math line
 only, powered through its breaker (`math_gate_switch`), with its own
 terminal. `specs/gate_network/make_gates.py` turns an old Gate 7 into it.
@@ -62,7 +62,7 @@ import haunted_wing  # noqa: E402
 from district_kit import supports  # noqa: E402
 
 MATH_LDTK = default_worlds_dir() / "math.ldtk"
-INTRO_LDTK = default_worlds_dir() / "intro.ldtk"
+INTRO_LDTK = default_worlds_dir() / "fantasy.ldtk"
 SANDBOX_LDTK = default_worlds_dir() / "sandbox.ldtk"
 
 BIOME = "math_town"
