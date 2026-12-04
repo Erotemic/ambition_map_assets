@@ -85,7 +85,7 @@ WHERE = {
 }
 #: The stair up to the gatehouse: the shaft in the kitchens' ceiling (x0, x1).
 STAIR = (40, 104)
-WORKSHOP_LADDER = (384, 336, 32, 176)
+WORKSHOP_STEPS = ((376, 448), (408, 392))
 #: A Risen Conscript with no legs (the Crawling Conscript), and its box: low
 #: and wide, its body on the floor.
 LEGLESS, LEGLESS_BOX = "npc_evil_zombie_crawler", (52, 28)
@@ -103,6 +103,14 @@ def kitchens():
     s0, s1 = STAIR
     e = [
         piece("castle_kitchens_room", 16, CEILING, name="kitchens_room"),
+        piece("castle_kitchen_pantry", 297, 365),
+        piece("castle_kitchen_sacks", 278, FLOOR - 47),
+        piece("castle_kitchen_porter_desk", 146, FLOOR - 54),
+        piece("castle_kitchen_keys", 158, 378),
+        piece("castle_kitchen_table", 858, FLOOR - 33),
+        piece("castle_kitchen_benches", 848, FLOOR - 20),
+        piece("castle_kitchen_mugs", 892, FLOOR - 44),
+        piece("castle_kitchen_notice", 866, 395),
         solid("floor", 0, FLOOR, W, H - FLOOR),
         solid("ceiling_west", 0, 0, s0, CEILING),
         solid("ceiling_east", s1, 0, W - s1, CEILING),
@@ -159,6 +167,17 @@ def complaints():
 def workshop():
     e = [
         piece("workshop_room", 16, CEILING, name="workshop_room"),
+        piece("castle_workshop_folded_door", 98, 416),
+        piece("castle_workshop_tool_board", 127, 247),
+        piece("castle_workshop_vice", 138, 452),
+        piece("castle_workshop_toaster", 268, 435, id="castle_workshop_toaster",
+              breakable=True, respawn="OnRoomReload"),
+        piece("castle_workshop_boiler", 425, 32),
+        piece("castle_workshop_blueprints", 677, 167),
+        piece("castle_workshop_kettle", 1007, 400),
+        piece("castle_workshop_control", 1204, 449),
+        *[piece("castle_workshop_step", x, y) for x, y in WORKSHOP_STEPS],
+        *[ledge(f"workshop_step_{index}", x, y, 80) for index, (x, y) in enumerate(WORKSHOP_STEPS)],
         solid("floor", 0, FLOOR, W, H - FLOOR),
         solid("ceiling", 0, 0, W, CEILING),
         solid("west_wall", 0, CEILING, WALL, FLOOR - 112 - CEILING),
@@ -269,8 +288,6 @@ def main(argv):
     # The rooms name each other: only the end state is checked.
     make_rooms(WORLD, paths, keep_position="--relayout" not in argv)
     if code := paint(WORLD, KITCHENS, "Climbable", 1, STAIR[0] + 16, 0, 32, FLOOR):
-        return code
-    if code := paint(WORLD, WORKSHOP, "Climbable", 1, *WORKSHOP_LADDER):
         return code
     # The ladder ends at the cover. A climb permits blocks that overlap the ladder.
     if code := paint(WORLD, CELLS, "Climbable", 1, TRAPDOOR[0] + 16, TRAPDOOR_CLIMB_TOP, 32, LFLOOR - TRAPDOOR_CLIMB_TOP):

@@ -48,6 +48,15 @@ SCENERY = {
     ],
     "pirate_port_tavern": [
         ("port_tavern_room", 16, 32),
+        ("port_tavern_chart", 190, 60),
+        ("port_tavern_bottle_case", 698, 88),
+        ("port_tavern_counter", 712, 342),
+        ("port_tavern_table", 230, 350),
+        ("port_tavern_table", 474, 350),
+        ("port_tavern_meal", 486, 336),
+        *(("port_tavern_stool", x, 362) for x in (206, 314, 450, 558)),
+        ("port_tavern_mug", 759, 329),
+        ("port_tavern_mug", 879, 329),
         *(("port_tavern_step", x, y) for x, y in TAVERN_STEPS),
     ],
     # The sail loft (`targets/props/pirate_loft_props.py`).
@@ -117,4 +126,8 @@ SUPPORTS = {
 
 def scenery(room_id: str) -> list[str]:
     """The prop entity lines of `room_id`."""
-    return [piece(kind, x, y, name=f"{kind}_{i}") for i, (kind, x, y) in enumerate(SCENERY.get(room_id, []))] + [supports(*box) for box in SUPPORTS.get(room_id, ())]
+    parts = [piece(kind, x, y, name=f"{kind}_{i}") for i, (kind, x, y) in enumerate(SCENERY.get(room_id, ()))]
+    if room_id == "pirate_port_tavern":
+        parts.append(piece("port_tavern_mug", 819, 329, id="tavern_bar_mug",
+                           breakable=True, respawn="OnRoomReload"))
+    return parts + [supports(*box) for box in SUPPORTS.get(room_id, ())]

@@ -11,7 +11,7 @@
 	"iid": "ambition-sandbox-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 8740,
+	"nextUid": 8742,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -78809,18 +78809,18 @@
 						},
 						{
 							"__identifier": "OneWayPlatform",
-							"__grid": [15,9],
+							"__grid": [11,9],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#A4D65E",
-							"__worldX": 87227,
+							"__worldX": 87152,
 							"__worldY": 152,
 							"iid": "OneWayPlatform-8733",
-							"width": 275,
+							"width": 350,
 							"height": 16,
 							"defUid": 2003,
-							"px": [251,152],
+							"px": [176,152],
 							"fieldInstances": [{ "__identifier": "name", "__type": "String", "__value": "salvage test shelf", "__tile": null, "defUid": 3008, "realEditorValues": [{
 								"id": "V_String",
 								"params": ["salvage test shelf"]
@@ -78947,6 +78947,72 @@
 								{ "__identifier": "id", "__type": "String", "__value": "lab_frontier_saloon_barrel", "__tile": null, "defUid": 8601, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["lab_frontier_saloon_barrel"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 8602, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 8612, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [12,6],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 87174,
+							"__worldY": 111,
+							"iid": "Prop-8740",
+							"width": 52,
+							"height": 41,
+							"defUid": 4351,
+							"px": [198,111],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "castle_workshop_toaster", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["castle_workshop_toaster"]
+								}] },
+								{ "__identifier": "id", "__type": "String", "__value": "lab_workshop_toaster", "__tile": null, "defUid": 8601, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["lab_workshop_toaster"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 8602, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 8612, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [31,8],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 87485,
+							"__worldY": 137,
+							"iid": "Prop-8741",
+							"width": 15,
+							"height": 15,
+							"defUid": 4351,
+							"px": [509,137],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "port_tavern_mug", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["port_tavern_mug"]
+								}] },
+								{ "__identifier": "id", "__type": "String", "__value": "lab_tavern_mug", "__tile": null, "defUid": 8601, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["lab_tavern_mug"]
 								}] },
 								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 8602, "realEditorValues": [{
 									"id": "V_Bool",

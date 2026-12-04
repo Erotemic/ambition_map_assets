@@ -36,6 +36,9 @@ SCENERY = {
     "eureka_first_lab": [("first_lab_room", 16, 16)],
     "eureka_patent_office": [
         ("eureka_patent_room", 16, 32),
+        ("eureka_patent_clock", 295, 97),
+        ("eureka_patent_chalkboard", 334, 204),
+        ("eureka_patent_diagram_prints", 38, 152),
         ("eureka_patent_archive_case", 807, 79),
         ("eureka_patent_pigeonholes", 468, 85),
         ("eureka_patent_showcase", 777, 283),
@@ -51,6 +54,11 @@ SCENERY = {
     ],
     "eureka_observatory": [
         ("eureka_observatory_room", 0, 0),
+        ("eureka_observatory_record", 1150, 523),
+        ("eureka_observatory_dot", 1112, 366),
+        ("eureka_observatory_planisphere", 62, 562),
+        ("eureka_observatory_bookcase", 105, 758),
+        ("eureka_observatory_orrery", 1038, 844),
     ],
     "eureka_qed_studios": [
         ("qed_reception", 16, 32),

@@ -659,6 +659,7 @@ def clearing():
         solid("standing_stone_2", 880, hi - 48, 48, 48),
         *[piece("hill_standing_stone", x, hi - 48, name=f"standing stone {n}") for n, x in enumerate((560, 880), start=1)],
         piece("hill_gate_office", 1370, 460),
+        piece("hill_gate_office_door", 1488, hi - 97),
         # On the office's front, between the eaves and the window: a line
         # does not wrap, so two short ones over the office's middle.
         sign("clearing_sign_post", 1470, hi - 178, "GATE OFFICE", 100),
@@ -800,6 +801,9 @@ def millstream():
           for n, (x0, x1) in enumerate(STONES)],
         solid("east_bank", s1, g, w - s1, h - g),
         piece("hill_village_mill", 1500, 220),
+        piece("hill_mill_door", 1689, g - 59),
+        piece("hill_mill_flour_sack", 1758, g - 201, name="mill_loft_flour_sack_west"),
+        piece("hill_mill_flour_sack", 1775, g - 201, name="mill_loft_flour_sack_east"),
         # The miller, on the bank by his door.
         npc("npc_valley_miller", "valley_miller", "Talk to the miller", 1440, g),
         npc("centaur", "fantasy_millstream_centaur", "Talk to the woodland centaur", 1936, g, w=80, h=84),
