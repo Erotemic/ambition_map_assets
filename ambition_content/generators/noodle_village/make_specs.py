@@ -480,21 +480,21 @@ TUBE = 832
 #: the tube's shelf, then east up to the rim.
 SLOPE_OUTCROPS = [(1600, 768), (1408, 704), (1216, 640), (1024, 576), (1216, 512), (1408, 448), (1600, 384)]
 SLOPE_LANDINGS = [(768, 912, 704), (912, 1040, 640)]
-SLOPE_LADDER = (800, 672, 48, SLOPE_SHELVES[2][2] - 672)
+SLOPE_STEPS = ((752, 1024), (800, 960), (752, 896), (800, 832), (752, 768))
 
 
 def slopes():
     """THE SLOPES OF FIZZUVIUS. The flank of the volcano: shelves of rock
     candy, and the soda that runs down between them in channels. The low
-    road leads to the soda tube. A ladder from the first dry shelf leads
-    to the thermos ledge. The two climbs join there."""
+    road leads to the soda tube. Rock candy steps from the first dry shelf
+    lead to the thermos ledge. The climbs join there."""
     rid = SLOPES
     _, (w, h) = ROOMS_AT[rid]
     e = [ground(f"shelf_{n}", x0, x1, top, h) for n, (x0, x1, top) in enumerate(SLOPE_SHELVES)]
     for n, (x0, x1, surface, bed) in enumerate(SLOPE_CHANNELS):
         e += [ground(f"channel_{n}_bed", x0, x1, bed, h), soda(rid, n, x0, surface, x1, bed)]
     e += [ledge(f"outcrop_{n}", x, y, 160) for n, (x, y) in enumerate(SLOPE_OUTCROPS)]
-    e += [ledge(f"ladder_landing_{n}", x0, top, x1 - x0) for n, (x0, x1, top) in enumerate(SLOPE_LANDINGS)]
+    e += [ledge(f"slope_landing_{n}", x0, top, x1 - x0) for n, (x0, x1, top) in enumerate(SLOPE_LANDINGS)]
     e += [
         solid("rim_shelf", 1760, RIM, w - 1760, 32),
         *walls(rid, "west", h, [SLOPE_SHELVES[0][2]]),
@@ -504,6 +504,8 @@ def slopes():
         edge("slopes_east_rim", "over the rim", w - WALL, RIM, CALDERA, "caldera_west_rim"),
         start(rid, 120, SLOPE_SHELVES[0][2]),
         piece("noodle_fizzuvius_slopes_fixtures", 336, 208, px=1.25),
+        *[ledge(f"slope_step_{i}", x, y, 96) for i, (x, y) in enumerate(SLOPE_STEPS)],
+        *[piece("noodle_fizzuvius_slope_step", x, y, px=1.25) for x, y in SLOPE_STEPS],
         sign("slopes_sign_danger", 452, 1064, "DANGER: CARBONATED", 224),
         sign("slopes_sign_mint", 1104, 448, "FIZZUVIUS has slept for a thousand years. Someone took the mint out.", 560),
         chest("a pilgrim's lost thermos", "health:2", 1044, 576),
@@ -511,14 +513,9 @@ def slopes():
         spaghetti(rid, 2, 1480, 960),
         parrot(rid, 1, 1452, 420),
     ]
-    x, y, width, height = SLOPE_LADDER
-    ladder = f"""
-    intgrid: (climbable: [
-        (kind: "Ladder", px: [{x}, {y}], size: [{width}, {height}]),
-    ]),"""
     return build(rid, e + [blurb(rid, "The flank of the soda volcano. The rock is rock candy; the streams are not "
                                  "water.", w // 2, 72)],
-                 "MOUNT FIZZUVIUS: THE SLOPES", VOLCANO_MUSIC, dangerous=True, extra=ladder)
+                 "MOUNT FIZZUVIUS: THE SLOPES", VOLCANO_MUSIC, dangerous=True)
 
 
 #: The caldera: the west rim, the shore at the tube, the lake of soda

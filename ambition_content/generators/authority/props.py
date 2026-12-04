@@ -259,6 +259,12 @@ def baggage_equipment():
     out += baggage_cart("baggage_cart_west", 40, floor, loads=((9,"roller"),(55,"canvas_case")))
     out += baggage_cart("baggage_cart_east", 160, floor, loads=((6,"valise"),(60,"roller")))
     out += [piece("authority_baggage_shelf", 1296, 760, name="lost_baggage_shelves"),
+            piece("authority_baggage_hat", 1311, 772),
+            piece("authority_baggage_noodle_jar", 1393, 768),
+            piece("authority_baggage_umbrella", 1445, 760),
+            piece("authority_baggage_lantern", 1325, 819),
+            piece("authority_baggage_scabbard", 1373, 812),
+            piece("authority_baggage_cloud", 1493, 818),
             luggage("lost_baggage_case_a", 1330, 904, style="valise"),
             luggage("lost_baggage_case_b", 1390, 904, style="roller"),
             freight("lost_baggage_crate", 1450, 904, size="small"),

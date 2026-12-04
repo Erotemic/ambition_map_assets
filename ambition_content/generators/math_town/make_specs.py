@@ -370,9 +370,9 @@ def gate_hall():
     return rid, room(rid, e, "The gate hall under the Math town.", theme="math_undercroft")
 
 
-def door(zone, name, x, floor, to_room, to_zone, *, scene_art=False, height=96):
+def door(zone, name, x, floor, to_room, to_zone, *, scene_art=False, height=96, width=48):
     presentation = ', presentation: "SceneArt"' if scene_art else ""
-    return (f'( type: "LoadingZone", px: [{x}, {floor - height}], size: [48, {height}], fields: ( id: "{zone}", name: "{name}", '
+    return (f'( type: "LoadingZone", px: [{x}, {floor - height}], size: [{width}, {height}], fields: ( id: "{zone}", name: "{name}", '
             f'activation: "Door", target_room: "{to_room}", target_zone: "{to_zone}", bidirectional: true{presentation} ) ),')
 
 
@@ -539,9 +539,10 @@ def street():
             e.append(light(f"passage_bay_{i}_window", bay_x + BAY_WINDOW[0], TUNNEL_TOP + BAY_WINDOW[1], *WINDOW_LIGHT))
     e.append(framed("passage_mouth", "math_tunnel_mouth", CLIFF1 - 16, STREET_Y - 112))
     e.append(framed("passage_end_wall", "math_tunnel_end_wall", w - WALL - 48, TUNNEL_TOP))
-    # Hylbert's Hotel, in the passage's third bay: its front over the bay, and
-    # its door over the revolving door the front paints.
+    # The hotel front, entrance and planters in the passage's third bay.
     e.append(framed("hylbert_hotel_front", "math_hotel_entrance", HOTEL_BAY_X, TUNNEL_TOP))
+    for index, x in enumerate((HOTEL_BAY_X + 2, HOTEL_BAY_X + 134), 1):
+        e.append(framed(f"hotel_planter_{index}", "math_hotel_planter", x, STREET_Y - 50))
     e.append(facade_door(f"{LOBBY}_street", "into Hylbert's Hotel", HOTEL_BAY_X + 80, STREET_Y, 82, LOBBY, f"{LOBBY}_door"))
     e.append(label("hotel_sign", HOTEL_BAY_X - 70, TUNNEL_TOP - 34, "HYLBERT'S HOTEL: no vacancy (vacancy)", 300))
     # Homes in the rock of each cliff.
@@ -819,12 +820,15 @@ def hotel_lobby():
         solid("ceiling", 0, 0, w, INSIDE_CEILING),
         solid("west_wall", 0, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
         solid("east_wall", w - WALL, INSIDE_CEILING, WALL, floor - 96 - INSIDE_CEILING - 16),
-        door(f"{rid}_door", "out to the street", 40, floor, STREET, f"{rid}_street", scene_art=True),
+        door(f"{rid}_door", "out to the street", 40, floor, STREET, f"{rid}_street", height=114),
         edge(f"{rid}_east", "to the rooms", w - WALL, floor - 96, 96, CORRIDOR, f"{CORRIDOR}_west", scene_art=True),
-        door(f"{rid}_lift", "into the lift", 956, floor, LIFT, f"{LIFT}_door", scene_art=True),
-        door(f"{rid}_ballroom", "to the ballroom", 300, floor, BALLROOM, f"{BALLROOM}_door", scene_art=True),
+        door(f"{rid}_lift", "into the lift", 936, floor, LIFT, f"{LIFT}_door", width=88, height=156),
+        door(f"{rid}_ballroom", "to the ballroom", 280, floor, BALLROOM, f"{BALLROOM}_door", width=88, height=120),
         f'( type: "PlayerStart", px: [120, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
         still("hotel_desk_top", 520, floor - 48, 240, 4),
+        framed("hotel_palm_west", "math_hotel_palm", 116, floor - 108),
+        framed("hotel_palm_east", "math_hotel_palm", 806, floor - 108),
+        framed("hotel_lobby_chair", "math_hotel_chair", 394, floor - 82),
         wanderer("hotel_hylbert", "npc_davy_hylbert", 640, floor, dialogue="davy_hylbert"),
     ]
     return rid, room(rid, e, None, theme=INTERIOR)
@@ -852,7 +856,8 @@ def hotel_corridor():
     for k, x in enumerate(CORRIDOR_DOORS):
         e.append(label(f"{rid}_room_{k}", x - 40, floor - 176, "n" if k == 0 else f"n+{k}", 80))
     e += [door(f"{rid}_spectral", "into the haunted spectral wing", CORRIDOR_DOORS[1] - 24, floor,
-               haunted_wing.LANDING, f"{haunted_wing.LANDING}_entry", scene_art=True, height=126),
+               haunted_wing.LANDING, f"{haunted_wing.LANDING}_entry", height=126),
+          framed("hotel_service_trolley", "math_hotel_trolley", CORRIDOR_DOORS[2] + 42, floor - 49),
           label("spectral_wing_sign", 280, floor - 224, "SPECTRAL WING / No checkout", 300)]
     # Guest dialogue: the barber, Furrier and Python Goras.
     for character, dialogue, door_k in (("npc_paradox_barber", "hotel_paradox_barber", 2),
