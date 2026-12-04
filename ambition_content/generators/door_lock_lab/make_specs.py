@@ -38,6 +38,7 @@ BARRED = "door_lock_lab_barred"
 KEYED = "door_lock_lab_keyed"
 BEYOND = "door_lock_lab_beyond"
 LEVER = "door_lock_lab_lever"
+EAST_EXIT = "door_lock_lab_east"
 KEY = "barrowwardkey"
 #: The hub door that leads here (in the LDtk-owned `central_hub_main` level of
 #: the hub room, so its zone is authored there).
@@ -73,7 +74,7 @@ def specs() -> dict[str, str]:
         door("lab_key_door", "the chained door", 840, FLOOR, KEYED, "keyed_back"),
         entity("Switch", 1000, FLOOR - 36, 28, 36, id="door_lock_lab_reset", name="the lock reset",
                prompt="Lock the chained door again", action="ResetDoorLocks"),
-        edge("lab_east", "the barred way east", W - 16, FLOOR, BEYOND, "beyond_west"),
+        edge(EAST_EXIT, "the barred way east", W - 16, FLOOR, BEYOND, "beyond_west"),
     ]
     barred = shell(SW, west_open=False, east_open=False) + [
         start(BARRED, 240, FLOOR),
@@ -87,7 +88,7 @@ def specs() -> dict[str, str]:
     ]
     beyond = shell(SW, west_open=True, east_open=False) + [
         start(BEYOND, 240, FLOOR),
-        edge("beyond_west", "back to the lab", 0, FLOOR, LAB, "lab_east"),
+        edge("beyond_west", "back to the lab", 0, FLOOR, LAB, EAST_EXIT),
     ]
     common = dict(biome="lab", music="tech_bros_disruption", bg="#1c1a22", generator=GENERATOR)
     return {
