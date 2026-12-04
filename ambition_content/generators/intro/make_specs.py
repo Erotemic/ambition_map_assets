@@ -57,6 +57,7 @@ from district_kit import (  # noqa: E402
     SANDBOX_LDTK, WALL, WORLDS, add_entities, breakable_prop, door, entity, ledge, make_rooms, paint, room, run, sign, solid, start, supports, water,
 )
 from district_scenery import piece  # noqa: E402
+from ambition_ldtk_tools.area.structure import intgrid_ron, post  # noqa: E402
 
 from country_houses import (  # noqa: E402
     HOUSES as COUNTRY_HOUSES,
@@ -1960,6 +1961,22 @@ def mountain_road(rid, flats):
     return path
 
 
+def mountain_terraces(rid, landings):
+    _, (w, h) = ROOMS_AT[rid]
+    assert landings[0][0] == 0 and landings[-1][1] == w
+    assert all(a[1] == b[0] for a, b in zip(landings, landings[1:]))
+    floors = [(f"terrace {i}", top) for i, (_, _, top) in enumerate(landings)]
+    check_reach(rid, floors)
+    check_reach(rid, floors[::-1])
+    return [solid(f"road_floor_{i}", left, top, right - left, h - top)
+            for i, (left, right, top) in enumerate(landings)]
+
+
+def terrace_rock(landings, x, w, h):
+    floor, = [top for left, right, top, *_ in landings if left <= x and x + w <= right]
+    return object_art("fantasy_strata", x, floor, w, h)
+
+
 def mountain_outdoors(rid, e, title, *, dangerous=False, alpine=True, extra=""):
     at, size = ROOMS_AT[rid]
     backdrop = "mountain_pass" if alpine else "hobford_gateside"
@@ -1971,23 +1988,26 @@ def mountain_outdoors(rid, e, title, *, dangerous=False, alpine=True, extra=""):
 def mountain_ascent():
     rid, w = MOUNTAIN_ASCENT, 4000
     trailhead = ROOMS_AT[LANE][0][1] + RIDGE_LANDING - ROOMS_AT[rid][0][1]
+    landings = [(0, 448, 240), (448, 608, 288), (608, 800, 336), (800, 960, 400),
+                (960, 1408, 448), (1408, 1552, 496), (1552, 1728, 544), (1728, 1904, 592),
+                (1904, 2496, 640), (2496, 2656, 704), (2656, 2864, 752), (2864, 3056, 816),
+                (3056, 3616, 880), (3616, w, trailhead)]
     e = [
         *walls(w, trailhead, west=[240], east=[trailhead]),
-        *mountain_road(rid, [(0, 448, 240), (1088, 1408, 448), (2048, 2496, 640),
-                             (3248, 3552, 880), (3744, w, trailhead)]),
+        *mountain_terraces(rid, landings),
         edge("ascent_to_pass", "toward the high pass", 0, 240, MOUNTAIN_PASS, "pass_to_ascent"),
         edge("ascent_to_lane", "onto the workshop steps", w - WALL, trailhead, LANE, "lane_to_roof_road"),
         npc("npc_fantasy_trail_keeper", "fantasy_trail_keeper", "Talk to Mara", 1260, 448, brain="townsfolk_roam"),
         npc("centaur_ranger", "fantasy_ridge_centaur", "Talk to the trail centaur", 1160, 448, w=80, h=84),
         object_art("fantasy_pines", 1110, 448, 146, 158),
-        object_art("fantasy_strata", 1680, 528, 142, 120),
-        object_art("fantasy_strata", 1912, 600, 142, 120),
+        terrace_rock(landings, 1572, 132, 108),
+        terrace_rock(landings, 1936, 142, 120),
         solid("ridge_fold_wall", 344, 192, 48, 48),
         piece("hill_fell_fold_wall", 344, 192),
         *stake_board("ascent_waymark", 2320, 640, "HIGH PASS", "KEEP TO THE STONE ROAD"),
-        *stake_board("ascent_workshop_overlook", 3660, 898, "DENNIS'S WORKSHOP BELOW", "BRACKENFORD UP THE RIDGE"),
+        *stake_board("ascent_workshop_overlook", 3728, trailhead, "DENNIS'S WORKSHOP BELOW", "BRACKENFORD UP THE RIDGE"),
         object_art("fantasy_pines", 3280, 880, 146, 158),
-        object_art("fantasy_strata", 3388, 880, 128, 95),
+        terrace_rock(landings, 3388, 128, 95),
         sheep(3460, 880),
         *grass("ridge_road", ((2170, 640), (3290, 880), (3450, 880), (3776, trailhead), (3860, trailhead))),
         entity("CameraZone", 3264, 256, 720, 768, id="workshop_roof_view", name="above the workshop",
@@ -1998,26 +2018,61 @@ def mountain_ascent():
     return mountain_outdoors(rid, e, "THE WORKSHOP RIDGE", dangerous=True)
 
 
+PASS_WINCH = "high_pass_gallery_winch"
+PASS_GALLERY_OPEN = "high_pass_gallery_open"
+
+
 def mountain_pass():
     rid, w = MOUNTAIN_PASS, 2048
+    summit, summit_depth = 224, 64
+    gallery = [(0, 224, 304), (224, 320, 336), (320, 496, 384), (496, 592, 416),
+               (592, 688, 448), (688, 800, 480), (800, 912, 512), (912, 1024, 544),
+               (1024, w, 560)]
+    shelves = [(384, 512, 256, 64), (544, 1040, summit, summit_depth), (1088, 1232, 272, 48),
+               (1280, 1424, 320, 48), (1472, 1584, 384, 48), (1632, 1744, 432, 64)]
+    shelf_tops = [("west approach", 288), *[(f"shelf {i}", y) for i, (_, _, y, _) in enumerate(shelves)],
+                  ("east approach", 496), ("east entrance", 560)]
+    check_reach(rid, shelf_tops)
+    check_reach(rid, shelf_tops[::-1])
+    gallery_posts = [post(x, summit + summit_depth, next(y for left, right, y in gallery if left <= x < right))
+                     for x in (576, 672, 816, 976)]
     e = [
         *walls(w, 560, west=[304], east=[560]),
-        *mountain_road(rid, [(0, 320, 304), (704, 1056, 224), (1888, w, 560)]),
+        *mountain_terraces(rid, gallery),
+        *[solid(f"pass_shelf_{i}", x0, y, x1 - x0, depth)
+          for i, (x0, x1, y, depth) in enumerate(shelves)],
+        ledge("pass_west_approach", 240, 288, 112),
+        ledge("pass_east_approach", 1776, 496, 144),
+        ledge("pass_lookout_perch", 1112, 192, 104),
+        supports(1112, 192, 104, 80, rails=False),
+        supports(1776, 496, 144, 64, rails=False),
+        entity("PickupSpawn", 1152, 168, 24, 24, name="oil on the lookout", kind="health:2"),
+        # From the gallery, this ledge gives access to the east shelf.
+        ledge("pass_recovery_ledge", 1504, 512, 112),
+        entity("LockWall", 448, 320, 16, 64, id="high_pass_gallery_west", name="west gallery shutter",
+               gated_by=f"world.flag_set {PASS_GALLERY_OPEN}", look="hill_gate_barrier"),
+        entity("LockWall", 1696, 496, 16, 64, id="high_pass_gallery_east", name="east gallery shutter",
+               gated_by=f"world.flag_set {PASS_GALLERY_OPEN}", look="hill_gate_barrier"),
+        entity("Switch", 656, summit - 32, 24, 32, id=PASS_WINCH, name="the gallery winch",
+               prompt="Open the service gallery", action="ToggleFlag", on_activate=f"world.set_flag {PASS_GALLERY_OPEN} true"),
         edge("pass_to_ascent", "down to the workshop ridge", w - WALL, 560, MOUNTAIN_ASCENT, "ascent_to_pass"),
         edge("pass_to_descent", "across the divide", 0, 304, MOUNTAIN_DESCENT, "descent_to_pass"),
-        threshold("pass_to_shelter", "Into the storm shelter", 901, 224,
+        threshold("pass_to_shelter", "Into the storm shelter", 901, summit,
                   MOUNTAIN_SHELTER, "shelter_to_pass", "hobford_iron", 86),
-        object_art("fantasy_shelter_face", 783, 224, 232, 132),
-        object_art("fantasy_strata", 1240, 302, 112, 96),
-        piece("hill_fell_cairn", 722, 224 - 48),
-        sheep(243, 304),
-        *grass("pass", ((180, 304), (283, 304), (708, 224), (1041, 224), (1940, 560))),
+        object_art("fantasy_shelter_face", 783, summit, 232, 132),
+        terrace_rock(shelves, 1098, 116, 88),
+        terrace_rock(shelves, 1300, 108, 82),
+        piece("hill_fell_cairn", 722, summit - 48),
+        *stake_board("pass_east_route", 1916, 560, "HIGH PASS", "TAKE THE STONE SHELVES"),
+        sheep(176, 304),
+        *grass("pass", ((86, 304), (184, 304), (564, summit), (1010, summit), (1930, 560))),
         entity("CameraZone", 647, 0, 464, 320, id="high_pass_overlook", name="the divide", mode="Default",
                target_offset_y=-116, zoom=0.85),
-        enemy("high_pass_greater_imp", "greater_imp", 1360, 232, 44, 50),
+        enemy("high_pass_greater_imp", "greater_imp", 1380, 304, 44, 50),
         start(rid, 1940, 560),
     ]
-    return mountain_outdoors(rid, e, "THE HIGH PASS", dangerous=True)
+    return mountain_outdoors(rid, e, "THE HIGH PASS", dangerous=True,
+                             extra=f"\n    {intgrid_ron(structure=gallery_posts)}")
 
 
 def mountain_shelter():
@@ -2048,16 +2103,20 @@ def mountain_shelter():
 
 def mountain_descent():
     rid, w = MOUNTAIN_DESCENT, 2688
+    landings = [(0, 288, 880), (288, 448, 816), (448, 608, 768), (608, 784, 704),
+                (784, 1168, 656), (1168, 1312, 608), (1312, 1440, 560), (1440, 1616, 496),
+                (1616, 1968, 448), (1968, 2128, 384), (2128, 2272, 336), (2272, 2416, 288),
+                (2416, w, 256)]
     e = [
         *walls(w, 880, west=[880], east=[256]),
-        *mountain_road(rid, [(0, 288, 880), (928, 1168, 656), (1728, 1968, 448), (2496, w, 256)]),
+        *mountain_terraces(rid, landings),
         edge("descent_to_pass", "back up to the pass", w - WALL, 256, MOUNTAIN_PASS, "pass_to_descent"),
         edge("descent_to_brackenford", "down to Brackenford", 0, 880, BRACKENFORD, "brackenford_to_descent"),
-        object_art("fantasy_strata", 2060, 414, 138, 124),
+        terrace_rock(landings, 1980, 132, 108),
         object_art("fantasy_pines", 1728, 448, 146, 158),
         object_art("fantasy_pines", 1018, 656, 146, 158),
         object_art("fantasy_pines", 116, 880, 146, 158),
-        piece("hill_fell_gorse", 930, 624),
+        object_art("hill_fell_gorse", 935, 656, 84, 48),
         sheep(203, 880), sheep(989, 656),
         *grass("alder_path", ((44, 880), (222, 880), (939, 656), (1100, 656), (1776, 448), (2534, 256))),
         enemy("alder_descent_gargoyle", "gargoyle", 1848, 448, 48, 72),
