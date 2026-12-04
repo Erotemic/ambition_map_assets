@@ -1220,6 +1220,14 @@ def levant():
     return grid_room(rid, "THE LEVANT", e)
 
 
+def clay_tablets(name, x, floor):
+    """Place a tablet stack and a basket on the same surface."""
+    return [
+        prop_at(f"{name}_stack", "history_tablet_stack", x - 15, floor, 35, 40),
+        prop_at(f"{name}_basket", "history_tablet_basket", x + 17, floor, 33, 47),
+    ]
+
+
 def crescent():
     """The dawn of farming: Hammurabbi, Gilgamash, the fields and the canal.
     The sluice raises the reed bridge over it."""
@@ -1251,7 +1259,7 @@ def crescent():
         enemy(rid, 2, "locust_swarm", 2300, FLOOR - 300),
         npc("history_gilgamash", 2130, FLOOR - 160, 70),
         enemy(rid, 1, "scorpion_man", 2420, FLOOR),
-        prop_at("tablets", "history_clay_tablets", 2560, FLOOR, 64, 48),
+        *clay_tablets("tablets", 2560, FLOOR),
         door("crescent_granary_door", "into the temple granary", 2620, FLOOR, GRANARY, f"{GRANARY}_door"),
         prop_at("palm_2", "history_date_palm", 2480, FLOOR, 96, 192),
     ]
@@ -1262,11 +1270,11 @@ def granary():
     g = INSIDE_FLOOR
     extra = [
         npc("history_scribe_of_debts", 420, g, 64),
-        prop_at("tablets_1", "history_clay_tablets", 540, g, 64, 48),
+        *clay_tablets("tablets_1", 540, g),
         prop_at("wheat_1", "history_wheat_sheaf", 700, g, 48, 64),
         prop_at("wheat_2", "history_wheat_sheaf", 760, g, 48, 64),
         ledge("granary_loft", 880, g - 112, 240),
-        prop_at("tablets_2", "history_clay_tablets", 1000, g - 112, 64, 48),
+        *clay_tablets("tablets_2", 1000, g - 112),
         chest("the first receipt", 1400, g, "currency:120"),
         sign("granary_sign", 800, 124, "THE TEMPLE GRANARY: writing was made here, to count barley", 520),
         sign("granary_sign_debt", 1400, g - 150, "YOU OWE: 3 sheep (with interest)", 340),
@@ -1284,7 +1292,7 @@ def uruk():
         start(rid, 480, FLOOR),
         sign("uruk_sign_down", down + HOLE // 2, FLOOR - 260, "DOWN: Egypt (trade only, please)", 340),
         npc("history_enheduanna", 620, FLOOR, 62),
-        prop_at("tablets", "history_clay_tablets", 740, FLOOR, 64, 48),
+        *clay_tablets("tablets", 740, FLOOR),
         prop_at("ziggurat", "history_ziggurat", 1000, FLOOR, 256, 192),
         ledge("ziggurat_step_a", 880, FLOOR - 96, 240),
         ledge("ziggurat_step_b", 940, FLOOR - 176, 120),

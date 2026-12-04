@@ -11,7 +11,7 @@
 	"iid": "ambition-art-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 1108845,
+	"nextUid": 1108852,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -6143,6 +6143,123 @@
 					"allowedRefsEntityUid": null,
 					"allowedRefTags": [],
 					"tilesetUid": null
+				},
+				{
+					"identifier": "respawn",
+					"doc": null,
+					"__type": "LocalEnum.PropRespawn",
+					"uid": 1108846,
+					"type": "F_Enum(1108845)",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": {
+						"id": "V_String",
+						"params": ["OnRoomReload"]
+					},
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
+				},
+				{
+					"identifier": "id",
+					"doc": null,
+					"__type": "String",
+					"uid": 1108847,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
+				},
+				{
+					"identifier": "breakable",
+					"doc": null,
+					"__type": "Bool",
+					"uid": 1108848,
+					"type": "F_Bool",
+					"isArray": false,
+					"canBeNull": false,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": {
+						"id": "V_Bool",
+						"params": [ true ]
+					},
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
 				}
 			]
 		},
@@ -7513,7 +7630,13 @@
 		}
 	], "enums": [
 		{ "identifier": "BreakablePlatformCollision", "uid": 5002, "values": [ { "id": "Solid", "tileRect": null, "color": 14180189 }, { "id": "OneWayUp", "tileRect": null, "color": 10802479 } ], "iconTilesetUid": null, "externalRelPath": null, "externalFileChecksum": null, "tags": [] },
-		{ "identifier": "LoadingZonePresentation", "uid": 1108771, "values": [ { "id": "Default", "tileRect": null, "color": 0 }, { "id": "SceneArt", "tileRect": null, "color": 0 } ], "iconTilesetUid": null, "externalRelPath": null, "externalFileChecksum": null, "tags": [] }
+		{ "identifier": "LoadingZonePresentation", "uid": 1108771, "values": [ { "id": "Default", "tileRect": null, "color": 0 }, { "id": "SceneArt", "tileRect": null, "color": 0 } ], "iconTilesetUid": null, "externalRelPath": null, "externalFileChecksum": null, "tags": [] },
+		{ "identifier": "PropRespawn", "uid": 1108845, "values": [
+			{ "id": "OnRoomReload", "tileRect": null, "color": 0 },
+			{ "id": "Never", "tileRect": null, "color": 0 },
+			{ "id": "Persistent", "tileRect": null, "color": 0 },
+			{ "id": "AfterSeconds", "tileRect": null, "color": 0 }
+		], "iconTilesetUid": null, "externalRelPath": null, "externalFileChecksum": null, "tags": [] }
 	], "externalEnums": [], "levelFields": [
 		{
 			"identifier": "activeArea",
@@ -29824,27 +29947,95 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [85,51],
+							"__grid": [85,53],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": 6166,
-							"__worldY": 3041,
-							"iid": "Prop-1108842",
-							"width": 396,
-							"height": 70,
+							"__worldY": 3073,
+							"iid": "Prop-1108849",
+							"width": 28,
+							"height": 22,
 							"defUid": 4351,
-							"px": [1366,817],
+							"px": [1366,849],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "art_forge_firing_pots", "__tile": null, "defUid": 4349, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "art_forge_firing_pot", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["art_forge_firing_pots"]
+									"params": ["art_forge_firing_pot"]
 								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "art_forge_firing_pots", "__tile": null, "defUid": 4350, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "art_forge_firing_pot", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["art_forge_firing_pots"]
-								}] }
+									"params": ["art_forge_firing_pot"]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1108846, "realEditorValues": [] },
+								{ "__identifier": "id", "__type": "String", "__value": "workshop_deeps_firing_pot_1", "__tile": null, "defUid": 1108847, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["workshop_deeps_firing_pot_1"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1108848, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [96,51],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 6348,
+							"__worldY": 3041,
+							"iid": "Prop-1108850",
+							"width": 28,
+							"height": 22,
+							"defUid": 4351,
+							"px": [1548,817],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "art_forge_firing_pot", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["art_forge_firing_pot"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "art_forge_firing_pot", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["art_forge_firing_pot"]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1108846, "realEditorValues": [] },
+								{ "__identifier": "id", "__type": "String", "__value": "workshop_deeps_firing_pot_2", "__tile": null, "defUid": 1108847, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["workshop_deeps_firing_pot_2"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1108848, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [108,54],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 6534,
+							"__worldY": 3089,
+							"iid": "Prop-1108851",
+							"width": 28,
+							"height": 22,
+							"defUid": 4351,
+							"px": [1734,865],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "art_forge_firing_pot", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["art_forge_firing_pot"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "art_forge_firing_pot", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["art_forge_firing_pot"]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1108846, "realEditorValues": [] },
+								{ "__identifier": "id", "__type": "String", "__value": "workshop_deeps_firing_pot_3", "__tile": null, "defUid": 1108847, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["workshop_deeps_firing_pot_3"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1108848, "realEditorValues": [] }
 							]
 						}
 					]

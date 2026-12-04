@@ -11,7 +11,9 @@ room: the numbers are the art's (its `PIECES` frames); change them with it.
 from __future__ import annotations
 
 from district_scenery import piece
-from district_kit import supports
+from math import pi, sin
+
+from district_kit import prop, supports
 
 #: Room -> [(kind, frame x, frame y)], furthest back first.
 SCENERY = {
@@ -47,6 +49,23 @@ SUPPORTS = {
 }
 
 
+def echo_monitors() -> list[str]:
+    """Place each monitor on its rail."""
+    out = []
+    for y, count in ((140, 9), (240, 11), (340, 11)):
+        for i in range(count):
+            t = (i + 0.5) / count
+            x = 60 + t * 1160
+            width = round(10 + 76 * (0.55 + 0.45 * sin(pi * t)))
+            direction = "right" if x < 640 else "left"
+            out.append(prop(f"echo_monitor_{y}_{i + 1}", f"neural_echo_monitor_{direction}",
+                            round(x - width / 2), y - 5, width, 80))
+    return out
+
+
 def scenery(rid: str) -> list[str]:
     """The `Prop` entities of room `rid`'s scenery, furthest back first."""
-    return [piece(kind, x, y, *rest) for kind, x, y, *rest in SCENERY.get(rid, ())] + [supports(*box) for box in SUPPORTS.get(rid, ())]
+    parts = [piece(kind, x, y, *rest) for kind, x, y, *rest in SCENERY.get(rid, ())]
+    if rid == "neural_echo_chamber":
+        parts.extend(echo_monitors())
+    return parts + [supports(*box) for box in SUPPORTS.get(rid, ())]

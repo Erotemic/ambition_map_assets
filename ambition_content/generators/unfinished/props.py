@@ -18,6 +18,8 @@ SCENERY = {
     "unfinished_staging": [
         ("unfinished_half_trees", 1170, 330),
         ("unfinished_site_cabin", 580, 440),
+        ("unfinished_shipping_crate", 620, 604),
+        ("unfinished_small_crate", 630, 580),
         ("unfinished_survey_post", 920, 520),
         ("unfinished_scaffold_dressing", 1800, 364),
     ],

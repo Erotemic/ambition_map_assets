@@ -141,6 +141,8 @@ def staging():
         start(rid, 540, FLOOR),
         sign("staging_sign_gate", 300, FLOOR - 360, "INSTALLING: THE STAGING AREA", 320),
         # The site cabin; its door is the Site Office's.
+        ledge("site_cabin_shipping_crate", 620, FLOOR - 36, 44),
+        ledge("site_cabin_small_crate", 630, FLOOR - 60, 30),
         door("staging_office_door", "into the Site Office", CABIN_DOOR_X, FLOOR, OFFICE, "office_door"),
         sign("staging_sign_office", 740, 420, "SITE OFFICE", 200),
         # The survey post.

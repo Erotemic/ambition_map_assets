@@ -361,6 +361,11 @@ def inn():
     w, h, g = INN_W, INN_H, INN_FLOOR
     e = [
         piece("inn_room", 16, 32, name="inn_room"),
+        piece("moor_inn_wood_box", 142, 382),
+        piece("moor_inn_cask", 568, 288, id="moor_inn_front_cask",
+              breakable=True, respawn="OnRoomReload"),
+        piece("moor_inn_cask", 626, 288),
+        piece("moor_inn_cask", 764, 288),
         solid("floor", 0, g, w, h - g),
         solid("ceiling", 0, 0, w, 32),
         solid("west_wall", 0, 32, WALL, g - 32),

@@ -23,6 +23,10 @@ SCENERY = {
     ],
     "business_records_processing": [
         ("business_records_desk", 540, 320),
+        ("business_records_in_tray", 568, 372),
+        ("business_records_out_tray", 712, 398),
+        ("business_records_lamp", 627, 372),
+        ("business_records_pneumatic", 803, 329),
         ("business_stamp_press", 580, 600),
         ("business_records_conveyor", 160, 900),
         ("business_shredder", 1250, 800),
