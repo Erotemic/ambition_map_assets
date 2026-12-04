@@ -58,7 +58,10 @@ from district_kit import (  # noqa: E402
 )
 from district_scenery import piece  # noqa: E402
 
-from country_houses import HOUSES as COUNTRY_HOUSES, build_house, front, threshold  # noqa: E402
+from country_houses import (  # noqa: E402
+    HOUSES as COUNTRY_HOUSES,
+    build_house, framed_walk, front, prop as house_prop, threshold,
+)
 
 WORLD_LDTK = WORLDS / "intro.ldtk"
 GENERATOR = "game/ambition_map_assets/ambition_content/generators/intro/make_specs.py"
@@ -387,7 +390,7 @@ PLINTH = (540, 620, WORKSHOP_FLOOR - 48)
 #: Up to the loft at the west end: a crate (48), then the loft boards (64
 #: more). The gauge is at the far end of the boards.
 LOFT_CRATE = (396, 460, WORKSHOP_FLOOR - 48)
-LOFT = (120, 420, WORKSHOP_FLOOR - 112)
+LOFT = (112, 432, WORKSHOP_FLOOR - 112)
 #: The Creator, and his bench between him and the barn door.
 CREATOR_X = 700
 BENCH = (1100, 1220, WORKSHOP_FLOOR - 48)
@@ -439,7 +442,7 @@ def workshop():
         *slate("workshop_sign_plinth", (PLINTH[0] + PLINTH[1]) // 2, PLINTH[2] - 88, "LOAD TEST", 96),
         sign("intro_training_landing", (PLINTH[0] + PLINTH[1]) // 2, PLINTH[2] - 12, "▼", 24),
         solid("loft_crate", LOFT_CRATE[0], LOFT_CRATE[2], LOFT_CRATE[1] - LOFT_CRATE[0], g - LOFT_CRATE[2]),
-        ledge("parts_loft", LOFT[0], LOFT[2], LOFT[1] - LOFT[0]),
+        *framed_walk("parts_loft", LOFT[0], LOFT[2], LOFT[1] - LOFT[0]),
         # On the loft: the torque gauge he sends Scout for, at the far end of
         # the boards, and an oil can by the crate.
         entity("PickupSpawn", 148, LOFT[2] - 28, 24, 24, name="the torque gauge", kind="flag:intro_torque_gauge_found"),
@@ -468,7 +471,7 @@ def workshop():
         mark("intro_brute_departure", 1804, g - 35),
         # The bench top is a board on trestles: bodies go under it, so it
         # stands between the Creator and the door without barring the way.
-        ledge("bench", BENCH[0], BENCH[2], BENCH[1] - BENCH[0]),
+        *framed_walk("bench", 1088, BENCH[2], 144),
         entity("GroundItem", 1140, BENCH[2] - 20, 28, 20, id="intro_bench_case",
                name="Dennis's case", held_item="creator_case"),
         entity("GroundItem", 1404, g - 20, 20, 20, id="intro_breach_bomb",
@@ -1802,12 +1805,15 @@ def bone_choir():
         edge("choir_to_votive", "West to the votive mound", 0, g, VOTIVE, "votive_to_choir"),
         object_art("barrow_arch", 255, g, 166, 216),
         object_art("fantasy_bell_frame", 694, g - 126, 222, 212),
+        *[house_prop("fantasy_joinery_post", x, g, 10, 128, name=f"choir_bell_post_{i}", structure=True)
+          for i, x in enumerate((706, 892))],
         *[breakable_prop(f"choir_bronze_bell_{n}", "fantasy_burial_bell", 727 + n * 52,
-                         g - 155, 48, 46, respawn="OnRoomReload") for n in range(3)],
+                         g - 160, 48, 46, respawn="OnRoomReload") for n in range(3)],
         *[ledge(f"choir_gallery_{n}", x, y, w) for n, (x, y, w) in enumerate((
-            (352, g - 48, 122), (471, g - 104, 157), (617, g - 152, 168),
-            (884, g - 144, 182), (1100, g - 112, 168), (1272, g - 56, 120)))],
-        supports(471, g - 104, 157, 104), supports(884, g - 144, 182, 144),
+            (352, g - 48, 128), (464, g - 112, 176), (608, g - 160, 192),
+            (880, g - 144, 192), (1088, g - 112, 192), (1264, g - 64, 128)))],
+        supports(464, g - 112, 176, 112, rails=False), supports(880, g - 144, 192, 144, rails=False),
+        supports(1088, g - 112, 192, 112, rails=False),
         *[object_art("fantasy_grave_niche", x, g, 128, 112) for x in (486, 681, 1040, 1360)],
         enemy("choir_archer_balcony", "barrow_skeleton_archer", 1004, g - 144, 37, 58),
         enemy("choir_skeleton_aisle", "barrow_skeleton", 955, g, 33, 57),
@@ -1844,11 +1850,12 @@ def bell_cistern():
           for n, (x, y) in enumerate(((720, g + 16), (824, g - 16), (936, g - 48), (1072, g - 16), (1192, g + 16)))],
         object_art("fantasy_cistern_spout", 886, g + 80, 148, 160),
         object_art("fantasy_grave_niche", 450, g, 128, 112),
-        ledge("cistern_store_nook", 1328, g - 52, 132),
+        ledge("cistern_store_nook", 1328, g - 64, 144),
+        supports(1328, g - 64, 144, 64, rails=False),
         enemy("cistern_rat", "giant_rat", 541, g, 44, 30),
         enemy("cistern_warden_statue", "gargoyle", 1368, g, 48, 72),
         breakable_prop("cistern_water_urn", "ceramic_water_pitcher", 485, g, 37, 44, respawn="OnRoomReload"),
-        breakable_prop("cistern_shelf_crock", "ceramic_lidded_crock", 1364, g - 52, 36, 36,
+        breakable_prop("cistern_shelf_crock", "ceramic_lidded_crock", 1364, g - 64, 36, 36,
                        respawn="OnRoomReload", reward="Health", reward_amount=2),
         entity("ChestSpawn", 1445, g - 62, 78, 62, name="The cistern warden's box", reward="currency:15"),
         sign("cistern_gate_notice", 292, g - 171, "THE CROWN KEEPS THE DRY RETURN.", 410),
