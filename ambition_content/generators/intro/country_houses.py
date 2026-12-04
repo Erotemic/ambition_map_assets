@@ -1,5 +1,5 @@
 """The houses of Hobford, the hill road, and Brackenford."""
-from district_kit import WALL, breakable_prop, entity, ledge, room, sign, solid, start, supports
+from district_kit import WALL, breakable_prop, entity, ledge, room, sign, solid, start
 
 
 HOUSES = {
@@ -19,6 +19,18 @@ HOUSES = {
 
 FLOOR, CEILING, HEIGHT = 352, 48, 432
 INN_LOFT = 224
+LOW_CEILINGS = {
+    "hobford_cottage": 96,
+    "hobford_gate_goods": 80,
+    "hobford_plough": 80,
+    "hobford_weather_house": 96,
+    "hobford_guild_reception": 80,
+    "meadow_bothy": 96,
+    "clearing_gate_office": 96,
+    "brackenford_cottage": 96,
+    "brackenford_cooperage": 80,
+}
+SAGE_WALLS = {"hobford_weather_house", "hobford_watch_house", "brackenford_cottage", "brackenford_inn"}
 
 
 def threshold(zone, name, center, floor, target, arrival, skin, height=80):
@@ -34,8 +46,9 @@ def front(key, center, floor, *, height=80):
                      f"{key}_return", skin, height)
 
 
-def prop(look, x, bottom, w, h, *, name=None):
-    return entity("Prop", x, bottom - h, w, h, name=name or look, kind=look)
+def prop(look, x, bottom, w, h, *, name=None, structure=False):
+    fields = {"draw": "Structure"} if structure else {}
+    return entity("Prop", x, bottom - h, w, h, name=name or look, kind=look, **fields)
 
 
 def resident(character, dialogue, name, x, floor=FLOOR, *, w=32, h=52, roam=False):
@@ -56,130 +69,199 @@ def paned_window(x, sill=228):
     return prop("fantasy_interior_window", x, sill, 92, 116)
 
 
-def dry_shelf(key, x, floor, w):
-    return [ledge(key, x, floor, w), supports(x, floor, w, FLOOR - floor, rails=False),
-            prop("fantasy_joinery_walk", x, floor + 18, w, 18, name=f"{key}_deck")]
+def framed_walk(key, x, floor, w):
+    """Use grid cells for the deck. Set the posts on the floor."""
+    span = max(1, round(w / 144))
+    posts = [x + 8 + round(i * (w - 30) / span) for i in range(span + 1)]
+    parts = [ledge(key, x, floor, w)]
+    for i, post in enumerate(posts):
+        parts.append(prop("fantasy_joinery_post", post, FLOOR, 14, FLOOR - floor - 4,
+                          name=f"{key}_post_{i}", structure=True))
+        if i < span and FLOOR - floor >= 80:
+            parts.append(prop("fantasy_joinery_knee", post + 12, floor + 38, 28, 32,
+                              name=f"{key}_brace_{i}", structure=True))
+    return parts
+
+
+def furniture(key, x, w, top, *, floor=FLOOR, counter=False):
+    """Put the top of the furniture at the height that supports a prop."""
+    look = "fantasy_service_counter" if counter else "fantasy_trestle"
+    return prop(look, x, floor, w, floor - top, name=key, structure=True)
+
+
+def hearth(key, x, w=156, h=172):
+    """Join the hearth's flue to the roof."""
+    ceiling = LOW_CEILINGS.get(key, CEILING)
+    flue_floor = FLOOR - h + round(78 * h / 172)
+    flue_width = round(46 * w / 156)
+    return [
+        prop("fantasy_hearth_flue", x + (w - flue_width) // 2, flue_floor, flue_width,
+             flue_floor - ceiling, structure=True),
+        prop("fantasy_cottage_hearth", x, FLOOR, w, h, structure=True),
+    ]
+
+
+def wall_slate(key, x, y, text, width=300):
+    return [
+        prop(f"workshop_slate_{width}", x - width // 2, y + 30, width, 30, structure=True),
+        sign(key, x, y + 4, text, width - 16),
+    ]
 
 
 def stock(key):
     g = FLOOR
     if key == "hobford_cottage":
+        table = g - 48
         return [
-            paned_window(276), prop("fantasy_cottage_hearth", 615, g, 156, 171),
-            prop("castle_kitchen_table", 289, g, 142, 58),
+            paned_window(272, 218), *hearth(key, 615),
+            prop("fantasy_wall_textile", 485, 218, 69, 81),
+            furniture("cottage_table", 294, 126, table),
             prop("port_tavern_stool", 260, g, 32, 38),
-            furnishing("cottage_blue_bowl", "ceramic_wide_bowl", 348, 34, 19, g - 58),
+            furnishing("cottage_blue_bowl", "ceramic_wide_bowl", 347, 34, 19, table),
+            prop("hill_guild_coat_stand", 198, g, 42, 92),
             furnishing("cottage_flour_crock", "ceramic_lidded_crock", 516, 36, 37),
             resident("gnome", "fantasy_hobford_gnome", "Talk to the gnome", 473, h=40, w=28),
             lamp("cottage_fire", 694, 304),
         ]
     if key == "hobford_gate_goods":
+        shelf = g - 48
         return [
-            prop("fantasy_cottage_hearth", 746, g, 160, 175),
-            prop("fantasy_shop_parts", 335, g, 328, 173),
-            *dry_shelf("battery_shelf", 427, g - 48, 160),
-            prop("hill_battery_crate", 438, g - 48, 32, 32),
-            prop("hill_oil_crate", 517, g - 48, 32, 32),
-            prop("hill_mill_flour_sack", 688, g, 27, 35),
+            paned_window(368, 213), *hearth(key, 746),
+            prop("fantasy_trade_tool_rack", 594, 226, 144, 68),
+            *framed_walk("battery_shelf", 400, shelf, 176),
+            prop("hill_battery_crate", 430, shelf, 32, 32),
+            prop("hill_oil_crate", 515, shelf, 32, 32),
+            prop("hill_battery_crate", 592, g, 44, 44),
+            prop("hill_oil_crate", 634, g, 37, 37),
             furnishing("gate_goods_oil_jug", "ceramic_water_pitcher", 274, 33, 43),
             resident("dwarf_smith", "fantasy_goods_smith", "Talk to the smith", 716, w=39, h=53),
             lamp("smith_fire", 826, 301),
         ]
     if key in ("hobford_plough", "brackenford_inn"):
+        is_plough = key == "hobford_plough"
+        table = g - 46
+        bar = g - 58
+        hearth_x = 889 if is_plough else 985
         rooms = [
-            paned_window(231), paned_window(582, 192),
-            prop("fantasy_cottage_hearth", 889, g, 166, 186),
-            prop("port_tavern_counter", 666, g, 176, 68),
-            prop("port_tavern_table", 326, g, 126, 57),
+            paned_window(227, 218),
+            *hearth(key, hearth_x, 156 if is_plough else 115, 172 if is_plough else 126),
+            furniture(f"{key}_bar", 667, 163, bar, counter=True),
+            furniture(f"{key}_table", 327, 118, table),
             prop("port_tavern_stool", 297, g, 31, 38),
             prop("port_tavern_stool", 447, g, 31, 38),
-            prop("port_tavern_meal", 351, g - 56, 65, 22),
-            furnishing(f"{key}_cask", "moor_inn_cask", 820, 43, 43),
-            furnishing(f"{key}_beer_mug", "port_tavern_mug", 676, 19, 20, g - 68),
-            lamp(f"{key}_fire", 972, 303),
+            prop("port_tavern_meal", 351, table, 65, 19),
+            furnishing(f"{key}_cask", "moor_inn_cask", 839, 43, 43),
+            furnishing(f"{key}_beer_mug", "port_tavern_mug", 690, 19, 20, bar),
+            lamp(f"{key}_fire", hearth_x + (78 if is_plough else 57), 303),
         ]
-        if key == "hobford_plough":
+        if is_plough:
             return rooms + [
-                resident("npc_valley_innkeeper", "valley_innkeeper", "Talk to the innkeeper", 806),
+                paned_window(557, 213),
+                prop("hill_guild_banner_red", 1051, 229, 38, 104),
+                resident("npc_valley_innkeeper", "valley_innkeeper", "Talk to the innkeeper", 800),
                 resident("dwarf_wayfarer", "fantasy_plough_visitor", "Talk to the wayfarer", 531, h=51),
             ]
         return rooms + [
-            resident("dwarf_innkeeper", "fantasy_alder_innkeeper", "Talk to the innkeeper", 866, h=51),
-            *dry_shelf("alder_stair_foot", 478, g - 48, 112),
-            *dry_shelf("alder_stair_head", 568, g - 96, 106),
-            *dry_shelf("alder_loft_floor", 654, INN_LOFT, 407),
-            prop("fantasy_shop_parts", 851, INN_LOFT, 205, 105),
-            furnishing("alder_upstairs_pitcher", "ceramic_water_pitcher", 920, 28, 38, INN_LOFT),
+            paned_window(555, 193), prop("fantasy_wall_textile", 883, 169, 57, 67),
+            resident("dwarf_innkeeper", "fantasy_alder_innkeeper", "Talk to the innkeeper", 910, h=51),
+            *framed_walk("alder_stair_foot", 480, g - 48, 112),
+            *framed_walk("alder_stair_head", 576, g - 96, 112),
+            *framed_walk("alder_loft_floor", 656, INN_LOFT, 416),
+            furniture("alder_washstand", 895, 107, INN_LOFT - 46, floor=INN_LOFT),
+            furnishing("alder_upstairs_pitcher", "ceramic_water_pitcher", 920, 28, 38, INN_LOFT - 46),
             threshold("brackenford_inn_balcony_out", "Out onto the inn balcony", 795, INN_LOFT,
                       "fantasy_brackenford", "brackenford_inn_balcony", "hobford_red", 72),
         ]
     if key == "hobford_weather_house":
+        desk = g - 57
         return [
-            paned_window(361, 209), prop("fantasy_shop_parts", 438, g, 293, 162),
-            prop("eureka_patent_lamp", 484, g - 61, 34, 63),
-            prop("hill_guild_register", 638, g - 60, 52, 30),
+            paned_window(340, 230), furniture("weather_observation_desk", 456, 242, desk),
+            prop("eureka_patent_lamp", 471, desk, 34, 63),
+            prop("fantasy_weather_dial", 533, desk, 86, 72),
+            prop("hill_guild_register", 634, desk, 52, 24),
             furnishing("weather_house_jar", "hill_guild_cloud_jar", 306, 34, 46),
             resident("npc_valley_wizard", "valley_wizard", "Talk to the wizard", 731),
-            sign("weather_house_record", 466, 152, "RAIN ON THE DIAL COUNTS AS DATA.", 336),
+            *wall_slate("weather_house_record", 609, 124, "RAIN ON THE DIAL COUNTS AS DATA."),
+            lamp("weather_desk_lamp", 485, 247),
         ]
     if key == "hobford_guild_reception":
+        desk = g - 59
         return [
-            paned_window(402), prop("hill_guild_counter", 435, g, 237, 62),
-            prop("hill_guild_register", 516, g - 61, 59, 30), prop("hill_guild_coat_stand", 734, g, 60, 112),
+            prop("hill_guild_banner_blue", 278, 243, 41, 112),
+            prop("hill_guild_banner_red", 795, 243, 41, 112),
+            paned_window(350, 228), furniture("guild_intake_counter", 435, 237, desk, counter=True),
+            prop("hill_guild_register", 516, desk, 59, 27), prop("hill_guild_coat_stand", 716, g, 51, 102),
             furnishing("guild_entry_jug", "ceramic_water_pitcher", 380, 35, 43),
             resident("dwarf_guard", "fantasy_guild_clerk", "Talk to the guild clerk", 648, w=40, h=54),
-            sign("guild_office_notice", 290, 111, "TROPHIES UPSTAIRS. SIGN THE BOOK HERE.", 415),
+            *wall_slate("guild_office_notice", 571, 157, "TROPHIES ABOVE. SIGN THE BOOK."),
         ]
     if key == "hobford_watch_house":
+        loft = g - 160
         return [
-            paned_window(619, 158), *dry_shelf("watch_step", 295, g - 48, 112),
-            *dry_shelf("watch_quarter_landing", 416, g - 96, 132), *dry_shelf("watch_map_floor", 526, g - 148, 351),
-            prop("fantasy_shop_parts", 609, g - 148, 232, 100),
+            paned_window(586, 180), prop("fantasy_wall_chart", 714, 154, 128, 79),
+            *framed_walk("watch_step", 288, g - 48, 128),
+            *framed_walk("watch_quarter_landing", 416, g - 96, 128),
+            *framed_walk("watch_map_floor", 528, loft, 352),
+            furniture("watch_log_table", 714, 101, loft - 36, floor=loft),
+            prop("hill_guild_register", 743, loft - 36, 43, 19),
+            prop("castle_kitchen_sacks", 662, g, 53, 39),
             furnishing("watch_emergency_urn", "ceramic_storage_urn", 219, 35, 42),
-            entity("PickupSpawn", 807, g - 174, 24, 24, name="the watch's spare oil", kind="health:2"),
-            resident("dwarf_miner", "fantasy_watch_warden", "Talk to the watch warden", 754, g - 148, h=46),
-            lamp("watch_house_lamp", 789, 140),
+            entity("PickupSpawn", 830, loft - 24, 24, 24, name="the watch's spare oil", kind="health:2"),
+            resident("dwarf_miner", "fantasy_watch_warden", "Talk to the watch warden", 687, loft, h=46),
+            lamp("watch_house_lamp", 734, 144),
         ]
     if key == "millstream_mill":
+        loft = g - 112
         return [
-            paned_window(270, 190), prop("fantasy_millstones", 624, g, 360, 246),
-            *dry_shelf("flour_step", 379, g - 48, 126), *dry_shelf("flour_loft", 480, g - 104, 326),
-            prop("hill_mill_flour_sack", 527, g - 104, 36, 41),
-            prop("hill_mill_flour_sack", 575, g - 104, 36, 41),
+            paned_window(269, 202), prop("fantasy_millstones", 786, g, 285, 195),
+            *framed_walk("flour_step", 384, g - 48, 128),
+            *framed_walk("flour_loft", 480, loft, 320),
+            prop("hill_mill_flour_sack", 527, loft, 36, 41),
+            prop("hill_mill_flour_sack", 575, loft, 36, 41),
+            prop("castle_kitchen_sacks", 903, g, 61, 44),
             furnishing("mill_empty_flour_jar", "ceramic_storage_urn", 301, 35, 42),
             resident("dwarf_miner", "fantasy_mill_helper", "Talk to the millhand", 570),
             lamp("mill_work_lamp", 677, 167),
         ]
     if key == "meadow_bothy":
         return [
-            paned_window(320, 225), prop("fantasy_cottage_hearth", 578, g, 154, 167),
+            paned_window(320, 225), *hearth(key, 578, 154, 170),
             prop("port_tavern_stool", 496, g, 31, 38),
             furnishing("bothy_lidded_crock", "ceramic_lidded_crock", 223, 38, 37),
-            prop("fantasy_shop_parts", 376, g, 121, 84),
+            prop("fantasy_textile_rack", 377, g, 125, 82),
             resident("npc_valley_shepherd", "fantasy_bothy_shepherd", "Talk to the shepherd", 539),
             lamp("bothy_fire", 655, 300),
         ]
     if key == "clearing_gate_office":
+        desk = g - 57
         return [
-            paned_window(367), prop("hill_guild_counter", 420, g, 222, 68),
-            prop("hill_guild_register", 483, g - 68, 61, 33),
-            prop("fantasy_shop_parts", 703, g, 193, 145),
+            paned_window(316, 223), furniture("gate_office_counter", 420, 222, desk, counter=True),
+            prop("hill_guild_register", 483, desk, 61, 28),
+            prop("fantasy_wall_chart", 669, 221, 154, 95),
+            prop("hill_oil_crate", 778, g, 45, 45),
+            prop("hill_battery_crate", 825, g, 42, 42),
             furnishing("office_green_jar", "ceramic_green_stoneware_jar", 221, 36, 39),
             resident("dwarf_guard", "fantasy_customs_clerk", "Talk to the freight clerk", 674, w=38, h=55),
         ]
     if key == "brackenford_cottage":
+        counter = g - 57
         return [
-            paned_window(286), prop("fantasy_shop_parts", 285, g, 286, 154),
-            prop("hill_guild_counter", 620, g, 203, 65),
-            furnishing("outfitter_herb_flask", "fracture_glass_flask", 661, 28, 44, g - 64),
+            paned_window(237, 223), prop("fantasy_textile_rack", 351, g, 177, 116),
+            furniture("nell_sales_counter", 608, 203, counter, counter=True),
+            furnishing("outfitter_herb_flask", "fracture_glass_flask", 661, 28, 44, counter),
             resident("npc_fantasy_broker", "fantasy_broker", "Talk to Nell", 760),
             resident("gnome_forager", "fantasy_forager_gnome", "Talk to the forager", 542, w=28, h=38),
         ]
     if key == "brackenford_cooperage":
+        bench = g - 64
         return [
-            paned_window(356), prop("fantasy_shop_parts", 630, g, 292, 151),
-            *dry_shelf("cooperage_hoop_shelf", 489, g - 56, 160),
-            furnishing("cooperage_oak_barrel", "fracture_stave_barrel", 520, 42, 49, g - 56),
+            paned_window(287, 220), prop("fantasy_cooper_tool_rack", 671, 225, 144, 68),
+            ledge("cooperage_hoop_shelf", 480, bench, 160),
+            furniture("cooperage_bench", 480, 160, bench),
+            furnishing("cooperage_oak_barrel", "fracture_stave_barrel", 520, 42, 49, bench),
+            prop("fantasy_cooper_hoops", 580, bench, 48, 36),
+            furniture("cooperage_cask_stand", 748, 121, bench),
+            prop("moor_inn_cask", 783, bench, 41, 41),
             furnishing("cooperage_ash_barrel", "moor_inn_cask", 896, 52, 49),
             resident("npc_fantasy_cooper", "fantasy_cooper", "Talk to Tom", 653),
             resident("gnome_tinker", "fantasy_tinker_gnome", "Talk to the tinker", 386, w=28, h=42),
@@ -193,19 +275,22 @@ def build_house(key, generator):
     n = list(HOUSES).index(key)
     # Put interiors in rows north of the outdoor map.
     at = (12400 + (n % 4) * 1280, 512 + (n // 4) * 480)
-    g = FLOOR
+    g, ceiling = FLOOR, LOW_CEILINGS.get(key, CEILING)
+    wall = "fantasy_interior_bay_sage" if key in SAGE_WALLS else "fantasy_interior_bay"
+    bays = max(1, round((width - 2 * WALL) / 192))
+    bay_edges = [WALL + round(i * (width - 2 * WALL) / bays) for i in range(bays + 1)]
     e = [
-        solid("ceiling", 0, 0, width, CEILING),
+        solid("ceiling", 0, 0, width, ceiling),
         solid("floor", 0, g, width, HEIGHT - g),
-        solid("west_wall", 0, CEILING, WALL, g - CEILING),
-        solid("east_wall", width - WALL, CEILING, WALL, g - CEILING),
-        *[prop("fantasy_interior_bay", x, g, min(192, width - WALL - x), g - CEILING,
-               name=f"wall_bay_{x}") for x in range(WALL, width - WALL, 192)],
+        solid("west_wall", 0, ceiling, WALL, g - ceiling),
+        solid("east_wall", width - WALL, ceiling, WALL, g - ceiling),
+        *[prop(wall, left, g, right - left, g - ceiling, structure=True,
+               name=f"wall_bay_{i}") for i, (left, right) in enumerate(zip(bay_edges, bay_edges[1:]))],
         threshold(f"{key}_return", "Out to the street", 112, g, street, f"{key}_entry", skin),
         *stock(key),
         start(key, 157, g),
     ]
     map_path = "Brackenford" if street.startswith("fantasy_") else "Hobford"
     return key, room(key, e, at=at, size=(width, HEIGHT), biome="barrow_vault",
-                     music="doves_of_the_commons", bg="#342721", title=title,
+                     music="doves_of_the_commons", bg="#342721", title=title, parallax_theme="fantasy_timber_interior",
                      generator=generator, extra=f'\n    darkness: 20,\n    ambient: "#51433d",\n    map_path: "{map_path}",')
