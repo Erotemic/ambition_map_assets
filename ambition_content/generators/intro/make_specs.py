@@ -1055,7 +1055,8 @@ def lamp(n, x, y):
 
 #: The run is dark: it is under the hill (dark rooms, DR1).
 UNDERGROUND_DARK = '\n    darkness: 75,\n    ambient: "#0a0806",'
-TOMB_LIGHT = '\n    darkness: 58,\n    ambient: "#17131a",'
+BARROW_LIGHT = '\n    darkness: 55,\n    ambient: "#291e19",'
+TOMB_LIGHT = '\n    darkness: 44,\n    ambient: "#26212c",'
 
 
 def salt_run():
@@ -1379,7 +1380,7 @@ def object_art(kind, x, floor, w, h):
     return entity("Prop", x, floor - h, w, h, name=kind, kind=kind)
 
 
-def crypt(rid, entities, title, *, west=None, east=None, roof_slot=None, lighting=UNDERGROUND_DARK):
+def crypt(rid, entities, title, *, west=None, east=None, roof_slot=None, lighting=BARROW_LIGHT):
     _, (w, h) = ROOMS_AT[rid]
     return build(rid, chamber_shell(w, h, west, east, roof_slot) + entities, title, "hobford_barrow", look="barrow_vault",
                  bg="#181b23", dangerous=True,
@@ -1420,9 +1421,16 @@ def barrow():
         sign("barrow_sign_door", 380, 128, "THE CROWN RESTS BELOW. THE HOUSEHOLDS REST HERE.", 580),
         object_art("barrow_arch", 84, BARROW_STEPS[0][2], 156, 192),
         object_art("fantasy_grave_niche", 615, 400, 128, 112),
+        breakable_prop("family_grave_bones", "barrow_bone_pile", 754, 400, 72, 37,
+                       respawn="OnRoomReload"),
         enemy("barrow_stair_shambler", "barrow_shambler", 855, 400, 30, 54),
         solid("pit_bottom", b0, bb, b1 - b0, h - bb),
         ledge("pit_slab", BARROW_SLAB[0], BARROW_SLAB[2], BARROW_SLAB[1] - BARROW_SLAB[0]),
+        breakable_prop("family_pit_ossuary", "barrow_ossuary_heap", 1048, bb, 69, 40,
+                       respawn="OnRoomReload"),
+        breakable_prop("family_pit_coffer", "barrow_stone_coffer", 1126, bb, 63, 38,
+                       respawn="Persistent", reward="Currency", reward_amount=4),
+        torch("family_pit_lamp", 1140, bb - 58, 88),
         solid("grave_floor", g0, gy, BARROW_SHAFT[0] - g0, h - gy),
         *drop_shaft_steps("grave_shaft_step", BARROW_SHAFT, (gy + 16, gy + 64, gy + 128), h),
         solid("grave_floor_east", BARROW_SHAFT[1], gy, g1 - BARROW_SHAFT[1], h - gy),
@@ -1514,7 +1522,11 @@ def watch_crypt():
         solid("fallen_doorhead", 762, g - 160, 160, 80),
         ledge("watch_step", 574, g - 48, 96),
         ledge("watch_corbels", 680, g - 104, 108),
+        ledge("watch_east_corbels", 929, g - 104, 128),
+        ledge("watch_east_step", 1052, g - 48, 112),
         entity("ChestSpawn", 822, g - 218, 76, 58, name="the watch's lamp fund", reward="currency:10"),
+        breakable_prop("watch_corbels_cairn", "barrow_skull_cairn", 980, g - 104, 55, 46,
+                       respawn="Persistent", reward="Health", reward_amount=1),
         enemy("watch_dryer", "barrow_hair_dryer", 490, g, 48, 62),
         enemy("watch_crawler", "barrow_crawler", 832, g, 58, 30),
         enemy("watch_ceramic_lamp", "barrow_ceramic_lamp", 1065, g, 28, 48),
@@ -1544,7 +1556,10 @@ def tally_vault():
                    WHEELWORKS, "wheelworks_to_tally"),
         sign("tally_wheel_marker", 532, g - 124, "WHEELWORKS BELOW", 224),
         solid("sorting_dais", 736, g - 48, 224, 48),
+        ledge("tally_inventory_shelf", 928, g - 96, 160),
         object_art("fantasy_junk_heap", 770, g - 48, 160, 100),
+        breakable_prop("tally_inventory_box", "barrow_wood_reliquary", 986, g - 96, 62, 40,
+                       respawn="Persistent", reward="Currency", reward_amount=3),
         object_art("barrow_salvage_stack", 1192, g, 184, 156),
         object_art("fantasy_junk_heap", 1488, g, 170, 106),
         enemy("tally_microwave", "barrow_microwave", 850, g - 48, 48, 48),
@@ -1590,6 +1605,8 @@ def wheelworks():
         barrow_lever(SLUICE, 908, g, "the sluice wheel"),
         object_art("barrow_counterweights", 193, g, 186, 216),
         object_art("barrow_sluice_pipe", 853, g, 190, 204),
+        breakable_prop("wheelworks_censer", "barrow_bronze_censer", 684, g, 40, 43,
+                       respawn="OnRoomReload"),
         sign("wheel_weight_clue", 292, 317, "RAISE ONE PORTCULLIS. LOWER THE OTHER.", 380),
         sign("wheel_drain_clue", 865, 312, "TURN THE SLUICE. RETURN THE COUNTERWEIGHT TO ITS REST.", 540),
         *barrow_gate("wheel_weight_bolt", 1232, g, off, "barrow_latch_weight", "the counterweight bolt"),
@@ -1613,17 +1630,23 @@ def reliquary():
     e = [
         solid("reliquary_floor", 0, g, 1728, 144),
         edge("reliquary_to_wheelworks", "back to the wheelworks", 0, g, WHEELWORKS, "wheelworks_to_reliquary"),
+        entity("PickupSpawn", 194, g - 24, 24, 24, name="a service can", kind="health:8"),
         entity("EncounterTrigger", 252, 64, 128, g - 64, id=RELIQUARY_ENCOUNTER, name="the wardens' watch"),
         object_art("barrow_arch", 294, g, 182, 218),
         ledge("reliquary_shelf", 576, g - 48, 204),
         object_art("fantasy_grave_niche", 610, g - 48, 134, 120),
         object_art("barrow_sarcophagus", 847, g, 174, 105),
-        enemy("reliquary_refrigerator", "barrow_refrigerator", 866, g, 52, 106),
+        object_art("household_refrigerator", 870, g, 52, 106),
         ledge("reliquary_footrest", 968, g - 32, 156),
         *barrow_gate("reliquary_screen", 1256, g, f"encounter.cleared {RELIQUARY_ENCOUNTER}",
                      "temple_gate_iron", "the watchers' grille"),
         object_art("barrow_royal_canopy", 1336, g, 294, 264),
         entity("ChestSpawn", 1450, g - 58, 76, 58, name="the crown key casket", reward=f"item:{CROWN_KEY}"),
+        enemy("reliquary_refrigerator", "barrow_refrigerator", 1661, g, 52, 106),
+        breakable_prop("reliquary_votive_candles", "barrow_votive_candles", 1354, g, 51, 44,
+                       respawn="OnRoomReload"),
+        breakable_prop("reliquary_bones", "barrow_long_bone_heap", 1570, g, 88, 37,
+                       respawn="OnRoomReload"),
         torch("reliquary_entrance_torch", 410, 310, 200), torch("reliquary_vigil_torch", 805, 318, 270),
         torch("reliquary_casket_torch", 1485, 310, 215), start(rid, 153, g),
     ]
@@ -1634,15 +1657,21 @@ def royal_tomb_floor(placement):
     g = ROYAL_FLOOR
     e = [
         solid("tomb_floor", 0, g, ROYAL_W, ROYAL_H - g),
+        ledge("royal_west_plinth", 482, g - 64, 128),
+        ledge("royal_east_plinth", 994, g - 64, 128),
         entity("BossSpawn", 796, g - 184, 88, 184, name="The Barrow King",
                brain="PhaseScript:barrow_king", encounter_id=placement),
         object_art("barrow_arch", 196, g, 158, 188),
         object_art("barrow_royal_canopy", 702, g, 336, 288),
         object_art("barrow_sarcophagus", 791, g, 152, 94),
         object_art("fantasy_junk_heap", 368, g, 160, 100),
-        sign("royal_vigil_inscription", 300, g - 154, "LEAVE THE KING'S MARKS. STRIKE WHEN THE LAMP DIMS.", 420),
+        sign("royal_vigil_inscription", 332, g - 154, "JUMP THE TREMORS. LEAVE THE LAMP'S MARKS.", 496),
         object_art("barrow_salvage_stack", 1000, g, 170, 146),
         object_art("fantasy_junk_heap", 1126, g, 96, 60),
+        breakable_prop("royal_west_urn", "barrow_ossuary_jar", 429, g, 47, 53,
+                       respawn="OnRoomReload"),
+        breakable_prop("royal_east_urn", "barrow_funeral_urn", 1137, g, 39, 50,
+                       respawn="OnRoomReload"),
         torch("royal_vestibule_lamp", 244, 292),
         torch("royal_aisle_lamp", 512, 232, 300),
         torch("royal_dais_lamp", 799, 195, 370),
