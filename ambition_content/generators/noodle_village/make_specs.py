@@ -75,7 +75,7 @@ sys.path.insert(0, str(TOOL_SPECS))
 sys.path.insert(0, str(TOOL_SPECS / "gate_network"))
 
 from district_kit import (  # noqa: E402
-    WALL, WORLDS, door, edge, entity, ledge, make_rooms, paint, resident, room, run, sign, solid, start, supports,
+    WALL, WORLDS, breakable_prop, door, edge, entity, ledge, make_rooms, paint, resident, room, run, sign, solid, start, supports,
 )
 from district_scenery import piece  # noqa: E402
 import gates  # noqa: E402
@@ -364,6 +364,10 @@ def terraces():
                id=f"{rid}_grain_lift", name="the grain lift", visual="noodle_terraces_grain_car",
                lift_dy=float(TERRACES_LIFT_TOP - TERRACES_LIFT_BOTTOM), speed=145.0, one_way=True),
         piece("noodle_terraces_fixtures", 16, 132, px=1.0),
+        *[breakable_prop(f"terraces_wheat_{x}", "noodle_durum_wheat_patch", x, floor, 48, 46,
+                         respawn="OnRoomReload")
+          for x, floor in ((176, 960), (224, 960), (272, 960), (404, 1024), (701, 1024),
+                           (1172, 1152), (1469, 1152), (1596, 1216), (1644, 1216))],
         *walls(rid, "east", h, [low, TERRACES_HIGH_EDGE]),
         solid("west_wall", 0, 0, WALL, TERRACES_LOW[-1][2]),
         edge("terraces_east_low", "down to Brothlehem", w - WALL, low, SQUARE, "square_west"),

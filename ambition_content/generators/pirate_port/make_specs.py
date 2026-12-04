@@ -46,7 +46,7 @@ sys.path.insert(0, str(TOOL_SPECS))
 sys.path.insert(0, str(HERE))
 
 from district_kit import (  # noqa: E402
-    HUB_ROOM, SANDBOX_LDTK, WALL, WORLDS, add_entities, door, edge, ensure_world, entity, ledge, make_rooms, paint, resident, room, run, sign, solid, start, water,
+    HUB_ROOM, SANDBOX_LDTK, WALL, WORLDS, add_entities, breakable_prop, door, edge, ensure_world, entity, ledge, make_rooms, paint, resident, room, run, sign, solid, start, water,
 )
 
 import props  # noqa: E402  (this directory's scenery)
@@ -543,6 +543,13 @@ def tunnel():
         sign("tunnel_sign", 900, 120, "NOTHING TO DECLARE", 300),
         sign("tunnel_sign_chute", 820, 330, "THE COMPASS (rum down, money up)", 340),
         sign("tunnel_sign_drain", d0 - 40, 140, "DRAIN: the fish market (lever)", 320),
+        breakable_prop("tunnel_chute_barrel", "fracture_stave_barrel", 691, TUNNEL_LOADING_TOP, 45, 51,
+                       respawn="OnRoomReload"),
+        *[breakable_prop(f"tunnel_rum_barrel_{n}", "fracture_stave_barrel", x, floor, 41, 48,
+                         respawn="OnRoomReload")
+          for n, (x, floor) in enumerate(((1346, TUNNEL_LOADING_TOP), (1392, TUNNEL_LOADING_TOP), (1450, g)), 1)],
+        *[breakable_prop(f"tunnel_freight_crate_{n}", "breakable_wood_crate", x, g, 54, 51,
+                         respawn="OnRoomReload") for n, x in enumerate((1832, 1910), 1)],
         cellars_enemy(10, "npc_pirate_cutlass_viper", 640, g, 32, 68, rid=TUNNEL),
         cellars_enemy(11, "npc_pirate_quartermaster", 1460, g, 34, 71, rid=TUNNEL),
         cellars_enemy(12, "npc_pirate_cutlass_viper", 1880, g, 32, 68, rid=TUNNEL),

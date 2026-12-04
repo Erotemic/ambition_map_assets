@@ -11,7 +11,7 @@
 	"iid": "ambition-noodle-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 800496,
+	"nextUid": 800529,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -6667,6 +6667,120 @@
 					"allowedRefsEntityUid": null,
 					"allowedRefTags": [],
 					"tilesetUid": null
+				},
+				{
+					"identifier": "id",
+					"doc": null,
+					"__type": "String",
+					"uid": 800496,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
+				},
+				{
+					"identifier": "breakable",
+					"doc": null,
+					"__type": "Bool",
+					"uid": 800497,
+					"type": "F_Bool",
+					"isArray": false,
+					"canBeNull": false,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": {
+						"id": "V_Bool",
+						"params": [ true ]
+					},
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
+				},
+				{
+					"identifier": "respawn",
+					"doc": null,
+					"__type": "String",
+					"uid": 800498,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
 				}
 			]
 		},
@@ -22077,18 +22191,18 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [10,8],
+							"__grid": [28,8],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 64173,
+							"__worldX": 64463,
 							"__worldY": 1544,
-							"iid": "Prop-800426",
-							"width": 1731,
-							"height": 1081,
+							"iid": "Prop-800503",
+							"width": 1441,
+							"height": 1079,
 							"defUid": 4351,
-							"px": [173,136],
+							"px": [463,136],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "noodle_terraces_fixtures", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -22097,6 +22211,276 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "noodle_terraces_fixtures", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["noodle_terraces_fixtures"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [11,57],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 64176,
+							"__worldY": 2322,
+							"iid": "Prop-800504",
+							"width": 48,
+							"height": 46,
+							"defUid": 4351,
+							"px": [176,914],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "noodle_durum_wheat_patch", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["noodle_durum_wheat_patch"]
+								}] },
+								{ "__identifier": "id", "__type": "String", "__value": "terraces_wheat_176", "__tile": null, "defUid": 800496, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["terraces_wheat_176"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReload", "__tile": null, "defUid": 800498, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [14,57],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 64224,
+							"__worldY": 2322,
+							"iid": "Prop-800505",
+							"width": 48,
+							"height": 46,
+							"defUid": 4351,
+							"px": [224,914],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "noodle_durum_wheat_patch", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["noodle_durum_wheat_patch"]
+								}] },
+								{ "__identifier": "id", "__type": "String", "__value": "terraces_wheat_224", "__tile": null, "defUid": 800496, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["terraces_wheat_224"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReload", "__tile": null, "defUid": 800498, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [17,57],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 64272,
+							"__worldY": 2322,
+							"iid": "Prop-800506",
+							"width": 48,
+							"height": 46,
+							"defUid": 4351,
+							"px": [272,914],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "noodle_durum_wheat_patch", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["noodle_durum_wheat_patch"]
+								}] },
+								{ "__identifier": "id", "__type": "String", "__value": "terraces_wheat_272", "__tile": null, "defUid": 800496, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["terraces_wheat_272"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReload", "__tile": null, "defUid": 800498, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [25,61],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 64404,
+							"__worldY": 2386,
+							"iid": "Prop-800507",
+							"width": 48,
+							"height": 46,
+							"defUid": 4351,
+							"px": [404,978],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "noodle_durum_wheat_patch", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["noodle_durum_wheat_patch"]
+								}] },
+								{ "__identifier": "id", "__type": "String", "__value": "terraces_wheat_404", "__tile": null, "defUid": 800496, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["terraces_wheat_404"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReload", "__tile": null, "defUid": 800498, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [43,61],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 64701,
+							"__worldY": 2386,
+							"iid": "Prop-800508",
+							"width": 48,
+							"height": 46,
+							"defUid": 4351,
+							"px": [701,978],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "noodle_durum_wheat_patch", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["noodle_durum_wheat_patch"]
+								}] },
+								{ "__identifier": "id", "__type": "String", "__value": "terraces_wheat_701", "__tile": null, "defUid": 800496, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["terraces_wheat_701"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReload", "__tile": null, "defUid": 800498, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [73,69],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 65172,
+							"__worldY": 2514,
+							"iid": "Prop-800509",
+							"width": 48,
+							"height": 46,
+							"defUid": 4351,
+							"px": [1172,1106],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "noodle_durum_wheat_patch", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["noodle_durum_wheat_patch"]
+								}] },
+								{ "__identifier": "id", "__type": "String", "__value": "terraces_wheat_1172", "__tile": null, "defUid": 800496, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["terraces_wheat_1172"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReload", "__tile": null, "defUid": 800498, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [91,69],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 65469,
+							"__worldY": 2514,
+							"iid": "Prop-800510",
+							"width": 48,
+							"height": 46,
+							"defUid": 4351,
+							"px": [1469,1106],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "noodle_durum_wheat_patch", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["noodle_durum_wheat_patch"]
+								}] },
+								{ "__identifier": "id", "__type": "String", "__value": "terraces_wheat_1469", "__tile": null, "defUid": 800496, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["terraces_wheat_1469"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReload", "__tile": null, "defUid": 800498, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [99,73],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 65596,
+							"__worldY": 2578,
+							"iid": "Prop-800511",
+							"width": 48,
+							"height": 46,
+							"defUid": 4351,
+							"px": [1596,1170],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "noodle_durum_wheat_patch", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["noodle_durum_wheat_patch"]
+								}] },
+								{ "__identifier": "id", "__type": "String", "__value": "terraces_wheat_1596", "__tile": null, "defUid": 800496, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["terraces_wheat_1596"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReload", "__tile": null, "defUid": 800498, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [102,73],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 65644,
+							"__worldY": 2578,
+							"iid": "Prop-800512",
+							"width": 48,
+							"height": 46,
+							"defUid": 4351,
+							"px": [1644,1170],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "noodle_durum_wheat_patch", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["noodle_durum_wheat_patch"]
+								}] },
+								{ "__identifier": "id", "__type": "String", "__value": "terraces_wheat_1644", "__tile": null, "defUid": 800496, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["terraces_wheat_1644"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReload", "__tile": null, "defUid": 800498, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
 								}] }
 							]
 						},

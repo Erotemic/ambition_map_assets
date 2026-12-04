@@ -610,6 +610,10 @@ def meadow():
         *[sheep(x, ty) for x in (1230, 1620)],
         slope("hill_path_upper", t1, ty, HILL_TOP, hi),
         solid("hilltop", HILL_TOP, hi, w - HILL_TOP, h - hi),
+        *[breakable_prop(f"meadow_grass_{x}", "hill_wild_grass_tuft", x, floor, 44, 38,
+                         respawn="OnRoomReload")
+          for x, floor in ((230, lo), (301, lo), (1254, ty), (1312, ty),
+                           (2544, hi), (2636, hi), (2810, hi))],
         solid("stone_wall", 2720, hi - 48, 32, 48),
         piece("hill_meadow_wall", 2720, hi - 48),
         piece("hill_fingerpost", 2950 - 75, hi - 120, name="the gate's fingerpost"),
@@ -883,6 +887,9 @@ def village():
         piece("hill_guild_oak_door", 1655, u - 71),
         piece("hill_roof_satellite_dish", 1373, u - 198, id="hobford_roof_dish",
               breakable=True, respawn="OnRoomReload"),
+        *[breakable_prop(f"hobford_grass_{x}", "hill_wild_grass_tuft", x, floor, 44, 38,
+                         respawn="OnRoomReload")
+          for x, floor in ((92, g), (158, g), (2195, g), (2300, g))],
         object_art("hill_oil_crate", 960, g, 32, 32),
         object_art("hill_oil_crate", 992, g, 32, 32),
         object_art("hill_battery_crate", 976, g - 32, 32, 32),
@@ -1404,8 +1411,8 @@ def torch(name, x, y, radius=240):
     return entity("LightSource", x, y, 32, 32, name=name, radius=radius, color="#f8be78", intensity=0.85)
 
 
-def object_art(kind, x, floor, w, h):
-    return entity("Prop", x, floor - h, w, h, name=kind, kind=kind)
+def object_art(kind, x, floor, w, h, *, name=None):
+    return entity("Prop", x, floor - h, w, h, name=name or kind, kind=kind)
 
 
 def salvage_parts(prefix, x, floor):
@@ -1619,6 +1626,29 @@ def tally_vault():
     return crypt(rid, e, "THE TALLY VAULT", west=g, east=g, roof_slot=TALLY_BARROW_SHAFT)
 
 
+def wheelworks_mechanism(floor):
+    """Place the moving parts at their pivots in the gantry."""
+    x, y = 193, floor - 216
+    parts = [object_art("barrow_counterweights", x, floor, 186, 216)]
+    for name, look, cx, cy, w, h in (
+        ("wheel_belt_west", "belt", 85, 106, 8, 90),
+        ("wheel_belt_east", "belt", 101, 106, 8, 90),
+        ("wheel_sheave_west", "sheave", 55, 54, 28, 28),
+        ("wheel_sheave_east", "sheave", 131, 54, 28, 28),
+        ("wheel_capstan", "capstan", 93, 62, 26, 26),
+        ("wheel_crank", "crank", 93, 157, 64, 64),
+        ("wheel_weight_west", "weight", 44, 123, 36, 48),
+        ("wheel_weight_east", "weight", 142, 173, 36, 48),
+    ):
+        parts.append(object_art(f"barrow_mechanism_{look}", x + cx - w // 2, y + cy + h // 2, w, h,
+                                name=name))
+    parts.extend([
+        object_art("barrow_sluice_pipe", 853, floor, 190, 204),
+        object_art("barrow_sluice_handwheel", 886, floor - 24, 64, 64, name="wheel_sluice"),
+    ])
+    return parts
+
+
 def wheelworks():
     """The counterweight trades the lower passage for the upper one."""
     rid, g = WHEELWORKS, WHEEL_FLOOR
@@ -1643,8 +1673,7 @@ def wheelworks():
                gated_by=on, look="barrow_latch_weight"),
         barrow_lever(COUNTERWEIGHT, 262, g, "the counterweight wheel"),
         barrow_lever(SLUICE, 908, g, "the sluice wheel"),
-        object_art("barrow_counterweights", 193, g, 186, 216),
-        object_art("barrow_sluice_pipe", 853, g, 190, 204),
+        *wheelworks_mechanism(g),
         breakable_prop("wheelworks_censer", "barrow_bronze_censer", 684, g, 40, 43,
                        respawn="OnRoomReload"),
         sign("wheel_weight_clue", 292, 317, "RAISE ONE PORTCULLIS. LOWER THE OTHER.", 380),
