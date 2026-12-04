@@ -873,6 +873,17 @@ def village():
         piece("hill_village_upper_cottage", 1220, u - 220),
         piece("hill_village_guild_hall", 1440, u - 460),
         piece("hill_village_watch_tower", 2010, u - 620),
+        piece("hill_cottage_green_door", 451, g - 55),
+        piece("hill_inn_red_door", 1550, g - 57),
+        piece("hill_cottage_blue_door", 1382, u - 53),
+        piece("hill_guild_oak_door", 1655, u - 71),
+        piece("hill_roof_satellite_dish", 1373, u - 198, id="hobford_roof_dish",
+              breakable=True, respawn="OnRoomReload"),
+        object_art("hill_oil_crate", 960, g, 32, 32),
+        object_art("hill_oil_crate", 992, g, 32, 32),
+        object_art("hill_battery_crate", 976, g - 32, 32, 32),
+        ledge("smithy_oil_crates", 960, g - 32, 64),
+        ledge("smithy_battery_crate", 976, g - 64, 32),
         breakable_prop("hobford_cottage_pot", "ceramic_terracotta_pot", 682, g, 33, 38,
                        respawn="OnRoomReload"),
         breakable_prop("hobford_well_jar", "ceramic_water_pitcher", 1176, g, 36, 40,
@@ -895,9 +906,8 @@ def village():
         entity("PickupSpawn", 1420, u - 112 - 28, 24, 24, name="a coin by the dish", kind="currency:10"),
         *[ledge(n, x0, u - rise, x1 - x0) for n, x0, x1, rise in GUILD_BOARDS],
         *[ledge(n, x0, u - rise, x1 - x0) for n, x0, x1, rise in TOWER_BOARDS],
-        entity("LoadingZone", 1576, u - 224 - 96, 48, 96, id="hobford_to_guild", name="into the trophy room",
-               activation="Door", target_room=GUILD, target_zone="guild_to_hobford", bidirectional=True,
-               presentation="SceneArt"),
+        entity("LoadingZone", 1582, u - 224 - 64, 36, 64, id="hobford_to_guild", name="into the trophy room",
+               activation="Door", target_room=GUILD, target_zone="guild_to_hobford", bidirectional=True),
         # From the tower's lookout the camera draws back over the valley.
         entity("CameraZone", 1980, 0, w - WALL - 1980, u - 384, id="hobford_tower_lookout", name="the watch tower",
                mode="Default", zoom=1.4),
@@ -1380,6 +1390,18 @@ def object_art(kind, x, floor, w, h):
     return entity("Prop", x, floor - h, w, h, name=kind, kind=kind)
 
 
+def salvage_parts(prefix, x, floor):
+    return [
+        object_art("barrow_salvage_stack", x, floor, 184, 156),
+        breakable_prop(f"{prefix}_radio", "barrow_salvage_radio", x + 80, floor - 4, 76, 144,
+                       respawn="OnRoomReload"),
+        breakable_prop(f"{prefix}_receiver", "barrow_salvage_receiver", x + 12, floor, 108, 92,
+                       respawn="OnRoomReload"),
+        object_art("barrow_salvage_cog", x + 136, floor - 12, 40, 44),
+        object_art("barrow_salvage_circuit", x + 108, floor, 60, 28),
+    ]
+
+
 def crypt(rid, entities, title, *, west=None, east=None, roof_slot=None, lighting=BARROW_LIGHT):
     _, (w, h) = ROOMS_AT[rid]
     return build(rid, chamber_shell(w, h, west, east, roof_slot) + entities, title, "hobford_barrow", look="barrow_vault",
@@ -1560,7 +1582,7 @@ def tally_vault():
         object_art("fantasy_junk_heap", 770, g - 48, 160, 100),
         breakable_prop("tally_inventory_box", "barrow_wood_reliquary", 986, g - 96, 62, 40,
                        respawn="Persistent", reward="Currency", reward_amount=3),
-        object_art("barrow_salvage_stack", 1192, g, 184, 156),
+        *salvage_parts("tally_salvage", 1192, g),
         object_art("fantasy_junk_heap", 1488, g, 170, 106),
         enemy("tally_microwave", "barrow_microwave", 850, g - 48, 48, 48),
         enemy("tally_wight", "barrow_wight", 1024, g, 36, 64),
@@ -1666,7 +1688,7 @@ def royal_tomb_floor(placement):
         object_art("barrow_sarcophagus", 791, g, 152, 94),
         object_art("fantasy_junk_heap", 368, g, 160, 100),
         sign("royal_vigil_inscription", 332, g - 154, "JUMP THE TREMORS. LEAVE THE LAMP'S MARKS.", 496),
-        object_art("barrow_salvage_stack", 1000, g, 170, 146),
+        *salvage_parts(placement, 1000, g),
         object_art("fantasy_junk_heap", 1126, g, 96, 60),
         breakable_prop("royal_west_urn", "barrow_ossuary_jar", 429, g, 47, 53,
                        respawn="OnRoomReload"),

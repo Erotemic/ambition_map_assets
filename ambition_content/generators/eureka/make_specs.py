@@ -300,17 +300,12 @@ def quad():
 
 
 def patent_office():
-    """The clerk works below the archive. Jump or climb to the gallery."""
+    """The clerk works below the archive. The cabinets lead to the gallery."""
     rid = PATENT
     _, (w, h) = ROOMS_AT[rid]
     floor, ceiling = h - 64, 32
     gallery_top = floor - 176
     gallery_left = 768
-    ladder_top = gallery_top - 16
-    ladder = f"""
-    intgrid: (climbable: [
-        (kind: "Ladder", px: [{gallery_left}, {ladder_top}], size: [32, {floor - ladder_top}]),
-    ]),"""
     e = [
         solid("floor", 0, floor, w, 64),
         solid("ceiling", 0, 0, w, ceiling),
@@ -319,12 +314,13 @@ def patent_office():
         door("patent_door", "out to the quad", 40, floor, QUAD, "quad_patent_door"),
         start(rid, 140, floor),
         ledge("counter", 480, floor - 48, 240),
+        ledge("archive_step", 736, floor - 48, 64),
         ledge("file_cabinets", 816, floor - 96, 176),
         ledge("archive_gallery", gallery_left, gallery_top, w - WALL - gallery_left),
         resident("special_patent_clerk", "eureka_patent_clerk", 640, floor),
         sign("patent_sign_rules", 520, ceiling + 40, "All applications are processed relative to the applicant.", 520),
     ]
-    return build(rid, e, None, music=PATENT_MUSIC, extra=ladder)
+    return build(rid, e, None, music=PATENT_MUSIC)
 
 
 def coil_lab():
