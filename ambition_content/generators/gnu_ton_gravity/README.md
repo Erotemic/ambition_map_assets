@@ -98,8 +98,10 @@ way along the face).
    until he enrages. Then GNU2 opens
    a pair of portals, one in the cell's east wall and one in the hall's west
    wall, and walks into the hall (`ambition_content_modules::gnu2`).
-   The hall's copy (`gnu_ton_arena`, `sandbox.ldtk`) has the same cell, as
-   `hall.gnu2`.
+   The Hall of Bosses arena (`gnu_ton_arena`, `sandbox.ldtk`) uses the same
+   tree props, apple positions, one-way platforms, and GNU2 cell. After an
+   orchard edit in Science, run `python game/ambition_map_assets/ambition_content/generators/gnu_ton_gravity/sync_practice_orchard.py`
+   to copy the orchard into the practice arena.
 
 A fall into a hazard starts the room again from its door. The rooms are
 made for a robot that runs and jumps. The robot can also fly, blink and
