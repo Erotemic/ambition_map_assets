@@ -1222,15 +1222,16 @@ FOLD_WALL = (1216, 48)
 #: where the ground under its middle is in its frame. A `_slope` piece's
 #: foot rises east with the drove road (0.4).
 DRESSING = {
-    "hill_fell_rocks": (128, 52), "hill_fell_rocks_slope": (128, 52),
+    "hill_fell_rocks": (128, 52),
     "hill_fell_gorse": (96, 52), "hill_fell_gorse_slope": (96, 52),
 }
 
 
-def dress(kind, x, ground, n):
+def dress(kind, x, ground, n, *, name=None, **fields):
     """Dressing piece `kind` whose middle stands at `x` on `ground`."""
     width, foot = DRESSING[kind]
-    return piece(kind, x - width // 2, ground - foot, name=f"fell {kind.removeprefix('hill_fell_')} {n}")
+    return piece(kind, x - width // 2, ground - foot,
+                 name=name or f"fell {kind.removeprefix('hill_fell_')} {n}", **fields)
 
 
 def drove_road(x0, y0, x1, y1, x):
@@ -1250,6 +1251,7 @@ def fell():
     d0, d1, dy = FOLD
     s0, s1, sy = SCREE
     t0, t1, ty = SUMMIT
+    rock_base = "0.08,0.97;0.92,0.97"
     check_reach(rid, [("fold", dy), ("fold wall", dy - 48), ("fold", dy)])
     check_reach(rid, [("scree", sy), *[(f"crag {n}", top) for n, (_, _, top) in enumerate(CRAGS)]])
     check_reach(rid, [("top", ty), ("cairn", ty - 48), ("top", ty)])
@@ -1284,15 +1286,18 @@ def fell():
         # The hillside: gorse and rocks along the road, the flock in the fold
         # and on the top, boulders on the scree.
         dress("hill_fell_rocks", 330, fy, 1),
-        *[dress(kind, x, drove_road(f1, fy, d0, dy, x), n)
-          for n, (kind, x) in enumerate([("hill_fell_gorse_slope", 560), ("hill_fell_rocks_slope", 820)])],
+        dress("hill_fell_gorse_slope", 560, drove_road(f1, fy, d0, dy, 560), 0),
+        dress("hill_fell_rocks", 820, drove_road(f1, fy, d0, dy, 820), 1,
+              name="fell rocks_slope 1", support_surface="drove_road_lower", support_base=rock_base),
         *[sheep(x, dy) for x in (1090, 1160, 1400)],
-        *[dress(kind, x, drove_road(d1, dy, s0, sy, x), n)
-          for n, (kind, x) in enumerate([("hill_fell_gorse_slope", 1600), ("hill_fell_rocks_slope", 1900)], start=3)],
+        dress("hill_fell_gorse_slope", 1600, drove_road(d1, dy, s0, sy, 1600), 3),
+        dress("hill_fell_rocks", 1900, drove_road(d1, dy, s0, sy, 1900), 4,
+              name="fell rocks_slope 4", support_surface="drove_road_middle", support_base=rock_base),
         dress("hill_fell_rocks", 2200, sy, 5),
         dress("hill_fell_gorse", 2340, sy, 6),
-        *[dress(kind, x, drove_road(CRAGS[-1][1], CRAGS[-1][2], t0, ty, x), n)
-          for n, (kind, x) in enumerate([("hill_fell_gorse_slope", 2850), ("hill_fell_rocks_slope", 3080)], start=7)],
+        dress("hill_fell_gorse_slope", 2850, drove_road(CRAGS[-1][1], CRAGS[-1][2], t0, ty, 2850), 7),
+        dress("hill_fell_rocks", 3080, drove_road(CRAGS[-1][1], CRAGS[-1][2], t0, ty, 3080), 8,
+              name="fell rocks_slope 8", support_surface="drove_road_upper", support_base=rock_base),
         *[sheep(x, ty) for x in (3300, 3500)],
     ]
     return build(rid, e, "THE FELL", COUNTRY_MUSIC)
