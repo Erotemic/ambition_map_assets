@@ -333,6 +333,8 @@ def bakery():
     w, h, g = BAKERY_W, BAKERY_H, BAKERY_FLOOR
     e = [
         piece("bakery_room", 16, 32, name="bakery_room"),
+        piece("bakery_iron_oven", 127, 44),
+        piece("bakery_brick_oven", 256, 44),
         solid("floor", 0, g, w, h - g),
         solid("ceiling", 0, 0, w, 32),
         solid("west_wall", 0, 32, WALL, g - 32),

@@ -33,7 +33,16 @@ SCENERY = {
     "pirate_smugglers_tunnel": [
         ("tunnel_west", 16, 16), ("tunnel_east", 1024, 16), ("tunnel_freight_cut", 624, 380),
     ],
-    "pirate_smugglers_hoard": [("hoard_room", 16, 16)],
+    "pirate_smugglers_hoard": [
+        ("hoard_room", 16, 16),
+        ("pirate_hoard_figurehead", 88, 422),
+        ("pirate_hoard_portrait", 297, 124),
+        ("pirate_hoard_coin_pile", 110, 492),
+        ("pirate_hoard_crown", 244, 468),
+        ("pirate_hoard_smuggler", 374, 439),
+        ("pirate_hoard_candle", 200, 470),
+        ("pirate_hoard_candle", 423, 479),
+    ],
     "pirate_port_waterfront": [
         ("port_waterfront_west", 0, 160),
         ("port_waterfront_middle", 540, 140),
