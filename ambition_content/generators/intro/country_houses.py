@@ -57,7 +57,8 @@ def paned_window(x, sill=228):
 
 
 def dry_shelf(key, x, floor, w):
-    return [ledge(key, x, floor, w), supports(x, floor, w, FLOOR - floor, rails=False)]
+    return [ledge(key, x, floor, w), supports(x, floor, w, FLOOR - floor, rails=False),
+            prop("fantasy_joinery_walk", x, floor + 18, w, 18, name=f"{key}_deck")]
 
 
 def stock(key):
