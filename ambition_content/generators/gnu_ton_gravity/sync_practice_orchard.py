@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[5] / "tools" / "ambition
 from ambition_ldtk_tools.area_authoring import build_entity_instance, load_project
 from ambition_ldtk_tools.edit.entities import find_ambition_layer, find_level
 from ambition_ldtk_tools.edit.intgrid import find_intgrid_layer
+from ambition_ldtk_tools.edit.move import apply_move
 from ambition_ldtk_tools.ldtk.paths import default_worlds_dir
 from ambition_ldtk_tools.ldtk.transaction import LdtkTransaction
 
@@ -39,6 +40,11 @@ def spec(entity):
                 })
 
 
+def key(item):
+    fields = item["fields"]
+    return item["type"], fields.get("id", fields.get("name"))
+
+
 def main():
     worlds = default_worlds_dir()
     science = find_level(load_project(worlds / "science.ldtk"), "gnu_ton_shoulders")
@@ -61,16 +67,25 @@ def main():
                 dest["intGridCsv"][current] = 0
 
     entities = find_ambition_layer(practice)["entityInstances"]
-    old = {e["iid"] for e in orchard_entities(practice)}
+    existing = orchard_entities(practice)
     desired = [spec(e) for e in orchard_entities(science)]
     for item in desired:
         if "id" in item["fields"]:
             item["fields"]["id"] = f"practice_{item['fields']['id']}"
-    if [spec(e) for e in entities if e["iid"] in old] != desired:
-        entities[:] = [e for e in entities if e["iid"] not in old]
-        for item in desired:
-            entities.append(build_entity_instance(project, item, dest["__gridSize"],
-                                                  practice["worldX"], practice["worldY"]))
+    by_key = {key(spec(entity)): entity for entity in existing}
+    for item in desired:
+        entity = by_key.pop(key(item), None)
+        if entity is not None and spec(entity)["fields"] == item["fields"]:
+            if spec(entity) != item:
+                apply_move(entity, item["px"], item["size"], dest["__gridSize"],
+                           practice["worldX"], practice["worldY"])
+            continue
+        if entity is not None:
+            entities.remove(entity)
+        entities.append(build_entity_instance(project, item, dest["__gridSize"],
+                                              practice["worldX"], practice["worldY"]))
+    for obsolete in by_key.values():
+        entities.remove(obsolete)
     transaction.finish(noop_message="The practice orchard matches Science.", write_message="Updated {path}")
 
 

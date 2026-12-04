@@ -90,8 +90,9 @@ way along the face).
    (`boss.cleared gnu_ton_handle.gnu2`).
 
    The arena and the cell are authored in `science.ldtk`. The three tree
-   platforms have apple placements above them. When GNU-ton calls the rain,
-   the game uses those placements to locate the branches and portal mouths.
+   islands clear both giants during their walk. The west island is east of
+   the entry pad. When GNU-ton calls the rain, the game uses the authored
+   apples and platforms to locate the branches and portal mouths.
    The camera shows the top 1280 px of the room. The arena floor is solid from y 1248 to 1344. The cell is
    below it at x 96 to 960 and y 1344 to 2240. GNU2 (`gnu_ton_handle.gnu2`,
    `PhaseScript:gnu2`, `wakes_after` GNU-ton) sleeps near the west wall
