@@ -58,6 +58,8 @@ from district_kit import (  # noqa: E402
 )
 from district_scenery import piece  # noqa: E402
 
+from country_houses import HOUSES as COUNTRY_HOUSES, build_house, front, threshold  # noqa: E402
+
 WORLD_LDTK = WORLDS / "intro.ldtk"
 GENERATOR = "game/ambition_map_assets/ambition_content/generators/intro/make_specs.py"
 
@@ -80,6 +82,8 @@ TALLY_VAULT = "intro_barrow_tally_vault"
 WHEELWORKS = "intro_barrow_wheelworks"
 RELIQUARY = "intro_barrow_reliquary"
 ROYAL_TOMB = "intro_barrow_royal_tomb"
+CHOIR = "intro_barrow_bone_choir"
+CISTERN = "intro_barrow_cistern"
 HALL = "hall_of_bosses"
 HALL_TOMB = "hall_barrow_king_tomb"
 HALL_DOOR = "hall_to_barrow_king"
@@ -88,6 +92,7 @@ HALL_KING = "hall.barrow_king"
 MOUNTAIN_ASCENT = "fantasy_mountain_ascent"
 MOUNTAIN_PASS = "fantasy_mountain_pass"
 MOUNTAIN_SHELTER = "fantasy_mountain_shelter"
+RIDGE_LANDING = 208
 MOUNTAIN_DESCENT = "fantasy_mountain_descent"
 BRACKENFORD = "fantasy_brackenford"
 OLD_WATCH = "fantasy_old_watch"
@@ -178,6 +183,10 @@ TALLY_W, TALLY_H, TALLY_FLOOR = 1968, 592, 448
 WHEEL_W, WHEEL_H, WHEEL_FLOOR = 1856, 640, 512
 RELIQUARY_W, RELIQUARY_H, RELIQUARY_FLOOR = 1728, 608, 464
 ROYAL_W, ROYAL_H, ROYAL_FLOOR = 1536, 576, 432
+CHOIR_W, CHOIR_H = 1856, VOTIVE_H
+CISTERN_W, CISTERN_H = 1552, 624
+CISTERN_SHAFT = (288, 400)
+RELIQUARY_CISTERN_SHAFT = (1504, 1616)
 
 BARROW_X, BARROW_Y = MOOR_X + 1200, MOOR_Y + MOOR_H
 TALLY_X, TALLY_Y = MOOR_X + 2944, BARROW_Y + BARROW_H
@@ -216,8 +225,11 @@ ROOMS_AT = {
     WHEELWORKS: ((WHEEL_X, WHEEL_Y), (WHEEL_W, WHEEL_H)),
     RELIQUARY: ((WHEEL_X + WHEEL_W, WHEEL_Y + WHEEL_FLOOR - RELIQUARY_FLOOR), (RELIQUARY_W, RELIQUARY_H)),
     ROYAL_TOMB: ((TALLY_X + TALLY_W, TALLY_Y + TALLY_FLOOR - ROYAL_FLOOR), (ROYAL_W, ROYAL_H)),
+    CHOIR: ((BARROW_X + BARROW_W + VOTIVE_W, BARROW_Y + BARROW_FLOOR - VOTIVE_FLOOR),
+            (CHOIR_W, CHOIR_H)),
+    CISTERN: ((TALLY_X + TALLY_W + ROYAL_W, TALLY_Y + TALLY_FLOOR - ROYAL_FLOOR), (CISTERN_W, CISTERN_H)),
     HALL_TOMB: ((32768, 4608), (ROYAL_W, ROYAL_H)),
-    MOUNTAIN_ASCENT: ((-2400, 1344), (2400, 768)),
+    MOUNTAIN_ASCENT: ((-2400, 1344), (4000, 1024)),
     MOUNTAIN_PASS: ((-4448, 1024), (2048, 640)),
     MOUNTAIN_SHELTER: ((-3904, 1664), (1152, 480)),
     MOUNTAIN_DESCENT: ((-7136, 1072), (2688, 1008)),
@@ -345,11 +357,12 @@ SMALL_KIT_WITHHELD = (
 KIT = f'\n    withheld_verbs: "{SMALL_KIT_WITHHELD}",'
 
 
-def build(rid, entities, title, music, *, look=COUNTRY_LOOK, bg=COUNTRY_BG, dangerous=False, extra=""):
+def build(rid, entities, title, music, *, look=COUNTRY_LOOK, bg=COUNTRY_BG, dangerous=False, extra="", air_jump=False):
     """A room of level 1: it withholds the large kit."""
     at, size = ROOMS_AT[rid]
+    kit = KIT.replace("double_jump ", "") if air_jump else KIT
     return rid, room(rid, entities, at=at, size=size, biome=look, music=music, bg=bg, title=title,
-                     generator=GENERATOR, dangerous=dangerous, extra=KIT + extra)
+                     generator=GENERATOR, dangerous=dangerous, extra=kit + extra)
 
 
 def undertown(rid, entities, title, *, dangerous=False, extra=""):
@@ -469,8 +482,9 @@ def workshop():
         # space between their mark and Scout when control returns.
         entity("CutsceneTrigger", BENCH[1] - 64, 32, BARN_DOOR_X - BENCH[1] + 64, g - 32,
                cutscene="intro_raid_at_the_door"),
+        object_art("fantasy_workshop_barn_jamb", BARN_DOOR_X - 20, g, 64, 128),
         entity("BreakablePlatform", BARN_DOOR_X, g - DOOR_H, 24, DOOR_H,
-               id="intro_barn_door", name="the barn door", max_hp=4.0, respawn="Persistent",
+               id="intro_barn_door", name="the barn door", look="fantasy_workshop_barn_door", max_hp=4.0, respawn="Persistent",
                collision="Solid", trigger="OnHit",
                reward="Currency", reward_amount=2, break_banner=True),
         *slate("workshop_sign_door", BARN_DOOR_X - 160, 116, "TEST IN PROGRESS. DOOR BARRED.", 300),
@@ -483,8 +497,9 @@ def workshop():
         # or the yard Scout is: a fight carries Scout out into the yard, and a
         # strip at the door was already behind him.
         entity("CutsceneTrigger", WALL, 32, w - 2 * WALL, g - 32, cutscene="creator_final_fragment", after_encounter=RAID),
-        entity("LockWall", YARD_GATE_X, g - 96, 24, 96, id="intro_yard_gate", name="the yard gate",
+        entity("LockWall", YARD_GATE_X, g - 96, 24, 96, id="intro_yard_gate", name="the yard gate", look="fantasy_workshop_yard_gate",
                gated_by="world.flag_set intro_creator_fragment_seen"),
+        *grass("workshop_yard", ((1382, g), (1601, g), (1676, g), (1772, g), (1864, g))),
         edge("workshop_to_lane", "out into the lane", w - WALL, g, LANE, "lane_from_workshop"),
     ]
     return build(rid, e, "THE WORKSHOP", WORKSHOP_MUSIC, look=WORKSHOP_LOOK, bg=BG, dangerous=True,
@@ -528,6 +543,25 @@ def stake_board(name, cx, ground, first, second):
             sign(f"{name}_2", cx, ground - 68, second, 180)]
 
 
+RIDGE_STEPS = (
+    (338, 164, 624), (228, 128, 568), (112, 146, 512),
+    (214, 166, 456), (111, 156, 400), (184, 136, 352),
+)
+
+
+def ridge_steps():
+    """Set the last ledge 144 units above the takeoff step."""
+    e = [object_art("fantasy_ridge_buttress", 36, COUNTRY_FLOOR, 486, COUNTRY_FLOOR - RIDGE_LANDING)]
+    for n, (x, width, top) in enumerate(RIDGE_STEPS):
+        e += [ledge(f"ridge_step_{n}", x, top, width),
+              object_art("fantasy_flagstone_ledge", x, top + 26, width, 26)]
+    e += [ledge("ridge_roadhead", 0, RIDGE_LANDING, 146),
+          object_art("fantasy_flagstone_ledge", 0, RIDGE_LANDING + 26, 146, 26),
+          sign("ridge_air_jump_clue", 253, 303, "JUMP AGAIN AT THE TOP", 208),
+          *grass("ridge", ((390, 624), (247, 456), (124, 400), (52, RIDGE_LANDING)))]
+    return e
+
+
 def lane():
     """HOBFORD LANE. The first open air: the lane outside the barn, high on
     the west hill, with the valley below it (the village roofs, the mill) and
@@ -538,19 +572,15 @@ def lane():
     w, h, hi, lo = LANE_W, HILL_H, COUNTRY_FLOOR, VALLEY_FLOOR
     l0, l1, ly = BANK_LANDING
     e = [
-        *hill_walls(w, hi, lo),
+        *walls(w, hi, west=[RIDGE_LANDING, hi], east=[lo]),
         solid("barn_level", 0, hi, BANK_TOP, h - hi),
         edge("lane_from_workshop", "into the workshop", 0, hi, WORKSHOP, "workshop_to_lane"),
+        edge("lane_to_roof_road", "across the workshop ridge", 0, RIDGE_LANDING,
+             MOUNTAIN_ASCENT, "ascent_to_lane"),
         hen(rid, 1, 260, hi),
         hen(rid, 2, 420, hi),
-        ledge("high_trail_lower_step", 320, hi - 48, 160),
-        ledge("high_trail_upper_step", 224, hi - 80, 112),
-        solid("high_trail_landing", 16, hi - 112, 208, 16),
-        solid("high_trail_lintel", 16, hi - 272, 144, 64),
-        entity("LockWall", 128, hi - 208, 32, 96, id="fantasy_high_trail_gate", name="the washed-out mountain stair",
-               gated_by="fantasy_high_trail_open", look="temple_gate_iron"),
-        door("lane_to_mountain", "the trail above the workshop", 48, hi - 112, MOUNTAIN_ASCENT, "ascent_to_lane"),
-        sign("lane_high_trail_sign", 330, hi - 155, "HIGH PASS / CHECK WITH SURVEY", 250),
+        *ridge_steps(),
+        *stake_board("lane_ridge_waymark", 536, hi, "BRACKENFORD", "THE HIGH ROAD"),
         entity("LockWall", SURVEY_LINE_X, hi - 24, 16, 24, id=SURVEY_LINE, name="the survey line",
                gated_by="bob_field_survey_received"),
         *stake_board("lane_sign_line", SURVEY_LINE_X - 110, hi, "SURVEY LINE", "DON'T STEP ON IT"),
@@ -573,7 +603,7 @@ def lane():
         entity("CameraZone", 0, 0, l0, h, id="intro_lane_lookout", name="the lookout", mode="Default",
                target_offset_y=LOOKOUT_LIFT),
     ]
-    return build(rid, e, f"{VILLAGE_NAME.upper()} LANE", COUNTRY_MUSIC, dangerous=True)
+    return build(rid, e, f"{VILLAGE_NAME.upper()} LANE", COUNTRY_MUSIC, dangerous=True, air_jump=True)
 
 
 # ----------------------------------------------------------- the meadow
@@ -602,7 +632,8 @@ def meadow():
         slope("hill_path_lower", HILL_FOOT, lo, t0, ty),
         solid("shepherds_terrace", t0, ty, t1 - t0, h - ty),
         piece("hill_meadow_oak", 1180, ty - 472),
-        solid("shepherds_hut", HUT[0], HUT[2], HUT[1] - HUT[0], ty - HUT[2]),
+        ledge("shepherds_hut_roof", HUT[0], HUT[2], HUT[1] - HUT[0]),
+        front("meadow_bothy", HUT[0] + 27, ty, height=54),
         piece("hill_meadow_hut", HUT[0], HUT[2]),
         npc("npc_companion_dog", "hobford_dog", "Greet the dog", 1680, ty, brain="companion_dog_roam", w=64, h=64),
         # Two of the flock graze the terrace below the fell: cloud sheep
@@ -617,6 +648,7 @@ def meadow():
         solid("stone_wall", 2720, hi - 48, 32, 48),
         piece("hill_meadow_wall", 2720, hi - 48),
         piece("hill_fingerpost", 2950 - 75, hi - 120, name="the gate's fingerpost"),
+        *grass("meadow_ridge", ((1370, ty), (1730, ty), (2588, hi), (2774, hi), (3003, hi))),
         sign("meadow_sign_gate", 2953, hi - 109, "THE GATE", 90),
         edge("meadow_to_clearing", "on to the gate", w - WALL, hi, CLEARING, "clearing_from_meadow"),
         entity("CameraZone", HILL_TOP, 0, w - HILL_TOP, h, id="intro_meadow_lookout", name="the hilltop",
@@ -663,7 +695,7 @@ def clearing():
         solid("standing_stone_2", 880, hi - 48, 48, 48),
         *[piece("hill_standing_stone", x, hi - 48, name=f"standing stone {n}") for n, x in enumerate((560, 880), start=1)],
         piece("hill_gate_office", 1370, 460),
-        piece("hill_gate_office_door", 1488, hi - 97),
+        front("clearing_gate_office", 1514, hi, height=84),
         # On the office's front, between the eaves and the window: a line
         # does not wrap, so two short ones over the office's middle.
         sign("clearing_sign_post", 1470, hi - 178, "GATE OFFICE", 100),
@@ -805,7 +837,7 @@ def millstream():
           for n, (x0, x1) in enumerate(STONES)],
         solid("east_bank", s1, g, w - s1, h - g),
         piece("hill_village_mill", 1500, 220),
-        piece("hill_mill_door", 1689, g - 59),
+        front("millstream_mill", 1710, g, height=80),
         piece("hill_mill_flour_sack", 1758, g - 201, name="mill_loft_flour_sack_west"),
         piece("hill_mill_flour_sack", 1775, g - 201, name="mill_loft_flour_sack_east"),
         # The miller, on the bank by his door.
@@ -818,6 +850,7 @@ def millstream():
         # The mill's prices are a slate on its timber floor, under the loft.
         *slate("millstream_sign_mill", 1752, g - 172, "FLOUR AND FEED. NO CREDIT.", 260),
         edge("millstream_to_hobford", f"on into {VILLAGE_NAME}", w - WALL, g, VILLAGE, "hobford_from_millstream"),
+        *grass("millstream", ((100, g), (302, g), (1341, g), (1872, g), (2022, g), (2163, g), (2309, g))),
         start(rid, 240, g),
     ]
     return build(rid, e, "THE MILLSTREAM", COUNTRY_MUSIC, dangerous=True)
@@ -881,10 +914,12 @@ def village():
         piece("hill_village_upper_cottage", 1220, u - 220),
         piece("hill_village_guild_hall", 1440, u - 460),
         piece("hill_village_watch_tower", 2010, u - 620),
-        piece("hill_cottage_green_door", 451, g - 55),
-        piece("hill_inn_red_door", 1550, g - 57),
-        piece("hill_cottage_blue_door", 1382, u - 53),
-        piece("hill_guild_oak_door", 1655, u - 71),
+        front("hobford_cottage", 470, g, height=72),
+        front("hobford_gate_goods", 974, g, height=80),
+        front("hobford_plough", 1570, g, height=76),
+        front("hobford_weather_house", 1399, u, height=72),
+        front("hobford_guild_reception", 1680, u, height=88),
+        front("hobford_watch_house", 2140, u, height=76),
         piece("hill_roof_satellite_dish", 1373, u - 198, id="hobford_roof_dish",
               breakable=True, respawn="OnRoomReload"),
         *[breakable_prop(f"hobford_grass_{x}", "hill_wild_grass_tuft", x, floor, 44, 38,
@@ -917,23 +952,21 @@ def village():
         entity("PickupSpawn", 1420, u - 112 - 28, 24, 24, name="a coin by the dish", kind="currency:10"),
         *[ledge(n, x0, u - rise, x1 - x0) for n, x0, x1, rise in GUILD_BOARDS],
         *[ledge(n, x0, u - rise, x1 - x0) for n, x0, x1, rise in TOWER_BOARDS],
-        entity("LoadingZone", 1582, u - 224 - 64, 36, 64, id="hobford_to_guild", name="into the trophy room",
-               activation="Door", target_room=GUILD, target_zone="guild_to_hobford", bidirectional=True),
+        threshold("hobford_to_guild", "Into the trophy room", 1600, u - 224,
+                  GUILD, "guild_to_hobford", "hobford_iron", 74),
         # From the tower's lookout the camera draws back over the valley.
         entity("CameraZone", 1980, 0, w - WALL - 1980, u - 384, id="hobford_tower_lookout", name="the watch tower",
                mode="Default", zoom=1.4),
         hen(rid, 1, 1940, u),
+        *grass("upper_hobford", ((1180, u), (1450, u), (1894, u), (2260, u))),
         # The smith who sells gate goods, at his door; the innkeeper at the
         # Plough's, where the board sends people about lost things.
         npc("npc_valley_trader", "valley_trader", "Talk to the trader", 1000, g),
-        npc("npc_valley_innkeeper", "valley_innkeeper", "Talk to the innkeeper", 1580, g),
         npc("minotaur_ash", "fantasy_hobford_minotaur", "Talk to the ash minotaur", 1760, g, w=48, h=88),
         # The valley's adventurers, in fantasy kit with the gate's imports: the
         # knight with her laser sword reads the board for work; the hedge
         # wizard with his calculator stands at the cottage door.
         npc("npc_valley_knight", "valley_knight", "Talk to the knight", 1960, g),
-        npc("npc_valley_wizard", "valley_wizard", "Talk to the wizard", 600, g),
-        npc("gnome", "fantasy_hobford_gnome", "Talk to the gnome", 320, g, w=28, h=40),
         # On the smithy's front under the thatch, in two lines over its door.
         sign("hobford_sign_smithy", 1077, g - 100, "GATE GOODS", 100),
         sign("hobford_sign_goods", 1077, g - 82, "OIL, SALT, BATTERIES", 170),
@@ -984,8 +1017,8 @@ def guild_room():
         piece("hill_guild_helmet_display", 732, f - 150),
         piece("hill_guild_cloud_jar", 915, f - 140, id="hobford_guild_cloud_jar",
               breakable=True, respawn="OnRoomReload"),
-        entity("LoadingZone", 64, f - 96, 48, 96, id="guild_to_hobford", name="out onto the gallery",
-               activation="Door", target_room=VILLAGE, target_zone="hobford_to_guild", bidirectional=True),
+        threshold("guild_to_hobford", "Out onto the gallery", 88, f,
+                  VILLAGE, "hobford_to_guild", "hobford_iron", 84),
         entity("GravityZone", PLATE_X, ceil, w - WALL - PLATE_X, f - ceil, id="guild_upside_down_plate",
                name="the plate fitted upside down", dir="up", oscillate_amplitude=0.0, oscillate_freq=1.0),
         # What the guild keeps up there, for whoever walks on its ceiling.
@@ -1126,6 +1159,7 @@ def salt_run():
         # The ways out are the smugglers' ladders up to a trapdoor (the scene
         # draws them; no door in the rock).
         piece("hill_salt_run_ladder", 64, 0, name="the hatch ladder"),
+        torch("salt_run_hatch_light", 116, 98, 178),
         entity("LoadingZone", 64, RUN_FLOOR[0][2] - 96, 48, 96, id="salt_run_from_millstream", name="up the hatch",
                activation="Door", target_room=MILLSTREAM, target_zone="millstream_to_salt_run", bidirectional=True,
                presentation="SceneArt"),
@@ -1152,6 +1186,7 @@ def salt_run():
         sign("salt_run_sign_note", 4400, 400 - 160,
              "A NOTE: IF YOU CAN READ THIS, YOU ARE NOT WORTH YOUR SALT. TURN BACK.", 560),
         piece("hill_salt_run_ladder", w - WALL - 112, 0, name="the roots ladder"),
+        torch("salt_run_roots_light", w - WALL - 130, 96, 176),
         entity("LoadingZone", w - WALL - 112, RUN_FLOOR[-1][2] - 96, 48, 96, id="salt_run_from_woods",
                name="up through the roots", activation="Door", target_room=WOODS, target_zone="woods_to_salt_run",
                bidirectional=True, presentation="SceneArt"),
@@ -1304,13 +1339,12 @@ def moor():
         *stake_board("moor_sign_road", 300, g, "THE MOOR", "TURN BACK, MOSTLY"),
         dress("hill_fell_rocks", 520, g, 1),
         dress("hill_fell_gorse", 1300, g, 2),
+        *grass("moor", ((217, g), (421, g), (613, g), (814, g), (1216, g), (1399, g), (2460, g), (2590, g), (2685, g)), species=2),
         # The stone row: three old stones before the mound, each a hop.
         *[solid(f"stone_row_{n}", x, g - 48, 48, 48) for n, x in enumerate((1260, 1340))],
         *[piece("hill_standing_stone", x, g - 48, name=f"row stone {n}") for n, x in enumerate((1260, 1340))],
         # The barrow's door at the foot of its mound: into the grave.
-        entity("LoadingZone", BARROW_DOOR_X, g - 96, 48, 96, id="moor_to_barrow", name="into the barrow", activation="Door",
-               target_room=BARROW, target_zone="barrow_from_moor", bidirectional=True),
-        object_art("barrow_arch", BARROW_DOOR_X - 52, g, 152, 179),
+        *mound_front("moor_to_barrow", "Into the King's Barrow", BARROW_DOOR_X + 24, g, BARROW, "barrow_from_moor"),
         *stake_board("moor_sign_barrow", 1120, g, "THE BARROW", "KNOCK. NOBODY WILL."),
         slope("mound_west", m0, g, m1, mt),
         solid("mound_top", m1, mt, m2 - m1, h - mt),
@@ -1318,6 +1352,7 @@ def moor():
         slope("mound_east", m2, mt, m3, g),
         solid("heather_east", m3, g, w - m3, h - g),
         dress("hill_fell_rocks", 2900 - 300, g, 3),
+        *grass("moor_summit", ((1874, mt), (2019, mt), (2168, mt)), species=2),
         *[scavenger(rid, n, x, g, character) for n, (x, character) in enumerate(SCAVENGERS)],
         start(rid, 120, g),
     ]
@@ -1415,6 +1450,40 @@ def object_art(kind, x, floor, w, h, *, name=None):
     return entity("Prop", x, floor - h, w, h, name=name or kind, kind=kind)
 
 
+GRASSES = (
+    ("hill_wild_grass_tuft", 44, 38),
+    ("fantasy_rye_grass", 48, 53),
+    ("fantasy_moor_sedge", 55, 30),
+)
+
+
+def grass(prefix, positions, *, species=None):
+    """Place cuttable tufts along the walk line."""
+    out = []
+    for n, (x, floor) in enumerate(positions):
+        look, width, height = GRASSES[n % len(GRASSES) if species is None else species]
+        out.append(breakable_prop(f"{prefix}_tuft_{n + 1}", look, x, floor, width, height,
+                                  respawn="OnRoomReload"))
+    return out
+
+
+def mound_front(zone, title, center, floor, room_id, return_id, *, w=328, h=158):
+    """Set a stone entrance into the earth at the foot of a mound."""
+    return [
+        object_art("fantasy_burial_entry", center - w // 2, floor, w, h),
+        threshold(zone, title, center, floor, room_id, return_id, "barrow_vault", 94),
+    ]
+
+
+def grave_exit(zone, title, center, floor, room_id, return_id):
+    """Place the leaf in the center of an indoor stone surround."""
+    return [
+        object_art("barrow_arch", center - 63, floor, 126, 134),
+        threshold(zone, title, center, floor, room_id, return_id, "barrow_vault", 94),
+        torch(f"{zone}_torch", center + 42, floor - 98, 200),
+    ]
+
+
 def salvage_parts(prefix, x, floor):
     return [
         object_art("barrow_salvage_stack", x, floor, 184, 156),
@@ -1464,9 +1533,8 @@ def barrow():
     for n, (x0, x1, top) in enumerate(BARROW_STEPS):
         e.append(solid(f"step_{n}", x0, top, x1 - x0, h - top))
     e += [
-        door("barrow_from_moor", "out to the moor", 64, BARROW_STEPS[0][2], MOOR, "moor_to_barrow"),
+        *grave_exit("barrow_from_moor", "Out to the moor", 88, BARROW_STEPS[0][2], MOOR, "moor_to_barrow"),
         sign("barrow_sign_door", 380, 128, "THE CROWN RESTS BELOW. THE HOUSEHOLDS REST HERE.", 580),
-        object_art("barrow_arch", 84, BARROW_STEPS[0][2], 156, 192),
         object_art("fantasy_grave_niche", 615, 400, 128, 112),
         breakable_prop("family_grave_bones", "barrow_bone_pile", 754, 400, 72, 37,
                        respawn="OnRoomReload"),
@@ -1510,10 +1578,10 @@ def cairnfield():
         solid("watch_mound_top", 2112, g - 80, 224, h - g + 80),
         slope("watch_mound_east", 2336, g - 80, 2544, g),
         solid("east_heather", 2544, g, w - 2544, h - g),
-        door("cairnfield_to_votive", "enter the votive mound", 688, g, VOTIVE, "votive_to_field"),
-        door("cairnfield_to_watch", "enter the watch mound", 1808, g, WATCH_CRYPT, "watch_to_field"),
-        object_art("barrow_arch", 648, g, 128, 154),
-        object_art("barrow_arch", 1764, g, 136, 161),
+        *mound_front("cairnfield_to_votive", "Into the votive mound", 712, g, VOTIVE, "votive_to_field"),
+        *mound_front("cairnfield_to_watch", "Into the watch mound", 1832, g, WATCH_CRYPT, "watch_to_field"),
+        *grass("cairnfield", ((155,g),(338,g),(495,g),(568,g),(991,g-64),(1134,g-64),
+                             (1478,g),(1622,g),(2134,g-80),(2300,g-80),(2564,g)), species=2),
         piece("hill_survey_station", 1460, g - 112),
         piece("hill_fell_cairn", 1110, g - 64 - 48),
         *stake_board("cairnfield_waymark", 340, g, "THE CAIRNFIELD", "LEAVE A STONE"),
@@ -1529,7 +1597,8 @@ def votive_crypt():
         solid("west_floor", 0, g, 448, 160),
         solid("family_floor", 448, g + 48, 448, 112),
         solid("east_floor", 896, g, 336, 160),
-        door("votive_to_field", "out to the cairnfield", 208, g, CAIRNFIELD, "cairnfield_to_votive"),
+        *grave_exit("votive_to_field", "Out to the cairnfield", 232, g, CAIRNFIELD, "cairnfield_to_votive"),
+        edge("votive_to_choir", "East to the burial choir", 1232 - WALL, g, CHOIR, "choir_to_votive"),
         edge("votive_to_barrow", "through to the family graves", 0, g, BARROW, "barrow_to_votive"),
         object_art("fantasy_grave_niche", 460, g + 48, 128, 112),
         object_art("fantasy_grave_niche", 670, g + 48, 128, 112),
@@ -1554,7 +1623,7 @@ def votive_crypt():
         torch("warden_shelf_lamp", 820, 292, 170),
         torch("votive_lamp", 550, 350), start(rid, 152, g),
     ]
-    return crypt(rid, e, "THE VOTIVE MOUND", west=g)
+    return crypt(rid, e, "THE VOTIVE MOUND", west=g, east=g)
 
 
 def watch_crypt():
@@ -1562,8 +1631,7 @@ def watch_crypt():
     rid, g = WATCH_CRYPT, WATCH_FLOOR
     e = [
         solid("watch_floor", 0, g, 1440, 144),
-        door("watch_to_field", "out to the cairnfield", 64, g, CAIRNFIELD, "cairnfield_to_watch"),
-        object_art("barrow_arch", 96, g, 144, 180),
+        *grave_exit("watch_to_field", "Out to the cairnfield", 88, g, CAIRNFIELD, "cairnfield_to_watch"),
         object_art("fantasy_grave_niche", 338, g, 128, 112),
         supports(552, g - 56, 160, 56),
         solid("fallen_doorhead", 762, g - 160, 160, 80),
@@ -1699,6 +1767,10 @@ def reliquary():
     e = [
         solid("reliquary_floor", 0, g, 1728, 144),
         edge("reliquary_to_wheelworks", "back to the wheelworks", 0, g, WHEELWORKS, "wheelworks_to_reliquary"),
+        shaft_exit("reliquary_to_cistern", "Up to the bell cistern", RELIQUARY_CISTERN_SHAFT, 0,
+                   CISTERN, "cistern_to_reliquary"),
+        *shaft_steps(rid, "reliquary_cistern_corbels", RELIQUARY_CISTERN_SHAFT, g, (400, 336, 272, 208, 160, 128)),
+        torch("reliquary_shaft_lamp", 1578, 177, 183),
         entity("PickupSpawn", 194, g - 24, 24, 24, name="a service can", kind="health:8"),
         entity("EncounterTrigger", 252, 64, 128, g - 64, id=RELIQUARY_ENCOUNTER, name="the wardens' watch"),
         object_art("barrow_arch", 294, g, 182, 218),
@@ -1719,7 +1791,72 @@ def reliquary():
         torch("reliquary_entrance_torch", 410, 310, 200), torch("reliquary_vigil_torch", 805, 318, 270),
         torch("reliquary_casket_torch", 1485, 310, 215), start(rid, 153, g),
     ]
-    return crypt(rid, e, "THE RELIQUARY", west=g)
+    return crypt(rid, e, "THE RELIQUARY", west=g, roof_slot=RELIQUARY_CISTERN_SHAFT)
+
+
+def bone_choir():
+    """An upper bell walk over the keepers' burial aisle."""
+    rid, g = CHOIR, VOTIVE_FLOOR
+    e = [
+        solid("choir_aisle", 0, g, CHOIR_W, CHOIR_H - g),
+        edge("choir_to_votive", "West to the votive mound", 0, g, VOTIVE, "votive_to_choir"),
+        object_art("barrow_arch", 255, g, 166, 216),
+        object_art("fantasy_bell_frame", 694, g - 126, 222, 212),
+        *[breakable_prop(f"choir_bronze_bell_{n}", "fantasy_burial_bell", 727 + n * 52,
+                         g - 155, 48, 46, respawn="OnRoomReload") for n in range(3)],
+        *[ledge(f"choir_gallery_{n}", x, y, w) for n, (x, y, w) in enumerate((
+            (352, g - 48, 122), (471, g - 104, 157), (617, g - 152, 168),
+            (884, g - 144, 182), (1100, g - 112, 168), (1272, g - 56, 120)))],
+        supports(471, g - 104, 157, 104), supports(884, g - 144, 182, 144),
+        *[object_art("fantasy_grave_niche", x, g, 128, 112) for x in (486, 681, 1040, 1360)],
+        enemy("choir_archer_balcony", "barrow_skeleton_archer", 1004, g - 144, 37, 58),
+        enemy("choir_skeleton_aisle", "barrow_skeleton", 955, g, 33, 57),
+        enemy("choir_plague_rat", "plague_rat", 1290, g, 43, 30),
+        breakable_prop("choir_ossuary_urn", "barrow_funeral_urn", 493, g, 44, 48, respawn="OnRoomReload"),
+        breakable_prop("choir_keeper_offerings", "barrow_offering_bowl", 1119, g, 49, 26, respawn="OnRoomReload"),
+        entity("ChestSpawn", 1124, g - 170, 73, 58, name="The bell keepers' fund", reward="currency:18"),
+        entity("ChestSpawn", 1663, g - 58, 76, 58, name="An unnamed singer's offerings", reward="currency:12"),
+        sign("choir_inscription", 413, g - 220, "RING FOR THE LIVING. LEAVE THE LOWER BELLS QUIET.", 580),
+        torch("choir_west_torch", 180, 296, 264), torch("choir_bell_torch", 816, 157, 244),
+        torch("choir_tomb_torch", 1530, 297, 244),
+        start(rid, 135, g),
+    ]
+    return crypt(rid, e, "THE BONE CHOIR", west=g)
+
+
+def bell_cistern():
+    """Stone piers cross the pool. The dry gate opens after the king falls."""
+    rid, g = CISTERN, ROYAL_FLOOR
+    a, b = CISTERN_SHAFT
+    e = [
+        solid("royal_cistern_walk", 0, g, a, CISTERN_H - g),
+        solid("sluice_walk", b, g, 240, CISTERN_H - g),
+        *drop_shaft_steps("cistern_ladderless_shaft", CISTERN_SHAFT, (g + 16, g + 64, g + 128), CISTERN_H),
+        shaft_exit("cistern_to_reliquary", "Down to the reliquary", CISTERN_SHAFT, CISTERN_H - WALL,
+                   RELIQUARY, "reliquary_to_cistern"),
+        edge("cistern_to_royal", "Back into the royal tomb", 0, g, ROYAL_TOMB, "royal_to_cistern"),
+        *barrow_gate("cistern_royal_grille", 176, g, f"boss.cleared {KING_ENCOUNTER}",
+                     "temple_gate_iron", "the king's cistern grille"),
+        solid("cistern_pool_bed", 640, g + 80, 640, CISTERN_H - g - 80),
+        water("cistern_pool", 640, g + 8, 640, 72),
+        solid("cistern_east_abutment", 1280, g, CISTERN_W - 1280, CISTERN_H - g),
+        *[solid(f"cistern_pier_{n}", x, y, 64, g + 80 - y)
+          for n, (x, y) in enumerate(((720, g + 16), (824, g - 16), (936, g - 48), (1072, g - 16), (1192, g + 16)))],
+        object_art("fantasy_cistern_spout", 886, g + 80, 148, 160),
+        object_art("fantasy_grave_niche", 450, g, 128, 112),
+        ledge("cistern_store_nook", 1328, g - 52, 132),
+        enemy("cistern_rat", "giant_rat", 541, g, 44, 30),
+        enemy("cistern_warden_statue", "gargoyle", 1368, g, 48, 72),
+        breakable_prop("cistern_water_urn", "ceramic_water_pitcher", 485, g, 37, 44, respawn="OnRoomReload"),
+        breakable_prop("cistern_shelf_crock", "ceramic_lidded_crock", 1364, g - 52, 36, 36,
+                       respawn="OnRoomReload", reward="Health", reward_amount=2),
+        entity("ChestSpawn", 1445, g - 62, 78, 62, name="The cistern warden's box", reward="currency:15"),
+        sign("cistern_gate_notice", 292, g - 171, "THE CROWN KEEPS THE DRY RETURN.", 410),
+        torch("cistern_shaft_lamp", 421, 327), torch("cistern_spout_light", 986, 311, 250),
+        torch("cistern_warden_lamp", 1410, 296), start(rid, 502, g),
+    ]
+    return crypt(rid, e, "THE BELL CISTERN", west=g,
+                 lighting='\n    darkness: 49,\n    ambient: "#253134",')
 
 
 def royal_tomb_floor(placement):
@@ -1754,12 +1891,13 @@ def royal_tomb():
     rid, g = ROYAL_TOMB, ROYAL_FLOOR
     e = royal_tomb_floor(KING_ENCOUNTER) + [
         edge("royal_to_tally", "back to the tally vault", 0, g, TALLY_VAULT, "tally_to_royal"),
+        edge("royal_to_cistern", "Through to the bell cistern", ROYAL_W - WALL, g, CISTERN, "cistern_to_royal"),
         *barrow_gate("royal_treasury_grille", 1216, g, f"boss.cleared {KING_ENCOUNTER}",
                      "temple_gate_iron", "the grave goods grille"),
         entity("ChestSpawn", 1350, g - 58, 76, 58, name="the king's grave goods", reward="currency:30"),
         start(rid, 150, g),
     ]
-    return crypt(rid, e, "THE ROYAL TOMB", west=g, lighting=TOMB_LIGHT)
+    return crypt(rid, e, "THE ROYAL TOMB", west=g, east=g, lighting=TOMB_LIGHT)
 
 
 def hall_royal_tomb():
@@ -1819,12 +1957,14 @@ def mountain_outdoors(rid, e, title, *, dangerous=False, alpine=True, extra=""):
 
 
 def mountain_ascent():
-    rid, w = MOUNTAIN_ASCENT, 2400
+    rid, w = MOUNTAIN_ASCENT, 4000
+    trailhead = ROOMS_AT[LANE][0][1] + RIDGE_LANDING - ROOMS_AT[rid][0][1]
     e = [
-        *walls(w, 640, west=[240]),
-        *mountain_road(rid, [(0, 448, 240), (1088, 1408, 448), (2048, w, 640)]),
+        *walls(w, trailhead, west=[240], east=[trailhead]),
+        *mountain_road(rid, [(0, 448, 240), (1088, 1408, 448), (2048, 2496, 640),
+                             (3248, 3552, 880), (3744, w, trailhead)]),
         edge("ascent_to_pass", "toward the high pass", 0, 240, MOUNTAIN_PASS, "pass_to_ascent"),
-        door("ascent_to_lane", "down to the workshop trail", 2260, 640, LANE, "lane_to_mountain"),
+        edge("ascent_to_lane", "onto the workshop steps", w - WALL, trailhead, LANE, "lane_to_roof_road"),
         npc("npc_fantasy_trail_keeper", "fantasy_trail_keeper", "Talk to Mara", 1260, 448, brain="townsfolk_roam"),
         npc("centaur_ranger", "fantasy_ridge_centaur", "Talk to the trail centaur", 1160, 448, w=80, h=84),
         object_art("fantasy_pines", 1110, 448, 146, 158),
@@ -1832,9 +1972,16 @@ def mountain_ascent():
         object_art("fantasy_strata", 1912, 600, 142, 120),
         solid("ridge_fold_wall", 344, 192, 48, 48),
         piece("hill_fell_fold_wall", 344, 192),
-        *stake_board("ascent_waymark", 2130, 640, "HIGH PASS", "KEEP TO THE STONE ROAD"),
+        *stake_board("ascent_waymark", 2320, 640, "HIGH PASS", "KEEP TO THE STONE ROAD"),
+        *stake_board("ascent_workshop_overlook", 3660, 898, "DENNIS'S WORKSHOP BELOW", "BRACKENFORD UP THE RIDGE"),
+        object_art("fantasy_pines", 3280, 880, 146, 158),
+        object_art("fantasy_strata", 3388, 880, 128, 95),
+        sheep(3460, 880),
+        *grass("ridge_road", ((2170, 640), (3290, 880), (3450, 880), (3776, trailhead), (3860, trailhead))),
+        entity("CameraZone", 3264, 256, 720, 768, id="workshop_roof_view", name="above the workshop",
+               mode="Default", target_offset_y=-74),
         enemy("workshop_ridge_imp", "imp", 296, 174, 32, 32),
-        start(rid, 2200, 640),
+        start(rid, 3830, trailhead),
     ]
     return mountain_outdoors(rid, e, "THE WORKSHOP RIDGE", dangerous=True)
 
@@ -1846,11 +1993,13 @@ def mountain_pass():
         *mountain_road(rid, [(0, 320, 304), (704, 1056, 224), (1888, w, 560)]),
         edge("pass_to_ascent", "down to the workshop ridge", w - WALL, 560, MOUNTAIN_ASCENT, "ascent_to_pass"),
         edge("pass_to_descent", "across the divide", 0, 304, MOUNTAIN_DESCENT, "descent_to_pass"),
-        door("pass_to_shelter", "under the rock into the shelter", 896, 224, MOUNTAIN_SHELTER, "shelter_to_pass"),
+        threshold("pass_to_shelter", "Into the storm shelter", 901, 224,
+                  MOUNTAIN_SHELTER, "shelter_to_pass", "hobford_iron", 86),
         object_art("fantasy_shelter_face", 783, 224, 232, 132),
         object_art("fantasy_strata", 1240, 302, 112, 96),
         piece("hill_fell_cairn", 722, 224 - 48),
         sheep(243, 304),
+        *grass("pass", ((180, 304), (283, 304), (708, 224), (1041, 224), (1940, 560))),
         entity("CameraZone", 647, 0, 464, 320, id="high_pass_overlook", name="the divide", mode="Default",
                target_offset_y=-116, zoom=0.85),
         enemy("high_pass_greater_imp", "greater_imp", 1360, 232, 44, 50),
@@ -1867,7 +2016,10 @@ def mountain_shelter():
         solid("shelter_west", 0, g, 480, h - g),
         solid("shelter_pool", 480, g + 32, 320, h - g - 32),
         solid("shelter_east", 800, g, w - 800, h - g),
-        door("shelter_to_pass", "back out to the pass", 64, g, MOUNTAIN_PASS, "pass_to_shelter"),
+        object_art("fantasy_shelter_face", 15, g, 188, 144),
+        threshold("shelter_to_pass", "Out to the pass", 111, g, MOUNTAIN_PASS,
+                  "pass_to_shelter", "hobford_iron", 86),
+        torch("shelter_door_lamp", 170, 260),
         npc("npc_fantasy_wayfarer", "fantasy_wayfarer", "Talk to Anwen", 327, g),
         npc("faerie_trail", "fantasy_shelter_faerie", "Talk to the trail faerie", 710, g + 12,
             brain="stand_still", w=24, h=32),
@@ -1895,6 +2047,7 @@ def mountain_descent():
         object_art("fantasy_pines", 116, 880, 146, 158),
         piece("hill_fell_gorse", 930, 624),
         sheep(203, 880), sheep(989, 656),
+        *grass("alder_path", ((44, 880), (222, 880), (939, 656), (1100, 656), (1776, 448), (2534, 256))),
         enemy("alder_descent_gargoyle", "gargoyle", 1848, 448, 48, 72),
         enemy("alder_descent_manticore", "manticore", 1080, 656, 78, 76),
         start(rid, 2570, 256),
@@ -1912,18 +2065,33 @@ def brackenford():
         piece("hill_village_cottage", 400, g - 212),
         piece("hill_village_inn", 1456, g - 212),
         piece("hill_village_well", 1108, g - 142),
+        object_art("fantasy_cooper_facade", 2048, g, 316, 204),
+        object_art("fantasy_loft_dormer", 1623, g - 112, 88, 86),
+        front("brackenford_cottage", 620, g, height=74),
+        front("brackenford_inn", 1580, g, height=78),
+        front("brackenford_cooperage", 2240, g, height=80),
+        threshold("brackenford_inn_balcony", "Into the Alder Arms loft", 1667, g - 112,
+                  "brackenford_inn", "brackenford_inn_balcony_out", "hobford_red", 70),
+        ledge("cooperage_loading_step", 2042, g - 48, 120),
+        ledge("cooperage_roof", 2085, g - 112, 242),
+        ledge("inn_wood_rack", 1432, g - 48, 94),
+        ledge("well_market_canopy", 1178, g - 68, 147),
+        object_art("fantasy_market_canopy", 1178, g, 147, 74),
+        *grass("alder_town", ((128, g), (324, g), (728, g), (939, g), (1326, g),
+                              (1882, g), (1956, g), (2380, g), (2560, g))),
+        breakable_prop("alder_cooper_barrel", "fracture_stave_barrel", 2129, g, 38, 45, respawn="OnRoomReload"),
+        breakable_prop("alder_well_urn", "ceramic_water_pitcher", 997, g, 40, 44, respawn="OnRoomReload"),
         ledge("brackenford_cottage_porch", 420, g - 48, 80),
         ledge("brackenford_cottage_roof", 460, g - 112, 240),
         ledge("brackenford_inn_porch", 1476, g - 48, 80),
         ledge("brackenford_inn_roof", 1516, g - 112, 300),
         solid("brackenford_well_curb", 1120, g - 48, 64, 48),
         entity("PickupSpawn", 1680, g - 112 - 28, 24, 24, name="a coin from the gutter", kind="currency:3"),
-        npc("npc_fantasy_broker", "fantasy_broker", "Talk to Nell", 1718, g, brain="townsfolk_roam"),
-        npc("npc_fantasy_cooper", "fantasy_cooper", "Talk to Tom", 842, g, brain="townsfolk_roam"),
         npc("npc_fantasy_knight", "fantasy_knight", "Talk to Sir Cumference", 487, g, brain="townsfolk_roam"),
+        npc("faerie_trail", "fantasy_alder_faerie", "Talk to the roof faerie", 1780, g - 140,
+            brain="stand_still", w=24, h=32),
+        npc("dwarf_wayfarer", "fantasy_alder_farrier", "Talk to the farrier", 1981, g, w=37, h=53),
         npc("minotaur", "fantasy_brackenford_minotaur", "Talk to the minotaur", 672, g, w=48, h=88),
-        npc("gnome_tinker", "fantasy_tinker_gnome", "Talk to the tinker", 1320, g, w=28, h=42),
-        npc("gnome_forager", "fantasy_forager_gnome", "Talk to the forager", 2095, g, w=28, h=38),
         entity("PickupSpawn", 2152, g - 28, 24, 24, name="oil for the pass", kind="health:2"),
         hen(rid, 1, 957, g), hen(rid, 2, 1255, g),
         *stake_board("brackenford_road_board", 2305, g, "BRACKENFORD", "BREAD AT THE INN"),
@@ -2067,7 +2235,7 @@ def culvert():
 #: Move the other eastbound rooms from east to west.
 ROOMS = {
     BARROW: barrow, MOOR: moor, CAIRNFIELD: cairnfield, VOTIVE: votive_crypt,
-    ROYAL_TOMB: royal_tomb, HALL_TOMB: hall_royal_tomb, TALLY_VAULT: tally_vault, WHEELWORKS: wheelworks,
+    CHOIR: bone_choir, CISTERN: bell_cistern, ROYAL_TOMB: royal_tomb, HALL_TOMB: hall_royal_tomb, TALLY_VAULT: tally_vault, WHEELWORKS: wheelworks,
     WATCH_CRYPT: watch_crypt, RELIQUARY: reliquary,
     MOUNTAIN_ASCENT: mountain_ascent,
     MOUNTAIN_PASS: mountain_pass, MOUNTAIN_SHELTER: mountain_shelter, MOUNTAIN_DESCENT: mountain_descent,
@@ -2075,6 +2243,10 @@ ROOMS = {
     MEADOW: meadow, WOODS: woods, VILLAGE: village, GUILD: guild_room, MILLSTREAM: millstream,
     LANE: lane, WORKSHOP: workshop, MARKET: market, UNDER_TOWN: culvert, SALT_RUN: salt_run,
 }
+
+
+for house in COUNTRY_HOUSES:
+    ROOMS[house] = lambda house=house: build_house(house, GENERATOR)
 
 
 def main(argv):
