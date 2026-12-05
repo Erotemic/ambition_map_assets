@@ -173,7 +173,7 @@ BOX = {
 #: Each quarter's music.
 STACKS_MUSIC = "graphite_and_rain"
 STAGE_MUSIC = "everything_is_fine_please_dance"
-REACH_MUSIC = "liszt_hungarian_rhapsody_no2_orchestra"
+REACH_MUSIC = "liszt_hungarian_rhapsody_no2_piano"  # Jon: the orchestral version should not be used
 HALL_MUSIC = "liszt_hungarian_rhapsody_no2_piano"
 DEEPS_MUSIC = "something_worth_building"
 LOOM_MUSIC = "luddites_guild_loom_and_liberty"
