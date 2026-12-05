@@ -12,11 +12,15 @@ on a torus glued to the rest of the dimension, and the wrap is a later
 discovery (docs/storylines/cannon_expansions.md, D5-D7). These are its first
 rooms:
 
-- `math_gate_hall`: the gate hall, a vaulted undercroft under the street
-  (theme `math_undercroft`). Travellers to and from the dimension arrive by
-  the gate, which stands in its cradle (`gate_cradle`: a plinth with stairs,
-  walked on zero-speed platforms) in the middle of the floor. A door at its
-  east end goes up to the street. Townsfolk wander (`townsfolk_roam`).
+- `math_gate_hall`: the gate hall, a vaulted undercroft at the west end of
+  the street, under the aqueduct (theme `math_undercroft`). Travellers to
+  and from the dimension arrive by the gate, which stands in its cradle
+  (`gate_cradle`: a plinth with stairs, walked on zero-speed platforms) in
+  the middle of the floor. Its east end opens on the street, floors level:
+  the town is a walk from the gate, not a climb (Jon, 2026-12-04).
+  Townsfolk wander (`townsfolk_roam`).
+- `math_aqueduct_end`: the aqueduct's deck over the hall's roof, between
+  the street and Zeno's Aqueduct.
 - `math_town_street`: the street at the foot of the terraces. Ledges climb
   the cliff to the first terrace and on to the second.
 - Inside three of its houses (Jon, 2026-10-22: "Enterable interiors"; theme
@@ -108,20 +112,29 @@ KNOT_LEVER = "math_roots_knot_lever"
 CONJECTURES = "math_conjectures"
 #: East of the woods by a side exit, floors level: the Fibonacci Meadow.
 MEADOW = "math_fibonacci_meadow"
-#: West of the gate hall by a side exit, under the aqueduct's valley.
+#: Under the gate hall, down a hole in its floor (a ladder down it).
 HANOI = "math_tower_of_hanoi"
+#: The aqueduct's deck over the gate hall's roof, from the street to Zeno's.
+AQUEDUCT_END = "math_aqueduct_end"
 CAFE, OFFICE, OBSERVATORY = "math_cafe", "math_surveyors_office", "math_observatory"
 
 #: Each room: where it is in the world, and its size.
 #: Where the buildings' insides are in the world (y).
 INSIDES_Y = 2400
 STREET_X = 1712
-HALL_SHAFT = (1520, 1584)
-STREET_SHAFT = (96, 160)
-HALL_X = STREET_X + STREET_SHAFT[0] - HALL_SHAFT[0]
+#: The hole in the gate hall's floor down to the Tower of Hanoi (hall x),
+#: between the Manifest Office's booth and the west ledge, out of the way
+#: from the gate to the street.
+HANOI_SHAFT = (264, 328)
+#: The same hole in the Tower of Hanoi's vault (its x), by its east wall.
+HANOI_SHAFT_BELOW = (1488, 1552)
+#: The gate hall, west of the street, its floor the street's.
+HALL_X = STREET_X - 1600
 
 ROOMS_AT = {
     HALL: (HALL_X, 1600, 768),
+    # Over the hall's roof, as tall as the deck is high (the street's deck).
+    AQUEDUCT_END: (HALL_X, 1600, 576),
     STREET: (STREET_X, 3200, 1344),
     # Each room is about as tall as the camera shows over a body on its floor.
     CAFE: (5100, 960, 448),
@@ -129,7 +142,7 @@ ROOMS_AT = {
     OBSERVATORY: (7500, 800, 704),
     # Out of town, west of the street along the aqueduct (Jon, 2026-10-30:
     # "out of town zones with enemies").
-    ZENO: (STREET_X - 3200, 3200, 896),
+    ZENO: (HALL_X - 3200, 3200, 896),
     # Hylbert's Hotel (Jon, 2026-10-30): its lobby, and the corridor east of
     # it, its floor level with the lobby's.
     LOBBY: (8500, 1280, 576),
@@ -148,7 +161,7 @@ ROOMS_AT = {
     WOODS: (STREET_X + 3200, 2560, 768),
     # Under the woods' east end: its shaft (x 96..160) under their hole.
     MINE: (STREET_X + 3200 + 2288 - 96, 1600, 640),
-    HANOI: (HALL_X - 1600, 1600, 768),
+    HANOI: (HALL_X + HANOI_SHAFT[0] - HANOI_SHAFT_BELOW[0], 1600, 768),
     # West of the mine, its floor the mine's.
     ROOTS: (STREET_X + 3200 + 2288 - 96 - 1600, 1600, 640),
     # Between the street's east end and the roots.
@@ -157,7 +170,8 @@ ROOMS_AT = {
 }
 #: Vertical room positions. Rooms touch at their edge exits.
 ROOMS_Y = {
-    HALL: ROOMS_AT[STREET][2],
+    # The hall's floor (64 over its bottom) is the street's (STREET_Y).
+    HALL: ROOMS_AT[STREET][2] - ROOMS_AT[HALL][2],
     # The buildings' insides (doors: anywhere in the world) are under the
     # town, out of the way of the woods east of the summit.
     **{rid: INSIDES_Y for rid in (CAFE, OFFICE, OBSERVATORY, LOBBY, LIFT, BALLROOM, HALL_STAGE)},
@@ -168,7 +182,7 @@ ROOMS_Y = {
     MINE: 560 - 704 + 768,
     ROOTS: 560 - 704 + 768,
     CONJECTURES: 560 - 704 + 768,
-    # Level with the gate hall, west of it.
+    # Right under the gate hall.
     HANOI: ROOMS_AT[STREET][2],
     # Level with the woods, east of them.
     MEADOW: 560 - 704,
@@ -228,7 +242,8 @@ def gate(ring, portal, zone, x, floor, to_room, to_zone, name):
         f'( type: "Prop", px: [{x}, {top}], size: [{r}, {r}], fields: ( name: "{ring}", kind: "triangle_gate_ring" ) ),',
         f'( type: "Prop", px: [{x}, {top}], size: [{r}, {r}], fields: ( name: "{portal}", kind: "triangle_gate_portal" ) ),',
         (f'( type: "LoadingZone", px: [{zx}, {top}], size: [{zw}, {zh}], fields: ( id: "{zone}", name: "{name}", '
-         f'activation: "Door", target_room: "{to_room}", target_zone: "{to_zone}", bidirectional: false ) ),'),
+         f'activation: "Door", target_room: "{to_room}", target_zone: "{to_zone}", bidirectional: false, '
+         f'presentation: "SceneArt" ) ),'),
     ]
 
 
@@ -321,11 +336,13 @@ def cradle(prefix, cx, floor):
 
 
 def gate_hall():
-    """The gate hall: a vaulted undercroft under the street. The gate stands
-    in its cradle in the middle of the floor, with stairs up to its plinth;
-    galleries along the walls; the ladder to the town at the east end. The
-    Manifest Office's booth, the customs desk for axioms, the departures
-    board, a porter's cart, polyhedral lamps."""
+    """The gate hall: a vaulted undercroft at the street's west end, under
+    the aqueduct. The gate stands in its cradle in the middle of the floor,
+    with stairs up to its plinth; galleries along the walls; the street
+    through the east end, floors level; a hole in the floor by the west wall,
+    and a ladder down it to the Tower of Hanoi. The Manifest Office's booth,
+    the customs desk for axioms, the departures board, a porter's cart,
+    polyhedral lamps."""
     rid = HALL
     _, w, h = ROOMS_AT[rid]
     floor = h - 64
@@ -337,13 +354,14 @@ def gate_hall():
         framed("hall_lamps", "math_hall_lamps", 0, 48),
         framed("hall_west", "math_hall_west", 16, 300),
         framed("hall_east", "math_hall_east", 1150, 300),
-        solid("floor", 0, floor, w, 64),
-        solid("vault_west", 0, 0, HALL_SHAFT[0], 48),
-        solid("vault_east", HALL_SHAFT[1], 0, w - HALL_SHAFT[1], 48),
-        # The west wall, open on the floor to the Tower of Hanoi.
-        solid("west_wall", 0, 48, WALL, floor - 112 - 48),
-        edge(f"{rid}_west", "to the Tower of Hanoi", 0, floor - 96, 96, HANOI, f"{HANOI}_east"),
-        solid("east_wall", w - WALL, 48, WALL, floor - 48),
+        solid("floor_west", 0, floor, HANOI_SHAFT[0], 64),
+        solid("floor_east", HANOI_SHAFT[1], floor, w - HANOI_SHAFT[1], 64),
+        shaft_exit(f"{rid}_down", "down to the Tower of Hanoi", HANOI_SHAFT, h - WALL, HANOI, f"{HANOI}_up"),
+        solid("vault", 0, 0, w, 48),
+        solid("west_wall", 0, 48, WALL, floor - 48),
+        # The east wall, open on the floor to the street.
+        solid("east_wall", w - WALL, 48, WALL, floor - 112 - 48),
+        edge(f"{rid}_east", "out to Euclid Street", w - WALL, floor - 96, 96, STREET, f"{STREET}_west"),
         f'( type: "PlayerStart", px: [{cx - 330}, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
         *stand,
         *gate(MATH_RING, MATH_PORTAL, MATH_ZONE, cx - gates.RING // 2, plinth, "", "", "the gate"),
@@ -354,7 +372,6 @@ def gate_hall():
         ledge("west_gallery", 64, floor - 192, 352),
         ledge("east_ledge", w - 432, floor - 96, 96),
         ledge("east_gallery", w - 416, floor - 192, 352),
-        shaft_exit(f"{rid}_up", "up to the town", HALL_SHAFT, 0, STREET, f"{STREET}_down"),
         wanderer("traveller_trent", "npc_trent", 220, floor, dialogue="trent"),
         wanderer("traveller_walter", "npc_walter", 1180, floor, dialogue="walter"),
         wanderer("porter_beaver", "npc_busy_beaver", 1320, floor, 48, dialogue="busy_beaver"),
@@ -365,9 +382,10 @@ def gate_hall():
         label("hall_sign_axioms", 64, floor - 236, "Arrivals: please declare all axioms", 380),
         label("hall_sign_infinity", w - 444, floor - 236, "Infinity is not a valid destination", 380),
         label("hall_sign_manifest", 40, floor - 40, "<- Manifest Office (closed for recounting)", 420),
-        label("hall_sign_street", w - 222, floor - 136, "Euclid Street ↑", 140),
+        label("hall_sign_street", w - 222, floor - 136, "Euclid Street →", 140),
+        label("hall_sign_hanoi", HANOI_SHAFT[0] - 40, floor - 136, "Tower of Hanoi ↓", 150),
     ]
-    return rid, room(rid, e, "The gate hall under the Math town.", theme="math_undercroft")
+    return rid, room(rid, e, "The gate hall of the Math town.", theme="math_undercroft")
 
 
 def door(zone, name, x, floor, to_room, to_zone, *, scene_art=False, height=96, width=48):
@@ -505,21 +523,21 @@ def street():
     rid = STREET
     _, w, h = ROOMS_AT[rid]
     e = [
-        solid("street_west", 0, STREET_Y, STREET_SHAFT[0], h - STREET_Y),
-        solid("street_east", STREET_SHAFT[1], STREET_Y, w - STREET_SHAFT[1], h - STREET_Y),
+        solid("street", 0, STREET_Y, w, h - STREET_Y),
         solid("terrace_1", CLIFF1, T1, w - CLIFF1, TUNNEL_TOP - T1),
         solid("terrace_2", CLIFF2, T2, w - CLIFF2, T1 - T2),
         solid("summit", CLIFF3, SUMMIT, w - CLIFF3, T2 - SUMMIT),
-        # The west wall, open where the aqueduct's deck leaves town.
+        # The west wall, open where the aqueduct's deck leaves town and on
+        # the street into the gate hall.
         solid("west_wall_high", 0, 0, WALL, DECK - 112),
-        solid("west_wall_low", 0, DECK + 16, WALL, STREET_Y - DECK - 16),
-        edge(f"{rid}_aqueduct_west", "along the aqueduct, out of town", 0, DECK - 96, 96, ZENO, f"{ZENO}_east"),
+        solid("west_wall_low", 0, DECK + 16, WALL, STREET_Y - 112 - DECK - 16),
+        edge(f"{rid}_aqueduct_west", "along the aqueduct, out of town", 0, DECK - 96, 96, AQUEDUCT_END, f"{AQUEDUCT_END}_east"),
+        edge(f"{rid}_west", "into the gate hall", 0, STREET_Y - 96, 96, HALL, f"{HALL}_east"),
         solid("east_wall", w - WALL, 0, WALL, SUMMIT - 112),
         edge(f"{rid}_summit_east", "into the Fractal Woods", w - WALL, SUMMIT - 96, 96, WOODS, f"{WOODS}_west"),
         solid("passage_end", w - WALL - 48, TUNNEL_TOP, WALL + 48, STREET_Y - TUNNEL_TOP),
         f'( type: "PlayerStart", px: [160, {STREET_Y - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
-        shaft_exit(f"{rid}_down", "down to the gate hall", STREET_SHAFT, h - WALL, HALL, f"{HALL}_up"),
-        label("street_sign_hall", 56, STREET_Y - 116, "Gate Hall ↓", 144),
+        label("street_sign_hall", 40, STREET_Y - 116, "← Gate Hall", 144),
     ]
     # Furthest back first (the room's scenery draws in the order it is
     # listed): the aqueduct, behind everything.
@@ -774,7 +792,7 @@ def zeno_aqueduct():
         solid("west_wall", 0, 0, WALL, g),
         solid("east_wall_high", w - WALL, 0, WALL, DECK - 112),
         solid("east_wall_low", w - WALL, DECK + 16, WALL, g - DECK - 16),
-        edge(f"{rid}_east", "along the aqueduct, back to town", w - WALL, DECK - 96, 96, STREET, f"{STREET}_aqueduct_west"),
+        edge(f"{rid}_east", "along the aqueduct, back to town", w - WALL, DECK - 96, 96, AQUEDUCT_END, f"{AQUEDUCT_END}_west"),
         ledge("deck", ZENO_DAM_X, DECK, w - ZENO_DAM_X - WALL),
         f'( type: "PlayerStart", px: [{w - 200}, {DECK - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
         solid("dam", ZENO_DAM_X - 64, DECK, 64, g - DECK),
@@ -1269,6 +1287,24 @@ HANOI_NEEDLE_FRAME = (-14, -554, 14, 0)
 HANOI_MOVES = 555_039
 
 
+def aqueduct_end():
+    """The aqueduct's deck over the gate hall's roof: out of town from the
+    street's west wall to Zeno's Aqueduct. (The town's span pictures hang
+    below the deck, past this room's floor, so they are not drawn here.)"""
+    rid = AQUEDUCT_END
+    _, w, h = ROOMS_AT[rid]
+    e = [
+        solid("deck", 0, DECK, w, h - DECK),
+        solid("west_wall", 0, 0, WALL, DECK - 112),
+        edge(f"{rid}_west", "along the aqueduct, out of town", 0, DECK - 96, 96, ZENO, f"{ZENO}_east"),
+        solid("east_wall", w - WALL, 0, WALL, DECK - 112),
+        edge(f"{rid}_east", "along the aqueduct, back to town", w - WALL, DECK - 96, 96, STREET, f"{STREET}_aqueduct_west"),
+        f'( type: "PlayerStart", px: [{w // 2}, {DECK - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
+        label(f"{rid}_sign", w // 2 - 150, DECK - 140, "Zeno's Aqueduct: the reservoir, half way and then some", 300),
+    ]
+    return rid, room(rid, e, "The aqueduct leaves town over the gate hall.")
+
+
 def hanoi_disk_width(size):
     """The width of disk `size` (1 the smallest)."""
     return 32 + 6 * size
@@ -1287,7 +1323,7 @@ def hanoi_stacks(moves, disks=HANOI_DISKS):
 
 
 def tower_of_hanoi():
-    """West of the gate hall: the Tower of Hanoi. Three diamond needles and
+    """Under the gate hall: the Tower of Hanoi. Three diamond needles and
     the 64 golden disks on them, each needle and each disk a prop; the
     puzzle part done. Each disk is walked on (a hidden line at its top), so
     each stack is a climb; a chest on the tallest. Brother Lucas
@@ -1298,10 +1334,11 @@ def tower_of_hanoi():
     e = [
         framed("hanoi_temple", "hanoi_temple", 16, 48),
         solid("floor", 0, floor, w, 64),
-        solid("vault", 0, 0, w, 48),
+        solid("vault_west", 0, 0, HANOI_SHAFT_BELOW[0], 48),
+        solid("vault_east", HANOI_SHAFT_BELOW[1], 0, w - HANOI_SHAFT_BELOW[1], 48),
+        shaft_exit(f"{rid}_up", "up to the gate hall", HANOI_SHAFT_BELOW, 0, HALL, f"{HALL}_down"),
         solid("west_wall", 0, 48, WALL, floor - 48),
-        solid("east_wall", w - WALL, 48, WALL, floor - 112 - 48),
-        edge(f"{rid}_east", "back to the gate hall", w - WALL, floor - 96, 96, HALL, f"{HALL}_west"),
+        solid("east_wall", w - WALL, 48, WALL, floor - 48),
         f'( type: "PlayerStart", px: [{w - 200}, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
     ]
     # The needles first: the room's scenery draws in its order, and a disk is
@@ -1385,15 +1422,18 @@ def fibonacci_meadow():
 
 
 # The meadow before the woods: the woods grew east into where it was.
-ROOMS = (gate_hall, street, cafe, surveyors_office, observatory, zeno_aqueduct, hotel_lobby, hotel_corridor, hotel_lift,
+#: In the order they are made: a room moved into the place of another is made
+#: after it moved out (Zeno's Aqueduct made way for the gate hall, 2026-12-04).
+ROOMS = (zeno_aqueduct, gate_hall, street, cafe, surveyors_office, observatory, hotel_lobby, hotel_corridor, hotel_lift,
          hotel_ballroom, hall_stage, fibonacci_meadow, fractal_woods,
-         mobius_mine, fractal_roots, conjectures, tower_of_hanoi)
+         mobius_mine, fractal_roots, conjectures, tower_of_hanoi, aqueduct_end)
 ROOMS += haunted_wing.builders(sys.modules[__name__])
 
 #: What is painted on an IntGrid layer of a room: (room, layer, value, px, size).
 PAINT = [(STREET, "Climbable", 1, (x, top), (32, bottom - top)) for _name, x, top, bottom in LADDERS] + [
-    (HALL, "Climbable", 1, (HALL_SHAFT[0] + 16, 0), (32, ROOMS_AT[HALL][2] - 64)),
-    (STREET, "Climbable", 1, (STREET_SHAFT[0] + 16, STREET_Y - 64), (32, ROOMS_AT[STREET][2] - STREET_Y + 64)),
+    # The ladder down the hole in the gate hall's floor to the Tower of Hanoi.
+    (HALL, "Climbable", 1, (HANOI_SHAFT[0] + 16, ROOMS_AT[HALL][2] - 128), (32, 128)),
+    (HANOI, "Climbable", 1, (HANOI_SHAFT_BELOW[0] + 16, 0), (32, ROOMS_AT[HANOI][2] - 64)),
     # The ladder up to the office's gallery, at its west end (the art's).
     (OFFICE, "Climbable", 1, (ROOMS_AT[OFFICE][1] - WALL - 380 - 8, ROOMS_AT[OFFICE][2] - INSIDE_FLOOR - 300 + GALLERY_FLOOR - 16), (32, 300 - GALLERY_FLOOR + 16)),
     # Zeno's: up the first pier from the valley to the deck (the art's).
