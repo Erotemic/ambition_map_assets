@@ -1759,6 +1759,12 @@ def wheelworks():
         barrow_lever(COUNTERWEIGHT, 262, g, "the counterweight wheel"),
         barrow_lever(SLUICE, 908, g, "the sluice wheel"),
         *wheelworks_mechanism(g),
+        # One blade sweeps the passage between the sluice end wall (x=1092)
+        # and the counterweight bolt (x=1232). The sluice bay west of the
+        # passage is safe ground; the sweep never enters it.
+        entity("DamageVolume", 1098, 468, 44, 44, name="wheelworks_blade", damage=1.0,
+               path_points="1120,490;1208,490", path_speed=140.0, path_mode="PingPong",
+               look="circular_saw_fantasy"),
         breakable_prop("wheelworks_censer", "barrow_bronze_censer", 684, g, 40, 43,
                        respawn="OnRoomReload"),
         sign("wheel_weight_clue", 292, 317, "RAISE ONE PORTCULLIS. LOWER THE OTHER.", 380),
@@ -1768,7 +1774,7 @@ def wheelworks():
                      "barrow_latch_water", "the sluice grille"),
         enemy("wheelworks_washer", "barrow_washing_machine", 1740, g, 50, 76),
         enemy("wheelworks_shambler", "barrow_shambler", 745, g, 30, 54),
-        enemy("wheelworks_sewing_machine", "barrow_sewing_machine", 1160, g, 56, 72),
+        enemy("wheelworks_sewing_machine", "barrow_sewing_machine", 1310, g, 56, 72),
         enemy("wheelworks_vacuum", "barrow_vacuum", 1550, g, 32, 64),
         edge("wheelworks_to_reliquary", "into the reliquary", WHEEL_W - WALL, g, RELIQUARY, "reliquary_to_wheelworks"),
         torch("wheel_west_torch", 276, 388, 236), torch("wheel_upper_torch", 576, 278, 150),

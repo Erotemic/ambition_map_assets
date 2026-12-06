@@ -11,7 +11,7 @@
 	"iid": "ambition-intro-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 113153,
+	"nextUid": 113197,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "GridVania",
@@ -2402,6 +2402,43 @@
 					"allowedRefsEntityUid": null,
 					"allowedRefTags": [],
 					"tilesetUid": null
+				},
+				{
+					"identifier": "look",
+					"doc": null,
+					"__type": "String",
+					"uid": 113153,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
 				}
 			]
 		},
@@ -68831,6 +68868,38 @@
 							]
 						},
 						{
+							"__identifier": "DamageVolume",
+							"__grid": [68,29],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF5C8A",
+							"__worldX": 29594,
+							"__worldY": 4324,
+							"iid": "DamageVolume-113175",
+							"width": 44,
+							"height": 44,
+							"defUid": 2011,
+							"px": [1098,468],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "wheelworks_blade", "__tile": null, "defUid": 3024, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["wheelworks_blade"]
+								}] },
+								{ "__identifier": "damage", "__type": "Float", "__value": 1.0, "__tile": null, "defUid": 3025, "realEditorValues": [] },
+								{ "__identifier": "path_points", "__type": "String", "__value": "1120,490;1208,490", "__tile": null, "defUid": 3026, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["1120,490;1208,490"]
+								}] },
+								{ "__identifier": "path_speed", "__type": "Float", "__value": 140.0, "__tile": null, "defUid": 3027, "realEditorValues": [{ "id": "V_Float", "params": [140.0] }] },
+								{ "__identifier": "path_mode", "__type": "String", "__value": "PingPong", "__tile": null, "defUid": 3028, "realEditorValues": [] },
+								{ "__identifier": "look", "__type": "String", "__value": "circular_saw_fantasy", "__tile": null, "defUid": 113153, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["circular_saw_fantasy"]
+								}] }
+							]
+						},
+						{
 							"__identifier": "Prop",
 							"__grid": [42,29],
 							"__pivot": [0,0],
@@ -69041,18 +69110,18 @@
 						},
 						{
 							"__identifier": "EnemySpawn",
-							"__grid": [70,27],
+							"__grid": [80,27],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FF6B6B",
-							"__worldX": 29628,
+							"__worldX": 29778,
 							"__worldY": 4296,
-							"iid": "EnemySpawn-108795",
+							"iid": "EnemySpawn-113183",
 							"width": 56,
 							"height": 72,
 							"defUid": 2008,
-							"px": [1132,440],
+							"px": [1282,440],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "wheelworks_sewing_machine", "__tile": null, "defUid": 3018, "realEditorValues": [{
 									"id": "V_String",
