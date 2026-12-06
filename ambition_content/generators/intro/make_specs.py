@@ -100,6 +100,7 @@ RIDGE_LANDING = 208
 MOUNTAIN_DESCENT = "fantasy_mountain_descent"
 BRACKENFORD = "fantasy_brackenford"
 OLD_WATCH = "fantasy_old_watch"
+DRAGON_CAVE = "fantasy_dragon_cave"
 GUILD = "intro_guild_trophy_room"
 MARKET = "drain_alley"
 UNDER_TOWN = "under_town_pipes"
@@ -239,6 +240,9 @@ ROOMS_AT = {
     MOUNTAIN_DESCENT: ((-7136, 1072), (2688, 1008)),
     BRACKENFORD: ((-9824, 1536), (2688, 544)),
     OLD_WATCH: ((-11424, 1536), (1600, 544)),
+    # The dragon's cave: under the west half of Brackenford. Its roof is 96 px
+    # below the village's floor slab, and its floor is 224 px under the street.
+    DRAGON_CAVE: ((-9872, 2176), (1792, 704)),
     # The guild's trophy room: over the village's east half.
     GUILD: ((VILLAGE_X + 1200, UPPER_Y - GUILD_H - 64), (GUILD_W, GUILD_H)),
     # The salt run: under the valley, from behind the mill wheel to the
@@ -2168,6 +2172,11 @@ def brackenford():
             brain="stand_still", w=24, h=32),
         npc("dwarf_wayfarer", "fantasy_alder_farrier", "Talk to the farrier", 1981, g, w=37, h=53),
         npc("minotaur", "fantasy_brackenford_minotaur", "Talk to the minotaur", 672, g, w=48, h=88),
+        # The mouth of the dragon's cave, in the hill between the cottage and
+        # the well. The chamber itself is under the village's west half.
+        object_art("fantasy_shelter_face", 784, g, 144, 110),
+        threshold("brackenford_to_cave", "Down to the dragon's cave", 856, g, DRAGON_CAVE,
+                  "cave_to_brackenford", "hobford_iron", 86),
         entity("PickupSpawn", 2152, g - 28, 24, 24, name="oil for the pass", kind="health:2"),
         hen(rid, 1, 957, g), hen(rid, 2, 1255, g),
         *stake_board("brackenford_road_board", 2305, g, "BRACKENFORD", "BREAD AT THE INN"),
@@ -2200,6 +2209,44 @@ def old_watch():
     ]
     return mountain_outdoors(rid, e, "THE OLD WATCH", dangerous=True, alpine=False,
                              extra='\n    entity_identity_fields: {"EnemySpawn": "name"},')
+
+
+#: The cave under Brackenford. `CAVE_FLOOR` is the walk; `CAVE_BED_TOP` is the
+#: rock the dragon lives on, one step above it at the deep end.
+CAVE_FLOOR = 448
+CAVE_BED_TOP = 384
+CAVE_BED_X = 1152
+
+
+def dragon_cave():
+    """THE DRAGON'S CAVE. The chamber under the west half of Brackenford: the
+    mouth by the west wall, a walk east, and the dragon's rock bed at the deep
+    end. The dragon keeps its own catalog brain, a patrol that paces a little
+    way and does not attack; the way out is the door it came in by."""
+    rid, g, bed = DRAGON_CAVE, CAVE_FLOOR, CAVE_BED_TOP
+    at, (w, h) = ROOMS_AT[rid]
+    check_reach(rid, [("the cave floor", g), ("the dragon's bed", bed)])
+    e = [
+        *chamber_shell(w, h, west=None, east=None, roof_slot=None),
+        solid("cave_floor", 0, g, w, h - g),
+        solid("dragon_bed", CAVE_BED_X, bed, w - CAVE_BED_X - WALL, g - bed),
+        object_art("fantasy_shelter_face", 24, g, 176, 132),
+        threshold("cave_to_brackenford", "Back up to Brackenford", 118, g, BRACKENFORD,
+                  "brackenford_to_cave", "hobford_iron", 86),
+        start(rid, 240, g),
+        torch("cave_mouth_lamp", 208, g - 128),
+        object_art("fantasy_strata", 384, g, 160, 128),
+        sign("cave_drove_mark", 480, g - 190, "THE OLD DROVE. MIND THE DRAUGHT.", 320),
+        entity("PickupSpawn", 640, g - 28, 24, 24, name="a scale it shed", kind="currency:5"),
+        object_art("fantasy_strata", 768, g, 128, 96),
+        object_art("fantasy_strata", 960, g, 176, 144),
+        torch("cave_bed_lamp", 1216, bed - 136),
+        npc("dragon", "fantasy_dragon_cave", "Talk to the dragon", 1464, bed, w=144, h=132),
+        entity("ChestSpawn", 1664, bed - 58, 76, 58, name="the dragon's hoard", reward="currency:24"),
+    ]
+    return rid, room(rid, e, at=at, size=(w, h), biome="cave", music=COUNTRY_MUSIC,
+                     bg="#232933", title="THE DRAGON'S CAVE", generator=GENERATOR,
+                     extra=UNDERGROUND_DARK)
 
 
 # ------------------------------------------- the town under the gate stack
@@ -2315,7 +2362,8 @@ ROOMS = {
     WATCH_CRYPT: watch_crypt, RELIQUARY: reliquary,
     MOUNTAIN_ASCENT: mountain_ascent,
     MOUNTAIN_PASS: mountain_pass, MOUNTAIN_SHELTER: mountain_shelter, MOUNTAIN_DESCENT: mountain_descent,
-    BRACKENFORD: brackenford, OLD_WATCH: old_watch, FELL: fell, SIDING: siding, CLEARING: clearing,
+    BRACKENFORD: brackenford, OLD_WATCH: old_watch, DRAGON_CAVE: dragon_cave,
+    FELL: fell, SIDING: siding, CLEARING: clearing,
     MEADOW: meadow, WOODS: woods, VILLAGE: village, GUILD: guild_room, MILLSTREAM: millstream,
     LANE: lane, WORKSHOP: workshop, MARKET: market, UNDER_TOWN: culvert, SALT_RUN: salt_run,
 }
