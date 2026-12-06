@@ -39,13 +39,12 @@ def spec():
     ]
     wind = [
         floor, ceiling, solid("east wall", WIDTH - 32, 32, 32, FLOOR - 32),
-        solid("portal test wall", 624, 96, 32, 176),
+        solid("portal test wall", 736, 160, 32, 128),
         start(WIND, 128, FLOOR),
         edge("flame_lab_west", "still air", 0, FLOOR, LAB, "flame_lab_east"),
         sign("crosswind sign", 283, 72, "Crosswind. Run in both directions."),
-        sign("portal sign", 920, 72, "Jump into either side of the portal wall."),
-        entity("Portal", 606, 150, 18, 92, id="flame_lab_portal_a", name="Flame Lab", color="purple", normal="left", link="flame_lab_pair"),
-        entity("Portal", 656, 150, 18, 92, id="flame_lab_portal_b", name="Flame Lab", color="purple", normal="right", link="flame_lab_pair"),
+        sign("portal sign", 820, 72, "Use the portal gun to cross a portal with fire on."),
+        entity("PortalGunSpawn", 585, FLOOR - 30, 32, 30, id="flame_lab_portal_gun", name="Portal gun"),
         prop("Void fire on a light backdrop", "breakable_wood_crate", 427, FLOOR - 44, 44, 44, id="flame_lab_void_light"),
     ]
     return {
