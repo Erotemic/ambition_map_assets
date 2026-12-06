@@ -141,7 +141,7 @@ def prop(name, kind, x, y, w, h):
 
 def sauce_tray(name, x, y):
     return (f'( type: "DamageVolume", px: [{x}, {y}], size: [96, 16], fields: '
-            f'( name: "{name}", damage: 2.0 ) ),')
+            f'( name: "{name}", damage: 2.0, look: "noodly_hazard_sauce_tray" ) ),')
 
 
 def door(zone, name, x, floor_y, to_room, to_zone):
@@ -215,7 +215,7 @@ def enemy(room, n, character, x, feet_y, brain="combatant"):
 def meatball(room, n, x, top_y, bottom_y, speed=150):
     """A thing that hurts and goes up and down between two heights."""
     return (f'( type: "DamageVolume", px: [{x - 22}, {top_y - 22}], size: [44, 44], fields: ( name: "{room}_meatball_{n}", '
-            f'damage: 1.0, path_points: "{x},{top_y};{x},{bottom_y}", path_speed: {speed}.0, path_mode: "PingPong" ) ),')
+            f'damage: 1.0, path_points: "{x},{top_y};{x},{bottom_y}", path_speed: {speed}.0, path_mode: "PingPong", look: "noodly_hazard_meatball" ) ),')
 
 
 def fight(room, encounter, floor, again_x=140, lock_x=176, trigger_x=320):

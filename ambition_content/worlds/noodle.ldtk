@@ -11,7 +11,7 @@
 	"iid": "ambition-noodle-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 800529,
+	"nextUid": 800530,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -2497,6 +2497,43 @@
 					"editorDisplayColor": null,
 					"editorAlwaysShow": true,
 					"editorShowInWorld": false,
+					"editorCutLongValues": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"useForSmartColor": false,
+					"exportToToc": false,
+					"searchable": true,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"tilesetUid": null
+				},
+				{
+					"identifier": "look",
+					"doc": "Optional prop sheet for the hazard; damage and path are unchanged.",
+					"__type": "String",
+					"uid": 800529,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayScale": 1,
+					"editorDisplayPos": "Above",
+					"editorLinkStyle": "CurvedArrow",
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorShowInWorld": true,
 					"editorCutLongValues": true,
 					"editorTextSuffix": null,
 					"editorTextPrefix": null,
@@ -15648,7 +15685,11 @@
 								}] },
 								{ "__identifier": "path_speed", "__type": "Float", "__value": 130, "__tile": null, "defUid": 3027, "realEditorValues": [{ "id": "V_Float", "params": [130] }] },
 								{ "__identifier": "path_mode", "__type": "String", "__value": "PingPong", "__tile": null, "defUid": 3028, "realEditorValues": [] },
-								{ "__identifier": "path_id", "__type": "String", "__value": null, "__tile": null, "defUid": 4345, "realEditorValues": [] }
+								{ "__identifier": "path_id", "__type": "String", "__value": null, "__tile": null, "defUid": 4345, "realEditorValues": [] },
+								{ "__identifier": "look", "__type": "String", "__value": "noodly_hazard_meatball", "__tile": null, "defUid": 800529, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["noodly_hazard_meatball"]
+								}] }
 							],
 							"__worldX": 68466,
 							"__worldY": -894
@@ -15677,7 +15718,11 @@
 								}] },
 								{ "__identifier": "path_speed", "__type": "Float", "__value": 150, "__tile": null, "defUid": 3027, "realEditorValues": [{ "id": "V_Float", "params": [150] }] },
 								{ "__identifier": "path_mode", "__type": "String", "__value": "PingPong", "__tile": null, "defUid": 3028, "realEditorValues": [] },
-								{ "__identifier": "path_id", "__type": "String", "__value": null, "__tile": null, "defUid": 4345, "realEditorValues": [] }
+								{ "__identifier": "path_id", "__type": "String", "__value": null, "__tile": null, "defUid": 4345, "realEditorValues": [] },
+								{ "__identifier": "look", "__type": "String", "__value": "noodly_hazard_meatball", "__tile": null, "defUid": 800529, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["noodly_hazard_meatball"]
+								}] }
 							],
 							"__worldX": 68556,
 							"__worldY": -804
@@ -15706,7 +15751,11 @@
 								}] },
 								{ "__identifier": "path_speed", "__type": "Float", "__value": 170, "__tile": null, "defUid": 3027, "realEditorValues": [{ "id": "V_Float", "params": [170] }] },
 								{ "__identifier": "path_mode", "__type": "String", "__value": "PingPong", "__tile": null, "defUid": 3028, "realEditorValues": [] },
-								{ "__identifier": "path_id", "__type": "String", "__value": null, "__tile": null, "defUid": 4345, "realEditorValues": [] }
+								{ "__identifier": "path_id", "__type": "String", "__value": null, "__tile": null, "defUid": 4345, "realEditorValues": [] },
+								{ "__identifier": "look", "__type": "String", "__value": "noodly_hazard_meatball", "__tile": null, "defUid": 800529, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["noodly_hazard_meatball"]
+								}] }
 							],
 							"__worldX": 68636,
 							"__worldY": -894
@@ -17259,7 +17308,11 @@
 									"id": "V_String",
 									"params": ["the west sauce tray"]
 								}] },
-								{ "__identifier": "damage", "__type": "Float", "__value": 2.0, "__tile": null, "defUid": 3025, "realEditorValues": [{ "id": "V_Float", "params": [2.0] }] }
+								{ "__identifier": "damage", "__type": "Float", "__value": 2.0, "__tile": null, "defUid": 3025, "realEditorValues": [{ "id": "V_Float", "params": [2.0] }] },
+								{ "__identifier": "look", "__type": "String", "__value": "noodly_hazard_sauce_tray", "__tile": null, "defUid": 800529, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["noodly_hazard_sauce_tray"]
+								}] }
 							]
 						},
 						{
@@ -17281,7 +17334,11 @@
 									"id": "V_String",
 									"params": ["the east sauce tray"]
 								}] },
-								{ "__identifier": "damage", "__type": "Float", "__value": 2.0, "__tile": null, "defUid": 3025, "realEditorValues": [{ "id": "V_Float", "params": [2.0] }] }
+								{ "__identifier": "damage", "__type": "Float", "__value": 2.0, "__tile": null, "defUid": 3025, "realEditorValues": [{ "id": "V_Float", "params": [2.0] }] },
+								{ "__identifier": "look", "__type": "String", "__value": "noodly_hazard_sauce_tray", "__tile": null, "defUid": 800529, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["noodly_hazard_sauce_tray"]
+								}] }
 							]
 						}
 					]
