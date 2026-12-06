@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[4] / "tools" / "ambition_ldtk_tools" / "specs"))
 
-from district_kit import WORLDS, door, edge, entity, make_rooms, prop, resident, room, sign, solid, start
+from district_kit import WORLDS, door, entity, make_rooms, prop, resident, room, sign, solid, start
 from ambition_ldtk_tools.edit import entities
 
 WORLD = WORLDS / "sandbox.ldtk"
@@ -27,6 +27,7 @@ def spec():
     common = dict(size=(WIDTH, HEIGHT), music="tech_bros_disruption", generator=GENERATOR, zoom=0.84)
     still = [
         floor, ceiling, solid("west wall", 0, 32, 32, FLOOR - 32),
+        solid("east wall", WIDTH - 32, 32, 32, FLOOR - 32),
         start(LAB, 152, FLOOR),
         door("flame_lab_entry", "to basement hub", 64, FLOOR, "central_hub_complex", "flame_lab_door"),
         sign("still air sign", 286, 74, "Still air. Use F3 → Ignition to light Scout."),
@@ -35,13 +36,14 @@ def spec():
         prop("cold fire", "breakable_wood_crate", 418, FLOOR - 44, 44, 44, id="flame_lab_cold"),
         prop("Void fire", "breakable_wood_crate", 500, FLOOR - 44, 44, 44, id="flame_lab_void"),
         resident("npc_flying_shark", "hall_npc_burning_flying_shark", 866, FLOOR, w=112),
-        edge("flame_lab_east", "crosswind runway", WIDTH - 16, FLOOR, WIND, "flame_lab_west"),
+        door("flame_lab_east", "crosswind runway", WIDTH - 96, FLOOR, WIND, "flame_lab_west"),
     ]
     wind = [
-        floor, ceiling, solid("east wall", WIDTH - 32, 32, 32, FLOOR - 32),
+        floor, ceiling, solid("west wall", 0, 32, 32, FLOOR - 32),
+        solid("east wall", WIDTH - 32, 32, 32, FLOOR - 32),
         solid("portal test wall", 736, 160, 32, 128),
         start(WIND, 128, FLOOR),
-        edge("flame_lab_west", "still air", 0, FLOOR, LAB, "flame_lab_east"),
+        door("flame_lab_west", "still air", 64, FLOOR, LAB, "flame_lab_east"),
         sign("crosswind sign", 283, 72, "Crosswind. Run in both directions."),
         sign("portal sign", 820, 72, "Use the portal gun to cross a portal with fire on."),
         entity("PortalGunSpawn", 585, FLOOR - 30, 32, 30, id="flame_lab_portal_gun", name="Portal gun"),
