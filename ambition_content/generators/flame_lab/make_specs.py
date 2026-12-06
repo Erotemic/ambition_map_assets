@@ -30,10 +30,10 @@ def spec():
         start(LAB, 152, FLOOR),
         door("flame_lab_entry", "to basement hub", 64, FLOOR, "central_hub_complex", "flame_lab_door"),
         sign("still air sign", 286, 74, "Still air. Use F3 → Ignition to light Scout."),
-        sign("swatch sign", 578, 115, "Warm, cold and Void"),
-        prop("warm fire", "breakable_wood_crate", 466, FLOOR - 44, 44, 44, id="flame_lab_warm"),
-        prop("cold fire", "breakable_wood_crate", 548, FLOOR - 44, 44, 44, id="flame_lab_cold"),
-        prop("Void fire", "breakable_wood_crate", 630, FLOOR - 44, 44, 44, id="flame_lab_void"),
+        sign("swatch sign", 440, 115, "Warm, cold and Void"),
+        prop("warm fire", "breakable_wood_crate", 336, FLOOR - 44, 44, 44, id="flame_lab_warm"),
+        prop("cold fire", "breakable_wood_crate", 418, FLOOR - 44, 44, 44, id="flame_lab_cold"),
+        prop("Void fire", "breakable_wood_crate", 500, FLOOR - 44, 44, 44, id="flame_lab_void"),
         resident("npc_flying_shark", "hall_npc_burning_flying_shark", 866, FLOOR, w=112),
         edge("flame_lab_east", "crosswind runway", WIDTH - 16, FLOOR, WIND, "flame_lab_west"),
     ]
@@ -49,8 +49,8 @@ def spec():
     ]
     return {
         LAB: room(LAB, still, at=(X, 0), biome="lab", bg="#202333", title="Flame Lab", **common),
-        WIND: room(WIND, wind, at=(X + WIDTH, 0), biome="lab", parallax_theme="interior_empty_plaster",
-                   bg="#ddd3bc", title="Flame Lab Crosswind", **common),
+        WIND: room(WIND, wind, at=(X + WIDTH, 0), biome="lab", bg="#ddd3bc", title="Flame Lab Crosswind",
+                   extra='\n    backdrop: "interior_empty_plaster",', **common),
     }
 
 
