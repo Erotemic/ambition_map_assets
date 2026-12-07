@@ -435,10 +435,12 @@ def hidden_way():
         # the hidden box stays behind solid. The open slot beside it is the
         # alcove to wait in while the tip is out. Head first, cassette
         # second, so the housing covers the retracted head (as at the pass).
+        # 64 tall, not the pass's 72: this slab is the room's bottom edge, so
+        # the housing's 8-pixel buried foot would leave the level.
         entity("DamageVolume", 849, g, 22, 64, name="way_stake_trap", damage=1.0,
                path_points="860,544;860,488", path_speed=100.0, path_mode="PingPong",
                look="puncture_bamboo_head"),
-        prop("way_stake_trap_cassette", "puncture_bamboo_housing", 841, g, 38, 72),
+        prop("way_stake_trap_cassette", "puncture_bamboo_housing", 841, g, 38, 64),
         pass_enemy(10, "npc_ninja_shadow_duelist_eye_band", 620, g, 32, 66, rid=WAY),
         pass_enemy(11, "npc_ninja_shadow_duelist_eye_band", 1180, g, 32, 66, rid=WAY),
     ]
