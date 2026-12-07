@@ -1226,6 +1226,13 @@ def mobius_mine():
         label("mine_sign_twist", MINE_TWIST_X - 100, g - 120, "THE HALF TWIST", 220),
         mine_enemy(1, "npc_dividing_mite", 820, g, 40, 52, "dividing_mite"),
         mine_enemy(2, "npc_dividing_mite", 1180, g, 40, 52, "dividing_mite"),
+        # Campaign B18: a floor-mounted circular saw in the open mining passage
+        # between the two mites. 128x128 is the published frame; the rotor spins
+        # in idle, the AABB is the hazard. It clears the twist switch (1480),
+        # the spawn (220), Kleinbottle (364) and both mites (820, 1180); the
+        # gaps beside it are the walk-around.
+        f'( type: "DamageVolume", px: [980, {g - 128}], size: [128, 128], '
+        f'fields: ( name: "the mine circular saw", damage: 1.0, look: "circular_saw_math" ) ),',
     ]
     return rid, room(rid, e, "The Mobius Mine.")
 
@@ -1544,6 +1551,13 @@ def main(argv):
     gate_path.write_text(home_gate_yaml())
     print(gate_path)
     if "--apply" in argv:
+        # B18: the mine's circular saw skins its damage volume with
+        # circular_saw_math; the DamageVolume def carries no look field, so add
+        # the same optional nullable String the other hazard worlds have.
+        code, out = run("def", "update-entity", "DamageVolume", str(MATH_LDTK),
+                        "--add-field", "look:String:", "--in-place")
+        if code and "already" not in out and "duplicate" not in out.lower():
+            return code
         # Each room's doors name the other rooms and the Home gate, so the
         # worlds are not whole until all are made: until then it is enough
         # that each room was written. The last command's check is the one
