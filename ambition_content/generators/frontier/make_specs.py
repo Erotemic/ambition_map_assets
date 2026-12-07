@@ -852,14 +852,15 @@ def clinker_works():
         # frame with one moving head. The head alone is the DamageVolume;
         # it presses from above the player's head down to flush with the
         # floor. Cross while the head is up, or walk around the frame.
-        # Head centers follow the canonical 160x192 crusher assembly: rest
-        # at 80/192 and extended at 168/192 of the frame height (the sprite
-        # renderer's crusher_hazards REST/EXTENDED). On this 136-tall frame
-        # the retracted head clears the floor by 63, still above the 48-tall
-        # player.
-        prop("works_ore_press_frame", "crusher_ore_housing", 344, floor - 136, 112, 136),
-        entity("DamageVolume", 355, floor - 95, 90, 32, name="works_ore_press", damage=1.0,
-               path_points="400,561;400,624", path_speed=100.0, path_mode="PingPong",
+        # Frame and head use the sprite renderer's native crusher assembly
+        # sizes (crusher_hazards: 160x192 frame, 128x48 head) so the art and
+        # the boxes agree. Head centers sit at the canonical frame-local REST
+        # (80,80) and EXTENDED (80,168): retracted, the head clears the floor
+        # by 88 and the 48-tall player by 40; extended, its bottom is flush
+        # with the floor.
+        prop("works_ore_press_frame", "crusher_ore_housing", 320, floor - 192, 160, 192),
+        entity("DamageVolume", 336, floor - 136, 128, 48, name="works_ore_press", damage=1.0,
+               path_points="400,528;400,616", path_speed=100.0, path_mode="PingPong",
                look="crusher_ore_head"),
     ]
     ladder = "\n    intgrid: (climbable: [(kind: \"Ladder\", px: [1568, 416], size: [32, 224])]),"

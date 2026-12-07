@@ -198,13 +198,14 @@ def records_processing():
         # moving head. The head alone is the DamageVolume; it presses from
         # above the player's head down to flush with the floor in the open
         # lane before the shredder pit. Cross while the head is up. Head
-        # centers follow the canonical 160x192 crusher assembly ratios (rest
-        # 80/192, extended 168/192 of the frame height, as in the sprite
-        # renderer's crusher_hazards); the retracted head still clears the
-        # 48-tall player by 63.
-        prop("records_stamp_frame", "crusher_stamp_housing", 1046, floor - 136, 112, 136),
-        entity("DamageVolume", 1057, floor - 95, 90, 32, name="records_stamp", damage=1.0,
-               path_points="1102,881;1102,944", path_speed=100.0, path_mode="PingPong",
+        # Frame and head use the sprite renderer's native crusher assembly
+        # sizes (crusher_hazards: 160x192 frame, 128x48 head); head centers
+        # sit at the canonical frame-local REST (80,80) and EXTENDED (80,168).
+        # Retracted, the head clears the floor by 88 and the 48-tall player
+        # by 40; extended, its bottom is flush with the floor.
+        prop("records_stamp_frame", "crusher_stamp_housing", 1022, floor - 192, 160, 192),
+        entity("DamageVolume", 1038, floor - 136, 128, 48, name="records_stamp", damage=1.0,
+               path_points="1102,848;1102,936", path_speed=100.0, path_mode="PingPong",
                look="crusher_stamp_head"),
         # The service steps lead to the carrier dock.
         ledge("catwalk_service_step", 1488, floor - 64, 128),
