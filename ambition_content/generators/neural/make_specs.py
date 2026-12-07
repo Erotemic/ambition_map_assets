@@ -245,6 +245,16 @@ def weights():
         *[ledge(f"logic_gate_{n}", x0, top, x1 - x0) for n, (x0, x1, top) in enumerate(GATES)],
         sign("weights_sign_and", 1140, 980, "AND", 60),
         sign("weights_sign_or", 1300, 900, "OR", 60),
+        # Synaptic calipers at the crossing's east exit: an opposing pair of
+        # 64x160 tissue pads sliding toward each other along short paths. The
+        # jaw gap stays a real 55..83px for the 28-wide player; the tunnel
+        # bypass and the classifier's board stay clear.
+        entity("DamageVolume", 1472, floor - 160, 64, 160, name="the training calipers, west jaw",
+               damage=1.0, path_points="1504,944;1518,944", path_speed=60.0, path_mode="PingPong",
+               look="exotic_neural_tissue_right"),
+        entity("DamageVolume", 1619, floor - 160, 64, 160, name="the training calipers, east jaw",
+               damage=1.0, path_points="1651,944;1637,944", path_speed=60.0, path_mode="PingPong",
+               look="exotic_neural_tissue_left"),
         # The classifier's board.
         sign("weights_sign_herring", 1730, 556, "RED HERRING (PROBABLE) 99.7%", 360),
         sign("weights_sign_cats", 1730, 846, "PATTERN RECOGNITION: CAT, CAT, CAT, CAT?", 420),
@@ -306,6 +316,13 @@ def main(argv):
                     "Out of town: an NPC on the player's side joins the player's fights here (RoomMetadata::dangerous).",
                     str(WORLD), "--in-place")
     if code and "already" not in out:
+        return code
+    # The calipers skin their volumes with exotic_neural_tissue_*; the
+    # DamageVolume def carries no look field, so add the same optional
+    # nullable String the automaton, noodle, fantasy, frontier, business,
+    # eureka and art worlds have.
+    code, out = run("def", "update-entity", "DamageVolume", str(WORLD), "--add-field", "look:String:", "--in-place")
+    if code and "already" not in out and "duplicate" not in out.lower():
         return code
     if code := make_rooms(WORLD, paths, keep_position="--relayout" not in argv):
         return code
