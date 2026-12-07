@@ -11,7 +11,7 @@
 	"iid": "ambition-art-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 1108852,
+	"nextUid": 1108855,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -2516,6 +2516,43 @@
 					"allowedRefsEntityUid": null,
 					"allowedRefTags": [],
 					"tilesetUid": null
+				},
+				{
+					"identifier": "look",
+					"doc": null,
+					"__type": "String",
+					"uid": 1108852,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
 				}
 			]
 		},
@@ -30036,6 +30073,63 @@
 									"params": ["workshop_deeps_firing_pot_3"]
 								}] },
 								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1108848, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [116,48],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 6664,
+							"__worldY": 2992,
+							"iid": "Prop-1108853",
+							"width": 192,
+							"height": 192,
+							"defUid": 4351,
+							"px": [1864,768],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "paper_cutter", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["paper_cutter"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "exotic_art_paper_frame", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["exotic_art_paper_frame"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DamageVolume",
+							"__grid": [117,49],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF5C8A",
+							"__worldX": 6686,
+							"__worldY": 3021,
+							"iid": "DamageVolume-1108854",
+							"width": 148,
+							"height": 56,
+							"defUid": 2011,
+							"px": [1886,797],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "the workshop paper cutter", "__tile": null, "defUid": 3024, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["the workshop paper cutter"]
+								}] },
+								{ "__identifier": "damage", "__type": "Float", "__value": 1.0, "__tile": null, "defUid": 3025, "realEditorValues": [] },
+								{ "__identifier": "path_points", "__type": "String", "__value": "1960,825;1960,913", "__tile": null, "defUid": 3026, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["1960,825;1960,913"]
+								}] },
+								{ "__identifier": "path_speed", "__type": "Float", "__value": 100.0, "__tile": null, "defUid": 3027, "realEditorValues": [] },
+								{ "__identifier": "path_mode", "__type": "String", "__value": "PingPong", "__tile": null, "defUid": 3028, "realEditorValues": [] },
+								{ "__identifier": "look", "__type": "String", "__value": "exotic_art_paper_blade", "__tile": null, "defUid": 1108852, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["exotic_art_paper_blade"]
+								}] }
 							]
 						}
 					]
