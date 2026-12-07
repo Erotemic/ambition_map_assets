@@ -250,6 +250,13 @@ def tape_room():
                  speed=0.0, one_way=True, visual="none") for i, (x, y, width) in enumerate(TAPE_LANDINGS)],
         entity("MovingPlatform", 520, TAPE_DECK, 144, 16, id="tape_inspection_carriage", name="Inspection carriage",
                speed=112.0, sweep_dx=464.0, one_way=True, visual="automaton_tape_carriage"),
+        # Campaign B11: a floor-mounted circular saw in the enclosed side
+        # passage under the tape. 128x128 is the published frame; the rotor
+        # spins in idle, the AABB is the hazard. It clears the west landings
+        # (end 512), the carriage (y 320, 48 above the saw top) and the Head
+        # (736); the 48-pixel gaps beside it are the walk-around.
+        entity("DamageVolume", 560, 384, 128, 128, name="the tape room circular saw",
+               damage=1.0, look="circular_saw_automaton"),
         chest("spare tape", "currency:20", 1176, TAPE_DECK),
     ]
     return build(rid, e, "THE TAPE ROOM", "automaton_tower")
@@ -302,6 +309,13 @@ def main(argv):
                     "Out of town: an NPC on the player's side joins the player's fights here (RoomMetadata::dangerous).",
                     str(WORLD), "--in-place")
     if code and "already" not in out:
+        return code
+    # The tape room's saw skins its volume with circular_saw_automaton; the
+    # DamageVolume def carries no look field, so add the same optional
+    # nullable String the noodle, fantasy, frontier, business, eureka and art
+    # worlds have.
+    code, out = run("def", "update-entity", "DamageVolume", str(WORLD), "--add-field", "look:String:", "--in-place")
+    if code and "already" not in out and "duplicate" not in out.lower():
         return code
     if code := make_rooms(WORLD, paths, keep_position="--relayout" not in argv):
         return code
