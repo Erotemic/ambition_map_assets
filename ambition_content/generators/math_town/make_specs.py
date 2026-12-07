@@ -154,7 +154,8 @@ ROOMS_AT = {
     # three doors, the host, and the whole of A NEW CAR's charge
     # (`docs/planning/game/monty-show-exhibition.md`).
     BALLROOM: (12400, 1440, 800),
-    HALL_STAGE: (14000, 1440, 800),
+    # The practice stage has a wing past each wall (`STAGE_WING`).
+    HALL_STAGE: (14000, 1440 + 2 * 160, 800),
     # 160 wider than its art at the east end: ground past the mine's hole for
     # whoever comes in from the meadow (the hole was 48 from the edge, and
     # an arrival fell straight down it).
@@ -990,23 +991,38 @@ def new_car(n, floor):
             f'arrives_in: "Behind" ) ),')
 
 
-def stage_shell(rid, floor):
-    """The stage's backdrop, floor, ceiling and walls."""
+#: How far past each wall of the practice stage its wings reach
+#: (`math_ballroom_props.py` `WING_W`). A portal's window in a wall shows
+#: over the wing behind it; with no wing the wall is the room's edge and the
+#: camera shows a sliver of the window, or nothing past the room.
+STAGE_WING = 160
+
+
+def stage_shell(rid, floor, wing=0):
+    """The stage's backdrop, floor, ceiling and walls, `wing` in from each
+    end of the room; the floor and ceiling run on under the wings."""
     _, w, _ = ROOMS_AT[rid]
-    return [
-        prop("show_stage", "math_show_stage", 16, INSIDE_CEILING, w - 32, floor - INSIDE_CEILING),
+    stage_w = w - 2 * wing
+    e = [
+        prop("show_stage", "math_show_stage", wing + 16, INSIDE_CEILING, stage_w - 32, floor - INSIDE_CEILING),
         solid("floor", 0, floor, w, INSIDE_FLOOR),
         solid("ceiling", 0, 0, w, INSIDE_CEILING),
-        solid("west_wall", 0, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
-        solid("east_wall", w - WALL, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
+        solid("west_wall", wing, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
+        solid("east_wall", w - wing - WALL, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
     ]
+    if wing:
+        e += [
+            prop("show_wing_west", "math_show_wing_west", 0, INSIDE_CEILING, wing, floor - INSIDE_CEILING),
+            prop("show_wing_east", "math_show_wing_east", w - wing, INSIDE_CEILING, wing, floor - INSIDE_CEILING),
+        ]
+    return e
 
 
-def stage_doors(floor):
+def stage_doors(floor, wing=0):
     """Each door's panel, its header and its bulbs, in that order, so each
     draws over the one before."""
     e = []
-    for n, cx in enumerate(ALCOVES, 1):
+    for n, cx in enumerate((x + wing for x in ALCOVES), 1):
         e += [
             prop(f"show_panel_{n}", f"math_show_panel_{n}", cx - ALCOVE_HALF, ALCOVE_TOP, 2 * ALCOVE_HALF, floor - ALCOVE_TOP),
             prop(f"show_header_{n}", f"math_show_header_{n}", cx - HEADER_HALF, HEADER_TOP, 2 * HEADER_HALF, HEADER_BOTTOM - HEADER_TOP),
@@ -1065,10 +1081,11 @@ def hall_stage():
     _, w, h = ROOMS_AT[rid]
     floor = h - INSIDE_FLOOR
     cw, ch = NEW_CAR_SIZE
-    e = stage_shell(rid, floor) + stage_doors(floor) + [
-        door(HALL_STAGE_RETURN, "back to the hall", 40, floor, BOSS_HALL, HALL_STAGE_DOOR),
-        f'( type: "PlayerStart", px: [120, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
-        (f'( type: "BossSpawn", px: [{ALCOVES[1] - cw // 2}, {floor - ch}], size: [{cw}, {ch}], '
+    wing = STAGE_WING
+    e = stage_shell(rid, floor, wing) + stage_doors(floor, wing) + [
+        door(HALL_STAGE_RETURN, "back to the hall", wing + 40, floor, BOSS_HALL, HALL_STAGE_DOOR),
+        f'( type: "PlayerStart", px: [{wing + 120}, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
+        (f'( type: "BossSpawn", px: [{wing + ALCOVES[1] - cw // 2}, {floor - ch}], size: [{cw}, {ch}], '
          f'fields: ( name: "A NEW CAR!", brain: "PhaseScript:new_car", encounter_id: "{HALL_NEW_CAR}" ) ),'),
     ]
     return rid, room(rid, e, "A NEW CAR! (practice)", theme=INTERIOR, music=SHOW_MUSIC, zoom=1.6, practice=True)
