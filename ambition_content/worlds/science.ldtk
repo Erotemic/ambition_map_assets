@@ -11,7 +11,7 @@
 	"iid": "ambition-gnu-ton-handle-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 412211,
+	"nextUid": 412243,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -2516,6 +2516,43 @@
 					"allowedRefsEntityUid": null,
 					"allowedRefTags": [],
 					"tilesetUid": null
+				},
+				{
+					"identifier": "look",
+					"doc": null,
+					"__type": "String",
+					"uid": 412211,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
 				}
 			]
 		},
@@ -25302,6 +25339,32 @@
 								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DamageVolume",
+							"__grid": [87,57],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF5C8A",
+							"__worldX": 3416,
+							"__worldY": 8624,
+							"iid": "DamageVolume-412236",
+							"width": 160,
+							"height": 16,
+							"defUid": 2011,
+							"px": [1400,912],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "plant_hot_grate", "__tile": null, "defUid": 3024, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["plant_hot_grate"]
+								}] },
+								{ "__identifier": "damage", "__type": "Float", "__value": 1.0, "__tile": null, "defUid": 3025, "realEditorValues": [] },
+								{ "__identifier": "look", "__type": "String", "__value": "surface_grate_active", "__tile": null, "defUid": 412211, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["surface_grate_active"]
 								}] }
 							]
 						},

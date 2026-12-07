@@ -627,6 +627,11 @@ def plant():
         range_enemy(20, "npc_dividing_mite", 1100, g, 32, 24, "dividing_mite"),
         range_enemy(21, "steam_automaton", 1640, g, 48, 80),
         range_enemy(22, "npc_dividing_mite", 600, 400, 32, 24, "dividing_mite"),
+        # A low hot grate in the floor between the catwalk landings: steam
+        # escapes through it and burns. Jump it or time the gap; it is not on
+        # the bricked-door route to LAB 0.
+        entity("DamageVolume", 1400, g - 16, 160, 16, name="plant_hot_grate", damage=1.0,
+               look="surface_grate_active"),
     ]
     return build(rid, e, "THE STEAM PLANT", extra=ladders)
 
@@ -737,6 +742,12 @@ def main(argv):
         print(path)
     if "--apply" not in argv:
         return 0
+    # The plant's hot grate skins its volume with surface_grate_active; the
+    # DamageVolume def carries no look field, so add the same optional
+    # nullable String the noodle, fantasy, frontier and business worlds have.
+    code, out = run("def", "update-entity", "DamageVolume", str(WORLD_LDTK), "--add-field", "look:String:", "--in-place")
+    if code and "already" not in out and "duplicate" not in out.lower():
+        return code
     if code := make_rooms(WORLD_LDTK, made, overwrite_hand_edits="--overwrite-hand-edits" in argv):
         return code
     # An LDtk-owned court is not made again, so it keeps its ring: a second
