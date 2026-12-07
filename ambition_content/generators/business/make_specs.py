@@ -50,7 +50,7 @@ sys.path.insert(0, str(TOOL_SPECS))
 sys.path.insert(0, str(TOOL_SPECS / "gate_network"))
 sys.path.insert(0, str(HERE))
 
-from district_kit import WALL, WORLDS, door, edge, ensure_world, entity, ledge, make_rooms, resident, room, run, sign, solid, start  # noqa: E402
+from district_kit import WALL, WORLDS, door, edge, ensure_world, entity, ledge, make_rooms, prop, resident, room, run, sign, solid, start  # noqa: E402
 
 import gates  # noqa: E402
 from blurbs import BLURB  # noqa: E402
@@ -194,6 +194,14 @@ def records_processing():
                name="business_records_hedge_fund_0", brain="combatant",
                character_id="hedge_fund", respawn="OnRoomReenter"),
         sign("records_sign_shredder", 1360, 760, "SHREDDING. NO RETURNS.", 280),
+        # The processing line's active stamp: a crusher stamp frame with one
+        # moving head. The head alone is the DamageVolume; it presses from
+        # above the player's head down to flush with the floor in the open
+        # lane before the shredder pit. Cross while the head is up.
+        prop("records_stamp_frame", "crusher_stamp_housing", 1046, floor - 136, 112, 136),
+        entity("DamageVolume", 1057, floor - 112, 90, 32, name="records_stamp", damage=1.0,
+               path_points="1102,864;1102,944", path_speed=100.0, path_mode="PingPong",
+               look="crusher_stamp_head"),
         # The service steps lead to the carrier dock.
         ledge("catwalk_service_step", 1488, floor - 64, 128),
         ledge("catwalk_low", 1600, floor - 128, 360),
@@ -260,6 +268,12 @@ def main(argv):
     if "--apply" not in argv:
         return 0
     if code := ensure_world(WORLD, UID_OFFSET):
+        return code
+    # The records stamp skins its head with crusher_stamp_head; the
+    # DamageVolume def carries no look field, so add the same optional
+    # nullable String the noodle, fantasy and frontier worlds have.
+    code, out = run("def", "update-entity", "DamageVolume", str(WORLD), "--add-field", "look:String:", "--in-place")
+    if code and "already" not in out and "duplicate" not in out.lower():
         return code
     if code := make_rooms(WORLD, paths, keep_position="--relayout" not in argv):
         return code

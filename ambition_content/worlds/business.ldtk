@@ -11,7 +11,7 @@
 	"iid": "ambition-business-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 1608803,
+	"nextUid": 1608878,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -2516,6 +2516,43 @@
 					"allowedRefsEntityUid": null,
 					"allowedRefTags": [],
 					"tilesetUid": null
+				},
+				{
+					"identifier": "look",
+					"doc": null,
+					"__type": "String",
+					"uid": 1608803,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
 				}
 			]
 		},
@@ -8922,12 +8959,12 @@
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": 2080,
-							"__worldY": 150,
-							"iid": "Prop-1608494",
+							"__worldY": 149,
+							"iid": "Prop-1608808",
 							"width": 448,
-							"height": 490,
+							"height": 491,
 							"defUid": 4351,
-							"px": [2080,150],
+							"px": [2080,149],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "business_college_front", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -8941,18 +8978,18 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [80,20],
+							"__grid": [80,19],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": 1280,
-							"__worldY": 335,
-							"iid": "Prop-1608495",
+							"__worldY": 317,
+							"iid": "Prop-1608809",
 							"width": 320,
-							"height": 305,
+							"height": 323,
 							"defUid": 4351,
-							"px": [1280,335],
+							"px": [1280,317],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "business_founder_statue", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -11392,6 +11429,63 @@
 									"params": ["SHREDDING. NO RETURNS."]
 								}] },
 								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [65,51],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3606,
+							"__worldY": 504,
+							"iid": "Prop-1608863",
+							"width": 112,
+							"height": 136,
+							"defUid": 4351,
+							"px": [1046,824],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "records_stamp_frame", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["records_stamp_frame"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "crusher_stamp_housing", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["crusher_stamp_housing"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DamageVolume",
+							"__grid": [66,53],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF5C8A",
+							"__worldX": 3617,
+							"__worldY": 528,
+							"iid": "DamageVolume-1608864",
+							"width": 90,
+							"height": 32,
+							"defUid": 2011,
+							"px": [1057,848],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "records_stamp", "__tile": null, "defUid": 3024, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["records_stamp"]
+								}] },
+								{ "__identifier": "damage", "__type": "Float", "__value": 1.0, "__tile": null, "defUid": 3025, "realEditorValues": [] },
+								{ "__identifier": "path_points", "__type": "String", "__value": "1102,864;1102,944", "__tile": null, "defUid": 3026, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["1102,864;1102,944"]
+								}] },
+								{ "__identifier": "path_speed", "__type": "Float", "__value": 100.0, "__tile": null, "defUid": 3027, "realEditorValues": [] },
+								{ "__identifier": "path_mode", "__type": "String", "__value": "PingPong", "__tile": null, "defUid": 3028, "realEditorValues": [] },
+								{ "__identifier": "look", "__type": "String", "__value": "crusher_stamp_head", "__tile": null, "defUid": 1608803, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["crusher_stamp_head"]
+								}] }
 							]
 						},
 						{
