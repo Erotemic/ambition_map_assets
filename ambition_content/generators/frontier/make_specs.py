@@ -59,7 +59,7 @@ sys.path.insert(0, str(TOOL_SPECS))
 sys.path.insert(0, str(TOOL_SPECS / "gate_network"))
 sys.path.insert(0, str(HERE))
 
-from district_kit import SANDBOX_LDTK, WALL, WORLDS, add_entities, door, edge, ensure_world, entity, ledge, make_rooms, resident, room, run, sign, solid, start  # noqa: E402
+from district_kit import SANDBOX_LDTK, WALL, WORLDS, add_entities, door, edge, ensure_world, entity, ledge, make_rooms, prop, resident, room, run, sign, solid, start  # noqa: E402
 
 import gates  # noqa: E402
 from blurbs import BLURB  # noqa: E402
@@ -848,6 +848,14 @@ def clinker_works():
         resident("npc_frontier_crane_driver", "frontier_crane_driver", 1700, floor),
         sign("works_sign_name", 400, floor - 320, "CLINKER FLATS SMELTER WORKS", 360),
         sign("works_sign_slag", 1100, floor - 300, "HOT SLAG. KEEP OFF THE POTS.", 320),
+        # The works' own machine stands on the furnace-side floor: a guide
+        # frame with one moving head. The head alone is the DamageVolume;
+        # it presses from above the player's head down to flush with the
+        # floor. Cross while the head is up, or walk around the frame.
+        prop("works_ore_press_frame", "crusher_ore_housing", 344, floor - 136, 112, 136),
+        entity("DamageVolume", 355, floor - 112, 90, 32, name="works_ore_press", damage=1.0,
+               path_points="400,544;400,624", path_speed=100.0, path_mode="PingPong",
+               look="crusher_ore_head"),
     ]
     ladder = "\n    intgrid: (climbable: [(kind: \"Ladder\", px: [1568, 416], size: [32, 224])]),"
     return build(rid, e, "THE SMELTER WORKS", FLATS_MUSIC, dangerous=True, biome="frontier_works", extra=ladder)
@@ -970,6 +978,12 @@ def main(argv):
     # Nor has its SurfaceChain the `fill` field the slopes use (Hobford's
     # rooms added it to fantasy.ldtk the same way).
     code, out = run("def", "update-entity", "SurfaceChain", str(WORLD), "--add-field", "fill:Bool:false", "--in-place")
+    if code and "already" not in out and "duplicate" not in out.lower():
+        return code
+    # The works' ore press skins its head with crusher_ore_head; the
+    # DamageVolume def carries no look field, so add the same optional
+    # nullable String the noodle and fantasy worlds have.
+    code, out = run("def", "update-entity", "DamageVolume", str(WORLD), "--add-field", "look:String:", "--in-place")
     if code and "already" not in out and "duplicate" not in out.lower():
         return code
     if code := make_rooms(WORLD, paths, keep_position="--relayout" not in argv):

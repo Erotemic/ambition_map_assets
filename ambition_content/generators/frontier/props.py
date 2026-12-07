@@ -99,7 +99,9 @@ SCENERY = {
     ],
     "frontier_clinker_yard": [
         ("frontier_yard_tracks", 0, 1240, 1.0),
-        ("frontier_tipple_shed", 2120, 334, 1.0),
+        # 2117 keeps the re-published shed's 275-wide body inside the room:
+        # its right edge lands on the boundary, as the old art's did.
+        ("frontier_tipple_shed", 2117, 334, 1.0),
     ],
     "frontier_clinker_works": [
         ("frontier_furnace_house", 90, 0),

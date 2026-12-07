@@ -11,7 +11,7 @@
 	"iid": "ambition-frontier-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 1510002,
+	"nextUid": 1510250,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -2516,6 +2516,43 @@
 					"allowedRefsEntityUid": null,
 					"allowedRefTags": [],
 					"tilesetUid": null
+				},
+				{
+					"identifier": "look",
+					"doc": null,
+					"__type": "String",
+					"uid": 1510002,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
 				}
 			]
 		},
@@ -9046,18 +9083,18 @@
 					"entityInstances": [
 						{
 							"__identifier": "Prop",
-							"__grid": [80,18],
+							"__grid": [80,17],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 1294,
-							"__worldY": 292,
-							"iid": "Prop-1508628",
-							"width": 686,
-							"height": 348,
+							"__worldX": 1282,
+							"__worldY": 286,
+							"iid": "Prop-1510006",
+							"width": 698,
+							"height": 354,
 							"defUid": 4351,
-							"px": [1294,292],
+							"px": [1282,286],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "frontier_pad_freighter", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -9071,18 +9108,18 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [40,31],
+							"__grid": [40,30],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": 640,
-							"__worldY": 496,
-							"iid": "Prop-1508629",
+							"__worldY": 481,
+							"iid": "Prop-1510007",
 							"width": 208,
-							"height": 144,
+							"height": 159,
 							"defUid": 4351,
-							"px": [640,496],
+							"px": [640,481],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "frontier_pad_booth", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -9126,13 +9163,13 @@
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 552,
-							"__worldY": 584,
-							"iid": "Prop-1509762",
-							"width": 80,
-							"height": 56,
+							"__worldX": 548,
+							"__worldY": 580,
+							"iid": "Prop-1510009",
+							"width": 88,
+							"height": 60,
 							"defUid": 4351,
-							"px": [552,584],
+							"px": [548,580],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "frontier_pad_weighing_scale", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -12459,6 +12496,31 @@
 						},
 						{
 							"__identifier": "Prop",
+							"__grid": [68,24],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3500,
+							"__worldY": -416,
+							"iid": "Prop-1509864",
+							"width": 90,
+							"height": 80,
+							"defUid": 4351,
+							"px": [1100,384],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "frontier_upright_piano", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_upright_piano"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_upright_piano", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_upright_piano"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
 							"__grid": [9,21],
 							"__pivot": [0,0],
 							"__tags": [],
@@ -12734,31 +12796,6 @@
 									"params": ["THE WET WHISTLE"]
 								}] },
 								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "Prop",
-							"__grid": [68,24],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#9966CC",
-							"__worldX": 3500,
-							"__worldY": -416,
-							"iid": "Prop-1509864",
-							"width": 90,
-							"height": 80,
-							"defUid": 4351,
-							"px": [1100,384],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "frontier_upright_piano", "__tile": null, "defUid": 4349, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["frontier_upright_piano"]
-								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "frontier_upright_piano", "__tile": null, "defUid": 4350, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["frontier_upright_piano"]
-								}] }
 							]
 						}
 					]
@@ -13419,6 +13456,36 @@
 							]
 						},
 						{
+							"__identifier": "NpcSpawn",
+							"__grid": [45,18],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 4725,
+							"__worldY": -502,
+							"iid": "NpcSpawn-1509862",
+							"width": 120,
+							"height": 86,
+							"defUid": 2006,
+							"px": [725,298],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "mechanical_bull", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["mechanical_bull"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "frontier_mechanical_bull", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_mechanical_bull"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stand_still"]
+								}] }
+							]
+						},
+						{
 							"__identifier": "DebugLabel",
 							"__grid": [1,7],
 							"__pivot": [0,0],
@@ -13528,36 +13595,6 @@
 									"params": ["BELL'S LIVERY"]
 								}] },
 								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "NpcSpawn",
-							"__grid": [45,18],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FF9EEA",
-							"__worldX": 4725,
-							"__worldY": -502,
-							"iid": "NpcSpawn-1509862",
-							"width": 120,
-							"height": 86,
-							"defUid": 2006,
-							"px": [725,298],
-							"fieldInstances": [
-								{ "__identifier": "character_id", "__type": "String", "__value": "mechanical_bull", "__tile": null, "defUid": 3012, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["mechanical_bull"]
-								}] },
-								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
-								{ "__identifier": "dialogue_id", "__type": "String", "__value": "frontier_mechanical_bull", "__tile": null, "defUid": 3014, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["frontier_mechanical_bull"]
-								}] },
-								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["stand_still"]
-								}] }
 							]
 						}
 					]
@@ -16221,13 +16258,13 @@
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 7896,
-							"__worldY": 104,
-							"iid": "Prop-1508736",
-							"width": 1007,
-							"height": 280,
+							"__worldX": 7892,
+							"__worldY": 106,
+							"iid": "Prop-1510034",
+							"width": 1016,
+							"height": 278,
 							"defUid": 4351,
-							"px": [296,296],
+							"px": [292,298],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "frontier_corral_fence", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -16241,18 +16278,18 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [1,20],
+							"__grid": [1,18],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": 7622,
-							"__worldY": 132,
-							"iid": "Prop-1508737",
-							"width": 330,
-							"height": 252,
+							"__worldY": 110,
+							"iid": "Prop-1510035",
+							"width": 335,
+							"height": 274,
 							"defUid": 4351,
-							"px": [22,324],
+							"px": [22,302],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "frontier_corral_west", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -16266,18 +16303,18 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [78,20],
+							"__grid": [77,18],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 8848,
-							"__worldY": 132,
-							"iid": "Prop-1508738",
-							"width": 330,
-							"height": 252,
+							"__worldX": 8843,
+							"__worldY": 110,
+							"iid": "Prop-1510036",
+							"width": 335,
+							"height": 274,
 							"defUid": 4351,
-							"px": [1248,324],
+							"px": [1243,302],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "frontier_corral_east", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -17258,13 +17295,13 @@
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 10156,
+							"__worldX": 10154,
 							"__worldY": 5,
-							"iid": "Prop-1509819",
-							"width": 588,
+							"iid": "Prop-1510054",
+							"width": 590,
 							"height": 188,
 							"defUid": 4351,
-							"px": [956,197],
+							"px": [954,197],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "frontier_lookout_summit", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -18195,13 +18232,13 @@
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 296,
-							"__worldY": 1896,
-							"iid": "Prop-1508770",
-							"width": 1007,
-							"height": 280,
+							"__worldX": 292,
+							"__worldY": 1898,
+							"iid": "Prop-1510071",
+							"width": 1016,
+							"height": 278,
 							"defUid": 4351,
-							"px": [296,296],
+							"px": [292,298],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "frontier_corral_fence", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -18215,18 +18252,18 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [1,20],
+							"__grid": [1,18],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": 22,
-							"__worldY": 1924,
-							"iid": "Prop-1508771",
-							"width": 330,
-							"height": 252,
+							"__worldY": 1902,
+							"iid": "Prop-1510072",
+							"width": 335,
+							"height": 274,
 							"defUid": 4351,
-							"px": [22,324],
+							"px": [22,302],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "frontier_corral_west", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -18240,18 +18277,18 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [78,20],
+							"__grid": [77,18],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 1248,
-							"__worldY": 1924,
-							"iid": "Prop-1508772",
-							"width": 330,
-							"height": 252,
+							"__worldX": 1243,
+							"__worldY": 1902,
+							"iid": "Prop-1510073",
+							"width": 335,
+							"height": 274,
 							"defUid": 4351,
-							"px": [1248,324],
+							"px": [1243,302],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "frontier_corral_east", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -19089,12 +19126,12 @@
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": -18256,
-							"__worldY": -1157,
-							"iid": "Prop-1509596",
+							"__worldY": -1160,
+							"iid": "Prop-1510086",
 							"width": 1041,
-							"height": 261,
+							"height": 264,
 							"defUid": 4351,
-							"px": [544,379],
+							"px": [544,376],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "frontier_siding_station_house", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -20455,18 +20492,18 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [5,12],
+							"__grid": [5,11],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": -17120,
-							"__worldY": -1342,
-							"iid": "Prop-1509611",
+							"__worldY": -1357,
+							"iid": "Prop-1510113",
 							"width": 600,
-							"height": 446,
+							"height": 461,
 							"defUid": 4351,
-							"px": [80,194],
+							"px": [80,179],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "frontier_lie_down_inn_front", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -20480,18 +20517,18 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [42,15],
+							"__grid": [42,14],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": -16520,
-							"__worldY": -1282,
-							"iid": "Prop-1509155",
+							"__worldY": -1302,
+							"iid": "Prop-1510114",
 							"width": 488,
-							"height": 386,
+							"height": 406,
 							"defUid": 4351,
-							"px": [680,254],
+							"px": [680,234],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "frontier_mercantile_front", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -25091,13 +25128,13 @@
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": -12330,
-							"__worldY": -1160,
-							"iid": "Prop-1509387",
-							"width": 340,
-							"height": 264,
+							"__worldX": -12336,
+							"__worldY": -1166,
+							"iid": "Prop-1510141",
+							"width": 352,
+							"height": 270,
 							"defUid": 4351,
-							"px": [70,376],
+							"px": [64,370],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "frontier_sprocket_arch", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -25142,12 +25179,12 @@
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": -11238,
-							"__worldY": -1052,
-							"iid": "Prop-1509215",
-							"width": 422,
-							"height": 156,
+							"__worldY": -1048,
+							"iid": "Prop-1510143",
+							"width": 424,
+							"height": 152,
 							"defUid": 4351,
-							"px": [1162,484],
+							"px": [1162,488],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "frontier_parts_yard", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -25161,18 +25198,18 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [103,20],
+							"__grid": [102,20],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": -10750,
+							"__worldX": -10755,
 							"__worldY": -1216,
-							"iid": "Prop-1509216",
-							"width": 334,
+							"iid": "Prop-1510144",
+							"width": 344,
 							"height": 320,
 							"defUid": 4351,
-							"px": [1650,320],
+							"px": [1645,320],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "frontier_rolling_gate", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -25324,6 +25361,36 @@
 							]
 						},
 						{
+							"__identifier": "NpcSpawn",
+							"__grid": [101,31],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": -10780,
+							"__worldY": -1028,
+							"iid": "NpcSpawn-1509863",
+							"width": 220,
+							"height": 132,
+							"defUid": 2006,
+							"px": [1620,508],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "train_robber", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["train_robber"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "frontier_train_robber", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_train_robber"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stand_still"]
+								}] }
+							]
+						},
+						{
 							"__identifier": "DebugLabel",
 							"__grid": [100,25],
 							"__pivot": [0,0],
@@ -25433,36 +25500,6 @@
 									"params": ["SPROCKET ROW"]
 								}] },
 								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "NpcSpawn",
-							"__grid": [101,31],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FF9EEA",
-							"__worldX": -10780,
-							"__worldY": -1028,
-							"iid": "NpcSpawn-1509863",
-							"width": 220,
-							"height": 132,
-							"defUid": 2006,
-							"px": [1620,508],
-							"fieldInstances": [
-								{ "__identifier": "character_id", "__type": "String", "__value": "train_robber", "__tile": null, "defUid": 3012, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["train_robber"]
-								}] },
-								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
-								{ "__identifier": "dialogue_id", "__type": "String", "__value": "frontier_train_robber", "__tile": null, "defUid": 3014, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["frontier_train_robber"]
-								}] },
-								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["stand_still"]
-								}] }
 							]
 						}
 					]
@@ -31072,12 +31109,12 @@
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": -7200,
-							"__worldY": 510,
-							"iid": "Prop-1509464",
+							"__worldY": 497,
+							"iid": "Prop-1510163",
 							"width": 2400,
-							"height": 130,
+							"height": 145,
 							"defUid": 4351,
-							"px": [0,1278],
+							"px": [0,1265],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "frontier_yard_tracks", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -31091,18 +31128,18 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [133,21],
+							"__grid": [132,21],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": -5070,
+							"__worldX": -5075,
 							"__worldY": -428,
-							"iid": "Prop-1509837",
-							"width": 270,
+							"iid": "Prop-1510232",
+							"width": 275,
 							"height": 1068,
 							"defUid": 4351,
-							"px": [2130,340],
+							"px": [2125,340],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "frontier_tipple_shed", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -33155,18 +33192,18 @@
 					"entityInstances": [
 						{
 							"__identifier": "Prop",
-							"__grid": [6,1],
+							"__grid": [6,0],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": -4700,
-							"__worldY": -746,
-							"iid": "Prop-1509680",
-							"width": 688,
-							"height": 618,
+							"__worldY": -756,
+							"iid": "Prop-1510185",
+							"width": 706,
+							"height": 628,
 							"defUid": 4351,
-							"px": [100,22],
+							"px": [100,12],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "frontier_furnace_house", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -33180,18 +33217,18 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [38,18],
+							"__grid": [37,18],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": -4192,
-							"__worldY": -468,
-							"iid": "Prop-1509681",
-							"width": 1112,
-							"height": 340,
+							"__worldX": -4196,
+							"__worldY": -472,
+							"iid": "Prop-1510186",
+							"width": 1116,
+							"height": 344,
 							"defUid": 4351,
-							"px": [608,300],
+							"px": [604,296],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "frontier_works_crane", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -33428,6 +33465,63 @@
 									"params": ["HOT SLAG. KEEP OFF THE POTS."]
 								}] },
 								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [21,31],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": -4456,
+							"__worldY": -264,
+							"iid": "Prop-1510195",
+							"width": 112,
+							"height": 136,
+							"defUid": 4351,
+							"px": [344,504],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "works_ore_press_frame", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["works_ore_press_frame"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "crusher_ore_housing", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["crusher_ore_housing"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DamageVolume",
+							"__grid": [22,33],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF5C8A",
+							"__worldX": -4445,
+							"__worldY": -240,
+							"iid": "DamageVolume-1510196",
+							"width": 90,
+							"height": 32,
+							"defUid": 2011,
+							"px": [355,528],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "works_ore_press", "__tile": null, "defUid": 3024, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["works_ore_press"]
+								}] },
+								{ "__identifier": "damage", "__type": "Float", "__value": 1.0, "__tile": null, "defUid": 3025, "realEditorValues": [] },
+								{ "__identifier": "path_points", "__type": "String", "__value": "400,544;400,624", "__tile": null, "defUid": 3026, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["400,544;400,624"]
+								}] },
+								{ "__identifier": "path_speed", "__type": "Float", "__value": 100.0, "__tile": null, "defUid": 3027, "realEditorValues": [] },
+								{ "__identifier": "path_mode", "__type": "String", "__value": "PingPong", "__tile": null, "defUid": 3028, "realEditorValues": [] },
+								{ "__identifier": "look", "__type": "String", "__value": "crusher_ore_head", "__tile": null, "defUid": 1510002, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["crusher_ore_head"]
+								}] }
 							]
 						},
 						{
@@ -36251,13 +36345,13 @@
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": -2115,
-							"__worldY": -150,
-							"iid": "Prop-1509858",
-							"width": 230,
-							"height": 159,
+							"__worldX": -2118,
+							"__worldY": -153,
+							"iid": "Prop-1510208",
+							"width": 236,
+							"height": 162,
 							"defUid": 4351,
-							"px": [285,618],
+							"px": [282,615],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "frontier_railhead_notice", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -36271,18 +36365,18 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [88,62],
+							"__grid": [87,62],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": -992,
-							"__worldY": 232,
-							"iid": "Prop-1509859",
+							"__worldX": -994,
+							"__worldY": 235,
+							"iid": "Prop-1510209",
 							"width": 52,
-							"height": 120,
+							"height": 117,
 							"defUid": 4351,
-							"px": [1408,1000],
+							"px": [1406,1003],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "frontier_railhead_signal", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -36296,18 +36390,18 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [128,65],
+							"__grid": [128,64],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": -344,
-							"__worldY": 272,
-							"iid": "Prop-1509860",
-							"width": 290,
-							"height": 368,
+							"__worldX": -348,
+							"__worldY": 269,
+							"iid": "Prop-1510210",
+							"width": 296,
+							"height": 371,
 							"defUid": 4351,
-							"px": [2056,1040],
+							"px": [2052,1037],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "frontier_railhead_water_tower", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -36327,12 +36421,12 @@
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": -1200,
-							"__worldY": 420,
-							"iid": "Prop-1509861",
+							"__worldY": 423,
+							"iid": "Prop-1510211",
 							"width": 1200,
-							"height": 220,
+							"height": 219,
 							"defUid": 4351,
-							"px": [1200,1188],
+							"px": [1200,1191],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "frontier_railhead_street_rails", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
