@@ -1226,12 +1226,13 @@ def mobius_mine():
         label("mine_sign_twist", MINE_TWIST_X - 100, g - 120, "THE HALF TWIST", 220),
         mine_enemy(1, "npc_dividing_mite", 820, g, 40, 52, "dividing_mite"),
         mine_enemy(2, "npc_dividing_mite", 1180, g, 40, 52, "dividing_mite"),
-        # Campaign B18: a floor-mounted circular saw in the open mining passage
-        # between the two mites. 128x128 is the published frame; the rotor spins
-        # in idle, the AABB is the hazard. It clears the twist switch (1480),
-        # the spawn (220), Kleinbottle (364) and both mites (820, 1180); the
-        # gaps beside it are the walk-around.
-        f'( type: "DamageVolume", px: [980, {g - 128}], size: [128, 128], '
+        # Campaign B18, resized after review: a floor-mounted circular saw in
+        # the open mining passage between the two mites. 64x64 is a single-jump
+        # obstacle, so the half-twist gravity switch (1480) stays reachable with
+        # the existing movement. The published 128x128 frame scales to the AABB;
+        # the rotor spins in idle, the AABB is the hazard. It clears the spawn
+        # (220), Kleinbottle (364) and both mites (820, 1180).
+        f'( type: "DamageVolume", px: [1012, {g - 64}], size: [64, 64], '
         f'fields: ( name: "the mine circular saw", damage: 1.0, look: "circular_saw_math" ) ),',
     ]
     return rid, room(rid, e, "The Mobius Mine.")
