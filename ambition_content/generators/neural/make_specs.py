@@ -245,16 +245,17 @@ def weights():
         *[ledge(f"logic_gate_{n}", x0, top, x1 - x0) for n, (x0, x1, top) in enumerate(GATES)],
         sign("weights_sign_and", 1140, 980, "AND", 60),
         sign("weights_sign_or", 1300, 900, "OR", 60),
-        # Synaptic calipers at the crossing's east exit: an opposing pair of
-        # 64x160 tissue pads sliding toward each other along short paths. The
-        # jaw gap stays a real 55..83px for the 28-wide player; the tunnel
-        # bypass and the classifier's board stay clear.
-        entity("DamageVolume", 1472, floor - 160, 64, 160, name="the training calipers, west jaw",
-               damage=1.0, path_points="1504,944;1518,944", path_speed=60.0, path_mode="PingPong",
-               look="exotic_neural_tissue_right"),
-        entity("DamageVolume", 1619, floor - 160, 64, 160, name="the training calipers, east jaw",
-               damage=1.0, path_points="1651,944;1637,944", path_speed=60.0, path_mode="PingPong",
-               look="exotic_neural_tissue_left"),
+        # A synaptic press at the crossing's east exit. The tissue bank's native
+        # motion is a downward crusher, so one 160x64 down-facing pad descends to
+        # the floor (the anvil) on a PingPong path; the player times the eastward
+        # run under it. An upper/lower jaw pair cannot fit here: the crossing lands
+        # on the open floor_east, and a floor-level lower jaw would block the only
+        # floor connection (the ladder shafts are the keep-clear tunnel bypass and
+        # are too narrow for opposing jaws). The circuit walk above still bypasses
+        # the press, and the classifier's board stays clear.
+        entity("DamageVolume", 1560, 800, 160, 64, name="the training press",
+               damage=1.0, path_points="1640,832;1640,992", path_speed=60.0, path_mode="PingPong",
+               look="exotic_neural_tissue_down"),
         # The classifier's board.
         sign("weights_sign_herring", 1730, 556, "RED HERRING (PROBABLE) 99.7%", 360),
         sign("weights_sign_cats", 1730, 846, "PATTERN RECOGNITION: CAT, CAT, CAT, CAT?", 420),
@@ -317,8 +318,8 @@ def main(argv):
                     str(WORLD), "--in-place")
     if code and "already" not in out:
         return code
-    # The calipers skin their volumes with exotic_neural_tissue_*; the
-    # DamageVolume def carries no look field, so add the same optional
+    # The synaptic press skins its volume with exotic_neural_tissue_down;
+    # the DamageVolume def carries no look field, so add the same optional
     # nullable String the automaton, noodle, fantasy, frontier, business,
     # eureka and art worlds have.
     code, out = run("def", "update-entity", "DamageVolume", str(WORLD), "--add-field", "look:String:", "--in-place")
