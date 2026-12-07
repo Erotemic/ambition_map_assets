@@ -1659,6 +1659,16 @@ def watch_crypt():
         entity("ChestSpawn", 822, g - 218, 76, 58, name="the watch's lamp fund", reward="currency:10"),
         breakable_prop("watch_corbels_cairn", "barrow_skull_cairn", 980, g - 104, 55, 46,
                        respawn="Persistent", reward="Health", reward_amount=1),
+        # An iron stake trap guards the service passage east of the crawler.
+        # The cassette sits level with the floor and the head retracts fully
+        # into the 144-pixel floor slab, so the hidden box stays behind solid.
+        # Extended, the tip rises 56 pixels and the one-way corbels above let
+        # the jump pass through. Cross when the head is down. Head first,
+        # cassette second, so the housing covers the retracted head.
+        entity("DamageVolume", 938, g, 24, 56, name="watch_stake_trap", damage=1.0,
+               path_points="950,460;950,404", path_speed=100.0, path_mode="PingPong",
+               look="puncture_iron_head"),
+        entity("Prop", 930, g, 40, 64, name="watch_stake_trap_cassette", kind="puncture_iron_housing"),
         enemy("watch_dryer", "barrow_hair_dryer", 490, g, 48, 62),
         enemy("watch_crawler", "barrow_crawler", 832, g, 58, 30),
         enemy("watch_ceramic_lamp", "barrow_ceramic_lamp", 1065, g, 28, 48),
