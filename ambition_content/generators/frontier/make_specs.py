@@ -388,6 +388,13 @@ def refinery():
         solid("corral_shelf", 2160, shelf, w - 2160, h - shelf),
         # The walkway crosses from the tanks to the upper road.
         ledge("pipe_rack_walk", 880, t1 - 128, 720),
+        # A hot grate in the tank terrace road: steam escapes through it and
+        # burns. It sits 40 pixels past the road foot and 40 pixels west of
+        # the chickens, so the landing and the NPC path stay clear. Jump the
+        # span; the pipe rack walk above is a one-way platform and does not
+        # block the jump.
+        entity("DamageVolume", 840, t1 - 16, 160, 16, name="refinery_hot_grate", damage=1.0,
+               look="surface_grate_active"),
         # The cracking tower's platforms over the upper terrace.
         ledge("tower_platform_low", 1696, t2 - 128, 208),
         ledge("tower_platform_high", 1824, t2 - 256, 176),
