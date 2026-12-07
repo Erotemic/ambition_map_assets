@@ -852,9 +852,14 @@ def clinker_works():
         # frame with one moving head. The head alone is the DamageVolume;
         # it presses from above the player's head down to flush with the
         # floor. Cross while the head is up, or walk around the frame.
+        # Head centers follow the canonical 160x192 crusher assembly: rest
+        # at 80/192 and extended at 168/192 of the frame height (the sprite
+        # renderer's crusher_hazards REST/EXTENDED). On this 136-tall frame
+        # the retracted head clears the floor by 63, still above the 48-tall
+        # player.
         prop("works_ore_press_frame", "crusher_ore_housing", 344, floor - 136, 112, 136),
-        entity("DamageVolume", 355, floor - 112, 90, 32, name="works_ore_press", damage=1.0,
-               path_points="400,544;400,624", path_speed=100.0, path_mode="PingPong",
+        entity("DamageVolume", 355, floor - 95, 90, 32, name="works_ore_press", damage=1.0,
+               path_points="400,561;400,624", path_speed=100.0, path_mode="PingPong",
                look="crusher_ore_head"),
     ]
     ladder = "\n    intgrid: (climbable: [(kind: \"Ladder\", px: [1568, 416], size: [32, 224])]),"
@@ -958,13 +963,22 @@ entities:
 
 
 def main(argv):
+    # --rooms=rid[,rid...] regenerates only those rooms, so a one-room change
+    # does not rewrite the whole district's specs.
+    requested = {rid for arg in argv if arg.startswith("--rooms=") for rid in arg.split("=", 1)[1].split(",")}
     paths = []
+    made = set()
     for make in ROOMS:
         rid, text = make()
+        made.add(rid)
+        if requested and rid not in requested:
+            continue
         path = SPEC_OUT / f"{rid}.ron"
         path.write_text(text)
         print(path)
         paths.append(path)
+    if unknown := requested - made:
+        raise SystemExit(f"Unknown room: {sorted(unknown)}")
     if "--apply" not in argv:
         return 0
     if code := ensure_world(WORLD, UID_OFFSET):

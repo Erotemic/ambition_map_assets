@@ -197,10 +197,14 @@ def records_processing():
         # The processing line's active stamp: a crusher stamp frame with one
         # moving head. The head alone is the DamageVolume; it presses from
         # above the player's head down to flush with the floor in the open
-        # lane before the shredder pit. Cross while the head is up.
+        # lane before the shredder pit. Cross while the head is up. Head
+        # centers follow the canonical 160x192 crusher assembly ratios (rest
+        # 80/192, extended 168/192 of the frame height, as in the sprite
+        # renderer's crusher_hazards); the retracted head still clears the
+        # 48-tall player by 63.
         prop("records_stamp_frame", "crusher_stamp_housing", 1046, floor - 136, 112, 136),
-        entity("DamageVolume", 1057, floor - 112, 90, 32, name="records_stamp", damage=1.0,
-               path_points="1102,864;1102,944", path_speed=100.0, path_mode="PingPong",
+        entity("DamageVolume", 1057, floor - 95, 90, 32, name="records_stamp", damage=1.0,
+               path_points="1102,881;1102,944", path_speed=100.0, path_mode="PingPong",
                look="crusher_stamp_head"),
         # The service steps lead to the carrier dock.
         ledge("catwalk_service_step", 1488, floor - 64, 128),
@@ -258,13 +262,22 @@ ROOMS = (founders_plaza, records_processing, college_lecture_hall)
 
 
 def main(argv):
+    # --rooms=rid[,rid...] regenerates only those rooms, so a one-room change
+    # does not rewrite the whole district's specs.
+    requested = {rid for arg in argv if arg.startswith("--rooms=") for rid in arg.split("=", 1)[1].split(",")}
     paths = []
+    made = set()
     for make in ROOMS:
         rid, text = make()
+        made.add(rid)
+        if requested and rid not in requested:
+            continue
         path = SPEC_OUT / f"{rid}.ron"
         path.write_text(text)
         print(path)
         paths.append(path)
+    if unknown := requested - made:
+        raise SystemExit(f"Unknown room: {sorted(unknown)}")
     if "--apply" not in argv:
         return 0
     if code := ensure_world(WORLD, UID_OFFSET):
