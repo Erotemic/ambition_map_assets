@@ -46,7 +46,7 @@ sys.path.insert(0, str(TOOL_SPECS))
 sys.path.insert(0, str(HERE))
 
 from district_kit import (  # noqa: E402
-    HUB_ROOM, SANDBOX_LDTK, WALL, WORLDS, add_entities, door, edge, ensure_world, entity, ledge, make_rooms, paint, resident, room, run, sign, solid, start,
+    HUB_ROOM, SANDBOX_LDTK, WALL, WORLDS, add_entities, door, edge, ensure_world, entity, ledge, make_rooms, paint, prop, resident, room, run, sign, solid, start,
 )
 
 import props  # noqa: E402  (this directory's scenery)
@@ -383,6 +383,16 @@ def bamboo_pass():
         # The ninjas who can fight where they are placed (locomotion
         # authored): the swordsmen of the rank exam and their oni leader.
         pass_enemy(1, "npc_ninja_shadow_duelist_eye_band", 640, g, 32, 66),
+        # A stake trap in the west bank before the bridge. The cassette is
+        # level with the floor and the head retracts fully below it, so the
+        # retracted head does not touch the 48-pixel walking line. Extended,
+        # the tip rises 56 pixels and 8 pixels stay hidden (the art contract);
+        # cross when the head is down or jump the tip. The head is
+        # listed before the cassette so the housing covers the retracted head.
+        entity("DamageVolume", 789, g, 22, 64, name="pass_stake_trap", damage=1.0,
+               path_points="800,864;800,808", path_speed=100.0, path_mode="PingPong",
+               look="puncture_bamboo_head"),
+        prop("pass_stake_trap_cassette", "puncture_bamboo_housing", 781, g, 38, 72),
         pass_enemy(2, "npc_ninja_shadow_duelist_eye_band", 1520, g, 32, 66),
         pass_enemy(3, "npc_ninja_shadow_oni_leader", l1 - 60, high, 34, 71),
         pass_enemy(4, "npc_ninja_shadow_duelist_eye_band", 2060, g, 32, 66),
@@ -458,24 +468,41 @@ GATE_INTERFACE = HERE / "gate_interface.yaml"
 
 
 def main(argv):
+    # --rooms=rid[,rid...] regenerates only those rooms, so a one-room change
+    # does not rewrite the whole district's specs.
+    requested = {rid for arg in argv if arg.startswith("--rooms=") for rid in arg.split("=", 1)[1].split(",")}
     made = []
+    made_ids = set()
     for make in ROOMS:
         rid, text = make()
+        made_ids.add(rid)
+        if requested and rid not in requested:
+            continue
         path = SPEC_OUT / f"{rid}.ron"
         path.write_text(text)
         made.append(path)
         print(path)
+    if unknown := requested - made_ids:
+        raise SystemExit(f"Unknown room: {sorted(unknown)}")
     if "--apply" not in argv:
         return 0
     if code := ensure_world(WORLD_LDTK, UID_OFFSET):
         return code
-    if code := make_rooms(WORLD_LDTK, made):
+    # The stake trap skins its head with puncture_bamboo_head; the
+    # DamageVolume def carries no look field, so add the same optional
+    # nullable String the business and frontier worlds have.
+    code, out = run("def", "update-entity", "DamageVolume", str(WORLD_LDTK), "--add-field", "look:String:", "--in-place")
+    if code and "already" not in out and "duplicate" not in out.lower():
+        return code
+    if code := make_rooms(WORLD_LDTK, made, keep_position="--relayout" not in argv):
         return code
     if code := add_entities(CLAN_DOOR_YAML, WORLD_LDTK, HERE / "clan_door.yaml", unless=f'"{CLAN_DOOR}"'):
         return code
     if GATE_INTERFACE.exists():
-        code, _ = run("entity", "add", str(GATE_INTERFACE), "--ldtk", str(WORLD_LDTK), "--in-place")
-        if code:
+        # The ring, arrival zone and terminal are added once: the arrival id is
+        # the guard, so a re-run (or a --rooms run that leaves the shrine alone)
+        # does not duplicate the zone.
+        if code := add_entities(GATE_INTERFACE.read_text(), WORLD_LDTK, HERE / "gate_interface_add.yaml", unless=f'"{ARRIVAL}"'):
             return code
     for rid, x, top, bottom in LADDERS:
         if code := paint(WORLD_LDTK, rid, "Climbable", 1, x, top, 32, bottom - top):
