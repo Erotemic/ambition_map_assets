@@ -7,7 +7,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[5] / "tools" / "ambition_ldtk_tools"))
 
 from ambition_ldtk_tools.area_authoring import build_entity_instance, load_project
-from ambition_ldtk_tools.edit.entities import find_ambition_layer, find_level
+from ambition_ldtk_tools.edit.set_field import find_ambition_layer, find_level
 from ambition_ldtk_tools.edit.intgrid import find_intgrid_layer
 from ambition_ldtk_tools.edit.move import apply_move
 from ambition_ldtk_tools.ldtk.paths import default_worlds_dir

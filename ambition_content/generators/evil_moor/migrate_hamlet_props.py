@@ -13,7 +13,7 @@ from make_specs import HAMLET, HAMLET_PIECES, WORLD
 from district_scenery import body_box
 from ambition_ldtk_tools import generated_record
 from ambition_ldtk_tools.area_authoring import build_entity_instance
-from ambition_ldtk_tools.edit.entities import find_level, find_ambition_layer
+from ambition_ldtk_tools.edit.set_field import find_level, find_ambition_layer
 from ambition_ldtk_tools.ldtk.transaction import LdtkTransaction
 
 
