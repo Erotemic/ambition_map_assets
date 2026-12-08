@@ -45,7 +45,6 @@ says which joins no longer meet.
 from __future__ import annotations
 
 import re
-import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -67,7 +66,7 @@ from ambition_ldtk_tools.area.structure import intgrid_ron, trestle  # noqa: E40
 sys.path.insert(0, str(TOOL_SPECS))
 sys.path.insert(0, str(TOOL_SPECS / "gate_network"))
 from district_scenery import body_box, piece  # noqa: E402
-from district_kit import supports  # noqa: E402
+from district_kit import make_rooms, run, supports  # noqa: E402
 import gates  # noqa: E402
 
 EVIL_LDTK = default_worlds_dir() / "evil.ldtk"
@@ -838,12 +837,6 @@ PAINT = [
 #: coordinates (box centres; the floor is at y = 832).
 
 
-def run(*args) -> tuple[int, str]:
-    done = subprocess.run([sys.executable, "-m", "ambition_ldtk_tools", *args], cwd=TOOLS, capture_output=True, text=True)
-    print(done.stdout + done.stderr)
-    return done.returncode, done.stdout + done.stderr
-
-
 def main(argv):
     made = []
     for build in ROOMS:
@@ -857,30 +850,21 @@ def main(argv):
         # worlds are not whole until all are made: until then it is enough
         # that each room was written. The last check is the one that must pass.
         # A room stays where the editor has it unless `--relayout`.
-        keep = [] if "--relayout" in argv else ["--keep-position"]
-        # A room an author took over in LDtk is the LDtk file's (`level
-        # ownership adopt`): this script leaves it alone, and records what it
-        # made, so an edit made later in LDtk is not lost to the next apply.
+        # `make_rooms` leaves a room an author took over in LDtk alone (`level
+        # ownership adopt`), refuses one edited in LDtk since this script
+        # wrote it, records what it made, and takes `--rooms=a,b`.
+        if code := make_rooms(EVIL_LDTK, made, keep_position="--relayout" not in argv):
+            return code
         from ambition_ldtk_tools import generated_record
         owned = set(generated_record.load(EVIL_LDTK)["ldtk_owned"])
-        applied = []
-        for path in made:
-            rid = path.name.removesuffix("_area.ron")
-            if rid in owned:
-                print(f"{rid}: LDtk-owned, left alone")
-                continue
-            code, out = run("area", "create", str(path), "--ldtk", str(EVIL_LDTK), "--replace-existing", *keep)
-            if code != 0 and "wrote new level" not in out and "replaced level" not in out:
-                return code
-            applied.append(rid)
         for room_id, layer, value, x, y, w, h in PAINT:
             if room_id in owned:
                 continue
+            # district_kit.run records the painted room again: the paint is the generator's.
             code, _ = run("intgrid", "paint", "--ldtk", str(EVIL_LDTK), "--level", room_id, "--layer", layer,
-                          "--value", str(value), "--px", f"{x},{y}", "--size", f"{w},{h}")
+                          "--value", str(value), "--px", f"{x},{y}", "--size", f"{w},{h}", "--no-validate")
             if code != 0:
                 return code
-        generated_record.record(EVIL_LDTK, applied)
         for world in (EVIL_LDTK, SANDBOX_LDTK):
             code, _ = run("validate", str(world))
             if code != 0:

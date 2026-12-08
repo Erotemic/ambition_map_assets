@@ -3,6 +3,7 @@
 
     uv run --project tools/ambition_ldtk_tools python game/ambition_map_assets/ambition_content/generators/math_town/make_specs.py          # writes the specs
     uv run --project tools/ambition_ldtk_tools python game/ambition_map_assets/ambition_content/generators/math_town/make_specs.py --apply  # and makes the rooms
+    ... make_specs.py --apply --rooms=math_mobius_mine   # one room (`level regenerate math_mobius_mine`)
 
 Run it from the repository root.
 
@@ -41,7 +42,6 @@ terminal. `specs/gate_network/make_gates.py` turns an old Gate 7 into it.
 from __future__ import annotations
 
 import re
-import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -63,7 +63,7 @@ sys.path.insert(0, str(TOOL_SPECS / "gate_network"))
 sys.path.insert(0, str(TOOL_SPECS))
 import gates  # noqa: E402
 import haunted_wing  # noqa: E402
-from district_kit import supports  # noqa: E402
+from district_kit import make_rooms, paint_text, run, supports  # noqa: E402
 
 MATH_LDTK = default_worlds_dir() / "math.ldtk"
 INTRO_LDTK = default_worlds_dir() / "fantasy.ldtk"
@@ -260,6 +260,9 @@ def room(rid, entities, label_text, theme=BIOME, *, bg=BG, music=MUSIC, zoom=Non
         danger += "\n    practice: true,"
     world_y = ROOMS_Y.get(rid, 0)
     zoomed = f", zoom: {zoom}" if zoom else ""
+    # The room's ladders are painted as it is made (`PAINT`), so the room made
+    # alone (`level regenerate`) keeps them.
+    painted = paint_text([(layer, value, px, size) for room_id, layer, value, px, size in PAINT if room_id == rid])
     fixtures = [
         f'( type: "CameraZone", px: [0, 0], size: [{w}, {h}], fields: ( id: "{rid}_camera", name: "{rid}_camera", mode: "Default"{zoomed} ) ),',
     ]
@@ -278,7 +281,7 @@ def room(rid, entities, label_text, theme=BIOME, *, bg=BG, music=MUSIC, zoom=Non
     bg_color: "{bg}",
     biome: "{theme}",
     parallax_theme: "{theme}",
-    music_track: "{music}",{danger}
+    music_track: "{music}",{danger}{painted}
     entities: [
         {body}
     ],
@@ -1454,7 +1457,8 @@ ROOMS = (zeno_aqueduct, gate_hall, street, cafe, surveyors_office, observatory, 
          mobius_mine, fractal_roots, conjectures, tower_of_hanoi, aqueduct_end)
 ROOMS += haunted_wing.builders(sys.modules[__name__])
 
-#: What is painted on an IntGrid layer of a room: (room, layer, value, px, size).
+#: What is painted on an IntGrid layer of a room as it is made (`room`):
+#: (room, layer, value, px, size).
 PAINT = [(STREET, "Climbable", 1, (x, top), (32, bottom - top)) for _name, x, top, bottom in LADDERS] + [
     # The ladder down the hole in the gate hall's floor to the Tower of Hanoi.
     (HALL, "Climbable", 1, (HANOI_SHAFT[0] + 16, ROOMS_AT[HALL][2] - 128), (32, 128)),
@@ -1534,12 +1538,6 @@ def home_gate_is_placed() -> bool:
     return HOME_ZONE in INTRO_LDTK.read_text()
 
 
-def run(*args) -> tuple[int, str]:
-    done = subprocess.run([sys.executable, "-m", "ambition_ldtk_tools", *args], cwd=TOOLS, capture_output=True, text=True)
-    print(done.stdout + done.stderr)
-    return done.returncode, done.stdout + done.stderr
-
-
 def main(argv):
     made = []
     for build in ROOMS:
@@ -1562,11 +1560,9 @@ def main(argv):
         # Each room's doors name the other rooms and the Home gate, so the
         # worlds are not whole until all are made: until then it is enough
         # that each room was written. The last command's check is the one
-        # that must pass.
-        for path in made:
-            code, out = run("area", "create", str(path), "--ldtk", str(MATH_LDTK), "--replace-existing")
-            if code != 0 and "wrote new level" not in out and "replaced level" not in out:
-                return code
+        # that must pass. `--rooms=a,b` makes only those rooms.
+        if code := make_rooms(MATH_LDTK, made):
+            return code
         if not home_gate_is_placed():
             if "gate_stack_manifest_label" in INTRO_LDTK.read_text():
                 delete = HERE / "home_gate_manifest_sign_delete.yaml"
@@ -1581,11 +1577,6 @@ def main(argv):
             door_path = SPEC_OUT / "hall_new_car_door.yaml"
             door_path.write_text(HALL_STAGE_DOOR_YAML)
             code, _ = run("entity", "add", str(door_path), "--ldtk", str(SANDBOX_LDTK), "--in-place")
-            if code != 0:
-                return code
-        for room_id, layer, value, (x, y), (w, h) in PAINT:
-            code, _ = run("intgrid", "paint", "--ldtk", str(MATH_LDTK), "--level", room_id, "--layer", layer,
-                          "--value", str(value), "--px", f"{x},{y}", "--size", f"{w},{h}")
             if code != 0:
                 return code
         for world in (MATH_LDTK, INTRO_LDTK, SANDBOX_LDTK):
