@@ -189,7 +189,11 @@ PROPS = {
     # as one (a study on the east wall, a parlour on the west rock, a table on
     # the vault), and the heap on the real floor where every mistake ends.
     WELL: (("well_east_study", 1074, 1080), ("well_west_parlour", 320, 600), ("well_vault_table", 360, 48),
-           ("well_mistakes", 270, 1466)),
+           ("well_mistakes", 270, 1466),
+           # Campaign phase C: gravity-direction signs, one per field, matching the
+           # pull. Each sits on the surface the player stands on when the field acts.
+           ("gravity_right_sign", 805, 1513), ("gravity_left_sign", 295, 780),
+           ("gravity_up_sign", 300, 545)),
 
 }
 
