@@ -184,7 +184,10 @@ PROPS = {
     # `targets/props/gnu_ton_works_props.py`: a thing in each hall that says
     # what the hall is about.
     HALL: (("hall_cradle", 40, 48), ("hall_lectern", 1664, 716)),
-    GALLERY: (("gallery_chandelier_hung", 424, 160), ("gallery_chandelier_stood", 424, 796)),
+    GALLERY: (("gallery_chandelier_hung", 424, 160), ("gallery_chandelier_stood", 424, 796),
+              # Campaign phase C: down-pull sign at the column entry, on the floor
+              # surface the player stands on when the field acts (floor y=896).
+              ("gravity_down_sign", 2315, 874)),
     # `targets/props/gnu_ton_well_props.py`: each floor of the well furnished
     # as one (a study on the east wall, a parlour on the west rock, a table on
     # the vault), and the heap on the real floor where every mistake ends.
