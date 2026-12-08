@@ -529,7 +529,7 @@ def tunnel():
                speed=110.0, sweep_dx=448.0, one_way=True, visual="pirate_tunnel_freight_carrier"),
         # Campaign phase C: a crumble timber ledge above the flooded cut as an
         # optional perch; the freight carrier stays the required crossing.
-        entity("BreakablePlatform", 980, 512, 112, 16, id="tunnel_crumble_ledge",
+        entity("BreakablePlatform", 980, 464, 112, 16, id="tunnel_crumble_ledge",
                name="a crumbled loading ledge", max_hp=1.0, respawn="AfterSeconds",
                respawn_seconds=2.5, collision="Solid", trigger="OnStand",
                look="unstable_ledge_timber", break_banner=True),

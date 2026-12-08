@@ -104,7 +104,7 @@ SCENERY = {
         ("frontier_tipple_shed", 2117, 334, 1.0),
         # Campaign phase C: off-state steel conveyor on the loading dock,
         # decorative freight-handling scenery with no implied traction.
-        ("infra_belt_steel_off", 60, 1200, 1.0),
+        ("infra_belt_steel_off", 60, 1312, 1.0),
     ],
     "frontier_clinker_works": [
         ("frontier_furnace_house", 90, 0),
