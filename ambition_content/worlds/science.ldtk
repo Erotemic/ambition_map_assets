@@ -11,7 +11,7 @@
 	"iid": "ambition-gnu-ton-handle-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 412343,
+	"nextUid": 412370,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -62203,6 +62203,50 @@
 								{ "__identifier": "look", "__type": "String", "__value": "mine_lock_screen", "__tile": null, "defUid": 7407, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["mine_lock_screen"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "BreakablePlatform",
+							"__grid": [40,36],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#D8A15D",
+							"__worldX": -4128,
+							"__worldY": 9952,
+							"iid": "BreakablePlatform-412348",
+							"width": 112,
+							"height": 16,
+							"defUid": 5000,
+							"px": [640,576],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "the crumbled cart ledge", "__tile": null, "defUid": 5010, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["the crumbled cart ledge"]
+								}] },
+								{ "__identifier": "max_hp", "__type": "Float", "__value": 1.0, "__tile": null, "defUid": 5011, "realEditorValues": [{ "id": "V_Float", "params": [1.0] }] },
+								{ "__identifier": "respawn", "__type": "String", "__value": "AfterSeconds", "__tile": null, "defUid": 5012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["AfterSeconds"]
+								}] },
+								{ "__identifier": "respawn_seconds", "__type": "Float", "__value": 2.5, "__tile": null, "defUid": 5013, "realEditorValues": [{ "id": "V_Float", "params": [2.5] }] },
+								{ "__identifier": "collision", "__type": "LocalEnum.BreakablePlatformCollision", "__value": "Solid", "__tile": null, "defUid": 5014, "realEditorValues": [] },
+								{ "__identifier": "trigger", "__type": "String", "__value": "OnStand", "__tile": null, "defUid": 5015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnStand"]
+								}] },
+								{ "__identifier": "id", "__type": "String", "__value": "mine_lower_crumble_ledge", "__tile": null, "defUid": 410517, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["mine_lower_crumble_ledge"]
+								}] },
+								{ "__identifier": "look", "__type": "String", "__value": "unstable_ledge_limestone", "__tile": null, "defUid": 410518, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["unstable_ledge_limestone"]
+								}] },
+								{ "__identifier": "break_banner", "__type": "Bool", "__value": true, "__tile": null, "defUid": 412085, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
 								}] }
 							]
 						},

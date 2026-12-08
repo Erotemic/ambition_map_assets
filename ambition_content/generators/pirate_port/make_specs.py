@@ -527,6 +527,12 @@ def tunnel():
         entity("MovingPlatform", 720, TUNNEL_LOADING_TOP, 144, 16,
                id="pirate_tunnel_freight_carrier", name="freight carrier",
                speed=110.0, sweep_dx=448.0, one_way=True, visual="pirate_tunnel_freight_carrier"),
+        # Campaign phase C: a crumble timber ledge above the flooded cut as an
+        # optional perch; the freight carrier stays the required crossing.
+        entity("BreakablePlatform", 980, 512, 112, 16, id="tunnel_crumble_ledge",
+               name="a crumbled loading ledge", max_hp=1.0, respawn="AfterSeconds",
+               respawn_seconds=2.5, collision="Solid", trigger="OnStand",
+               look="unstable_ledge_timber", break_banner=True),
         solid("vault_west", 0, 0, d0, top),
         solid("vault_east", d1, 0, w - d1, top),
         solid("west_wall", 0, top, WALL, g - 112 - top),
@@ -652,7 +658,9 @@ def main(argv):
         return code
     if code := add_entities(props.cove_scenery_yaml(GENERATOR), WORLD_LDTK, HERE / "cove_scenery.yaml", unless='"cove_cave_0"'):
         return code
-    if GATE_INTERFACE.exists():
+    # The gate interface is added once: re-adding it would duplicate the
+    # arrival zone, and the game refuses two zones of one id in an area.
+    if GATE_INTERFACE.exists() and '"pirate_port_gate_arrival"' not in WORLD_LDTK.read_text():
         code, _ = run("entity", "add", str(GATE_INTERFACE), "--ldtk", str(WORLD_LDTK), "--in-place")
         if code:
             return code

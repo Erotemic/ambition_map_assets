@@ -2027,6 +2027,12 @@ def mountain_ascent():
         object_art("fantasy_pines", 1110, 448, 146, 158),
         terrace_rock(landings, 1572, 132, 108),
         terrace_rock(landings, 1936, 142, 120),
+        # Campaign phase C: a crumble ledge on an optional mountainside step
+        # above the mid-ridge terrace; the stone road stays the required route.
+        entity("BreakablePlatform", 980, 400, 128, 16, id="ascent_crumble_ledge",
+               name="a crumbled ridge step", max_hp=1.0, respawn="AfterSeconds",
+               respawn_seconds=2.5, collision="Solid", trigger="OnStand",
+               look="unstable_ledge_limestone", break_banner=True),
         solid("ridge_fold_wall", 344, 192, 48, 48),
         piece("hill_fell_fold_wall", 344, 192),
         *stake_board("ascent_waymark", 2320, 640, "HIGH PASS", "KEEP TO THE STONE ROAD"),
@@ -2256,6 +2262,12 @@ def dragon_cave():
         entity("PickupSpawn", 640, g - 28, 24, 24, name="a scale it shed", kind="currency:5"),
         object_art("fantasy_strata", 768, g, 128, 96),
         object_art("fantasy_strata", 960, g, 176, 144),
+        # Campaign phase C: an optional crumble step to the dragon's bed; the
+        # bed is also a direct jump, so nothing here is required.
+        entity("BreakablePlatform", 1040, g - 32, 112, 16, id="dragon_cave_crumble_ledge",
+               name="a ledge off the drove rock", max_hp=1.0, respawn="AfterSeconds",
+               respawn_seconds=2.5, collision="Solid", trigger="OnStand",
+               look="unstable_ledge_sandstone", break_banner=True),
         torch("cave_bed_lamp", 1216, bed - 136),
         npc("dragon", "fantasy_dragon_cave", "Talk to the dragon", 1464, bed, w=144, h=132),
         entity("ChestSpawn", 1664, bed - 58, 76, 58, name="the dragon's hoard", reward="currency:24"),

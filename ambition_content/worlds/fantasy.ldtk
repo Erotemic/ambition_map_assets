@@ -11,7 +11,7 @@
 	"iid": "ambition-intro-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 113223,
+	"nextUid": 113330,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "GridVania",
@@ -20046,7 +20046,7 @@
 							"__worldX": 20288,
 							"__worldY": 3280,
 							"iid": "Prop-106899",
-							"width": 95,
+							"width": 96,
 							"height": 48,
 							"defUid": 104426,
 							"px": [688,464],
@@ -20071,7 +20071,7 @@
 							"__worldX": 20832,
 							"__worldY": 3280,
 							"iid": "Prop-106900",
-							"width": 95,
+							"width": 96,
 							"height": 48,
 							"defUid": 104426,
 							"px": [1232,464],
@@ -20280,7 +20280,7 @@
 							"__worldX": 21340,
 							"__worldY": 3209,
 							"iid": "Prop-106910",
-							"width": 140,
+							"width": 139,
 							"height": 119,
 							"defUid": 104426,
 							"px": [1740,393],
@@ -47585,18 +47585,18 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [28,38],
+							"__grid": [28,37],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": 25580,
-							"__worldY": 2466,
-							"iid": "Prop-107457",
-							"width": 119,
-							"height": 32,
+							"__worldY": 2461,
+							"iid": "Prop-113237",
+							"width": 117,
+							"height": 36,
 							"defUid": 104426,
-							"px": [460,610],
+							"px": [460,605],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "fell rocks 1", "__tile": null, "defUid": 104424, "realEditorValues": [{
 									"id": "V_String",
@@ -47615,13 +47615,13 @@
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 26372,
-							"__worldY": 2458,
-							"iid": "Prop-107458",
-							"width": 87,
-							"height": 40,
+							"__worldX": 26377,
+							"__worldY": 2449,
+							"iid": "Prop-113238",
+							"width": 84,
+							"height": 48,
 							"defUid": 104426,
-							"px": [1252,602],
+							"px": [1257,593],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "fell gorse 2", "__tile": null, "defUid": 104424, "realEditorValues": [{
 									"id": "V_String",
@@ -48214,18 +48214,18 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [158,38],
+							"__grid": [158,37],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": 27660,
-							"__worldY": 2466,
-							"iid": "Prop-107467",
-							"width": 119,
-							"height": 32,
+							"__worldY": 2461,
+							"iid": "Prop-113258",
+							"width": 117,
+							"height": 36,
 							"defUid": 104426,
-							"px": [2540,610],
+							"px": [2540,605],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "fell rocks 3", "__tile": null, "defUid": 104424, "realEditorValues": [{
 									"id": "V_String",
@@ -58526,6 +58526,50 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "fantasy_strata", "__tile": null, "defUid": 104425, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["fantasy_strata"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "BreakablePlatform",
+							"__grid": [61,25],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#D8A15D",
+							"__worldX": -1420,
+							"__worldY": 1744,
+							"iid": "BreakablePlatform-113283",
+							"width": 128,
+							"height": 16,
+							"defUid": 5000,
+							"px": [980,400],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "a crumbled ridge step", "__tile": null, "defUid": 5010, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["a crumbled ridge step"]
+								}] },
+								{ "__identifier": "max_hp", "__type": "Float", "__value": 1.0, "__tile": null, "defUid": 5011, "realEditorValues": [{ "id": "V_Float", "params": [1.0] }] },
+								{ "__identifier": "respawn", "__type": "String", "__value": "AfterSeconds", "__tile": null, "defUid": 5012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["AfterSeconds"]
+								}] },
+								{ "__identifier": "respawn_seconds", "__type": "Float", "__value": 2.5, "__tile": null, "defUid": 5013, "realEditorValues": [{ "id": "V_Float", "params": [2.5] }] },
+								{ "__identifier": "collision", "__type": "LocalEnum.BreakablePlatformCollision", "__value": "Solid", "__tile": null, "defUid": 5014, "realEditorValues": [] },
+								{ "__identifier": "trigger", "__type": "String", "__value": "OnStand", "__tile": null, "defUid": 5015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnStand"]
+								}] },
+								{ "__identifier": "id", "__type": "String", "__value": "ascent_crumble_ledge", "__tile": null, "defUid": 105133, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["ascent_crumble_ledge"]
+								}] },
+								{ "__identifier": "break_banner", "__type": "Bool", "__value": true, "__tile": null, "defUid": 109671, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
+								{ "__identifier": "look", "__type": "String", "__value": "unstable_ledge_limestone", "__tile": null, "defUid": 110096, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["unstable_ledge_limestone"]
 								}] }
 							]
 						},
@@ -87783,6 +87827,50 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "fantasy_strata", "__tile": null, "defUid": 104425, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["fantasy_strata"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "BreakablePlatform",
+							"__grid": [65,26],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#D8A15D",
+							"__worldX": -8832,
+							"__worldY": 2592,
+							"iid": "BreakablePlatform-113320",
+							"width": 112,
+							"height": 16,
+							"defUid": 5000,
+							"px": [1040,416],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "a ledge off the drove rock", "__tile": null, "defUid": 5010, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["a ledge off the drove rock"]
+								}] },
+								{ "__identifier": "max_hp", "__type": "Float", "__value": 1.0, "__tile": null, "defUid": 5011, "realEditorValues": [{ "id": "V_Float", "params": [1.0] }] },
+								{ "__identifier": "respawn", "__type": "String", "__value": "AfterSeconds", "__tile": null, "defUid": 5012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["AfterSeconds"]
+								}] },
+								{ "__identifier": "respawn_seconds", "__type": "Float", "__value": 2.5, "__tile": null, "defUid": 5013, "realEditorValues": [{ "id": "V_Float", "params": [2.5] }] },
+								{ "__identifier": "collision", "__type": "LocalEnum.BreakablePlatformCollision", "__value": "Solid", "__tile": null, "defUid": 5014, "realEditorValues": [] },
+								{ "__identifier": "trigger", "__type": "String", "__value": "OnStand", "__tile": null, "defUid": 5015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnStand"]
+								}] },
+								{ "__identifier": "id", "__type": "String", "__value": "dragon_cave_crumble_ledge", "__tile": null, "defUid": 105133, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["dragon_cave_crumble_ledge"]
+								}] },
+								{ "__identifier": "break_banner", "__type": "Bool", "__value": true, "__tile": null, "defUid": 109671, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
+								{ "__identifier": "look", "__type": "String", "__value": "unstable_ledge_sandstone", "__tile": null, "defUid": 110096, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["unstable_ledge_sandstone"]
 								}] }
 							]
 						},

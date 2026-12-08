@@ -265,6 +265,12 @@ def lower():
         door("lower_to_shaft", "up to the shaft", 96, g, SHAFT, "shaft_to_lower"),
         *screen("mine_deep_screen", 456, g, "the deep relief screen", f"world.switch_on {RELIEF}"),
         ledge("deep_cart_spur", 728, g - 48, 272),
+        # Campaign phase C: an optional crumble step up to the vein shelf on
+        # the side route; the floor below is the permanent return route.
+        entity("BreakablePlatform", 640, g - 16, 112, 16, id="mine_lower_crumble_ledge",
+               name="the crumbled cart ledge", max_hp=1.0, respawn="AfterSeconds",
+               respawn_seconds=2.5, collision="Solid", trigger="OnStand",
+               look="unstable_ledge_limestone", break_banner=True),
         enemy("lower_uranium", "uranium_elemental", 1008, g, 72, 94),
         scene("mine_silver_vein", 791, g - 48, 180, 118),
         scene("mine_brace", 468, g, 165, 258),
