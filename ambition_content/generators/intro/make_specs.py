@@ -471,6 +471,10 @@ def workshop():
         # in the air over the bench would stand them on its board.
         mark("intro_raider_station", BARN_DOOR_X - 30, g - 32),
         mark("intro_brute_throw", 1270, g - 32),
+        # Where the raider who breaks the door stands to throw: in the yard,
+        # with a clear arc over the floor to the barn door. The raiders carry
+        # their charges (their character's `goods`); none lie on the floor.
+        mark("intro_breach_throw", 1420, g - 32),
         mark("intro_dennis_impact", 1056, g - 35),
         mark("intro_barn_door_aim", BARN_DOOR_X + 12, g - 56),
         mark("intro_brute_departure", 1804, g - 35),
@@ -479,10 +483,6 @@ def workshop():
         *framed_walk("bench", 1088, BENCH[2], 144),
         entity("GroundItem", 1140, BENCH[2] - 20, 28, 20, id="intro_bench_case",
                name="Dennis's case", held_item="creator_case"),
-        entity("GroundItem", 1404, g - 20, 20, 20, id="intro_breach_bomb",
-               name="the raiders' breach charge", held_item="bomb"),
-        entity("GroundItem", 1476, g - 20, 20, 20, id="intro_brute_bomb",
-               name="the spare charge", held_item="bomb"),
         # The raid: its trigger is in the roof, where no body goes, so only
         # the room's line starts it (`while_live`, when the story calls it).
         entity("EncounterTrigger", 64, 0, 32, 32, id=RAID, name=f"{RAID}_trigger"),
