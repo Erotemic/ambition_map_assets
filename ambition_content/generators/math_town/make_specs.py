@@ -86,6 +86,15 @@ MATH_RING, MATH_PORTAL = "Math Gate Ring (Math)", "Math Gate Portal (Math)"
 HALL, STREET = "math_gate_hall", "math_town_street"
 ZENO = "math_zeno_aqueduct"
 LOBBY, CORRIDOR, LIFT = "math_hotel_lobby", "math_hotel_corridor", "math_hotel_lift"
+#: The hotel's numbered rooms are not rooms of this file: the game resolves
+#: each from its address (`ambition_content::hotel::source`), and these are
+#: the templates it makes them from. The corridor above is section 0, the
+#: landing; `hotel/corridor/0` is its address.
+CORRIDOR_SECTION = "math_hotel_corridor_section"
+GUEST_ROOM, GUEST_TWIN, GUEST_SUITE = "math_hotel_guest_room", "math_hotel_guest_room_twin", "math_hotel_guest_suite"
+GIRDLE_APARTMENT, COURTYARD = "math_hotel_girdle_apartment", "math_hotel_courtyard"
+#: The addresses the authored rooms lead to.
+HOTEL_LANDING = "hotel/corridor/0"
 #: The hotel's ballroom (a game show of three doors) and the closets behind
 #: its doors: a goat, a car, a goat.
 BALLROOM = "math_hotel_ballroom"
@@ -154,6 +163,14 @@ ROOMS_AT = {
     # three doors, the host, and the whole of A NEW CAR's charge
     # (`docs/planning/game/monty-show-exhibition.md`).
     BALLROOM: (12400, 1440, 800),
+    # The hotel's templates, in a row past the practice stage: rooms the
+    # game copies to each address, never entered as themselves.
+    CORRIDOR_SECTION: (16400, 1600, 448),
+    GUEST_ROOM: (18112, 960, 448),
+    GUEST_TWIN: (19168, 960, 448),
+    GUEST_SUITE: (20224, 1440, 448),
+    GIRDLE_APARTMENT: (21760, 1280, 448),
+    COURTYARD: (23152, 1600, 576),
     # The practice stage has a wing past each wall (`STAGE_WING`).
     HALL_STAGE: (14000, 1440 + 2 * 160, 800),
     # 160 wider than its art at the east end: ground past the mine's hole for
@@ -175,7 +192,10 @@ ROOMS_Y = {
     HALL: ROOMS_AT[STREET][2] - ROOMS_AT[HALL][2],
     # The buildings' insides (doors: anywhere in the world) are under the
     # town, out of the way of the woods east of the summit.
-    **{rid: INSIDES_Y for rid in (CAFE, OFFICE, OBSERVATORY, LOBBY, LIFT, BALLROOM, HALL_STAGE)},
+    **{rid: INSIDES_Y for rid in (CAFE, OFFICE, OBSERVATORY, LOBBY, LIFT, BALLROOM, HALL_STAGE,
+                                  GUEST_ROOM, GUEST_TWIN, GUEST_SUITE, GIRDLE_APARTMENT)},
+    CORRIDOR_SECTION: INSIDES_Y + (576 - 64) - (448 - 64),
+    COURTYARD: INSIDES_Y - 128,
     CORRIDOR: INSIDES_Y + (576 - 64) - (448 - 64),
     # The woods' floor (y 704) level with the summit (the street's y 560).
     WOODS: 560 - 704,
@@ -843,7 +863,7 @@ def hotel_lobby():
         solid("west_wall", 0, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
         solid("east_wall", w - WALL, INSIDE_CEILING, WALL, floor - 96 - INSIDE_CEILING - 16),
         door(f"{rid}_door", "out to the street", 40, floor, STREET, f"{rid}_street", height=114),
-        edge(f"{rid}_east", "to the rooms", w - WALL, floor - 96, 96, CORRIDOR, f"{CORRIDOR}_west", scene_art=True),
+        edge(f"{rid}_east", "to the rooms", w - WALL, floor - 96, 96, HOTEL_LANDING, "corridor_west", scene_art=True),
         door(f"{rid}_lift", "into the lift", 936, floor, LIFT, f"{LIFT}_door", width=88, height=156),
         door(f"{rid}_ballroom", "to the ballroom", 280, floor, BALLROOM, f"{BALLROOM}_door", width=88, height=120),
         f'( type: "PlayerStart", px: [120, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
@@ -856,11 +876,26 @@ def hotel_lobby():
     return rid, room(rid, e, None, theme=INTERIOR)
 
 
-def hotel_corridor():
-    """The corridor of rooms, which goes on: its east end comes back in at
-    its west end, so walking east never runs out of rooms; walking west
-    always reaches the lobby. Its wall displays show room numbers from n."""
-    rid = CORRIDOR
+def pad(zone, name, x, y, w, h, activation, *, presentation=None, skin=None):
+    """A zone with no authored target: the game states where it leads
+    (`ambition_content::hotel::source`)."""
+    look = f', presentation: "{presentation}"' if presentation else ""
+    if skin:
+        look += f', door_skin: "{skin}"'
+    return (f'( type: "LoadingZone", px: [{x}, {y}], size: [{w}, {h}], fields: ( id: "{zone}", name: "{name}", '
+            f'activation: "{activation}"{look} ) ),')
+
+
+#: Where a door the art does not paint stands: past the sixth numbered door,
+#: before the east end (the spectral wing's on the landing, the service
+#: lift's in every other section).
+CORRIDOR_SIDE_DOOR = 1460
+
+
+def corridor_shell(rid, title):
+    """A section of the corridor: the art, its floor, walls and ceiling, its
+    two ends (each a way on, which the game states), its six numbered doors
+    (the art's) with their signs, and the section's sign."""
     _, w, h = ROOMS_AT[rid]
     floor = h - INSIDE_FLOOR
     e = [
@@ -869,18 +904,30 @@ def hotel_corridor():
         solid("ceiling", 0, 0, w, INSIDE_CEILING),
         solid("west_wall", 0, INSIDE_CEILING, WALL, floor - 96 - INSIDE_CEILING - 16),
         solid("east_wall", w - WALL, INSIDE_CEILING, WALL, floor - 96 - INSIDE_CEILING - 16),
-        edge(f"{rid}_west", "back to the lobby", 0, floor - 96, 96, LOBBY, f"{LOBBY}_east"),
-        (f'( type: "LoadingZone", px: [{w - WALL}, {floor - 96}], size: [16, 96], fields: ( id: "{rid}_east", name: "more rooms", '
-         f'activation: "EdgeExit", target_room: "{rid}", target_zone: "{rid}_west", bidirectional: false, presentation: "SceneArt" ) ),'),
+        pad("corridor_west", "back toward the lobby", 0, floor - 96, 16, 96, "EdgeExit", presentation="SceneArt"),
+        pad("corridor_east", "more rooms", w - WALL, floor - 96, 16, 96, "EdgeExit", presentation="SceneArt"),
+        label("corridor_sign", w // 2 - 150, floor - 260, title, 300),
         label("hotel_corridor_sign_east", w - 148, floor - 136, "More rooms →", 128),
         f'( type: "PlayerStart", px: [120, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
     ]
     for k, x in enumerate(CORRIDOR_DOORS):
-        e.append(label(f"{rid}_room_{k}", x - 40, floor - 176, "n" if k == 0 else f"n+{k}", 80))
-    e += [door(f"{rid}_spectral", "into the haunted spectral wing", CORRIDOR_DOORS[1] - 24, floor,
-               haunted_wing.LANDING, f"{haunted_wing.LANDING}_entry", height=126),
+        e.append(pad(f"guest_door_{k}", "a guest room", x - 24, floor - 96, 48, 96, "Door", presentation="SceneArt"))
+        e.append(label(f"guest_door_sign_{k}", x - 60, floor - 176, "n" if k == 0 else f"n+{k}", 120))
+    return e, floor
+
+
+def hotel_corridor():
+    """Section 0 of the corridor of rooms, the landing: rooms 1 to 6, the
+    named guests at their doors, the service trolley, and the door to the
+    haunted spectral wing past the sixth room. Its west end is the lobby;
+    its east end is section 1, and so on for as long as there are numbers."""
+    rid = CORRIDOR
+    e, floor = corridor_shell(rid, "Rooms 1 to 6")
+    e += [door("spectral_door", "into the haunted spectral wing", CORRIDOR_SIDE_DOOR, floor,
+               haunted_wing.LANDING, f"{haunted_wing.LANDING}_entry", height=126)
+          .replace(" ) ),", ', presentation: "SceneLabel", door_skin: "math_interior" ) ),'),
           framed("hotel_service_trolley", "math_hotel_trolley", CORRIDOR_DOORS[2] + 42, floor - 49),
-          label("spectral_wing_sign", 280, floor - 224, "SPECTRAL WING / No checkout", 300)]
+          label("spectral_wing_sign", CORRIDOR_SIDE_DOOR - 160, floor - 224, "SPECTRAL WING / No checkout", 280)]
     # Guest dialogue: the barber, Furrier and Python Goras.
     for character, dialogue, door_k in (("npc_paradox_barber", "hotel_paradox_barber", 2),
                                         ("npc_joseph_furrier", "hotel_joseph_furrier", 3),
@@ -889,6 +936,136 @@ def hotel_corridor():
         e.append(f'( type: "NpcSpawn", px: [{x}, {floor - 64}], size: [32, 64], fields: ( character_id: "{character}", '
                  f'brain_override: "stand_still", prompt: "Talk", dialogue_id: "{dialogue}" ) ),')
     return rid, room(rid, e, "Hylbert's Hotel: the rooms. There is always one more.", theme=INTERIOR)
+
+
+def hotel_corridor_section():
+    """Every other section of the corridor (a template): six numbered doors
+    and the service lift down to the lobby, so no guest walks back past
+    every number before theirs."""
+    rid = CORRIDOR_SECTION
+    e, floor = corridor_shell(rid, "Rooms n to n+5")
+    e += [pad("service_lift", "the service lift to the lobby", CORRIDOR_SIDE_DOOR, floor - 126, 48, 126, "Door",
+              presentation="SceneLabel", skin="math_interior"),
+          label("service_lift_sign", CORRIDOR_SIDE_DOOR - 70, floor - 200, "Service lift: lobby", 200)]
+    return rid, room(rid, e, "Hylbert's Hotel: the rooms. There is always one more.", theme=INTERIOR)
+
+
+def guest_shell(rid):
+    """A guest room (a template): its floor, walls and ceiling, its door
+    back to the corridor at its west end, and its number over the door."""
+    _, w, h = ROOMS_AT[rid]
+    floor = h - INSIDE_FLOOR
+    return [
+        solid("floor", 0, floor, w, INSIDE_FLOOR),
+        solid("ceiling", 0, 0, w, INSIDE_CEILING),
+        solid("west_wall", 0, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
+        solid("east_wall", w - WALL, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
+        pad("guest_room_door", "back to the corridor", 40, floor - 96, 48, 96, "Door"),
+        label("guest_room_sign", 24, floor - 176, "Room n", 260),
+        f'( type: "PlayerStart", px: [120, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
+    ], floor
+
+
+def apple(name, x, floor_y):
+    """An apple to pick up: the room's own, kept in the save once taken."""
+    return (f'( type: "GroundItem", px: [{x}, {floor_y - 16}], size: [14, 16], fields: ( id: "{name}", '
+            f'name: "an apple", held_item: "apple" ) ),')
+
+
+def guest_room():
+    """An ordinary guest room (a template): a bed, a lamp, a table by the
+    window with an apple on it, a shelf; a guest who has not checked out."""
+    rid = GUEST_ROOM
+    e, floor = guest_shell(rid)
+    e += [
+        piece("guest_window", "math_cafe_window", 300, floor - 150),
+        piece("guest_table", "math_cafe_table", 330, floor),
+        apple("guest_apple", 362, floor - 52),
+        piece("guest_bed", "castle_bunk_bed", 560, floor),
+        piece("guest_lamp", "household_table_lamp", 500, floor),
+        piece("guest_shelf", "math_cafe_shelf", 780, floor - 200),
+        wanderer("guest_resident", "npc_trent", 460, floor, dialogue="trent"),
+    ]
+    return rid, room(rid, e, None, theme=INTERIOR)
+
+
+def guest_room_twin():
+    """A twin room (a template): two beds and a floor lamp, a shelf of books."""
+    rid = GUEST_TWIN
+    e, floor = guest_shell(rid)
+    e += [
+        piece("twin_bed_west", "castle_bunk_bed", 220, floor),
+        piece("twin_lamp", "household_floor_lamp", 420, floor),
+        piece("twin_bed_east", "castle_bunk_bed", 520, floor),
+        piece("twin_shelf", "art_stacks_book_shelf", 760, floor),
+        apple("twin_apple", 470, floor - 4),
+    ]
+    return rid, room(rid, e, None, theme=INTERIOR)
+
+
+def guest_suite():
+    """A suite (a template, for a perfect square): a sitting room of tables
+    and lamps, the bed beyond it, and a bowl of apples."""
+    rid = GUEST_SUITE
+    e, floor = guest_shell(rid)
+    e += [
+        piece("suite_window", "math_cafe_window", 240, floor - 150),
+        piece("suite_table_a", "math_cafe_table", 260, floor),
+        piece("suite_table_b", "math_cafe_table", 420, floor),
+        apple("suite_apple", 292, floor - 52),
+        piece("suite_lamp", "household_floor_lamp", 600, floor),
+        piece("suite_shelf", "art_stacks_book_shelf", 700, floor),
+        piece("suite_bed", "castle_bunk_bed", 1000, floor),
+        piece("suite_bed_lamp", "household_table_lamp", 1220, floor),
+        label("suite_sign", 260, 80, "A SQUARE SUITE: n = k × k", 300),
+    ]
+    return rid, room(rid, e, None, theme=INTERIOR)
+
+
+def girdle_apartment():
+    """Girdle's apartment (a template the game puts at his number): the
+    kitchen, his table of notes, his bed, and the door to the courtyard
+    where the orange trees grow."""
+    rid = GIRDLE_APARTMENT
+    e, floor = guest_shell(rid)
+    _, w, _h = ROOMS_AT[rid]
+    e += [
+        piece("girdle_pantry", "castle_kitchen_pantry", 200, floor),
+        piece("girdle_oven", "bakery_iron_oven", 330, floor),
+        piece("girdle_toaster", "household_toaster", 470, floor - 52),
+        piece("girdle_table", "castle_kitchen_table", 440, floor),
+        apple("girdle_orange", 520, floor - 52),
+        piece("girdle_lamp", "household_ceramic_lamp", 660, floor),
+        piece("girdle_desk", "math_office_drafting", 720, floor),
+        piece("girdle_bed", "castle_bunk_bed", 940, floor),
+        pad("courtyard_door", "out to the courtyard", w - 96, floor - 126, 48, 126, "Door",
+            presentation="SceneLabel", skin="math_interior"),
+        label("girdle_door_sign", w - 230, floor - 200, "Courtyard: the orange trees →", 220),
+        label("girdle_notes", 700, 80, "□∃x G(x)  (under these axioms)", 300),
+    ]
+    return rid, room(rid, e, None, theme=INTERIOR)
+
+
+def courtyard():
+    """A row of the courtyard behind Girdle's apartment (a template): fruit
+    trees in beds, and a gate back to the apartment in every row. West and
+    east are the next rows, as far as there are numbers."""
+    rid = COURTYARD
+    _, w, h = ROOMS_AT[rid]
+    floor = h - 64
+    e = [
+        solid("floor", 0, floor, w, 64),
+        solid("sky", 0, 0, w, 16),
+        pad("courtyard_west", "the row before", 0, floor - 96, 16, 96, "EdgeExit", presentation="SceneArt"),
+        pad("courtyard_east", "the next row", w - WALL, floor - 96, 16, 96, "EdgeExit", presentation="SceneArt"),
+        pad("courtyard_door", "back to the apartment", 120, floor - 126, 48, 126, "Door",
+            presentation="SceneLabel", skin="math_interior"),
+        label("courtyard_sign", 60, floor - 200, "To Girdle's apartment", 200),
+        f'( type: "PlayerStart", px: [200, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
+    ]
+    for k, x in enumerate(range(320, w - 200, 300)):
+        e.append(piece(f"courtyard_tree_{k}", "orchard_hanging_tree" if k % 2 else "orchard_rising_tree", x, floor))
+    return rid, room(rid, e, None, theme=BIOME)
 
 
 #: The lift: its car (as Eureka's tether's: `game/ambition_map_assets/ambition_content/generators/eureka/make_specs.py`)
@@ -1453,7 +1630,7 @@ def fibonacci_meadow():
 #: In the order they are made: a room moved into the place of another is made
 #: after it moved out (Zeno's Aqueduct made way for the gate hall, 2026-12-04).
 ROOMS = (zeno_aqueduct, gate_hall, street, cafe, surveyors_office, observatory, hotel_lobby, hotel_corridor, hotel_lift,
-         hotel_ballroom, hall_stage, fibonacci_meadow, fractal_woods,
+         hotel_ballroom, hotel_corridor_section, guest_room, guest_room_twin, guest_suite, girdle_apartment, courtyard, hall_stage, fibonacci_meadow, fractal_woods,
          mobius_mine, fractal_roots, conjectures, tower_of_hanoi, aqueduct_end)
 ROOMS += haunted_wing.builders(sys.modules[__name__])
 
@@ -1555,6 +1732,11 @@ def main(argv):
         # the same optional nullable String the other hazard worlds have.
         code, out = run("def", "update-entity", "DamageVolume", str(MATH_LDTK),
                         "--add-field", "look:String:", "--in-place")
+        if code and "already" not in out and "duplicate" not in out.lower():
+            return code
+        # A door of the hotel draws a door skin (`LoadingZonePresentation::SceneDoor`).
+        code, out = run("def", "update-entity", "LoadingZone", str(MATH_LDTK),
+                        "--add-field", "door_skin:String:", "--in-place")
         if code and "already" not in out and "duplicate" not in out.lower():
             return code
         # Each room's doors name the other rooms and the Home gate, so the

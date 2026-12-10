@@ -119,7 +119,7 @@ def builders(kit):
         rid, floor = LANDING, FLOORS[LANDING]
         e = shell(rid)
         e += painted_door(f"{rid}_entry", "back to the occupied rooms", 80, floor,
-                          kit.CORRIDOR, "math_hotel_corridor_spectral")
+                          kit.HOTEL_LANDING, "spectral_door")
         e += painted_door(f"{rid}_service", "the service lift", 360, floor - 160,
                           SERVICE, f"{SERVICE}_lift")
         e += platform("service_lift_step", 224, floor - 80, 112)
