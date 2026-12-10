@@ -919,7 +919,9 @@ def corridor_shell(rid, title):
         f'( type: "PlayerStart", px: [120, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
     ]
     for k, x in enumerate(CORRIDOR_DOORS):
-        e.append(pad(f"guest_door_{k}", "a guest room", x - 24, floor - 96, 48, 96, "Door", presentation="SceneArt"))
+        # A drawn door: the corridor art paints none at the numbered doors.
+        e.append(pad(f"guest_door_{k}", "a guest room", x - 24, floor - 126, 48, 126, "Door",
+                     presentation="SceneLabel", skin="math_interior"))
         e.append(label(f"guest_door_sign_{k}", x - 60, floor - 176, "n" if k == 0 else f"n+{k}", 120))
     return e, floor
 

@@ -12,6 +12,8 @@ does not use is taken away with its art), and `shifting_exit` (the door
 back to the lobby). Use the Math-town generator to apply it.
 """
 
+import math
+
 ENTRY = "math_shifting_entry"
 HALL = "math_shifting_hall"
 GAP = "math_shifting_gap"
@@ -66,14 +68,42 @@ def builders(kit):
         return (f'( type: "PickupSpawn", px: [{x}, {floor - 28}], size: [24, 24], '
                 f'fields: ( name: "{name}", kind: "health:2", respawn: "Never" ) ),')
 
+    def even_cuts(x, w, size):
+        n = max(1, round(w / size))
+        cuts = [x + round(k * w / n) for k in range(n + 1)]
+        return list(zip(cuts, cuts[1:]))
+
+    def marble(name, x, y, w):
+        # The haunted wing's floor: each tile a still platform, its art and
+        # its contact face the same (`haunted_wing.py`).
+        return [(f'( type: "MovingPlatform", px: [{left}, {y}], size: [{right - left}, 32], '
+                 f'fields: ( id: "{name}_{i}", name: "{name}_{i}", speed: 0.0, '
+                 f'visual: "hylbert_floor_strip", one_way: false ) ),')
+                for i, (left, right) in enumerate(even_cuts(x, w, 128))]
+
+    def wallpaper(rid):
+        # The haunted wing's paper, in whole 3:4 panels (`haunted_wing.py`).
+        _, w, _ = ROOMS_AT[rid]
+        wall_height = FLOORS[rid] - 32
+        quarters = int(4 * w // (wall_height * 3 / 4))
+        panel_w = 4 * w / quarters
+        box_w = math.ceil(panel_w)
+        panel_h = round(box_w * 4 / 3)
+        top = 32 - min(panel_h - wall_height, 32)
+        lefts = [k * panel_w for k in range(quarters // 4)] + ([w - panel_w] if quarters % 4 else [])
+        return [prop(f"{rid}_wall_{i}", "hylbert_wallpaper_panel", min(round(x), w - box_w), top, box_w, panel_h)
+                for i, x in enumerate(lefts)]
+
     def shell(rid, spans=None):
         _, w, h = ROOMS_AT[rid]
         floor = FLOORS[rid]
-        e = [kit.solid("ceiling", 0, 0, w, 32),
-             kit.solid("west_wall", 0, 32, 16, floor - 128),
-             kit.solid("east_wall", w - 16, 32, 16, floor - 128)]
+        e = wallpaper(rid)
+        e += [kit.solid("ceiling", 0, 0, w, 32),
+              kit.solid("west_wall", 0, 32, 16, floor - 128),
+              kit.solid("east_wall", w - 16, 32, 16, floor - 128)]
         for i, (left, right) in enumerate(spans if spans is not None else [(0, w)]):
-            e += [kit.solid(f"floor_{i}", left, floor, right - left, h - floor)]
+            e += [kit.solid(f"floor_{i}", left, floor + 32, right - left, h - floor - 32),
+                  *marble(f"{rid}_floor_{i}", left, floor, right - left)]
         for i, x in enumerate(range(320, w - 120, 320)):
             e.append(prop(f"{rid}_sconce_{i}", "hylbert_wall_sconce", x, floor - 248, 36, 54))
         e.append(f'( type: "PlayerStart", px: [120, {floor - 48}], size: [28, 48], fields: ( name: "{rid}_spawn" ) ),')
@@ -115,7 +145,7 @@ def builders(kit):
         e = shell(rid, [(0, 608), (992, 1600)])
         e += door("shifting_door_a", "a side room", 200, floor)
         e += [side(rid, "west"), side(rid, "east"),
-              kit.solid("gap_bottom", 608, 928, 384, 32)]
+              *marble("gap_bottom", 608, 928, 384)]
         for i, (x, y, w) in enumerate([(648, 640, 112), (824, 592, 112),
                                        (624, 848, 112), (752, 768, 112), (872, 688, 112)]):
             e.append(kit.ledge(f"gap_step_{i}", x, y, w))
