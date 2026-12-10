@@ -878,8 +878,9 @@ def hotel_lobby():
         # The register on the desk: how the hotel numbers a guest who asked
         # for a formula instead of a number (Girdle's: the Gödel number of
         # his formula, symbol codes as prime powers).
-        label("hotel_register", 470, floor - 250, "REGISTER  □1 ∃2 x3 G4 (5 )6  ·  primes 2 3 5 7 11 13 17", 360),
-        label("hotel_register_girdle", 470, floor - 222, "Girdle: room □∃x G(x), one prime a symbol", 360),
+        # The UI font has no ∃, so the register writes E for it.
+        label("hotel_register", 470, floor - 250, "REGISTER  □=1 E=2 x=3 G=4 (=5 )=6  ·  primes 2 3 5 7 11 13 17", 360),
+        label("hotel_register_girdle", 470, floor - 222, "Girdle: room □ E x G ( x ), one prime a symbol", 360),
     ]
     return rid, room(rid, e, None, theme=INTERIOR)
 
@@ -1062,7 +1063,7 @@ def girdle_apartment():
         pad("courtyard_door", "out to the courtyard", w - 96, floor - 126, 48, 126, "Door",
             presentation="SceneLabel", skin="math_interior"),
         label("girdle_door_sign", w - 230, floor - 200, "Courtyard: the orange trees →", 220),
-        label("girdle_notes", 700, 80, "□∃x G(x)  (under these axioms)", 300),
+        label("girdle_notes", 700, 80, "□ E x G(x)  (under these axioms)", 300),
         (f'( type: "NpcSpawn", px: [620, {floor - 64}], size: [32, 64], fields: ( character_id: "npc_girdle", '
          'brain_override: "stand_still", prompt: "Talk", dialogue_id: "hotel_girdle" ) ),'),
     ]
