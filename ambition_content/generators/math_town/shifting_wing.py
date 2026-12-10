@@ -136,7 +136,7 @@ def builders(kit):
               enemy(rid, 2, "eigenghost", 900, 420, 48, 60),
               enemy(rid, 3, "shift_operator", 1180, 380, 48, 78),
               enemy(rid, 4, "spectral_perturbation", 1600, 470, 64, 62),
-              chest("shifting_hall_chest", 1110, 432, 30),
+              chest("a guest's forgotten tips", 1110, 432, 30),
               health("shifting_hall_first_aid", 1720, floor)]
         return finish(rid, e, "A hall of the shifting wing.")
 
@@ -152,7 +152,7 @@ def builders(kit):
         e += [enemy(rid, 1, "eigenghost", 610, 536, 48, 60),
               enemy(rid, 2, "spectral_perturbation", 1020, 500, 64, 62),
               enemy(rid, 3, "decomposing_specter", 1260, floor, 36, 70),
-              chest("shifting_gap_chest", 760, 928, 40)]
+              chest("what fell into the gap", 760, 928, 40)]
         return finish(rid, e, "A gap in the shifting wing. Mind it.")
 
     def closet():
@@ -162,7 +162,7 @@ def builders(kit):
         e += [sealed(rid, "west"), sealed(rid, "east"),
               enemy(rid, 1, "eigenghost", 520, floor - 48, 48, 60),
               enemy(rid, 2, "decomposing_specter", 640, floor, 36, 70),
-              chest("shifting_closet_chest", 420, floor, 25)]
+              chest("the linen chest", 420, floor, 25)]
         return finish(rid, e, "A linen closet. Something has been folding the sheets.")
 
     def checkout():
@@ -172,7 +172,7 @@ def builders(kit):
         e += [side(rid, "west"), sealed(rid, "east"),
               enemy(rid, 1, "shift_operator", 600, floor, 48, 78),
               enemy(rid, 2, "eigenghost", 820, floor - 60, 48, 60),
-              chest("shifting_checkout_chest", 860, floor, 80),
+              chest("the checkout float", 860, floor, 80),
               health("shifting_checkout_first_aid", 300, floor),
               kit.label("checkout_sign", 760, 200, "CHECKOUT / Leave your key at the desk", 480)]
         return finish(rid, e, "Checkout. The wing will be different tomorrow.")
