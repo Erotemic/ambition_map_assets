@@ -118,8 +118,8 @@ def builders(kit):
     def landing():
         rid, floor = LANDING, FLOORS[LANDING]
         e = shell(rid)
-        e += painted_door(f"{rid}_entry", "back to the occupied rooms", 80, floor,
-                          kit.HOTEL_LANDING, "spectral_door")
+        e += painted_door(f"{rid}_entry", "back to the lobby", 80, floor,
+                          kit.LOBBY, f"{kit.LOBBY}_spectral")
         e += painted_door(f"{rid}_service", "the service lift", 360, floor - 160,
                           SERVICE, f"{SERVICE}_lift")
         e += platform("service_lift_step", 224, floor - 80, 112)
@@ -169,9 +169,9 @@ def builders(kit):
     def suites():
         rid, floor = SUITES, FLOORS[SUITES]
         e = shell(rid)
+        # The side exits are the ways through: no painted door that leads
+        # nowhere (removed in LDtk 2026-11-27, here since).
         e += [join(rid, "west", GAP), join(rid, "east", SERVICE)]
-        for i, x in enumerate((360, 680, 1000, 1320, 1640)):
-            e.append(prop(f"shifted_door_{i}", "hylbert_room_door", x, floor - 126, 72, 126))
         for i, (x, y, w) in enumerate([(320, 608, 160), (560, 512, 192), (880, 464, 192), (1200, 544, 192)]):
             e += platform(f"suite_balcony_{i}", x, y, w)
         e += [enemy(rid, 1, "decomposing_specter", 480, floor, 36, 70),

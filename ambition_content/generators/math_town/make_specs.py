@@ -89,13 +89,15 @@ ZENO = "math_zeno_aqueduct"
 LOBBY, CORRIDOR, LIFT = "math_hotel_lobby", "math_hotel_corridor", "math_hotel_lift"
 #: The hotel's numbered rooms are not rooms of this file: the game resolves
 #: each from its address (`ambition_content::hotel::source`), and these are
-#: the templates it makes them from. The corridor above is section 0, the
-#: landing; `hotel/corridor/0` is its address.
-CORRIDOR_SECTION = "math_hotel_corridor_section"
+#: the templates it makes them from. The corridor above is floor 0's, off
+#: the lobby (`hotel/floor/0`); every other floor's corridor is `FLOOR`'s,
+#: with the lift's landing at its west end. No corridor leads to another
+#: floor: the lift does.
+FLOOR = "math_hotel_floor"
 GUEST_ROOM, GUEST_TWIN, GUEST_SUITE = "math_hotel_guest_room", "math_hotel_guest_room_twin", "math_hotel_guest_suite"
 GIRDLE_APARTMENT, COURTYARD = "math_hotel_girdle_apartment", "math_hotel_courtyard"
 #: The addresses the authored rooms lead to.
-HOTEL_LANDING = "hotel/corridor/0"
+HOTEL_GROUND_FLOOR = "hotel/floor/0"
 #: The hotel's ballroom (a game show of three doors) and the closets behind
 #: its doors: a goat, a car, a goat.
 BALLROOM = "math_hotel_ballroom"
@@ -166,7 +168,7 @@ ROOMS_AT = {
     BALLROOM: (12400, 1440, 800),
     # The hotel's templates, in a row past the practice stage: rooms the
     # game copies to each address, never entered as themselves.
-    CORRIDOR_SECTION: (16400, 1600, 448),
+    FLOOR: (16400, 1600, 448),
     GUEST_ROOM: (18112, 960, 448),
     GUEST_TWIN: (19168, 960, 448),
     GUEST_SUITE: (20224, 1440, 448),
@@ -195,7 +197,7 @@ ROOMS_Y = {
     # town, out of the way of the woods east of the summit.
     **{rid: INSIDES_Y for rid in (CAFE, OFFICE, OBSERVATORY, LOBBY, LIFT, BALLROOM, HALL_STAGE,
                                   GUEST_ROOM, GUEST_TWIN, GUEST_SUITE, GIRDLE_APARTMENT)},
-    CORRIDOR_SECTION: INSIDES_Y + (576 - 64) - (448 - 64),
+    FLOOR: INSIDES_Y + (576 - 64) - (448 - 64),
     COURTYARD: INSIDES_Y - 128,
     CORRIDOR: INSIDES_Y + (576 - 64) - (448 - 64),
     # The woods' floor (y 704) level with the summit (the street's y 560).
@@ -854,8 +856,14 @@ HOTEL_BAY_X = CLIFF1 + 2 * 160
 CORRIDOR_DOORS = list(range(160, 1600 - 100, 240))
 
 
+#: The lobby's door to the haunted spectral wing: a dark arch between the
+#: street door and the ballroom (`math_hotel_props.py` paints it).
+LOBBY_SPECTRAL_X, LOBBY_SPECTRAL_W = 144, 56
+
+
 def hotel_lobby():
-    """Place the desk, lift, ballroom door and east corridor in the lobby."""
+    """Place the desk, the lift, the doors of the ballroom and the spectral
+    wing, and the way east to floor 0's corridor in the lobby."""
     rid = LOBBY
     _, w, h = ROOMS_AT[rid]
     floor = h - INSIDE_FLOOR
@@ -866,12 +874,13 @@ def hotel_lobby():
         solid("west_wall", 0, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
         solid("east_wall", w - WALL, INSIDE_CEILING, WALL, floor - 96 - INSIDE_CEILING - 16),
         door(f"{rid}_door", "out to the street", 40, floor, STREET, f"{rid}_street", height=114),
-        edge(f"{rid}_east", "to the rooms", w - WALL, floor - 96, 96, HOTEL_LANDING, "corridor_west", scene_art=True),
-        door(f"{rid}_lift", "into the lift", 936, floor, LIFT, f"{LIFT}_door", width=88, height=156),
+        edge(f"{rid}_east", "to rooms 1 to 6", w - WALL, floor - 96, 96, HOTEL_GROUND_FLOOR, "corridor_west", scene_art=True),
+        door(f"{rid}_lift", "into the lift", 936, floor, LIFT, f"{LIFT}_door", width=88, height=156, scene_art=True),
+        door(f"{rid}_spectral", "into the haunted spectral wing", LOBBY_SPECTRAL_X, floor,
+             haunted_wing.LANDING, f"{haunted_wing.LANDING}_entry", width=LOBBY_SPECTRAL_W, height=126, scene_art=True),
         door(f"{rid}_ballroom", "to the ballroom", 280, floor, BALLROOM, f"{BALLROOM}_door", width=88, height=120),
         f'( type: "PlayerStart", px: [120, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
         still("hotel_desk_top", 520, floor - 48, 240, 4),
-        framed("hotel_palm_west", "math_hotel_palm", 116, floor - 108),
         framed("hotel_palm_east", "math_hotel_palm", 806, floor - 108),
         framed("hotel_lobby_chair", "math_hotel_chair", 394, floor - 82),
         wanderer("hotel_hylbert", "npc_davy_hylbert", 640, floor, dialogue="davy_hylbert"),
@@ -895,30 +904,34 @@ def pad(zone, name, x, y, w, h, activation, *, presentation=None, skin=None):
             f'activation: "{activation}"{look} ) ),')
 
 
-#: Where a door the art does not paint stands: past the sixth numbered door,
-#: before the east end (the spectral wing's on the landing, the service
-#: lift's in every other section).
-CORRIDOR_SIDE_DOOR = 1460
+#: A floor's lift doors, at the west end of its corridor (x, width).
+LIFT_LANDING_X, LIFT_LANDING_W = 32, 80
 
 
-def corridor_shell(rid, title):
-    """A section of the corridor: the art, its floor, walls and ceiling, its
-    two ends (each a way on, which the game states), its six numbered doors
-    (the art's) with their signs, and the section's sign."""
+def corridor_shell(rid, *, ground):
+    """A floor's corridor: the art, its floor, walls and ceiling, its six
+    numbered doors (drawn) with their signs, and the floor's sign (the game
+    writes it). Floor 0's corridor opens west to the lobby; every other
+    floor's has the lift's landing at its west end. The east end is a wall:
+    no corridor leads to another floor."""
     _, w, h = ROOMS_AT[rid]
     floor = h - INSIDE_FLOOR
     e = [
         f'( type: "Prop", px: [0, {INSIDE_CEILING}], size: [{w}, {floor - INSIDE_CEILING}], fields: ( name: "hotel_corridor_room", kind: "math_hotel_corridor_room" ) ),',
         solid("floor", 0, floor, w, INSIDE_FLOOR),
         solid("ceiling", 0, 0, w, INSIDE_CEILING),
-        solid("west_wall", 0, INSIDE_CEILING, WALL, floor - 96 - INSIDE_CEILING - 16),
-        solid("east_wall", w - WALL, INSIDE_CEILING, WALL, floor - 96 - INSIDE_CEILING - 16),
-        pad("corridor_west", "back toward the lobby", 0, floor - 96, 16, 96, "EdgeExit", presentation="SceneArt"),
-        pad("corridor_east", "more rooms", w - WALL, floor - 96, 16, 96, "EdgeExit", presentation="SceneArt"),
-        label("corridor_sign", w // 2 - 150, floor - 260, title, 300),
-        label("hotel_corridor_sign_east", w - 148, floor - 136, "More rooms →", 128),
-        f'( type: "PlayerStart", px: [120, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
+        solid("east_wall", w - WALL, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
+        label("corridor_sign", w // 2 - 150, floor - 260, "Floor n · rooms 6n+1 to 6n+6", 300),
+        f'( type: "PlayerStart", px: [{LIFT_LANDING_X + LIFT_LANDING_W + 160}, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
     ]
+    if ground:
+        e += [solid("west_wall", 0, INSIDE_CEILING, WALL, floor - 96 - INSIDE_CEILING - 16),
+              pad("corridor_west", "back to the lobby", 0, floor - 96, 16, 96, "EdgeExit", presentation="SceneArt")]
+    else:
+        e += [solid("west_wall", 0, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
+              pad("lift_landing", "into the lift", LIFT_LANDING_X, floor - 156, LIFT_LANDING_W, 156, "Door",
+                  presentation="SceneLabel", skin="math_interior"),
+              label("lift_landing_sign", LIFT_LANDING_X - 8, floor - 196, "LIFT", 96)]
     for k, x in enumerate(CORRIDOR_DOORS):
         # A drawn door: the corridor art paints none at the numbered doors.
         e.append(pad(f"guest_door_{k}", "a guest room", x - 24, floor - 126, 48, 126, "Door",
@@ -928,17 +941,12 @@ def corridor_shell(rid, title):
 
 
 def hotel_corridor():
-    """Section 0 of the corridor of rooms, the landing: rooms 1 to 6, the
-    named guests at their doors, the service trolley, and the door to the
-    haunted spectral wing past the sixth room. Its west end is the lobby;
-    its east end is section 1, and so on for as long as there are numbers."""
+    """Floor 0's corridor, off the lobby: rooms 1 to 6, the named guests at
+    their doors and the service trolley. Its west end is the lobby; its
+    east end is a wall."""
     rid = CORRIDOR
-    e, floor = corridor_shell(rid, "Rooms 1 to 6")
-    e += [door("spectral_door", "into the haunted spectral wing", CORRIDOR_SIDE_DOOR, floor,
-               haunted_wing.LANDING, f"{haunted_wing.LANDING}_entry", height=126)
-          .replace(" ) ),", ', presentation: "SceneLabel", door_skin: "math_interior" ) ),'),
-          framed("hotel_service_trolley", "math_hotel_trolley", CORRIDOR_DOORS[2] + 42, floor - 49),
-          label("spectral_wing_sign", CORRIDOR_SIDE_DOOR - 160, floor - 224, "SPECTRAL WING / No checkout", 280)]
+    e, floor = corridor_shell(rid, ground=True)
+    e += [framed("hotel_service_trolley", "math_hotel_trolley", CORRIDOR_DOORS[2] + 42, floor - 49)]
     # Guest dialogue: the barber, Furrier and Python Goras.
     for character, dialogue, door_k in (("npc_paradox_barber", "hotel_paradox_barber", 2),
                                         ("npc_joseph_furrier", "hotel_joseph_furrier", 3),
@@ -946,19 +954,15 @@ def hotel_corridor():
         x = CORRIDOR_DOORS[door_k] + 50
         e.append(f'( type: "NpcSpawn", px: [{x}, {floor - 64}], size: [32, 64], fields: ( character_id: "{character}", '
                  f'brain_override: "stand_still", prompt: "Talk", dialogue_id: "{dialogue}" ) ),')
-    return rid, room(rid, e, "Hylbert's Hotel: the rooms. There is always one more.", theme=INTERIOR)
+    return rid, room(rid, e, "Hylbert's Hotel: floor 0. There is always one more room.", theme=INTERIOR)
 
 
-def hotel_corridor_section():
-    """Every other section of the corridor (a template): six numbered doors
-    and the service lift back to the lift room, so no guest walks back past
-    every number before theirs."""
-    rid = CORRIDOR_SECTION
-    e, floor = corridor_shell(rid, "Rooms n to n+5")
-    e += [pad("service_lift", "the lift", CORRIDOR_SIDE_DOOR, floor - 126, 48, 126, "Door",
-              presentation="SceneLabel", skin="math_interior"),
-          label("service_lift_sign", CORRIDOR_SIDE_DOOR - 70, floor - 200, "The lift: any room", 200)]
-    return rid, room(rid, e, "Hylbert's Hotel: the rooms. There is always one more.", theme=INTERIOR)
+def hotel_floor():
+    """Every other floor's corridor (a template): the lift's landing at its
+    west end and six numbered doors."""
+    rid = FLOOR
+    e, _floor = corridor_shell(rid, ground=False)
+    return rid, room(rid, e, "Hylbert's Hotel: a floor. There is always one more room.", theme=INTERIOR)
 
 
 def guest_shell(rid):
@@ -1642,7 +1646,7 @@ def fibonacci_meadow():
 #: In the order they are made: a room moved into the place of another is made
 #: after it moved out (Zeno's Aqueduct made way for the gate hall, 2026-12-04).
 ROOMS = (zeno_aqueduct, gate_hall, street, cafe, surveyors_office, observatory, hotel_lobby, hotel_corridor, hotel_lift,
-         hotel_ballroom, hotel_corridor_section, guest_room, guest_room_twin, guest_suite, girdle_apartment, courtyard, hall_stage, fibonacci_meadow, fractal_woods,
+         hotel_ballroom, hotel_floor, guest_room, guest_room_twin, guest_suite, girdle_apartment, courtyard, hall_stage, fibonacci_meadow, fractal_woods,
          mobius_mine, fractal_roots, conjectures, tower_of_hanoi, aqueduct_end)
 ROOMS += haunted_wing.builders(sys.modules[__name__])
 ROOMS += shifting_wing.builders(sys.modules[__name__])
