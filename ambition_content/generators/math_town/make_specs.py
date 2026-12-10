@@ -63,6 +63,7 @@ sys.path.insert(0, str(TOOL_SPECS / "gate_network"))
 sys.path.insert(0, str(TOOL_SPECS))
 import gates  # noqa: E402
 import haunted_wing  # noqa: E402
+import shifting_wing  # noqa: E402
 from district_kit import make_rooms, paint_text, run, supports  # noqa: E402
 
 MATH_LDTK = default_worlds_dir() / "math.ldtk"
@@ -211,6 +212,8 @@ ROOMS_Y = {
 
 ROOMS_AT.update(haunted_wing.ROOMS_AT)
 ROOMS_Y.update(haunted_wing.ROOMS_Y)
+ROOMS_AT.update(shifting_wing.ROOMS_AT)
+ROOMS_Y.update(shifting_wing.ROOMS_Y)
 
 #: Pixels of a town prop's frame to one world unit (`math_town_facades.PX`,
 #: `math_town_terraces.PX`).
@@ -270,7 +273,7 @@ def gate(ring, portal, zone, x, floor, to_room, to_zone, name):
 
 #: The rooms out of town: an NPC on the player's side joins the player's
 #: fights there (`RoomMetadata::dangerous`).
-DANGEROUS = {"math_zeno_aqueduct", *haunted_wing.ROOMS_AT}
+DANGEROUS = {"math_zeno_aqueduct", *haunted_wing.ROOMS_AT, *shifting_wing.ROOMS_AT}
 
 
 def room(rid, entities, label_text, theme=BIOME, *, bg=BG, music=MUSIC, zoom=None, practice=False):
@@ -872,6 +875,11 @@ def hotel_lobby():
         framed("hotel_palm_east", "math_hotel_palm", 806, floor - 108),
         framed("hotel_lobby_chair", "math_hotel_chair", 394, floor - 82),
         wanderer("hotel_hylbert", "npc_davy_hylbert", 640, floor, dialogue="davy_hylbert"),
+        # The register on the desk: how the hotel numbers a guest who asked
+        # for a formula instead of a number (Girdle's: the Gödel number of
+        # his formula, symbol codes as prime powers).
+        label("hotel_register", 470, floor - 250, "REGISTER  □1 ∃2 x3 G4 (5 )6  ·  primes 2 3 5 7 11 13 17", 360),
+        label("hotel_register_girdle", 470, floor - 222, "Girdle: room □∃x G(x), one prime a symbol", 360),
     ]
     return rid, room(rid, e, None, theme=INTERIOR)
 
@@ -972,6 +980,16 @@ def apple(name, x, floor_y):
             f'name: "an apple", held_item: "apple" ) ),')
 
 
+def occupant(x, floor):
+    """An ordinary room's occupancy (the game chooses it from the room's
+    number): the guest's luggage, which the game takes away from a vacant
+    room, and the card on the door side that says which. No named person is
+    in an ordinary room: each named guest has one room."""
+    return [f'( type: "Prop", px: [{x}, {floor - 120}], size: [128, 120], '
+            f'fields: ( name: "guest_luggage", kind: "hylbert_luggage_cart" ) ),',
+            label("guest_room_state", 120, floor - 230, "Do not disturb", 200)]
+
+
 def guest_room():
     """An ordinary guest room (a template): a bed, a lamp, a table by the
     window with an apple on it, a shelf; a guest who has not checked out."""
@@ -984,7 +1002,7 @@ def guest_room():
         piece("guest_bed", "castle_bunk_bed", 560, floor),
         piece("guest_lamp", "household_table_lamp", 500, floor),
         piece("guest_shelf", "math_cafe_shelf", 780, floor - 200),
-        wanderer("guest_resident", "npc_trent", 460, floor, dialogue="trent"),
+        *occupant(780, floor),
     ]
     return rid, room(rid, e, None, theme=INTERIOR)
 
@@ -999,6 +1017,7 @@ def guest_room_twin():
         piece("twin_bed_east", "castle_bunk_bed", 520, floor),
         piece("twin_shelf", "art_stacks_book_shelf", 760, floor),
         apple("twin_apple", 470, floor - 4),
+        *occupant(620, floor),
     ]
     return rid, room(rid, e, None, theme=INTERIOR)
 
@@ -1042,6 +1061,8 @@ def girdle_apartment():
             presentation="SceneLabel", skin="math_interior"),
         label("girdle_door_sign", w - 230, floor - 200, "Courtyard: the orange trees →", 220),
         label("girdle_notes", 700, 80, "□∃x G(x)  (under these axioms)", 300),
+        (f'( type: "NpcSpawn", px: [620, {floor - 64}], size: [32, 64], fields: ( character_id: "npc_girdle", '
+         'brain_override: "stand_still", prompt: "Talk", dialogue_id: "hotel_girdle" ) ),'),
     ]
     return rid, room(rid, e, None, theme=INTERIOR)
 
@@ -1633,6 +1654,7 @@ ROOMS = (zeno_aqueduct, gate_hall, street, cafe, surveyors_office, observatory, 
          hotel_ballroom, hotel_corridor_section, guest_room, guest_room_twin, guest_suite, girdle_apartment, courtyard, hall_stage, fibonacci_meadow, fractal_woods,
          mobius_mine, fractal_roots, conjectures, tower_of_hanoi, aqueduct_end)
 ROOMS += haunted_wing.builders(sys.modules[__name__])
+ROOMS += shifting_wing.builders(sys.modules[__name__])
 
 #: What is painted on an IntGrid layer of a room as it is made (`room`):
 #: (room, layer, value, px, size).
