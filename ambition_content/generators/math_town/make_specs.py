@@ -158,7 +158,7 @@ ROOMS_AT = {
     LOBBY: (8500, 1280, 576),
     CORRIDOR: (8500 + 1280, 1600, 448),
     # The lift's shaft, behind the lobby's lift gate (a door: it is inside).
-    LIFT: (11600, 640, 1600),
+    LIFT: (11600, 640, 448),
     # The ballroom, through a door west of the front desk: one game-show
     # stage, the shape of the screen, so the camera shows all of it: the
     # three doors, the host, and the whole of A NEW CAR's charge
@@ -951,13 +951,13 @@ def hotel_corridor():
 
 def hotel_corridor_section():
     """Every other section of the corridor (a template): six numbered doors
-    and the service lift down to the lobby, so no guest walks back past
+    and the service lift back to the lift room, so no guest walks back past
     every number before theirs."""
     rid = CORRIDOR_SECTION
     e, floor = corridor_shell(rid, "Rooms n to n+5")
-    e += [pad("service_lift", "the service lift to the lobby", CORRIDOR_SIDE_DOOR, floor - 126, 48, 126, "Door",
+    e += [pad("service_lift", "the lift", CORRIDOR_SIDE_DOOR, floor - 126, 48, 126, "Door",
               presentation="SceneLabel", skin="math_interior"),
-          label("service_lift_sign", CORRIDOR_SIDE_DOOR - 70, floor - 200, "Service lift: lobby", 200)]
+          label("service_lift_sign", CORRIDOR_SIDE_DOOR - 70, floor - 200, "The lift: any room", 200)]
     return rid, room(rid, e, "Hylbert's Hotel: the rooms. There is always one more.", theme=INTERIOR)
 
 
@@ -1092,42 +1092,30 @@ def courtyard():
     return rid, room(rid, e, None, theme=BIOME)
 
 
-#: The lift: its car (as Eureka's tether's: `game/ambition_map_assets/ambition_content/generators/eureka/make_specs.py`)
-#: waits a hop over the landing, under the shaft; a body that comes up
-#: through a floor edge stands 69 px over it (`rooms::spawn`), so the car's
-#: top is there and a body that comes round the shaft lands on it.
-LIFT_CAR_X, LIFT_CAR_W, LIFT_CAR_H = 320, 128, 22
-LIFT_EDGE_FEET = 68
-LIFT_HOP = 40
-
-
 def hotel_lift():
-    """The lift, which only goes up: its car carries a rider out of the top
-    of the shaft, and the top comes back in at the bottom, where the car is
-    waiting. Hop off at the landing for the door back to the lobby. The
-    floors are numbered from n."""
+    """The lift, a room off the lobby (Jon, 2026-12-10: "You enter the lift
+    (which should just be a room), where you can enter a floor"). Its panel
+    opens the express keypad (`ambition_content::hotel::express`): enter a
+    room number and the lift goes to that room's floor, at its door. Every
+    floor's service lift comes back here."""
     rid = LIFT
     _, w, h = ROOMS_AT[rid]
-    car_top = h - LIFT_EDGE_FEET
-    landing = car_top + LIFT_HOP
+    floor = h - INSIDE_FLOOR
     e = [
-        f'( type: "Prop", px: [16, 0], size: [{w - 32}, {h}], fields: ( name: "hotel_lift_shaft", kind: "math_hotel_lift_shaft" ) ),',
-        solid("west_wall", 0, 0, WALL, h),
-        solid("east_wall", w - WALL, 0, WALL, h),
-        solid("landing", WALL, landing, LIFT_CAR_X - 32 - WALL, h - landing),
-        door(f"{rid}_door", "back to the lobby", 48, landing, LOBBY, f"{LOBBY}_lift"),
-        f'( type: "PlayerStart", px: [140, {landing - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
-        (f'( type: "MovingPlatform", px: [{LIFT_CAR_X}, {car_top}], size: [{LIFT_CAR_W}, {LIFT_CAR_H}], fields: ( id: "hotel_lift_car", '
-         f'name: "the lift", speed: 260.0, lift_dy: {-(car_top + 60)}.0, one_way: true ) ),'),
-        (f'( type: "LoadingZone", px: [{LIFT_CAR_X}, 0], size: [{LIFT_CAR_W}, 16], fields: ( id: "{rid}_top", name: "up", '
-         f'activation: "EdgeExit", target_room: "{rid}", target_zone: "{rid}_bottom", bidirectional: false ) ),'),
-        (f'( type: "LoadingZone", px: [{LIFT_CAR_X}, {h - 16}], size: [{LIFT_CAR_W}, 16], fields: ( id: "{rid}_bottom", name: "the bottom of the shaft", '
-         f'activation: "EdgeExit", target_room: "{rid}", target_zone: "{rid}_top", bidirectional: false ) ),'),
-        label(f"{rid}_dial", 60, landing - 200, "Floors: 1, 2, 3, ..., and up", 300),
+        solid("floor", 0, floor, w, INSIDE_FLOOR),
+        solid("ceiling", 0, 0, w, INSIDE_CEILING),
+        solid("west_wall", 0, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
+        solid("east_wall", w - WALL, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
+        door(f"{rid}_door", "back to the lobby", 48, floor, LOBBY, f"{LOBBY}_lift"),
+        f'( type: "PlayerStart", px: [160, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
+        # The panel: a press opens the keypad for the body that pressed it.
+        (f'( type: "Switch", px: [{w // 2 - 12}, {floor - 32}], size: [24, 32], fields: ( id: "hotel_lift_panel", '
+         'name: "the lift panel", prompt: "Choose a floor", action: "Activate", target_encounter: "" ) ),'),
+        label(f"{rid}_sign", w // 2 - 200, floor - 250, "THE LIFT", 400),
+        label(f"{rid}_panel_sign", w // 2 - 200, floor - 200, "Press the panel and enter a room number: the lift stops at its door.", 400),
+        piece("lift_lamp", "household_floor_lamp", w - 160, floor),
     ]
-    for k, y in enumerate(range(h - 360, 100, -320)):
-        e.append(label(f"{rid}_floor_{k}", LIFT_CAR_X + LIFT_CAR_W + 20, y, "FLOOR n" if k == 0 else f"FLOOR n+{k}", 160))
-    return rid, room(rid, e, "Hylbert's Hotel: the lift. It only goes up.", theme=INTERIOR)
+    return rid, room(rid, e, "Hylbert's Hotel: the lift. Any room, by number.", theme=INTERIOR)
 
 
 #: The stage (`math_ballroom_props.py` draws on these numbers): each
