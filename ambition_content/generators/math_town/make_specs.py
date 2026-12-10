@@ -876,6 +876,7 @@ def hotel_lobby():
         door(f"{rid}_door", "out to the street", 40, floor, STREET, f"{rid}_street", height=114),
         edge(f"{rid}_east", "to rooms 1 to 6", w - WALL, floor - 96, 96, HOTEL_GROUND_FLOOR, "corridor_west", scene_art=True),
         door(f"{rid}_lift", "into the lift", 936, floor, LIFT, f"{LIFT}_door", width=88, height=156, scene_art=True),
+        lift_doors("lobby_lift_doors", 936, floor),
         door(f"{rid}_spectral", "into the haunted spectral wing", LOBBY_SPECTRAL_X, floor,
              haunted_wing.LANDING, f"{haunted_wing.LANDING}_entry", width=LOBBY_SPECTRAL_W, height=126, scene_art=True),
         door(f"{rid}_ballroom", "to the ballroom", 280, floor, BALLROOM, f"{BALLROOM}_door", width=88, height=120),
@@ -905,7 +906,15 @@ def pad(zone, name, x, y, w, h, activation, *, presentation=None, skin=None):
 
 
 #: A floor's lift doors, at the west end of its corridor (x, width).
-LIFT_LANDING_X, LIFT_LANDING_W = 32, 80
+LIFT_LANDING_X, LIFT_LANDING_W = 24, 88
+
+
+def lift_doors(name, zone_x, floor):
+    """The lift's doors over a lift door zone (88 wide at `zone_x`): brass,
+    with the floor indicator over them. The game shows them open or shut as
+    the lift's state says (`ambition_content::presentation::hotel_lift`)."""
+    return (f'( type: "Prop", px: [{zone_x - 16}, {floor - 200}], size: [120, 200], '
+            f'fields: ( name: "{name}", kind: "math_hotel_lift_doors" ) ),')
 
 
 def corridor_shell(rid, *, ground):
@@ -930,8 +939,8 @@ def corridor_shell(rid, *, ground):
     else:
         e += [solid("west_wall", 0, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
               pad("lift_landing", "into the lift", LIFT_LANDING_X, floor - 156, LIFT_LANDING_W, 156, "Door",
-                  presentation="SceneLabel", skin="math_interior"),
-              label("lift_landing_sign", LIFT_LANDING_X - 8, floor - 196, "LIFT", 96)]
+                  presentation="SceneArt"),
+              lift_doors("landing_lift_doors", LIFT_LANDING_X, floor)]
     for k, x in enumerate(CORRIDOR_DOORS):
         # A drawn door: the corridor art paints none at the numbered doors.
         e.append(pad(f"guest_door_{k}", "a guest room", x - 24, floor - 126, 48, 126, "Door",
@@ -1097,29 +1106,30 @@ def courtyard():
 
 
 def hotel_lift():
-    """The lift, a room off the lobby (Jon, 2026-12-10: "You enter the lift
-    (which should just be a room), where you can enter a floor"). Its panel
-    opens the express keypad (`ambition_content::hotel::express`): enter a
-    room number and the lift goes to that room's floor, at its door. Every
-    floor's service lift comes back here."""
+    """The lift's cabin, a room of its own (Jon, 2026-12-10: "You enter the
+    lift (which should just be a room)"). One cabin stops at every floor: its
+    doors open on the landing of the floor it stands at
+    (`ambition_content::hotel::lift`). Its panel opens the keypad: go to a
+    floor, or find a room."""
     rid = LIFT
     _, w, h = ROOMS_AT[rid]
     floor = h - INSIDE_FLOOR
     e = [
+        f'( type: "Prop", px: [16, {INSIDE_CEILING}], size: [{w - 32}, {floor - INSIDE_CEILING}], fields: ( name: "lift_cabin", kind: "math_hotel_lift_cabin" ) ),',
         solid("floor", 0, floor, w, INSIDE_FLOOR),
         solid("ceiling", 0, 0, w, INSIDE_CEILING),
         solid("west_wall", 0, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
         solid("east_wall", w - WALL, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
-        door(f"{rid}_door", "back to the lobby", 48, floor, LOBBY, f"{LOBBY}_lift"),
-        f'( type: "PlayerStart", px: [160, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
+        # The cabin's doors: their far side is the landing of the floor the
+        # cabin stands at (a live route); authored, they lead to the lobby.
+        door(f"{rid}_door", "out of the lift", 48, floor, LOBBY, f"{LOBBY}_lift", width=88, height=156, scene_art=True),
+        lift_doors("cabin_lift_doors", 48, floor),
+        f'( type: "PlayerStart", px: [200, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
         # The panel: a press opens the keypad for the body that pressed it.
-        (f'( type: "Switch", px: [{w // 2 - 12}, {floor - 32}], size: [24, 32], fields: ( id: "hotel_lift_panel", '
+        (f'( type: "Switch", px: [{w // 2 - 12}, {floor - 72}], size: [24, 32], fields: ( id: "hotel_lift_panel", '
          'name: "the lift panel", prompt: "Choose a floor", action: "Activate", target_encounter: "" ) ),'),
-        label(f"{rid}_sign", w // 2 - 200, floor - 250, "THE LIFT", 400),
-        label(f"{rid}_panel_sign", w // 2 - 200, floor - 200, "Press the panel and enter a room number: the lift stops at its door.", 400),
-        piece("lift_lamp", "household_floor_lamp", w - 160, floor),
     ]
-    return rid, room(rid, e, "Hylbert's Hotel: the lift. Any room, by number.", theme=INTERIOR)
+    return rid, room(rid, e, None, theme=INTERIOR)
 
 
 #: The stage (`math_ballroom_props.py` draws on these numbers): each

@@ -11,7 +11,7 @@
 	"iid": "ambition-math-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 213174,
+	"nextUid": 213215,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -19525,6 +19525,31 @@
 							]
 						},
 						{
+							"__identifier": "Prop",
+							"__grid": [57,19],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 9420,
+							"__worldY": 2712,
+							"iid": "Prop-213181",
+							"width": 120,
+							"height": 200,
+							"defUid": 4351,
+							"px": [920,312],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "lobby_lift_doors", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["lobby_lift_doors"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "math_hotel_lift_doors", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["math_hotel_lift_doors"]
+								}] }
+							]
+						},
+						{
 							"__identifier": "LoadingZone",
 							"__grid": [9,24],
 							"__pivot": [0,0],
@@ -20182,27 +20207,52 @@
 					"gridTiles": [],
 					"entityInstances": [
 						{
+							"__identifier": "Prop",
+							"__grid": [1,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 11616,
+							"__worldY": 2432,
+							"iid": "Prop-213198",
+							"width": 608,
+							"height": 352,
+							"defUid": 4351,
+							"px": [16,32],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "lift_cabin", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["lift_cabin"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "math_hotel_lift_cabin", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["math_hotel_lift_cabin"]
+								}] }
+							]
+						},
+						{
 							"__identifier": "LoadingZone",
-							"__grid": [3,18],
+							"__grid": [3,14],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FFD166",
 							"__worldX": 11648,
-							"__worldY": 2688,
-							"iid": "LoadingZone-212925",
-							"width": 48,
-							"height": 96,
+							"__worldY": 2628,
+							"iid": "LoadingZone-213199",
+							"width": 88,
+							"height": 156,
 							"defUid": 2002,
-							"px": [48,288],
+							"px": [48,228],
 							"fieldInstances": [
 								{ "__identifier": "id", "__type": "String", "__value": "math_hotel_lift_door", "__tile": null, "defUid": 3002, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["math_hotel_lift_door"]
 								}] },
-								{ "__identifier": "name", "__type": "String", "__value": "back to the lobby", "__tile": null, "defUid": 3003, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "out of the lift", "__tile": null, "defUid": 3003, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["back to the lobby"]
+									"params": ["out of the lift"]
 								}] },
 								{ "__identifier": "activation", "__type": "String", "__value": "Door", "__tile": null, "defUid": 3004, "realEditorValues": [] },
 								{ "__identifier": "target_room", "__type": "String", "__value": "math_hotel_lobby", "__tile": null, "defUid": 3005, "realEditorValues": [{
@@ -20213,23 +20263,52 @@
 									"id": "V_String",
 									"params": ["math_hotel_lobby_lift"]
 								}] },
-								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
+								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "SceneArt", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["SceneArt"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [2,11],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 11632,
+							"__worldY": 2584,
+							"iid": "Prop-213200",
+							"width": 120,
+							"height": 200,
+							"defUid": 4351,
+							"px": [32,184],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "cabin_lift_doors", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["cabin_lift_doors"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "math_hotel_lift_doors", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["math_hotel_lift_doors"]
+								}] }
 							]
 						},
 						{
 							"__identifier": "PlayerStart",
-							"__grid": [10,21],
+							"__grid": [12,21],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#41D1FF",
-							"__worldX": 11760,
+							"__worldX": 11800,
 							"__worldY": 2738,
-							"iid": "PlayerStart-212926",
+							"iid": "PlayerStart-213201",
 							"width": 28,
 							"height": 46,
 							"defUid": 2000,
-							"px": [160,338],
+							"px": [200,338],
 							"fieldInstances": [{ "__identifier": "name", "__type": "String", "__value": "math_hotel_lift_spawn", "__tile": null, "defUid": 3000, "realEditorValues": [{
 								"id": "V_String",
 								"params": ["math_hotel_lift_spawn"]
@@ -20237,18 +20316,18 @@
 						},
 						{
 							"__identifier": "Switch",
-							"__grid": [19,22],
+							"__grid": [19,19],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FFC857",
 							"__worldX": 11908,
-							"__worldY": 2752,
-							"iid": "Switch-212927",
+							"__worldY": 2712,
+							"iid": "Switch-213202",
 							"width": 24,
 							"height": 32,
 							"defUid": 4051,
-							"px": [308,352],
+							"px": [308,312],
 							"fieldInstances": [
 								{ "__identifier": "id", "__type": "String", "__value": "hotel_lift_panel", "__tile": null, "defUid": 4046, "realEditorValues": [{
 									"id": "V_String",
@@ -20267,109 +20346,6 @@
 									"id": "V_String",
 									"params": ["Activate"]
 								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [7,8],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 11720,
-							"__worldY": 2534,
-							"iid": "DebugLabel-212928",
-							"width": 400,
-							"height": 24,
-							"defUid": 2007,
-							"px": [120,134],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "math_hotel_lift_sign", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["math_hotel_lift_sign"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "THE LIFT", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["THE LIFT"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [7,11],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 11720,
-							"__worldY": 2584,
-							"iid": "DebugLabel-212929",
-							"width": 400,
-							"height": 24,
-							"defUid": 2007,
-							"px": [120,184],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "math_hotel_lift_panel_sign", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["math_hotel_lift_panel_sign"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "Press the panel and enter a room number: the lift stops at its door.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Press the panel and enter a room number: the lift stops at its door."]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "Prop",
-							"__grid": [30,17],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#9966CC",
-							"__worldX": 12080,
-							"__worldY": 2682,
-							"iid": "Prop-212930",
-							"width": 48,
-							"height": 102,
-							"defUid": 4351,
-							"px": [480,282],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "lift_lamp", "__tile": null, "defUid": 4349, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["lift_lamp"]
-								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "household_floor_lamp", "__tile": null, "defUid": 4350, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["household_floor_lamp"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [4,2],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 11670,
-							"__worldY": 2440,
-							"iid": "DebugLabel-208673",
-							"width": 500,
-							"height": 24,
-							"defUid": 2007,
-							"px": [70,40],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "math_hotel_lift_label", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["math_hotel_lift_label"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "Hylbert's Hotel: the lift. Any room, by number.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Hylbert's Hotel: the lift. Any room, by number."]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
 							]
 						}
 					]
@@ -56375,18 +56351,18 @@
 						},
 						{
 							"__identifier": "LoadingZone",
-							"__grid": [2,14],
+							"__grid": [1,14],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FFD166",
-							"__worldX": 16432,
+							"__worldX": 16424,
 							"__worldY": 2756,
-							"iid": "LoadingZone-213107",
-							"width": 80,
+							"iid": "LoadingZone-213213",
+							"width": 88,
 							"height": 156,
 							"defUid": 2002,
-							"px": [32,228],
+							"px": [24,228],
 							"fieldInstances": [
 								{ "__identifier": "id", "__type": "String", "__value": "lift_landing", "__tile": null, "defUid": 3002, "realEditorValues": [{
 									"id": "V_String",
@@ -56397,40 +56373,35 @@
 									"params": ["into the lift"]
 								}] },
 								{ "__identifier": "activation", "__type": "String", "__value": "Door", "__tile": null, "defUid": 3004, "realEditorValues": [] },
-								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "SceneLabel", "__tile": null, "defUid": 210871, "realEditorValues": [{
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "SceneArt", "__tile": null, "defUid": 210871, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["SceneLabel"]
-								}] },
-								{ "__identifier": "door_skin", "__type": "String", "__value": "math_interior", "__tile": null, "defUid": 212346, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["math_interior"]
+									"params": ["SceneArt"]
 								}] }
 							]
 						},
 						{
-							"__identifier": "DebugLabel",
-							"__grid": [1,11],
+							"__identifier": "Prop",
+							"__grid": [0,11],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 16424,
-							"__worldY": 2716,
-							"iid": "DebugLabel-213108",
-							"width": 96,
-							"height": 24,
-							"defUid": 2007,
-							"px": [24,188],
+							"__smartColor": "#9966CC",
+							"__worldX": 16408,
+							"__worldY": 2712,
+							"iid": "Prop-213214",
+							"width": 120,
+							"height": 200,
+							"defUid": 4351,
+							"px": [8,184],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "lift_landing_sign", "__tile": null, "defUid": 3015, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "landing_lift_doors", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["lift_landing_sign"]
+									"params": ["landing_lift_doors"]
 								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "LIFT", "__tile": null, "defUid": 3016, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "math_hotel_lift_doors", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["LIFT"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+									"params": ["math_hotel_lift_doors"]
+								}] }
 							]
 						},
 						{
