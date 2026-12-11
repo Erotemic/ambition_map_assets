@@ -34,11 +34,14 @@ def exterior(rid, west, east=None):
     return entities
 
 
-def steps(name, points):
-    return [
-        ledge(f"{name}_{i + 1}", x, y, w)
-        for i, (x, y, w) in enumerate(points)
-    ]
+def steps(name, points, *, scene_art=False):
+    if scene_art:
+        return [
+            entity("MovingPlatform", x, y, w, 4, id=f"{name}_{i + 1}", name=f"{name}_{i + 1}",
+                   speed=0.0, one_way=True, visual="none")
+            for i, (x, y, w) in enumerate(points)
+        ]
+    return [ledge(f"{name}_{i + 1}", x, y, w) for i, (x, y, w) in enumerate(points)]
 
 
 def fixture(kind, x, floor, w, h, *, name=None):
@@ -68,11 +71,12 @@ def rail_cut():
 def terminus():
     return [
         fixture("depot", 200, FLOOR, 1472, 470),
+        fixture("station_walk", 480, FLOOR, 1568, 192),
         fixture("signal", 1680, FLOOR, 112, 296),
         *exterior(TERMINUS, ("west down the capital line", RAIL_CUT, f"{RAIL_CUT}_east"),
                   ("to Terrace Market", MARKET, f"{MARKET}_west")),
-        *steps("station_platform_steps", [(480, 576, 136), (608, 512, 152), (752, WALK, TERMINUS_W - 752)]),
-        supports(464, WALK - 16, TERMINUS_W - 464, FLOOR - WALK + 16, clip=True),
+        *steps("station_platform_steps", [(480, 576, 136), (608, 512, 152),
+                                          (752, WALK, TERMINUS_W - 752)], scene_art=True),
         edge(f"{TERMINUS}_gallery_east", "over the market", TERMINUS_W - WALL, WALK,
              MARKET, f"{MARKET}_gallery_west", h=84),
         resident("npc_capital_dispatcher", "capital_dispatcher", 910, FLOOR, w=36, h=66),
