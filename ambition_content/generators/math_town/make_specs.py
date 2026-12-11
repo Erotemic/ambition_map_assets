@@ -1833,6 +1833,24 @@ HANOI_NEEDLE_FRAME = (-14, -554, 14, 0)
 HANOI_MOVES = 555_039
 
 
+def hotel_galleries(count):
+    """Stack copies of the gallery at one frame height per turn."""
+    from ambition_ldtk_tools.edit.look import published_sheet, sheet_facts
+
+    kind = "math_hotel_helix"
+    sheet = published_sheet(kind)
+    if sheet is None:
+        raise SystemExit(f"{kind}: publish the gallery sprite before placing its turns")
+    width, height = (pixels / PROP_PX for pixels in sheet_facts(sheet)["frame"])
+    overlap = 2
+    pitch = height - overlap
+    return [
+        framed(f"hotel_gallery_{i}", kind if i < count else f"{kind}_fade",
+               HOTEL_DOOR_X - width / 2, HOTEL_COURT_Y - i * pitch - overlap)
+        for i in range(1, count + 1)
+    ]
+
+
 def aqueduct_end():
     """Place the hotel on the bluff above the gate hall."""
     rid = AQUEDUCT_END
@@ -1847,7 +1865,7 @@ def aqueduct_end():
         solid("hotel_bluff_stone", HOTEL_BLUFF_X + 144, HOTEL_COURT_Y + 28, 440, DECK - HOTEL_COURT_Y - 28),
         line("hotel_bluff_walk", [(HOTEL_BLUFF_X, DECK), (HOTEL_BLUFF_X + 144, HOTEL_COURT_Y),
                                  (HOTEL_BLUFF_X + 584, HOTEL_COURT_Y), (HOTEL_BLUFF_X + 712, DECK)]),
-        framed("hotel_winding_galleries", "math_hotel_helix", HOTEL_DOOR_X - 280, HOTEL_COURT_Y - 480),
+        *hotel_galleries(6),
         framed("hylbert_hotel_front", "math_hotel_bluff", HOTEL_BLUFF_X, HOTEL_COURT_Y - 90),
         framed("hotel_planter_west", "math_hotel_planter", HOTEL_DOOR_X - 119, HOTEL_COURT_Y - 50),
         framed("hotel_planter_east", "math_hotel_planter", HOTEL_DOOR_X + 96, HOTEL_COURT_Y - 50),
