@@ -1847,7 +1847,7 @@ def aqueduct_end():
         solid("hotel_bluff_stone", HOTEL_BLUFF_X + 144, HOTEL_COURT_Y + 28, 440, DECK - HOTEL_COURT_Y - 28),
         line("hotel_bluff_walk", [(HOTEL_BLUFF_X, DECK), (HOTEL_BLUFF_X + 144, HOTEL_COURT_Y),
                                  (HOTEL_BLUFF_X + 584, HOTEL_COURT_Y), (HOTEL_BLUFF_X + 712, DECK)]),
-        framed("hotel_winding_galleries", "math_hotel_helix", HOTEL_DOOR_X - 224, HOTEL_COURT_Y - 480),
+        framed("hotel_winding_galleries", "math_hotel_helix", HOTEL_DOOR_X - 280, HOTEL_COURT_Y - 480),
         framed("hylbert_hotel_front", "math_hotel_bluff", HOTEL_BLUFF_X, HOTEL_COURT_Y - 90),
         framed("hotel_planter_west", "math_hotel_planter", HOTEL_DOOR_X - 119, HOTEL_COURT_Y - 50),
         framed("hotel_planter_east", "math_hotel_planter", HOTEL_DOOR_X + 96, HOTEL_COURT_Y - 50),
