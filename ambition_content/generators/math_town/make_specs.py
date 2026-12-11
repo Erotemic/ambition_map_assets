@@ -888,14 +888,11 @@ LOBBY_SPECTRAL_X, LOBBY_SPECTRAL_W = 144, 56
 
 
 def floor_tiles(w, floor):
-    """A hotel room's floor art: the 320-wide floor tile, repeated across
-    the room, drawn in front of bodies like the floor it shows. A room not a
-    whole number of tiles wide ends on a tile that overlaps the one before
-    it by a multiple of 160 (the tile's patterns repeat in 160: no seam)."""
-    xs = [min(x, w - 320) for x in range(0, w, 320)]
-    assert all(x % 160 == 0 for x in xs), f"a hotel room {w} wide is not a multiple of 160"
-    return [(f'( type: "Prop", px: [{x}, {floor}], size: [320, 64], fields: ( name: "floor_tile_{i}", '
-             f'kind: "math_hotel_floor_tile", draw: "Enclosure" ) ),') for i, x in enumerate(xs)]
+    """A hotel room's floor art: the floor tile repeated across the room
+    (`prop_sheets.ron` gives its repeat), drawn in front of bodies like the
+    floor it shows."""
+    return [f'( type: "Prop", px: [0, {floor}], size: [{w}, 64], fields: ( name: "floor_tile", '
+            f'kind: "math_hotel_floor_tile", draw: "Enclosure" ) ),']
 
 
 def hotel_lobby():
@@ -1044,19 +1041,46 @@ def hotel_floor():
     return rid, room(rid, e, "Hylbert's Hotel: a floor. There is always one more room.", theme=INTERIOR)
 
 
-def guest_shell(rid):
-    """A guest room (a template): its floor, walls and ceiling, its door
-    back to the corridor at its west end, and its number over the door."""
+#: The wallpapers of the guest rooms (`math_hotel_furniture.py`).
+PAPERS = ("claret", "green", "blue")
+
+
+def pick(group, variant, kind, x, bottom, k=0):
+    """Furniture `kind` that is one variant of a room's `group`: the game
+    keeps one variant of each group, chosen by the room's number
+    (`ambition_content::hotel::source` `furnish`). Every prop of the chosen
+    variant stays; the other variants' props go."""
+    return piece(f"pick.{group}.{variant}.{k}", kind, x, bottom)
+
+
+def walls(w, floor, paper=None):
+    """A guest room's walls, ceiling to floor: the paper `paper`, or (None)
+    every paper as a variant of the group `paper`."""
+    def wall(name, paper):
+        return (f'( type: "Prop", px: [0, {INSIDE_CEILING}], size: [{w}, {floor - INSIDE_CEILING}], '
+                f'fields: ( name: "{name}", kind: "math_hotel_wall_{paper}" ) ),')
+    if paper:
+        return [wall("guest_wall", paper)]
+    return [wall(f"pick.paper.{paper}.0", paper) for paper in PAPERS]
+
+
+def guest_shell(rid, paper=None):
+    """A guest room (a template): its walls (`paper`, or a choice of every
+    paper), floor and ceiling, its door back to the corridor at its west
+    end, and its number over the door."""
     _, w, h = ROOMS_AT[rid]
     floor = h - INSIDE_FLOOR
     return [
+        *walls(w, floor, paper),
         solid("floor", 0, floor, w, INSIDE_FLOOR),
         *floor_tiles(w, floor),
         solid("ceiling", 0, 0, w, INSIDE_CEILING),
         solid("west_wall", 0, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
         solid("east_wall", w - WALL, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
         pad("guest_room_door", "back to the corridor", 40, floor - 96, 48, 96, "Door"),
-        label("guest_room_sign", 24, floor - 176, "Room n", 260),
+        # The room's number and its card, over the door, clear of the
+        # furniture beside it (which is under them).
+        label("guest_room_sign", 0, floor - 236, "Room n", 128),
         f'( type: "PlayerStart", px: [120, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
     ], floor
 
@@ -1069,70 +1093,128 @@ def apple(name, x, floor_y):
 
 def occupant(x, floor):
     """An ordinary room's occupancy (the game chooses it from the room's
-    number): the guest's luggage, which the game takes away from a vacant
-    room, and the card on the door side that says which. No named person is
-    in an ordinary room: each named guest has one room."""
-    return [f'( type: "Prop", px: [{x}, {floor - 120}], size: [128, 120], '
-            f'fields: ( name: "guest_luggage", kind: "hylbert_luggage_cart" ) ),',
-            label("guest_room_state", 120, floor - 230, "Do not disturb", 200)]
+    number): the guest's luggage (a suitcase on its rack, or a trunk), which
+    the game takes away from a vacant room, and the card on the door side
+    that says which. No named person is in an ordinary room: each named
+    guest has one room."""
+    return [pick("luggage", "rack", "math_hotel_luggage", x, floor),
+            pick("luggage", "trunk", "math_hotel_trunk", x - 6, floor),
+            label("guest_room_state", 0, floor - 212, "Do not disturb", 128)]
+
+
+def bedside(x, floor, name, *, phone=True):
+    """A nightstand at `x` with its lamp (and telephone), and an apple on it."""
+    top = floor - 50
+    e = [piece(f"{name}_nightstand", "math_hotel_nightstand", x, floor),
+         piece(f"{name}_lamp", "math_hotel_table_lamp", x + 2, top),
+         apple(f"{name}_apple", x + 30, top)]
+    if phone:
+        e.append(piece(f"{name}_telephone", "math_hotel_telephone", x + 22, top - 14))
+    return e
+
+
+def west_and_art(floor):
+    """The groups every ordinary room has by its door: a wardrobe or a
+    washstand, and over the writing place a painting (one of three)."""
+    return [
+        pick("west", "wardrobe", "math_hotel_wardrobe", 112, floor),
+        pick("west", "washstand", "math_hotel_washstand", 118, floor),
+        pick("art", "harbour", "math_hotel_painting_harbour", 262, floor - 172),
+        pick("art", "hylbert", "math_hotel_painting_hylbert", 272, floor - 172),
+        pick("art", "proof", "math_hotel_painting_proof", 268, floor - 172),
+    ]
+
+
+def seat(x, floor):
+    """The group `seat` at `x`: a writing desk and its chair, or an armchair
+    and a standard lamp."""
+    return [
+        pick("seat", "desk", "math_hotel_writing_desk", x, floor),
+        pick("seat", "desk", "math_hotel_desk_chair", x + 70, floor, k=1),
+        pick("seat", "armchair", "math_hotel_armchair", x + 10, floor),
+        pick("seat", "armchair", "math_hotel_floor_lamp", x + 96, floor, k=1),
+    ]
 
 
 def guest_room():
-    """An ordinary guest room (a template): a bed, a lamp, a table by the
-    window with an apple on it, a shelf; a guest who has not checked out."""
+    """An ordinary guest room (a template): by the door a wardrobe or a
+    washstand; a desk or an armchair under a painting; a nightstand; a
+    double bed (claret or green); a window over the radiator; the guest's
+    luggage. The game chooses each group's variant by the room's number."""
     rid = GUEST_ROOM
     e, floor = guest_shell(rid)
     e += [
-        piece("guest_window", "math_cafe_window", 300, floor - 150),
-        piece("guest_table", "math_cafe_table", 330, floor),
-        apple("guest_apple", 362, floor - 52),
-        piece("guest_bed", "castle_bunk_bed", 560, floor),
-        piece("guest_lamp", "household_table_lamp", 500, floor),
-        piece("guest_shelf", "math_cafe_shelf", 780, floor - 200),
-        *occupant(780, floor),
+        *west_and_art(floor),
+        *seat(236, floor),
+        *bedside(420, floor, "guest"),
+        pick("bed", "claret", "math_hotel_bed_double_claret", 470, floor),
+        pick("bed", "green", "math_hotel_bed_double_green", 470, floor),
+        piece("guest_window", "math_hotel_window", 712, floor - 160),
+        piece("guest_radiator", "math_hotel_radiator", 728, floor),
+        *occupant(850, floor),
     ]
     return rid, room(rid, e, None, theme=INTERIOR)
 
 
 def guest_room_twin():
-    """A twin room (a template): two beds and a floor lamp, a shelf of books."""
+    """A twin room (a template): two single beds (blue or cream) with a
+    nightstand between them, a painting over them, a desk or an armchair,
+    the guest's luggage."""
     rid = GUEST_TWIN
     e, floor = guest_shell(rid)
     e += [
-        piece("twin_bed_west", "castle_bunk_bed", 220, floor),
-        piece("twin_lamp", "household_floor_lamp", 420, floor),
-        piece("twin_bed_east", "castle_bunk_bed", 520, floor),
-        piece("twin_shelf", "art_stacks_book_shelf", 760, floor),
-        apple("twin_apple", 470, floor - 4),
-        *occupant(620, floor),
+        pick("west", "wardrobe", "math_hotel_wardrobe", 112, floor),
+        pick("west", "washstand", "math_hotel_washstand", 118, floor),
+        pick("bed", "blue", "math_hotel_bed_single_blue", 230, floor),
+        pick("bed", "blue", "math_hotel_bed_single_blue", 452, floor, k=1),
+        pick("bed", "cream", "math_hotel_bed_single_cream", 230, floor),
+        pick("bed", "cream", "math_hotel_bed_single_cream", 452, floor, k=1),
+        *bedside(402, floor, "twin"),
+        pick("art", "harbour", "math_hotel_painting_harbour", 386, floor - 172),
+        pick("art", "hylbert", "math_hotel_painting_hylbert", 396, floor - 172),
+        pick("art", "proof", "math_hotel_painting_proof", 392, floor - 172),
+        *seat(660, floor),
+        *occupant(850, floor),
     ]
     return rid, room(rid, e, None, theme=INTERIOR)
 
 
 def guest_suite():
-    """A suite (a template, for a perfect square): a sitting room of tables
-    and lamps, the bed beyond it, and a bowl of apples."""
+    """A suite (a template, for a perfect square): a sitting room (a window
+    over the radiator, an armchair, a desk, a portrait of the proprietor),
+    the dressing corner, and the bedroom beyond (a double bed, claret or
+    green)."""
     rid = GUEST_SUITE
     e, floor = guest_shell(rid)
     e += [
-        piece("suite_window", "math_cafe_window", 240, floor - 150),
-        piece("suite_table_a", "math_cafe_table", 260, floor),
-        piece("suite_table_b", "math_cafe_table", 420, floor),
-        apple("suite_apple", 292, floor - 52),
-        piece("suite_lamp", "household_floor_lamp", 600, floor),
-        piece("suite_shelf", "art_stacks_book_shelf", 700, floor),
-        piece("suite_bed", "castle_bunk_bed", 1000, floor),
-        piece("suite_bed_lamp", "household_table_lamp", 1220, floor),
+        piece("suite_window", "math_hotel_window", 180, floor - 160),
+        piece("suite_radiator", "math_hotel_radiator", 196, floor),
+        piece("suite_armchair", "math_hotel_armchair", 320, floor),
+        piece("suite_lamp", "math_hotel_floor_lamp", 408, floor),
+        piece("suite_desk", "math_hotel_writing_desk", 480, floor),
+        piece("suite_chair", "math_hotel_desk_chair", 550, floor),
+        piece("suite_portrait", "math_hotel_painting_hylbert", 516, floor - 172),
+        piece("suite_wardrobe", "math_hotel_wardrobe", 700, floor),
+        piece("suite_washstand", "math_hotel_washstand", 820, floor),
+        *bedside(940, floor, "suite"),
+        pick("bed", "claret", "math_hotel_bed_double_claret", 990, floor),
+        pick("bed", "green", "math_hotel_bed_double_green", 990, floor),
+        piece("suite_bedside_east", "math_hotel_nightstand", 1216, floor),
+        piece("suite_bedside_east_lamp", "math_hotel_table_lamp", 1218, floor - 50),
+        piece("suite_painting", "math_hotel_painting_harbour", 1060, floor - 180),
+        piece("suite_trunk", "math_hotel_trunk", 1300, floor),
         label("suite_sign", 260, 80, "A SQUARE SUITE: n = k × k", 300),
     ]
     return rid, room(rid, e, None, theme=INTERIOR)
 
 
-def resident_room(rid, character, dialogue, pieces):
+def resident_room(rid, character, dialogue, paper, pieces):
     """A named guest's room on floor 0 (a template the game puts at that
-    guest's number): the guest, at home, and the room's furniture."""
-    e, floor = guest_shell(rid)
-    e += [piece(name, kind, x, floor) for name, kind, x in pieces]
+    guest's number): the guest, at home, on the paper `paper`, and the
+    room's furniture, (name, kind, x) on the floor or (name, kind, x, bottom)."""
+    e, floor = guest_shell(rid, paper)
+    for name, kind, x, *bottom in pieces:
+        e.append(piece(name, kind, x, floor - (bottom[0] if bottom else 0)))
     e.append(apple("resident_apple", 400, floor))
     e.append(f'( type: "NpcSpawn", px: [480, {floor - 64}], size: [32, 64], fields: ( character_id: "{character}", '
              f'brain_override: "stand_still", prompt: "Talk", dialogue_id: "{dialogue}" ) ),')
@@ -1141,24 +1223,29 @@ def resident_room(rid, character, dialogue, pieces):
 
 def room_barber():
     """Room 3: the paradox barber, who shaves every guest who does not
-    shave himself, among his chair and mirrors."""
-    return resident_room(ROOM_BARBER, "npc_paradox_barber", "hotel_paradox_barber",
-                         [("barber_chair", "math_hotel_chair", 640), ("barber_shelf", "math_cafe_shelf", 760),
-                          ("barber_lamp", "household_floor_lamp", 300)])
+    shave himself: his washstand and its mirror, the chair he shaves in."""
+    return resident_room(ROOM_BARBER, "npc_paradox_barber", "hotel_paradox_barber", "claret",
+                         [("barber_lamp", "math_hotel_floor_lamp", 300), ("barber_washstand", "math_hotel_washstand", 590),
+                          ("barber_chair", "math_hotel_armchair", 690), ("barber_radiator", "math_hotel_radiator", 830)])
 
 
 def room_furrier():
-    """Room 4: Joseph Furrier, among his furs and his waves."""
-    return resident_room(ROOM_FURRIER, "npc_joseph_furrier", "hotel_joseph_furrier",
-                         [("furrier_bed", "castle_bunk_bed", 640), ("furrier_lamp", "household_table_lamp", 300),
-                          ("furrier_shelf", "art_stacks_book_shelf", 780)])
+    """Room 4: Joseph Furrier: his wardrobe of furs, his bed, a painting of
+    the waves."""
+    return resident_room(ROOM_FURRIER, "npc_joseph_furrier", "hotel_joseph_furrier", "green",
+                         [("furrier_wardrobe", "math_hotel_wardrobe", 180), ("furrier_trunk", "math_hotel_trunk", 300),
+                          ("furrier_nightstand", "math_hotel_nightstand", 590), ("furrier_lamp", "math_hotel_table_lamp", 592, 50),
+                          ("furrier_bed", "math_hotel_bed_double_claret", 640),
+                          ("furrier_painting", "math_hotel_painting_harbour", 720, 172)])
 
 
 def room_goras():
-    """Room 6: Python Goras, among his squares and his triangles."""
-    return resident_room(ROOM_GORAS, "npc_python_goras", "hotel_python_goras",
-                         [("goras_table", "math_cafe_table", 300), ("goras_shelf", "art_stacks_book_shelf", 760),
-                          ("goras_lamp", "household_floor_lamp", 640)])
+    """Room 6: Python Goras: his writing desk and its proofs, a window over
+    the radiator."""
+    return resident_room(ROOM_GORAS, "npc_python_goras", "hotel_python_goras", "blue",
+                         [("goras_desk", "math_hotel_writing_desk", 250), ("goras_chair", "math_hotel_desk_chair", 320),
+                          ("goras_proof", "math_hotel_painting_proof", 284, 172), ("goras_lamp", "math_hotel_floor_lamp", 640),
+                          ("goras_window", "math_hotel_window", 730, 160), ("goras_radiator", "math_hotel_radiator", 746)])
 
 
 def girdle_apartment():
@@ -1166,7 +1253,7 @@ def girdle_apartment():
     kitchen, his table of notes, his bed, and the door to the courtyard
     where the orange trees grow."""
     rid = GIRDLE_APARTMENT
-    e, floor = guest_shell(rid)
+    e, floor = guest_shell(rid, "green")
     _, w, _h = ROOMS_AT[rid]
     e += [
         piece("girdle_pantry", "castle_kitchen_pantry", 200, floor),
@@ -1174,9 +1261,9 @@ def girdle_apartment():
         piece("girdle_toaster", "household_toaster", 470, floor - 52),
         piece("girdle_table", "castle_kitchen_table", 440, floor),
         apple("girdle_orange", 520, floor - 52),
-        piece("girdle_lamp", "household_ceramic_lamp", 660, floor),
+        piece("girdle_lamp", "math_hotel_floor_lamp", 660, floor),
         piece("girdle_desk", "math_office_drafting", 720, floor),
-        piece("girdle_bed", "castle_bunk_bed", 940, floor),
+        piece("girdle_bed", "math_hotel_bed_single_cream", 930, floor),
         pad("courtyard_door", "out to the courtyard", w - 96, floor - 126, 48, 126, "Door",
             presentation="SceneLabel", skin="math_interior"),
         label("girdle_door_sign", w - 230, floor - 200, "Courtyard: the orange trees →", 220),
