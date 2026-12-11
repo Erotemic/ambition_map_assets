@@ -229,6 +229,25 @@ ROOMS_Y.update(haunted_wing.ROOMS_Y)
 ROOMS_AT.update(shifting_wing.ROOMS_AT)
 ROOMS_Y.update(shifting_wing.ROOMS_Y)
 
+HOTEL_BACKDROPS = {
+    LOBBY: "hotel_reception_depth",
+    LIFT: "hotel_reception_depth",
+    CORRIDOR: "hotel_numbered_depth",
+    FLOOR: "hotel_numbered_depth",
+    GUEST_ROOM: "hotel_numbered_depth",
+    GUEST_TWIN: "hotel_numbered_depth",
+    GUEST_SUITE: "hotel_numbered_depth",
+    ROOM_BARBER: "hotel_numbered_depth",
+    ROOM_FURRIER: "hotel_numbered_depth",
+    ROOM_GORAS: "hotel_numbered_depth",
+    GIRDLE_APARTMENT: "hotel_numbered_depth",
+    COURTYARD: "hotel_garden_depth",
+    BALLROOM: "hotel_theatre_depth",
+    HALL_STAGE: "hotel_theatre_depth",
+    **dict.fromkeys(haunted_wing.ROOMS_AT, "hotel_spectral_depth"),
+    **dict.fromkeys(shifting_wing.ROOMS_AT, "hotel_spectral_depth"),
+}
+
 #: Pixels of a town prop's frame to one world unit (`math_town_facades.PX`,
 #: `math_town_terraces.PX`).
 PROP_PX = 2
@@ -290,7 +309,7 @@ def gate(ring, portal, zone, x, floor, to_room, to_zone, name):
 DANGEROUS = {"math_zeno_aqueduct", *haunted_wing.ROOMS_AT, *shifting_wing.ROOMS_AT}
 
 
-def room(rid, entities, label_text, theme=BIOME, *, bg=BG, music=MUSIC, zoom=None, practice=False):
+def room(rid, entities, label_text, theme=BIOME, *, bg=BG, music=MUSIC, zoom=None, practice=False, backdrop=None):
     world_x, w, h = ROOMS_AT[rid]
     danger = "\n    dangerous: true," if rid in DANGEROUS else ""
     if practice:
@@ -306,6 +325,8 @@ def room(rid, entities, label_text, theme=BIOME, *, bg=BG, music=MUSIC, zoom=Non
     if label_text:
         fixtures.append(label(f"{rid}_label", 70, 40, label_text, min(900, w - 140)))
     body = "\n        ".join(entities + fixtures)
+    backdrop = backdrop or HOTEL_BACKDROPS.get(rid)
+    backdrop_field = f'\n    backdrop: "{backdrop}",' if backdrop else ""
     return f"""// Written by game/ambition_map_assets/ambition_content/generators/math_town/make_specs.py. Change the script, not this file.
 (
     id: "{rid}",
@@ -318,7 +339,7 @@ def room(rid, entities, label_text, theme=BIOME, *, bg=BG, music=MUSIC, zoom=Non
     bg_color: "{bg}",
     biome: "{theme}",
     parallax_theme: "{theme}",
-    music_track: "{music}",{danger}{painted}
+    music_track: "{music}",{danger}{backdrop_field}{painted}
     entities: [
         {body}
     ],
@@ -1305,8 +1326,9 @@ def courtyard():
     rid = COURTYARD
     _, w, h = ROOMS_AT[rid]
     floor = h - 64
+    wall_height = 220
     e = [
-        (f'( type: "Prop", px: [0, 16], size: [{w}, {floor - 16}], '
+        (f'( type: "Prop", px: [0, {floor - wall_height}], size: [{w}, {wall_height}], '
          f'fields: ( name: "courtyard_wall", kind: "math_hotel_courtyard_wall" ) ),'),
         solid("floor", 0, floor, w, 64),
         (f'( type: "Prop", px: [0, {floor}], size: [{w}, 64], fields: ( name: "courtyard_ground", '
@@ -1603,7 +1625,7 @@ def fractal_woods():
         # Mid-woods, not by the way in from the meadow.
         woods_enemy(4, "npc_dividing_mite", 1560, g, 40, 52, "dividing_mite"),
     ]
-    return rid, room(rid, e, "The Fractal Woods: it goes all the way down.")
+    return rid, room(rid, e, "The Fractal Woods: it goes all the way down.", backdrop="math_fractal_woodland")
 
 
 #: The woods' hole down to the mine (x0, x1).
@@ -1975,6 +1997,10 @@ def main(argv):
     gate_path.write_text(home_gate_yaml())
     print(gate_path)
     if "--apply" in argv:
+        code, _ = run("level", "add-field-def", "backdrop", "--type", "String",
+                      "--doc", "Backdrop recipe for the room.", str(MATH_LDTK), "--in-place")
+        if code:
+            return code
         # B18: the mine's circular saw skins its damage volume with
         # circular_saw_math; the DamageVolume def carries no look field, so add
         # the same optional nullable String the other hazard worlds have.
