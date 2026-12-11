@@ -232,8 +232,8 @@ ROOMS_Y.update(shifting_wing.ROOMS_Y)
 HOTEL_BACKDROPS = {
     LOBBY: "hotel_reception_depth",
     LIFT: "hotel_reception_depth",
-    CORRIDOR: "hotel_numbered_depth",
-    FLOOR: "hotel_numbered_depth",
+    CORRIDOR: "hotel_corridor_depth",
+    FLOOR: "hotel_corridor_depth",
     GUEST_ROOM: "hotel_numbered_depth",
     GUEST_TWIN: "hotel_numbered_depth",
     GUEST_SUITE: "hotel_numbered_depth",
