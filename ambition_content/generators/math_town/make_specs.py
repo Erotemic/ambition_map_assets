@@ -728,6 +728,7 @@ def tessellation_commons():
         *house("commons_bookstall", "math_house_shop", 1134, SUMMIT),
         framed("commons_west_pavilion", "math_tessellation_pavilion", 386, SUMMIT - 200),
         framed("commons_east_pavilion", "math_tessellation_pavilion", 730, SUMMIT - 200),
+        framed("commons_walkway", "math_commons_walkway", 208, SUMMIT - 196),
         line("commons_gallery_walk", [(208, SUMMIT), (386, SUMMIT - 164),
                                       (990, SUMMIT - 164), (1138, SUMMIT)]),
         still("commons_gallery_step_west", 330, SUMMIT - 83, 75, 4),
@@ -756,6 +757,7 @@ def counting_gardens():
     e += [
         framed("gardens_west_shelter", "math_tessellation_pavilion", 15, SUMMIT - 200),
         framed("gardens_east_shelter", "math_tessellation_pavilion", 1602, SUMMIT - 200),
+        framed("garden_walkway", "math_garden_walkway", 132, SUMMIT - 185),
         line("garden_upper_walk", [(132, SUMMIT), (236, SUMMIT - 56), (426, SUMMIT - 56),
                                   (504, SUMMIT - 105), (728, SUMMIT - 105), (816, SUMMIT - 153),
                                   (1110, SUMMIT - 153), (1198, SUMMIT - 105), (1544, SUMMIT - 105),
