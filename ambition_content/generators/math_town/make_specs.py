@@ -504,11 +504,11 @@ CLIFF_HOME_LIGHTS = {"wide": (75, 38), "narrow": (38, 86)}
 BAY_LAMP, BAY_WINDOW = (80, 15), (114, 54)
 
 
-def facade_door(zone, name, cx, floor, h, to_room, to_zone):
+def facade_door(zone, name, cx, floor, h, to_room, to_zone, *, scene_art=False):
     """Place a loading door at the opening in a facade."""
     w = round(h * DOOR_ASPECT)
-    return (f'( type: "LoadingZone", px: [{round(cx - w / 2)}, {floor - h}], size: [{w}, {h}], fields: ( id: "{zone}", name: "{name}", '
-            f'activation: "Door", target_room: "{to_room}", target_zone: "{to_zone}", bidirectional: true ) ),')
+    return door(zone, name, round(cx - w / 2), floor, to_room, to_zone,
+                width=w, height=h, scene_art=scene_art)
 
 
 def house(prefix, kind, x, floor):
@@ -602,7 +602,8 @@ def street():
     e.append(framed("hylbert_hotel_front", "math_hotel_entrance", HOTEL_BAY_X, TUNNEL_TOP))
     for index, x in enumerate((HOTEL_BAY_X + 2, HOTEL_BAY_X + 134), 1):
         e.append(framed(f"hotel_planter_{index}", "math_hotel_planter", x, STREET_Y - 50))
-    e.append(facade_door(f"{LOBBY}_street", "into Hylbert's Hotel", HOTEL_BAY_X + 80, STREET_Y, 82, LOBBY, f"{LOBBY}_door"))
+    e.append(facade_door(f"{LOBBY}_street", "into Hylbert's Hotel", HOTEL_BAY_X + 80, STREET_Y, 82,
+                         LOBBY, f"{LOBBY}_door", scene_art=True))
     e.append(label("hotel_sign", HOTEL_BAY_X - 70, TUNNEL_TOP - 34, "HYLBERT'S HOTEL: no vacancy (vacancy)", 300))
     # Homes in the rock of each cliff.
     for name, kind, x, y in [
