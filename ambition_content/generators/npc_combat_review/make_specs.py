@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """Build two Sandbox rooms for combat review."""
 
-import json
 from pathlib import Path
 import sys
-import tempfile
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[4] / "tools" / "ambition_ldtk_tools" / "specs"))
 
-from district_kit import WORLDS, edge, ledge, make_rooms, resident, room, sign, solid, start
+from ambition_ldtk_tools import generated_record, ron_parse
+from ambition_ldtk_tools.area_authoring import compile_area_create_plan
+from ambition_ldtk_tools.edit.postprocess import finish_prepared_edit
+from ambition_ldtk_tools.ldtk.transaction import LdtkTransaction
+from district_kit import WORLDS, edge, ledge, resident, room, selected_rooms, sign, solid, start
 
 WORLD = WORLDS / "sandbox.ldtk"
 GENERATOR = "game/ambition_map_assets/ambition_content/generators/npc_combat_review/make_specs.py"
@@ -18,7 +20,7 @@ CYCLOPS = "npc_review_cyclops"
 DRAKE = "npc_review_drake"
 
 
-def specs(*, connected):
+def specs():
     for index, (room_id, character, height, width) in enumerate(
         ((CYCLOPS, "cyclops", 130, 80), (DRAKE, "drake", 88, 104))
     ):
@@ -33,12 +35,11 @@ def specs(*, connected):
             ledge("upper platform", 752, FLOOR - 144, 144),
             sign("review sign", 192, 192, f"Combat review / {character}"),
         ]
-        if connected:
-            entities.append(edge(
-                f"{room_id}_edge", "next review room", WIDTH - 16 if left else 0,
-                FLOOR, DRAKE if left else CYCLOPS,
-                f"{DRAKE if left else CYCLOPS}_edge",
-            ))
+        other_room = DRAKE if left else CYCLOPS
+        entities.append(edge(
+            f"{room_id}_edge", "next review room", WIDTH - 16 if left else 0,
+            FLOOR, other_room, f"{other_room}_edge",
+        ))
         yield room_id, room(
             room_id, entities, at=(97536 + index * WIDTH, 0),
             size=(WIDTH, HEIGHT), title=f"Combat review / {character}",
@@ -47,23 +48,32 @@ def specs(*, connected):
         )
 
 
+def main():
+    tx = LdtkTransaction(WORLD, in_place=True)
+    existing = {level["identifier"]: level for level in tx.project["levels"]}
+    owned = set(generated_record.load(WORLD)["ldtk_owned"])
+    requested = selected_rooms()
+    if requested is not None and requested.isdisjoint({CYCLOPS, DRAKE}):
+        return 0
+    made = {}
+    for room_id, text in specs():
+        if room_id in owned:
+            continue
+        if room_id in existing and "--overwrite-hand-edits" not in sys.argv[1:]:
+            if reason := generated_record.check(WORLD, existing[room_id]):
+                raise SystemExit(reason)
+        plan, _, _ = compile_area_create_plan(
+            tx.project, ron_parse.load(text), replace_existing=True,
+        )
+        tx.note_changed(plan.apply(tx.project))
+        made[room_id] = GENERATOR
+
+    # Validate the two exits in the same edit.
+    if result := finish_prepared_edit(tx, validate=True, schema=None):
+        return result
+    generated_record.record(WORLD, list(made), made)
+    return 0
+
+
 if __name__ == "__main__":
-    levels = {level["identifier"] for level in json.loads(WORLD.read_text())["levels"]}
-    missing = {CYCLOPS, DRAKE} - levels
-    with tempfile.TemporaryDirectory(prefix="ambition-npc-combat-review-") as directory:
-        if missing:
-            # Both rooms must exist before the editor can validate either exit.
-            paths = []
-            for room_id, text in specs(connected=False):
-                if room_id in missing:
-                    path = Path(directory) / f"{room_id}.ron"
-                    path.write_text(text)
-                    paths.append(path)
-            if result := make_rooms(WORLD, paths, rooms=missing):
-                raise SystemExit(result)
-        paths = []
-        for room_id, text in specs(connected=True):
-            path = Path(directory) / f"{room_id}.ron"
-            path.write_text(text)
-            paths.append(path)
-        raise SystemExit(make_rooms(WORLD, paths))
+    raise SystemExit(main())
