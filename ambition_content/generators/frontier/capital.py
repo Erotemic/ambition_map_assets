@@ -1,22 +1,33 @@
 """Place the railway approach and the first blocks of the Western capital."""
 
+import gates
+import rail_belt
+
 from district_kit import WALL, edge, entity, ledge, prop, resident, room, sign, solid, start, supports
 
-RAIL_CUT = "frontier_capital_rail_cut"
 TERMINUS = "frontier_capital_terminus"
 MARKET = "frontier_capital_market"
 SALVAGE = "frontier_capital_salvage"
 WORKSHOP = "frontier_capital_workshop"
+WATERWORKS = "frontier_capital_waterworks"
+CIVIC = "frontier_capital_civic"
+COPPER_WARD = "frontier_capital_copper_ward"
+HEIGHTS = "frontier_capital_heights"
 
 FLOOR = 640
 WALK = 448
-RAIL_CUT_W, TERMINUS_W, MARKET_W, SALVAGE_W = 2944, 2048, 2304, 1920
+TERMINUS_W, MARKET_W, SALVAGE_W = 2816, 3072, 2304
+WATERWORKS_W, CIVIC_W, COPPER_W = 2112, 1984, 4096
+CITY_X = rail_belt.POSITIONS[rail_belt.CAPITAL][0]
 ROOMS = {
-    RAIL_CUT: ((-10400, -1536), (RAIL_CUT_W, 768)),
-    TERMINUS: ((-7456, -1536), (TERMINUS_W, 768)),
-    MARKET: ((-5408, -1536), (MARKET_W, 768)),
-    SALVAGE: ((-3104, -1536), (SALVAGE_W, 768)),
-    WORKSHOP: ((-4288, -2336), (1280, 640)),
+    TERMINUS: ((CITY_X, -1536), (TERMINUS_W, 768)),
+    MARKET: ((CITY_X + TERMINUS_W, -1536), (MARKET_W, 768)),
+    SALVAGE: ((27360, -1536), (SALVAGE_W, 768)),
+    WATERWORKS: ((29664, -1536), (WATERWORKS_W, 768)),
+    CIVIC: ((31776, -1536), (CIVIC_W, 768)),
+    COPPER_WARD: ((rail_belt.POSITIONS[rail_belt.COPPER][0], -1536), (COPPER_W, 768)),
+    HEIGHTS: ((31776, -2176), (1984, 640)),
+    WORKSHOP: ((25600, -2336), (1280, 640)),
 }
 
 
@@ -24,9 +35,13 @@ def exterior(rid, west, east=None):
     _, (w, h) = ROOMS[rid]
     entities = [
         solid("ground", 0, FLOOR, w, h - FLOOR),
-        edge(f"{rid}_west", west[0], 0, FLOOR, *west[1:]),
         start(rid, 104, FLOOR),
     ]
+    if west:
+        entities.append(edge(f"{rid}_west", west[0], 0, FLOOR, *west[1:]))
+    else:
+        entities.append(solid("west_wall", 0, 0, WALL, FLOOR))
+
     if east:
         entities.append(edge(f"{rid}_east", east[0], w - WALL, FLOOR, *east[1:]))
     else:
@@ -54,27 +69,16 @@ def threshold(zone, name, center, to_room, to_zone, floor=FLOOR):
                   target_room=to_room, target_zone=to_zone, bidirectional=True)
 
 
-def rail_cut():
-    return [
-        fixture("signal", 344, FLOOR, 112, 296, name="sprocket_signal"),
-        fixture("signal", 2424, FLOOR, 112, 296, name="capital_signal"),
-        fixture("railcar", 700, FLOOR, 608, 196, name="maintenance_car"),
-        fixture("crane", 1730, FLOOR, 768, 400, name="ballast_loading_crane"),
-        *exterior(RAIL_CUT, ("back to Sprocket Row", "frontier_sprocket_row", "sprocket_to_capital"),
-                  ("to the passenger terminus", TERMINUS, f"{TERMINUS}_west")),
-        *steps("maintenance_car_steps", [(576, 576, 120), (692, 512, 144), (832, 464, 320), (1144, 512, 162),
-                                         (1296, 576, 112)]),
-        sign("capital_rail_cut_milepost", 1230, FLOOR - 244, "CAPITAL LINE  →", 212),
-    ]
-
-
 def terminus():
     return [
         fixture("depot", 200, FLOOR, 1472, 470),
         fixture("station_walk", 480, FLOOR, 1568, 192),
         fixture("signal", 1680, FLOOR, 112, 296),
-        *exterior(TERMINUS, ("west down the capital line", RAIL_CUT, f"{RAIL_CUT}_east"),
-                  ("to Terrace Market", MARKET, f"{MARKET}_west")),
+        prop("station_east_walk", "frontier_belt_walk_span", 2048, WALK, 768, 192),
+        fixture("station_awning", 2048, FLOOR, 768, 308),
+        *exterior(TERMINUS, None, ("to Terrace Market", MARKET, f"{MARKET}_west")),
+        *rail_belt.stairs("capital_terminus_stairs", "down to the railway platform", 432, FLOOR,
+                           rail_belt.CAPITAL, "frontier_capital_platform_stairs"),
         *steps("station_platform_steps", [(480, 576, 136), (608, 512, 152),
                                           (752, WALK, TERMINUS_W - 752)], scene_art=True),
         edge(f"{TERMINUS}_gallery_east", "over the market", TERMINUS_W - WALL, WALK,
@@ -89,6 +93,7 @@ def market():
         fixture("market_block", 0, FLOOR, 1184, 460),
         fixture("shop_front", 1352, FLOOR, 640, 320),
         fixture("bread_stall", 522, FLOOR, 178, 152),
+        fixture("market_block", 1888, FLOOR, 1184, 460, name="upper_market_buildings"),
         *exterior(MARKET, ("to the passenger terminus", TERMINUS, f"{TERMINUS}_east"),
                   ("to the salvage yard", SALVAGE, f"{SALVAGE}_west")),
         edge(f"{MARKET}_gallery_west", "over the passenger terminus", 0, WALK,
@@ -105,10 +110,16 @@ def salvage():
         fixture("crane", 172, FLOOR, 768, 400),
         fixture("railcar", 1210, FLOOR, 608, 196, name="retired_passenger_car"),
         fixture("loading_bay", 255, FLOOR, 210, 150),
-        *exterior(SALVAGE, ("back to Terrace Market", MARKET, f"{MARKET}_east")),
+        fixture("yard_shed", 1680, FLOOR, 624, 328),
+        *exterior(SALVAGE, ("back to Terrace Market", MARKET, f"{MARKET}_east"),
+                  ("to the waterworks", WATERWORKS, f"{WATERWORKS}_west")),
         *steps("salvage_gantry", [(384, 576, 120), (496, 512, 144), (630, 448, 308),
                                   (932, 512, 148), (1070, 576, 148), (1220, 512, 112), (1320, 464, 356)]),
         supports(372, WALK - 16, 1312, FLOOR - WALK + 16, rails=False),
+        prop("salvage_east_catwalk", "frontier_belt_walk_span", SALVAGE_W - 768, WALK, 768, 192),
+        *steps("salvage_east_catwalk", [(SALVAGE_W - 768, WALK, 768)], scene_art=True),
+        edge(f"{SALVAGE}_upper_east", "east along the promenade", SALVAGE_W - WALL, WALK,
+             WATERWORKS, f"{WATERWORKS}_upper_west"),
         threshold("capital_salvage_shop", "into the workshop loading bay", 360, WORKSHOP, "capital_shop_salvage"),
         resident("npc_capital_salvager", "capital_salvager", 1060, FLOOR, w=36, h=68),
         sign("capital_salvage_bay", 360, FLOOR - 136, "WORKSHOP LOADING BAY", 248),
@@ -132,13 +143,89 @@ def workshop():
     ]
 
 
+def promenade(rid, width, west, east=None):
+    result = [
+        prop("promenade_west_span", "frontier_belt_walk_span", 0, WALK, 768, 192),
+        *steps("promenade", [(0, WALK, width if east else width - 512)], scene_art=True),
+        edge(f"{rid}_upper_west", "west along the promenade", 0, WALK, west, f"{west}_upper_east"),
+    ]
+    if east:
+        result.append(edge(f"{rid}_upper_east", "east along the promenade", width - WALL, WALK,
+                           east, f"{east}_upper_west"))
+    for x in range(768, (width if east else width - 512) - 767, 768):
+        result.append(prop(f"promenade_span_{x}", "frontier_belt_walk_span", x, WALK, 768, 192))
+    end = width if east else width - 512
+    if end % 768:
+        x = end - 768
+        result.append(prop("promenade_end_span", "frontier_belt_walk_span", x, WALK, 768, 192))
+    return result
+
+
+def waterworks():
+    return [
+        fixture("pumpworks", 100, FLOOR, 1280, 480),
+        fixture("yard_shed", 1440, FLOOR, 624, 328),
+        *exterior(WATERWORKS, ("to the salvage yard", SALVAGE, f"{SALVAGE}_east"),
+                  ("to the Civic Concourse", CIVIC, f"{CIVIC}_west")),
+        *promenade(WATERWORKS, WATERWORKS_W, SALVAGE, CIVIC),
+        *steps("waterworks_steps", [(296, 576, 144), (432, 512, 144)]),
+        sign("waterworks_sign", 382, FLOOR - 108, "PUMP HOUSE  ·  CISTERN WALK", 310),
+    ]
+
+
+def civic():
+    return [
+        fixture("civic_hall", 144, FLOOR, 1536, 528),
+        *exterior(CIVIC, ("to the waterworks", WATERWORKS, f"{WATERWORKS}_east"),
+                  ("to Copper Ward", COPPER_WARD, f"{COPPER_WARD}_west")),
+        *promenade(CIVIC, CIVIC_W, WATERWORKS, COPPER_WARD),
+        *gates.as_ron(gates.ring("Iron Road Gate", "frontier_capital_gate", 1000, FLOOR, "Iron Road Gate")),
+        *gates.as_ron(gates.terminal("Iron Road Gate", "frontier_capital_terminal", 1336, FLOOR)),
+        *rail_belt.stairs("capital_civic_heights", "up to the Civic Heights", 356, FLOOR, HEIGHTS, "heights_to_civic"),
+        *steps("civic_steps", [(464, 576, 144), (600, 512, 144)]),
+        sign("iron_road_address", 1170, FLOOR - 235, "GATE ADDRESS: SIDELINE", 300),
+    ]
+
+
+def copper_ward():
+    return [
+        fixture("market_block", 0, FLOOR, 1184, 460, name="copper_ward_west"),
+        fixture("yard_shed", 1344, FLOOR, 624, 328, name="tram_barn"),
+        fixture("market_block", 2112, FLOOR, 1184, 460, name="copper_ward_east"),
+        fixture("pumpworks", 2790, FLOOR, 1280, 480, name="water_towers"),
+        *exterior(COPPER_WARD, ("to the Civic Concourse", CIVIC, f"{CIVIC}_east")),
+        *promenade(COPPER_WARD, COPPER_W, CIVIC),
+        *rail_belt.stairs("capital_copper_stairs", "down to the railway platform", 432, FLOOR,
+                           rail_belt.COPPER, "frontier_copper_platform_stairs"),
+        *steps("copper_steps", [(1440, 576, 144), (1576, 512, 144), (3068, 576, 144), (2932, 512, 144)]),
+        sign("copper_street_sign", 1380, FLOOR - 112, "COPPER WARD · EAST STATION", 330),
+    ]
+
+
+def heights():
+    floor, width = 544, 1984
+    return [
+        fixture("heights", 144, floor, 1536, 528),
+        solid("heights_ground", 0, floor, width, 640 - floor),
+        solid("west_wall", 0, 0, WALL, floor),
+        solid("east_wall", width - WALL, 0, WALL, floor),
+        start(HEIGHTS, 490, floor),
+        *rail_belt.stairs("heights_to_civic", "down to the Civic Concourse", 356, floor, CIVIC, "capital_civic_heights"),
+        *steps("heights_platforms", [(640, 480, 144), (776, 416, 144), (912, 352, 560),
+                                     (1464, 416, 144), (1600, 480, 144)]),
+    ]
+
+
 def rooms(generator):
     for rid, make, title, backdrop, cue, zoom in (
-        (RAIL_CUT, rail_cut, "Capital Rail Cut", "frontier_rail_country", "halfway_siding", 2.05),
         (TERMINUS, terminus, "Western Capital · Passenger Terminus", "frontier_capital", "halfway_siding", 2.18),
         (MARKET, market, "Terrace Market", "frontier_capital", "leaden_saddle", 2.15),
         (SALVAGE, salvage, "Capital Salvage Yard", "frontier_capital", "clinker_flats", 2.15),
         (WORKSHOP, workshop, "Oiler’s Workshop", "frontier_interior", "halfway_siding", 1.66),
+        (WATERWORKS, waterworks, "Capital Waterworks", "frontier_capital", "clinker_flats", 2.15),
+        (CIVIC, civic, "Civic Concourse", "frontier_capital", "leaden_saddle", 2.22),
+        (COPPER_WARD, copper_ward, "Copper Ward", "frontier_capital", "leaden_saddle", 2.12),
+        (HEIGHTS, heights, "Civic Heights", "frontier_capital", "leaden_saddle", 2.15),
     ):
         at, size = ROOMS[rid]
         theme = "frontier_interior" if rid == WORKSHOP else "frontier"

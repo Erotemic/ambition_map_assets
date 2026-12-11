@@ -63,6 +63,7 @@ from district_kit import SANDBOX_LDTK, WALL, WORLDS, add_entities, door, edge, e
 
 import capital  # noqa: E402
 import gates  # noqa: E402
+import rail_belt  # noqa: E402
 from blurbs import BLURB  # noqa: E402
 from props import REFINERY_STEPS, scenery  # noqa: E402
 
@@ -94,6 +95,7 @@ SIDING_STREET = "frontier_siding_street"
 INN = "frontier_lie_down_inn"
 TRESTLE = "frontier_siding_trestle"
 SPROCKET = "frontier_sprocket_row"
+SIDING_RAIL_STATION = "frontier_siding_rail_station"
 TAIL = "frontier_freight_tail"
 CARS = "frontier_freight_cars"
 HEAD = "frontier_rustler_head"
@@ -118,22 +120,19 @@ REFINERY_MUSIC = TOWN_MUSIC
 SIDING_MUSIC = "halfway_siding"
 FREIGHT_MUSIC = "the_rustler"
 FLATS_MUSIC = "clinker_flats"
-#: The freight's backdrop runs west at this speed (world px/s): the train
-#: stands still in its rooms and the gulch goes by.
-FREIGHT_SCROLL = -720
-
 #: Each room: where it is on the flat map, and its size. The outdoor rooms
 #: are side by side as they are walked, their floors at one height where
 #: they join; the interiors are above the street.
 ROOMS_AT = {
-    PAD: ((0, 0), (2000, 768)),
-    MAIN: ((2000, 0), (2800, 768)),
-    WHISTLE: ((2400, -800), (1280, 576)),
-    LIVERY: ((4000, -800), (1120, 576)),
-    REFINERY: ((4800, -192), (2800, 960)),
-    CORRAL: ((7600, -192), (1600, 640)),
-    LOOKOUT: ((9200, -192), (1600, 640)),
+    PAD: ((0, -768), (2000, 768)),
+    MAIN: ((2000, -768), (2800, 768)),
+    WHISTLE: ((2400, -1568), (1280, 576)),
+    LIVERY: ((4000, -1568), (1120, 576)),
+    REFINERY: ((4800, -960), (2800, 960)),
+    CORRAL: ((7600, -960), (1600, 640)),
+    LOOKOUT: ((9200, -960), (1600, 640)),
     HALL_CORRAL: ((0, 1600), (1600, 640)),
+    SIDING_RAIL_STATION: ((-10400, -1536), (2880, 768)),
     # The first slice, west of the pad: the siding on the rim, the trestle
     # down to the gulch floor, the freight under it, Clinker Flats east of
     # the freight and up to the pad. The tall rooms hold two levels.
@@ -142,13 +141,13 @@ ROOMS_AT = {
     INN: ((-17200, -2400), (1280, 576)),
     TRESTLE: ((-14800, -1536), (2400, 1536)),
     SPROCKET: ((-12400, -1536), (2000, 768)),
-    TAIL: ((-14800, 0), (2400, 768)),
-    CARS: ((-12400, 0), (2800, 768)),
-    HEAD: ((-9600, 0), (2400, 768)),
-    YARD: ((-7200, -768), (2400, 1536)),
-    WORKS: ((-4800, -768), (2400, 768)),
-    ROW: ((-4800, 0), (2400, 768)),
-    RAILHEAD: ((-2400, -768), (2400, 1536)),
+    TAIL: ((-14800, 0), (2400, rail_belt.HEIGHT)),
+    CARS: ((-12400, 0), (2800, rail_belt.HEIGHT)),
+    HEAD: ((-9600, 0), (2400, rail_belt.HEIGHT)),
+    YARD: ((-7200, -1536), (2400, 1536)),
+    WORKS: ((-4800, -1536), (2400, 768)),
+    ROW: ((-4800, -768), (2400, 768)),
+    RAILHEAD: ((-2400, -1536), (2400, 1536)),
 }
 
 #: The street's floor, and the boardwalk one small step over it.
@@ -236,9 +235,9 @@ def ramp(name, x0, y0, x1, y1):
     return entity("SurfaceChain", x0, min(y0, y1) - 16, 16, 16, name=name, points=points, fill=False, boarding="up")
 
 
-def build(rid, e, title, music, dangerous=False, biome="frontier", extra=""):
+def build(rid, e, title, music, dangerous=False, biome="frontier", extra="", back=()):
     at, size = ROOMS_AT[rid]
-    text = room(rid, scenery(rid) + e + blurb(rid, size[0] // 2), at=at, size=size, biome=biome, music=music, bg=BG, title=title,
+    text = room(rid, [*back, *scenery(rid), *e, *blurb(rid, size[0] // 2)], at=at, size=size, biome=biome, music=music, bg=BG, title=title,
                 generator=GENERATOR, dangerous=dangerous, extra=extra)
     return rid, text
 
@@ -254,6 +253,8 @@ def landing_pad():
         # The gate (LEADENSADDLE) and its terminal: the way in and the way home.
         *gates.as_ron(gates.ring("Pad Three Gate", "frontier_pad_gate", 96, floor, "the gate")),
         *gates.as_ron(gates.terminal("Pad Three Gate", "frontier_gate_terminal", 400, floor)),
+        *rail_belt.stairs("dry_dock_station_stairs", "down to the railway platform", 1424, floor,
+                           rail_belt.DRY_DOCK, "frontier_dry_dock_platform_stairs"),
         start(rid, 540, floor),
         sign("pad_sign_name", 300, floor - 360, "PAD THREE", 220),
         sign("pad_sign_toll", 300, floor - 330, "ORDINANCE 2: GATE TOLL, PAYABLE TO THE MARSHAL", 520),
@@ -662,27 +663,37 @@ def sprocket_row():
         ledge("yard_valve_bench", 1488, floor - 64, 96),
         resident("train_robber", "frontier_train_robber", 1730, floor, w=220, h=132),
         edge("sprocket_to_capital", "east down the capital line", w - WALL, floor,
-             capital.RAIL_CUT, f"{capital.RAIL_CUT}_west"),
-        sign("sprocket_sign_capital", 1800, floor - 230, "CAPITAL LINE  →", 270),
+             SIDING_RAIL_STATION, "rail_station_from_sprocket"),
+        sign("sprocket_sign_capital", 1800, floor - 230, "PASSENGER STATION  →", 310),
     ]
     return build(rid, e, "SPROCKET ROW", SIDING_MUSIC, biome="frontier_siding")
 
 
-# The freight: every car's underframe ends at UNDERFRAME, its wheels run on
-# the rails under it, and the track bed under the cars puts a body that falls
-# between two cars back at the room's start (a `HazardBlock`).
+def siding_rail_station():
+    rid = SIDING_RAIL_STATION
+    w, h = ROOMS_AT[rid][1]
+    floor = RIM
+    e = [
+        solid("station_road", 0, floor, w, h - floor),
+        *side_walls(w, h, floor, None),
+        edge("rail_station_from_sprocket", "back to Sprocket Row", 0, floor, SPROCKET, "sprocket_to_capital"),
+        prop("siding_rail_depot", "frontier_belt_station_house", 860, floor - 320, 1248, 320),
+        *rail_belt.stairs("siding_station_stairs", "down to the railway platform", 1880, floor,
+                           rail_belt.SIDING, "frontier_siding_platform_stairs"),
+        start(rid, 360, floor),
+        sign("siding_departures", 1880, floor - 166, "PLATFORM STAIRS  ↓", 260),
+    ]
+    at, size = ROOMS_AT[rid]
+    return rid, room(rid, e, at=at, size=size, biome="frontier_siding", music=SIDING_MUSIC,
+                     bg=BG, title="HALFWAY SIDING · PASSENGER STATION", generator=GENERATOR, zoom=2.16)
+
+# The freight: the cars stand over the desert road.
 UNDERFRAME = 672
-RAILS = 720
 
 
 def car(name, x0, x1, top):
     """A car's body, from its roof (or deck) down to its underframe."""
     return solid(name, x0, top, x1 - x0, UNDERFRAME - top)
-
-
-def track_bed(w):
-    """The rails and the ballast under them: the hazard over the ground."""
-    return [entity("HazardBlock", 0, RAILS, w, 32, name="track_bed"), solid("ballast", 0, RAILS + 32, w, 16)]
 
 
 def sliding_crate(rid, n, x, deck, dx, speed=70.0):
@@ -692,8 +703,9 @@ def sliding_crate(rid, n, x, deck, dx, speed=70.0):
 
 
 def build_freight(rid, e, title, music=FREIGHT_MUSIC, extra=""):
-    return build(rid, e, title, music, dangerous=True, biome="frontier_rails",
-                 extra=f"\n    sky_scroll: {FREIGHT_SCROLL},{extra}")
+    w, _ = ROOMS_AT[rid][1]
+    return build(rid, e, title, music, dangerous=True, back=rail_belt.viaduct(w),
+                 extra=f'\n    backdrop: "frontier_rail_belt",{extra}')
 
 
 FLAT = 608
@@ -703,8 +715,9 @@ def freight_tail():
     """The caboose, two loading cars, and a flat car to the east."""
     rid = TAIL
     w, h = ROOMS_AT[rid][1]
-    e = track_bed(w) + [
-        solid("tail_end", 0, 0, WALL, RAILS),
+    e = rail_belt.desert(rid, w) + [
+        solid("caboose_boarding_step", 0, FLAT, 112, 16),
+        rail_belt.seam(rid, "rail", "west", 0, FLAT),
         vertical_edge("freight_from_trestle", "up to the trestle", WALL, w - WALL, 0, TRESTLE, "trestle_to_freight"),
         car("caboose", 32, 480, 512),
         solid("cupola", 160, 448, 140, 64),
@@ -737,7 +750,7 @@ def freight_cars():
     """The tank and ore cars, a guarded roof over a sorting car, and a flat car."""
     rid = CARS
     w, h = ROOMS_AT[rid][1]
-    e = track_bed(w) + [
+    e = rail_belt.desert(rid, w) + [
         edge("freight_cars_from_tail", "back along the train", 0, FLAT, TAIL, "freight_tail_to_cars"),
         car("flat_car_1_end", 0, 360, FLAT),
         car("tank_car", 424, 904, 560),
@@ -772,7 +785,7 @@ def rustler_head():
     Clinker Flats' yard."""
     rid = HEAD
     w, h = ROOMS_AT[rid][1]
-    e = track_bed(w) + [
+    e = rail_belt.desert(rid, w) + [
         edge("rustler_head_from_cars", "back along the train", 0, FLAT, CARS, "freight_cars_to_head"),
         car("flat_car_2_end", 0, 300, FLAT),
         solid("crate_step", 180, FLAT - 64, 80, 64),
@@ -796,7 +809,7 @@ def rustler_head():
         solid("smokestack", 2040, 384, 60, 128),
         car("rustler_pilot", 2160, w, FLAT),
         start(rid, 120, FLAT),
-        edge("rustler_head_to_yard", "jump off into the yard", w - WALL, FLAT, YARD, "yard_from_freight"),
+        rail_belt.seam(rid, "rail", "east", w - WALL, FLAT),
     ]
     return build_freight(rid, e, "THE RUSTLER")
 
@@ -820,7 +833,8 @@ def clinker_yard():
         solid("west_wall", 0, 0, WALL, dock - 96),
         solid("east_wall_mid", w - WALL, FLATS_HIGH + 16, WALL, FLATS_LOW - 96 - FLATS_HIGH - 16),
         solid("east_wall_top", w - WALL, 0, WALL, FLATS_HIGH - 96),
-        edge("yard_from_freight", "back onto the freight", 0, dock, HEAD, "rustler_head_to_yard"),
+        *rail_belt.stairs("yard_from_freight", "down to the railway platform", 170, dock,
+                           rail_belt.SIDING, "frontier_clinker_platform_stairs"),
         edge("yard_to_row", "on to the Row", w - WALL, FLATS_LOW, ROW, "row_from_yard"),
         edge("yard_to_works", "on to the works", w - WALL, FLATS_HIGH, WORKS, "works_from_yard"),
         start(rid, 200, dock),
@@ -939,9 +953,9 @@ def clinker_railhead():
 
 
 SLICE_ROOMS = (siding_station, siding_street, lie_down_inn, siding_trestle, sprocket_row, freight_tail, freight_cars,
-               rustler_head, clinker_yard, clinker_works, clinker_row, clinker_railhead)
+               rustler_head, clinker_works, clinker_yard, clinker_row, clinker_railhead)
 
-ROOMS = (landing_pad, main_street, wet_whistle, livery, refinery, ore_corral, saddle_lookout, hall_corral) + SLICE_ROOMS
+ROOMS = (wet_whistle, livery, landing_pad, main_street, refinery, ore_corral, saddle_lookout, hall_corral) + SLICE_ROOMS
 
 #: The hall's door to its copy and the copy's life switch, on the hall's lower
 #: floor between the T-rex's door and the Overflow's (`hall_of_bosses`,
@@ -978,7 +992,8 @@ def main(argv):
     requested = {rid for arg in argv if arg.startswith("--rooms=") for rid in arg.split("=", 1)[1].split(",")}
     paths = []
     made = set()
-    specs = [*(make() for make in ROOMS), *capital.rooms(GENERATOR)]
+    specs = [*capital.rooms(GENERATOR), *(make() for make in ROOMS),
+             *rail_belt.rooms(GENERATOR), siding_rail_station()]
     for rid, text in specs:
         made.add(rid)
         if requested and rid not in requested:
