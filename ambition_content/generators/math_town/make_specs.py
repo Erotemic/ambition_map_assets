@@ -972,6 +972,11 @@ def corridor_shell(rid, *, ground):
         # The stair: a walkable line from the corridor's floor to the
         # landing, and the landing (solid to the floor under it).
         line("corridor_stair", [(STAIR_X0, floor), (stair_x1, top)]),
+        # Under the stair: solid steps 16 under its line (a walker's box
+        # never touches them), so nothing gets beneath the stair: the gaps
+        # (at most 12 + 16) are lower than a body.
+        *[solid(f"under_stair_{k}", STAIR_X0 + 32 * k, floor - 12 * k + 16, 32, 12 * k - 16)
+          for k in range(2, STAIR_RUN // 32)],
         solid("stair_landing", stair_x1, top, w - stair_x1, floor - top),
         solid("east_wall", w - WALL, INSIDE_CEILING, WALL, top - 96 - INSIDE_CEILING),
         solid("east_lintel", w - WALL, top - 96, WALL, 96 - EDGE_OPENING),
