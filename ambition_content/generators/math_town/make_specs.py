@@ -1277,11 +1277,11 @@ def girdle_apartment():
     e, floor = guest_shell(rid, "green")
     _, w, _h = ROOMS_AT[rid]
     e += [
-        piece("girdle_pantry", "castle_kitchen_pantry", 200, floor),
-        piece("girdle_oven", "bakery_iron_oven", 330, floor),
-        piece("girdle_toaster", "household_toaster", 470, floor - 52),
-        piece("girdle_table", "castle_kitchen_table", 440, floor),
-        apple("girdle_orange", 520, floor - 52),
+        piece("girdle_dresser", "math_hotel_dresser", 150, floor),
+        piece("girdle_stove", "math_hotel_stove", 290, floor),
+        piece("girdle_table", "math_hotel_kitchen_table", 430, floor),
+        piece("girdle_chair", "math_hotel_desk_chair", 528, floor),
+        apple("girdle_orange", 470, floor - 44),
         piece("girdle_lamp", "math_hotel_floor_lamp", 660, floor),
         piece("girdle_desk", "math_office_drafting", 720, floor),
         piece("girdle_bed", "math_hotel_bed_single_cream", 930, floor),
@@ -1296,25 +1296,31 @@ def girdle_apartment():
 
 
 def courtyard():
-    """A row of the courtyard behind Girdle's apartment (a template): fruit
-    trees in beds, and a gate back to the apartment in every row. West and
-    east are the next rows, as far as there are numbers."""
+    """A row of the courtyard behind Girdle's apartment (a template): a
+    walled garden of orange trees in terracotta planters, lanterns on the
+    wall, the hotel's own wings beyond it, and a gate back to the apartment
+    in every row. West and east are the next rows, as far as there are
+    numbers."""
     rid = COURTYARD
     _, w, h = ROOMS_AT[rid]
     floor = h - 64
     e = [
+        (f'( type: "Prop", px: [0, 16], size: [{w}, {floor - 16}], '
+         f'fields: ( name: "courtyard_wall", kind: "math_hotel_courtyard_wall" ) ),'),
         solid("floor", 0, floor, w, 64),
+        (f'( type: "Prop", px: [0, {floor}], size: [{w}, 64], fields: ( name: "courtyard_ground", '
+         f'kind: "math_hotel_courtyard_ground", draw: "Enclosure" ) ),'),
         solid("sky", 0, 0, w, 16),
         pad("courtyard_west", "the row before", 0, floor - 96, 16, 96, "EdgeExit", presentation="SceneArt"),
         pad("courtyard_east", "the next row", w - WALL, floor - 96, 16, 96, "EdgeExit", presentation="SceneArt"),
         pad("courtyard_door", "back to the apartment", 120, floor - 126, 48, 126, "Door",
             presentation="SceneLabel", skin="math_interior"),
-        label("courtyard_sign", 60, floor - 200, "To Girdle's apartment", 200),
+        label("courtyard_sign", 30, floor - 232, "To Girdle's apartment", 200),
         f'( type: "PlayerStart", px: [200, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
     ]
-    for k, x in enumerate(range(320, w - 200, 300)):
-        e.append(piece(f"courtyard_tree_{k}", "orchard_hanging_tree" if k % 2 else "orchard_rising_tree", x, floor))
-    return rid, room(rid, e, None, theme=BIOME)
+    for k, x in enumerate(range(300, w - 200, 280)):
+        e.append(piece(f"courtyard_tree_{k}", "math_hotel_orange_tree_tall" if k % 2 else "math_hotel_orange_tree_round", x, floor))
+    return rid, room(rid, e, None, theme=INTERIOR)
 
 
 def hotel_lift():
