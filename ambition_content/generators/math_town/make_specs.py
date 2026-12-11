@@ -887,6 +887,17 @@ EDGE_OPENING = 64
 LOBBY_SPECTRAL_X, LOBBY_SPECTRAL_W = 144, 56
 
 
+def floor_tiles(w, floor):
+    """A hotel room's floor art: the 320-wide floor tile, repeated across
+    the room, drawn in front of bodies like the floor it shows. A room not a
+    whole number of tiles wide ends on a tile that overlaps the one before
+    it by a multiple of 160 (the tile's patterns repeat in 160: no seam)."""
+    xs = [min(x, w - 320) for x in range(0, w, 320)]
+    assert all(x % 160 == 0 for x in xs), f"a hotel room {w} wide is not a multiple of 160"
+    return [(f'( type: "Prop", px: [{x}, {floor}], size: [320, 64], fields: ( name: "floor_tile_{i}", '
+             f'kind: "math_hotel_floor_tile", draw: "Enclosure" ) ),') for i, x in enumerate(xs)]
+
+
 def hotel_lobby():
     """Place the desk, the lift, the doors of the ballroom and the spectral
     wing, and the way east to floor 0's corridor in the lobby."""
@@ -896,6 +907,7 @@ def hotel_lobby():
     e = [
         f'( type: "Prop", px: [16, {INSIDE_CEILING}], size: [{w - 32}, {floor - INSIDE_CEILING}], fields: ( name: "hotel_lobby_room", kind: "math_hotel_lobby_room" ) ),',
         solid("floor", 0, floor, w, INSIDE_FLOOR),
+        *floor_tiles(w, floor),
         solid("ceiling", 0, 0, w, INSIDE_CEILING),
         solid("west_wall", 0, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
         solid("east_wall", w - WALL, INSIDE_CEILING, WALL, floor - 96 - INSIDE_CEILING - 16),
@@ -1039,6 +1051,7 @@ def guest_shell(rid):
     floor = h - INSIDE_FLOOR
     return [
         solid("floor", 0, floor, w, INSIDE_FLOOR),
+        *floor_tiles(w, floor),
         solid("ceiling", 0, 0, w, INSIDE_CEILING),
         solid("west_wall", 0, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
         solid("east_wall", w - WALL, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
@@ -1208,6 +1221,7 @@ def hotel_lift():
     e = [
         f'( type: "Prop", px: [16, {INSIDE_CEILING}], size: [{w - 32}, {floor - INSIDE_CEILING}], fields: ( name: "lift_cabin", kind: "math_hotel_lift_cabin" ) ),',
         solid("floor", 0, floor, w, INSIDE_FLOOR),
+        *floor_tiles(w, floor),
         solid("ceiling", 0, 0, w, INSIDE_CEILING),
         solid("west_wall", 0, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
         solid("east_wall", w - WALL, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
