@@ -917,6 +917,13 @@ def hotel_lobby():
         # The UI font has no ∃, so the register writes E for it.
         label("hotel_register", 470, floor - 250, "REGISTER  □=1 E=2 x=3 G=4 (=5 )=6  ·  primes 2 3 5 7 11 13 17", 360),
         label("hotel_register_girdle", 470, floor - 222, "Girdle: room □ E x G ( x ), one prime a symbol", 360),
+        # The guest directory: who lives where, and how to get there.
+        f'( type: "Prop", px: [180, 150], size: [260, 180], fields: ( name: "hotel_directory", kind: "math_hotel_directory" ) ),',
+        label("hotel_directory_barber", 196, 196, "3 · the paradox barber", 230),
+        label("hotel_directory_furrier", 196, 224, "4 · Joseph Furrier", 230),
+        label("hotel_directory_goras", 196, 252, "6 · Python Goras", 230),
+        label("hotel_directory_girdle", 196, 280, "Girdle · ask at the desk", 230),
+        label("hotel_directory_way", 196, 308, "Floor 0: east, past the lift", 230),
     ]
     return rid, room(rid, e, None, theme=INTERIOR)
 
