@@ -866,7 +866,7 @@ HOTEL_BAY_X = CLIFF1 + 2 * 160
 #: The corridor's doors, every 240 from x 160 (the art's), each with its
 #: number over it.
 #: The numbered doors of a corridor (x of each middle), west to east.
-CORRIDOR_DOORS = [220 + 190 * k for k in range(6)]
+CORRIDOR_DOORS = [300 + 174 * k for k in range(6)]
 #: The stair at a corridor's east end: it climbs STAIR_RISE over STAIR_RUN
 #: from STAIR_X0, onto a landing STAIR_TOP wide at the east edge, where the
 #: next floor's corridor starts (its west end, at its own floor).
@@ -902,6 +902,7 @@ def hotel_lobby():
         door(f"{rid}_door", "out to the street", 40, floor, STREET, f"{rid}_street", height=114),
         edge(f"{rid}_east", "to rooms 1 to 6", w - WALL, floor - EDGE_H, EDGE_H, HOTEL_GROUND_FLOOR, "corridor_west", continuous=True),
         door(f"{rid}_lift", "into the lift", 936, floor, LIFT, f"{LIFT}_door", width=88, height=156, scene_art=True),
+        call_button("lobby_call_button", 936 + 88 + 22, floor),
         lift_doors("lobby_lift_doors", 936, floor),
         door(f"{rid}_spectral", "into the haunted spectral wing", LOBBY_SPECTRAL_X, floor,
              haunted_wing.LANDING, f"{haunted_wing.LANDING}_entry", width=LOBBY_SPECTRAL_W, height=126, scene_art=True),
@@ -940,7 +941,7 @@ def pad(zone, name, x, y, w, h, activation, *, presentation=None, skin=None):
 
 #: A floor's lift doors, near the west end of its corridor (x, width), past
 #: the way in from the floor below.
-LIFT_LANDING_X, LIFT_LANDING_W = 48, 88
+LIFT_LANDING_X, LIFT_LANDING_W = 120, 88
 
 
 def lift_doors(name, zone_x, floor):
@@ -949,6 +950,13 @@ def lift_doors(name, zone_x, floor):
     the lift's state says (`ambition_content::presentation::hotel_lift`)."""
     return (f'( type: "Prop", px: [{zone_x - 16}, {floor - 200}], size: [120, 200], '
             f'fields: ( name: "{name}", kind: "math_hotel_lift_doors" ) ),')
+
+
+def call_button(name, x, floor):
+    """A landing's call button beside its lift doors, at hand height: the
+    game lights it while the landing has a call."""
+    return (f'( type: "Prop", px: [{x}, {floor - 112}], size: [24, 40], '
+            f'fields: ( name: "{name}", kind: "math_hotel_call_button" ) ),')
 
 
 def corridor_shell(rid, *, ground):
@@ -984,6 +992,9 @@ def corridor_shell(rid, *, ground):
         pad("corridor_east", "up the stair to the next floor", w - 16, top - EDGE_H, 16, EDGE_H, "EdgeExit", presentation="Continuous"),
         solid("west_wall", 0, CORRIDOR_SOFFIT, WALL, floor - EDGE_OPENING - CORRIDOR_SOFFIT),
         label("corridor_sign", w // 2 - 250, CORRIDOR_SOFFIT + 20, "Floor n · rooms 6n+1 to 6n+6", 300),
+        # Where each end of the corridor leads (the game writes the floors).
+        label("stair_up_sign", w - 200, top - 196, "Floor n+1 ▲", 180),
+        label("stair_down_sign", 2, floor - 150, "▼ Floor n−1", 100),
         f'( type: "PlayerStart", px: [{LIFT_LANDING_X + LIFT_LANDING_W + 40}, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
     ]
     if ground:
@@ -993,7 +1004,8 @@ def corridor_shell(rid, *, ground):
                   presentation="Continuous"),
               pad("lift_landing", "into the lift", LIFT_LANDING_X, floor - 156, LIFT_LANDING_W, 156, "Door",
                   presentation="SceneArt"),
-              lift_doors("landing_lift_doors", LIFT_LANDING_X, floor)]
+              lift_doors("landing_lift_doors", LIFT_LANDING_X, floor),
+              call_button("landing_call_button", LIFT_LANDING_X + LIFT_LANDING_W + 8, floor)]
     for k, x in enumerate(CORRIDOR_DOORS):
         # A drawn door: the corridor art paints none at the numbered doors.
         e.append(pad(f"guest_door_{k}", "a guest room", x - 24, floor - 126, 48, 126, "Door",
