@@ -61,6 +61,7 @@ sys.path.insert(0, str(HERE))
 
 from district_kit import SANDBOX_LDTK, WALL, WORLDS, add_entities, door, edge, ensure_world, entity, ledge, make_rooms, prop, resident, room, run, sign, solid, start  # noqa: E402
 
+import capital  # noqa: E402
 import gates  # noqa: E402
 from blurbs import BLURB  # noqa: E402
 from props import REFINERY_STEPS, scenery  # noqa: E402
@@ -646,7 +647,7 @@ def sprocket_row():
     floor = RIM
     e = [
         solid("street", 0, floor, w, h - floor),
-        *side_walls(w, h, floor, None),
+        *side_walls(w, h, floor, floor),
         edge("sprocket_from_trestle", "back over the trestle", 0, floor, TRESTLE, "trestle_to_sprocket"),
         start(rid, 100, floor),
         sign("sprocket_sign_arch", 240, floor - 250, "SPROCKET ROW: FITTERS, SMITHS, MECHANICS", 460),
@@ -660,8 +661,9 @@ def sprocket_row():
         solid("boiler", 1312, floor - 112, 176, 48),
         ledge("yard_valve_bench", 1488, floor - 64, 96),
         resident("train_robber", "frontier_train_robber", 1730, floor, w=220, h=132),
-        # The workshops' rolling gate across the street's end.
-        sign("sprocket_sign_gate", 1800, floor - 230, "WORKSHOPS: CLOSED FOR STOCKTAKE", 380),
+        edge("sprocket_to_capital", "east down the capital line", w - WALL, floor,
+             capital.RAIL_CUT, f"{capital.RAIL_CUT}_west"),
+        sign("sprocket_sign_capital", 1800, floor - 230, "CAPITAL LINE  →", 270),
     ]
     return build(rid, e, "SPROCKET ROW", SIDING_MUSIC, biome="frontier_siding")
 
@@ -976,8 +978,8 @@ def main(argv):
     requested = {rid for arg in argv if arg.startswith("--rooms=") for rid in arg.split("=", 1)[1].split(",")}
     paths = []
     made = set()
-    for make in ROOMS:
-        rid, text = make()
+    specs = [*(make() for make in ROOMS), *capital.rooms(GENERATOR)]
+    for rid, text in specs:
         made.add(rid)
         if requested and rid not in requested:
             continue

@@ -74,7 +74,6 @@ SCENERY = {
         ("frontier_sprocket_arch", 40, 360),
         ("frontier_hettie_garage", 470, 200),
         ("frontier_parts_yard", 1150, 470),
-        ("frontier_rolling_gate", 1630, 300),
     ],
     "frontier_freight_tail": [
         ("frontier_freight_track_tail", 0, 700, 1.0),
