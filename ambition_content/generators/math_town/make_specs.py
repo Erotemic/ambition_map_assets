@@ -20,8 +20,10 @@ rooms:
   the middle of the floor. Its east end opens on the street, floors level:
   the town is a walk from the gate, not a climb (Jon, 2026-12-04).
   Townsfolk wander (`townsfolk_roam`).
+- `math_hotel_square`: the square between the Gate Hall and Euclid Street.
+  The aqueduct crosses above the hotel front.
 - `math_aqueduct_end`: the aqueduct's deck over the hall's roof, between
-  the street and Zeno's Aqueduct.
+  Hotel Square and Zeno's Aqueduct.
 - `math_town_street`: the street at the foot of the terraces. Ledges climb
   the cliff to the first terrace and on to the second.
 - Inside three of its houses (Jon, 2026-10-22: "Enterable interiors"; theme
@@ -85,6 +87,7 @@ MATH_ZONE = "math_gate_return_zone"
 HOME_RING, HOME_PORTAL = "Math Gate Ring (Home)", "Math Gate Portal (Home)"
 MATH_RING, MATH_PORTAL = "Math Gate Ring (Math)", "Math Gate Portal (Math)"
 HALL, STREET = "math_gate_hall", "math_town_street"
+HOTEL_SQUARE = "math_hotel_square"
 COMMONS, GARDENS = "math_tessellation_commons", "math_counting_gardens"
 ZENO = "math_zeno_aqueduct"
 LOBBY, CORRIDOR, LIFT = "math_hotel_lobby", "math_hotel_corridor", "math_hotel_lift"
@@ -138,7 +141,8 @@ CAFE, OFFICE, OBSERVATORY = "math_cafe", "math_surveyors_office", "math_observat
 #: Each room: where it is in the world, and its size.
 #: Where the buildings' insides are in the world (y).
 INSIDES_Y = 2400
-STREET_X = 1712
+HOTEL_SQUARE_X, HOTEL_SQUARE_W = 1712, 1600
+STREET_X = HOTEL_SQUARE_X + HOTEL_SQUARE_W
 STREET_W, COMMONS_W, GARDENS_W = 3200, 1792, 1920
 COMMONS_X = STREET_X + STREET_W
 GARDENS_X = COMMONS_X + COMMONS_W
@@ -150,12 +154,13 @@ HANOI_SHAFT = (264, 328)
 #: The same hole in the Tower of Hanoi's vault (its x), by its east wall.
 HANOI_SHAFT_BELOW = (1488, 1552)
 #: The gate hall, west of the street, its floor the street's.
-HALL_X = STREET_X - 1600
+HALL_X = HOTEL_SQUARE_X - 1600
 
 ROOMS_AT = {
     HALL: (HALL_X, 1600, 768),
     # Over the hall's roof, as tall as the deck is high (the street's deck).
     AQUEDUCT_END: (HALL_X, 1600, 576),
+    HOTEL_SQUARE: (HOTEL_SQUARE_X, HOTEL_SQUARE_W, 1344),
     STREET: (STREET_X, STREET_W, 1344),
     COMMONS: (COMMONS_X, COMMONS_W, 640),
     GARDENS: (GARDENS_X, GARDENS_W, 640),
@@ -316,18 +321,19 @@ def gate(ring, portal, zone, x, floor, to_room, to_zone, name):
 DANGEROUS = {"math_zeno_aqueduct", *haunted_wing.ROOMS_AT, *shifting_wing.ROOMS_AT}
 
 
-def room(rid, entities, label_text, theme=BIOME, *, bg=BG, music=MUSIC, zoom=None, practice=False, backdrop=None):
+def room(rid, entities, label_text, theme=BIOME, *, bg=BG, music=MUSIC, zoom=None, camera_offset=None, practice=False, backdrop=None):
     world_x, w, h = ROOMS_AT[rid]
     danger = "\n    dangerous: true," if rid in DANGEROUS else ""
     if practice:
         danger += "\n    practice: true,"
     world_y = ROOMS_Y.get(rid, 0)
     zoomed = f", zoom: {zoom}" if zoom else ""
+    offset = f", target_offset_y: {camera_offset}" if camera_offset is not None else ""
     # The room's ladders are painted as it is made (`PAINT`), so the room made
     # alone (`level regenerate`) keeps them.
     painted = paint_text([(layer, value, px, size) for room_id, layer, value, px, size in PAINT if room_id == rid])
     fixtures = [
-        f'( type: "CameraZone", px: [0, 0], size: [{w}, {h}], fields: ( id: "{rid}_camera", name: "{rid}_camera", mode: "Default"{zoomed} ) ),',
+        f'( type: "CameraZone", px: [0, 0], size: [{w}, {h}], fields: ( id: "{rid}_camera", name: "{rid}_camera", mode: "Default"{zoomed}{offset} ) ),',
     ]
     if label_text:
         fixtures.append(label(f"{rid}_label", 70, 40, label_text, min(900, w - 140)))
@@ -430,7 +436,7 @@ def gate_hall():
         solid("west_wall", 0, 48, WALL, floor - 48),
         # The east wall, open on the floor to the street.
         solid("east_wall", w - WALL, 48, WALL, floor - 112 - 48),
-        edge(f"{rid}_east", "out to Euclid Street", w - WALL, floor - 96, 96, STREET, f"{STREET}_west"),
+        edge(f"{rid}_east", "out to Hotel Square", w - WALL, floor - 96, 96, HOTEL_SQUARE, f"{HOTEL_SQUARE}_west"),
         f'( type: "PlayerStart", px: [{cx - 330}, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
         *stand,
         *gate(MATH_RING, MATH_PORTAL, MATH_ZONE, cx - gates.RING // 2, plinth, "", "", "the gate"),
@@ -451,7 +457,7 @@ def gate_hall():
         label("hall_sign_axioms", 64, floor - 236, "Arrivals: please declare all axioms", 380),
         label("hall_sign_infinity", w - 444, floor - 236, "Infinity is not a valid destination", 380),
         label("hall_sign_manifest", 40, floor - 40, "<- Manifest Office (closed for recounting)", 420),
-        label("hall_sign_street", w - 286, floor - 136, "Euclid Street and hotel stairs →", 256),
+        label("hall_sign_street", w - 286, floor - 136, "Hotel Square and Euclid Street →", 256),
         label("hall_sign_hanoi", HANOI_SHAFT[0] - 40, floor - 136, "Tower of Hanoi ↓", 150),
     ]
     return rid, room(rid, e, "The gate hall of the Math town.", theme="math_undercroft")
@@ -565,8 +571,8 @@ GATE_STAIR_X = 56
 GATE_STAIR_LEFT, GATE_STAIR_RIGHT = GATE_STAIR_X + 72, GATE_STAIR_X + 452
 GATE_STAIR_TOP = STREET_Y - 761
 GATE_STAIR_RISE, GATE_STAIR_FLIGHTS = 144, 5
-HOTEL_BLUFF_X = 852
-HOTEL_COURT_Y, HOTEL_DOOR_X = DECK - 80, HOTEL_BLUFF_X + 364
+HOTEL_DOOR_X = 754
+HOTEL_THRESHOLD_Y = STREET_Y - 24
 
 #: The aqueduct (`math_town_terraces`): a span's width, and which span stands
 #: on which ground.
@@ -604,8 +610,8 @@ def street():
         # the street into the gate hall.
         solid("west_wall_high", 0, 0, WALL, DECK - 112),
         solid("west_wall_low", 0, DECK + 16, WALL, STREET_Y - 112 - DECK - 16),
-        edge(f"{rid}_aqueduct_west", "along the aqueduct, out of town", 0, DECK - 96, 96, AQUEDUCT_END, f"{AQUEDUCT_END}_east"),
-        edge(f"{rid}_west", "into the gate hall", 0, STREET_Y - 96, 96, HALL, f"{HALL}_east"),
+        edge(f"{rid}_aqueduct_west", "over Hotel Square", 0, DECK - 96, 96, HOTEL_SQUARE, f"{HOTEL_SQUARE}_deck_east"),
+        edge(f"{rid}_west", "back to Hotel Square", 0, STREET_Y - 96, 96, HOTEL_SQUARE, f"{HOTEL_SQUARE}_east"),
         solid("east_wall", w - WALL, 0, WALL, SUMMIT - 112),
         edge(f"{rid}_summit_east", "to Tessellation Commons", w - WALL, SUMMIT - 96, 96, COMMONS, f"{COMMONS}_west"),
         solid("passage_end", w - WALL - 48, TUNNEL_TOP, WALL + 48, STREET_Y - TUNNEL_TOP),
@@ -636,8 +642,8 @@ def street():
             (GATE_STAIR_X + 36, left_y), (GATE_STAIR_LEFT, left_y),
             (GATE_STAIR_RIGHT, right_y), (GATE_STAIR_X + 503, right_y),
         ]))
-    e.append(label("hotel_stair_sign", 484, STREET_Y - 142, "Hylbert's Hotel ↑", 180))
-    e.append(label("hotel_deck_sign", 48, DECK - 126, "← Gate Bluff and Hylbert's Hotel", 288))
+    e.append(label("aqueduct_stair_sign", 484, STREET_Y - 142, "Aqueduct stairs ↑", 180))
+    e.append(label("aqueduct_deck_sign", 48, DECK - 126, "← Hotel Square and Zeno’s Aqueduct", 288))
     # Homes in the rock of each cliff.
     for name, kind, x, y in [
         ("rock_home_t1_a", "wide", 1960, T1 + 40),
@@ -1003,7 +1009,7 @@ def hotel_lobby():
         solid("ceiling", 0, 0, w, INSIDE_CEILING),
         solid("west_wall", 0, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
         solid("east_wall", w - WALL, INSIDE_CEILING, WALL, floor - 96 - INSIDE_CEILING - 16),
-        door(f"{rid}_door", "out to Gate Bluff", 40, floor, AQUEDUCT_END, f"{rid}_street", height=114),
+        door(f"{rid}_door", "out to Hotel Square", 40, floor, HOTEL_SQUARE, f"{rid}_street", height=114),
         edge(f"{rid}_east", "to rooms 1 to 6", w - WALL, floor - EDGE_H, EDGE_H, HOTEL_GROUND_FLOOR, "corridor_west", continuous=True),
         door(f"{rid}_lift", "into the lift", 936, floor, LIFT, f"{LIFT}_door", width=88, height=156, scene_art=True),
         call_button("lobby_call_button", 936 + 88 + 22, floor),
@@ -1833,48 +1839,57 @@ HANOI_NEEDLE_FRAME = (-14, -554, 14, 0)
 HANOI_MOVES = 555_039
 
 
-def hotel_galleries(count):
-    """Stack copies of the gallery at one frame height per turn."""
-    from ambition_ldtk_tools.edit.look import published_sheet, sheet_facts
-
-    kind = "math_hotel_helix"
-    sheet = published_sheet(kind)
-    if sheet is None:
-        raise SystemExit(f"{kind}: publish the gallery sprite before placing its turns")
-    width, height = (pixels / PROP_PX for pixels in sheet_facts(sheet)["frame"])
-    overlap = 2
-    pitch = height - overlap
-    return [
-        framed(f"hotel_gallery_{i}", kind if i < count else f"{kind}_fade",
-               HOTEL_DOOR_X - width / 2, HOTEL_COURT_Y - i * pitch - overlap)
-        for i in range(1, count + 1)
+def hotel_square():
+    """Place the hotel on level ground on the east side of the gate hall."""
+    rid = HOTEL_SQUARE
+    _, w, h = ROOMS_AT[rid]
+    portico_x = HOTEL_DOOR_X - 210
+    e = [
+        solid("square_ground", 0, STREET_Y, w, h - STREET_Y),
+        still("square_aqueduct_walk", 0, DECK, w, 4),
+        edge(f"{rid}_west", "back to the Gate Hall", 0, STREET_Y - 96, 96, HALL, f"{HALL}_east"),
+        edge(f"{rid}_east", "to Euclid Street", w - WALL, STREET_Y - 96, 96, STREET, f"{STREET}_west"),
+        edge(f"{rid}_deck_west", "along the aqueduct to Zeno", 0, DECK - 96, 96, AQUEDUCT_END, f"{AQUEDUCT_END}_east"),
+        edge(f"{rid}_deck_east", "along the aqueduct to Euclid Street", w - WALL, DECK - 96, 96,
+             STREET, f"{STREET}_aqueduct_west"),
+        f'( type: "PlayerStart", px: [80, {STREET_Y - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
+        f'( type: "CameraZone", px: [0, {STREET_Y - 176}], size: [377, 176], fields: ( '
+        f'id: "{rid}_vista", name: "Hotel Square approach", mode: "Default", priority: 12, zoom: 3.68, '
+        'target_offset_y: -346.0, easing_hz: 2.2 ) ),',
+        *[framed(f"square_aqueduct_{i}", "math_grand_hotel_aqueduct", x, DECK)
+          for i, x in enumerate(range(0, w, 320))],
+        framed("hotel_west_orangery", "math_grand_hotel_orangery", 32, STREET_Y - 166),
+        framed("hotel_east_orangery", "math_grand_hotel_orangery", 1240, STREET_Y - 166),
+        framed("hotel_front", "math_grand_hotel_front", HOTEL_DOOR_X - 628, STREET_Y - 472),
+        framed("hotel_portico", "math_grand_hotel_portico", portico_x, STREET_Y - 224),
+        line("hotel_entry_steps", [(portico_x + 64, STREET_Y), (portico_x + 102, HOTEL_THRESHOLD_Y),
+                                  (portico_x + 318, HOTEL_THRESHOLD_Y), (portico_x + 356, STREET_Y)]),
+        door(f"{LOBBY}_street", "into Hylbert’s Hotel", HOTEL_DOOR_X - 53, HOTEL_THRESHOLD_Y,
+             LOBBY, f"{LOBBY}_door", width=106, height=121, scene_art=True),
+        framed("hotel_planter_west", "math_hotel_planter", HOTEL_DOOR_X - 178, STREET_Y - 50),
+        framed("hotel_planter_east", "math_hotel_planter", HOTEL_DOOR_X + 155, STREET_Y - 50),
+        light("hotel_entry_west_lantern", HOTEL_DOOR_X - 91, STREET_Y - 74, 129, "#ffce8e", 0.9),
+        light("hotel_entry_east_lantern", HOTEL_DOOR_X + 91, STREET_Y - 74, 129, "#ffce8e", 0.9),
+        *[light(f"hotel_facade_lamp_{i}", HOTEL_DOOR_X + dx, STREET_Y - dy, 146, "#f9c691", 0.76)
+          for i, (dx, dy) in enumerate(((-480, 167), (480, 167), (-260, 277), (260, 277), (0, 309)))],
     ]
+    return rid, room(rid, e, "", zoom=2.65, camera_offset=-194.0, backdrop="math_hotel_square")
 
 
 def aqueduct_end():
-    """Place the hotel on the bluff above the gate hall."""
+    """Join the square's upper walk to Zeno's aqueduct."""
     rid = AQUEDUCT_END
     _, w, h = ROOMS_AT[rid]
     e = [
         solid("deck", 0, DECK, w, h - DECK),
         solid("west_wall", 0, 0, WALL, DECK - 112),
-        edge(f"{rid}_west", "along the aqueduct, out of town", 0, DECK - 96, 96, ZENO, f"{ZENO}_east"),
+        edge(f"{rid}_west", "along the aqueduct to Zeno", 0, DECK - 96, 96, ZENO, f"{ZENO}_east"),
         solid("east_wall", w - WALL, 0, WALL, DECK - 112),
-        edge(f"{rid}_east", "back to the town stairs", w - WALL, DECK - 96, 96, STREET, f"{STREET}_aqueduct_west"),
+        edge(f"{rid}_east", "over Hotel Square", w - WALL, DECK - 96, 96, HOTEL_SQUARE, f"{HOTEL_SQUARE}_deck_west"),
         f'( type: "PlayerStart", px: [{w // 2}, {DECK - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
-        solid("hotel_bluff_stone", HOTEL_BLUFF_X + 144, HOTEL_COURT_Y + 28, 440, DECK - HOTEL_COURT_Y - 28),
-        line("hotel_bluff_walk", [(HOTEL_BLUFF_X, DECK), (HOTEL_BLUFF_X + 144, HOTEL_COURT_Y),
-                                 (HOTEL_BLUFF_X + 584, HOTEL_COURT_Y), (HOTEL_BLUFF_X + 712, DECK)]),
-        *hotel_galleries(6),
-        framed("hylbert_hotel_front", "math_hotel_bluff", HOTEL_BLUFF_X, HOTEL_COURT_Y - 90),
-        framed("hotel_planter_west", "math_hotel_planter", HOTEL_DOOR_X - 119, HOTEL_COURT_Y - 50),
-        framed("hotel_planter_east", "math_hotel_planter", HOTEL_DOOR_X + 96, HOTEL_COURT_Y - 50),
-        facade_door(f"{LOBBY}_street", "into Hylbert's Hotel", HOTEL_DOOR_X, HOTEL_COURT_Y, 65,
-                    LOBBY, f"{LOBBY}_door", scene_art=True),
-        label("hotel_sign", HOTEL_DOOR_X - 129, HOTEL_COURT_Y - 96, "Hylbert's Hotel", 258),
-        label(f"{rid}_sign", 180, DECK - 132, "← Zeno's Aqueduct", 280),
+        label(f"{rid}_sign", 180, DECK - 132, "← Zeno’s Aqueduct", 280),
     ]
-    return rid, room(rid, e, "Gate Bluff", zoom=1.72)
+    return rid, room(rid, e, "Gate Aqueduct")
 
 
 def hanoi_disk_width(size):
@@ -1993,13 +2008,12 @@ def fibonacci_meadow():
     return rid, room(rid, e, "The Fibonacci Meadow: it adds up.")
 
 
-# The meadow before the woods: the woods grew east into where it was.
-#: In the order they are made: a room moved into the place of another is made
-#: after it moved out (Zeno's Aqueduct made way for the gate hall, 2026-12-04).
-ROOMS = (zeno_aqueduct, gate_hall, street, cafe, surveyors_office, observatory, hotel_lobby, hotel_corridor, hotel_lift,
+# Move the east rooms before the rooms that use their old positions.
+ROOMS = (fibonacci_meadow, fractal_woods, mobius_mine, fractal_roots, conjectures,
+         counting_gardens, tessellation_commons, street, hotel_square, aqueduct_end, zeno_aqueduct, gate_hall,
+         cafe, surveyors_office, observatory, hotel_lobby, hotel_corridor, hotel_lift,
          hotel_ballroom, hotel_floor, guest_room, guest_room_twin, guest_suite, girdle_apartment, courtyard,
-         room_barber, room_furrier, room_goras, hall_stage, fibonacci_meadow, fractal_woods,
-         mobius_mine, fractal_roots, conjectures, tower_of_hanoi, aqueduct_end, tessellation_commons, counting_gardens)
+         room_barber, room_furrier, room_goras, hall_stage, tower_of_hanoi)
 ROOMS += haunted_wing.builders(sys.modules[__name__])
 ROOMS += shifting_wing.builders(sys.modules[__name__])
 
