@@ -11,7 +11,7 @@ from ambition_ldtk_tools import generated_record, ron_parse
 from ambition_ldtk_tools.area_authoring import compile_area_create_plan
 from ambition_ldtk_tools.edit.postprocess import finish_prepared_edit
 from ambition_ldtk_tools.ldtk.transaction import LdtkTransaction
-from district_kit import WORLDS, edge, ledge, resident, room, selected_rooms, sign, solid, start
+from district_kit import WORLDS, edge, entity, ledge, resident, room, selected_rooms, sign, solid, start
 
 WORLD = WORLDS / "sandbox.ldtk"
 GENERATOR = "game/ambition_map_assets/ambition_content/generators/npc_combat_review/make_specs.py"
@@ -21,23 +21,36 @@ ROOMS = (
     ("npc_review_drake", "drake", 88, 104),
     ("npc_review_kobold", "kobold_spearman", 54, 32),
 )
+GOBLIN_ROOMS = (
+    ("npc_review_raider", "npc_lab_raider", 48, 32),
+    ("npc_review_forest_spear", "npc_goblin_forest_spear", 48, 32),
+    ("npc_review_goblin_brute", "npc_goblin_brute", 56, 32),
+)
 
 
 def specs():
-    for index, (room_id, character, height, width) in enumerate(ROOMS):
+    rooms = ROOMS + GOBLIN_ROOMS
+    for index, (room_id, character, height, width) in enumerate(rooms):
+        if index < len(ROOMS):
+            body = resident(character, f"hall_{character}", 480, FLOOR, w=width, h=height)
+        else:
+            body = entity(
+                "EnemySpawn", 480 - width // 2, FLOOR - height, width, height,
+                name=character, character_id=character, respawn="OnRoomReenter",
+            )
         entities = [
             solid("floor", 0, FLOOR, WIDTH, HEIGHT - FLOOR),
             solid("ceiling", 0, 0, WIDTH, 16),
             start(room_id, 192, FLOOR),
-            resident(character, f"hall_{character}", 480, FLOOR, w=width, h=height),
+            body,
             ledge("lower step", 640, FLOOR - 72, 112),
             ledge("upper platform", 752, FLOOR - 144, 144),
             sign("review sign", 192, 192, f"Combat review / {character}"),
         ]
         for step, x in ((-1, 0), (1, WIDTH - 16)):
             neighbor = index + step
-            if 0 <= neighbor < len(ROOMS):
-                other_room = ROOMS[neighbor][0]
+            if 0 <= neighbor < len(rooms):
+                other_room = rooms[neighbor][0]
                 inward = "west" if step < 0 else "east"
                 outward = "east" if step < 0 else "west"
                 # Keep the original zone IDs between the first two rooms.
@@ -59,7 +72,7 @@ def main():
     existing = {level["identifier"]: level for level in tx.project["levels"]}
     owned = set(generated_record.load(WORLD)["ldtk_owned"])
     requested = selected_rooms()
-    if requested is not None and requested.isdisjoint(room_id for room_id, *_ in ROOMS):
+    if requested is not None and requested.isdisjoint(room_id for room_id, *_ in ROOMS + GOBLIN_ROOMS):
         return 0
     made = {}
     for room_id, text in specs():
