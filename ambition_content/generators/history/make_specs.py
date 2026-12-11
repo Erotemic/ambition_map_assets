@@ -710,7 +710,7 @@ def blurb(rid, x):
     return out
 
 
-def grid_room(rid, title, entities, gaps=(), blurb_x=None):
+def grid_room(rid, title, entities, gaps=(), blurb_x=None, *, extra=""):
     """A room of the grid: its ground (open at `gaps`, and at each way down
     under a one-way hatch), its ceiling (open at each way up, over a tower
     of ledges), its walls, the side exits to the ages before and after it on
@@ -751,7 +751,7 @@ def grid_room(rid, title, entities, gaps=(), blurb_x=None):
     e += blurb(rid, w // 2 if blurb_x is None else blurb_x)
     at, size = ROOMS_AT[rid]
     return rid, room(rid, e + entities, at=at, size=size, biome=BIOME[rid], music=MUSIC[rid], bg=BG, title=title,
-                     generator=GENERATOR, dangerous=True)
+                     generator=GENERATOR, dangerous=True, extra=extra)
 
 
 def side_zone(rid, side, r):
@@ -3003,18 +3003,20 @@ def shang_court():
         prop_at("ding_1", "history_bronze_ding", 380, FLOOR, 96, 96),
         npc("history_fu_hao", 600, FLOOR, 64),
         prop_at("bones", "history_oracle_bones", 760, FLOOR, 64, 48),
-        enemy(rid, 1, "taotie_spirit", 1000, FLOOR - 240),
+        # Keep the first tell in view from the floor at the oracle bench.
+        enemy(rid, 1, "taotie_spirit", 1000, FLOOR - 90),
         lever(ORACLE, "the oracle bone", "Crack the oracle bone", 1300, FLOOR),
         sign("shang_sign_oracle", 1300, FLOOR - 200, "ASK THE ANCESTORS: will the gate open? (crack and see)", 520),
         *gate("history_bronze_gate", "the bronze gate", gate_x, f"world.switch_on {ORACLE}", "history_bronze_gate"),
         sign("shang_sign", 1400, 140, "THE SHANG COURT: bronze, bones and the first Chinese writing", 560),
-        enemy(rid, 2, "taotie_spirit", 1900, FLOOR - 300),
+        enemy(rid, 2, "taotie_spirit", 1900, FLOOR - 125),
         ledge("hall_a", 2000, FLOOR - 80, 192),
         ledge("hall_b", 2220, FLOOR - 160, 192),
         enemy(rid, 1, "steppe_wolf", 2300, FLOOR),
         prop_at("ding_2", "history_bronze_ding", 2560, FLOOR, 96, 96),
     ]
-    return grid_room(rid, "THE SHANG COURT", e)
+    return grid_room(rid, "THE SHANG COURT", e,
+                     extra='\n    entity_identity_fields: {"EnemySpawn": "name"},')
 
 
 def silk():
