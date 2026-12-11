@@ -11,7 +11,7 @@
 	"iid": "ambition-gnu-ton-handle-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 412371,
+	"nextUid": 412372,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -3007,6 +3007,43 @@
 					"autoChainRef": true,
 					"allowOutOfLevelRef": false,
 					"allowedRefs": "OnlySame",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"tilesetUid": null
+				},
+				{
+					"identifier": "fights_beside",
+					"doc": "A body this boss fights beside and conducts in its fight (GNU-ton's giant): a member of its encounter, not a mount. Nothing carries or steers anything; the boss's conductor reads and directs it. Resolved into RoomSpec::boss_partners.",
+					"__type": "EntityRef",
+					"uid": 412371,
+					"type": "F_EntityRef",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayScale": 1,
+					"editorDisplayPos": "Above",
+					"editorLinkStyle": "CurvedArrow",
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorShowInWorld": true,
+					"editorCutLongValues": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"useForSmartColor": false,
+					"exportToToc": false,
+					"searchable": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": false,
+					"allowedRefs": "Any",
 					"allowedRefsEntityUid": null,
 					"allowedRefTags": [],
 					"tilesetUid": null
@@ -49577,18 +49614,19 @@
 									"id": "V_String",
 									"params": ["PhaseScript:gnu_ton_rider"]
 								}] },
-								{ "__identifier": "mounted_on", "__type": "EntityRef", "__value": {
+								{ "__identifier": "mounted_on", "__type": "EntityRef", "__value": null, "__tile": null, "defUid": 6832, "realEditorValues": [] },
+								{ "__identifier": "encounter_id", "__type": "String", "__value": "gnu_ton_handle.gnu_ton", "__tile": null, "defUid": 6863, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["gnu_ton_handle.gnu_ton"]
+								}] },
+								{ "__identifier": "fights_beside", "__type": "EntityRef", "__value": {
 									"entityIid": "EnemySpawn-411190",
 									"layerIid": "Ambition-411184",
 									"levelIid": "gnu_ton_shoulders-411182",
 									"worldIid": "ambition-gnu-ton-handle-world"
-								}, "__tile": null, "defUid": 6832, "realEditorValues": [{
+								}, "__tile": null, "defUid": 412371, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["EnemySpawn-411190"]
-								}] },
-								{ "__identifier": "encounter_id", "__type": "String", "__value": "gnu_ton_handle.gnu_ton", "__tile": null, "defUid": 6863, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["gnu_ton_handle.gnu_ton"]
 								}] }
 							]
 						},

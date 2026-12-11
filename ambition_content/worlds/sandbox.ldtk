@@ -11,7 +11,7 @@
 	"iid": "ambition-sandbox-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 8953,
+	"nextUid": 8954,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -2968,6 +2968,43 @@
 					"autoChainRef": true,
 					"allowOutOfLevelRef": false,
 					"allowedRefs": "OnlySame",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"tilesetUid": null
+				},
+				{
+					"identifier": "fights_beside",
+					"doc": "A body this boss fights beside and conducts in its fight (GNU-ton's giant): a member of its encounter, not a mount. Nothing carries or steers anything; the boss's conductor reads and directs it. Resolved into RoomSpec::boss_partners.",
+					"__type": "EntityRef",
+					"uid": 8953,
+					"type": "F_EntityRef",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayScale": 1,
+					"editorDisplayPos": "Above",
+					"editorLinkStyle": "CurvedArrow",
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorShowInWorld": true,
+					"editorCutLongValues": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"useForSmartColor": false,
+					"exportToToc": false,
+					"searchable": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": false,
+					"allowedRefs": "Any",
 					"allowedRefsEntityUid": null,
 					"allowedRefTags": [],
 					"tilesetUid": null
@@ -58165,13 +58202,14 @@
 									"id": "V_String",
 									"params": ["PhaseScript:gnu_ton_rider"]
 								}] },
-								{ "__identifier": "mounted_on", "__type": "EntityRef", "__value": { "entityIid": "EnemySpawn-6882", "layerIid": "Ambition-6878", "levelIid": "gnu_ton_arena-6876", "worldIid": "ambition-sandbox-world" }, "__tile": null, "defUid": 6832, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["EnemySpawn-6882"]
-								}] },
+								{ "__identifier": "mounted_on", "__type": "EntityRef", "__value": null, "__tile": null, "defUid": 6832, "realEditorValues": [] },
 								{ "__identifier": "encounter_id", "__type": "String", "__value": "hall.gnu_ton", "__tile": null, "defUid": 6863, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["hall.gnu_ton"]
+								}] },
+								{ "__identifier": "fights_beside", "__type": "EntityRef", "__value": { "entityIid": "EnemySpawn-6882", "layerIid": "Ambition-6878", "levelIid": "gnu_ton_arena-6876", "worldIid": "ambition-sandbox-world" }, "__tile": null, "defUid": 8953, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["EnemySpawn-6882"]
 								}] }
 							],
 							"__worldX": 7701,
