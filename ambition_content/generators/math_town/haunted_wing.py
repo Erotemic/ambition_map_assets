@@ -153,7 +153,8 @@ def builders(kit):
         rid, floor = GAP, FLOORS[GAP]
         e = shell(rid, [(0, 608), (992, 1600)])
         e += [join(rid, "west", GALLERY), join(rid, "east", SUITES),
-              prop("the_spectral_gap", "hylbert_spectral_gap", 608, floor, 384, 216),
+              # The top third holds the gimbal. The recess ends at the lower floor.
+              prop("the_spectral_gap", "hylbert_spectral_gap", 608, floor - 112, 384, 336),
               *marble("gap_bottom", 608, 928, 384)]
         # The upper path crosses the gap. The lower steps let a fallen body return.
         for i, (x, y, w) in enumerate([(648, 640, 112), (824, 592, 112),
