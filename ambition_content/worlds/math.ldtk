@@ -11,7 +11,7 @@
 	"iid": "ambition-math-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 214256,
+	"nextUid": 214466,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -19884,6 +19884,32 @@
 							]
 						},
 						{
+							"__identifier": "NpcSpawn",
+							"__grid": [14,28],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 8724,
+							"__worldY": 2848,
+							"iid": "NpcSpawn-214453",
+							"width": 32,
+							"height": 64,
+							"defUid": 2006,
+							"px": [224,448],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_hotel_bellhop", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_hotel_bellhop"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "hotel_bellhop", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hotel_bellhop"]
+								}] }
+							]
+						},
+						{
 							"__identifier": "DebugLabel",
 							"__grid": [29,16],
 							"__pivot": [0,0],
@@ -33037,6 +33063,61 @@
 									"params": ["n+5"]
 								}] },
 								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [63,23],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 10801,
+							"__worldY": 2808,
+							"iid": "Prop-214310",
+							"width": 112,
+							"height": 104,
+							"defUid": 4351,
+							"px": [1021,376],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "housekeeping_cart", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["housekeeping_cart"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "math_hotel_housekeeping_cart", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["math_hotel_housekeeping_cart"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [66,26],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 10851,
+							"__worldY": 2848,
+							"iid": "NpcSpawn-214311",
+							"width": 32,
+							"height": 64,
+							"defUid": 2006,
+							"px": [1071,416],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_hotel_housekeeper", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_hotel_housekeeper"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "hotel_housekeeper", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hotel_housekeeper"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stand_still"]
+								}] }
 							]
 						},
 						{
@@ -47295,6 +47376,214 @@
 								}] },
 								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
 							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [23,20],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 18492,
+							"__worldY": 2720,
+							"iid": "NpcSpawn-214382",
+							"width": 32,
+							"height": 64,
+							"defUid": 2006,
+							"px": [380,320],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_hotel_guest_traveller", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_hotel_guest_traveller"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "hotel_guest_traveller", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hotel_guest_traveller"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [23,20],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 18492,
+							"__worldY": 2720,
+							"iid": "NpcSpawn-214383",
+							"width": 32,
+							"height": 64,
+							"defUid": 2006,
+							"px": [380,320],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_hotel_guest_tourist", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_hotel_guest_tourist"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "hotel_guest_tourist", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hotel_guest_tourist"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [23,20],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 18492,
+							"__worldY": 2720,
+							"iid": "NpcSpawn-214384",
+							"width": 32,
+							"height": 64,
+							"defUid": 2006,
+							"px": [380,320],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_hotel_guest_delegate", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_hotel_guest_delegate"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "hotel_guest_delegate", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hotel_guest_delegate"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [23,20],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 18492,
+							"__worldY": 2720,
+							"iid": "NpcSpawn-214385",
+							"width": 32,
+							"height": 64,
+							"defUid": 2006,
+							"px": [380,320],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_hotel_guest_night_owl", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_hotel_guest_night_owl"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "hotel_guest_night_owl", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hotel_guest_night_owl"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [23,20],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 18492,
+							"__worldY": 2720,
+							"iid": "NpcSpawn-214386",
+							"width": 32,
+							"height": 64,
+							"defUid": 2006,
+							"px": [380,320],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_hotel_guest_card_player", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_hotel_guest_card_player"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "hotel_guest_card_player", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hotel_guest_card_player"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [23,20],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 18492,
+							"__worldY": 2720,
+							"iid": "NpcSpawn-214387",
+							"width": 32,
+							"height": 64,
+							"defUid": 2006,
+							"px": [380,320],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_hotel_guest_insomniac", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_hotel_guest_insomniac"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "hotel_guest_insomniac", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hotel_guest_insomniac"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [23,20],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 18492,
+							"__worldY": 2720,
+							"iid": "NpcSpawn-214388",
+							"width": 32,
+							"height": 64,
+							"defUid": 2006,
+							"px": [380,320],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_hotel_guest_gentleman_horse", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_hotel_guest_gentleman_horse"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "hotel_guest_gentleman_horse", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hotel_guest_gentleman_horse"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [23,20],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 18492,
+							"__worldY": 2720,
+							"iid": "NpcSpawn-214389",
+							"width": 32,
+							"height": 64,
+							"defUid": 2006,
+							"px": [380,320],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_hotel_guest_homing_pigeon", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_hotel_guest_homing_pigeon"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "hotel_guest_homing_pigeon", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hotel_guest_homing_pigeon"]
+								}] }
+							]
 						}
 					]
 				},
@@ -48321,6 +48610,214 @@
 									"params": ["Do not disturb"]
 								}] },
 								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [35,20],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 19728,
+							"__worldY": 2720,
+							"iid": "NpcSpawn-214424",
+							"width": 32,
+							"height": 64,
+							"defUid": 2006,
+							"px": [560,320],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_hotel_guest_traveller", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_hotel_guest_traveller"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "hotel_guest_traveller", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hotel_guest_traveller"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [35,20],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 19728,
+							"__worldY": 2720,
+							"iid": "NpcSpawn-214425",
+							"width": 32,
+							"height": 64,
+							"defUid": 2006,
+							"px": [560,320],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_hotel_guest_tourist", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_hotel_guest_tourist"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "hotel_guest_tourist", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hotel_guest_tourist"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [35,20],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 19728,
+							"__worldY": 2720,
+							"iid": "NpcSpawn-214426",
+							"width": 32,
+							"height": 64,
+							"defUid": 2006,
+							"px": [560,320],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_hotel_guest_delegate", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_hotel_guest_delegate"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "hotel_guest_delegate", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hotel_guest_delegate"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [35,20],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 19728,
+							"__worldY": 2720,
+							"iid": "NpcSpawn-214427",
+							"width": 32,
+							"height": 64,
+							"defUid": 2006,
+							"px": [560,320],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_hotel_guest_night_owl", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_hotel_guest_night_owl"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "hotel_guest_night_owl", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hotel_guest_night_owl"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [35,20],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 19728,
+							"__worldY": 2720,
+							"iid": "NpcSpawn-214428",
+							"width": 32,
+							"height": 64,
+							"defUid": 2006,
+							"px": [560,320],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_hotel_guest_card_player", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_hotel_guest_card_player"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "hotel_guest_card_player", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hotel_guest_card_player"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [35,20],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 19728,
+							"__worldY": 2720,
+							"iid": "NpcSpawn-214429",
+							"width": 32,
+							"height": 64,
+							"defUid": 2006,
+							"px": [560,320],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_hotel_guest_insomniac", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_hotel_guest_insomniac"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "hotel_guest_insomniac", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hotel_guest_insomniac"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [35,20],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 19728,
+							"__worldY": 2720,
+							"iid": "NpcSpawn-214430",
+							"width": 32,
+							"height": 64,
+							"defUid": 2006,
+							"px": [560,320],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_hotel_guest_gentleman_horse", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_hotel_guest_gentleman_horse"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "hotel_guest_gentleman_horse", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hotel_guest_gentleman_horse"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [35,20],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 19728,
+							"__worldY": 2720,
+							"iid": "NpcSpawn-214431",
+							"width": 32,
+							"height": 64,
+							"defUid": 2006,
+							"px": [560,320],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_hotel_guest_homing_pigeon", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_hotel_guest_homing_pigeon"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "hotel_guest_homing_pigeon", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hotel_guest_homing_pigeon"]
+								}] }
 							]
 						}
 					]
@@ -58735,6 +59232,61 @@
 							]
 						},
 						{
+							"__identifier": "Prop",
+							"__grid": [63,23],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 17421,
+							"__worldY": 2808,
+							"iid": "Prop-214345",
+							"width": 112,
+							"height": 104,
+							"defUid": 4351,
+							"px": [1021,376],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "housekeeping_cart", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["housekeeping_cart"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "math_hotel_housekeeping_cart", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["math_hotel_housekeeping_cart"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [66,26],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 17471,
+							"__worldY": 2848,
+							"iid": "NpcSpawn-214346",
+							"width": 32,
+							"height": 64,
+							"defUid": 2006,
+							"px": [1071,416],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_hotel_housekeeper", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_hotel_housekeeper"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "hotel_housekeeper", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hotel_housekeeper"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stand_still"]
+								}] }
+							]
+						},
+						{
 							"__identifier": "DebugLabel",
 							"__grid": [4,2],
 							"__pivot": [0,0],
@@ -59479,9 +60031,9 @@
 							"defUid": 5943,
 							"px": [400,368],
 							"fieldInstances": [
-								{ "__identifier": "id", "__type": "String", "__value": "resident_apple", "__tile": null, "defUid": 5940, "realEditorValues": [{
+								{ "__identifier": "id", "__type": "String", "__value": "math_hotel_room_barber_apple", "__tile": null, "defUid": 5940, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["resident_apple"]
+									"params": ["math_hotel_room_barber_apple"]
 								}] },
 								{ "__identifier": "name", "__type": "String", "__value": "an apple", "__tile": null, "defUid": 5941, "realEditorValues": [{
 									"id": "V_String",
@@ -60160,9 +60712,9 @@
 							"defUid": 5943,
 							"px": [400,368],
 							"fieldInstances": [
-								{ "__identifier": "id", "__type": "String", "__value": "resident_apple", "__tile": null, "defUid": 5940, "realEditorValues": [{
+								{ "__identifier": "id", "__type": "String", "__value": "math_hotel_room_furrier_apple", "__tile": null, "defUid": 5940, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["resident_apple"]
+									"params": ["math_hotel_room_furrier_apple"]
 								}] },
 								{ "__identifier": "name", "__type": "String", "__value": "an apple", "__tile": null, "defUid": 5941, "realEditorValues": [{
 									"id": "V_String",
@@ -60841,9 +61393,9 @@
 							"defUid": 5943,
 							"px": [400,368],
 							"fieldInstances": [
-								{ "__identifier": "id", "__type": "String", "__value": "resident_apple", "__tile": null, "defUid": 5940, "realEditorValues": [{
+								{ "__identifier": "id", "__type": "String", "__value": "math_hotel_room_goras_apple", "__tile": null, "defUid": 5940, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["resident_apple"]
+									"params": ["math_hotel_room_goras_apple"]
 								}] },
 								{ "__identifier": "name", "__type": "String", "__value": "an apple", "__tile": null, "defUid": 5941, "realEditorValues": [{
 									"id": "V_String",

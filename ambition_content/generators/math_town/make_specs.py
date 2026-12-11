@@ -921,6 +921,8 @@ def hotel_lobby():
         framed("hotel_palm_east", "math_hotel_palm", 806, floor - 108),
         framed("hotel_lobby_chair", "math_hotel_chair", 394, floor - 82),
         wanderer("hotel_hylbert", "npc_davy_hylbert", 640, floor, dialogue="davy_hylbert"),
+        (f'( type: "NpcSpawn", px: [224, {floor - 64}], size: [32, 64], fields: ( character_id: "npc_hotel_bellhop", '
+         'prompt: "Talk", dialogue_id: "hotel_bellhop" ) ),'),
         # The register on the desk: how the hotel numbers a guest who asked
         # for a formula instead of a number (Girdle's: the Gödel number of
         # his formula, symbol codes as prime powers).
@@ -1020,6 +1022,12 @@ def corridor_shell(rid, *, ground):
         e.append(pad(f"guest_door_{k}", "a guest room", x - 24, floor - 126, 48, 126, "Door",
                      presentation="SceneLabel", skin="math_interior"))
         e.append(label(f"guest_door_sign_{k}", x - 60, floor - 176, "n" if k == 0 else f"n+{k}", 120))
+    # Housekeeping, between the last two doors: the game keeps them on the
+    # floors it chooses by number (`ambition_content::hotel::source`).
+    cart_x = (CORRIDOR_DOORS[4] + CORRIDOR_DOORS[5]) // 2 - 62
+    e.append(piece("housekeeping_cart", "math_hotel_housekeeping_cart", cart_x, floor))
+    e.append(f'( type: "NpcSpawn", px: [{cart_x + 50}, {floor - 64}], size: [32, 64], fields: ( character_id: "npc_hotel_housekeeper", '
+             f'brain_override: "stand_still", prompt: "Talk", dialogue_id: "hotel_housekeeper" ) ),')
     return e, floor
 
 
@@ -1102,6 +1110,17 @@ def occupant(x, floor):
             label("guest_room_state", 0, floor - 212, "Do not disturb", 128)]
 
 
+#: The hotel's guests (`character_catalog.ron`, tag `hotel_guest`): a pool.
+#: Each occupied guest room keeps one of them, chosen by its number
+#: (`ambition_content::hotel::source` `furnish`); a vacant room keeps none.
+GUEST_POOL = ("traveller", "tourist", "delegate", "night_owl", "card_player", "insomniac", "gentleman_horse", "homing_pigeon")
+
+
+def guest_pool(x, floor):
+    """Every guest of the pool at `x`: the game keeps at most one."""
+    return [(f'( type: "NpcSpawn", px: [{x}, {floor - 64}], size: [32, 64], fields: ( character_id: "npc_hotel_guest_{k}", '
+             f'prompt: "Talk", dialogue_id: "hotel_guest_{k}" ) ),') for k in GUEST_POOL]
+
 def bedside(x, floor, name, *, phone=True):
     """A nightstand at `x` with its lamp (and telephone), and an apple on it."""
     top = floor - 50
@@ -1152,6 +1171,7 @@ def guest_room():
         piece("guest_window", "math_hotel_window", 712, floor - 160),
         piece("guest_radiator", "math_hotel_radiator", 728, floor),
         *occupant(850, floor),
+        *guest_pool(380, floor),
     ]
     return rid, room(rid, e, None, theme=INTERIOR)
 
@@ -1175,6 +1195,7 @@ def guest_room_twin():
         pick("art", "proof", "math_hotel_painting_proof", 392, floor - 172),
         *seat(660, floor),
         *occupant(850, floor),
+        *guest_pool(560, floor),
     ]
     return rid, room(rid, e, None, theme=INTERIOR)
 
@@ -1215,7 +1236,7 @@ def resident_room(rid, character, dialogue, paper, pieces):
     e, floor = guest_shell(rid, paper)
     for name, kind, x, *bottom in pieces:
         e.append(piece(name, kind, x, floor - (bottom[0] if bottom else 0)))
-    e.append(apple("resident_apple", 400, floor))
+    e.append(apple(f"{rid}_apple", 400, floor))
     e.append(f'( type: "NpcSpawn", px: [480, {floor - 64}], size: [32, 64], fields: ( character_id: "{character}", '
              f'brain_override: "stand_still", prompt: "Talk", dialogue_id: "{dialogue}" ) ),')
     return rid, room(rid, e, None, theme=INTERIOR)
