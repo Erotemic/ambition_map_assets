@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build two Sandbox rooms for combat review."""
+"""Build the Sandbox rooms for combat review."""
 
 from pathlib import Path
 import sys
@@ -16,18 +16,17 @@ from district_kit import WORLDS, edge, ledge, resident, room, selected_rooms, si
 WORLD = WORLDS / "sandbox.ldtk"
 GENERATOR = "game/ambition_map_assets/ambition_content/generators/npc_combat_review/make_specs.py"
 WIDTH, HEIGHT, FLOOR = 960, 464, 400
-CYCLOPS = "npc_review_cyclops"
-DRAKE = "npc_review_drake"
+ROOMS = (
+    ("npc_review_cyclops", "cyclops", 130, 80),
+    ("npc_review_drake", "drake", 88, 104),
+    ("npc_review_kobold", "kobold_spearman", 54, 32),
+)
 
 
 def specs():
-    for index, (room_id, character, height, width) in enumerate(
-        ((CYCLOPS, "cyclops", 130, 80), (DRAKE, "drake", 88, 104))
-    ):
-        left = index == 0
+    for index, (room_id, character, height, width) in enumerate(ROOMS):
         entities = [
             solid("floor", 0, FLOOR, WIDTH, HEIGHT - FLOOR),
-            solid("outer wall", 0 if left else WIDTH - 16, 0, 16, FLOOR),
             solid("ceiling", 0, 0, WIDTH, 16),
             start(room_id, 192, FLOOR),
             resident(character, f"hall_{character}", 480, FLOOR, w=width, h=height),
@@ -35,11 +34,18 @@ def specs():
             ledge("upper platform", 752, FLOOR - 144, 144),
             sign("review sign", 192, 192, f"Combat review / {character}"),
         ]
-        other_room = DRAKE if left else CYCLOPS
-        entities.append(edge(
-            f"{room_id}_edge", "next review room", WIDTH - 16 if left else 0,
-            FLOOR, other_room, f"{other_room}_edge",
-        ))
+        for step, x in ((-1, 0), (1, WIDTH - 16)):
+            neighbor = index + step
+            if 0 <= neighbor < len(ROOMS):
+                other_room = ROOMS[neighbor][0]
+                inward = "west" if step < 0 else "east"
+                outward = "east" if step < 0 else "west"
+                # Keep the original zone IDs between the first two rooms.
+                origin_id = f"{room_id}_edge" if index + neighbor == 1 else f"{room_id}_{inward}"
+                destination_id = f"{other_room}_edge" if index + neighbor == 1 else f"{other_room}_{outward}"
+                entities.append(edge(origin_id, "next review room", x, FLOOR, other_room, destination_id))
+            else:
+                entities.append(solid("outer wall", x, 0, 16, FLOOR))
         yield room_id, room(
             room_id, entities, at=(97536 + index * WIDTH, 0),
             size=(WIDTH, HEIGHT), title=f"Combat review / {character}",
@@ -53,7 +59,7 @@ def main():
     existing = {level["identifier"]: level for level in tx.project["levels"]}
     owned = set(generated_record.load(WORLD)["ldtk_owned"])
     requested = selected_rooms()
-    if requested is not None and requested.isdisjoint({CYCLOPS, DRAKE}):
+    if requested is not None and requested.isdisjoint(room_id for room_id, *_ in ROOMS):
         return 0
     made = {}
     for room_id, text in specs():
@@ -68,7 +74,7 @@ def main():
         tx.note_changed(plan.apply(tx.project))
         made[room_id] = GENERATOR
 
-    # Validate the two exits in the same edit.
+    # Validate the exits in the same edit.
     if result := finish_prepared_edit(tx, validate=True, schema=None):
         return result
     generated_record.record(WORLD, list(made), made)
