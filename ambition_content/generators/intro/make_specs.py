@@ -54,7 +54,7 @@ SPEC_OUT.mkdir(exist_ok=True)
 sys.path.insert(0, str(TOOL_SPECS))
 
 from district_kit import (  # noqa: E402
-    SANDBOX_LDTK, WALL, WORLDS, add_entities, breakable_prop, door, entity, ledge, make_rooms, paint, room, run, sign, solid, start, supports, water,
+    HALL_OF_BOSSES_LDTK, WALL, WORLDS, add_entities, breakable_prop, door, entity, ledge, make_rooms, paint, room, run, sign, solid, start, supports, water,
 )
 from district_scenery import piece  # noqa: E402
 from ambition_ldtk_tools.area.structure import intgrid_ron, post  # noqa: E402
@@ -233,7 +233,7 @@ ROOMS_AT = {
     CHOIR: ((BARROW_X + BARROW_W + VOTIVE_W, BARROW_Y + BARROW_FLOOR - VOTIVE_FLOOR),
             (CHOIR_W, CHOIR_H)),
     CISTERN: ((TALLY_X + TALLY_W + ROYAL_W, TALLY_Y + TALLY_FLOOR - ROYAL_FLOOR), (CISTERN_W, CISTERN_H)),
-    HALL_TOMB: ((32768, 4608), (ROYAL_W, ROYAL_H)),
+    HALL_TOMB: ((1792, 0), (ROYAL_W, ROYAL_H)),
     MOUNTAIN_ASCENT: ((-2400, 1344), (4000, 1024)),
     MOUNTAIN_PASS: ((-4448, 1024), (2048, 640)),
     MOUNTAIN_SHELTER: ((-3904, 1664), (1152, 480)),
@@ -2417,36 +2417,35 @@ def main(argv):
         print(path)
     if "--apply" not in argv:
         return 0
-    if not selected or HALL_TOMB in selected:
-        code, out = run("level", "add-field-def", "practice", "--type", "Bool", "--default", "false",
-                        str(WORLD_LDTK), "--in-place")
-        if code and "already" not in out.lower():
-            return code
     overwrite = "--overwrite-hand-edits" in argv
     # `--relayout` puts every room back where `ROOMS_AT` says;
     # `--relayout=<room>,<room>` only those (a room that changed its size or
     # band, as the village did when it grew upward), the rest where they stand.
     moved = {rid for arg in argv if arg.startswith("--relayout=") for rid in arg.split("=", 1)[1].split(",")}
-    if moved:
-        level = {path: path.stem for path in made}
-        unknown = moved - set(level.values())
-        if unknown:
-            raise SystemExit(f"--relayout names no room of this generator: {sorted(unknown)}")
-        if code := make_rooms(WORLD_LDTK, [p for p in made if level[p] in moved], keep_position=False,
+    if unknown := moved - {path.stem for path in made}:
+        raise SystemExit(f"--relayout names no room of this generator: {sorted(unknown)}")
+    for world, paths in (
+        (WORLD_LDTK, [path for path in made if path.stem != HALL_TOMB]),
+        (HALL_OF_BOSSES_LDTK, [path for path in made if path.stem == HALL_TOMB]),
+    ):
+        if not paths:
+            continue
+        relayout = [path for path in paths if "--relayout" in argv or path.stem in moved]
+        if code := make_rooms(world, relayout, overwrite_hand_edits=overwrite):
+            return code
+        if code := make_rooms(world, [path for path in paths if path not in relayout], keep_position=True,
                               overwrite_hand_edits=overwrite):
             return code
-        if code := make_rooms(WORLD_LDTK, [p for p in made if level[p] not in moved], keep_position=True,
-                              overwrite_hand_edits=overwrite):
-            return code
-    elif code := make_rooms(WORLD_LDTK, made, keep_position="--relayout" not in argv, overwrite_hand_edits=overwrite):
-        return code
     # The sump is murky water (2): a body sinks into it, and it hides what is
     # under its surface.
     for rid, x0, y0, x1, y1 in SUMP:
         if code := paint(WORLD_LDTK, rid, "Water", 2, x0, y0, x1 - x0, y1 - y0):
             return code
     if not selected or HALL_TOMB in selected:
-        if code := add_entities(HALL_DOOR_YAML, SANDBOX_LDTK, SPEC_OUT / "hall_barrow_king.yaml", unless=HALL_DOOR):
+        if code := add_entities(HALL_DOOR_YAML, HALL_OF_BOSSES_LDTK, SPEC_OUT / "hall_barrow_king.yaml", unless=HALL_DOOR):
+            return code
+        code, _ = run("validate", str(HALL_OF_BOSSES_LDTK))
+        if code:
             return code
     code, _ = run("validate", str(WORLD_LDTK))
     return code

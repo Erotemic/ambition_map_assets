@@ -5,7 +5,7 @@ the Leaden Saddle, and Marshal Gallus's Ore Corral
 
     uv run --project tools/ambition_ldtk_tools python game/ambition_map_assets/ambition_content/generators/frontier/make_specs.py          # writes the specs
     uv run --project tools/ambition_ldtk_tools python game/ambition_map_assets/ambition_content/generators/frontier/make_specs.py --apply  # and makes the rooms
-    uv run --project tools/ambition_ldtk_tools python game/ambition_map_assets/ambition_content/generators/frontier/make_specs.py --apply --hall  # and the hall's door
+    uv run --project tools/ambition_ldtk_tools python game/ambition_map_assets/ambition_content/generators/frontier/make_specs.py --apply --hall  # add the Hall door
 
 Run it from the repository root. Change the script, not the rooms.
 
@@ -35,9 +35,8 @@ the two buildings (the saloon, the livery) by doors:
   lookout is behind a grille that the Marshal's defeat opens
   (`boss.cleared frontier.marshal_gallus`).
 - `frontier_saddle_lookout`: the mesa path and survey decks lead to the summit.
-- `hall_marshal_gallus_corral`: the Hall of Bosses' practice copy of the
-  corral (placement `hall.marshal_gallus`), by a door on the hall's lower
-  floor.
+- `hall_marshal_gallus_corral`: the practice corral in
+  `hall_of_bosses.ldtk` (placement `hall.marshal_gallus`).
 
 The robot's numbers (`district_kit`): a jump rises 83, a jump and a double
 jump 139; a step of 64 is one jump.
@@ -59,7 +58,7 @@ sys.path.insert(0, str(TOOL_SPECS))
 sys.path.insert(0, str(TOOL_SPECS / "gate_network"))
 sys.path.insert(0, str(HERE))
 
-from district_kit import SANDBOX_LDTK, WALL, WORLDS, add_entities, door, edge, ensure_world, entity, ledge, make_rooms, prop, resident, room, run, sign, solid, start  # noqa: E402
+from district_kit import HALL_OF_BOSSES_LDTK, WALL, WORLDS, add_entities, door, edge, ensure_world, entity, ledge, make_rooms, prop, resident, room, run, sign, solid, start  # noqa: E402
 
 import capital  # noqa: E402
 import gates  # noqa: E402
@@ -131,7 +130,7 @@ ROOMS_AT = {
     REFINERY: ((4800, -960), (2800, 960)),
     CORRAL: ((7600, -960), (1600, 640)),
     LOOKOUT: ((9200, -960), (1600, 640)),
-    HALL_CORRAL: ((0, 1600), (1600, 640)),
+    HALL_CORRAL: ((0, 0), (1600, 640)),
     SIDING_RAIL_STATION: ((-10400, -1536), (2880, 768)),
     # The first slice, west of the pad: the siding on the rim, the trestle
     # down to the gulch floor, the freight under it, Clinker Flats east of
@@ -957,9 +956,7 @@ SLICE_ROOMS = (siding_station, siding_street, lie_down_inn, siding_trestle, spro
 
 ROOMS = (wet_whistle, livery, landing_pad, main_street, refinery, ore_corral, saddle_lookout, hall_corral) + SLICE_ROOMS
 
-#: The hall's door to its copy and the copy's life switch, on the hall's lower
-#: floor between the T-rex's door and the Overflow's (`hall_of_bosses`,
-#: `sandbox.ldtk`).
+#: The door and the life switch for the practice corral, on the lower floor.
 HALL_DOOR_YAML = f"""# The Hall of Bosses' door to its copy of Marshal Gallus's corral. Written by
 # {GENERATOR}.
 level_id: {HALL}
@@ -1025,12 +1022,18 @@ def main(argv):
     code, out = run("def", "update-entity", "DamageVolume", str(WORLD), "--add-field", "look:String:", "--in-place")
     if code and "already" not in out and "duplicate" not in out.lower():
         return code
-    if code := make_rooms(WORLD, paths, keep_position="--relayout" not in argv):
+    keep_position = "--relayout" not in argv
+    if code := make_rooms(WORLD, [path for path in paths if path.stem != HALL_CORRAL], keep_position=keep_position):
         return code
-    if "--hall" in argv:
-        if code := add_entities(HALL_DOOR_YAML, SANDBOX_LDTK, SPEC_OUT / "hall_door.yaml", unless=HALL_DOOR):
+    hall_paths = [path for path in paths if path.stem == HALL_CORRAL]
+    if hall_paths:
+        if code := make_rooms(HALL_OF_BOSSES_LDTK, hall_paths, keep_position=keep_position):
             return code
-        code, _ = run("validate", str(SANDBOX_LDTK))
+    if "--hall" in argv:
+        if code := add_entities(HALL_DOOR_YAML, HALL_OF_BOSSES_LDTK, SPEC_OUT / "hall_door.yaml", unless=HALL_DOOR):
+            return code
+    if hall_paths or "--hall" in argv:
+        code, _ = run("validate", str(HALL_OF_BOSSES_LDTK))
         if code:
             return code
     code, _ = run("validate", str(WORLD))

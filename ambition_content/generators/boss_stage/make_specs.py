@@ -48,7 +48,7 @@ SPEC_OUT.mkdir(exist_ok=True)
 sys.path.insert(0, str(TOOL_SPECS))
 sys.path.insert(0, str(TOOL_SPECS / "gate_network"))
 
-from district_kit import SANDBOX_LDTK, WALL, WORLDS, add_entities, door, ensure_world, entity, ledge, make_rooms, pad, room, run, sign, solid, start  # noqa: E402
+from district_kit import HALL_OF_BOSSES_LDTK, WALL, WORLDS, add_entities, door, ensure_world, entity, ledge, make_rooms, pad, room, run, sign, solid, start  # noqa: E402
 
 import gates  # noqa: E402
 
@@ -84,7 +84,7 @@ ROOMS_AT = {
     LOBBY: ((0, 0), (1600, 768)),
     STAGE: ((2000, -384), (2560, 1152)),
     GREEN: ((4992, 0), (1280, 640)),
-    HALL_STAGE: ((0, 2048), (2560, 1152)),
+    HALL_STAGE: ((9760, 0), (2560, 1152)),
 }
 
 #: The stage: its floor, and the alcove of the way on past the east wall.
@@ -278,7 +278,7 @@ def ensure_cutscene_trigger_def() -> int:
 
 
 #: The hall's door to its copy and the copy's life switch, on the hall's lower
-#: floor east of the Overflow's door (`hall_of_bosses`, `sandbox.ldtk`).
+#: floor east of the Overflow's door (`hall_of_bosses.ldtk`).
 HALL_DOOR_YAML = f"""# The Hall of Bosses' door to its copy of the final boss's stage. Written by
 # {GENERATOR}.
 level_id: {HALL}
@@ -325,14 +325,18 @@ def main(argv):
         return code
     if code := ensure_cutscene_trigger_def():
         return code
-    if code := make_rooms(WORLD, paths, keep_position="--relayout" not in argv):
+    keep_position = "--relayout" not in argv
+    if code := make_rooms(WORLD, [path for path in paths if path.stem != HALL_STAGE], keep_position=keep_position):
+        return code
+    hall_path = SPEC_OUT / f"{HALL_STAGE}.ron"
+    if code := make_rooms(HALL_OF_BOSSES_LDTK, [hall_path], keep_position=keep_position):
         return code
     if "--hall" in argv:
-        if code := add_entities(HALL_DOOR_YAML, SANDBOX_LDTK, SPEC_OUT / "hall_door.yaml", unless=HALL_DOOR):
+        if code := add_entities(HALL_DOOR_YAML, HALL_OF_BOSSES_LDTK, SPEC_OUT / "hall_door.yaml", unless=HALL_DOOR):
             return code
-        code, _ = run("validate", str(SANDBOX_LDTK))
-        if code:
-            return code
+    code, _ = run("validate", str(HALL_OF_BOSSES_LDTK))
+    if code:
+        return code
     code, _ = run("validate", str(WORLD))
     return code
 

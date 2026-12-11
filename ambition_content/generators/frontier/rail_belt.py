@@ -69,6 +69,12 @@ def desert(rid, width):
         actor, w, h = BEESTS[(index + n) % len(BEESTS)]
         fauna.append(entity("NpcSpawn", x - w // 2, ROAD - h, w, h, character_id=actor,
                             brain_override="townsfolk_roam"))
+    if rid == "frontier_belt_east_dunes":
+        fauna.append(entity("NpcSpawn", 1438, ROAD - 26, 36, 26, character_id="jackalope",
+                            brain_override="townsfolk_roam"))
+    if rid == COPPER:
+        fauna.append(entity("NpcSpawn", 2640, ROAD - 100, 128, 100, character_id="camel",
+                            brain_override="townsfolk_roam"))
     return [
         solid("desert_road", 0, ROAD, width, HEIGHT - ROAD),
         seam(rid, "road", "west", 0, ROAD),
@@ -126,6 +132,9 @@ def segment(rid):
         connections.append(sign("desert_approach", 2500, ROAD - 128, "↑  STATION STAIR", 300))
     else:
         scenery.append(prop("mileboard", "frontier_belt_mileboard", 2992, ROAD - 84, 96, 84))
+    if rid == "frontier_belt_capital_freight":
+        connections.append(entity("NpcSpawn", 1616, DECK - 30, 32, 30, character_id="crow",
+                                  brain_override="stand_still"))
     return [*scenery, *cars, *desert(rid, WIDTH), *connections]
 
 

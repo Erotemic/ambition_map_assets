@@ -66,11 +66,10 @@ sys.path.insert(0, str(TOOL_SPECS))
 import gates  # noqa: E402
 import haunted_wing  # noqa: E402
 import shifting_wing  # noqa: E402
-from district_kit import make_rooms, paint_text, run, supports  # noqa: E402
+from district_kit import HALL_OF_BOSSES_LDTK, make_rooms, paint_text, run, supports  # noqa: E402
 
 MATH_LDTK = default_worlds_dir() / "math.ldtk"
 INTRO_LDTK = default_worlds_dir() / "fantasy.ldtk"
-SANDBOX_LDTK = default_worlds_dir() / "sandbox.ldtk"
 
 BIOME = "math_town"
 MUSIC = "math_town_day"
@@ -186,8 +185,7 @@ ROOMS_AT = {
     # three doors, the host, and the whole of A NEW CAR's charge
     # (`docs/planning/game/monty-show-exhibition.md`).
     BALLROOM: (12400, 1440, 800),
-    # The hotel's templates, in a row past the practice stage: rooms the
-    # game copies to each address, never entered as themselves.
+    # The game copies these hotel templates to each address.
     FLOOR: (16400, 1600, 448 + 2 * 96),
     GUEST_ROOM: (18112, 960, 448),
     GUEST_TWIN: (19168, 960, 448),
@@ -198,7 +196,7 @@ ROOMS_AT = {
     ROOM_FURRIER: (25936, 960, 448),
     ROOM_GORAS: (27008, 960, 448),
     # The practice stage has a wing past each wall (`STAGE_WING`).
-    HALL_STAGE: (14000, 1440 + 2 * 160, 800),
+    HALL_STAGE: (6016, 1440 + 2 * 160, 800),
     # 160 wider than its art at the east end: ground past the mine's hole for
     # whoever comes in from the meadow (the hole was 48 from the edge, and
     # an arrival fell straight down it).
@@ -218,7 +216,7 @@ ROOMS_Y = {
     HALL: ROOMS_AT[STREET][2] - ROOMS_AT[HALL][2],
     # The buildings' insides (doors: anywhere in the world) are under the
     # town, out of the way of the woods east of the summit.
-    **{rid: INSIDES_Y for rid in (CAFE, OFFICE, OBSERVATORY, LOBBY, LIFT, BALLROOM, HALL_STAGE,
+    **{rid: INSIDES_Y for rid in (CAFE, OFFICE, OBSERVATORY, LOBBY, LIFT, BALLROOM,
                                   GUEST_ROOM, GUEST_TWIN, GUEST_SUITE, GIRDLE_APARTMENT,
                                   ROOM_BARBER, ROOM_FURRIER, ROOM_GORAS)},
     FLOOR: INSIDES_Y + (576 - 64) - (448 + 96 - 64),  # the floor's top, as before
@@ -2135,7 +2133,10 @@ def main(argv):
         # worlds are not whole until all are made: until then it is enough
         # that each room was written. The last command's check is the one
         # that must pass. `--rooms=a,b` makes only those rooms.
-        if code := make_rooms(MATH_LDTK, made):
+        hall_path = SPEC_OUT / f"{HALL_STAGE}_area.ron"
+        if code := make_rooms(MATH_LDTK, [path for path in made if path != hall_path]):
+            return code
+        if code := make_rooms(HALL_OF_BOSSES_LDTK, [hall_path], keep_position=True):
             return code
         if not home_gate_is_placed():
             if "gate_stack_manifest_label" in INTRO_LDTK.read_text():
@@ -2147,13 +2148,13 @@ def main(argv):
             code, _ = run("entity", "add", str(gate_path), "--ldtk", str(INTRO_LDTK), "--in-place")
             if code != 0:
                 return code
-        if HALL_STAGE_DOOR not in SANDBOX_LDTK.read_text():
+        if HALL_STAGE_DOOR not in HALL_OF_BOSSES_LDTK.read_text():
             door_path = SPEC_OUT / "hall_new_car_door.yaml"
             door_path.write_text(HALL_STAGE_DOOR_YAML)
-            code, _ = run("entity", "add", str(door_path), "--ldtk", str(SANDBOX_LDTK), "--in-place")
+            code, _ = run("entity", "add", str(door_path), "--ldtk", str(HALL_OF_BOSSES_LDTK), "--in-place")
             if code != 0:
                 return code
-        for world in (MATH_LDTK, INTRO_LDTK, SANDBOX_LDTK):
+        for world in (MATH_LDTK, INTRO_LDTK, HALL_OF_BOSSES_LDTK):
             code, _ = run("validate", str(world))
             if code != 0:
                 return code

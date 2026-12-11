@@ -111,6 +111,7 @@ def salvage():
         fixture("railcar", 1210, FLOOR, 608, 196, name="retired_passenger_car"),
         fixture("loading_bay", 255, FLOOR, 210, 150),
         fixture("yard_shed", 1680, FLOOR, 624, 328),
+        prop("coal_supply_wagon", "frontier_ore_car", 1720, FLOOR - 153, 474, 153),
         *exterior(SALVAGE, ("back to Terrace Market", MARKET, f"{MARKET}_east"),
                   ("to the waterworks", WATERWORKS, f"{WATERWORKS}_west")),
         *steps("salvage_gantry", [(384, 576, 120), (496, 512, 144), (630, 448, 308),
@@ -122,7 +123,9 @@ def salvage():
              WATERWORKS, f"{WATERWORKS}_upper_west"),
         threshold("capital_salvage_shop", "into the workshop loading bay", 360, WORKSHOP, "capital_shop_salvage"),
         resident("npc_capital_salvager", "capital_salvager", 1060, FLOOR, w=36, h=68),
+        resident("npc_coal_bear", "frontier_coal_bear", 1848, FLOOR, w=54, h=95),
         sign("capital_salvage_bay", 360, FLOOR - 136, "WORKSHOP LOADING BAY", 248),
+        sign("capital_coal_supply", 1960, FLOOR - 227, "COAL SUPPLY", 190),
     ]
 
 

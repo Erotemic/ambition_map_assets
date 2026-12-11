@@ -9,7 +9,7 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[4] / "tools" / "ambition_ldtk_tools" / "specs"))
 
-from district_kit import (SANDBOX_LDTK, WALL, WORLDS, add_entities, breakable_prop, breakable_wall, door, edge,
+from district_kit import (HALL_OF_BOSSES_LDTK, WALL, WORLDS, add_entities, breakable_prop, breakable_wall, door, edge,
                           entity, ledge, make_rooms, prop, resident, room, run, sign, solid, start, water)
 
 WORLD = WORLDS / "science.ldtk"
@@ -43,7 +43,7 @@ ROOMS_AT = {
     POCKET: ((-7808, 9024), (1248, 608)),
     LOWER: ((-4768, 9376), (1840, 720)),
     LODE: ((-7072, 10096), LODE_SIZE),
-    HALL_LODE: ((-10048, 10096), LODE_SIZE),
+    HALL_LODE: ((3520, 0), LODE_SIZE),
 }
 
 
@@ -383,12 +383,17 @@ def main(argv):
         raise SystemExit(f"Unknown room: {sorted(unknown)}")
     if "--apply" not in argv:
         return 0
-    if code := make_rooms(WORLD, specs, keep_position=True, overwrite_hand_edits="--overwrite-hand-edits" in argv):
+    overwrite = "--overwrite-hand-edits" in argv
+    if code := make_rooms(WORLD, [path for path in specs if path.stem != HALL_LODE], keep_position=True,
+                          overwrite_hand_edits=overwrite):
         return code
     if not only or HALL_LODE in only:
-        if code := add_entities(HALL_DOOR_YAML, SANDBOX_LDTK, out / "hall_mother_lode.yaml", unless=HALL_DOOR):
+        if code := make_rooms(HALL_OF_BOSSES_LDTK, [out / f"{HALL_LODE}.ron"], keep_position=True,
+                              overwrite_hand_edits=overwrite):
             return code
-        code, _ = run("validate", str(SANDBOX_LDTK))
+        if code := add_entities(HALL_DOOR_YAML, HALL_OF_BOSSES_LDTK, out / "hall_mother_lode.yaml", unless=HALL_DOOR):
+            return code
+        code, _ = run("validate", str(HALL_OF_BOSSES_LDTK))
         if code:
             return code
     code, _ = run("validate", str(WORLD))

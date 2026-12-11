@@ -37,10 +37,10 @@ SPEC_OUT = Path(tempfile.gettempdir()) / "ambition_war_room_specs"
 SPEC_OUT.mkdir(exist_ok=True)
 sys.path.insert(0, str(TOOL_SPECS))
 
-from district_kit import SANDBOX_LDTK, WALL, WORLDS, add_entities, door, entity, ledge, make_rooms, room, run, sign, solid, start, supports  # noqa: E402
+from district_kit import HALL_OF_BOSSES_LDTK, WALL, add_entities, door, entity, ledge, make_rooms, room, run, sign, solid, start, supports  # noqa: E402
 from district_scenery import piece  # noqa: E402
 
-WORLD = WORLDS / "evil.ldtk"
+WORLD = HALL_OF_BOSSES_LDTK
 GENERATOR = "game/ambition_map_assets/ambition_content/generators/war_room/make_specs.py"
 
 ROOM = "hall_supreme_leader_war_room"
@@ -51,9 +51,7 @@ HALL_SWITCH = "hall_supreme_leader_life_switch"
 #: His placement: his defeat is saved under this id.
 PLACEMENT = "hall.supreme_leader"
 
-#: Where the room is in the world (under every room of the dimension, out
-#: of their way), and its size.
-AT, W, H = (0, 8000), 1920, 768
+AT, W, H = (12512, 0), 1920, 768
 FLOOR = 704
 #: Use the castle skin for the floor, walls, and door.
 BIOME = "castle_godwin"
@@ -95,7 +93,7 @@ def war_room():
 
 #: The hall's door to the War Room and its life switch, on the hall's lower
 #: floor between the Mockingbird's switch and the Mode Collapse's door
-#: (`hall_of_bosses`, `sandbox.ldtk`).
+#: (`hall_of_bosses.ldtk`).
 HALL_DOOR_YAML = f"""# The Hall of Bosses' door to the Supreme Leader's War Room. Written by
 # {GENERATOR}.
 level_id: {HALL}
@@ -132,10 +130,7 @@ def main(argv):
     if code := make_rooms(WORLD, [path], keep_position="--relayout" not in argv):
         return code
     if "--hall" in argv:
-        if code := add_entities(HALL_DOOR_YAML, SANDBOX_LDTK, SPEC_OUT / "hall_door.yaml", unless=HALL_DOOR):
-            return code
-        code, _ = run("validate", str(SANDBOX_LDTK))
-        if code:
+        if code := add_entities(HALL_DOOR_YAML, WORLD, SPEC_OUT / "hall_door.yaml", unless=HALL_DOOR):
             return code
     code, _ = run("validate", str(WORLD))
     return code
