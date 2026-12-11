@@ -11,7 +11,7 @@
 	"iid": "ambition-sandbox-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 8901,
+	"nextUid": 8904,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -5759,6 +5759,43 @@
 					"allowedRefsEntityUid": null,
 					"allowedRefTags": [],
 					"tilesetUid": null
+				},
+				{
+					"identifier": "locks",
+					"doc": null,
+					"__type": "String",
+					"uid": 8901,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
 				}
 			]
 		},
@@ -58167,28 +58204,6 @@
 							"__worldY": 7920
 						},
 						{
-							"__identifier": "Solid",
-							"__grid": [7,13],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#6B7280",
-							"iid": "Solid-6887",
-							"width": 48,
-							"height": 16,
-							"defUid": 2001,
-							"px": [112,208],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "ladder_floor_gate", "__tile": null, "defUid": 3001, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["ladder_floor_gate"]
-								}] },
-								{ "__identifier": "color", "__type": "String", "__value": null, "__tile": null, "defUid": 6896, "realEditorValues": [] }
-							],
-							"__worldX": 6592,
-							"__worldY": 6912
-						},
-						{
 							"__identifier": "BossSpawn",
 							"__grid": [7,110],
 							"__pivot": [0,0],
@@ -58582,6 +58597,65 @@
 								{ "__identifier": "regrow_seconds", "__type": "Float", "__value": 6.0, "__tile": null, "defUid": 8250, "realEditorValues": [{ "id": "V_Float", "params": [6.0] }] },
 								{ "__identifier": "regrow_limit", "__type": "Int", "__value": 2, "__tile": null, "defUid": 8266, "realEditorValues": [{ "id": "V_Int", "params": [2] }] },
 								{ "__identifier": "hang_seconds", "__type": "Float", "__value": 15.0, "__tile": null, "defUid": 8267, "realEditorValues": [{ "id": "V_Float", "params": [15.0] }] }
+							]
+						},
+						{
+							"__identifier": "LockWall",
+							"__grid": [7,13],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9E9E9E",
+							"__worldX": 6592,
+							"__worldY": 6912,
+							"iid": "LockWall-8902",
+							"width": 48,
+							"height": 16,
+							"defUid": 4084,
+							"px": [112,208],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "gnu_ton_arena_floor_gate", "__tile": null, "defUid": 4082, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["gnu_ton_arena_floor_gate"]
+								}] },
+								{ "__identifier": "gated_by", "__type": "String", "__value": "boss.encounter_won hall.gnu_ton", "__tile": null, "defUid": 6860, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["boss.encounter_won hall.gnu_ton"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "", "__tile": null, "defUid": 4083, "realEditorValues": [] },
+								{ "__identifier": "look", "__type": "String", "__value": null, "__tile": null, "defUid": 7407, "realEditorValues": [] },
+								{ "__identifier": "locks", "__type": "String", "__value": null, "__tile": null, "defUid": 8901, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "LockWall",
+							"__grid": [7,14],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9E9E9E",
+							"__worldX": 6592,
+							"__worldY": 6928,
+							"iid": "LockWall-8903",
+							"width": 48,
+							"height": 1024,
+							"defUid": 4084,
+							"px": [112,224],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "gnu_ton_arena_ladder", "__tile": null, "defUid": 4082, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["gnu_ton_arena_ladder"]
+								}] },
+								{ "__identifier": "gated_by", "__type": "String", "__value": "boss.encounter_won hall.gnu_ton", "__tile": null, "defUid": 6860, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["boss.encounter_won hall.gnu_ton"]
+								}] },
+								{ "__identifier": "locks", "__type": "String", "__value": "Climbing", "__tile": null, "defUid": 8901, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Climbing"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "", "__tile": null, "defUid": 4083, "realEditorValues": [] },
+								{ "__identifier": "look", "__type": "String", "__value": null, "__tile": null, "defUid": 7407, "realEditorValues": [] }
 							]
 						}
 					]
