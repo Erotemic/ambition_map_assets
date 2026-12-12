@@ -145,6 +145,8 @@ def specs():
             ledge("upper platform", 752, FLOOR - 144, 144),
             sign("review sign", 192, 192, title),
         ]
+        if room_id == "npc_review_kappa":
+            entities.append(water("kappa_shallows", 664, FLOOR - 52, 280, 52))
         if room_id == "npc_review_siren":
             entities.append(water("siren_shallows", 704, FLOOR - 48, 240, 48))
         if room_id == "npc_review_kelpie":
