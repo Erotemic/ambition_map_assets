@@ -57,6 +57,7 @@ FANTASY_ROOMS = (
     ("npc_review_bookworm", "bookworm", 30, 59),
     ("npc_review_red_herring", "red_herring", 26, 40),
     ("npc_review_paper_tiger", "paper_tiger", 64, 95),
+    ("npc_review_living_statue", "living_statue", 150, 112),
 )
 
 
@@ -83,7 +84,7 @@ def specs():
     for room_id, character, height, width in FANTASY_ROOMS:
         if character in (
             "bugbear", "kraken_arm", "clay_golem", "cockatrice", "earth_elemental",
-            "loom_spider", "bookworm", "paper_tiger",
+            "loom_spider", "bookworm", "paper_tiger", "living_statue",
         ):
             body = combatant(character, height, width, 480, FLOOR)
         elif character == "npc_burning_flying_shark":
