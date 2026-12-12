@@ -101,7 +101,16 @@ FANTASY_ROOMS = (
     ("npc_review_cactus_cat", "cactus_cat", 36, 48),
     ("npc_review_snake_eyes", "snake_eyes", 38, 46),
     ("npc_review_card_shark", "card_shark", 76, 33),
+    ("npc_review_power_creep_1", "power_creep_1", 24, 31),
+    ("npc_review_power_creep_2", "power_creep_2", 48, 60),
+    ("npc_review_power_creep_3", "power_creep_3", 85, 94),
+    ("npc_review_power_creep_4", "power_creep_4", 150, 162),
+    ("npc_review_power_creep_5", "power_creep_5", 240, 259),
 )
+WIDE_ARENAS = {
+    "npc_review_power_creep_4": (1280, 512, 1.45),
+    "npc_review_power_creep_5": (1920, 592, 2.0),
+}
 
 
 def combatant(character, height, width, x, feet):
@@ -135,7 +144,10 @@ def specs():
         combatant("npc_goblin_shaman_staff", 47, 32, 595, FLOOR),
     ])
     for room_id, character, height, width in FANTASY_ROOMS:
-        if character in (
+        if character.startswith("power_creep_"):
+            arena_width, floor, _ = WIDE_ARENAS.get(room_id, (WIDTH, FLOOR, None))
+            body = combatant(character, height, width, arena_width // 2, floor)
+        elif character in (
             "bugbear", "kraken_arm", "clay_golem", "cockatrice", "earth_elemental",
             "loom_spider", "bookworm", "paper_tiger", "living_statue", "brush_knight", "squelch", "war_drum",
             "stagehand", "critic", "mime",
@@ -164,23 +176,29 @@ def specs():
     for room_id in rooms + fantasy_rooms:
         row, west = (rooms, 97536) if room_id in rooms else (fantasy_rooms, 106112)
         index = row.index(room_id)
+        room_width, floor, zoom = WIDE_ARENAS.get(room_id, (WIDTH, FLOOR, None))
+        room_height = floor + HEIGHT - FLOOR
+        room_x = west + sum(WIDE_ARENAS.get(prior, (WIDTH, FLOOR))[0] for prior in row[:index])
         title, bodies = casts[room_id]
         entities = [
-            solid("floor", 0, FLOOR, WIDTH, HEIGHT - FLOOR),
-            solid("ceiling", 0, 0, WIDTH, 16),
-            start(room_id, 192, FLOOR),
+            solid("floor", 0, floor, room_width, HEIGHT - FLOOR),
+            solid("ceiling", 0, 0, room_width, 16),
+            start(room_id, 192, floor),
             *bodies,
-            ledge("lower step", 640, FLOOR - 72, 112),
-            ledge("upper platform", 752, FLOOR - 144, 144),
-            sign("review sign", 192, 192, title),
         ]
+        if room_id not in WIDE_ARENAS:
+            entities.extend([
+                ledge("lower step", 640, FLOOR - 72, 112),
+                ledge("upper platform", 752, FLOOR - 144, 144),
+            ])
+        entities.append(sign("review sign", 192, 192, title))
         if room_id == "npc_review_kappa":
             entities.append(water("kappa_shallows", 664, FLOOR - 52, 280, 52))
         if room_id == "npc_review_siren":
             entities.append(water("siren_shallows", 704, FLOOR - 48, 240, 48))
         if room_id == "npc_review_kelpie":
             entities.append(water("kelpie_shallows", 688, FLOOR - 52, 256, 52))
-        for step, x in ((-1, 0), (1, WIDTH - 16)):
+        for step, x in ((-1, 0), (1, room_width - 16)):
             neighbor = index + step
             if 0 <= neighbor < len(row):
                 other_room = row[neighbor]
@@ -190,14 +208,14 @@ def specs():
                 first_link = row is rooms and index + neighbor == 1
                 origin_id = f"{room_id}_edge" if first_link else f"{room_id}_{inward}"
                 destination_id = f"{other_room}_edge" if first_link else f"{other_room}_{outward}"
-                entities.append(edge(origin_id, "next review room", x, FLOOR, other_room, destination_id))
+                entities.append(edge(origin_id, "next review room", x, floor, other_room, destination_id))
             else:
-                entities.append(solid("outer wall", x, 0, 16, FLOOR))
+                entities.append(solid("outer wall", x, 0, 16, floor))
         yield room_id, room(
-            room_id, entities, at=(west + index * WIDTH, 0),
-            size=(WIDTH, HEIGHT), title=title,
+            room_id, entities, at=(room_x, FLOOR - floor),
+            size=(room_width, room_height), title=title,
             biome="basement", music="tech_bros_disruption", bg="#1e1a1a",
-            generator=GENERATOR,
+            generator=GENERATOR, zoom=zoom,
         )
 
 
