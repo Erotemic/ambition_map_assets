@@ -101,6 +101,15 @@ MOUNTAIN_DESCENT = "fantasy_mountain_descent"
 BRACKENFORD = "fantasy_brackenford"
 OLD_WATCH = "fantasy_old_watch"
 DRAGON_CAVE = "fantasy_dragon_cave"
+SLATEPINE = "fantasy_slatepine"
+SLATEWATER = "fantasy_slatewater"
+SPILLWAY = "fantasy_slatewater_spillway"
+ADIT = "fantasy_slatewater_adit"
+RESERVOIR = "fantasy_slatewater_reservoir"
+REEDWATER = "fantasy_reedwater"
+REED_FERRY = "fantasy_reed_ferry"
+REED_CHAPEL = "fantasy_reed_chapel"
+REED_UNDERCROFT = "fantasy_reed_undercroft"
 GUILD = "intro_guild_trophy_room"
 MARKET = "drain_alley"
 UNDER_TOWN = "under_town_pipes"
@@ -240,6 +249,15 @@ ROOMS_AT = {
     MOUNTAIN_DESCENT: ((-7136, 1072), (2688, 1008)),
     BRACKENFORD: ((-9824, 1536), (2688, 544)),
     OLD_WATCH: ((-11424, 1536), (1600, 544)),
+    SLATEPINE: ((-13600, 1536), (2176, 544)),
+    SLATEWATER: ((-15648, 1536), (2048, 544)),
+    SPILLWAY: ((-17568, 1536), (1920, 544)),
+    ADIT: ((-15744, 2176), (1632, 640)),
+    RESERVOIR: ((-17280, 2176), (1536, 640)),
+    REEDWATER: ((-19680, 1536), (2112, 640)),
+    REED_FERRY: ((-21472, 1536), (1792, 640)),
+    REED_CHAPEL: ((-20736, 2240), (1408, 576)),
+    REED_UNDERCROFT: ((-22144, 2240), (1408, 576)),
     # The dragon's cave: under the west half of Brackenford. Its roof is 96 px
     # below the village's floor slab, and its floor is 224 px under the street.
     DRAGON_CAVE: ((-9872, 2176), (1792, 704)),
@@ -2004,11 +2022,11 @@ def terrace_rock(landings, x, w, h):
     return object_art("fantasy_strata", x, floor, w, h)
 
 
-def mountain_outdoors(rid, e, title, *, dangerous=False, alpine=True, extra=""):
+def mountain_outdoors(rid, e, title, *, dangerous=False, alpine=True, extra="", zoom=None):
     at, size = ROOMS_AT[rid]
     backdrop = "mountain_pass" if alpine else "hobford_gateside"
     return rid, room(rid, e, at=at, size=size, biome=COUNTRY_LOOK, music=COUNTRY_MUSIC,
-                     bg="#afc7d9", title=title, generator=GENERATOR, dangerous=dangerous,
+                     bg="#afc7d9", title=title, generator=GENERATOR, dangerous=dangerous, zoom=zoom,
                      extra=f'\n    backdrop: "{backdrop}",{extra}')
 
 
@@ -2213,9 +2231,10 @@ def brackenford():
 def old_watch():
     rid, w, g = OLD_WATCH, 1600, 416
     e = [
-        *walls(w, g, east=[g]),
+        *walls(w, g, west=[352], east=[g]),
         *mountain_road(rid, [(0, 320, 352), (560, w, g)]),
         edge("old_watch_to_brackenford", "back to Brackenford", w - WALL, g, BRACKENFORD, "brackenford_to_watch"),
+        edge("watch_to_slatepine", "west into Slatepine", 0, 352, SLATEPINE, "slatepine_to_watch"),
         solid("ruin_threshold", 608, g - 48, 80, 48),
         solid("watch_fold_wall", 688, g - 48, 48, 48),
         ledge("watch_entry_lookout", 1328, g - 64, 112),
@@ -2277,6 +2296,246 @@ def dragon_cave():
     return rid, room(rid, e, at=at, size=(w, h), biome="cave", music=COUNTRY_MUSIC,
                      bg="#232933", title="THE DRAGON'S CAVE", generator=GENERATOR,
                      extra=UNDERGROUND_DARK)
+
+
+def slatepine():
+    rid, w, g = SLATEPINE, 2176, 352
+    terraces = [(0, 448, g), (448, 704, 400), (704, 1376, 448),
+                (1376, 1600, 400), (1600, w, g)]
+    e = [
+        *walls(w, g, west=[g], east=[g]),
+        *mountain_terraces(rid, terraces),
+        edge("slatepine_to_watch", "back to the Old Watch", w - WALL, g, OLD_WATCH, "watch_to_slatepine"),
+        edge("slatepine_to_slatewater", "down the quarry road", 0, g, SLATEWATER, "slatewater_to_slatepine"),
+        start(rid, 2000, g),
+        object_art("fantasy_pines", 1800, g, 212, 178),
+        object_art("fantasy_pines", 380, g, 178, 156),
+        object_art("fantasy_pines", 480, 400, 180, 184),
+        object_art("fantasy_pines", 1460, 400, 152, 160),
+        object_art("fantasy_strata", 765, 448, 148, 92),
+        object_art("fantasy_strata", 1184, 448, 156, 104),
+        enemy("slatepine_cockatrice", "cockatrice", 1818, g, 56, 58),
+        enemy("slatepine_wyvern", "wyvern", 1030, 378, 136, 108),
+        ledge("pine_roots", 1072, 396, 112),
+        ledge("pine_outcrop", 1184, 336, 144),
+        entity("ChestSpawn", 1250, 278, 76, 58, name="a surveyor's satchel", reward="currency:12"),
+        *stake_board("slatepine_waymark", 2072, g, "SLATEPINE", "QUARRY ROAD WEST"),
+    ]
+    return mountain_outdoors(rid, e, "SLATEPINE TRAVERSE", dangerous=True, zoom=1.23)
+
+
+def slatewater():
+    rid, w, g = SLATEWATER, 2048, 352
+    e = [
+        *walls(w, g, west=[g], east=[g]),
+        *mountain_road(rid, [(0, w, g)]),
+        edge("slatewater_to_slatepine", "up the quarry road", w - WALL, g, SLATEPINE, "slatepine_to_slatewater"),
+        edge("slatewater_to_spillway", "follow the spillway", 0, g, SPILLWAY, "spillway_to_slatewater"),
+        start(rid, 1890, g),
+        object_art("fantasy_cooper_facade", 676, g, 316, 204),
+        object_art("fantasy_market_canopy", 1272, g, 184, 84),
+        object_art("fantasy_cooper_tool_rack", 708, g - 36, 74, 78),
+        object_art("fantasy_trestle", 929, g, 106, 58),
+        object_art("fantasy_strata", 1010, g, 95, 74),
+        object_art("fantasy_strata", 1144, g, 112, 86),
+        object_art("fantasy_service_counter", 1280, g, 168, 54),
+        object_art("fantasy_strata", 1584, g, 160, 124),
+        *grass("quarry", ((245, g), (514, g), (1056, g), (1720, g))),
+        npc("kobold_miner", "fantasy_slatewater_miner", "Talk to the miner", 1104, g, w=35, h=42),
+        npc("kobold_merchant", "fantasy_slatewater_merchant", "Talk at the stall", 1350, g, w=35, h=42),
+        npc("kobold_inventor", "fantasy_slatewater_inventor", "Talk to the toolmaker", 820, g, w=35, h=43),
+        entity("ShrineSpawn", 520, g - 80, 44, 80, id="slatewater_bench", name="The quarry bench"),
+        object_art("fantasy_shelter_face", 1520, g, 192, 144),
+        threshold("slatewater_to_adit", "Enter the quarry adit", 1622, g, ADIT,
+                  "adit_to_slatewater", "hobford_iron", 86),
+        *stake_board("slatewater_waymark", 1780, g, "SLATEWATER", "SPILLWAY WEST"),
+    ]
+    return mountain_outdoors(rid, e, "SLATEWATER QUARRY", alpine=False)
+
+
+def slatewater_spillway():
+    rid, w, g = SPILLWAY, 1920, 352
+    e = [
+        *walls(w, 448, west=[448], east=[g]),
+        *mountain_terraces(rid, [(0, 656, 448), (656, 1248, 400), (1248, w, g)]),
+        edge("spillway_to_slatewater", "back to Slatewater", w - WALL, g, SLATEWATER, "slatewater_to_spillway"),
+        edge("spillway_to_reedwater", "follow the stream", 0, 448, REEDWATER, "reedwater_to_spillway"),
+        start(rid, 1750, g),
+        object_art("fantasy_pines", 1344, g, 190, 152),
+        object_art("fantasy_strata", 512, 448, 140, 116),
+        ledge("spillway_broken_weir", 880, 352, 144),
+        ledge("spillway_watch_stone", 720, 296, 160),
+        entity("PickupSpawn", 776, 268, 24, 24, name="a lost quarry token", kind="currency:6"),
+        enemy("slatewater_spillway_ram", "fantasy_bellback", 1060, 400, 66, 54),
+        object_art("fantasy_shelter_face", 218, 448, 192, 144),
+        threshold("spillway_to_reservoir", "Down to the reservoir", 314, 448, RESERVOIR,
+                  "reservoir_to_spillway", "hobford_iron", 86),
+        *stake_board("spillway_waymark", 1550, g, "THE SPILLWAY", "RESERVOIR BELOW"),
+    ]
+    return mountain_outdoors(rid, e, "SLATEWATER SPILLWAY", dangerous=True, alpine=False)
+
+
+def slatewater_adit():
+    rid, g = ADIT, 448
+    at, (w, h) = ROOMS_AT[rid]
+    e = [
+        *chamber_shell(w, h, west=g, east=None, roof_slot=None),
+        solid("adit_floor", 0, g, w, h - g),
+        edge("adit_to_reservoir", "follow the drain", 0, g, RESERVOIR, "reservoir_to_adit"),
+        object_art("fantasy_shelter_face", 1380, g, 192, 144),
+        threshold("adit_to_slatewater", "Up to the quarry", 1478, g, SLATEWATER,
+                  "slatewater_to_adit", "hobford_iron", 86),
+        start(rid, 1370, g),
+        entity("PickupSpawn", 1320, g - 28, 24, 24, name="a quarry lantern", kind="ability:lantern",
+               respawn="Persistent"),
+        solid("low_adit_roof", 626, 224, 448, 104),
+        object_art("fantasy_strata", 768, g, 148, 72),
+        entity("EnemySpawn", 920, 328, 78, 45, name="adit_ceiling_spider",
+               character_id="giant_spider", grounding="Ceiling", respawn="OnRoomReenter"),
+        torch("adit_entry_lamp", 1190, g - 112),
+        torch("adit_drain_lamp", 278, g - 112),
+        sign("adit_drain_board", 360, g - 166, "RESERVOIR WEST", 236),
+    ]
+    return rid, room(rid, e, at=at, size=(w, h), biome="cave", music=COUNTRY_MUSIC,
+                     bg="#232933", title="SLATEWATER ADIT", generator=GENERATOR, dangerous=True,
+                     extra='\n    darkness: 56,\n    ambient: "#18140f",')
+
+
+def slatewater_reservoir():
+    rid, g = RESERVOIR, 448
+    at, (w, h) = ROOMS_AT[rid]
+    e = [
+        *chamber_shell(w, h, west=None, east=g, roof_slot=None),
+        solid("west_walk", 0, g, 528, h - g),
+        solid("reservoir_bed", 528, g + 32, 432, h - g - 32),
+        solid("east_walk", 960, g, w - 960, h - g),
+        water("slatewater_basin", 528, g - 10, 432, 42),
+        edge("reservoir_to_adit", "toward the quarry adit", w - WALL, g, ADIT, "adit_to_reservoir"),
+        threshold("reservoir_to_spillway", "Up to the spillway", 150, g, SPILLWAY,
+                  "spillway_to_reservoir", "hobford_iron", 86),
+        object_art("fantasy_shelter_face", 56, g, 192, 144),
+        start(rid, 1330, g),
+        ledge("west_sluice_step", 435, g - 48, 134),
+        ledge("sluice_bridge", 605, g - 96, 275),
+        ledge("east_sluice_step", 922, g - 48, 132),
+        supports(424, g - 100, 652, 180),
+        torch("sluice_lamp", 720, g - 182),
+        torch("reservoir_exit_lamp", 280, g - 112),
+        enemy("reservoir_earth_elemental", "earth_elemental", 1170, g, 56, 56),
+        entity("ChestSpawn", 686, g - 154, 76, 58, name="the sluice keeper's chest", reward="currency:20"),
+        sign("reservoir_spillway_board", 335, g - 166, "STAIRS TO THE SPILLWAY", 260),
+    ]
+    return rid, room(rid, e, at=at, size=(w, h), biome="cave", music=COUNTRY_MUSIC,
+                     bg="#202e32", title="SLATEWATER RESERVOIR", generator=GENERATOR, dangerous=True,
+                     extra='\n    darkness: 42,\n    ambient: "#112224",')
+
+
+def reedwater():
+    rid, g = REEDWATER, 448
+    at, (w, h) = ROOMS_AT[rid]
+    e = [
+        *walls(w, g, west=[g], east=[g]),
+        solid("reedwater_west_shore", 0, g, 576, h - g),
+        solid("reedwater_channel", 576, g + 32, 880, h - g - 32),
+        solid("reedwater_east_shore", 1456, g, 656, h - g),
+        water("reedwater_floodplain", 576, g - 8, 880, 40),
+        *[solid(f"reedwater_pier_{x}", x, g, 128, 32) for x in (640, 848, 1072, 1280)],
+        *[object_art("hill_stepping_stone", x, g + 32, 128, 44) for x in (640, 848, 1072, 1280)],
+        edge("reedwater_to_spillway", "up to the spillway", w - WALL, g, SPILLWAY, "spillway_to_reedwater"),
+        edge("reedwater_to_ferry", "toward the ferry", 0, g, REED_FERRY, "ferry_to_reedwater"),
+        start(rid, 1920, g),
+        object_art("fantasy_moor_sedge", 1756, g, 140, 78),
+        object_art("fantasy_moor_sedge", 376, g, 126, 70),
+        object_art("fantasy_moor_sedge", 790, g + 18, 62, 52),
+        object_art("fantasy_moor_sedge", 1205, g + 18, 66, 59),
+        enemy("reedwater_siren", "siren", 1136, g, 48, 72),
+        enemy("reedwater_kappa", "kappa", 808, g + 32, 54, 60),
+        ledge("reedwater_high_bank", 1616, g - 48, 132),
+        ledge("reedwater_egret_ledge", 1504, g - 104, 132),
+        entity("PickupSpawn", 1550, g - 132, 24, 24, name="a ferry token", kind="currency:5"),
+        *stake_board("reedwater_waymark", 1980, g, "REEDWATER", "FERRY WEST"),
+    ]
+    return rid, room(rid, e, at=at, size=(w, h), biome=WOODS_LOOK, music=COUNTRY_MUSIC,
+                     bg="#98b8b3", title="REEDWATER FLOODPLAIN", generator=GENERATOR, dangerous=True,
+                     zoom=0.9)
+
+
+def reed_ferry():
+    rid, w, g = REED_FERRY, 1792, 448
+    e = [
+        *walls(w, g, east=[g]),
+        *mountain_road(rid, [(0, w, g)]),
+        edge("ferry_to_reedwater", "out along the reed banks", w - WALL, g, REEDWATER, "reedwater_to_ferry"),
+        start(rid, 1616, g),
+        object_art("fantasy_market_canopy", 960, g, 198, 106),
+        piece("hill_village_cottage", 680, g - 212),
+        object_art("history_country_boat", 454, g, 176, 62),
+        object_art("fantasy_burial_entry", 1308, g, 204, 160),
+        threshold("ferry_to_chapel", "Descend to the chapel", 1410, g, REED_CHAPEL,
+                  "chapel_to_ferry", "hobford_iron", 86),
+        object_art("fantasy_shelter_face", 170, g, 200, 140),
+        threshold("ferry_to_undercroft", "Go down the ferry stairs", 270, g, REED_UNDERCROFT,
+                  "undercroft_to_ferry", "hobford_iron", 86),
+        npc("centaur_ranger", "fantasy_reed_ferry_keeper", "Talk to the ferryman", 1080, g, w=84, h=84),
+        npc("kobold_merchant", "fantasy_reed_ferry_trader", "Talk to the boatwright", 906, g, w=35, h=42),
+        entity("ShrineSpawn", 644, g - 80, 44, 80, id="reed_ferry_bench", name="The ferry bench"),
+        *stake_board("reed_ferry_waymark", 1640, g, "REED FERRY", "CHAPEL STAIRS"),
+        object_art("fantasy_moor_sedge", 398, g, 137, 80),
+    ]
+    return mountain_outdoors(rid, e, "REED FERRY", alpine=False)
+
+
+def reed_chapel():
+    rid, g = REED_CHAPEL, 416
+    at, (w, h) = ROOMS_AT[rid]
+    terraces = [(0, 304, g), (304, 528, g + 48), (528, 1056, g + 96),
+                (1056, 1248, g + 48), (1248, w, g)]
+    e = [
+        *chamber_shell(w, h, west=g, east=None, roof_slot=None),
+        *mountain_terraces(rid, terraces),
+        edge("chapel_to_undercroft", "through the choir arch", 0, g, REED_UNDERCROFT,
+             "undercroft_to_chapel"),
+        object_art("fantasy_burial_entry", 1248, g, 144, 134),
+        threshold("chapel_to_ferry", "Up to the ferry landing", 1320, g, REED_FERRY, "ferry_to_chapel",
+                  "hobford_iron", 86),
+        start(rid, 1312, g),
+        object_art("barrow_arch", 528, g + 96, 280, 237),
+        object_art("barrow_arch", 826, g + 96, 210, 207),
+        ledge("chapel_choir_step", 818, g + 32, 146),
+        ledge("chapel_gallery", 650, g - 24, 156),
+        entity("ChestSpawn", 698, g - 82, 76, 58, name="the bell ringer's purse", reward="currency:14"),
+        enemy("reed_chapel_statue", "living_statue", 682, g + 96, 102, 150),
+        torch("chapel_east_lamp", 1158, g - 72),
+        torch("chapel_choir_lamp", 180, g - 108),
+    ]
+    return rid, room(rid, e, at=at, size=(w, h), biome="cave", music=COUNTRY_MUSIC,
+                     bg="#282838", title="THE REED CHAPEL", generator=GENERATOR, dangerous=True,
+                     extra='\n    darkness: 47,\n    ambient: "#211d2a",')
+
+
+def reed_undercroft():
+    rid, g = REED_UNDERCROFT, 416
+    at, (w, h) = ROOMS_AT[rid]
+    e = [
+        *chamber_shell(w, h, west=None, east=g, roof_slot=None),
+        solid("crypt_floor", 0, g, w, h - g),
+        edge("undercroft_to_chapel", "toward the choir arch", w - WALL, g, REED_CHAPEL, "chapel_to_undercroft"),
+        object_art("fantasy_burial_entry", 68, g, 182, 154),
+        threshold("undercroft_to_ferry", "Up the ferry stairs", 158, g, REED_FERRY, "ferry_to_undercroft",
+                  "hobford_iron", 86),
+        start(rid, 1280, g),
+        solid("crypt_shelf", 424, g - 48, 344, 48),
+        ledge("ossuary_step", 702, g - 102, 120),
+        ledge("ossuary_ledge", 552, g - 154, 150),
+        enemy("reed_undercroft_naga", "naga", 874, g, 54, 84),
+        object_art("barrow_sarcophagus", 458, g - 48, 200, 96),
+        entity("ChestSpawn", 586, g - 212, 76, 58, name="the ferry charter chest", reward="currency:24"),
+        torch("undercroft_chart_lamp", 645, g - 198),
+        torch("undercroft_exit_lamp", 300, g - 124),
+    ]
+    return rid, room(rid, e, at=at, size=(w, h), biome="cave", music=COUNTRY_MUSIC,
+                     bg="#292331", title="THE REED UNDERCROFT", generator=GENERATOR, dangerous=True,
+                     extra='\n    darkness: 52,\n    ambient: "#211d2a",')
 
 
 # ------------------------------------------- the town under the gate stack
@@ -2393,6 +2652,10 @@ ROOMS = {
     MOUNTAIN_ASCENT: mountain_ascent,
     MOUNTAIN_PASS: mountain_pass, MOUNTAIN_SHELTER: mountain_shelter, MOUNTAIN_DESCENT: mountain_descent,
     BRACKENFORD: brackenford, OLD_WATCH: old_watch, DRAGON_CAVE: dragon_cave,
+    SLATEPINE: slatepine, SLATEWATER: slatewater, SPILLWAY: slatewater_spillway,
+    ADIT: slatewater_adit, RESERVOIR: slatewater_reservoir,
+    REEDWATER: reedwater, REED_FERRY: reed_ferry,
+    REED_CHAPEL: reed_chapel, REED_UNDERCROFT: reed_undercroft,
     FELL: fell, SIDING: siding, CLEARING: clearing,
     MEADOW: meadow, WOODS: woods, VILLAGE: village, GUILD: guild_room, MILLSTREAM: millstream,
     LANE: lane, WORKSHOP: workshop, MARKET: market, UNDER_TOWN: culvert, SALT_RUN: salt_run,
