@@ -2314,7 +2314,7 @@ def mehrgarh():
         prop_at("hut_1", "history_mud_hut", 400, FLOOR, 128, 96),
         npc("history_dentist_of_mehrgarh", 600, FLOOR, 65),
         prop_at("rice", "history_rice_sheaf", 740, FLOOR, 48, 64),
-        enemy(rid, 1, "locust_swarm", 1000, FLOOR - 260),
+        enemy(rid, 1, "locust_swarm", 1000, FLOOR - 154),
         ledge("terrace_a", 1100, FLOOR - 80, 224),
         ledge("terrace_b", 1360, FLOOR - 160, 224),
         enemy(rid, 1, "tiger", 1500, FLOOR),
@@ -2324,7 +2324,8 @@ def mehrgarh():
         enemy(rid, 2, "tiger", 2300, FLOOR),
         prop_at("rice_2", "history_rice_sheaf", 2560, FLOOR, 48, 64),
     ]
-    return grid_room(rid, "MEHRGARH", e)
+    return grid_room(rid, "MEHRGARH", e,
+                     extra='\n    entity_identity_fields: {"EnemySpawn": "name"},')
 
 
 def indus_cities():
@@ -2982,7 +2983,7 @@ def yellow_river():
         start(rid, 160, FLOOR),
         prop_at("rice_1", "history_rice_sheaf", 340, FLOOR, 48, 64),
         npc("history_leizu", 560, FLOOR, 62),
-        enemy(rid, 1, "silk_moth", 800, FLOOR - 260),
+        enemy(rid, 1, "silk_moth", 800, FLOOR - 145),
         prop_at("hut", "history_mud_hut", 940, FLOOR, 128, 96),
         sign("river_sign_river", 1450, FLOOR - 240, "THE YELLOW RIVER: China's sorrow, and its cradle", 480),
         sign("river_sign", 1400, 140, "THE YELLOW RIVER: millet, rice and silk", 420),
@@ -2991,7 +2992,8 @@ def yellow_river():
         prop_at("rice_2", "history_rice_sheaf", 2400, FLOOR, 48, 64),
         enemy(rid, 2, "coral_crab", 2560, FLOOR),
     ]
-    return grid_room(rid, "THE YELLOW RIVER", e, gaps=[gap])
+    return grid_room(rid, "THE YELLOW RIVER", e, gaps=[gap],
+                     extra='\n    entity_identity_fields: {"EnemySpawn": "name"},')
 
 
 def shang_court():
