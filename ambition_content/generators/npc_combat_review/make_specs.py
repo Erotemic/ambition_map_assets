@@ -193,7 +193,7 @@ def specs():
         if room_id not in WIDE_ARENAS:
             entities.extend([
                 ledge("lower step", 640, FLOOR - 72, 112),
-                ledge("upper platform", 752, FLOOR - 144, 144),
+                ledge("upper platform", 688 if room_id == "npc_review_giant_spider" else 752, FLOOR - 144, 144),
             ])
         entities.append(sign("review sign", 192, 192, title))
         if room_id == "npc_review_kappa":
