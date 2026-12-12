@@ -33,6 +33,8 @@ FANTASY_ROOMS = (
     ("npc_review_dragon", "dragon", 132, 170),
     ("npc_review_wyvern", "wyvern", 108, 136),
     ("npc_review_hydra", "hydra", 118, 180),
+    ("npc_review_troll", "troll", 100, 56),
+    ("npc_review_sphinx", "sphinx", 110, 110),
 )
 
 
