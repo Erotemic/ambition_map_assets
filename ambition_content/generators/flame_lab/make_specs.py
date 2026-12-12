@@ -10,8 +10,8 @@ from tempfile import TemporaryDirectory
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[4] / "tools" / "ambition_ldtk_tools" / "specs"))
 
-from district_kit import WORLDS, door, entity, make_rooms, prop, resident, room, sign, solid, start
-from ambition_ldtk_tools.edit import entities
+from district_kit import WORLDS, add_entities, door, entity, make_rooms, prop, resident, room, sign, solid, start
+from ambition_ldtk_tools.edit.set_field import find_ambition_layer, find_level
 
 WORLD = WORLDS / "sandbox.ldtk"
 GENERATOR = "game/ambition_map_assets/ambition_content/generators/flame_lab/make_specs.py"
@@ -67,20 +67,20 @@ def main():
         result = make_rooms(WORLD, rooms)
         if result != 0:
             return result
-        project = entities.load_project(WORLD)
-        basement = entities.find_ambition_layer(entities.find_level(project, "central_hub_basement"))
+        # The lab's own entry door names `flame_lab_door` as its target, so
+        # look for the hub's door itself rather than the id anywhere in the file.
+        project = json.loads(WORLD.read_text())
+        basement = find_ambition_layer(find_level(project, "central_hub_basement"))
         for placed in basement["entityInstances"]:
             if any(field["__value"] == "flame_lab_door" for field in placed["fieldInstances"]):
                 return 0
-        hub_door = output / "hub_door.json"
-        hub_door.write_text(json.dumps({
+        return add_entities(json.dumps({
             "level_id": "central_hub_basement",
             "entities": [{"type": "LoadingZone", "px": [1000, 832], "size": [48, 96], "fields": {
                 "id": "flame_lab_door", "name": "Flame Lab", "activation": "Door",
                 "target_room": LAB, "target_zone": "flame_lab_entry", "bidirectional": True,
             }}],
-        }))
-        return entities.main([str(hub_door), "--ldtk", str(WORLD), "--in-place"])
+        }), WORLD, output / "hub_door.json")
 
 
 if __name__ == "__main__":
