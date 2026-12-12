@@ -93,6 +93,7 @@ FANTASY_ROOMS = (
     ("npc_review_cave_dagger", "npc_goblin_cave_dagger", 45, 30),
     ("npc_review_frost_sword", "npc_goblin_frost_sword", 47, 32),
     ("npc_review_desert_skirmisher", "npc_ranged_skirmisher", 46, 32),
+    ("npc_review_goblin_shaman", "npc_goblin_shaman_staff", 47, 32),
 )
 
 
@@ -103,7 +104,8 @@ def combatant(character, height, width, x, feet):
 
 def specs():
     rooms = [room_id for room_id, *_ in ROOMS + GOBLIN_ROOMS] + [GROUP_ROOM]
-    fantasy_rooms = [room_id for room_id, *_ in FANTASY_ROOMS] + [PAIR_ROOM]
+    fantasy_rooms = [room_id for room_id, *_ in FANTASY_ROOMS]
+    fantasy_rooms.insert(fantasy_rooms.index("npc_review_desert_skirmisher") + 1, PAIR_ROOM)
     casts = {
         room_id: (f"Combat review / {character}", [resident(character, f"hall_{character}", 480, FLOOR, w=width, h=height)])
         for room_id, character, height, width in ROOMS
@@ -130,6 +132,7 @@ def specs():
             "npc_spaghetti_event",
             "crag_ibex", "chupacabra", "naga", "siren", "kelpie",
             "npc_goblin_cave_dagger", "npc_goblin_frost_sword", "npc_ranged_skirmisher",
+            "npc_goblin_shaman_staff",
         ):
             body = combatant(character, height, width, 480, FLOOR)
         elif character == "npc_burning_flying_shark":
