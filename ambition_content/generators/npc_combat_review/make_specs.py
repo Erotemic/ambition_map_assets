@@ -40,6 +40,8 @@ FANTASY_ROOMS = (
     ("npc_review_kitsune", "kitsune", 48, 64),
     ("npc_review_karasu_tengu", "karasu_tengu", 70, 48),
     ("npc_review_daitengu", "daitengu", 80, 56),
+    ("npc_review_sea_serpent", "sea_serpent", 92, 168),
+    ("npc_review_burning_shark", "npc_burning_flying_shark", 92, 128),
 )
 
 
@@ -66,6 +68,8 @@ def specs():
     for room_id, character, height, width in FANTASY_ROOMS:
         if character == "bugbear":
             body = combatant(character, height, width, 480, FLOOR)
+        elif character == "npc_burning_flying_shark":
+            body = combatant(character, height, width, 480, FLOOR - 64)
         else:
             body = resident(character, f"hall_{character}", 480, FLOOR, w=width, h=height)
         casts[room_id] = (f"Combat review / {character}", [body])
