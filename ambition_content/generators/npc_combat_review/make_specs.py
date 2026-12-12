@@ -85,6 +85,7 @@ FANTASY_ROOMS = (
     ("npc_review_siren", "siren", 72, 19),
     ("npc_review_kelpie", "kelpie", 86, 69),
     ("npc_review_winged_kobold", "kobold_winged", 42, 21),
+    ("npc_review_oriotoko", "oriotoko", 70, 48),
 )
 
 
