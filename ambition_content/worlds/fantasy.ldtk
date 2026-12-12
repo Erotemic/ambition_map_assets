@@ -11,7 +11,7 @@
 	"iid": "ambition-intro-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 113333,
+	"nextUid": 113372,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "GridVania",
@@ -43500,6 +43500,39 @@
 						},
 						{
 							"__identifier": "EnemySpawn",
+							"__grid": [169,13],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF6B6B",
+							"__worldX": 8042,
+							"__worldY": 3665,
+							"iid": "EnemySpawn-113345",
+							"width": 78,
+							"height": 45,
+							"defUid": 2008,
+							"px": [2714,209],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "salt_run_ceiling_spider", "__tile": null, "defUid": 3018, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["salt_run_ceiling_spider"]
+								}] },
+								{ "__identifier": "character_id", "__type": "String", "__value": "giant_spider", "__tile": null, "defUid": 104930, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["giant_spider"]
+								}] },
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 104932, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReenter"]
+								}] },
+								{ "__identifier": "grounding", "__type": "String", "__value": "Ceiling", "__tile": null, "defUid": 104972, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Ceiling"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "EnemySpawn",
 							"__grid": [245,21],
 							"__pivot": [0,0],
 							"__tags": [],
@@ -43758,6 +43791,58 @@
 								{ "__identifier": "name", "__type": "String", "__value": "salt_run_lamp_3", "__tile": null, "defUid": 106503, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["salt_run_lamp_3"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [168,13],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 8017,
+							"__worldY": 3674,
+							"iid": "Prop-113356",
+							"width": 22,
+							"height": 34,
+							"defUid": 104426,
+							"px": [2689,218],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "lantern 4", "__tile": null, "defUid": 104424, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["lantern 4"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "hill_salt_run_lantern", "__tile": null, "defUid": 104425, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hill_salt_run_lantern"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "LightSource",
+							"__grid": [167,14],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFD27A",
+							"__worldX": 8015,
+							"__worldY": 3682,
+							"iid": "LightSource-113357",
+							"width": 32,
+							"height": 32,
+							"defUid": 106502,
+							"px": [2687,226],
+							"fieldInstances": [
+								{ "__identifier": "radius", "__type": "Float", "__value": 260.0, "__tile": null, "defUid": 106499, "realEditorValues": [{ "id": "V_Float", "params": [260.0] }] },
+								{ "__identifier": "color", "__type": "String", "__value": "#ffc070", "__tile": null, "defUid": 106500, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["#ffc070"]
+								}] },
+								{ "__identifier": "intensity", "__type": "Float", "__value": 0.95, "__tile": null, "defUid": 106501, "realEditorValues": [{ "id": "V_Float", "params": [0.95] }] },
+								{ "__identifier": "name", "__type": "String", "__value": "salt_run_lamp_4", "__tile": null, "defUid": 106503, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["salt_run_lamp_4"]
 								}] }
 							]
 						},

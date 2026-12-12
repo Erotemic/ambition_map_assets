@@ -1120,7 +1120,7 @@ ROOTS = [(4704, 4832, 336), (4560, 4688, 272), (4704, 4832, 208)]
 #: wall over dry floor, a little over a body's head, where the smugglers
 #: could reach to light it: the two by the race stand at either bank of the
 #: channel, which they light across, not over the water.
-LAMPS = [(250, 92), (680, 186), (1540, 200), (2060, 196)]
+LAMPS = [(250, 92), (680, 186), (1540, 200), (2060, 196), (2688, 216)]
 LAMP_RADIUS = 260
 
 
@@ -1184,6 +1184,8 @@ def salt_run():
         slug(rid, 1, 1000, race_top),
         slug(rid, 2, 1300, race_top),
         enemy("salt_run_rat", "giant_rat", 1820, 352, 40, 32),
+        entity("EnemySpawn", 2714, 209, 78, 45, name="salt_run_ceiling_spider",
+               character_id="giant_spider", grounding="Ceiling", respawn="OnRoomReenter"),
         enemy("salt_run_plague_rat", "plague_rat", 3950, 400, 60, 50),
         # Under the inn, the smugglers' tally on the wall.
         sign("salt_run_sign_tally", 2100, 352 - 150, "IN CHALK: 112 SACKS. 0 TOLLS.", 360),
