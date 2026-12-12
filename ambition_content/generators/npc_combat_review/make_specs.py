@@ -67,6 +67,9 @@ FANTASY_ROOMS = (
     ("npc_review_critic", "critic", 60, 34),
     ("npc_review_mime", "mime", 60, 30),
     ("npc_review_will_o_the_wisp", "will_o_the_wisp", 27, 27),
+    ("npc_review_intrusive_thought", "intrusive_thought", 40, 40),
+    ("npc_review_attention_head", "attention_head", 36, 36),
+    ("npc_review_sunk_cost_fallacy", "sunk_cost_fallacy", 72, 38),
 )
 
 
@@ -95,6 +98,7 @@ def specs():
             "bugbear", "kraken_arm", "clay_golem", "cockatrice", "earth_elemental",
             "loom_spider", "bookworm", "paper_tiger", "living_statue", "brush_knight", "squelch", "war_drum",
             "stagehand", "critic", "mime",
+            "sunk_cost_fallacy",
         ):
             body = combatant(character, height, width, 480, FLOOR)
         elif character == "npc_burning_flying_shark":
@@ -102,6 +106,7 @@ def specs():
         elif character in (
             "air_elemental", "fire_elemental", "water_elemental", "kiln_sprite", "red_herring",
             "discord_note", "feedback_wail", "will_o_the_wisp",
+            "intrusive_thought", "attention_head",
         ):
             body = combatant(character, height, width, 480, FLOOR - 24)
         else:
