@@ -106,6 +106,7 @@ FANTASY_ROOMS = (
     ("npc_review_power_creep_3", "power_creep_3", 85, 94),
     ("npc_review_power_creep_4", "power_creep_4", 150, 162),
     ("npc_review_power_creep_5", "power_creep_5", 240, 259),
+    ("npc_review_goblin_bruiser", "npc_goblin_bruiser", 57, 36),
 )
 WIDE_ARENAS = {
     "npc_review_power_creep_4": (1280, 512, 1.45),
@@ -156,7 +157,7 @@ def specs():
             "npc_spaghetti_event",
             "crag_ibex", "chupacabra", "naga", "siren", "kelpie",
             "npc_goblin_cave_dagger", "npc_goblin_frost_sword", "npc_ranged_skirmisher",
-            "npc_goblin_shaman_staff",
+            "npc_goblin_shaman_staff", "npc_goblin_bruiser",
         ):
             body = combatant(character, height, width, 480, FLOOR)
         elif character == "npc_burning_flying_shark":
