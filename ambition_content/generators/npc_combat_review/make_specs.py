@@ -98,6 +98,9 @@ FANTASY_ROOMS = (
     ("npc_review_dwarf_guard", "dwarf_guard", 50, 38),
     ("npc_review_quantum_die", "quantum_die", 40, 40),
     ("npc_review_dealers_hand", "dealers_hand", 56, 56),
+    ("npc_review_cactus_cat", "cactus_cat", 36, 48),
+    ("npc_review_snake_eyes", "snake_eyes", 38, 46),
+    ("npc_review_card_shark", "card_shark", 76, 33),
 )
 
 
