@@ -96,6 +96,8 @@ FANTASY_ROOMS = (
     ("npc_review_desert_skirmisher", "npc_ranged_skirmisher", 46, 32),
     ("npc_review_goblin_shaman", "npc_goblin_shaman_staff", 47, 32),
     ("npc_review_dwarf_guard", "dwarf_guard", 50, 38),
+    ("npc_review_quantum_die", "quantum_die", 40, 40),
+    ("npc_review_dealers_hand", "dealers_hand", 56, 56),
 )
 
 
@@ -108,7 +110,7 @@ def specs():
     rooms = [room_id for room_id, *_ in ROOMS + GOBLIN_ROOMS] + [GROUP_ROOM]
     fantasy_rooms = [room_id for room_id, *_ in FANTASY_ROOMS]
     fantasy_rooms.insert(fantasy_rooms.index("npc_review_desert_skirmisher") + 1, PAIR_ROOM)
-    fantasy_rooms.append(DAGGER_WARD_ROOM)
+    fantasy_rooms.insert(fantasy_rooms.index("npc_review_quantum_die"), DAGGER_WARD_ROOM)
     casts = {
         room_id: (f"Combat review / {character}", [resident(character, f"hall_{character}", 480, FLOOR, w=width, h=height)])
         for room_id, character, height, width in ROOMS
@@ -150,6 +152,7 @@ def specs():
             "intrusive_thought", "attention_head", "brainstorm", "halo_horns_effect",
             "lightning_elemental", "kobold_winged", "surprise_elemental", "danger_elemental",
             "truth_elemental",
+            "quantum_die", "dealers_hand",
         ):
             body = combatant(character, height, width, 480, FLOOR - 24)
         else:
