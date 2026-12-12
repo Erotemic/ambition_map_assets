@@ -66,6 +66,7 @@ FANTASY_ROOMS = (
     ("npc_review_stagehand", "stagehand", 56, 30),
     ("npc_review_critic", "critic", 60, 34),
     ("npc_review_mime", "mime", 60, 30),
+    ("npc_review_will_o_the_wisp", "will_o_the_wisp", 27, 27),
 )
 
 
@@ -100,7 +101,7 @@ def specs():
             body = combatant(character, height, width, 480, FLOOR - 64)
         elif character in (
             "air_elemental", "fire_elemental", "water_elemental", "kiln_sprite", "red_herring",
-            "discord_note", "feedback_wail",
+            "discord_note", "feedback_wail", "will_o_the_wisp",
         ):
             body = combatant(character, height, width, 480, FLOOR - 24)
         else:
