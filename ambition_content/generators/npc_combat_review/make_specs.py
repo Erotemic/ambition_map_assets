@@ -60,6 +60,9 @@ FANTASY_ROOMS = (
     ("npc_review_living_statue", "living_statue", 150, 112),
     ("npc_review_brush_knight", "brush_knight", 84, 55),
     ("npc_review_squelch", "squelch", 48, 34),
+    ("npc_review_war_drum", "war_drum", 72, 76),
+    ("npc_review_discord_note", "discord_note", 44, 36),
+    ("npc_review_feedback_wail", "feedback_wail", 52, 44),
 )
 
 
@@ -86,12 +89,15 @@ def specs():
     for room_id, character, height, width in FANTASY_ROOMS:
         if character in (
             "bugbear", "kraken_arm", "clay_golem", "cockatrice", "earth_elemental",
-            "loom_spider", "bookworm", "paper_tiger", "living_statue", "brush_knight", "squelch",
+            "loom_spider", "bookworm", "paper_tiger", "living_statue", "brush_knight", "squelch", "war_drum",
         ):
             body = combatant(character, height, width, 480, FLOOR)
         elif character == "npc_burning_flying_shark":
             body = combatant(character, height, width, 480, FLOOR - 64)
-        elif character in ("air_elemental", "fire_elemental", "water_elemental", "kiln_sprite", "red_herring"):
+        elif character in (
+            "air_elemental", "fire_elemental", "water_elemental", "kiln_sprite", "red_herring",
+            "discord_note", "feedback_wail",
+        ):
             body = combatant(character, height, width, 480, FLOOR - 24)
         else:
             body = resident(character, f"hall_{character}", 480, FLOOR, w=width, h=height)
