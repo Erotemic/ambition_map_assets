@@ -42,6 +42,9 @@ FANTASY_ROOMS = (
     ("npc_review_daitengu", "daitengu", 80, 56),
     ("npc_review_sea_serpent", "sea_serpent", 92, 168),
     ("npc_review_burning_shark", "npc_burning_flying_shark", 92, 128),
+    ("npc_review_ogre", "ogre", 118, 58),
+    ("npc_review_orc", "orc", 77, 47),
+    ("npc_review_kobold_shaman", "kobold_shaman", 44, 35),
 )
 
 
