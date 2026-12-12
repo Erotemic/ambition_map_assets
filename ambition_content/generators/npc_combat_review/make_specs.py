@@ -28,6 +28,12 @@ GOBLIN_ROOMS = (
 )
 GROUP_ROOM = "npc_review_goblin_group"
 GROUP_PLACEMENTS = ((440, FLOOR), (700, FLOOR - 72), (828, FLOOR))
+FANTASY_ROOMS = (
+    ("npc_review_bugbear", "bugbear", 84, 54),
+    ("npc_review_dragon", "dragon", 132, 170),
+    ("npc_review_wyvern", "wyvern", 108, 136),
+    ("npc_review_hydra", "hydra", 118, 180),
+)
 
 
 def combatant(character, height, width, x, feet):
@@ -37,6 +43,7 @@ def combatant(character, height, width, x, feet):
 
 def specs():
     rooms = [room_id for room_id, *_ in ROOMS + GOBLIN_ROOMS] + [GROUP_ROOM]
+    fantasy_rooms = [room_id for room_id, *_ in FANTASY_ROOMS]
     casts = {
         room_id: (f"Combat review / {character}", [resident(character, f"hall_{character}", 480, FLOOR, w=width, h=height)])
         for room_id, character, height, width in ROOMS
@@ -49,7 +56,15 @@ def specs():
         combatant(character, height, width, x, feet)
         for (_, character, height, width), (x, feet) in zip(GOBLIN_ROOMS, GROUP_PLACEMENTS, strict=True)
     ])
-    for index, room_id in enumerate(rooms):
+    for room_id, character, height, width in FANTASY_ROOMS:
+        if character == "bugbear":
+            body = combatant(character, height, width, 480, FLOOR)
+        else:
+            body = resident(character, f"hall_{character}", 480, FLOOR, w=width, h=height)
+        casts[room_id] = (f"Combat review / {character}", [body])
+    for room_id in rooms + fantasy_rooms:
+        row, west = (rooms, 97536) if room_id in rooms else (fantasy_rooms, 106112)
+        index = row.index(room_id)
         title, bodies = casts[room_id]
         entities = [
             solid("floor", 0, FLOOR, WIDTH, HEIGHT - FLOOR),
@@ -62,18 +77,19 @@ def specs():
         ]
         for step, x in ((-1, 0), (1, WIDTH - 16)):
             neighbor = index + step
-            if 0 <= neighbor < len(rooms):
-                other_room = rooms[neighbor]
+            if 0 <= neighbor < len(row):
+                other_room = row[neighbor]
                 inward = "west" if step < 0 else "east"
                 outward = "east" if step < 0 else "west"
                 # Keep the original zone IDs between the first two rooms.
-                origin_id = f"{room_id}_edge" if index + neighbor == 1 else f"{room_id}_{inward}"
-                destination_id = f"{other_room}_edge" if index + neighbor == 1 else f"{other_room}_{outward}"
+                first_link = row is rooms and index + neighbor == 1
+                origin_id = f"{room_id}_edge" if first_link else f"{room_id}_{inward}"
+                destination_id = f"{other_room}_edge" if first_link else f"{other_room}_{outward}"
                 entities.append(edge(origin_id, "next review room", x, FLOOR, other_room, destination_id))
             else:
                 entities.append(solid("outer wall", x, 0, 16, FLOOR))
         yield room_id, room(
-            room_id, entities, at=(97536 + index * WIDTH, 0),
+            room_id, entities, at=(west + index * WIDTH, 0),
             size=(WIDTH, HEIGHT), title=title,
             biome="basement", music="tech_bros_disruption", bg="#1e1a1a",
             generator=GENERATOR,
@@ -85,7 +101,7 @@ def main():
     existing = {level["identifier"]: level for level in tx.project["levels"]}
     owned = set(generated_record.load(WORLD)["ldtk_owned"])
     requested = selected_rooms()
-    room_ids = {room_id for room_id, *_ in ROOMS + GOBLIN_ROOMS} | {GROUP_ROOM}
+    room_ids = {room_id for room_id, *_ in ROOMS + GOBLIN_ROOMS + FANTASY_ROOMS} | {GROUP_ROOM}
     if requested is not None and requested.isdisjoint(room_ids):
         return 0
     made = {}
