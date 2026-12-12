@@ -81,6 +81,7 @@ FANTASY_ROOMS = (
     ("npc_review_crag_ibex", "crag_ibex", 43, 44),
     ("npc_review_chupacabra", "chupacabra", 54, 28),
     ("npc_review_lightning_elemental", "lightning_elemental", 64, 43),
+    ("npc_review_naga", "naga", 84, 31),
 )
 
 
@@ -112,7 +113,7 @@ def specs():
             "sunk_cost_fallacy", "anchoring_bias", "motor_neuron",
             "loan_shark", "hedge_fund", "moving_goalposts",
             "npc_spaghetti_event",
-            "crag_ibex", "chupacabra",
+            "crag_ibex", "chupacabra", "naga",
         ):
             body = combatant(character, height, width, 480, FLOOR)
         elif character == "npc_burning_flying_shark":
