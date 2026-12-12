@@ -88,6 +88,7 @@ FANTASY_ROOMS = (
     ("npc_review_oriotoko", "oriotoko", 70, 48),
     ("npc_review_surprise_elemental", "surprise_elemental", 48, 38),
     ("npc_review_danger_elemental", "danger_elemental", 62, 66),
+    ("npc_review_truth_elemental", "truth_elemental", 66, 41),
 )
 
 
@@ -129,6 +130,7 @@ def specs():
             "discord_note", "feedback_wail", "will_o_the_wisp",
             "intrusive_thought", "attention_head", "brainstorm", "halo_horns_effect",
             "lightning_elemental", "kobold_winged", "surprise_elemental", "danger_elemental",
+            "truth_elemental",
         ):
             body = combatant(character, height, width, 480, FLOOR - 24)
         else:
