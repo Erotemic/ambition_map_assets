@@ -90,6 +90,7 @@ FANTASY_ROOMS = (
     ("npc_review_danger_elemental", "danger_elemental", 62, 66),
     ("npc_review_truth_elemental", "truth_elemental", 66, 41),
     ("npc_review_cave_dagger", "npc_goblin_cave_dagger", 45, 30),
+    ("npc_review_frost_sword", "npc_goblin_frost_sword", 47, 32),
 )
 
 
@@ -122,7 +123,7 @@ def specs():
             "loan_shark", "hedge_fund", "moving_goalposts",
             "npc_spaghetti_event",
             "crag_ibex", "chupacabra", "naga", "siren", "kelpie",
-            "npc_goblin_cave_dagger",
+            "npc_goblin_cave_dagger", "npc_goblin_frost_sword",
         ):
             body = combatant(character, height, width, 480, FLOOR)
         elif character == "npc_burning_flying_shark":
