@@ -86,6 +86,8 @@ FANTASY_ROOMS = (
     ("npc_review_kelpie", "kelpie", 86, 69),
     ("npc_review_winged_kobold", "kobold_winged", 42, 21),
     ("npc_review_oriotoko", "oriotoko", 70, 48),
+    ("npc_review_surprise_elemental", "surprise_elemental", 48, 38),
+    ("npc_review_danger_elemental", "danger_elemental", 62, 66),
 )
 
 
@@ -126,7 +128,7 @@ def specs():
             "air_elemental", "fire_elemental", "water_elemental", "kiln_sprite", "red_herring",
             "discord_note", "feedback_wail", "will_o_the_wisp",
             "intrusive_thought", "attention_head", "brainstorm", "halo_horns_effect",
-            "lightning_elemental", "kobold_winged",
+            "lightning_elemental", "kobold_winged", "surprise_elemental", "danger_elemental",
         ):
             body = combatant(character, height, width, 480, FLOOR - 24)
         else:
@@ -182,6 +184,8 @@ def main():
         return 0
     made = {}
     for room_id, text in specs():
+        if requested is not None and room_id not in requested:
+            continue
         if room_id in owned:
             continue
         if room_id in existing and "--overwrite-hand-edits" not in sys.argv[1:]:
