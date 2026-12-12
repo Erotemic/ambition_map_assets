@@ -84,6 +84,7 @@ FANTASY_ROOMS = (
     ("npc_review_naga", "naga", 84, 31),
     ("npc_review_siren", "siren", 72, 19),
     ("npc_review_kelpie", "kelpie", 86, 69),
+    ("npc_review_winged_kobold", "kobold_winged", 42, 21),
 )
 
 
@@ -124,7 +125,7 @@ def specs():
             "air_elemental", "fire_elemental", "water_elemental", "kiln_sprite", "red_herring",
             "discord_note", "feedback_wail", "will_o_the_wisp",
             "intrusive_thought", "attention_head", "brainstorm", "halo_horns_effect",
-            "lightning_elemental",
+            "lightning_elemental", "kobold_winged",
         ):
             body = combatant(character, height, width, 480, FLOOR - 24)
         else:
