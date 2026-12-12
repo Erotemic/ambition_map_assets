@@ -2544,7 +2544,7 @@ def aotearoa():
         npc("history_moa_hunter", 560, FLOOR, 67),
         enemy(rid, 1, "moa", 800, FLOOR),
         sign("aotearoa_sign_moa", 800, FLOOR - 260, "MOA: nine kinds, the tallest 3.6 metres. In about 150 years all were gone.", 720),
-        enemy(rid, 1, "haast_eagle", 1100, FLOOR - 340),
+        enemy(rid, 1, "haast_eagle", 1100, FLOOR - 240),
         sign("aotearoa_sign_eagle", 1150, FLOOR - 160, "HAAST'S EAGLE hunted moa. When the moa went, it went.", 540),
         prop_at("rua", "history_rua_pit", 1300, FLOOR, *L1_PROP["history_rua_pit"]),
         sign("aotearoa_sign_kumara", 1300, FLOOR - 220, "KŪMARA: a sweet potato from South America. Polynesians got there first.", 700),
@@ -2561,7 +2561,8 @@ def aotearoa():
         enemy(rid, 1, "kiwi", 2450, FLOOR),
         sign("aotearoa_sign", 1400, 140, "AOTEAROA: the last land that people found, about 1280-1769 CE", 600),
     ]
-    return grid_room(rid, "AOTEAROA", e)
+    return grid_room(rid, "AOTEAROA", e,
+                     extra='\n    entity_identity_fields: {"EnemySpawn": "name"},')
 
 
 def waitangi():
