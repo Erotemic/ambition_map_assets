@@ -94,6 +94,7 @@ FANTASY_ROOMS = (
     ("npc_review_frost_sword", "npc_goblin_frost_sword", 47, 32),
     ("npc_review_desert_skirmisher", "npc_ranged_skirmisher", 46, 32),
     ("npc_review_goblin_shaman", "npc_goblin_shaman_staff", 47, 32),
+    ("npc_review_dwarf_guard", "dwarf_guard", 50, 38),
 )
 
 
