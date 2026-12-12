@@ -63,6 +63,9 @@ FANTASY_ROOMS = (
     ("npc_review_war_drum", "war_drum", 72, 76),
     ("npc_review_discord_note", "discord_note", 44, 36),
     ("npc_review_feedback_wail", "feedback_wail", 52, 44),
+    ("npc_review_stagehand", "stagehand", 56, 30),
+    ("npc_review_critic", "critic", 60, 34),
+    ("npc_review_mime", "mime", 60, 30),
 )
 
 
@@ -90,6 +93,7 @@ def specs():
         if character in (
             "bugbear", "kraken_arm", "clay_golem", "cockatrice", "earth_elemental",
             "loom_spider", "bookworm", "paper_tiger", "living_statue", "brush_knight", "squelch", "war_drum",
+            "stagehand", "critic", "mime",
         ):
             body = combatant(character, height, width, 480, FLOOR)
         elif character == "npc_burning_flying_shark":
