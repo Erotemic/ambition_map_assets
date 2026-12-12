@@ -26,31 +26,44 @@ GOBLIN_ROOMS = (
     ("npc_review_forest_spear", "npc_goblin_forest_spear", 48, 32),
     ("npc_review_goblin_brute", "npc_goblin_brute", 56, 32),
 )
+GROUP_ROOM = "npc_review_goblin_group"
+GROUP_PLACEMENTS = ((440, FLOOR), (700, FLOOR - 72), (828, FLOOR))
+
+
+def combatant(character, height, width, x, feet):
+    return entity("EnemySpawn", x - width // 2, feet - height, width, height,
+                  name=character, character_id=character, respawn="OnRoomReenter")
 
 
 def specs():
-    rooms = ROOMS + GOBLIN_ROOMS
-    for index, (room_id, character, height, width) in enumerate(rooms):
-        if index < len(ROOMS):
-            body = resident(character, f"hall_{character}", 480, FLOOR, w=width, h=height)
-        else:
-            body = entity(
-                "EnemySpawn", 480 - width // 2, FLOOR - height, width, height,
-                name=character, character_id=character, respawn="OnRoomReenter",
-            )
+    rooms = [room_id for room_id, *_ in ROOMS + GOBLIN_ROOMS] + [GROUP_ROOM]
+    casts = {
+        room_id: (f"Combat review / {character}", [resident(character, f"hall_{character}", 480, FLOOR, w=width, h=height)])
+        for room_id, character, height, width in ROOMS
+    }
+    casts.update({
+        room_id: (f"Combat review / {character}", [combatant(character, height, width, 480, FLOOR)])
+        for room_id, character, height, width in GOBLIN_ROOMS
+    })
+    casts[GROUP_ROOM] = ("Combat review / Goblin group", [
+        combatant(character, height, width, x, feet)
+        for (_, character, height, width), (x, feet) in zip(GOBLIN_ROOMS, GROUP_PLACEMENTS, strict=True)
+    ])
+    for index, room_id in enumerate(rooms):
+        title, bodies = casts[room_id]
         entities = [
             solid("floor", 0, FLOOR, WIDTH, HEIGHT - FLOOR),
             solid("ceiling", 0, 0, WIDTH, 16),
             start(room_id, 192, FLOOR),
-            body,
+            *bodies,
             ledge("lower step", 640, FLOOR - 72, 112),
             ledge("upper platform", 752, FLOOR - 144, 144),
-            sign("review sign", 192, 192, f"Combat review / {character}"),
+            sign("review sign", 192, 192, title),
         ]
         for step, x in ((-1, 0), (1, WIDTH - 16)):
             neighbor = index + step
             if 0 <= neighbor < len(rooms):
-                other_room = rooms[neighbor][0]
+                other_room = rooms[neighbor]
                 inward = "west" if step < 0 else "east"
                 outward = "east" if step < 0 else "west"
                 # Keep the original zone IDs between the first two rooms.
@@ -61,7 +74,7 @@ def specs():
                 entities.append(solid("outer wall", x, 0, 16, FLOOR))
         yield room_id, room(
             room_id, entities, at=(97536 + index * WIDTH, 0),
-            size=(WIDTH, HEIGHT), title=f"Combat review / {character}",
+            size=(WIDTH, HEIGHT), title=title,
             biome="basement", music="tech_bros_disruption", bg="#1e1a1a",
             generator=GENERATOR,
         )
@@ -72,7 +85,8 @@ def main():
     existing = {level["identifier"]: level for level in tx.project["levels"]}
     owned = set(generated_record.load(WORLD)["ldtk_owned"])
     requested = selected_rooms()
-    if requested is not None and requested.isdisjoint(room_id for room_id, *_ in ROOMS + GOBLIN_ROOMS):
+    room_ids = {room_id for room_id, *_ in ROOMS + GOBLIN_ROOMS} | {GROUP_ROOM}
+    if requested is not None and requested.isdisjoint(room_ids):
         return 0
     made = {}
     for room_id, text in specs():
