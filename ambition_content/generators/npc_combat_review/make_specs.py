@@ -36,6 +36,10 @@ FANTASY_ROOMS = (
     ("npc_review_troll", "troll", 100, 56),
     ("npc_review_sphinx", "sphinx", 110, 110),
     ("npc_review_lich", "lich", 72, 48),
+    ("npc_review_kappa", "kappa", 60, 48),
+    ("npc_review_kitsune", "kitsune", 48, 64),
+    ("npc_review_karasu_tengu", "karasu_tengu", 70, 48),
+    ("npc_review_daitengu", "daitengu", 80, 56),
 )
 
 
