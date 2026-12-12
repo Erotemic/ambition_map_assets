@@ -83,6 +83,7 @@ FANTASY_ROOMS = (
     ("npc_review_lightning_elemental", "lightning_elemental", 64, 43),
     ("npc_review_naga", "naga", 84, 31),
     ("npc_review_siren", "siren", 72, 19),
+    ("npc_review_kelpie", "kelpie", 86, 69),
 )
 
 
@@ -114,7 +115,7 @@ def specs():
             "sunk_cost_fallacy", "anchoring_bias", "motor_neuron",
             "loan_shark", "hedge_fund", "moving_goalposts",
             "npc_spaghetti_event",
-            "crag_ibex", "chupacabra", "naga", "siren",
+            "crag_ibex", "chupacabra", "naga", "siren", "kelpie",
         ):
             body = combatant(character, height, width, 480, FLOOR)
         elif character == "npc_burning_flying_shark":
@@ -144,6 +145,8 @@ def specs():
         ]
         if room_id == "npc_review_siren":
             entities.append(water("siren_shallows", 704, FLOOR - 48, 240, 48))
+        if room_id == "npc_review_kelpie":
+            entities.append(water("kelpie_shallows", 688, FLOOR - 52, 256, 52))
         for step, x in ((-1, 0), (1, WIDTH - 16)):
             neighbor = index + step
             if 0 <= neighbor < len(row):
