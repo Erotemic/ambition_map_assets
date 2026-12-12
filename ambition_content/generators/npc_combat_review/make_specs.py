@@ -47,6 +47,7 @@ FANTASY_ROOMS = (
     ("npc_review_kobold_shaman", "kobold_shaman", 44, 35),
     ("npc_review_kraken_arm", "kraken_arm", 96, 56),
     ("npc_review_clay_golem", "clay_golem", 90, 70),
+    ("npc_review_cockatrice", "cockatrice", 58, 50),
 )
 
 
@@ -71,7 +72,7 @@ def specs():
         for (_, character, height, width), (x, feet) in zip(GOBLIN_ROOMS, GROUP_PLACEMENTS, strict=True)
     ])
     for room_id, character, height, width in FANTASY_ROOMS:
-        if character in ("bugbear", "kraken_arm", "clay_golem"):
+        if character in ("bugbear", "kraken_arm", "clay_golem", "cockatrice"):
             body = combatant(character, height, width, 480, FLOOR)
         elif character == "npc_burning_flying_shark":
             body = combatant(character, height, width, 480, FLOOR - 64)
