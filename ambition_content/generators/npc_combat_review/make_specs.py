@@ -107,6 +107,7 @@ FANTASY_ROOMS = (
     ("npc_review_power_creep_4", "power_creep_4", 150, 162),
     ("npc_review_power_creep_5", "power_creep_5", 240, 259),
     ("npc_review_goblin_bruiser", "npc_goblin_bruiser", 57, 36),
+    ("npc_review_giant_spider", "giant_spider", 45, 78),
 )
 WIDE_ARENAS = {
     "npc_review_power_creep_4": (1280, 512, 1.45),
@@ -145,7 +146,9 @@ def specs():
         combatant("npc_goblin_shaman_staff", 47, 32, 595, FLOOR),
     ])
     for room_id, character, height, width in FANTASY_ROOMS:
-        if character.startswith("power_creep_"):
+        if character == "giant_spider":
+            body = combatant(character, height, width, 704, FLOOR)
+        elif character.startswith("power_creep_"):
             arena_width, floor, _ = WIDE_ARENAS.get(room_id, (WIDTH, FLOOR, None))
             body = combatant(character, height, width, arena_width // 2, floor)
         elif character in (
@@ -199,6 +202,11 @@ def specs():
             entities.append(water("siren_shallows", 704, FLOOR - 48, 240, 48))
         if room_id == "npc_review_kelpie":
             entities.append(water("kelpie_shallows", 688, FLOOR - 52, 256, 52))
+        if room_id == "npc_review_giant_spider":
+            entities.extend([
+                solid("crawl overhang", 672, 144, 288, 32),
+                ledge("east foothold", 890, 330, 54),
+            ])
         for step, x in ((-1, 0), (1, room_width - 16)):
             neighbor = index + step
             if 0 <= neighbor < len(row):
