@@ -77,6 +77,7 @@ FANTASY_ROOMS = (
     ("npc_review_loan_shark", "loan_shark", 84, 48),
     ("npc_review_hedge_fund", "hedge_fund", 76, 78),
     ("npc_review_moving_goalposts", "moving_goalposts", 82, 60),
+    ("npc_review_spaghetti_event", "npc_spaghetti_event", 56, 34),
 )
 
 
@@ -107,6 +108,7 @@ def specs():
             "stagehand", "critic", "mime",
             "sunk_cost_fallacy", "anchoring_bias", "motor_neuron",
             "loan_shark", "hedge_fund", "moving_goalposts",
+            "npc_spaghetti_event",
         ):
             body = combatant(character, height, width, 480, FLOOR)
         elif character == "npc_burning_flying_shark":
