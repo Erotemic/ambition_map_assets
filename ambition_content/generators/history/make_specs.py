@@ -2772,7 +2772,7 @@ def nauru():
         prop_at("pinnacles_3", "history_pinnacles", 1100, FLOOR, pw, ph),
         ledge("pinnacles_3_top", 1100 - pw // 4, FLOOR - ph + 8, pw // 2),
         sign("nauru_sign_topside", 900, FLOOR - 400, "TOPSIDE: four fifths of the island were dug away, down to the coral", 660),
-        enemy(rid, 1, "frigatebird", 1300, FLOOR - 380),
+        enemy(rid, 1, "frigatebird", 1300, FLOOR - 160),
         sign("nauru_sign_birds", 1300, FLOOR - 300, "Nauruans tamed frigatebirds and flew them in contests", 520),
         sign("nauru_sign_1942", 1560, FLOOR - 200, "1942: Japan occupied Nauru. In 1943 it sent 1,200 Nauruans to Chuuk; many did not come back.", 820),
         npc("history_hammer_deroburt", 1880, FLOOR, L2_H["history_hammer_deroburt"]),
@@ -2784,7 +2784,8 @@ def nauru():
         chest("a frigatebird feather", 2500, cant_y, "currency:120"),
         sign("nauru_sign", 1400, 140, "NAURU: an island shipped away, 1906-1968", 440),
     ]
-    return grid_room(rid, "NAURU", e)
+    return grid_room(rid, "NAURU", e,
+                     extra='\n    entity_identity_fields: {"EnemySpawn": "name"},')
 
 
 def bikini():
