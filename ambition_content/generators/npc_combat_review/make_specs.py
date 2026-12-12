@@ -11,7 +11,7 @@ from ambition_ldtk_tools import generated_record, ron_parse
 from ambition_ldtk_tools.area_authoring import compile_area_create_plan
 from ambition_ldtk_tools.edit.postprocess import finish_prepared_edit
 from ambition_ldtk_tools.ldtk.transaction import LdtkTransaction
-from district_kit import WORLDS, edge, entity, ledge, resident, room, selected_rooms, sign, solid, start
+from district_kit import WORLDS, edge, entity, ledge, resident, room, selected_rooms, sign, solid, start, water
 
 WORLD = WORLDS / "sandbox.ldtk"
 GENERATOR = "game/ambition_map_assets/ambition_content/generators/npc_combat_review/make_specs.py"
@@ -82,6 +82,7 @@ FANTASY_ROOMS = (
     ("npc_review_chupacabra", "chupacabra", 54, 28),
     ("npc_review_lightning_elemental", "lightning_elemental", 64, 43),
     ("npc_review_naga", "naga", 84, 31),
+    ("npc_review_siren", "siren", 72, 19),
 )
 
 
@@ -113,7 +114,7 @@ def specs():
             "sunk_cost_fallacy", "anchoring_bias", "motor_neuron",
             "loan_shark", "hedge_fund", "moving_goalposts",
             "npc_spaghetti_event",
-            "crag_ibex", "chupacabra", "naga",
+            "crag_ibex", "chupacabra", "naga", "siren",
         ):
             body = combatant(character, height, width, 480, FLOOR)
         elif character == "npc_burning_flying_shark":
@@ -141,6 +142,8 @@ def specs():
             ledge("upper platform", 752, FLOOR - 144, 144),
             sign("review sign", 192, 192, title),
         ]
+        if room_id == "npc_review_siren":
+            entities.append(water("siren_shallows", 704, FLOOR - 48, 240, 48))
         for step, x in ((-1, 0), (1, WIDTH - 16)):
             neighbor = index + step
             if 0 <= neighbor < len(row):
