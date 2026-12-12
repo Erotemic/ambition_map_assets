@@ -2433,14 +2433,15 @@ def slatewater_reservoir():
 def reedwater():
     rid, g = REEDWATER, 448
     at, (w, h) = ROOMS_AT[rid]
+    piers = [(x, 96) for x in range(592, 1376, 112)] + [(1376, 64)]
     e = [
         *walls(w, g, west=[g], east=[g]),
         solid("reedwater_west_shore", 0, g, 576, h - g),
         solid("reedwater_channel", 576, g + 32, 880, h - g - 32),
         solid("reedwater_east_shore", 1456, g, 656, h - g),
         water("reedwater_floodplain", 576, g - 8, 880, 40),
-        *[solid(f"reedwater_pier_{x}", x, g, 128, 32) for x in (640, 848, 1072, 1280)],
-        *[object_art("hill_stepping_stone", x, g + 32, 128, 44) for x in (640, 848, 1072, 1280)],
+        *[solid(f"reedwater_pier_{x}", x, g, width, 32) for x, width in piers],
+        *[object_art("hill_stepping_stone", x, g + 32, width, 44) for x, width in piers],
         edge("reedwater_to_spillway", "up to the spillway", w - WALL, g, SPILLWAY, "spillway_to_reedwater"),
         edge("reedwater_to_ferry", "toward the ferry", 0, g, REED_FERRY, "ferry_to_reedwater"),
         start(rid, 1920, g),
@@ -2448,8 +2449,8 @@ def reedwater():
         object_art("fantasy_moor_sedge", 376, g, 126, 70),
         object_art("fantasy_moor_sedge", 790, g + 18, 62, 52),
         object_art("fantasy_moor_sedge", 1205, g + 18, 66, 59),
-        enemy("reedwater_siren", "siren", 1136, g, 48, 72),
-        enemy("reedwater_kappa", "kappa", 808, g + 32, 54, 60),
+        enemy("reedwater_siren", "siren", 1184, g, 48, 72),
+        enemy("reedwater_kappa", "kappa", 856, g, 54, 60),
         ledge("reedwater_high_bank", 1616, g - 48, 132),
         ledge("reedwater_egret_ledge", 1504, g - 104, 132),
         entity("PickupSpawn", 1550, g - 132, 24, 24, name="a ferry token", kind="currency:5"),
