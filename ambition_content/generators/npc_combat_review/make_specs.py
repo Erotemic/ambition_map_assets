@@ -28,6 +28,7 @@ GOBLIN_ROOMS = (
 )
 GROUP_ROOM = "npc_review_goblin_group"
 GROUP_PLACEMENTS = ((440, FLOOR), (700, FLOOR - 72), (828, FLOOR))
+PAIR_ROOM = "npc_review_frost_and_bow"
 FANTASY_ROOMS = (
     ("npc_review_bugbear", "bugbear", 84, 54),
     ("npc_review_dragon", "dragon", 132, 170),
@@ -102,7 +103,7 @@ def combatant(character, height, width, x, feet):
 
 def specs():
     rooms = [room_id for room_id, *_ in ROOMS + GOBLIN_ROOMS] + [GROUP_ROOM]
-    fantasy_rooms = [room_id for room_id, *_ in FANTASY_ROOMS]
+    fantasy_rooms = [room_id for room_id, *_ in FANTASY_ROOMS] + [PAIR_ROOM]
     casts = {
         room_id: (f"Combat review / {character}", [resident(character, f"hall_{character}", 480, FLOOR, w=width, h=height)])
         for room_id, character, height, width in ROOMS
@@ -114,6 +115,10 @@ def specs():
     casts[GROUP_ROOM] = ("Combat review / Goblin group", [
         combatant(character, height, width, x, feet)
         for (_, character, height, width), (x, feet) in zip(GOBLIN_ROOMS, GROUP_PLACEMENTS, strict=True)
+    ])
+    casts[PAIR_ROOM] = ("Combat review / Frost Sword and Desert Skirmisher", [
+        combatant("npc_goblin_frost_sword", 47, 32, 435, FLOOR),
+        combatant("npc_ranged_skirmisher", 46, 32, 630, FLOOR),
     ])
     for room_id, character, height, width in FANTASY_ROOMS:
         if character in (
@@ -185,7 +190,7 @@ def main():
     existing = {level["identifier"]: level for level in tx.project["levels"]}
     owned = set(generated_record.load(WORLD)["ldtk_owned"])
     requested = selected_rooms()
-    room_ids = {room_id for room_id, *_ in ROOMS + GOBLIN_ROOMS + FANTASY_ROOMS} | {GROUP_ROOM}
+    room_ids = {room_id for room_id, *_ in ROOMS + GOBLIN_ROOMS + FANTASY_ROOMS} | {GROUP_ROOM, PAIR_ROOM}
     if requested is not None and requested.isdisjoint(room_ids):
         return 0
     made = {}
