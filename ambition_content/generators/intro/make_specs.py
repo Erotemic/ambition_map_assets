@@ -2374,7 +2374,7 @@ def culvert():
         start(rid, 140, upper),
         slug(rid, 1, 420, mid),
         slug(rid, 2, 600, mid),
-        raider(rid, 1, 1480, DRAIN_WALK, character="goblin"),
+        enemy(f"{rid}_raider_1", "npc_goblin_pipe_lookout", 1480, DRAIN_WALK, 32, 48),
         sign("culvert_sign_cover", 120, upper - 140, "MARKET", 140),
         sign("culvert_sign_sump", 1040, stone - 120, "SUMP. KEEP OUT.", 220),
     ]
