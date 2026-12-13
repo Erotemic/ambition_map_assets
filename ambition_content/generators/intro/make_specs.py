@@ -327,10 +327,12 @@ def mark(name, x, y):
     return entity("DebugLabel", x, y, 1, 1, name=name, text="")
 
 
-def npc(character, dialogue, prompt, x, floor, brain=None, w=32, h=48):
+def npc(character, dialogue, prompt, x, floor, brain=None, w=32, h=48, present_when=None):
     fields = dict(character_id=character, prompt=prompt, dialogue_id=dialogue)
     if brain:
         fields["brain_override"] = brain
+    if present_when:
+        fields["present_when"] = present_when
     return entity("NpcSpawn", x - w // 2, floor - h, w, h, **fields)
 
 
@@ -422,18 +424,21 @@ BENCH = (1100, 1220, WORKSHOP_FLOOR - 48)
 #: walk in at the door when it breaks: the camera already holds the door.
 BARN_DOOR_X = 1320
 DOOR_H = 112
-#: The yard gate opens after Dennis' final words.
-YARD_GATE_X = 1840
 RAID = "intro_workshop_raid"
+#: Alice stands between the cart and the bench in the morning. She walks
+#: out to Hobford when her visit ends (`actor.exit_through`), and she is
+#: not in the barn on the raid night (`intro_raid_ready`).
+ALICE_VISIT_X = 1010
 
 
 def workshop():
-    """THE WORKSHOP. The Creator's barn outside Hobford: the loft, the test
+    """THE WORKSHOP. Dennis's barn outside Hobford: the loft, the test
     plinth, the charging cart, his bench, the barred barn door, and the yard
-    outside. The raid is called in his conversation, at the end of his
-    questions, or when Scout goes to the barn door without talking to him
-    (the cutscene in front of it); the room's line starts it then. The
-    goblins come up the yard either way and break the door's bar."""
+    outside. In the morning Alice visits about the survey. In the evening
+    Dennis writes at his bench. The raid comes in the night, after Scout
+    rests (`intro_raid_ready`, set by the nightfall scene); the room's line
+    starts it then. The goblins come up the yard and break the door's bar.
+    The yard is open at all times: Scout can go out before the raid."""
     rid = WORKSHOP
     w, h, g = WORKSHOP_W, WORKSHOP_H, WORKSHOP_FLOOR
     x0, x1, bed = CART_BED
@@ -474,6 +479,8 @@ def workshop():
                        respawn="OnRoomReload"),
         *slate("workshop_sign_loft", 270, LOFT[2] - 64, "GAUGES GO BACK ON THE SHELF", 260),
         npc("npc_creator", "creator_intro", "Talk to Dennis", CREATOR_X, g),
+        npc("npc_alice", "alice_workshop", "Talk to Alice", ALICE_VISIT_X, g, brain="stand_still",
+            present_when="not world.flag_set intro_raid_ready"),
         # The stations the Creator walks to are the slates over them.
         *slate("intro_practice_station", 700, g - 136, "PRACTICE", 120),
         entity("EnemySpawn", 463, g - 56, 34, 56, name="workshop_practice_bag",
@@ -481,7 +488,7 @@ def workshop():
         breakable_prop("workshop_practice_jar", "ceramic_green_stoneware_jar", 636, g, 35, 44,
                        respawn="OnRoomReload"),
         *slate("workshop_sign_sandbag", 450, g - 112, "STRIKE TEST", 120),
-        *slate("intro_bench_station", 1060, BENCH[2] - 64, "LOGS. DO NOT TIDY.", 180),
+        *slate("intro_bench_station", 1060, BENCH[2] - 64, "PAPERS. DO NOT TIDY.", 180),
         *slate("workshop_sign_keep_clear", 1148, g - 136, "KEEP CLEAR", 120),
         # Where the raiders form up when the door is down: on the floor
         # between Scout and the doorway, the first at the door and the rest
@@ -504,27 +511,26 @@ def workshop():
         # The raid: its trigger is in the roof, where no body goes, so only
         # the room's line starts it (`while_live`, when the story calls it).
         entity("EncounterTrigger", 64, 0, 32, 32, id=RAID, name=f"{RAID}_trigger"),
-        # Stop an approach before the doorway. The arriving raiders need
-        # space between their mark and Scout when control returns.
-        entity("CutsceneTrigger", BENCH[1] - 64, 32, BARN_DOOR_X - BENCH[1] + 64, g - 32,
-               cutscene="intro_raid_at_the_door"),
         object_art("fantasy_workshop_barn_jamb", BARN_DOOR_X - 20, g, 64, 128),
-        entity("BreakablePlatform", BARN_DOOR_X, g - DOOR_H, 24, DOOR_H,
-               id="intro_barn_door", name="the barn door", look="fantasy_workshop_barn_door", max_hp=4.0, respawn="Persistent",
-               collision="Solid", trigger="OnHit",
-               reward="Currency", reward_amount=2, break_banner=True),
-        *slate("workshop_sign_door", BARN_DOOR_X - 160, 116, "TEST IN PROGRESS. DOOR BARRED.", 300),
+        # The barn door stands open by day. Dennis bars it at nightfall
+        # (`intro_door_barred`), and the raiders' charge breaks it open
+        # (the arrival scene clears the flag), so it never bars Scout in.
+        entity("LockWall", BARN_DOOR_X, g - DOOR_H, 24, DOOR_H, id="intro_barn_door", name="the barn door",
+               look="fantasy_workshop_barn_door", gated_by="not world.flag_set intro_door_barred"),
+        *slate("workshop_sign_door", BARN_DOOR_X - 160, 116, "SHUT THE DOOR. THE HENS GET IN.", 300),
         # Inside the barn the camera stops at the barn's front wall, so the
         # yard is out of shot until Scout goes out into it: the raiders come
         # up the yard unseen and are first seen in the doorway.
         entity("CameraZone", 0, 0, front, h, id="intro_barn_camera", name="the barn", mode="Default",
-               clamp_mode="zone_bounds"),
+               clamp_mode="zone_bounds", priority=1),
+        # At the doorway the barn's camera hands over to the yard's in a
+        # blend, so stepping out does not jump the view.
+        entity("CameraZone", w // 2, 0, w // 2, h, id="intro_barn_doorway_camera", name="the barn doorway",
+               mode="Default", priority=2, selection="blend_x", blend_width=384.0),
         # His last words, the moment the fight is won, wherever in the barn
         # or the yard Scout is: a fight carries Scout out into the yard, and a
         # strip at the door was already behind him.
         entity("CutsceneTrigger", WALL, 32, w - 2 * WALL, g - 32, cutscene="creator_final_fragment", after_encounter=RAID),
-        entity("LockWall", YARD_GATE_X, g - 96, 24, 96, id="intro_yard_gate", name="the yard gate", look="fantasy_workshop_yard_gate",
-               gated_by="world.flag_set intro_creator_fragment_seen"),
         *grass("workshop_yard", ((1382, g), (1601, g), (1676, g), (1772, g), (1864, g))),
         edge("workshop_to_lane", "out into the lane", w - WALL, g, LANE, "lane_from_workshop"),
     ]
@@ -536,12 +542,9 @@ def workshop():
 
 # ------------------------------------------------------------- the lane
 
-#: Alice's survey line, pegged across the lane west of her station: a step
-#: over, and Scout is asked not to tread on it. It comes up when Bob's end
-#: of the survey is closed (`bob_field_survey_received`).
-SURVEY_LINE = "alice_survey_line"
-SURVEY_LINE_X = 700
-ALICE_X = 940
+#: Bob surveys the bank landing on the day before the raid. After the raid
+#: night (`intro_raid_ready`) he has gone to survey the Barrows.
+BOB_LANE_X = 2080
 #: The bank path down from the barn's level to the stream's: two pitches,
 #: and a landing between them where the mill's sign stands.
 BANK_TOP = 1200
@@ -591,9 +594,9 @@ def ridge_steps():
 def lane():
     """HOBFORD LANE. The first open air: the lane outside the barn, high on
     the west hill, with the valley below it (the village roofs, the mill) and
-    the gate far off on the east hill. Alice's station is beside the lane and
-    her survey line is pegged across it. Past her the bank path goes down to
-    the mill in two pitches."""
+    the gate far off on the east hill. Alice's survey station is beside the
+    lane. Past it the bank path goes down to the mill in two pitches. On the
+    day before the raid Bob surveys the landing between them."""
     rid = LANE
     w, h, hi, lo = LANE_W, HILL_H, COUNTRY_FLOOR, VALLEY_FLOOR
     l0, l1, ly = BANK_LANDING
@@ -607,17 +610,15 @@ def lane():
         hen(rid, 2, 420, hi),
         *ridge_steps(),
         *stake_board("lane_ridge_waymark", 536, hi, "BRACKENFORD", "THE HIGH ROAD"),
-        entity("LockWall", SURVEY_LINE_X, hi - 24, 16, 24, id=SURVEY_LINE, name="the survey line",
-               gated_by="bob_field_survey_received"),
-        *stake_board("lane_sign_line", SURVEY_LINE_X - 110, hi, "SURVEY LINE", "DON'T STEP ON IT"),
         piece("hill_survey_station", 960, 560),
-        npc("npc_alice", "alice_lane", "Talk to Alice", ALICE_X, hi, brain="meets_the_player"),
-        *stake_board("lane_sign_station", ALICE_X - 110, hi, "SURVEY STATION", "MIND THE TRIPOD"),
+        *stake_board("lane_sign_station", 830, hi, "SURVEY STATION", "MIND THE TRIPOD"),
         slope("bank_path_upper", BANK_TOP, hi, l0, ly),
         solid("bank_landing", l0, ly, l1 - l0, h - ly),
         # The way down to the mill, on a fingerpost on the landing.
         piece("hill_fingerpost", (l0 + l1) // 2 - 75, ly - 120, name="the mill's fingerpost"),
         sign("lane_sign_mill", (l0 + l1) // 2 + 3, ly - 109, "THE MILL", 90),
+        npc("npc_bob", "bob_lane", "Talk to Bob", BOB_LANE_X, ly, brain="stand_still",
+            present_when="not world.flag_set intro_raid_ready"),
         slope("bank_path_lower", l1, ly, BANK_FOOT, lo),
         solid("valley_floor", BANK_FOOT, lo, w - BANK_FOOT, h - lo),
         edge("lane_to_millstream", "down to the mill", w - WALL, lo, MILLSTREAM, "millstream_from_lane"),
@@ -1064,7 +1065,6 @@ def guild_room():
 
 # ------------------------------------------------------------ the woods
 
-BOB_X = 1240
 #: The hollow oak: a climb up inside its trunk to a nook (a secret).
 HOLLOW = [(1700, LOW_FLOOR - 64), (1600, LOW_FLOOR - 128), (1700, LOW_FLOOR - 192)]
 
@@ -1087,10 +1087,8 @@ def woods():
         piece("hill_woods_fallen_trunk", 640, g - 64, name="the fallen trunk"),
         solid("root_2", 992, g - 48, 80, 48),
         piece("hill_woods_root", 992, g - 48, name="root 2"),
-        npc("npc_bob", "bob_woods", "Talk to Bob", BOB_X, g),
         npc("faerie", "fantasy_woodland_faerie", "Talk to the woodland faerie", 1376, g - 22,
             brain="stand_still", w=24, h=32),
-        *stake_board("woods_sign_camp", BOB_X + 150, g, "SURVEY CAMP", "HANDS OFF THE STAFF"),
         *[ledge(f"hollow_oak_{n}", x, y, 96) for n, (x, y) in enumerate(HOLLOW)],
         # Between the oak's roots, a gap a body fits down: the salt run.
         entity("LoadingZone", 1640, g - 96, 48, 96, id="woods_to_salt_run", name="down among the roots",

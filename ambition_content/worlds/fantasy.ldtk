@@ -11,7 +11,7 @@
 	"iid": "ambition-intro-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 113756,
+	"nextUid": 113861,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "GridVania",
@@ -9953,39 +9953,10 @@
 									"id": "V_String",
 									"params": ["Default"]
 								}] },
+								{ "__identifier": "priority", "__type": "Int", "__value": 1, "__tile": null, "defUid": 4329, "realEditorValues": [{ "id": "V_Int", "params": [1] }] },
 								{ "__identifier": "clamp_mode", "__type": "String", "__value": "zone_bounds", "__tile": null, "defUid": 4335, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["zone_bounds"]
-								}] },
-								{ "__identifier": "priority", "__type": "Int", "__value": 1, "__tile": null, "defUid": 4329, "realEditorValues": [{ "id": "V_Int", "params": [1] }] }
-							]
-						},
-						{
-							"__identifier": "CameraZone",
-							"__grid": [0,0],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#86A8E7",
-							"__worldX": -320,
-							"__worldY": 2368,
-							"iid": "CameraZone-105761",
-							"width": 1920,
-							"height": 448,
-							"defUid": 4002,
-							"px": [0,0],
-							"fieldInstances": [
-								{ "__identifier": "id", "__type": "String", "__value": "intro_wake_room_camera", "__tile": null, "defUid": 4003, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["intro_wake_room_camera"]
-								}] },
-								{ "__identifier": "name", "__type": "String", "__value": "intro_wake_room_camera", "__tile": null, "defUid": 4004, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["intro_wake_room_camera"]
-								}] },
-								{ "__identifier": "mode", "__type": "String", "__value": "Default", "__tile": null, "defUid": 4005, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Default"]
 								}] }
 							]
 						},
@@ -10022,6 +9993,35 @@
 									"params": ["blend_x"]
 								}] },
 								{ "__identifier": "blend_width", "__type": "Float", "__value": 384.0, "__tile": null, "defUid": 113151, "realEditorValues": [{ "id": "V_Float", "params": [384.0] }] }
+							]
+						},
+						{
+							"__identifier": "CameraZone",
+							"__grid": [0,0],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#86A8E7",
+							"__worldX": -320,
+							"__worldY": 2368,
+							"iid": "CameraZone-105761",
+							"width": 1920,
+							"height": 448,
+							"defUid": 4002,
+							"px": [0,0],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "intro_wake_room_camera", "__tile": null, "defUid": 4003, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["intro_wake_room_camera"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "intro_wake_room_camera", "__tile": null, "defUid": 4004, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["intro_wake_room_camera"]
+								}] },
+								{ "__identifier": "mode", "__type": "String", "__value": "Default", "__tile": null, "defUid": 4005, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Default"]
+								}] }
 							]
 						}
 					]
@@ -10627,6 +10627,43 @@
 							]
 						},
 						{
+							"__identifier": "NpcSpawn",
+							"__grid": [62,19],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 674,
+							"__worldY": 2672,
+							"iid": "NpcSpawn-113821",
+							"width": 32,
+							"height": 48,
+							"defUid": 2006,
+							"px": [994,304],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_alice", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_alice"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk to Alice", "__tile": null, "defUid": 3013, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Talk to Alice"]
+								}] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "alice_workshop", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["alice_workshop"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 104917, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "not world.flag_set intro_raid_ready", "__tile": null, "defUid": 106703, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["not world.flag_set intro_raid_ready"]
+								}] }
+							]
+						},
+						{
 							"__identifier": "Prop",
 							"__grid": [40,13],
 							"__pivot": [0,0],
@@ -10838,9 +10875,9 @@
 									"id": "V_String",
 									"params": ["intro_bench_station"]
 								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "LOGS. DO NOT TIDY.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+								{ "__identifier": "text", "__type": "String", "__value": "PAPERS. DO NOT TIDY.", "__tile": null, "defUid": 3016, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["LOGS. DO NOT TIDY."]
+									"params": ["PAPERS. DO NOT TIDY."]
 								}] },
 								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
 							]
@@ -10939,6 +10976,31 @@
 								{ "__identifier": "name", "__type": "String", "__value": "intro_brute_throw", "__tile": null, "defUid": 3015, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["intro_brute_throw"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [""]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [88,20],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 1100,
+							"__worldY": 2688,
+							"iid": "DebugLabel-113330",
+							"width": 1,
+							"height": 1,
+							"defUid": 2007,
+							"px": [1420,320],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "intro_breach_throw", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["intro_breach_throw"]
 								}] },
 								{ "__identifier": "text", "__type": "String", "__value": "", "__tile": null, "defUid": 3016, "realEditorValues": [{
 									"id": "V_String",
@@ -11134,25 +11196,6 @@
 							]
 						},
 						{
-							"__identifier": "CutsceneTrigger",
-							"__grid": [72,2],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#B07AFF",
-							"__worldX": 836,
-							"__worldY": 2400,
-							"iid": "CutsceneTrigger-105569",
-							"width": 164,
-							"height": 320,
-							"defUid": 105006,
-							"px": [1156,32],
-							"fieldInstances": [{ "__identifier": "cutscene", "__type": "String", "__value": "intro_raid_at_the_door", "__tile": null, "defUid": 105005, "realEditorValues": [{
-								"id": "V_String",
-								"params": ["intro_raid_at_the_door"]
-							}] }]
-						},
-						{
 							"__identifier": "Prop",
 							"__grid": [81,14],
 							"__pivot": [0,0],
@@ -11178,45 +11221,33 @@
 							]
 						},
 						{
-							"__identifier": "BreakablePlatform",
+							"__identifier": "LockWall",
 							"__grid": [82,15],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
-							"__smartColor": "#D8A15D",
+							"__smartColor": "#9E9E9E",
 							"__worldX": 1000,
 							"__worldY": 2608,
-							"iid": "BreakablePlatform-107740",
+							"iid": "LockWall-113843",
 							"width": 24,
 							"height": 112,
-							"defUid": 5000,
+							"defUid": 4084,
 							"px": [1320,240],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "the barn door", "__tile": null, "defUid": 5010, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["the barn door"]
-								}] },
-								{ "__identifier": "max_hp", "__type": "Float", "__value": 4.0, "__tile": null, "defUid": 5011, "realEditorValues": [{ "id": "V_Float", "params": [4.0] }] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "Persistent", "__tile": null, "defUid": 5012, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Persistent"]
-								}] },
-								{ "__identifier": "collision", "__type": "LocalEnum.BreakablePlatformCollision", "__value": "Solid", "__tile": null, "defUid": 5014, "realEditorValues": [] },
-								{ "__identifier": "trigger", "__type": "String", "__value": "OnHit", "__tile": null, "defUid": 5015, "realEditorValues": [] },
-								{ "__identifier": "id", "__type": "String", "__value": "intro_barn_door", "__tile": null, "defUid": 105133, "realEditorValues": [{
+								{ "__identifier": "id", "__type": "String", "__value": "intro_barn_door", "__tile": null, "defUid": 4082, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["intro_barn_door"]
 								}] },
-								{ "__identifier": "reward_amount", "__type": "Int", "__value": 2, "__tile": null, "defUid": 109669, "realEditorValues": [{ "id": "V_Int", "params": [2] }] },
-								{ "__identifier": "break_banner", "__type": "Bool", "__value": true, "__tile": null, "defUid": 109671, "realEditorValues": [{
-									"id": "V_Bool",
-									"params": [ true ]
-								}] },
-								{ "__identifier": "reward", "__type": "LocalEnum.BreakableReward", "__value": "Currency", "__tile": null, "defUid": 109675, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "the barn door", "__tile": null, "defUid": 4083, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["Currency"]
+									"params": ["the barn door"]
 								}] },
-								{ "__identifier": "look", "__type": "String", "__value": "fantasy_workshop_barn_door", "__tile": null, "defUid": 110096, "realEditorValues": [{
+								{ "__identifier": "gated_by", "__type": "String", "__value": "not world.flag_set intro_door_barred", "__tile": null, "defUid": 104934, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["not world.flag_set intro_door_barred"]
+								}] },
+								{ "__identifier": "look", "__type": "String", "__value": "fantasy_workshop_barn_door", "__tile": null, "defUid": 106405, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["fantasy_workshop_barn_door"]
 								}] }
@@ -11266,9 +11297,9 @@
 									"id": "V_String",
 									"params": ["workshop_sign_door"]
 								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "TEST IN PROGRESS. DOOR BARRED.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+								{ "__identifier": "text", "__type": "String", "__value": "SHUT THE DOOR. THE HENS GET IN.", "__tile": null, "defUid": 3016, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["TEST IN PROGRESS. DOOR BARRED."]
+									"params": ["SHUT THE DOOR. THE HENS GET IN."]
 								}] },
 								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
 							]
@@ -11295,39 +11326,6 @@
 								{ "__identifier": "after_encounter", "__type": "String", "__value": "intro_workshop_raid", "__tile": null, "defUid": 105552, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["intro_workshop_raid"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "LockWall",
-							"__grid": [115,16],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#9E9E9E",
-							"__worldX": 1520,
-							"__worldY": 2624,
-							"iid": "LockWall-105574",
-							"width": 24,
-							"height": 96,
-							"defUid": 4084,
-							"px": [1840,256],
-							"fieldInstances": [
-								{ "__identifier": "id", "__type": "String", "__value": "intro_yard_gate", "__tile": null, "defUid": 4082, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["intro_yard_gate"]
-								}] },
-								{ "__identifier": "name", "__type": "String", "__value": "the yard gate", "__tile": null, "defUid": 4083, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["the yard gate"]
-								}] },
-								{ "__identifier": "gated_by", "__type": "String", "__value": "world.flag_set intro_creator_fragment_seen", "__tile": null, "defUid": 104934, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["world.flag_set intro_creator_fragment_seen"]
-								}] },
-								{ "__identifier": "look", "__type": "String", "__value": "fantasy_workshop_yard_gate", "__tile": null, "defUid": 106405, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["fantasy_workshop_yard_gate"]
 								}] }
 							]
 						},
@@ -11556,32 +11554,6 @@
 								{ "__identifier": "text", "__type": "String", "__value": "THE WORKSHOP", "__tile": null, "defUid": 3016, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["THE WORKSHOP"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [88,20],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 1100,
-							"__worldY": 2688,
-							"iid": "DebugLabel-113330",
-							"width": 1,
-							"height": 1,
-							"defUid": 2007,
-							"px": [1420,320],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "intro_breach_throw", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["intro_breach_throw"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": [""]
 								}] },
 								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
 							]
@@ -22223,112 +22195,6 @@
 							]
 						},
 						{
-							"__identifier": "LockWall",
-							"__grid": [43,40],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#9E9E9E",
-							"__worldX": 2300,
-							"__worldY": 2696,
-							"iid": "LockWall-105830",
-							"width": 16,
-							"height": 24,
-							"defUid": 4084,
-							"px": [700,648],
-							"fieldInstances": [
-								{ "__identifier": "id", "__type": "String", "__value": "alice_survey_line", "__tile": null, "defUid": 4082, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["alice_survey_line"]
-								}] },
-								{ "__identifier": "name", "__type": "String", "__value": "the survey line", "__tile": null, "defUid": 4083, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["the survey line"]
-								}] },
-								{ "__identifier": "gated_by", "__type": "String", "__value": "bob_field_survey_received", "__tile": null, "defUid": 104934, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["bob_field_survey_received"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "Prop",
-							"__grid": [30,35],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#9966CC",
-							"__worldX": 2090,
-							"__worldY": 2620,
-							"iid": "Prop-107020",
-							"width": 200,
-							"height": 100,
-							"defUid": 104426,
-							"px": [490,572],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "lane_sign_line", "__tile": null, "defUid": 104424, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["lane_sign_line"]
-								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "hill_stake_board", "__tile": null, "defUid": 104425, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["hill_stake_board"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [31,36],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 2100,
-							"__worldY": 2628,
-							"iid": "DebugLabel-107021",
-							"width": 180,
-							"height": 24,
-							"defUid": 2007,
-							"px": [500,580],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "lane_sign_line_1", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["lane_sign_line_1"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "SURVEY LINE", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["SURVEY LINE"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [31,37],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 2100,
-							"__worldY": 2652,
-							"iid": "DebugLabel-107022",
-							"width": 180,
-							"height": 24,
-							"defUid": 2007,
-							"px": [500,604],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "lane_sign_line_2", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["lane_sign_line_2"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "DON'T STEP ON IT", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["DON'T STEP ON IT"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
 							"__identifier": "Prop",
 							"__grid": [60,36],
 							"__pivot": [0,0],
@@ -22350,39 +22216,6 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "hill_survey_station", "__tile": null, "defUid": 104425, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["hill_survey_station"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "NpcSpawn",
-							"__grid": [57,39],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FF9EEA",
-							"__worldX": 2524,
-							"__worldY": 2672,
-							"iid": "NpcSpawn-105370",
-							"width": 32,
-							"height": 48,
-							"defUid": 2006,
-							"px": [924,624],
-							"fieldInstances": [
-								{ "__identifier": "character_id", "__type": "String", "__value": "npc_alice", "__tile": null, "defUid": 3012, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["npc_alice"]
-								}] },
-								{ "__identifier": "prompt", "__type": "String", "__value": "Talk to Alice", "__tile": null, "defUid": 3013, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Talk to Alice"]
-								}] },
-								{ "__identifier": "dialogue_id", "__type": "String", "__value": "alice_lane", "__tile": null, "defUid": 3014, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["alice_lane"]
-								}] },
-								{ "__identifier": "brain_override", "__type": "String", "__value": "meets_the_player", "__tile": null, "defUid": 104917, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["meets_the_player"]
 								}] }
 							]
 						},
@@ -22541,6 +22374,43 @@
 									"params": ["THE MILL"]
 								}] },
 								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [129,58],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 3664,
+							"__worldY": 2976,
+							"iid": "NpcSpawn-113786",
+							"width": 32,
+							"height": 48,
+							"defUid": 2006,
+							"px": [2064,928],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_bob", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_bob"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk to Bob", "__tile": null, "defUid": 3013, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Talk to Bob"]
+								}] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "bob_lane", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["bob_lane"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 104917, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "not world.flag_set intro_raid_ready", "__tile": null, "defUid": 106703, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["not world.flag_set intro_raid_ready"]
+								}] }
 							]
 						},
 						{
@@ -36889,35 +36759,6 @@
 						},
 						{
 							"__identifier": "NpcSpawn",
-							"__grid": [76,29],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FF9EEA",
-							"__worldX": 10952,
-							"__worldY": 3280,
-							"iid": "NpcSpawn-105481",
-							"width": 32,
-							"height": 48,
-							"defUid": 2006,
-							"px": [1224,464],
-							"fieldInstances": [
-								{ "__identifier": "character_id", "__type": "String", "__value": "npc_bob", "__tile": null, "defUid": 3012, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["npc_bob"]
-								}] },
-								{ "__identifier": "prompt", "__type": "String", "__value": "Talk to Bob", "__tile": null, "defUid": 3013, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Talk to Bob"]
-								}] },
-								{ "__identifier": "dialogue_id", "__type": "String", "__value": "bob_woods", "__tile": null, "defUid": 3014, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["bob_woods"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "NpcSpawn",
 							"__grid": [85,28],
 							"__pivot": [0,0],
 							"__tags": [],
@@ -36947,83 +36788,6 @@
 									"id": "V_String",
 									"params": ["stand_still"]
 								}] }
-							]
-						},
-						{
-							"__identifier": "Prop",
-							"__grid": [80,25],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#9966CC",
-							"__worldX": 11018,
-							"__worldY": 3228,
-							"iid": "Prop-107048",
-							"width": 200,
-							"height": 100,
-							"defUid": 104426,
-							"px": [1290,412],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "woods_sign_camp", "__tile": null, "defUid": 104424, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["woods_sign_camp"]
-								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "hill_stake_board", "__tile": null, "defUid": 104425, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["hill_stake_board"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [81,26],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 11028,
-							"__worldY": 3236,
-							"iid": "DebugLabel-107049",
-							"width": 180,
-							"height": 24,
-							"defUid": 2007,
-							"px": [1300,420],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "woods_sign_camp_1", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["woods_sign_camp_1"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "SURVEY CAMP", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["SURVEY CAMP"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [81,27],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 11028,
-							"__worldY": 3260,
-							"iid": "DebugLabel-107050",
-							"width": 180,
-							"height": 24,
-							"defUid": 2007,
-							"px": [1300,444],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "woods_sign_camp_2", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["woods_sign_camp_2"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "HANDS OFF THE STAFF", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["HANDS OFF THE STAFF"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
 							]
 						},
 						{
