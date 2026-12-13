@@ -642,6 +642,13 @@ TERRACE = (1152, 1760, VALLEY_FLOOR - 304)
 HUT = (1392, 1568, VALLEY_FLOOR - 304 - 64)
 
 
+#: The boughs of the terrace's oak, from the hut roof up (name, x0, x1, top).
+OAK_BOUGHS = [("oak_low_bough", 1264, 1376, 848), ("oak_high_bough", 1168, 1296, 784)]
+#: The field terraces between the shepherd's terrace and the hilltop
+#: (x0, x1, top), each one jump above the one before.
+LYNCHETS = [(1760, 1904, 912), (1904, 2048, 848), (2048, 2208, 792), (2208, 2368, 728)]
+
+
 def meadow():
     """THE HIGH MEADOW. The hill path climbs out of the woods to the pasture
     on the east hill: the shepherd's terrace halfway up, with his hut, the
@@ -652,6 +659,8 @@ def meadow():
     t0, t1, ty = TERRACE
     check_reach(rid, [("terrace", ty), ("hut roof", HUT[2]), ("terrace", ty)])
     check_reach(rid, [("hilltop", hi), ("wall", hi - 48), ("hilltop", hi)])
+    check_reach(rid, [("terrace", ty)] + [(f"lynchet {n}", top) for n, (_, _, top) in enumerate(LYNCHETS)] + [("hilltop", hi)])
+    check_reach(rid, [("hut roof", HUT[2])] + [(name, top) for name, _, _, top in OAK_BOUGHS])
     e = [
         *hill_walls(w, lo, hi),
         solid("valley_floor", 0, lo, HILL_FOOT, h - lo),
@@ -666,8 +675,19 @@ def meadow():
         # Two of the flock graze the terrace below the fell: cloud sheep
         # (`rhai/cloud_sheep.rhai`), seen first here, near the village.
         *[sheep(x, ty) for x in (1230, 1620)],
-        slope("hill_path_upper", t1, ty, HILL_TOP, hi),
-        solid("hilltop", HILL_TOP, hi, w - HILL_TOP, h - hi),
+        # The oak's boughs, from the hut roof: a crow's nest at the top.
+        *[ledge(name, x0, top, x1 - x0) for name, x0, x1, top in OAK_BOUGHS],
+        entity("ChestSpawn", 1184, OAK_BOUGHS[-1][3] - 58, 76, 58, name="a crow's nest", reward="currency:15"),
+        # Above the terrace the path goes up old field terraces, each faced
+        # with a dry-stone wall and one jump high, to the hilltop.
+        *[solid(f"lynchet_{n}", x0, top, x1 - x0, h - top) for n, (x0, x1, top) in enumerate(LYNCHETS)],
+        # Each terrace's wall stands at the foot of its riser, on the
+        # terrace below.
+        *[piece("hill_meadow_wall", x0 - 32, below, name=f"lynchet wall {n}")
+          for n, ((x0, _, _), below) in enumerate(zip(LYNCHETS[1:] + [(LYNCHETS[-1][1], 0, hi)], [t for _, _, t in LYNCHETS]))],
+        enemy("meadow_boar", "wild_boar", (LYNCHETS[2][0] + LYNCHETS[2][1]) // 2, LYNCHETS[2][2], 64, 46, brain="combatant"),
+        enemy("meadow_crow", "crow", (LYNCHETS[0][0] + LYNCHETS[0][1]) // 2, LYNCHETS[0][2], 36, 30, brain="combatant"),
+        solid("hilltop", LYNCHETS[-1][1], hi, w - LYNCHETS[-1][1], h - hi),
         *[breakable_prop(f"meadow_grass_{x}", "hill_wild_grass_tuft", x, floor, 44, 38,
                          respawn="OnRoomReload")
           for x, floor in ((230, lo), (301, lo), (1254, ty), (1312, ty),
@@ -1482,9 +1502,12 @@ COUNTERWEIGHT = "barrow_counterweight"
 SLUICE = "barrow_sluice"
 
 
-def enemy(name, character, x, feet_y, w, h):
+def enemy(name, character, x, feet_y, w, h, brain=None):
+    """An enemy standing at `x` on `feet_y`. `brain` overrides the
+    character's own (an animal of the catalog is peaceful by default)."""
+    fields = {"brain": brain} if brain else {}
     return entity("EnemySpawn", x - w // 2, feet_y - h, w, h, name=name,
-                  character_id=character, respawn="OnRoomReenter")
+                  character_id=character, respawn="OnRoomReenter", **fields)
 
 
 def shaft_exit(zone, name, shaft, y, to_room, to_zone):
