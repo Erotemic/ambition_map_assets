@@ -138,7 +138,7 @@ def stock(key):
             prop("hill_battery_crate", 592, g, 44, 44),
             prop("hill_oil_crate", 634, g, 37, 37),
             furnishing("gate_goods_oil_jug", "ceramic_water_pitcher", 274, 33, 43),
-            resident("dwarf_smith", "fantasy_goods_smith", "Talk to the smith", 716, w=39, h=53),
+            resident("dwarf_smith", "fantasy_goods_smith", "Talk to Temper", 716, w=39, h=53),
             lamp("smith_fire", 826, 301),
         ]
     if key in ("hobford_plough", "brackenford_inn"):
@@ -162,7 +162,13 @@ def stock(key):
             return rooms + [
                 paned_window(557, 213),
                 prop("hill_guild_banner_red", 1051, 229, 38, 104),
-                resident("npc_valley_innkeeper", "valley_innkeeper", "Talk to the innkeeper", 800),
+                resident("npc_valley_innkeeper", "valley_innkeeper", "Talk to Mrs. Tallow", 800),
+                # The adventurers celebrate the salt mine.
+                resident("npc_fantasy_knight", "fantasy_knight", "Talk to Sir Cumference", 600),
+                resident("npc_hobford_gordon", "hobford_gordon", "Talk to Gordon", 646, h=48),
+                resident("npc_hobford_duckworth", "hobford_duckworth", "Talk to Duckworth", 700, w=36, h=58),
+                resident("npc_hobford_cricket", "hobford_cricket", "Talk to Cricket", 950),
+                resident("npc_hobford_jean_claude", "hobford_jean_claude", "Talk to Jean-Claude", 1004),
                 resident("dwarf_wayfarer", "fantasy_plough_visitor", "Talk to the wayfarer", 531, h=51),
                 # The cartographers lodge here. Alice comes back when she
                 # leaves the workshop; Bob comes back when Scout frees him.
@@ -239,7 +245,7 @@ def stock(key):
             prop("port_tavern_stool", 496, g, 31, 38),
             furnishing("bothy_lidded_crock", "ceramic_lidded_crock", 223, 38, 37),
             prop("fantasy_textile_rack", 377, g, 125, 82),
-            resident("npc_valley_shepherd", "fantasy_bothy_shepherd", "Talk to the shepherd", 539),
+            resident("npc_valley_shepherd", "fantasy_bothy_shepherd", "Talk to Mutton", 539),
             lamp("bothy_fire", 655, 300),
         ]
     if key == "clearing_gate_office":

@@ -929,7 +929,9 @@ def millstream():
         piece("hill_mill_flour_sack", 1758, g - 201, name="mill_loft_flour_sack_west"),
         piece("hill_mill_flour_sack", 1775, g - 201, name="mill_loft_flour_sack_east"),
         # The miller, on the bank by his door.
-        npc("npc_valley_miller", "valley_miller", "Talk to the miller", 1440, g),
+        npc("npc_valley_miller", "valley_miller", "Talk to Rusk", 1440, g),
+        # Goose, retired, fishing off the east bank.
+        npc("npc_hobford_goose", "hobford_goose", "Talk to Goose", 1340, g, brain="stand_still", w=37, h=53),
         npc("centaur", "fantasy_millstream_centaur", "Talk to the woodland centaur", 1936, g, w=80, h=84),
         ledge("mill_porch", 1520, g - 48, 160),
         ledge("mill_upper_floor", 1600, g - 112, 220),
@@ -1053,7 +1055,15 @@ def village():
         *grass("upper_hobford", ((1180, u), (1450, u), (1894, u), (2260, u))),
         # The smith who sells gate goods, at his door; the innkeeper at the
         # Plough's, where the board sends people about lost things.
-        npc("npc_valley_trader", "valley_trader", "Talk to the trader", 1000, g),
+        npc("npc_valley_trader", "valley_trader", "Talk to Tuppence", 1000, g),
+        # Hobford's people about the street (the residents of the story's
+        # `hobford-residents.md`): the grocer at his stall, the mayor at the
+        # well, a jam-maker; the tailor and the repairer on the upper street.
+        npc("npc_hobford_gherkin", "hobford_gherkin", "Talk to Gherkin", 420, g, brain="stand_still"),
+        npc("npc_hobford_agnes", "hobford_agnes", "Talk to Agnes", 600, g, brain="stand_still"),
+        npc("npc_hobford_widdershins", "hobford_widdershins", "Talk to the mayor", 1360, g, brain="stand_still"),
+        npc("npc_hobford_purl", "hobford_purl", "Talk to Purl", 1360, u, brain="stand_still", w=48, h=40),
+        npc("npc_hobford_kit", "hobford_kit", "Talk to Kit", 1500, u, brain="stand_still", w=28, h=42),
         npc("minotaur_ash", "fantasy_hobford_minotaur", "Talk to the ash minotaur", 1760, g, w=48, h=88),
         # The valley's adventurers, in fantasy kit with the gate's imports: the
         # knight with her laser sword reads the board for work; the hedge
@@ -1378,7 +1388,7 @@ def fell():
         solid("sheepfold_terrace", d0, dy, d1 - d0, h - dy),
         solid("sheepfold_wall", FOLD_WALL[0], dy - 48, FOLD_WALL[1], 48),
         piece("hill_fell_fold_wall", FOLD_WALL[0], dy - 48),
-        npc("npc_valley_shepherd", "valley_shepherd", "Talk to the shepherd", 1340, dy),
+        npc("npc_valley_shepherd", "valley_shepherd", "Talk to Mutton", 1340, dy),
         slope("drove_road_middle", d1, dy, s0, sy),
         solid("scree_ledge", s0, sy, s1 - s0, h - sy),
         *[solid(f"crag_{n}", x0, top, x1 - x0, h - top) for n, (x0, x1, top) in enumerate(CRAGS)],
@@ -2335,7 +2345,6 @@ def brackenford():
         ledge("brackenford_inn_roof", 1516, g - 112, 300),
         solid("brackenford_well_curb", 1120, g - 48, 64, 48),
         entity("PickupSpawn", 1680, g - 112 - 28, 24, 24, name="a coin from the gutter", kind="currency:3"),
-        npc("npc_fantasy_knight", "fantasy_knight", "Talk to Sir Cumference", 487, g, brain="townsfolk_roam"),
         npc("faerie_trail", "fantasy_alder_faerie", "Talk to the roof faerie", 1780, g - 140,
             brain="stand_still", w=24, h=32),
         npc("dwarf_wayfarer", "fantasy_alder_farrier", "Talk to the farrier", 1981, g, w=37, h=53),
