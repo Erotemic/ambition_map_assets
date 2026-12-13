@@ -1918,9 +1918,15 @@ def wheelworks_mechanism(floor):
     return parts
 
 
+#: The step east of the sluice: the roof (y 384) is 128 over the floor, more
+#: than a jump; the step halves it.
+SLUICE_EAST_STEP = 448
+
+
 def wheelworks():
     """The counterweight trades the lower passage for the upper one."""
     rid, g = WHEELWORKS, WHEEL_FLOOR
+    check_reach(rid, [("floor", g), ("sluice east step", SLUICE_EAST_STEP), ("sluice roof", 384)])
     on = f"world.switch_on {COUNTERWEIGHT}"
     off = f"not {on}"
     e = [
@@ -1938,6 +1944,9 @@ def wheelworks():
         ledge("sluice_roof_step", 798, 432, 86),
         solid("sluice_roof", 848, 384, 244, 32),
         solid("sluice_end_wall", 1044, 416, 48, 96),
+        # The way back west from the reliquary: a step against the sluice's
+        # end wall, over the blade's sweep, up to the roof.
+        ledge("sluice_east_step", 1092, SLUICE_EAST_STEP, 64),
         entity("LockWall", 848, 416, 48, 96, id="wheel_sluice_recess", name="the sluice recess",
                gated_by=on, look="barrow_latch_weight"),
         barrow_lever(COUNTERWEIGHT, 262, g, "the counterweight wheel"),
@@ -2125,7 +2134,8 @@ def bob_cage(g):
     """Put Bob's cage on the vestibule floor, out of the king's wake radius.
 
     The cage door faces west, the way Bob walks out when his dialogue sets
-    `bob_cage_unlocked`. Scout goes on east over the cage roof, by a step.
+    `bob_cage_unlocked`. Scout goes over the cage roof by a step on each
+    side: east to the king, and west again to the tally vault.
     """
     # A cage lower than about 96 pixels is no standing room for Bob.
     x, w, inside = 216, 96, 96
@@ -2136,6 +2146,7 @@ def bob_cage(g):
         entity("LockWall", x, g - inside, 16, inside, id="bob_cage_door", name="the cage door",
                gated_by="world.flag_set bob_cage_unlocked", look="temple_gate_iron"),
         ledge("bob_cage_step", x - 64, g - 56, 64),
+        ledge("bob_cage_step_east", x + w, g - 56, 64),
         npc("npc_bob", "bob_crypt", "Talk to Bob", x + 40, g, brain="stand_still", present_when=BOB_CAPTIVE),
     ]
 
