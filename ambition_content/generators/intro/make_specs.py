@@ -699,6 +699,12 @@ BARRIER_LEVER = "hobford_barrier_lever"
 #: Set by the lever, and never cleared: the barrier stays up once lifted, so
 #: a second pull cannot shut a body out on either side of it.
 BARRIER_LIFTED = "hobford_barrier_lifted"
+#: Alice and Bob are in the clearing from Scout's promise at the Plough
+#: until they come out at Halfway Siding.
+CARTOGRAPHERS_LEAVING = "world.flag_set intro_departure_agreed and not world.flag_set intro_departed"
+#: The bear is in the clearing from the moment they set off until it has
+#: smashed the dial and gone.
+BEAR_FALLING = "world.flag_set intro_departure_begun and not world.flag_set hobford_dial_smashed"
 GATE_ZONE = "hobford_gate_zone"
 GATE_TERMINAL = "hobford_gate_terminal"
 GATE_ROAD_CAMERA_LIFT = -56
@@ -729,6 +735,13 @@ def clearing():
         sign("clearing_sign_hours", 1470, hi - 160, "BY APPOINTMENT", 120),
         # The gatekeeper, at the office door on the road's side of the barrier.
         npc("npc_valley_gatekeeper", "valley_gatekeeper", "Talk to the gatekeeper", 1420, hi),
+        # Alice and Bob wait by the office to go home, once Scout agrees to
+        # go with them, until they come out at Halfway Siding.
+        npc("npc_alice", "alice_clearing", "Talk to Alice", 1470, hi, brain="stand_still", present_when=CARTOGRAPHERS_LEAVING),
+        npc("npc_bob", "bob_clearing", "Talk to Bob", 1510, hi, brain="stand_still", present_when=CARTOGRAPHERS_LEAVING),
+        # The bear falls out of the sky onto the dialer when they set off.
+        npc("npc_bear_mauler", "hall_npc_bear_mauler", "Talk to the bear", 1722, hi - 520, brain="stand_still",
+            w=80, h=73, present_when=BEAR_FALLING),
         entity("LockWall", BARRIER_X, hi - BARRIER_H, 24, BARRIER_H, id="hobford_barrier", name="the barrier",
                gated_by=f"world.flag_set {BARRIER_LIFTED}", look="hill_gate_barrier"),
         entity("Switch", BARRIER_X - 56, hi - 32, 24, 32, id=BARRIER_LEVER, name="the barrier lever",

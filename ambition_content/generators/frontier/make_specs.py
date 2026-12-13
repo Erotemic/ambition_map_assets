@@ -529,6 +529,12 @@ def siding_station():
         sign("station_sign_times", 1360, platform - 200, "NO. 9 ORE FREIGHT, DOWN THE GULCH: 9:40", 420),
         # Augusta Pell, the agent, at the ticket window.
         resident("npc_frontier_station_agent", "frontier_station_agent", 900, platform),
+        # Alice and Bob come out of the ring behind Scout, gate-sick, and go
+        # to the inn (`intro_siding_arrival`).
+        resident("npc_alice", "frontier_station_alice", 300, floor,
+                 present_when="world.flag_set intro_departed and not world.flag_set intro_arrived_siding"),
+        resident("npc_bob", "frontier_station_bob", 352, floor,
+                 present_when="world.flag_set intro_departed and not world.flag_set intro_arrived_siding"),
         edge("station_to_street", "into town", w - WALL, floor, SIDING_STREET, "street_from_station"),
     ]
     return build(rid, e, "HALFWAY SIDING STATION", SIDING_MUSIC, biome="frontier_siding")
@@ -584,8 +590,8 @@ def lie_down_inn():
         start(rid, 150, floor),
         # Pearl Featherstone at her desk; Alice and Bob, resting.
         resident("npc_frontier_innkeeper", "frontier_innkeeper", 300, floor),
-        resident("npc_alice", "frontier_inn_alice", 700, floor),
-        resident("npc_bob", "frontier_inn_bob", 820, floor),
+        resident("npc_alice", "frontier_inn_alice", 700, floor, present_when="world.flag_set intro_arrived_siding"),
+        resident("npc_bob", "frontier_inn_bob", 820, floor, present_when="world.flag_set intro_arrived_siding"),
         ledge("linen_chest", 368, floor - 64, 80),
         ledge("inn_stair", 976, floor - 64, 112),
         ledge("inn_gallery", 464, floor - 128, w - WALL - 464),

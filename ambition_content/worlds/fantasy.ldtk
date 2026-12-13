@@ -11,7 +11,7 @@
 	"iid": "ambition-intro-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 114000,
+	"nextUid": 114040,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "GridVania",
@@ -28338,6 +28338,117 @@
 								{ "__identifier": "dialogue_id", "__type": "String", "__value": "valley_gatekeeper", "__tile": null, "defUid": 3014, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["valley_gatekeeper"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [90,39],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 16686,
+							"__worldY": 2672,
+							"iid": "NpcSpawn-114012",
+							"width": 32,
+							"height": 48,
+							"defUid": 2006,
+							"px": [1454,624],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_alice", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_alice"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk to Alice", "__tile": null, "defUid": 3013, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Talk to Alice"]
+								}] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "alice_clearing", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["alice_clearing"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 104917, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set intro_departure_agreed and not world.flag_set intro_departed", "__tile": null, "defUid": 106703, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set intro_departure_agreed and not world.flag_set intro_departed"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [93,39],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 16726,
+							"__worldY": 2672,
+							"iid": "NpcSpawn-114013",
+							"width": 32,
+							"height": 48,
+							"defUid": 2006,
+							"px": [1494,624],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_bob", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_bob"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk to Bob", "__tile": null, "defUid": 3013, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Talk to Bob"]
+								}] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "bob_clearing", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["bob_clearing"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 104917, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set intro_departure_agreed and not world.flag_set intro_departed", "__tile": null, "defUid": 106703, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set intro_departure_agreed and not world.flag_set intro_departed"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [105,4],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 16914,
+							"__worldY": 2127,
+							"iid": "NpcSpawn-114014",
+							"width": 80,
+							"height": 73,
+							"defUid": 2006,
+							"px": [1682,79],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_bear_mauler", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_bear_mauler"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk to the bear", "__tile": null, "defUid": 3013, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Talk to the bear"]
+								}] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "hall_npc_bear_mauler", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hall_npc_bear_mauler"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 104917, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set intro_departure_begun and not world.flag_set hobford_dial_smashed", "__tile": null, "defUid": 106703, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set intro_departure_begun and not world.flag_set hobford_dial_smashed"]
 								}] }
 							]
 						},
