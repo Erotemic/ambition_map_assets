@@ -739,7 +739,7 @@ BARRIER_LEVER = "hobford_barrier_lever"
 BARRIER_LIFTED = "hobford_barrier_lifted"
 #: Alice and Bob are in the clearing from Scout's promise at the Plough
 #: until they come out at Halfway Siding.
-CARTOGRAPHERS_LEAVING = "world.flag_set intro_departure_agreed and not world.flag_set intro_departed"
+CARTOGRAPHERS_LEAVING = "world.flag_set bob_freed and not world.flag_set intro_departed"
 #: The bear is in the clearing from the moment they set off until it has
 #: smashed the dial and gone.
 BEAR_FALLING = "world.flag_set intro_departure_begun and not world.flag_set hobford_dial_smashed"
@@ -794,8 +794,9 @@ def clearing():
         sign("clearing_sign_hours", 1470, hi - 160, "BY APPOINTMENT", 120),
         # The gatekeeper, at the office door on the road's side of the barrier.
         npc("npc_valley_gatekeeper", "valley_gatekeeper", "Talk to the gatekeeper", 1420, hi),
-        # Alice and Bob wait by the office to go home, once Scout agrees to
-        # go with them, until they come out at Halfway Siding.
+        # Alice and Bob wait by the office to go home from when Bob is free
+        # (he fetches Alice from the Plough) until they come out at Halfway
+        # Siding.
         npc("npc_alice", "alice_clearing", "Talk to Alice", 1470, hi, brain="stand_still", present_when=CARTOGRAPHERS_LEAVING),
         npc("npc_bob", "bob_clearing", "Talk to Bob", 1510, hi, brain="stand_still", present_when=CARTOGRAPHERS_LEAVING),
         # The bear falls out of the sky onto the dialer when they set off.
@@ -852,6 +853,11 @@ FREIGHT = [("crate_a", 688, 784, LOW_FLOOR - 48), ("crate_b", 1232, 1328, LOW_FL
 PALLETS = [("pallets_a", 820, 980, LOW_FLOOR - 112), ("pallets_b", 1360, 1520, LOW_FLOOR - 112)]
 
 
+#: The camp before the fight: (character, talk, x, height), at the places
+#: the fight's goblins come in (`goblin_encounter.ron`, the yard fight).
+CAMPERS = [("npc_siding_camper", "siding_camper", 900, 38), ("npc_siding_camper", "siding_camper", 1180, 38),
+           ("npc_siding_foreman", "siding_foreman", 1420, 56)]
+CAMP_WAITS = "not world.flag_set foreman_siding_seen"
 #: How high over the platform the goblins look: the triggers of the foreman's
 #: words and the fight rise this far. The gantry deck is above it.
 YARD_REACH = 160
@@ -909,6 +915,12 @@ def siding():
         sign("siding_sign_platform", 570, g - 106, "FREIGHT ONLY", 120),
         sign("siding_sign_persons", 570, g - 86, "NO PERSONS ON THE PLATFORM", 220),
         entity("CutsceneTrigger", 1480, g - YARD_REACH, 64, YARD_REACH, cutscene="work_order"),
+        # The camp before the fight: two raiders and the foreman wait for
+        # the freight window where the fight's goblins come in. They leave
+        # when the foreman sees Scout (the fight's goblins take their
+        # places), and they stay while Scout keeps to the gantry.
+        *[npc(character, dialogue, "Talk to the goblin", x, g, brain="stand_still", h=h, present_when=CAMP_WAITS)
+          for character, dialogue, x, h in CAMPERS],
         # The goblins' crate: its consignment label is its name.
         entity("ChestSpawn", 1560, g - 58, 76, 58, name="1 CASE, LOCKED. PAID BY THE POUND.", reward="currency:4",
                look="hill_goblins_crate"),
@@ -1212,11 +1224,12 @@ LOOKOUT = (2096, 2256, LOW_FLOOR - 176)
 
 def woods():
     """HOBFORD WOODS. Two ways east. Below, the forest floor: a brook gully
-    with a spider in it, the woodland faerie, the hollow oak (whose roots go
+    with frogs in it, the woodland faerie, the hollow oak (whose roots go
     down to the salt run), the ranger and the lost hen. Above, the canopy,
     from a root and the fallen trunk through the crowns to the oak's crown
     and on to the goblins' lookout over the trail. The canopy goes past the
-    gully; the lookout's goblin is in the way of both."""
+    gully past a spider in the crowns; the lookout's goblin is in the way of
+    both."""
     rid = WOODS
     w, h, g = COUNTRY_W, LOW_H, LOW_FLOOR
     gx0, gx1, bed = GULLY
@@ -1236,8 +1249,12 @@ def woods():
         *[ledge(name, x0, top, x1 - x0) for name, x0, x1, top in CANOPY],
         piece("hill_woods_fallen_trunk", CANOPY[0][1], CANOPY[0][3], name="the fallen trunk"),
         entity("ChestSpawn", 1180, CANOPY[3][3] - 58, 76, 58, name="a magpie's hoard", reward="currency:12"),
-        enemy("woods_gully_spider", "giant_spider", 900, bed, 58, 45),
-        slug(rid, 1, 1010, bed),
+        # A spider in the crowns, beside the magpie's hoard: the canopy's
+        # fight. In the brook, frogs; a slug on the dry bank above it.
+        enemy("woods_crown_spider", "giant_spider", 1300, CANOPY[3][3], 58, 45),
+        *[entity("EnemySpawn", x - 10, bed - 15, 20, 15, name=f"woods_brook_frog_{n}", character_id="wild_frog",
+                 disposition="Peaceful", respawn="OnRoomReenter") for n, x in enumerate((820, 980), start=1)],
+        slug(rid, 1, gx1 + 120, g),
         npc("faerie", "fantasy_woodland_faerie", "Talk to the woodland faerie", 1290, g - 22,
             brain="stand_still", w=24, h=32),
         *[ledge(f"hollow_oak_{n}", x, y, 96) for n, (x, y) in enumerate(HOLLOW)],
@@ -1350,8 +1367,9 @@ def salt_run():
         entity("PickupSpawn", 200, RUN_FLOOR[0][2] - 28, 24, 24, name="a spare lantern", kind="ability:lantern",
                respawn="Persistent"),
         water(f"{rid}_race", x0, race_top - depth, x1 - x0, depth),
-        slug(rid, 1, 1000, race_top),
-        slug(rid, 2, 1300, race_top),
+        # Toads in the race's water, in the dark.
+        *[entity("EnemySpawn", x - 10, race_top - 14, 20, 14, name=f"salt_run_toad_{n}", character_id="wild_toad",
+                 disposition="Peaceful", respawn="OnRoomReenter") for n, x in enumerate((1000, 1300), start=1)],
         enemy("salt_run_rat", "giant_rat", 1820, 352, 40, 32),
         entity("EnemySpawn", 2714, 209, 78, 45, name="salt_run_ceiling_spider",
                character_id="giant_spider", grounding="Ceiling", respawn="OnRoomReenter"),
@@ -1499,6 +1517,8 @@ CAUSEWAY = [(896, 944), (960, 1008), (1024, 1072), (1088, 1136), (1152, 1200)]
 MOUND = (1600, 1856, 2112, 2368, MOOR_FLOOR - 96)
 #: The barrow's door stands at the mound's west foot, set into the hill.
 BARROW_DOOR_X = 1552
+#: Eli stands between the stone row's knoll and the barrow's door.
+ELI_X = 1490
 #: Goblin scavengers in pairs: (x, character).
 SCAVENGERS = [(824, "npc_goblin_scavenger"), (2640, "npc_goblin_scavenger")]
 #: The tor west of the peat cut: a rock outcrop in two shelves, (x0, x1,
@@ -1557,6 +1577,9 @@ def moor():
         *[solid(f"tor_{n}", x0, top, x1 - x0, h - top) for n, (x0, x1, top) in enumerate(TOR)],
         dress("hill_fell_rocks", TOR[0][0] + 8, TOR[0][2], 4),
         scavenger(rid, 9, (TOR[1][0] + TOR[1][1]) // 2, TOR[1][2], "npc_goblin_scavenger"),
+        # Eli, a barrow boy with his barrow at the Barrows' door: candles,
+        # string and chalk for the people who go in.
+        npc("npc_moor_eli", "moor_eli", "Talk to Eli", ELI_X, g, brain="stand_still"),
         # The stone row: old stones before the mound, up a knoll in hops.
         solid("row_knoll", ROW_KNOLL[0], ROW_KNOLL[2], ROW_KNOLL[1] - ROW_KNOLL[0], h - ROW_KNOLL[2]),
         *[solid(f"stone_row_{n}", x, y - 48, 48, 48) for n, (x, y) in enumerate(STONE_ROW)],

@@ -171,11 +171,10 @@ def stock(key):
                 resident("npc_hobford_jean_claude", "hobford_jean_claude", "Talk to Jean-Claude", 1004),
                 resident("dwarf_wayfarer", "fantasy_plough_visitor", "Talk to the wayfarer", 531, h=51),
                 # The cartographers lodge here. Alice comes back when she
-                # leaves the workshop; Bob comes back when Scout frees him.
+                # leaves the workshop, and waits for Bob; when Scout frees
+                # him, he fetches her and they wait at the gate.
                 resident("npc_alice", "alice_plough", "Talk to Alice", 386, h=48,
-                         present_when="world.flag_set alice_left_workshop"),
-                resident("npc_bob", "bob_plough", "Talk to Bob", 452, h=48,
-                         present_when="world.flag_set bob_freed"),
+                         present_when="world.flag_set alice_left_workshop and not world.flag_set bob_freed"),
             ]
         return rooms + [
             paned_window(555, 193), prop("fantasy_wall_textile", 883, 169, 57, 67),
