@@ -2137,8 +2137,11 @@ def bob_cage(g):
     `bob_cage_unlocked`. Scout goes over the cage roof by a step on each
     side: east to the king, and west again to the tally vault.
     """
-    # A cage lower than about 96 pixels is no standing room for Bob.
-    x, w, inside = 216, 96, 96
+    # A cage lower than about 96 pixels is no standing room for Bob. It is
+    # narrow so Scout can talk to him through the bars from either side: a
+    # talk reaches 32 past each body's box, and from outside the walls Bob
+    # in the middle is under 56 away.
+    x, w, inside = 216, 64, 96
     check_reach(ROYAL_TOMB, [("floor", g), ("step", g - 56), ("cage roof", g - inside - 16)])
     return [
         solid("bob_cage_roof", x, g - inside - 16, w, 16),
@@ -2147,7 +2150,7 @@ def bob_cage(g):
                gated_by="world.flag_set bob_cage_unlocked", look="temple_gate_iron"),
         ledge("bob_cage_step", x - 64, g - 56, 64),
         ledge("bob_cage_step_east", x + w, g - 56, 64),
-        npc("npc_bob", "bob_crypt", "Talk to Bob", x + 40, g, brain="stand_still", present_when=BOB_CAPTIVE),
+        npc("npc_bob", "bob_crypt", "Talk to Bob", x + w // 2, g, brain="stand_still", present_when=BOB_CAPTIVE),
     ]
 
 
