@@ -1411,6 +1411,13 @@ def fell():
         dress("hill_fell_rocks", 3080, drove_road(CRAGS[-1][1], CRAGS[-1][2], t0, ty, 3080), 8,
               name="fell rocks_slope 8", support_surface="drove_road_upper", support_base=rock_base),
         *[sheep(x, ty) for x in (3300, 3500)],
+        # What the climb meets: a boar on the narrow scree ledge before the
+        # crags, a crow on the high crag, and a goblin scout on the upper
+        # road, watching the valley for the camp.
+        enemy("fell_scree_boar", "wild_boar", (s0 + s1) // 2, sy, 64, 46, brain="combatant"),
+        enemy("fell_crag_crow", "crow", (CRAGS[-1][0] + CRAGS[-1][1]) // 2, CRAGS[-1][2], 36, 30, brain="combatant"),
+        enemy("fell_goblin_scout", "npc_goblin_forest_spear", 2960,
+              round(drove_road(CRAGS[-1][1], CRAGS[-1][2], t0, ty, 2960)), 32, 52, brain="combatant"),
     ]
     return build(rid, e, "THE FELL", COUNTRY_MUSIC)
 
