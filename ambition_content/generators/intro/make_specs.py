@@ -425,9 +425,9 @@ BENCH = (1100, 1220, WORKSHOP_FLOOR - 48)
 BARN_DOOR_X = 1320
 DOOR_H = 112
 RAID = "intro_workshop_raid"
-#: Alice stands between the cart and the bench in the morning. She walks
-#: out to Hobford when her visit ends (`actor.exit_through`), and she is
-#: not in the barn on the raid night (`intro_raid_ready`).
+#: Where Alice stands in the morning, between the cart and the bench. She
+#: walks up from the Plough to it (`intro_wake`) and home when her visit
+#: ends (`actor.travel_to`).
 ALICE_VISIT_X = 1010
 
 
@@ -479,8 +479,7 @@ def workshop():
                        respawn="OnRoomReload"),
         *slate("workshop_sign_loft", 270, LOFT[2] - 64, "GAUGES GO BACK ON THE SHELF", 260),
         npc("npc_creator", "creator_intro", "Talk to Dennis", CREATOR_X, g),
-        npc("npc_alice", "alice_workshop", "Talk to Alice", ALICE_VISIT_X, g, brain="stand_still",
-            present_when="not world.flag_set intro_raid_ready"),
+        mark("alice_visit", ALICE_VISIT_X, g - 24),
         # The stations the Creator walks to are the slates over them.
         *slate("intro_practice_station", 700, g - 136, "PRACTICE", 120),
         entity("EnemySpawn", 463, g - 56, 34, 56, name="workshop_practice_bag",
@@ -737,9 +736,6 @@ BARRIER_LEVER = "hobford_barrier_lever"
 #: Set by the lever, and never cleared: the barrier stays up once lifted, so
 #: a second pull cannot shut a body out on either side of it.
 BARRIER_LIFTED = "hobford_barrier_lifted"
-#: Alice and Bob are in the clearing from Scout's promise at the Plough
-#: until they come out at Halfway Siding.
-CARTOGRAPHERS_LEAVING = "world.flag_set bob_freed and not world.flag_set intro_departed"
 #: The bear is in the clearing from the moment they set off until it has
 #: smashed the dial and gone.
 BEAR_FALLING = "world.flag_set intro_departure_begun and not world.flag_set hobford_dial_smashed"
@@ -794,11 +790,13 @@ def clearing():
         sign("clearing_sign_hours", 1470, hi - 160, "BY APPOINTMENT", 120),
         # The gatekeeper, at the office door on the road's side of the barrier.
         npc("npc_valley_gatekeeper", "valley_gatekeeper", "Talk to the gatekeeper", 1420, hi),
-        # Alice and Bob wait by the office to go home from when Bob is free
-        # (he fetches Alice from the Plough) until they come out at Halfway
-        # Siding.
-        npc("npc_alice", "alice_clearing", "Talk to Alice", 1470, hi, brain="stand_still", present_when=CARTOGRAPHERS_LEAVING),
-        npc("npc_bob", "bob_clearing", "Talk to Bob", 1510, hi, brain="stand_still", present_when=CARTOGRAPHERS_LEAVING),
+        # Alice and Bob wait at the gate from when Bob is free until they
+        # come out at Halfway Siding. They walk here (`intro_bob_freed`):
+        # Alice from the Plough, by the meadow, to the office; Bob from the
+        # royal tomb, up the freight track, to the dialer side of the
+        # barrier, which his walk cannot pass while it is down.
+        mark("alice_gate_wait", 1470, hi - 24),
+        mark("bob_gate_wait", BARRIER_X + 80, hi - 24),
         # The bear falls out of the sky onto the dialer when they set off.
         npc("npc_bear_mauler", "hall_npc_bear_mauler", "Talk to the bear", 1722, hi - 520, brain="stand_still",
             w=80, h=73, present_when=BEAR_FALLING),
@@ -2200,8 +2198,10 @@ def royal_tomb():
 
 #: The king keeps his prisoner's key with his grave goods.
 CRYPT_KEY = "barrowcryptkey"
-#: Bob is in the royal tomb after the raid until Scout frees him.
-BOB_CAPTIVE = "world.flag_set intro_raid_ready and not world.flag_set bob_freed"
+#: Bob is in the world from the raid until he goes home through the gate:
+#: caged in the royal tomb until Scout frees him, then walking to the gate
+#: clearing (`actor.travel_to`), where he waits. His row says where he is.
+BOB_AFTER_THE_RAID = "world.flag_set intro_raid_ready and not world.flag_set intro_departed"
 
 
 def bob_cage(g):
@@ -2224,7 +2224,7 @@ def bob_cage(g):
                gated_by="world.flag_set bob_cage_unlocked", look="temple_gate_iron"),
         ledge("bob_cage_step", x - 64, g - 56, 64),
         ledge("bob_cage_step_east", x + w, g - 56, 64),
-        npc("npc_bob", "bob_crypt", "Talk to Bob", x + w // 2, g, brain="stand_still", present_when=BOB_CAPTIVE),
+        npc("npc_bob", "bob_crypt", "Talk to Bob", x + w // 2, g, brain="stand_still", present_when=BOB_AFTER_THE_RAID),
     ]
 
 

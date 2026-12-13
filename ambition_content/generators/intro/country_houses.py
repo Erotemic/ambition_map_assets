@@ -170,11 +170,14 @@ def stock(key):
                 resident("npc_hobford_cricket", "hobford_cricket", "Talk to Cricket", 950),
                 resident("npc_hobford_jean_claude", "hobford_jean_claude", "Talk to Jean-Claude", 1004),
                 resident("dwarf_wayfarer", "fantasy_plough_visitor", "Talk to the wayfarer", 531, h=51),
-                # The cartographers lodge here. Alice comes back when she
-                # leaves the workshop, and waits for Bob; when Scout frees
-                # him, he fetches her and they wait at the gate.
+                # The cartographers lodge here. This is Alice's one
+                # placement: she walks up to Dennis's workshop in the
+                # morning, home again after, and to the gate when Bob is
+                # free (`actor.travel_to`). She goes home through the gate
+                # with Scout.
                 resident("npc_alice", "alice_plough", "Talk to Alice", 386, h=48,
-                         present_when="world.flag_set alice_left_workshop and not world.flag_set bob_freed"),
+                         present_when="not world.flag_set intro_departed"),
+                entity("DebugLabel", 386, FLOOR - 24, 1, 1, name="alice_lodging", text=""),
             ]
         return rooms + [
             paned_window(555, 193), prop("fantasy_wall_textile", 883, 169, 57, 67),
