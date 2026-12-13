@@ -1951,9 +1951,37 @@ def royal_tomb():
         *barrow_gate("royal_treasury_grille", 1216, g, f"boss.cleared {KING_ENCOUNTER}",
                      "temple_gate_iron", "the grave goods grille"),
         entity("ChestSpawn", 1350, g - 58, 76, 58, name="the king's grave goods", reward="currency:30"),
+        entity("PickupSpawn", 1450, g - 54, 74, 54, name="the king's key ring",
+               kind=f"item:{CRYPT_KEY}", respawn="Never", sprite="castle_kitchen_keys"),
+        *bob_cage(g),
         start(rid, 150, g),
     ]
     return crypt(rid, e, "THE ROYAL TOMB", west=g, east=g, lighting=TOMB_LIGHT)
+
+
+#: The king keeps his prisoner's key with his grave goods.
+CRYPT_KEY = "barrowcryptkey"
+#: Bob is in the royal tomb after the raid until Scout frees him.
+BOB_CAPTIVE = "world.flag_set intro_raid_ready and not world.flag_set bob_freed"
+
+
+def bob_cage(g):
+    """Put Bob's cage on the vestibule floor, out of the king's wake radius.
+
+    The cage door faces west, the way Bob walks out when his dialogue sets
+    `bob_cage_unlocked`. Scout goes on east over the cage roof, by a step.
+    """
+    # A cage lower than about 96 pixels is no standing room for Bob.
+    x, w, inside = 216, 96, 96
+    check_reach(ROYAL_TOMB, [("floor", g), ("step", g - 56), ("cage roof", g - inside - 16)])
+    return [
+        solid("bob_cage_roof", x, g - inside - 16, w, 16),
+        solid("bob_cage_back", x + w - 16, g - inside, 16, inside),
+        entity("LockWall", x, g - inside, 16, inside, id="bob_cage_door", name="the cage door",
+               gated_by="world.flag_set bob_cage_unlocked", look="temple_gate_iron"),
+        ledge("bob_cage_step", x - 64, g - 56, 64),
+        npc("npc_bob", "bob_crypt", "Talk to Bob", x + 40, g, brain="stand_still", present_when=BOB_CAPTIVE),
+    ]
 
 
 def hall_royal_tomb():

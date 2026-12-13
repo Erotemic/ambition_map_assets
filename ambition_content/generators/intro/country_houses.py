@@ -51,9 +51,13 @@ def prop(look, x, bottom, w, h, *, name=None, structure=False):
     return entity("Prop", x, bottom - h, w, h, name=name or look, kind=look, **fields)
 
 
-def resident(character, dialogue, name, x, floor=FLOOR, *, w=32, h=52, roam=False):
+def resident(character, dialogue, name, x, floor=FLOOR, *, w=32, h=52, roam=False, present_when=None):
+    """Place a resident. `present_when` is a world-flag condition: the
+    resident is in the room only while it is true."""
+    fields = {"present_when": present_when} if present_when else {}
     return entity("NpcSpawn", x - w // 2, floor - h, w, h, character_id=character,
-                  dialogue_id=dialogue, prompt=name, brain_override="townsfolk_roam" if roam else "stand_still")
+                  dialogue_id=dialogue, prompt=name, brain_override="townsfolk_roam" if roam else "stand_still",
+                  **fields)
 
 
 def furnishing(key, look, x, w, h, floor=FLOOR, *, hp=1):
@@ -160,6 +164,12 @@ def stock(key):
                 prop("hill_guild_banner_red", 1051, 229, 38, 104),
                 resident("npc_valley_innkeeper", "valley_innkeeper", "Talk to the innkeeper", 800),
                 resident("dwarf_wayfarer", "fantasy_plough_visitor", "Talk to the wayfarer", 531, h=51),
+                # The cartographers lodge here. Alice comes back when she
+                # leaves the workshop; Bob comes back when Scout frees him.
+                resident("npc_alice", "alice_plough", "Talk to Alice", 386, h=48,
+                         present_when="world.flag_set alice_left_workshop"),
+                resident("npc_bob", "bob_plough", "Talk to Bob", 452, h=48,
+                         present_when="world.flag_set bob_freed"),
             ]
         return rooms + [
             paned_window(555, 193), prop("fantasy_wall_textile", 883, 169, 57, 67),
