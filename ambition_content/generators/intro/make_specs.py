@@ -591,6 +591,14 @@ def ridge_steps():
     return e
 
 
+#: The oak on the lane's landing (the meadow's oak art): its x, Bob's survey
+#: crates beside it (x, top: 64 over the landing), and its boughs (name, x0
+#: and x1 from the oak's x, height over the landing), each a hop up.
+LANE_OAK_X = 2148
+LANE_CRATES = (2200, COUNTRY_FLOOR + 304 - 64)
+LANE_OAK_BOUGHS = [("lane_oak_low_bough", 84, 196, 128), ("lane_oak_high_bough", -12, 116, 192)]
+
+
 def lane():
     """HOBFORD LANE. The first open air: the lane outside the barn, high on
     the west hill, with the valley below it (the village roofs, the mill) and
@@ -600,6 +608,7 @@ def lane():
     rid = LANE
     w, h, hi, lo = LANE_W, HILL_H, COUNTRY_FLOOR, VALLEY_FLOOR
     l0, l1, ly = BANK_LANDING
+    check_reach(rid, [("landing", ly), ("survey crates", LANE_CRATES[1])] + [(name, ly - up) for name, _, _, up in LANE_OAK_BOUGHS])
     e = [
         *walls(w, hi, west=[RIDGE_LANDING, hi], east=[lo]),
         solid("barn_level", 0, hi, BANK_TOP, h - hi),
@@ -619,6 +628,15 @@ def lane():
         sign("lane_sign_mill", (l0 + l1) // 2 + 3, ly - 109, "THE MILL", 90),
         npc("npc_bob", "bob_lane", "Talk to Bob", BOB_LANE_X, ly, brain="stand_still",
             present_when="not world.flag_set intro_raid_ready"),
+        # The oak at the landing's east end: from Bob's survey crates up its
+        # boughs to a seat over the valley, a coin in the fork.
+        piece("hill_meadow_oak", LANE_OAK_X, ly - 472, name="the lane oak"),
+        object_art("hill_oil_crate", LANE_CRATES[0], ly, 32, 32, name="Bob's survey crate"),
+        object_art("hill_battery_crate", LANE_CRATES[0], ly - 32, 32, 32, name="Bob's battery crate"),
+        solid("survey_crates", LANE_CRATES[0], LANE_CRATES[1], 32, ly - LANE_CRATES[1]),
+        *[ledge(name, LANE_OAK_X + dx0, ly - up, dx1 - dx0) for name, dx0, dx1, up in LANE_OAK_BOUGHS],
+        entity("PickupSpawn", LANE_OAK_X + 40, ly - LANE_OAK_BOUGHS[-1][3] - 28, 24, 24,
+               name="a coin in the fork of the oak", kind="currency:5"),
         slope("bank_path_lower", l1, ly, BANK_FOOT, lo),
         solid("valley_floor", BANK_FOOT, lo, w - BANK_FOOT, h - lo),
         edge("lane_to_millstream", "down to the mill", w - WALL, lo, MILLSTREAM, "millstream_from_lane"),
@@ -730,13 +748,30 @@ GATE_TERMINAL = "hobford_gate_terminal"
 GATE_ROAD_CAMERA_LIFT = -56
 
 
+#: The old ring's stones on the hilltop (x): a trilithon pair and one apart.
+RING_STONES = (560, 656, 880)
+#: The beam across the trilithon (x0, x1, top): over the stones, a hop up.
+TRILITHON = (544, 720, COUNTRY_FLOOR - 96)
+#: The signal gantry on the freight landing: a step up on each side and the
+#: deck (name, x0, x1, top).
+SIGNAL_GANTRY = [("signal_step_west", 3088, 3152, FREIGHT_LANDING[2] - 56),
+                 ("signal_gantry", 3136, 3328, FREIGHT_LANDING[2] - 112),
+                 ("signal_step_east", 3312, 3376, FREIGHT_LANDING[2] - 56)]
+
+
+def slope_y(x0, y0, x1, y1, x):
+    """The height of the slope from (x0, y0) to (x1, y1) at `x`."""
+    return y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+
+
 def clearing():
     """THE GATE CLEARING. The hilltop: the old ring in its ruin of standing
     stones, with new steel on it, the guard post and the boom across the
     road. Past the ring the freight track goes down the hill to the siding."""
     rid = CLEARING
     w, h, hi, lo = CLEARING_W, HILL_H, COUNTRY_FLOOR, VALLEY_FLOOR
-    check_reach(rid, [("clearing", hi), ("stone", hi - 48), ("clearing", hi)])
+    check_reach(rid, [("clearing", hi), ("stone", hi - 48), ("beam", TRILITHON[2]), ("stone", hi - 48), ("clearing", hi)])
+    check_reach(rid, [("landing", FREIGHT_LANDING[2])] + [(name, top) for name, _, _, top in SIGNAL_GANTRY] + [("landing", FREIGHT_LANDING[2])])
     ring_x = 1780
     e = [
         *hill_walls(w, hi, lo),
@@ -744,9 +779,13 @@ def clearing():
         entity("CameraZone", 0, 0, FREIGHT_TOP, h, id="intro_clearing_lookout", name="the hilltop",
                mode="Default", target_offset_y=GATE_ROAD_CAMERA_LIFT),
         edge("clearing_from_meadow", "back down the hill path", 0, hi, MEADOW, "meadow_to_clearing"),
-        solid("standing_stone_1", 560, hi - 48, 48, 48),
-        solid("standing_stone_2", 880, hi - 48, 48, 48),
-        *[piece("hill_standing_stone", x, hi - 48, name=f"standing stone {n}") for n, x in enumerate((560, 880), start=1)],
+        # The old ring's trilithon: two stones and a beam the gatekeepers
+        # laid across them, a hop up from either side; and one stone apart.
+        *[solid(f"standing_stone_{n}", x, hi - 48, 48, 48) for n, x in enumerate(RING_STONES, start=1)],
+        *[piece("hill_standing_stone", x, hi - 48, name=f"standing stone {n}") for n, x in enumerate(RING_STONES, start=1)],
+        ledge("trilithon_beam", TRILITHON[0], TRILITHON[2], TRILITHON[1] - TRILITHON[0]),
+        entity("PickupSpawn", (TRILITHON[0] + TRILITHON[1]) // 2 - 12, TRILITHON[2] - 28, 24, 24,
+               name="a coin left on the beam", kind="currency:10"),
         piece("hill_gate_office", 1370, 460),
         front("clearing_gate_office", 1514, hi, height=84),
         # On the office's front, between the eaves and the window: a line
@@ -780,6 +819,17 @@ def clearing():
         solid("freight_landing", FREIGHT_LANDING[0], FREIGHT_LANDING[2], FREIGHT_LANDING[1] - FREIGHT_LANDING[0],
               h - FREIGHT_LANDING[2]),
         *stake_board("clearing_sign_signal", FREIGHT_LANDING[0] + 110, FREIGHT_LANDING[2], "FREIGHT ONLY", "WALK ON THE LEFT"),
+        # The signal gantry over the landing, a step up on each side: the
+        # camp's scout watches the gate from it, and another waits on the
+        # track below.
+        *[ledge(name, x0, top, x1 - x0) for name, x0, x1, top in SIGNAL_GANTRY],
+        supports(SIGNAL_GANTRY[1][1], SIGNAL_GANTRY[1][3], SIGNAL_GANTRY[1][2] - SIGNAL_GANTRY[1][1],
+                 FREIGHT_LANDING[2] - SIGNAL_GANTRY[1][3]),
+        raider(rid, 1, (SIGNAL_GANTRY[1][1] + SIGNAL_GANTRY[1][2]) // 2, SIGNAL_GANTRY[1][3]),
+        entity("PickupSpawn", SIGNAL_GANTRY[1][2] - 40, SIGNAL_GANTRY[1][3] - 28, 24, 24,
+               name="the scout's tin", kind="currency:12"),
+        scavenger(rid, 1, 3700, round(slope_y(FREIGHT_LANDING[1], FREIGHT_LANDING[2], FREIGHT_FOOT, lo, 3700)),
+                  "npc_goblin_scavenger"),
         # The way on down the track, at the landing's east end.
         piece("hill_fingerpost", FREIGHT_LANDING[1] - 43, FREIGHT_LANDING[2] - 120, name="the siding's fingerpost"),
         sign("clearing_sign_siding", FREIGHT_LANDING[1] + 35, FREIGHT_LANDING[2] - 109, "THE SIDING", 100),
