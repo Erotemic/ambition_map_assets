@@ -782,6 +782,31 @@ FREIGHT = [("crate_a", 688, 784, LOW_FLOOR - 48), ("crate_b", 1232, 1328, LOW_FL
 PALLETS = [("pallets_a", 820, 980, LOW_FLOOR - 112), ("pallets_b", 1360, 1520, LOW_FLOOR - 112)]
 
 
+#: How high over the platform the goblins look: the triggers of the foreman's
+#: words and the fight rise this far. The gantry deck is above it.
+YARD_REACH = 160
+#: The loading gantry: the way over the yard. Its deck and the steps up to it
+#: from the west (x0, x1, top).
+GANTRY_STEPS = [(112, 176, LOW_FLOOR - 56), (160, 224, LOW_FLOOR - 112), (208, 272, LOW_FLOOR - 168)]
+GANTRY_DECK = (256, 1648, LOW_FLOOR - 216)
+
+
+def gantry(g):
+    """The loading gantry over the platform: steps up from the west and a deck
+    to the east end, where a body drops to the drove road. A body that keeps
+    to it passes the goblins; a body that drops into the yard fights them."""
+    x0, x1, top = GANTRY_DECK
+    check_reach(SIDING, [("platform", g)] + [(f"gantry step {n}", t) for n, (_, _, t) in enumerate(GANTRY_STEPS)]
+                + [("gantry deck", top)])
+    assert top < g - YARD_REACH - 48, "the gantry deck is above the goblins' reach"
+    return [
+        *[ledge(f"gantry_step_{n}", a, t, b - a) for n, (a, b, t) in enumerate(GANTRY_STEPS)],
+        ledge("gantry_deck", x0, top, x1 - x0),
+        supports(GANTRY_STEPS[0][0], top, x1 - GANTRY_STEPS[0][0], g - top),
+        sign("siding_sign_gantry", (x0 + x1) // 2, top - 40, "GANTRY. NO PERSONS.", 220),
+    ]
+
+
 def siding():
     """THE FREIGHT SIDING. The new platform at the foot of the freight track
     below the gate, where the
@@ -797,8 +822,11 @@ def siding():
         *walls(w, g, west=[g], east=[g]),
         solid("platform", 0, g, w, h - g),
         edge("siding_from_clearing", "up the freight track to the gate", 0, g, CLEARING, "clearing_to_siding"),
-        entity("CutsceneTrigger", 300, 32, 64, g - 32, cutscene="foreman_siding"),
-        entity("EncounterTrigger", 440, 32, 64, g - 32, id=YARD_FIGHT, name=f"{YARD_FIGHT}_trigger"),
+        # The foreman's words and the fight start on the platform only: a
+        # body on the gantry overhead goes by unseen (YARD_REACH).
+        entity("CutsceneTrigger", 300, g - YARD_REACH, 64, YARD_REACH, cutscene="foreman_siding"),
+        entity("EncounterTrigger", 440, g - YARD_REACH, 64, YARD_REACH, id=YARD_FIGHT, name=f"{YARD_FIGHT}_trigger"),
+        *gantry(g),
         # The freight crates are solid, and drawn as crates; the loading
         # stages are decks on trestle legs a walker goes under, not boards
         # in the air.
@@ -810,9 +838,9 @@ def siding():
         piece("hill_siding_notice", 450, g - 112, name="the platform notice"),
         sign("siding_sign_platform", 570, g - 106, "FREIGHT ONLY", 120),
         sign("siding_sign_persons", 570, g - 86, "NO PERSONS ON THE PLATFORM", 220),
-        entity("CutsceneTrigger", 1480, 32, 64, g - 32, cutscene="work_order"),
+        entity("CutsceneTrigger", 1480, g - YARD_REACH, 64, YARD_REACH, cutscene="work_order"),
         # The goblins' crate: its consignment label is its name.
-        entity("ChestSpawn", 1560, g - 58, 76, 58, name="1 LAB OF RESEARCH. PAID.", reward="currency:4",
+        entity("ChestSpawn", 1560, g - 58, 76, 58, name="1 CASE, LOCKED. PAID BY THE POUND.", reward="currency:4",
                look="hill_goblins_crate"),
         mark("intro_case_recovery", 1652, g - 12),
         entity("Switch", 1700, g - 32, 24, 32, id=f"{YARD_FIGHT}_again", name="the platform bell",
@@ -1082,25 +1110,52 @@ def guild_room():
 HOLLOW = [(1700, LOW_FLOOR - 64), (1600, LOW_FLOOR - 128), (1700, LOW_FLOOR - 192)]
 
 
+#: The woods' two ways east. Below, the forest floor dips into a brook
+#: gully (GULLY: x0, x1, its bed). Above, the canopy: a root, the fallen
+#: trunk, two branches, a walk through the crowns, the oak's crown and its
+#: top shelf, the crowns east of the oak, and the goblins' lookout over the
+#: trail (x0, x1, top). Each is one jump up or a drop from the one before.
+GULLY = (704, 1104, LOW_FLOOR + 64)
+CANOPY = [
+    ("fallen_trunk", 416, 656, LOW_FLOOR - 104),
+    ("low_branch", 592, 752, LOW_FLOOR - 160),
+    ("high_branch", 832, 992, LOW_FLOOR - 208),
+    ("crown_walk", 1056, 1344, LOW_FLOOR - 240),
+    ("oak_crown", 1424, 1584, LOW_FLOOR - 256),
+    ("east_crowns", 1856, 2016, LOW_FLOOR - 240),
+]
+LOOKOUT = (2096, 2256, LOW_FLOOR - 176)
+
+
 def woods():
-    """HOBFORD WOODS. Roots and a fallen trunk, Bob's survey camp in a
-    clearing, a hollow oak, and at the east end the goblins' trail out of the
-    trees and up the hill, where one goblin keeps a lookout."""
+    """HOBFORD WOODS. Two ways east. Below, the forest floor: a brook gully
+    with a spider in it, the woodland faerie, the hollow oak (whose roots go
+    down to the salt run), the ranger and the lost hen. Above, the canopy,
+    from a root and the fallen trunk through the crowns to the oak's crown
+    and on to the goblins' lookout over the trail. The canopy goes past the
+    gully; the lookout's goblin is in the way of both."""
     rid = WOODS
     w, h, g = COUNTRY_W, LOW_H, LOW_FLOOR
-    check_reach(rid, [("floor", g), ("root", g - 48), ("floor", g), ("trunk", g - 64), ("floor", g)])
-    check_reach(rid, [("floor", g), *[(f"hollow {n}", y) for n, (_, y) in enumerate(HOLLOW)]])
+    gx0, gx1, bed = GULLY
+    lx0, lx1, lookout = LOOKOUT
+    check_reach(rid, [("floor", g), ("root", g - 48)] + [(name, top) for name, _, _, top in CANOPY])
+    check_reach(rid, [("gully", bed), ("floor", g)])
+    check_reach(rid, [("floor", g), *[(f"hollow {n}", y) for n, (_, y) in enumerate(HOLLOW)], ("east crowns", CANOPY[-1][3])])
     e = [
         *walls(w, g, west=[g], east=[g]),
-        solid("floor", 0, g, w, h - g),
+        solid("floor_west", 0, g, gx0, h - g),
+        solid("gully_bed", gx0, bed, gx1 - gx0, h - bed),
+        water(f"{rid}_brook", gx0, bed - 24, gx1 - gx0, 24),
+        solid("floor_east", gx1, g, w - gx1, h - g),
         edge("woods_from_hobford", f"back to {VILLAGE_NAME}", 0, g, VILLAGE, "hobford_to_woods"),
-        solid("root_1", 416, g - 48, 80, 48),
-        piece("hill_woods_root", 416, g - 48, name="root 1"),
-        ledge("fallen_trunk", 640, g - 64, 240),
-        piece("hill_woods_fallen_trunk", 640, g - 64, name="the fallen trunk"),
-        solid("root_2", 992, g - 48, 80, 48),
-        piece("hill_woods_root", 992, g - 48, name="root 2"),
-        npc("faerie", "fantasy_woodland_faerie", "Talk to the woodland faerie", 1376, g - 22,
+        solid("root_1", 304, g - 48, 80, 48),
+        piece("hill_woods_root", 304, g - 48, name="root 1"),
+        *[ledge(name, x0, top, x1 - x0) for name, x0, x1, top in CANOPY],
+        piece("hill_woods_fallen_trunk", CANOPY[0][1], CANOPY[0][3], name="the fallen trunk"),
+        entity("ChestSpawn", 1180, CANOPY[3][3] - 58, 76, 58, name="a magpie's hoard", reward="currency:12"),
+        enemy("woods_gully_spider", "giant_spider", 900, bed, 58, 45),
+        slug(rid, 1, 1010, bed),
+        npc("faerie", "fantasy_woodland_faerie", "Talk to the woodland faerie", 1290, g - 22,
             brain="stand_still", w=24, h=32),
         *[ledge(f"hollow_oak_{n}", x, y, 96) for n, (x, y) in enumerate(HOLLOW)],
         # Between the oak's roots, a gap a body fits down: the salt run.
@@ -1112,8 +1167,10 @@ def woods():
         hen(rid, 1, 1880, g, dialogue="hobford_lost_hen"),
         # A ranger on the goblins' trail, short of their lookout.
         npc("npc_valley_ranger", "valley_ranger", "Talk to the ranger", 1980, g),
-        enemy("woods_trunk_spider", "giant_spider", 760, g - 64, 58, 45),
-        raider(rid, 1, 2160, g),
+        # The goblins' lookout: a deck on legs over the trail, a goblin on it.
+        ledge("goblin_lookout", lx0, lookout, lx1 - lx0),
+        supports(lx0, lookout, lx1 - lx0, g - lookout),
+        raider(rid, 1, (lx0 + lx1) // 2, lookout),
         edge("woods_to_meadow", "up the hill path to the gate", w - WALL, g, MEADOW, "meadow_from_woods"),
         start(rid, 120, g),
     ]
