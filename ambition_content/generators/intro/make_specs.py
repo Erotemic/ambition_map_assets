@@ -432,10 +432,10 @@ ALICE_VISIT_X = 1010
 
 
 def workshop():
-    """THE WORKSHOP. Dennis's barn outside Hobford: the loft, the test
+    """THE WORKSHOP. Garrett's barn outside Hobford: the loft, the test
     plinth, the charging cart, his bench, the barred barn door, and the yard
     outside. In the morning Alice visits about the survey. In the evening
-    Dennis writes at his bench. The raid comes in the night, after Scout
+    Garrett writes at his bench. The raid comes in the night, after Scout
     rests (`intro_raid_ready`, set by the nightfall scene); the room's line
     starts it then. The goblins come up the yard and break the door's bar.
     The yard is open at all times: Scout can go out before the raid."""
@@ -478,7 +478,7 @@ def workshop():
         breakable_prop("workshop_loft_pot", "ceramic_wide_bowl", 272, LOFT[2], 44, 26,
                        respawn="OnRoomReload"),
         *slate("workshop_sign_loft", 270, LOFT[2] - 64, "GAUGES GO BACK ON THE SHELF", 260),
-        npc("npc_creator", "creator_intro", "Talk to Dennis", CREATOR_X, g),
+        npc("npc_creator", "creator_intro", "Talk to Garrett", CREATOR_X, g),
         mark("alice_visit", ALICE_VISIT_X, g - 24),
         # The stations the Creator walks to are the slates over them.
         *slate("intro_practice_station", 700, g - 136, "PRACTICE", 120),
@@ -506,12 +506,12 @@ def workshop():
         # stands between the Creator and the door without barring the way.
         *framed_walk("bench", 1088, BENCH[2], 144),
         entity("GroundItem", 1140, BENCH[2] - 20, 28, 20, id="intro_bench_case",
-               name="Dennis's case", held_item="creator_case"),
+               name="Garrett's case", held_item="creator_case"),
         # The raid: its trigger is in the roof, where no body goes, so only
         # the room's line starts it (`while_live`, when the story calls it).
         entity("EncounterTrigger", 64, 0, 32, 32, id=RAID, name=f"{RAID}_trigger"),
         object_art("fantasy_workshop_barn_jamb", BARN_DOOR_X - 20, g, 64, 128),
-        # The barn door stands open by day. Dennis bars it at nightfall
+        # The barn door stands open by day. Garrett bars it at nightfall
         # (`intro_door_barred`), and the raiders' charge breaks it open
         # (the arrival scene clears the flag), so it never bars Scout in.
         entity("LockWall", BARN_DOOR_X, g - DOOR_H, 24, DOOR_H, id="intro_barn_door", name="the barn door",
@@ -736,9 +736,10 @@ BARRIER_LEVER = "hobford_barrier_lever"
 #: Set by the lever, and never cleared: the barrier stays up once lifted, so
 #: a second pull cannot shut a body out on either side of it.
 BARRIER_LIFTED = "hobford_barrier_lifted"
-#: The bear is in the clearing from the moment they set off until it has
-#: smashed the dial and gone.
-BEAR_FALLING = "world.flag_set intro_departure_begun and not world.flag_set hobford_dial_smashed"
+#: The bear is in the clearing from the moment both are at the gate after
+#: they set off, until it has smashed the dial and gone.
+BEAR_FALLING = ("world.flag_set intro_departure_begun and world.flag_set alice_at_the_gate"
+                " and world.flag_set bob_at_the_gate and not world.flag_set hobford_dial_smashed")
 GATE_ZONE = "hobford_gate_zone"
 GATE_TERMINAL = "hobford_gate_terminal"
 GATE_ROAD_CAMERA_LIFT = -56
@@ -792,12 +793,12 @@ def clearing():
         npc("npc_valley_gatekeeper", "valley_gatekeeper", "Talk to the gatekeeper", 1420, hi),
         # Alice and Bob wait at the gate from when Bob is free until they
         # come out at Halfway Siding. They walk here (`intro_bob_freed`):
-        # Alice from the Plough, by the meadow, to the office; Bob from the
-        # royal tomb, up the freight track, to the dialer side of the
-        # barrier, which his walk cannot pass while it is down.
+        # Alice and Bob walk from the Plough, by the meadow, to the office,
+        # on the meadow side of the barrier: a lowered barrier does not stop
+        # them.
         mark("alice_gate_wait", 1470, hi - 24),
-        mark("bob_gate_wait", BARRIER_X + 80, hi - 24),
-        # The bear falls out of the sky onto the dialer when they set off.
+        mark("bob_gate_wait", 1400, hi - 24),
+        # The bear falls out of the sky onto the dialer when both are there.
         npc("npc_bear_mauler", "hall_npc_bear_mauler", "Talk to the bear", 1722, hi - 520, brain="stand_still",
             w=80, h=73, present_when=BEAR_FALLING),
         entity("LockWall", BARRIER_X, hi - BARRIER_H, 24, BARRIER_H, id="hobford_barrier", name="the barrier",
