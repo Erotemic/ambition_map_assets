@@ -1458,12 +1458,14 @@ TOR = [(512, 736, MOOR_FLOOR - 48), (576, 688, MOOR_FLOOR - 112)]
 #: The stone row before the barrow's door: a knoll (x0, x1, top) with old
 #: stones on it and before it, (x, the ground it stands on). Each stone is
 #: 48 high, so the row goes up in hops; the top stone holds an offering.
-ROW_KNOLL = (1296, 1392, MOOR_FLOOR - 48)
+#: The knoll has standing room east of its stone, so the row is crossed
+#: both ways (a stone's top is 96 over the heather: more than a jump).
+ROW_KNOLL = (1296, 1424, MOOR_FLOOR - 48)
 STONE_ROW = [(1232, MOOR_FLOOR), (1328, MOOR_FLOOR - 48)]
 #: The scavengers' cache east of the mound: freight crates stacked two high,
-#: (x0, top). The upper crate overhangs the lower on the east. The raider
-#: keeps watch on top.
-CACHE = [(2400, MOOR_FLOOR - 48), (2448, MOOR_FLOOR - 96)]
+#: (x0, top), a crate on each side of the top one so the stack is a step
+#: both ways. The raider keeps watch on top.
+CACHE = [(2400, MOOR_FLOOR - 48), (2496, MOOR_FLOOR - 48), (2448, MOOR_FLOOR - 96)]
 CRATE_W, CRATE_H = 96, 48
 
 
