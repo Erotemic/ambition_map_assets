@@ -932,6 +932,9 @@ def millstream():
         npc("npc_valley_miller", "valley_miller", "Talk to Rusk", 1440, g),
         # Goose, retired, fishing off the east bank.
         npc("npc_hobford_goose", "hobford_goose", "Talk to Goose", 1340, g, brain="stand_still", w=37, h=53),
+        # Frogs on the stepping stones. They do not fight.
+        *[entity("EnemySpawn", (STONES[n][0] + STONES[n][1]) // 2 - 10, g - 15, 20, 15, name=f"millstream_frog_{n}",
+                 character_id="wild_frog", disposition="Peaceful", respawn="OnRoomReenter") for n in (1, 3)],
         npc("centaur", "fantasy_millstream_centaur", "Talk to the woodland centaur", 1936, g, w=80, h=84),
         ledge("mill_porch", 1520, g - 48, 160),
         ledge("mill_upper_floor", 1600, g - 112, 220),
@@ -1447,8 +1450,21 @@ MOUND = (1600, 1856, 2112, 2368, MOOR_FLOOR - 96)
 #: The barrow's door stands at the mound's west foot, set into the hill.
 BARROW_DOOR_X = 1552
 #: Goblin scavengers in pairs: (x, character).
-SCAVENGERS = [(700, "npc_goblin_scavenger"), (780, "npc_goblin_scavenger"),
-              (2560, "npc_goblin_scavenger"), (2640, "npc_lab_raider")]
+SCAVENGERS = [(824, "npc_goblin_scavenger"), (2640, "npc_goblin_scavenger")]
+#: The tor west of the peat cut: a rock outcrop in two shelves, (x0, x1,
+#: top), each one jump above the ground below it. A scavenger keeps a
+#: lookout on the top shelf, and his partner waits at the cut.
+TOR = [(512, 736, MOOR_FLOOR - 48), (576, 688, MOOR_FLOOR - 112)]
+#: The stone row before the barrow's door: a knoll (x0, x1, top) with old
+#: stones on it and before it, (x, the ground it stands on). Each stone is
+#: 48 high, so the row goes up in hops; the top stone holds an offering.
+ROW_KNOLL = (1296, 1392, MOOR_FLOOR - 48)
+STONE_ROW = [(1232, MOOR_FLOOR), (1328, MOOR_FLOOR - 48)]
+#: The scavengers' cache east of the mound: freight crates stacked two high,
+#: (x0, top). The upper crate overhangs the lower on the east. The raider
+#: keeps watch on top.
+CACHE = [(2400, MOOR_FLOOR - 48), (2448, MOOR_FLOOR - 96)]
+CRATE_W, CRATE_H = 96, 48
 
 
 def scavenger(rid, n, x, floor, character):
@@ -1467,6 +1483,9 @@ def moor():
     p0, p1, pb = PEAT_CUT
     m0, m1, m2, m3, mt = MOUND
     check_reach(rid, [("peat bottom", pb), ("heather", g)])
+    check_reach(rid, [("heather", g)] + [(f"tor {n}", top) for n, (_, _, top) in enumerate(TOR)])
+    check_reach(rid, [("heather", g)] + [(f"row stone {n}", y - 48) for n, (_, y) in enumerate(STONE_ROW)])
+    check_reach(rid, [("heather", g)] + [(f"crate {n}", top) for n, (_, top) in enumerate(CACHE)])
     e = [
         solid("west_wall", 0, 0, WALL, g - 96),
         solid("east_wall", w - WALL, 0, WALL, g - 96),
@@ -1479,12 +1498,23 @@ def moor():
         *[piece("hill_fell_fold_wall", x0, g, name=f"causeway stone {n}") for n, (x0, _) in enumerate(CAUSEWAY)],
         solid("heather_middle", p1, g, m0 - p1, h - g),
         *stake_board("moor_sign_road", 300, g, "THE MOOR", "TURN BACK, MOSTLY"),
-        dress("hill_fell_rocks", 520, g, 1),
+        dress("hill_fell_rocks", 420, g, 1),
         dress("hill_fell_gorse", 1300, g, 2),
-        *grass("moor", ((217, g), (421, g), (613, g), (814, g), (1216, g), (1399, g), (2460, g), (2590, g), (2685, g)), species=2),
-        # The stone row: three old stones before the mound, each a hop.
-        *[solid(f"stone_row_{n}", x, g - 48, 48, 48) for n, x in enumerate((1260, 1340))],
-        *[piece("hill_standing_stone", x, g - 48, name=f"row stone {n}") for n, x in enumerate((1260, 1340))],
+        *grass("moor", ((217, g), (470, g), (632, TOR[1][2]), (790, g), (1216, g), (1399, g), (2460, g), (2590, g), (2685, g)), species=2),
+        # The tor: the scavengers' lookout over the peat cut.
+        *[solid(f"tor_{n}", x0, top, x1 - x0, h - top) for n, (x0, x1, top) in enumerate(TOR)],
+        dress("hill_fell_rocks", TOR[0][0] + 8, TOR[0][2], 4),
+        scavenger(rid, 9, (TOR[1][0] + TOR[1][1]) // 2, TOR[1][2], "npc_goblin_scavenger"),
+        # The stone row: old stones before the mound, up a knoll in hops.
+        solid("row_knoll", ROW_KNOLL[0], ROW_KNOLL[2], ROW_KNOLL[1] - ROW_KNOLL[0], h - ROW_KNOLL[2]),
+        *[solid(f"stone_row_{n}", x, y - 48, 48, 48) for n, (x, y) in enumerate(STONE_ROW)],
+        *[piece("hill_standing_stone", x, y - 48, name=f"row stone {n}") for n, (x, y) in enumerate(STONE_ROW)],
+        entity("PickupSpawn", STONE_ROW[-1][0] + 12, STONE_ROW[-1][1] - 48 - 28, 24, 24,
+               name="an offering on the stone", kind="currency:20"),
+        # The scavengers' cache: freight they took, stacked, and a raider on it.
+        *[solid(f"cache_crate_{n}", x, top, CRATE_W, CRATE_H) for n, (x, top) in enumerate(CACHE)],
+        *[piece("hill_freight_crates", x, top, name=f"cache crate {n}") for n, (x, top) in enumerate(CACHE)],
+        raider(rid, 1, CACHE[-1][0] + CRATE_W // 2, CACHE[-1][1]),
         # The barrow's door at the foot of its mound: into the grave.
         *mound_front("moor_to_barrow", "Into the King's Barrow", BARROW_DOOR_X + 24, g, BARROW, "barrow_from_moor"),
         *stake_board("moor_sign_barrow", 1120, g, "THE BARROW", "KNOCK. NOBODY WILL."),
@@ -1707,10 +1737,17 @@ def barrow():
     return crypt(rid, e, "THE KING'S BARROW", east=gy)
 
 
+#: The cairns on the cairnfield's mounds: (name, x, the mound top).
+FIELD_CAIRNS = [("votive", 1110, MOOR_FLOOR - 64), ("watch", 2200, MOOR_FLOOR - 80)]
+
+
 def cairnfield():
-    """Two small mounds and the survey shelter beside the burial road."""
+    """Two small mounds and the survey shelter beside the burial road. A
+    cairn on each mound top; a crow and a shambler about."""
     rid, g = CAIRNFIELD, MOOR_FLOOR
     _, (w, h) = ROOMS_AT[rid]
+    check_reach(rid, [(f"{name} top", top) for name, _, top in FIELD_CAIRNS[:1]] + [("votive cairn", FIELD_CAIRNS[0][2] - 48)])
+    check_reach(rid, [("watch top", FIELD_CAIRNS[1][2]), ("watch cairn", FIELD_CAIRNS[1][2] - 48)])
     e = [
         *walls(w, g, west=[g]),
         edge("cairnfield_to_moor", "back along the burial road", 0, g, MOOR, "moor_to_cairnfield"),
@@ -1725,14 +1762,23 @@ def cairnfield():
         solid("east_heather", 2544, g, w - 2544, h - g),
         *mound_front("cairnfield_to_votive", "Into the votive mound", 712, g, VOTIVE, "votive_to_field"),
         *mound_front("cairnfield_to_watch", "Into the watch mound", 1832, g, WATCH_CRYPT, "watch_to_field"),
-        *grass("cairnfield", ((155,g),(338,g),(495,g),(568,g),(991,g-64),(1134,g-64),
-                             (1478,g),(1622,g),(2134,g-80),(2300,g-80),(2564,g)), species=2),
+        *grass("cairnfield", ((155,g),(338,g),(495,g),(568,g),(991,g-64),(1190,g-64),
+                             (1478,g),(1622,g),(2134,g-80),(2310,g-80),(2564,g)), species=2),
         piece("hill_survey_station", 1460, g - 112),
-        piece("hill_fell_cairn", 1110, g - 64 - 48),
+        # A cairn on each mound's top, one hop up: a stone on the votive
+        # cairn, and a crow on the watch cairn.
+        *[solid(f"{name}_cairn", x, top - 48, 64, 48) for name, x, top in FIELD_CAIRNS],
+        *[piece("hill_fell_cairn", x, top - 48, name=f"the {name} cairn") for name, x, top in FIELD_CAIRNS],
+        entity("PickupSpawn", FIELD_CAIRNS[0][1] + 20, FIELD_CAIRNS[0][2] - 48 - 28, 24, 24,
+               name="a stone left on the cairn", kind="currency:15"),
+        enemy("cairnfield_crow", "crow", FIELD_CAIRNS[1][1] + 32, FIELD_CAIRNS[1][2] - 48, 36, 30, brain="combatant"),
+        # Something that came up out of the votive mound in the night, at
+        # the empty survey shelter.
+        enemy("cairnfield_shambler", "barrow_shambler", 1580, g, 30, 54),
         *stake_board("cairnfield_waymark", 340, g, "THE CAIRNFIELD", "LEAVE A STONE"),
         start(rid, 120, g),
     ]
-    return build(rid, e, "THE CAIRNFIELD", COUNTRY_MUSIC, extra=GATESIDE)
+    return build(rid, e, "THE CAIRNFIELD", COUNTRY_MUSIC, dangerous=True, extra=GATESIDE)
 
 
 def votive_crypt():
