@@ -914,7 +914,6 @@ def siding():
         piece("hill_siding_notice", 450, g - 112, name="the platform notice"),
         sign("siding_sign_platform", 570, g - 106, "FREIGHT ONLY", 120),
         sign("siding_sign_persons", 570, g - 86, "NO PERSONS ON THE PLATFORM", 220),
-        entity("CutsceneTrigger", 1480, g - YARD_REACH, 64, YARD_REACH, cutscene="work_order"),
         # The camp before the fight: two raiders and the foreman wait for
         # the freight window where the fight's goblins come in. They leave
         # when the foreman sees Scout (the fight's goblins take their
