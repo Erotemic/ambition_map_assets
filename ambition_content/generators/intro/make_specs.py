@@ -1633,7 +1633,9 @@ def moor():
         *stake_board("moor_sign_road", 300, g, "THE MOOR", "TURN BACK, MOSTLY"),
         dress("hill_fell_rocks", 420, g, 1),
         dress("hill_fell_gorse", 1300, g, 2),
-        *grass("moor", ((217, g), (470, g), (632, TOR[1][2]), (790, g), (1216, g), (1399, g), (2460, g), (2590, g), (2685, g)), species=2),
+        # Clear of the row stones (1232) and the cache crates (2400-2592):
+        # a tuft in a solid is a breakable nobody can reach.
+        *grass("moor", ((217, g), (470, g), (632, TOR[1][2]), (790, g), (1160, g), (1399, g), (1500, g), (2600, g), (2685, g)), species=2),
         # The tor: the scavengers' lookout over the peat cut.
         *[solid(f"tor_{n}", x0, top, x1 - x0, h - top) for n, (x0, x1, top) in enumerate(TOR)],
         dress("hill_fell_rocks", TOR[0][0] + 8, TOR[0][2], 4),
@@ -1664,7 +1666,7 @@ def moor():
         *[scavenger(rid, n, x, g, character) for n, (x, character) in enumerate(SCAVENGERS)],
         start(rid, 120, g),
     ]
-    return build(rid, e, "THE MOOR", "first_goblin_tune_v2_radio", dangerous=True)
+    return build(rid, e, "THE MOOR", "first_goblin_tune_v2_radio", dangerous=True, extra=spatial_backdrop(rid))
 
 
 # -------------------------------------------------------- the barrow
