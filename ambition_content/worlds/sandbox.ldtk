@@ -11,7 +11,7 @@
 	"iid": "ambition-sandbox-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 10617,
+	"nextUid": 10631,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -7421,6 +7421,43 @@
 					"__type": "LocalEnum.FractureStyle",
 					"uid": 8625,
 					"type": "F_Enum(8622)",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
+				},
+				{
+					"identifier": "scenery_depth",
+					"doc": null,
+					"__type": "Float",
+					"uid": 10617,
+					"type": "F_Float",
 					"isArray": false,
 					"canBeNull": true,
 					"arrayMinLength": null,
@@ -85753,6 +85790,84 @@
 									"params": ["Three towers of the same height · 760 back · 230 back · 125 forward"]
 								}] },
 								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [10,15],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 104608,
+							"__worldY": 240,
+							"iid": "Prop-10623",
+							"width": 115,
+							"height": 304,
+							"defUid": 4351,
+							"px": [160,240],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "tower_760_back", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["tower_760_back"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "hill_village_watch_tower", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hill_village_watch_tower"]
+								}] },
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -760.0, "__tile": null, "defUid": 10617, "realEditorValues": [{ "id": "V_Float", "params": [-760.0] }] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [38,15],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 105070,
+							"__worldY": 240,
+							"iid": "Prop-10624",
+							"width": 115,
+							"height": 304,
+							"defUid": 4351,
+							"px": [622,240],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "tower_230_back", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["tower_230_back"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "hill_village_watch_tower", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hill_village_watch_tower"]
+								}] },
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -230.0, "__tile": null, "defUid": 10617, "realEditorValues": [{ "id": "V_Float", "params": [-230.0] }] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [67,15],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 105533,
+							"__worldY": 240,
+							"iid": "Prop-10625",
+							"width": 115,
+							"height": 304,
+							"defUid": 4351,
+							"px": [1085,240],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "tower_125_forward", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["tower_125_forward"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "hill_village_watch_tower", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hill_village_watch_tower"]
+								}] },
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": 125.0, "__tile": null, "defUid": 10617, "realEditorValues": [{ "id": "V_Float", "params": [125.0] }] }
 							]
 						},
 						{

@@ -57,6 +57,7 @@ from district_kit import (  # noqa: E402
     HALL_OF_BOSSES_LDTK, WALL, WORLDS, add_entities, breakable_prop, door, entity, ledge, make_rooms, paint, room, run, sign, solid, start, supports, water,
 )
 from district_scenery import piece  # noqa: E402
+from scene_transfer import composer_size_fn, recipe_scenery  # noqa: E402
 from ambition_ldtk_tools.area.structure import intgrid_ron, post  # noqa: E402
 
 from country_houses import (  # noqa: E402
@@ -1046,6 +1047,23 @@ def village():
     rid = VILLAGE
     w, h, g = COUNTRY_W, HILL_H, VALLEY_FLOOR
     u, dy = UPPER_STREET, VILLAGE_DY
+    # Authored scenery from the Scene Composer's hobford study, on its own
+    # depth planes. `scene_transfer` carries each decorative card's authored
+    # position, dimensions and depth (Z) into a `Prop` with `scenery_depth`;
+    # the 2.5D card renderer places them on that plane and never grounds them
+    # on the room's collision. Only cards that compose the room's interior are
+    # carried; a backdrop plane wider than the room is scene material, not an
+    # object-like prop, and the room's hygiene rejects out-of-bounds entities.
+    # Re-author by editing the recipe, then re-run. Composer-faithful sizes
+    # need an interpreter with the sprite renderer's deps (numpy); a card that
+    # cannot resolve its size or fit the room is skipped and reported.
+    repo_root = TOOL_ROOT.parents[1]
+    scenery, scenery_skipped = recipe_scenery(
+        repo_root / "tools/ambition_editor/scenes/hobford_center_layered.json",
+        valley_floor=VALLEY_FLOOR, size_fn=composer_size_fn(repo_root),
+        bounds=(COUNTRY_W, HILL_H))
+    if scenery_skipped:
+        print(f"[village] {len(scenery_skipped)} scenery cards skipped: {scenery_skipped[:3]}")
     check_reach(rid, [("street", g), ("porch", g - 48), ("roof", g - 112), ("loft", g - 176),
                       ("stair", g - 240), ("upper street", u)])
     check_reach(rid, [("upper street", u), *[(n, u - rise) for n, _, _, rise in GUILD_BOARDS]])
@@ -1053,6 +1071,7 @@ def village():
     e = [
         *walls(w, g, west=[g], east=[g]),
         solid("street", 0, g, w, h - g),
+        *scenery,
         # The terrace wall and the bank behind the upper street, first, so
         # every house draws in front of them.
         piece("hill_village_terrace_bank", 1100, u - 200),
