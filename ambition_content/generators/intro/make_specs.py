@@ -210,6 +210,8 @@ ROYAL_W, ROYAL_H, ROYAL_FLOOR = 1536, 576, 432
 GAOL_W, GAOL_H, GAOL_FLOOR = 1024, 480, 416
 #: The bars of Bob's cell (west face) and the door in the tally vault.
 GAOL_BARS_X, TALLY_GAOL_DOOR_X = 736, 1816
+#: Bob waits by his cot, and comes to the bars when Scout is past this x.
+GAOL_BOB_COT_X, GAOL_BARS_NEAR_X = 900, 360
 CHOIR_W, CHOIR_H = 1856, VOTIVE_H
 CISTERN_W, CISTERN_H = 1552, 624
 CISTERN_SHAFT = (288, 400)
@@ -2282,8 +2284,9 @@ def gaol():
 
     The cell is the room's end. Its bars are the one way out, and they open
     when Bob's talk sets `bob_cage_unlocked` (Scout has the key from the
-    king's grave goods). Bob stands near the bars, so Scout can talk to him
-    through them: a talk reaches 32 past each body's box.
+    king's grave goods). Bob waits by his cot. When Scout comes near the
+    cell (`bob_comes_to_the_bars`), he walks to the bars, so Scout can talk
+    to him through them: a talk reaches 32 past each body's box.
     """
     rid, g = GAOL, GAOL_FLOOR
     bars, bars_h = GAOL_BARS_X, 144
@@ -2305,7 +2308,10 @@ def gaol():
         sign("gaol_cell_notice", bars - 96, g - bars_h - 40, "ONE SURVEYOR. HELD FOR TRESPASS.", 300),
         object_art("ranger_station_cot", 816, g, 150, 38, name="gaol_cell_cot"),
         object_art("hamlet_well_bucket", 976, g, 17, 32, name="gaol_cell_bucket"),
-        npc("npc_bob", "bob_crypt", "Talk to Bob", bars + 48, g, brain="stand_still", present_when=BOB_AFTER_THE_RAID),
+        npc("npc_bob", "bob_crypt", "Talk to Bob", GAOL_BOB_COT_X, g, brain="stand_still", present_when=BOB_AFTER_THE_RAID),
+        # Where Bob stands to talk through the bars: just inside them.
+        mark("bob_cell_bars", bars + 16 + 20, g - 35),
+        entity("CutsceneTrigger", GAOL_BARS_NEAR_X, g - 176, bars - GAOL_BARS_NEAR_X, 176, cutscene="bob_comes_to_the_bars"),
         torch("gaol_table_lamp", 250, 250), torch("gaol_cell_lamp", 700, 260, 220),
         start(rid, 140, g),
     ]

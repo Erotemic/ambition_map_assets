@@ -11,7 +11,7 @@
 	"iid": "ambition-intro-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 115757,
+	"nextUid": 115785,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "GridVania",
@@ -250457,18 +250457,18 @@
 						},
 						{
 							"__identifier": "NpcSpawn",
-							"__grid": [48,23],
+							"__grid": [55,23],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FF9EEA",
-							"__worldX": 18288,
+							"__worldX": 18404,
 							"__worldY": 880,
-							"iid": "NpcSpawn-115485",
+							"iid": "NpcSpawn-115773",
 							"width": 32,
 							"height": 48,
 							"defUid": 2006,
-							"px": [768,368],
+							"px": [884,368],
 							"fieldInstances": [
 								{ "__identifier": "character_id", "__type": "String", "__value": "npc_bob", "__tile": null, "defUid": 3012, "realEditorValues": [{
 									"id": "V_String",
@@ -250491,6 +250491,50 @@
 									"params": ["world.flag_set intro_raid_ready and not world.flag_set intro_departed"]
 								}] }
 							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [48,23],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 18292,
+							"__worldY": 893,
+							"iid": "DebugLabel-115774",
+							"width": 1,
+							"height": 1,
+							"defUid": 2007,
+							"px": [772,381],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "bob_cell_bars", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["bob_cell_bars"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [""]
+								}] }
+							]
+						},
+						{
+							"__identifier": "CutsceneTrigger",
+							"__grid": [22,15],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#B07AFF",
+							"__worldX": 17880,
+							"__worldY": 752,
+							"iid": "CutsceneTrigger-115775",
+							"width": 376,
+							"height": 176,
+							"defUid": 105006,
+							"px": [360,240],
+							"fieldInstances": [{ "__identifier": "cutscene", "__type": "String", "__value": "bob_comes_to_the_bars", "__tile": null, "defUid": 105005, "realEditorValues": [{
+								"id": "V_String",
+								"params": ["bob_comes_to_the_bars"]
+							}] }]
 						},
 						{
 							"__identifier": "LightSource",
