@@ -610,7 +610,7 @@ def ridge_steps():
 #: and x1 from the oak's x, height over the landing), each a hop up.
 LANE_OAK_X = 2148
 LANE_CRATES = (2200, COUNTRY_FLOOR + 304 - 64)
-LANE_OAK_BOUGHS = [("lane_oak_low_bough", 84, 196, 128), ("lane_oak_high_bough", -12, 116, 192)]
+LANE_OAK_BOUGHS = [("lane_oak_low_bough", 84, 196, 128), ("lane_oak_high_bough", -12, 160, 192)]
 
 
 def lane():
@@ -662,7 +662,8 @@ def lane():
         entity("CameraZone", 0, 0, l0, h, id="intro_lane_lookout", name="the lookout", mode="Default",
                target_offset_y=LOOKOUT_LIFT),
     ]
-    return build(rid, e, f"{VILLAGE_NAME.upper()} LANE", COUNTRY_MUSIC, dangerous=True, air_jump=True)
+    return build(rid, e, f"{VILLAGE_NAME.upper()} LANE", COUNTRY_MUSIC, dangerous=True, air_jump=True,
+                 extra=spatial_backdrop(rid))
 
 
 # ----------------------------------------------------------- the meadow
@@ -675,7 +676,7 @@ HUT = (1392, 1568, VALLEY_FLOOR - 304 - 64)
 
 
 #: The boughs of the terrace's oak, from the hut roof up (name, x0, x1, top).
-OAK_BOUGHS = [("oak_low_bough", 1264, 1376, 848), ("oak_high_bough", 1168, 1296, 784)]
+OAK_BOUGHS = [("oak_low_bough", 1264, 1376, 848), ("oak_high_bough", 1168, 1340, 784)]
 #: The field terraces between the shepherd's terrace and the hilltop
 #: (x0, x1, top), each one jump above the one before.
 LYNCHETS = [(1760, 1904, 912), (1904, 2048, 848), (2048, 2208, 792), (2208, 2368, 728)]
@@ -734,7 +735,7 @@ def meadow():
                mode="Default", target_offset_y=LOOKOUT_LIFT),
         start(rid, 120, lo),
     ]
-    return build(rid, e, "THE HIGH MEADOW", COUNTRY_MUSIC, dangerous=True)
+    return build(rid, e, "THE HIGH MEADOW", COUNTRY_MUSIC, dangerous=True, extra=spatial_backdrop(rid))
 
 
 # ------------------------------------------------------ the gate clearing
