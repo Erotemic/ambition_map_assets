@@ -843,8 +843,11 @@ def clearing():
         # a talk with one is not taken by the other.
         mark("alice_gate_wait", 1150, hi - 24),
         mark("bob_gate_wait", 990, hi - 24),
-        # The bear falls out of the sky onto the dialer when both are there.
-        npc("npc_bear_mauler", "hall_npc_bear_mauler", "Talk to the bear", 1722, hi - 520, brain="stand_still",
+        # The bear falls out of the sky into the precinct when both are
+        # there, just past the barrier and near enough to Scout (at their
+        # talk) to see it and come for it: from the dial, 530 away, it did
+        # not. It smashes the dial as it runs off east down the track.
+        npc("npc_bear_mauler", "hall_npc_bear_mauler", "Talk to the bear", 1420, hi - 520, brain="stand_still",
             w=80, h=73, present_when=BEAR_FALLING),
         *gate_precinct(hi),
         entity("LockWall", BARRIER_X, hi - BARRIER_H, 24, BARRIER_H, id="hobford_barrier", name="the barrier",
