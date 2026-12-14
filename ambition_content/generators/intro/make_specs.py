@@ -2021,7 +2021,9 @@ def tally_vault():
         edge("tally_to_royal", "enter the royal tomb", TALLY_W - WALL, g, ROYAL_TOMB, "royal_to_tally"),
         torch("tally_light_west", 500, 315), torch("tally_light_east", 1580, 320), start(rid, 155, g),
     ]
-    return crypt(rid, e, "THE TALLY VAULT", west=g, east=g, roof_slot=TALLY_BARROW_SHAFT)
+    # Dressed by its Scene Composer composition: its sky and a lighter dark.
+    return crypt(rid, e, "THE TALLY VAULT", west=g, east=g, roof_slot=TALLY_BARROW_SHAFT,
+                 lighting='\n    darkness: 28,\n    ambient: "#291e19",' + spatial_backdrop(rid))
 
 
 def wheelworks_mechanism(floor):
@@ -2249,7 +2251,9 @@ def royal_tomb():
                kind=f"item:{CRYPT_KEY}", respawn="Never", sprite="castle_kitchen_keys"),
         start(rid, 150, g),
     ]
-    return crypt(rid, e, "THE ROYAL TOMB", west=g, east=g, lighting=TOMB_LIGHT)
+    # Dressed by its Scene Composer composition: its sky and a lighter dark.
+    return crypt(rid, e, "THE ROYAL TOMB", west=g, east=g,
+                 lighting='\n    darkness: 35,\n    ambient: "#26212c",' + spatial_backdrop(rid))
 
 
 #: The king keeps his prisoner's key with his grave goods.
