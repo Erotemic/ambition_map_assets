@@ -843,8 +843,11 @@ def clearing():
         # a talk with one is not taken by the other.
         mark("alice_gate_wait", 1150, hi - 24),
         mark("bob_gate_wait", 990, hi - 24),
-        # The bear falls out of the sky onto the dialer when both are there.
-        npc("npc_bear_mauler", "hall_npc_bear_mauler", "Talk to the bear", 1722, hi - 520, brain="stand_still",
+        # The bear falls out of the sky into the precinct when both are
+        # there, just past the barrier and near enough to Scout (at their
+        # talk) to see it and come for it: from the dial, 530 away, it did
+        # not. It smashes the dial as it runs off east down the track.
+        npc("npc_bear_mauler", "hall_npc_bear_mauler", "Talk to the bear", 1420, hi - 520, brain="stand_still",
             w=80, h=73, present_when=BEAR_FALLING),
         *gate_precinct(hi),
         entity("LockWall", BARRIER_X, hi - BARRIER_H, 24, BARRIER_H, id="hobford_barrier", name="the barrier",
@@ -2018,7 +2021,9 @@ def tally_vault():
         edge("tally_to_royal", "enter the royal tomb", TALLY_W - WALL, g, ROYAL_TOMB, "royal_to_tally"),
         torch("tally_light_west", 500, 315), torch("tally_light_east", 1580, 320), start(rid, 155, g),
     ]
-    return crypt(rid, e, "THE TALLY VAULT", west=g, east=g, roof_slot=TALLY_BARROW_SHAFT)
+    # Dressed by its Scene Composer composition: its sky and a lighter dark.
+    return crypt(rid, e, "THE TALLY VAULT", west=g, east=g, roof_slot=TALLY_BARROW_SHAFT,
+                 lighting='\n    darkness: 28,\n    ambient: "#291e19",' + spatial_backdrop(rid))
 
 
 def wheelworks_mechanism(floor):
@@ -2246,7 +2251,9 @@ def royal_tomb():
                kind=f"item:{CRYPT_KEY}", respawn="Never", sprite="castle_kitchen_keys"),
         start(rid, 150, g),
     ]
-    return crypt(rid, e, "THE ROYAL TOMB", west=g, east=g, lighting=TOMB_LIGHT)
+    # Dressed by its Scene Composer composition: its sky and a lighter dark.
+    return crypt(rid, e, "THE ROYAL TOMB", west=g, east=g,
+                 lighting='\n    darkness: 35,\n    ambient: "#26212c",' + spatial_backdrop(rid))
 
 
 #: The king keeps his prisoner's key with his grave goods.
