@@ -160,6 +160,15 @@ def paint_climbable(paint):
         f'        (kind: "Ladder", px: [{x}, {y}], size: [{w}, {hh}]),\n' for x, y, w, hh in paint) + "    ]),"
 
 
+#: Each ward's door to the capital's street rooms: (ward, route group, its
+#: zone, the capital room, that room's zone, the way the door names).
+LINKS = [
+    (EAST_WARD, "ward-1", "east_ward_salvage", "frontier_capital_salvage", "capital_salvage_east_ward", "down to the salvage yard"),
+    (RAIL_WORKERS, "rail-workers-terrace", "rail_workers_waterworks", "frontier_capital_waterworks",
+     "capital_waterworks_rail_workers", "down to the waterworks"),
+]
+
+
 def rooms(generator, market_door):
     """The ward rooms and their lobbies. `market_door`: (room, zone) of the
     capital door the Lower Wards open on."""
@@ -173,6 +182,12 @@ def rooms(generator, market_door):
                                  market_door[0], market_door[1]))
             entities.append(sign("lower_wards_market_sign", x + 24, round(top - g["ground_elevation"]) - 150,
                                  "TERRACE MARKET  ↑", 260))
+        for ward_rid, group, zone, to_room, to_zone, name in LINKS:
+            if ward_rid == rid:
+                g = GROUPS[group]
+                x = round(g["ground_path"][0] - left) + 200
+                floor = round(top - g["ground_elevation"])
+                entities.append(door(zone, name, x, floor, to_room, to_zone))
         yield rid, room(rid, entities, at=spec["at"], size=(w, h), biome="frontier", music="leaden_saddle",
                         bg="#634852", title=spec["title"], generator=generator, zoom=2.1,
                         extra='backdrop: "frontier_capital",' + paint_climbable(paint) if paint else 'backdrop: "frontier_capital",')

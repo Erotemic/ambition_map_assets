@@ -125,6 +125,7 @@ def salvage():
         edge(f"{SALVAGE}_upper_east", "east along the promenade", SALVAGE_W - WALL, WALK,
              WATERWORKS, f"{WATERWORKS}_upper_west"),
         threshold("capital_salvage_shop", "into the workshop loading bay", 360, WORKSHOP, "capital_shop_salvage"),
+        door("capital_salvage_east_ward", "up to the East Ward", 2120, FLOOR, "frontier_capital_east_ward", "east_ward_salvage"),
         resident("npc_capital_salvager", "capital_salvager", 1060, FLOOR, w=36, h=68),
         resident("npc_coal_bear", "frontier_coal_bear", 1848, FLOOR, w=54, h=95),
         sign("capital_salvage_bay", 360, FLOOR - 136, "WORKSHOP LOADING BAY", 248),
@@ -176,6 +177,8 @@ def waterworks():
         *promenade(WATERWORKS, WATERWORKS_W, SALVAGE, CIVIC),
         *steps("waterworks_steps", [(296, 576, 144), (432, 512, 144)]),
         sign("waterworks_sign", 382, FLOOR - 108, "PUMP HOUSE  ·  CISTERN WALK", 310),
+        door("capital_waterworks_rail_workers", "up to the Rail Workers' Terrace", 1360, FLOOR,
+             "frontier_capital_rail_workers", "rail_workers_waterworks"),
     ]
 
 
