@@ -87,6 +87,7 @@ TALLY_VAULT = "intro_barrow_tally_vault"
 WHEELWORKS = "intro_barrow_wheelworks"
 RELIQUARY = "intro_barrow_reliquary"
 ROYAL_TOMB = "intro_barrow_royal_tomb"
+GAOL = "intro_barrow_gaol"
 CHOIR = "intro_barrow_bone_choir"
 CISTERN = "intro_barrow_cistern"
 HALL = "hall_of_bosses"
@@ -198,6 +199,10 @@ TALLY_W, TALLY_H, TALLY_FLOOR = 1968, 592, 448
 WHEEL_W, WHEEL_H, WHEEL_FLOOR = 1856, 640, 512
 RELIQUARY_W, RELIQUARY_H, RELIQUARY_FLOOR = 1728, 608, 464
 ROYAL_W, ROYAL_H, ROYAL_FLOOR = 1536, 576, 432
+#: The king's gaol: an interior off the tally vault, its door past the crown seal.
+GAOL_W, GAOL_H, GAOL_FLOOR = 1024, 480, 416
+#: The bars of Bob's cell (west face) and the door in the tally vault.
+GAOL_BARS_X, TALLY_GAOL_DOOR_X = 736, 1816
 CHOIR_W, CHOIR_H = 1856, VOTIVE_H
 CISTERN_W, CISTERN_H = 1552, 624
 CISTERN_SHAFT = (288, 400)
@@ -240,6 +245,8 @@ ROOMS_AT = {
     WHEELWORKS: ((WHEEL_X, WHEEL_Y), (WHEEL_W, WHEEL_H)),
     RELIQUARY: ((WHEEL_X + WHEEL_W, WHEEL_Y + WHEEL_FLOOR - RELIQUARY_FLOOR), (RELIQUARY_W, RELIQUARY_H)),
     ROYAL_TOMB: ((TALLY_X + TALLY_W, TALLY_Y + TALLY_FLOOR - ROYAL_FLOOR), (ROYAL_W, ROYAL_H)),
+    # An interior: east of the country houses' rows, apart from the map.
+    GAOL: ((17520, 512), (GAOL_W, GAOL_H)),
     CHOIR: ((BARROW_X + BARROW_W + VOTIVE_W, BARROW_Y + BARROW_FLOOR - VOTIVE_FLOOR),
             (CHOIR_W, CHOIR_H)),
     CISTERN: ((TALLY_X + TALLY_W + ROYAL_W, TALLY_Y + TALLY_FLOOR - ROYAL_FLOOR), (CISTERN_W, CISTERN_H)),
@@ -727,7 +734,7 @@ def meadow():
 
 #: The boom across the road beside the guard post: too high to jump, and
 #: lifted by the lever beside it on the road's side.
-BARRIER_X = 1560
+BARRIER_X = 1240
 BARRIER_H = 176
 #: The freight track from the gate down to the siding: two pitches, and a
 #: landing between them where the signal post stands.
@@ -762,6 +769,35 @@ def slope_y(x0, y0, x1, y1, x):
     return y0 + (y1 - y0) * (x - x0) / (x1 - x0)
 
 
+#: The Gate Authority's precinct on the hilltop: from the barrier to the top
+#: of the freight track, flat and open (the bear's fight is in it).
+PRECINCT = (BARRIER_X + 24, FREIGHT_TOP)
+#: The wire fence's board (in the art, at its west end): where its words go.
+FENCE_W, FENCE_H = 980, 149
+
+
+def gate_precinct(floor):
+    """The precinct's fence, its floodlight and the ring's power cabinet.
+
+    The wire fence stands behind the play, drawn smaller than its art (it is
+    farther back), so that it ends at the top of the freight track.
+    """
+    x0, x1 = PRECINCT
+    fence_x = x0 + 6
+    assert fence_x + FENCE_W <= x1, "the precinct fence stops at the freight track"
+    return [
+        entity("Prop", fence_x, floor - FENCE_H, FENCE_W, FENCE_H, name="the precinct fence", kind="moor_wire"),
+        # The board is at the fence's west end (screenshot of 2026-12-14).
+        sign("precinct_notice", fence_x + 85, floor - FENCE_H + 30, "GATE AUTHORITY", 180),
+        sign("precinct_notice_rule", fence_x + 85, floor - FENCE_H + 14, "TRAVELLERS ONLY", 180),
+        # One floodlight between the board and the ring's power cabinet.
+        entity("Prop", 1500, floor - 254, 35, 254, name="the precinct floodlight", kind="authority_lamp_post"),
+        entity("Prop", 1600, floor - 90, 62, 90, name="the ring's power cabinet", kind="gate_power_cabinet"),
+        entity("LightSource", 1501, floor - 262, 32, 32, name="precinct_light", radius=320,
+               color="#fff1c8", intensity=0.7),
+    ]
+
+
 def clearing():
     """THE GATE CLEARING. The hilltop: the old ring in its ruin of standing
     stones, with new steel on it, the guard post and the boom across the
@@ -784,25 +820,26 @@ def clearing():
         ledge("trilithon_beam", TRILITHON[0], TRILITHON[2], TRILITHON[1] - TRILITHON[0]),
         entity("PickupSpawn", (TRILITHON[0] + TRILITHON[1]) // 2 - 12, TRILITHON[2] - 28, 24, 24,
                name="a coin left on the beam", kind="currency:10"),
-        piece("hill_gate_office", 1370, 460),
-        front("clearing_gate_office", 1514, hi, height=84),
+        piece("hill_gate_office", 1050, 460),
+        front("clearing_gate_office", 1194, hi, height=84),
         # On the office's front, between the eaves and the window: a line
         # does not wrap, so two short ones over the office's middle.
-        sign("clearing_sign_post", 1470, hi - 178, "GATE OFFICE", 100),
-        sign("clearing_sign_hours", 1470, hi - 160, "BY APPOINTMENT", 120),
+        sign("clearing_sign_post", 1150, hi - 178, "GATE OFFICE", 100),
+        sign("clearing_sign_hours", 1150, hi - 160, "BY APPOINTMENT", 120),
         # The gatekeeper, at the office door on the road's side of the barrier.
-        npc("npc_valley_gatekeeper", "valley_gatekeeper", "Talk to the gatekeeper", 1420, hi),
+        npc("npc_valley_gatekeeper", "valley_gatekeeper", "Talk to the gatekeeper", 1100, hi),
         # Alice and Bob wait at the gate from when Bob is free until they
         # come out at Halfway Siding. They walk here (`intro_bob_freed`):
         # Alice and Bob walk from the Plough, by the meadow, to the office,
         # on the meadow side of the barrier: a lowered barrier does not stop
         # them. Bob waits west of the office, not at the gatekeeper's door:
         # a talk with one is not taken by the other.
-        mark("alice_gate_wait", 1470, hi - 24),
-        mark("bob_gate_wait", 1310, hi - 24),
+        mark("alice_gate_wait", 1150, hi - 24),
+        mark("bob_gate_wait", 990, hi - 24),
         # The bear falls out of the sky onto the dialer when both are there.
         npc("npc_bear_mauler", "hall_npc_bear_mauler", "Talk to the bear", 1722, hi - 520, brain="stand_still",
             w=80, h=73, present_when=BEAR_FALLING),
+        *gate_precinct(hi),
         entity("LockWall", BARRIER_X, hi - BARRIER_H, 24, BARRIER_H, id="hobford_barrier", name="the barrier",
                gated_by=f"world.flag_set {BARRIER_LIFTED}", look="hill_gate_barrier"),
         entity("Switch", BARRIER_X - 56, hi - 32, 24, 32, id=BARRIER_LEVER, name="the barrier lever",
@@ -1982,6 +2019,8 @@ def tally_vault():
         sign("tally_key_record", 1026, 230, "BRONZE WARD. SPARE WITH THE VOTIVE KEEPERS.", 420),
         sign("tally_note", 1430, 278, "SOCKETS FACE THE WALL. ONE BIT THE WARDEN.", 420),
         sign("tally_crown_record", 1530, 200, "CROWN KEY. BELOW THE WHEELWORKS.", 350),
+        door("tally_to_gaol", "into the king's gaol", TALLY_GAOL_DOOR_X, g, GAOL, "gaol_to_tally"),
+        sign("tally_gaol_lintel", TALLY_GAOL_DOOR_X + 24, g - 150, "GAOL", 120),
         edge("tally_to_royal", "enter the royal tomb", TALLY_W - WALL, g, ROYAL_TOMB, "royal_to_tally"),
         torch("tally_light_west", 500, 315), torch("tally_light_east", 1580, 320), start(rid, 155, g),
     ]
@@ -2211,7 +2250,6 @@ def royal_tomb():
         entity("ChestSpawn", 1350, g - 58, 76, 58, name="the king's grave goods", reward="currency:30"),
         entity("PickupSpawn", 1450, g - 54, 74, 54, name="the king's key ring",
                kind=f"item:{CRYPT_KEY}", respawn="Never", sprite="castle_kitchen_keys"),
-        *bob_cage(g),
         start(rid, 150, g),
     ]
     return crypt(rid, e, "THE ROYAL TOMB", west=g, east=g, lighting=TOMB_LIGHT)
@@ -2220,33 +2258,45 @@ def royal_tomb():
 #: The king keeps his prisoner's key with his grave goods.
 CRYPT_KEY = "barrowcryptkey"
 #: Bob is in the world from the raid until he goes home through the gate:
-#: caged in the royal tomb until Scout frees him, then walking to the gate
-#: clearing (`actor.travel_to`), where he waits. His row says where he is.
+#: in the king's gaol until Scout frees him, then a traveler
+#: (`actor.travel_to`). His row says where he is.
 BOB_AFTER_THE_RAID = "world.flag_set intro_raid_ready and not world.flag_set intro_departed"
 
 
-def bob_cage(g):
-    """Put Bob's cage on the vestibule floor, out of the king's wake radius.
+def gaol():
+    """The king's gaol, before his tomb: the gaoler's table and a barred
+    cell at the east end, with Bob in it.
 
-    The cage door faces west, the way Bob walks out when his dialogue sets
-    `bob_cage_unlocked`. Scout goes over the cage roof by a step on each
-    side: east to the king, and west again to the tally vault.
+    The cell is the room's end. Its bars are the one way out, and they open
+    when Bob's talk sets `bob_cage_unlocked` (Scout has the key from the
+    king's grave goods). Bob stands near the bars, so Scout can talk to him
+    through them: a talk reaches 32 past each body's box.
     """
-    # A cage lower than about 96 pixels is no standing room for Bob. It is
-    # narrow so Scout can talk to him through the bars from either side: a
-    # talk reaches 32 past each body's box, and from outside the walls Bob
-    # in the middle is under 56 away.
-    x, w, inside = 216, 64, 96
-    check_reach(ROYAL_TOMB, [("floor", g), ("step", g - 56), ("cage roof", g - inside - 16)])
-    return [
-        solid("bob_cage_roof", x, g - inside - 16, w, 16),
-        solid("bob_cage_back", x + w - 16, g - inside, 16, inside),
-        entity("LockWall", x, g - inside, 16, inside, id="bob_cage_door", name="the cage door",
+    rid, g = GAOL, GAOL_FLOOR
+    bars, bars_h = GAOL_BARS_X, 144
+    e = [
+        solid("gaol_floor", 0, g, GAOL_W, GAOL_H - g),
+        door("gaol_to_tally", "back to the tally vault", 64, g, TALLY_VAULT, "tally_to_gaol"),
+        object_art("fantasy_trestle", 200, g, 106, 58),
+        object_art("port_tavern_stool", 318, g, 31, 38),
+        breakable_prop("gaol_supper_crock", "ceramic_lidded_crock", 236, g - 58, 36, 36, respawn="OnRoomReload"),
+        sign("gaol_key_notice", 252, g - 176, "THE KEY STAYS WITH HIS MAJESTY.", 320),
+        *[object_art("fantasy_grave_niche", x, g, 128, 112, name=f"gaol_old_cell_{n}")
+          for n, x in enumerate((424, 576))],
+        enemy("gaol_old_prisoner", "barrow_skeleton", 520, g, 33, 57),
+        enemy("gaol_rat", "plague_rat", 660, g, 43, 30),
+        # The cell: a stone lintel from the vault down to the bars.
+        solid("gaol_cell_lintel", bars, ROOF, 16, g - bars_h - ROOF),
+        entity("LockWall", bars, g - bars_h, 16, bars_h, id="bob_cage_door", name="the cell door",
                gated_by="world.flag_set bob_cage_unlocked", look="temple_gate_iron"),
-        ledge("bob_cage_step", x - 64, g - 56, 64),
-        ledge("bob_cage_step_east", x + w, g - 56, 64),
-        npc("npc_bob", "bob_crypt", "Talk to Bob", x + w // 2, g, brain="stand_still", present_when=BOB_AFTER_THE_RAID),
+        sign("gaol_cell_notice", bars - 96, g - bars_h - 40, "ONE SURVEYOR. HELD FOR TRESPASS.", 300),
+        object_art("ranger_station_cot", 816, g, 150, 38, name="gaol_cell_cot"),
+        object_art("hamlet_well_bucket", 976, g, 17, 32, name="gaol_cell_bucket"),
+        npc("npc_bob", "bob_crypt", "Talk to Bob", bars + 48, g, brain="stand_still", present_when=BOB_AFTER_THE_RAID),
+        torch("gaol_table_lamp", 250, 250), torch("gaol_cell_lamp", 700, 260, 220),
+        start(rid, 140, g),
     ]
+    return crypt(rid, e, "THE KING'S GAOL", lighting=TOMB_LIGHT)
 
 
 def hall_royal_tomb():
@@ -2940,7 +2990,7 @@ def culvert():
 #: Move the other eastbound rooms from east to west.
 ROOMS = {
     BARROW: barrow, MOOR: moor, CAIRNFIELD: cairnfield, VOTIVE: votive_crypt,
-    CHOIR: bone_choir, CISTERN: bell_cistern, ROYAL_TOMB: royal_tomb, HALL_TOMB: hall_royal_tomb, TALLY_VAULT: tally_vault, WHEELWORKS: wheelworks,
+    CHOIR: bone_choir, CISTERN: bell_cistern, ROYAL_TOMB: royal_tomb, GAOL: gaol, HALL_TOMB: hall_royal_tomb, TALLY_VAULT: tally_vault, WHEELWORKS: wheelworks,
     WATCH_CRYPT: watch_crypt, RELIQUARY: reliquary,
     MOUNTAIN_ASCENT: mountain_ascent,
     MOUNTAIN_PASS: mountain_pass, MOUNTAIN_SHELTER: mountain_shelter, MOUNTAIN_DESCENT: mountain_descent,
