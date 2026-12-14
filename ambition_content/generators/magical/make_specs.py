@@ -79,7 +79,7 @@ SPEC_OUT.mkdir(exist_ok=True)
 sys.path.insert(0, str(TOOL_SPECS))
 sys.path.insert(0, str(TOOL_SPECS / "gate_network"))
 
-from district_kit import WALL, WORLDS, breakable_wall, edge, ensure_world, entity, ledge, make_rooms, paint, resident, room, run, sign, solid, start  # noqa: E402
+from district_kit import WALL, WORLDS, breakable_wall, edge, ensure_world, entity, ledge, make_rooms, paint, prop, resident, room, run, sign, solid, start  # noqa: E402
 import gates  # noqa: E402
 from district_scenery import piece  # noqa: E402
 
@@ -456,6 +456,23 @@ def keep():
                      bg="#140A20", title="THE VOID CASTLE", generator=GENERATOR)
 
 
+def pit_lava(x0, x1, surface, bottom, tile=32, overlap=2):
+    """The lava in a pit from x0 to x1: Mary-O's animated lava (its top row,
+    the wave and the glow over it, then its body under), a column of tiles
+    each `tile` wide with its surface at `surface`, down to `bottom`. Only the
+    look: the bridge covers the pit, so no body reaches it."""
+    columns = max(1, round((x1 - x0) / tile))
+    wide = (x1 - x0) / columns
+    tiles = []
+    for n in range(columns):
+        under = 0 if n == 0 else overlap  # each tile reaches under the one before it
+        x = x0 + n * wide - under
+        tiles.append(prop(f"pit_lava_top_{n}", "super_mary_o_lava_top", x, surface - wide / 2, wide + under, wide, draw="Structure"))
+        top = surface + wide / 2 - overlap
+        tiles.append(prop(f"pit_lava_body_{n}", "super_mary_o_lava_body", x, top, wide + under, bottom - top, draw="Structure"))
+    return tiles
+
+
 def bridge():
     """Under the keep: the Void Lizard's bridge over the lava, its tea table,
     its switch. A stair up at each end."""
@@ -466,6 +483,7 @@ def bridge():
         piece("bridge_span", x0 - 10, g - 70),
         piece("bridge_tea_table", 1012, g - 70),
         piece("bridge_switch", 1790, g - 64),
+        *pit_lava(x0, x1, g + 30, h),
         solid("floor_west", 0, g, x0, h - g),
         solid("floor_east", x1, g, w - x1, h - g),
         solid("bridge_deck", x0, g, x1 - x0, 16),
