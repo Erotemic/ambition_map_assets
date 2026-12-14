@@ -884,7 +884,9 @@ def clearing():
         edge("clearing_to_siding", "down the freight track to the siding", w - WALL, lo, SIDING, "siding_from_clearing"),
         start(rid, 120, hi),
     ]
-    return build(rid, e, "THE GATE CLEARING", COUNTRY_MUSIC, dangerous=True, extra=GATESIDE)
+    # Its sky is the Scene Composer composition's (the room is dressed with
+    # its `SceneryCard`s), not the country's gateside backdrop.
+    return build(rid, e, "THE GATE CLEARING", COUNTRY_MUSIC, dangerous=True, extra=spatial_backdrop(rid))
 
 
 # ------------------------------------------------------ the freight siding
