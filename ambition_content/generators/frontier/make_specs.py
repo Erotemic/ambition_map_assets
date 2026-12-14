@@ -517,24 +517,27 @@ def siding_station():
         start(rid, 520, floor),
         sign("station_sign_gate", 260, floor - 360, "AUXILIARY GATE TERMINAL", 300),
         sign("station_sign_rest", 260, floor - 332, "ARRIVALS: REST BEFORE YOU TRAVEL ON", 400),
+        # Level ground between the east ramp and the street edge: a walker
+        # plans its way out from a floor, not from the foot of a slope.
         slope("station_west_ramp", 544, floor, 640, platform),
-        solid("station_platform", 640, platform, 848, floor - platform),
-        slope("station_east_ramp", 1488, platform, 1584, floor),
+        solid("station_platform", 640, platform, 720, floor - platform),
+        slope("station_east_ramp", 1360, platform, 1456, floor),
         ledge("station_roof", 720, platform - 160, 480),
         ledge("baggage_table", 576, platform - 48, 64),
         ledge("baggage_awning", 640, platform - 112, 96),
-        ledge("trunks_low", 1232, platform - 48, 96),
-        ledge("trunks_high", 1280, platform - 112, 96),
+        ledge("trunks_low", 1168, platform - 48, 96),
+        ledge("trunks_high", 1216, platform - 112, 96),
         sign("station_sign_name", 960, platform - 216, "HALFWAY SIDING", 260),
-        sign("station_sign_times", 1360, platform - 200, "NO. 9 ORE FREIGHT, DOWN THE GULCH: 9:40", 420),
+        sign("station_sign_times", 1240, platform - 200, "NO. 9 ORE FREIGHT, DOWN THE GULCH: 9:40", 420),
         # Augusta Pell, the agent, at the ticket window.
         resident("npc_frontier_station_agent", "frontier_station_agent", 900, platform),
-        # Alice and Bob come out of the ring behind Scout, gate-sick, and go
-        # to the inn (`intro_siding_arrival`).
+        # Alice and Bob come out of the ring behind Scout, gate-sick, and walk
+        # to the inn (`intro_siding_to_the_inn`): from here on these two are
+        # the travellers, so they are not authored again at the inn.
         resident("npc_alice", "frontier_station_alice", 300, floor,
-                 present_when="world.flag_set intro_departed and not world.flag_set intro_arrived_siding"),
+                 present_when="world.flag_set intro_departed"),
         resident("npc_bob", "frontier_station_bob", 352, floor,
-                 present_when="world.flag_set intro_departed and not world.flag_set intro_arrived_siding"),
+                 present_when="world.flag_set intro_departed"),
         edge("station_to_street", "into town", w - WALL, floor, SIDING_STREET, "street_from_station"),
     ]
     return build(rid, e, "HALFWAY SIDING STATION", SIDING_MUSIC, biome="frontier_siding")
@@ -588,10 +591,11 @@ def lie_down_inn():
     e = interior_shell(w, h, floor) + [
         door("inn_door", "out to the street", 64, floor, SIDING_STREET, "street_inn_door"),
         start(rid, 150, floor),
-        # Pearl Featherstone at her desk; Alice and Bob, resting.
+        # Pearl Featherstone at her desk; where Alice and Bob rest when they
+        # have walked here from the station.
         resident("npc_frontier_innkeeper", "frontier_innkeeper", 300, floor),
-        resident("npc_alice", "frontier_inn_alice", 700, floor, present_when="world.flag_set intro_arrived_siding"),
-        resident("npc_bob", "frontier_inn_bob", 820, floor, present_when="world.flag_set intro_arrived_siding"),
+        entity("DebugLabel", 700, floor - 24, 1, 1, name="alice_inn_rest", text=""),
+        entity("DebugLabel", 820, floor - 24, 1, 1, name="bob_inn_rest", text=""),
         ledge("linen_chest", 368, floor - 64, 80),
         ledge("inn_stair", 976, floor - 64, 112),
         ledge("inn_gallery", 464, floor - 128, w - WALL - 464),
