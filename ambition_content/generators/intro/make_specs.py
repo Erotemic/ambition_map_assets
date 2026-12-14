@@ -795,9 +795,10 @@ def clearing():
         # come out at Halfway Siding. They walk here (`intro_bob_freed`):
         # Alice and Bob walk from the Plough, by the meadow, to the office,
         # on the meadow side of the barrier: a lowered barrier does not stop
-        # them.
+        # them. Bob waits west of the office, not at the gatekeeper's door:
+        # a talk with one is not taken by the other.
         mark("alice_gate_wait", 1470, hi - 24),
-        mark("bob_gate_wait", 1400, hi - 24),
+        mark("bob_gate_wait", 1310, hi - 24),
         # The bear falls out of the sky onto the dialer when both are there.
         npc("npc_bear_mauler", "hall_npc_bear_mauler", "Talk to the bear", 1722, hi - 520, brain="stand_still",
             w=80, h=73, present_when=BEAR_FALLING),
