@@ -1189,9 +1189,9 @@ def village():
         # On the smithy's front under the thatch, in two lines over its door.
         sign("hobford_sign_smithy", 1077, g - 100, "GATE GOODS", 100),
         sign("hobford_sign_goods", 1077, g - 82, "OIL, SALT, BATTERIES", 170),
-        sign("hobford_sign_inn", 1650, g - 150, "THE PLOUGH", 160),
+        sign("hobford_sign_inn", 1610, g - 150, "THE DROVER'S REST", 240),
         sign("hobford_board_1", 2090, g - 200, "FREIGHT WINDOW: TOMORROW, NOON.", 360),
-        sign("hobford_board_2", 2090, g - 170, "LOST: ONE SPECKLED HEN. ASK AT THE PLOUGH.", 420),
+        sign("hobford_board_2", 2090, g - 170, "LOST: ONE SPECKLED HEN. ASK AT THE INN.", 420),
         sign("hobford_board_3", 2090, g - 140, "STRANGERS AT THE GATE: SEE THE GATE OFFICE.", 440),
         # On the guild's first floor, the plaster between its windows and
         # the gallery's rail.
@@ -1258,10 +1258,11 @@ HOLLOW = [(1700, LOW_FLOOR - 64), (1600, LOW_FLOOR - 128), (1700, LOW_FLOOR - 19
 
 
 #: The woods' two ways east. Below, the forest floor dips into a brook
-#: gully (GULLY: x0, x1, its bed). Above, the canopy: a root, the fallen
-#: trunk, two branches, a walk through the crowns, the oak's crown and its
-#: top shelf, the crowns east of the oak, and the goblins' lookout over the
-#: trail (x0, x1, top). Each is one jump up or a drop from the one before.
+#: gully (GULLY: x0, x1, its bed). Above, the rangers' high walk: a root,
+#: the fallen trunk, two steps, a deck over the gully, a deck against the oak,
+#: the deck east of the oak, and the goblins' lookout over the trail (x0,
+#: x1, top). Each is one jump up or a drop from the one before. The decks
+#: stand on posts (HIGH_WALK); the fallen trunk carries its own.
 GULLY = (704, 1104, LOW_FLOOR + 64)
 CANOPY = [
     ("fallen_trunk", 416, 656, LOW_FLOOR - 104),
@@ -1272,6 +1273,8 @@ CANOPY = [
     ("east_crowns", 1856, 2016, LOW_FLOOR - 240),
 ]
 LOOKOUT = (2096, 2256, LOW_FLOOR - 176)
+#: The canopy ledges the rangers built: each stands on posts to the ground.
+HIGH_WALK = ("low_branch", "high_branch", "crown_walk", "oak_crown", "east_crowns")
 
 
 def woods():
@@ -1279,9 +1282,10 @@ def woods():
     with frogs in it, the woodland faerie, the hollow oak (whose roots go
     down to the salt run), the ranger and the lost hen. Above, the canopy,
     from a root and the fallen trunk through the crowns to the oak's crown
-    and on to the goblins' lookout over the trail. The canopy goes past the
-    gully past a spider in the crowns; the lookout's goblin is in the way of
-    both."""
+    and on to the goblins' lookout over the trail. The canopy is the
+    rangers' high walk, decks on posts (the posts in the gully stand in the
+    brook). It goes over the gully past a spider; the lookout's goblin is in
+    the way of both."""
     rid = WOODS
     w, h, g = COUNTRY_W, LOW_H, LOW_FLOOR
     gx0, gx1, bed = GULLY
@@ -1299,6 +1303,10 @@ def woods():
         solid("root_1", 304, g - 48, 80, 48),
         piece("hill_woods_root", 304, g - 48, name="root 1"),
         *[ledge(name, x0, top, x1 - x0) for name, x0, x1, top in CANOPY],
+        # A railing only on the long deck over the gully: on the steps it
+        # would read as a barrier between one step and the next.
+        *[supports(x0, top, x1 - x0, h - top, rails=name == "crown_walk")
+          for name, x0, x1, top in CANOPY if name in HIGH_WALK],
         piece("hill_woods_fallen_trunk", CANOPY[0][1], CANOPY[0][3], name="the fallen trunk"),
         entity("ChestSpawn", 1180, CANOPY[3][3] - 58, 76, 58, name="a magpie's hoard", reward="currency:12"),
         # A spider in the crowns, beside the magpie's hoard: the canopy's
@@ -1326,7 +1334,8 @@ def woods():
         edge("woods_to_meadow", "up the hill path to the gate", w - WALL, g, MEADOW, "meadow_from_woods"),
         start(rid, 120, g),
     ]
-    return build(rid, e, f"{VILLAGE_NAME.upper()} WOODS", COUNTRY_MUSIC, look=WOODS_LOOK, dangerous=True)
+    return build(rid, e, f"{VILLAGE_NAME.upper()} WOODS", COUNTRY_MUSIC, look=WOODS_LOOK, dangerous=True,
+                 extra=spatial_backdrop(rid))
 
 
 # --------------------------------------------------------- the salt run
