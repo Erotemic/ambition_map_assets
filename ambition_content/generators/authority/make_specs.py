@@ -22,7 +22,8 @@ Office is a room you go into, so its way in is a door:
   the carts and Bertram at Lost Baggage.
 - `authority_plaza`: the clock arcade, its steps up to the balcony and
   Gatekeeper Imre at the podium; the blossom tree on its planter (a chest on
-  its bough); the notice board; the Manifest Office's door.
+  its bough); the notice board; the Manifest Office's door; the Iron
+  Bastion, the foot of the Military Tower, and its door.
 - `authority_manifest_office`: the take-a-number machine and the board,
   the chairs, the counter and the Registrar, the filing cabinets (a chest
   on top).
@@ -71,7 +72,7 @@ MUSIC = "terms_and_conditions"
 #: the Manifest Office is above the Plaza.
 ROOMS_AT = {
     CONCOURSE: ((0, 0), (2400, 1088)),
-    PLAZA: ((2400, 0), (2400, 768)),
+    PLAZA: ((2400, 0), (3040, 768)),
     OFFICE: ((3200, -800), (1600, 768)),
 }
 
@@ -94,6 +95,10 @@ PLAZA_LAMPS = (840, 1580)  # pole centres; lamp() owns the emitter offset
 BOUGH = (1120, 1280, 448)
 GARDEN_PERCH = (1280, 1392, 512)
 OFFICE_DOOR_X = 2206
+#: The Iron Bastion's arched door (`authority_bastion_props.py` DOOR_X is its
+#: middle): the way up into the Military Tower.
+TOWER_DOOR_X = 2696
+TOWER = "military_tower"
 #: The Manifest Office.
 CHAIRS = (420, 820, 604)
 SORTING_COUNTER = (896, 1232, 560)
@@ -145,6 +150,8 @@ def concourse():
         start(rid, 540, FLOOR),
         sign("concourse_sign_gate", 300, FLOOR - 360, "LEGAL: THE CONCOURSE", 300),
         # Information.
+        resident("npc_authority_gate_specialist", "concourse_gate_specialist", 250, FLOOR),
+        resident("npc_authority_soldier_female", "concourse_trooper", 640, FLOOR),
         resident("npc_authority_information", "authority_information", 760, FLOOR),
         sign("concourse_sign_information", 760, 380, "INFORMATION", 200),
         # The catwalk of freight.
@@ -203,6 +210,12 @@ def plaza():
         # The Manifest Office's door.
         door("plaza_office_door", "into the Manifest Office", OFFICE_DOOR_X, FLOOR, OFFICE, "office_door"),
         sign("plaza_sign_office", 2230, 316, "THE MANIFEST OFFICE", 240),
+        # The Iron Bastion, the foot of the Military Tower: its own door.
+        entity("LoadingZone", TOWER_DOOR_X, FLOOR - 96, 48, 96, id="plaza_tower_door",
+               name="into the Military Tower", activation="Door", target_room=TOWER,
+               target_zone="military_tower_entry", bidirectional=True, presentation="SceneArt"),
+        sign("plaza_sign_bastion", 2720, 120, "THE IRON BASTION", 280),
+        resident("npc_authority_patrol", "plaza_bastion_sentry", 2830, FLOOR),
     ]
     return build(rid, e, "AUTHORITY PLAZA", "authority")
 

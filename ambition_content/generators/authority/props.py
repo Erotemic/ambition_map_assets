@@ -30,6 +30,7 @@ SCENERY = {
         ("authority_blossom_tree", 780, 160),
         ("authority_notice_board", 1610, 420),
         ("authority_manifest_portico", 2100, 350),
+        ("authority_iron_bastion", 2476, 0),
     ],
     "authority_manifest_office": [
         ("authority_filing_cabinets", 1210, 32),
