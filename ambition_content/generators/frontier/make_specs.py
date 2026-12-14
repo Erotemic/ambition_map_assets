@@ -61,6 +61,7 @@ sys.path.insert(0, str(HERE))
 from district_kit import HALL_OF_BOSSES_LDTK, WALL, WORLDS, add_entities, door, edge, ensure_world, entity, ledge, make_rooms, prop, resident, room, run, sign, solid, start  # noqa: E402
 
 import capital  # noqa: E402
+import capital_wards  # noqa: E402
 import gates  # noqa: E402
 import rail_belt  # noqa: E402
 from blurbs import BLURB  # noqa: E402
@@ -999,7 +1000,8 @@ def main(argv):
     requested = {rid for arg in argv if arg.startswith("--rooms=") for rid in arg.split("=", 1)[1].split(",")}
     paths = []
     made = set()
-    specs = [*capital.rooms(GENERATOR), *(make() for make in ROOMS),
+    specs = [*capital.rooms(GENERATOR), *capital_wards.rooms(GENERATOR, (capital.MARKET, "capital_market_lower_wards")),
+             *(make() for make in ROOMS),
              *rail_belt.rooms(GENERATOR), siding_rail_station()]
     for rid, text in specs:
         made.add(rid)

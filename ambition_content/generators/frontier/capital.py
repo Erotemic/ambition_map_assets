@@ -3,7 +3,7 @@
 import gates
 import rail_belt
 
-from district_kit import WALL, edge, entity, ledge, prop, resident, room, sign, solid, start, supports
+from district_kit import WALL, door, edge, entity, ledge, prop, resident, room, sign, solid, start, supports
 
 TERMINUS = "frontier_capital_terminus"
 MARKET = "frontier_capital_market"
@@ -100,6 +100,9 @@ def market():
              TERMINUS, f"{TERMINUS}_gallery_east", h=84),
         *steps("market_platform_steps", [(0, WALK, 1168), (1152, 512, 144), (1290, 576, 146)]),
         threshold("capital_market_shop", "into Oiler’s workshop", 1672, WORKSHOP, "capital_shop_market"),
+        door("capital_market_lower_wards", "down to the Lower Wards", 2560, FLOOR,
+             "frontier_capital_lower_wards", "lower_wards_market"),
+        sign("capital_market_lower_wards_sign", 2584, FLOOR - 150, "LOWER WARDS  ↓", 240),
         resident("npc_capital_vendor", "capital_vendor", 632, FLOOR, w=32, h=62),
         resident("npc_galwah", "capital_galwah", 970, WALK, w=32, h=65),
     ]
