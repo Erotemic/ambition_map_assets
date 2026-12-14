@@ -79,7 +79,7 @@ SPEC_OUT.mkdir(exist_ok=True)
 sys.path.insert(0, str(TOOL_SPECS))
 sys.path.insert(0, str(TOOL_SPECS / "gate_network"))
 
-from district_kit import WALL, WORLDS, breakable_wall, edge, ensure_world, entity, ledge, make_rooms, paint, prop, resident, room, run, sign, solid, start  # noqa: E402
+from district_kit import WALL, WORLDS, breakable_wall, door, edge, ensure_world, entity, ledge, make_rooms, paint, prop, resident, room, run, sign, solid, start, water  # noqa: E402
 import gates  # noqa: E402
 from district_scenery import piece  # noqa: E402
 
@@ -103,6 +103,9 @@ COLISEUM = "magical_void_coliseum"
 WASTES = "magical_void_wastes"
 HEIGHTS = "magical_starlight_heights"
 
+DELL = "magical_toadstool_dell"
+TOADSTOOL = "magical_toadstool_house"
+
 FLOOR = 640
 H = 768
 GARDEN_AT, GARDEN_W = (0, 0), 2048
@@ -114,6 +117,21 @@ HOLLOW_FLOOR, HOLLOW_ROOF = 576, 64
 #: ground over a shaft of the hollow (room x).
 HATCH = (1376, 1440)
 WELL = (1600, 1664)
+#: The Toadstool Dell, west of the garden by a side exit: Fred Frog and Theo
+#: Toad's home (`targets/props/magical_toadstool_props.py` draws it on these
+#: numbers). The pond's water from POND_WATER down to its bed; the lily pads'
+#: tops just over the water; the two stepping toadstools' caps.
+DELL_W = 1792
+DELL_AT = (-DELL_W, 0)
+DELL_HOUSE_X = 1000
+POND, POND_WATER, POND_BED = (208, 592), 648, 720
+LILY_PADS = (264, 368, 472)
+STOOL_SMALL_X, STOOL_TALL_X = 1420, 1600
+#: Inside the toadstool: its floor, its loft and the ladder up to it.
+TOADSTOOL_W, TOADSTOOL_H, TOADSTOOL_FLOOR = 1088, 576, 448
+TOADSTOOL_DOOR_X = 120
+LOFT = (800, 1056, 296)
+LOFT_LADDER_X = 792
 #: The Starlight Heights: the clouds over the square and the road's west end.
 #: Up from the square by the beanstalk beside its well; up from the road off
 #: a rebound pad, and back down to the road through a gap in the clouds east
@@ -243,7 +261,9 @@ def garden():
         piece("garden_pipe", 1960 - 44, FLOOR - 100),
         sign("garden_pipe_sign", 1880, FLOOR - 140, "MARY-O (if out: the castle)", 280),
         *ground(0, w, (HATCH,)),
-        solid("west_wall", 0, 0, WALL, FLOOR),
+        # West, by a side exit, the Toadstool Dell.
+        solid("west_wall", 0, 0, WALL, FLOOR - 96),
+        edge("garden_west", "west to the Toadstool Dell", 0, FLOOR, DELL, "dell_east"),
         *gates.as_ron(gates.ring("Starlight Gate", "magical_gate_zone", 360, FLOOR, "the gate")),
         *gates.as_ron(gates.terminal("Starlight Gate", "magical_gate_terminal", 690, FLOOR)),
         start(rid, 220, FLOOR),
@@ -259,6 +279,80 @@ def garden():
     ]
     return rid, room(rid, e, at=GARDEN_AT, size=(w, H), biome="starlight", music="support_theme",
                      bg="#F4C8E0", title="THE GATE GARDEN", generator=GENERATOR)
+
+
+#: A surface whose art is a prop's: its block draws nothing.
+UNDRAWN = "#00000000"
+
+
+def drawn_by_art(spec: str) -> str:
+    """A one-way platform (`ledge`) that draws nothing: a prop draws it."""
+    return spec.replace("fields: ( ", f'fields: ( color: "{UNDRAWN}", ', 1)
+
+
+def dell():
+    """Fred Frog and Theo Toad's home: a great toadstool by a lily pond, west
+    of the gate garden. The pond's pads hold a body up; two toadstools'
+    caps are steps."""
+    rid, w = DELL, DELL_W
+    x0, x1 = POND
+    stool_small_top, stool_tall_top = FLOOR - 150 + 6, FLOOR - 240 + 6
+    e = [
+        # The dell's things (`targets/props/magical_toadstool_props.py`), first.
+        piece("dell_pond_banks", x0 - 30, FLOOR - 92),
+        piece("dell_toadstool_house", DELL_HOUSE_X - 304, FLOOR - 570),
+        piece("dell_mushrooms", 620, FLOOR - 60),
+        piece("dell_mailbox", 1250, FLOOR - 120),
+        piece("dell_stool_small", STOOL_SMALL_X - 60, FLOOR - 150),
+        piece("dell_stool_tall", STOOL_TALL_X - 70, FLOOR - 240),
+        *(piece("dell_lily_pad", x, POND_WATER - 2, name=f"lily_pad_{n}") for n, x in enumerate(LILY_PADS)),
+        solid("ground_west", 0, FLOOR, x0, H - FLOOR),
+        solid("ground_east", x1, FLOOR, w - x1, H - FLOOR),
+        solid("pond_bed", x0, POND_BED, x1 - x0, H - POND_BED),
+        water("dell_pond", x0, POND_WATER, x1 - x0, POND_BED - POND_WATER),
+        *(drawn_by_art(ledge(f"lily_pad_{n}_top", x + 2, POND_WATER + 2, 60)) for n, x in enumerate(LILY_PADS)),
+        drawn_by_art(ledge("stool_small_cap", STOOL_SMALL_X - 30, stool_small_top, 60)),
+        drawn_by_art(ledge("stool_tall_cap", STOOL_TALL_X - 36, stool_tall_top, 72)),
+        solid("west_wall", 0, 0, WALL, FLOOR),
+        # The round red door is the house's own (`dell_toadstool_house`).
+        door("dell_house_door", "in", DELL_HOUSE_X - 24, FLOOR, TOADSTOOL, "toadstool_door").replace(
+            "activation:", 'presentation: "SceneArt", activation:'),
+        sign("dell_house_sign", 1280, FLOOR - 160, "THE TOADSTOOL: F. FROG & T. TOAD", 360),
+        resident("npc_frog_fred", "magical_fred_frog", 680, FLOOR, h=40),
+        start(rid, w - 200, FLOOR),
+        edge("dell_east", "east to the gate garden", w - 16, FLOOR, GARDEN, "garden_west"),
+    ]
+    return rid, room(rid, e, at=DELL_AT, size=(w, H), biome="starlight", music="support_theme",
+                     bg="#F4C8E0", title="THE TOADSTOOL DELL", generator=GENERATOR)
+
+
+def toadstool_house():
+    """Inside the toadstool: Fred and Theo's parlour, its loft up a ladder."""
+    rid, w, h, f = TOADSTOOL, TOADSTOOL_W, TOADSTOOL_H, TOADSTOOL_FLOOR
+    x0, x1, loft_y = LOFT
+    e = [
+        piece("toadstool_parlour", 0, 0, px=1.5),
+        piece("toadstool_door", TOADSTOOL_DOOR_X - 40, f - 115),
+        piece("toadstool_hearth", 236, 112),
+        piece("toadstool_rug", 366, f - 4),
+        piece("toadstool_table", 486, f - 100),
+        piece("toadstool_armchair", 640, f - 112),
+        piece("toadstool_loft", x0, loft_y - 92),
+        piece("toadstool_ladder", LOFT_LADDER_X - 20, loft_y - 10),
+        piece("toadstool_shelf", 876, f - 160),
+        solid("floor", 0, f, w, h - f),
+        solid("ceiling", 0, 0, w, 104),
+        solid("west_wall", 0, 0, WALL, f),
+        solid("east_wall", w - WALL, 0, WALL, f),
+        drawn_by_art(ledge("loft", x0, loft_y, x1 - x0)),
+        door("toadstool_door", "out to the dell", TOADSTOOL_DOOR_X - 24, f, DELL, "dell_house_door").replace(
+            "activation:", 'presentation: "SceneArt", activation:'),
+        resident("npc_toad_theo", "magical_theo_toad", 440, f, h=48),
+        start(rid, TOADSTOOL_DOOR_X + 80, f),
+    ]
+    paint = [("Climbable", 1, (LOFT_LADDER_X - 16, loft_y - 16), (32, f - loft_y + 16))]
+    return rid, room(rid, e, at=(DELL_AT[0] + DELL_HOUSE_X - w // 2, -TOADSTOOL_H - 256), size=(w, h), biome="starlight",
+                     music="support_theme", bg="#473048", title=None, generator=GENERATOR, zoom=1.6, paint=paint)
 
 
 def square():
@@ -793,7 +887,7 @@ def wastes():
     return void_room(rid, e, WASTES_AT, (w, h), "THE WASTES", "sparse_theme", dangerous=True)
 
 
-ROOMS = (garden, square, hollow, road, heights, keep, bridge, rift, gallery, falls, heart, nursery, ledges, coliseum, wastes)
+ROOMS = (dell, toadstool_house, garden, square, hollow, road, heights, keep, bridge, rift, gallery, falls, heart, nursery, ledges, coliseum, wastes)
 
 
 def main(argv):
