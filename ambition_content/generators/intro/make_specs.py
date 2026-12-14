@@ -588,9 +588,12 @@ def stake_board(name, cx, ground, first, second):
             sign(f"{name}_2", cx, ground - 68, second, 180)]
 
 
+# Each step's top on the 16-unit grid: its one-way cells are painted there,
+# and its flagstones are drawn on the cells (568 and 456 drew the stone 8
+# under where the body stood).
 RIDGE_STEPS = (
-    (338, 164, 624), (228, 128, 568), (112, 146, 512),
-    (214, 166, 456), (111, 156, 400), (184, 136, 352),
+    (338, 164, 624), (228, 128, 560), (112, 146, 512),
+    (214, 166, 448), (111, 156, 400), (184, 136, 352),
 )
 
 
@@ -603,7 +606,7 @@ def ridge_steps():
     e += [ledge("ridge_roadhead", 0, RIDGE_LANDING, 146),
           object_art("fantasy_flagstone_ledge", 0, RIDGE_LANDING + 26, 146, 26),
           sign("ridge_air_jump_clue", 253, 303, "JUMP AGAIN AT THE TOP", 208),
-          *grass("ridge", ((390, 624), (247, 456), (124, 400), (52, RIDGE_LANDING)))]
+          *grass("ridge", ((390, 624), (247, 448), (124, 400), (52, RIDGE_LANDING)))]
     return e
 
 
