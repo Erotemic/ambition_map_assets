@@ -1189,9 +1189,9 @@ def village():
         # On the smithy's front under the thatch, in two lines over its door.
         sign("hobford_sign_smithy", 1077, g - 100, "GATE GOODS", 100),
         sign("hobford_sign_goods", 1077, g - 82, "OIL, SALT, BATTERIES", 170),
-        sign("hobford_sign_inn", 1650, g - 150, "THE PLOUGH", 160),
+        sign("hobford_sign_inn", 1610, g - 150, "THE DROVER'S REST", 240),
         sign("hobford_board_1", 2090, g - 200, "FREIGHT WINDOW: TOMORROW, NOON.", 360),
-        sign("hobford_board_2", 2090, g - 170, "LOST: ONE SPECKLED HEN. ASK AT THE PLOUGH.", 420),
+        sign("hobford_board_2", 2090, g - 170, "LOST: ONE SPECKLED HEN. ASK AT THE INN.", 420),
         sign("hobford_board_3", 2090, g - 140, "STRANGERS AT THE GATE: SEE THE GATE OFFICE.", 440),
         # On the guild's first floor, the plaster between its windows and
         # the gallery's rail.
