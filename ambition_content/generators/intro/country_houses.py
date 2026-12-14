@@ -5,7 +5,7 @@ from district_kit import WALL, breakable_prop, entity, ledge, room, sign, solid,
 HOUSES = {
     "hobford_cottage": ("intro_hobford", "Gnome's Cottage", "hobford", 832),
     "hobford_gate_goods": ("intro_hobford", "Gate Goods", "hobford_iron", 960),
-    "hobford_plough": ("intro_hobford", "The Plough", "hobford_red", 1120),
+    "hobford_plough": ("intro_hobford", "The Drover's Rest", "hobford_red", 1120),
     "hobford_weather_house": ("intro_hobford", "The Weather House", "hobford_blue", 896),
     "hobford_guild_reception": ("intro_hobford", "The Guild Office", "hobford_iron", 960),
     "hobford_watch_house": ("intro_hobford", "Hobford Watch House", "hobford_iron", 960),
