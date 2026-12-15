@@ -116,6 +116,9 @@ HOLLOW_FLOOR, HOLLOW_ROOF = 576, 64
 #: The garden's hatch and the square's well, each a 64-wide hole in its
 #: ground over a shaft of the hollow (room x).
 HATCH = (1376, 1440)
+#: Squelch's lemonade-stand embassy, its left in the gate garden: between the
+#: star steps and the hatch, Squelch beside it.
+EMBASSY_X = 1140
 WELL = (1600, 1664)
 #: The Toadstool Dell, west of the garden by a side exit: Fred Frog and Theo
 #: Toad's home (`targets/props/magical_toadstool_props.py` draws it on these
@@ -270,6 +273,12 @@ def garden():
         # Mary-O (her tall form: the cast of this world is taller than hers), by
         # the gate, to meet whoever comes through it.
         resident("mary_o_tall", "magical_mary_o", 860, FLOOR, h=64),
+        # Squelch's embassy (`magical_embassy_props.py`): a lemonade stand
+        # by the gate, where visitors arrive. Jon, 2026-12-14: Squelch is a
+        # peaceful NPC who wants to be a diplomat.
+        piece("garden_squelch_embassy", EMBASSY_X, FLOOR - 150),
+        sign("garden_embassy_sign", EMBASSY_X + 85, FLOOR - 196, "EMBASSY OF MAGIC  (lemonade, free to the polite)", 420),
+        resident("squelch", "magical_squelch_embassy", EMBASSY_X + 196, FLOOR, brain="stand_still", w=34, h=48),
         sign("garden_welcome", 1000, 300, "THE STARLIGHT KINGDOM: please wipe your feet of void", 520),
         ledge("star_step_a", 960, 512, 160),
         ledge("star_step_b", 1180, 416, 128),
@@ -319,6 +328,8 @@ def dell():
             "activation:", 'presentation: "SceneArt", activation:'),
         sign("dell_house_sign", 1280, FLOOR - 160, "THE TOADSTOOL: F. FROG & T. TOAD", 360),
         resident("npc_frog_fred", "magical_fred_frog", 680, FLOOR, h=40),
+        # Snoot, nose to the wind, past the mailbox.
+        resident("snoot", "magical_snoot", 1460, FLOOR, w=27, h=30),
         start(rid, w - 200, FLOOR),
         edge("dell_east", "east to the gate garden", w - 16, FLOOR, GARDEN, "garden_west"),
     ]
@@ -385,6 +396,13 @@ def square():
         sign("square_beanstalk_sign", BEANSTALK[0] + 32, 380, "BEANSTALK (a wish, the wrong way up)", 340),
         resident("npc_magical_celeste", "magical_celeste", 1160, FLOOR),
         resident("npc_magical_lumen", "magical_lumen", 2060, FLOOR),
+        # The square's grotesques (Jon, 2026-12-14: "The grotesques go in the
+        # magic dimension"): tea outside the bakery, Helmfoot minding the well,
+        # Fan Belly calling the loaves.
+        resident("teapot", "magical_teapot", 1250, FLOOR, w=27, h=43),
+        resident("teacup", "magical_teacup", 1310, FLOOR, w=27, h=28),
+        resident("helmfoot", "magical_helmfoot", 1730, FLOOR, w=32, h=49),
+        resident("fan_belly", "magical_fan_belly", 2240, FLOOR, w=38, h=54),
         # Mary-O's own Solid Snake, off duty in town (it wanders, as it does
         # in her levels; nobody stomps it here).
         resident("solid_snake", "magical_solid_snake", 1400, FLOOR, brain="", w=64, h=32),
@@ -424,6 +442,8 @@ def hollow():
                activation="EdgeExit", target_room=SQUARE, target_zone="square_well", bidirectional=True),
         start(rid, well[0] - 120, g),
         sign("hollow_sign", 1500, 120, "THE STARLESS HOLLOW: where the stars go when nobody is looking", 600),
+        # Avecicicic, very fast, going nowhere yet.
+        resident("avecicicic", "magical_avecicicic", 1900, g, w=40, h=40),
         ledge("hollow_ledge_a", 900, 448, 192),
         ledge("hollow_ledge_b", 1400, 384, 224),
         ledge("hollow_ledge_c", 1900, 448, 192),
@@ -474,6 +494,11 @@ def road():
         slop(rid, 3, 2600, FLOOR),
         # The wand repairer Celeste mentions is out checking the road's lamps.
         resident("npc_magical_wanda", "magical_wanda", 2940, FLOOR, h=64),
+        # Grotesques on the road: Nettle Cap planting, Clack on the way to
+        # town, and Rindle, who steals rings to keep them from their owners.
+        resident("nettle_cap", "magical_nettle_cap", 1600, FLOOR, w=33, h=46),
+        resident("clack", "magical_clack", 2300, FLOOR, w=27, h=31),
+        resident("rindle", "magical_rindle", 2650, FLOOR, w=35, h=40),
     ]
     return rid, room(rid, e, at=ROAD_AT, size=(w, H), biome="stardune", music="sparse_theme", bg="#3A2850",
                      title="THE DUNE ROAD", generator=GENERATOR, dangerous=True)
@@ -501,6 +526,8 @@ def heights():
         *[entity("MovingPlatform", x, y, width, 16, id=f"heights_star_cloud_{i}", name="star cloud",
                  speed=0.0, one_way=True, visual="none") for i, (x, y, width) in enumerate(STAR_CLOUDS)],
         entity("ChestSpawn", 2774, 336 - 58, 76, 58, name="a star hung out to dry", reward="currency:120"),
+        # Belle Bloom, ringing back at the stars.
+        resident("belle_bloom", "magical_belle_bloom", 1200, FLOOR, w=28, h=39),
         ledge("cloud_e", 600, 512, 256),
         ledge("cloud_f", 960, 416, 192),
     ]
@@ -883,6 +910,9 @@ def wastes():
         hostile_star(rid, 3, 3 * w // 4 + 100, g),
         *([void_fighter(rid, "void_pugnacious_polygon", w // 2 + 400, g)] if VOID_FIGHTERS_READY else []),
         entity("ChestSpawn", w // 2 + 60, g - 200 - 58, 76, 58, name="what the void kept for itself", reward="currency:180"),
+        # The Void Wyvern: the wyvern in the Void's black and white, hunting.
+        entity("EnemySpawn", 3 * w // 4 - 260, g - 108, 76, 108, name=f"{rid}_void_wyvern", brain="combatant",
+               character_id="void_wyvern", respawn="OnRoomReenter"),
     ]
     return void_room(rid, e, WASTES_AT, (w, h), "THE WASTES", "sparse_theme", dangerous=True)
 

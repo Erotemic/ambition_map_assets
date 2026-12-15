@@ -189,6 +189,11 @@ def workshop():
         ledge("workshop_test_stand", 1056, 400, 80),
         ledge("workshop_loading_step", 1136, 464, 64),
         resident("npc_castle_sprocket", "castle_sprocket", 790, FLOOR),
+        # Dr. Strangecharm, director of the supersoldier program, beside his
+        # Mark 47; Floyd, his technician, at the blueprints with the spanner
+        # (ambition_story characters/dr-strangecharm.md, floyd.md).
+        resident("npc_dr_strangecharm", "castle_dr_strangecharm", 930, FLOOR, h=70),
+        resident("npc_floyd", "castle_floyd", 600, FLOOR, h=65),
         entity("ChestSpawn", 1000, 336 - 58, 76, 58, name="a crate of spare parts", reward="currency:40"),
         sign("workshop_sign_kettle", 1000, 390, "MARK 47: almost", 180),
         sign("workshop_sign_button", 1220, FLOOR - 110, "DO NOT", 100),
