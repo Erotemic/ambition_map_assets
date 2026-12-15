@@ -144,7 +144,6 @@ def founders_plaza():
         sign("plaza_sign_cafe", 820, 468, "THE BOTTOM LINE  -  COFFEE, LICENSED CUPS", 420),
         chest("an unclaimed dividend", "currency:25", 1090, BALCONY),
         resident("npc_business_barista", "business_barista", 900, floor),
-        resident("npc_quison", "quison", 1060, floor, h=66),
         # Dirk on his call, by the fountain.
         resident("npc_business_dirk_quarterly", "business_dirk", 1220, floor),
         # The Founder's fountain: its rim a step, his pedestal a step over it.

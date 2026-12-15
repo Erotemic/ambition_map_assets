@@ -284,6 +284,10 @@ def market():
         sign("market_sign_racks", 640, g - 120, "FRESH NOODLES. DRYING NOODLES. NOODLES OF UNCERTAIN AGE.", 520),
         sign("market_sign_out", 1760, g - 150, "TO THE SPRINGS. Bring a towel.", 260),
         chest("the racks' best", "currency:60", 1400, 256),
+        # Chairman Quison holds his kitchen contests under the racks. The
+        # secret ingredient is always noodles.
+        resident("npc_quison", "noodle_quison", 1000, g, h=66),
+        sign("market_sign_quison", 1000, g - 190, "KITCHEN ARENA: CHAIRMAN QUISON PRESIDES", 420),
     ]
     return build(rid, e + [blurb(rid, "The market of Brothlehem, where the noodles hang to dry. Climbing on the "
                                  "racks is not allowed. The racks are the only way to the roofs.", w // 2, 72)],
