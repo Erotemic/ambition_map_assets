@@ -127,9 +127,17 @@ WELL = (1600, 1664)
 DELL_W = 1792
 DELL_AT = (-DELL_W, 0)
 DELL_HOUSE_X = 1000
-#: The house toadstool's crown, above the floor (`magical_toadstool_props.py`
-#: HOUSE_CAP_TOP: its stalk 150 and its cap 150).
-HOUSE_CAP_TOP = 300
+#: The stool cottage's art (`magical_toadstool_house.py`): logical pixels per
+#: world unit, its door's middle and ground line, and the seat's edge.
+COTTAGE_PX = 3.0
+COTTAGE_DOOR_PX, COTTAGE_GROUND_PX = 520, 746
+COTTAGE_SEAT_PX, COTTAGE_SEAT_TOP_PX = (86, 950), 99
+
+
+def cottage_span(x0, x1):
+    """The room x and width of the cottage art's columns x0..x1."""
+    left = DELL_HOUSE_X + (x0 - COTTAGE_DOOR_PX) / COTTAGE_PX
+    return left, (x1 - x0) / COTTAGE_PX
 POND, POND_WATER, POND_BED = (208, 592), 648, 720
 LILY_PADS = (264, 368, 472)
 STOOL_SMALL_X, STOOL_TALL_X = 1420, 1600
@@ -312,9 +320,12 @@ def dell():
     e = [
         # The dell's things (`targets/props/magical_toadstool_props.py`), first.
         piece("dell_pond_banks", x0 - 30, FLOOR - 92),
-        piece("dell_toadstool_house", DELL_HOUSE_X - 300, FLOOR - HOUSE_CAP_TOP - 110),
+        # Fred and Theo's wooden stool cottage (`magical_toadstool_house.py`),
+        # drawn at 1/3 world unit per logical pixel, its door at x 520 and
+        # its ground at y 746.
+        piece("magical_toadstool_house", DELL_HOUSE_X - COTTAGE_DOOR_PX / COTTAGE_PX,
+              FLOOR - COTTAGE_GROUND_PX / COTTAGE_PX, px=COTTAGE_PX),
         piece("dell_mushrooms", 620, FLOOR - 60),
-        piece("dell_mailbox", 1250, FLOOR - 120),
         piece("dell_stool_small", STOOL_SMALL_X - 60, FLOOR - 150),
         piece("dell_stool_tall", STOOL_TALL_X - 70, FLOOR - 240),
         *(piece("dell_lily_pad", x, POND_WATER - 2, name=f"lily_pad_{n}") for n, x in enumerate(LILY_PADS)),
@@ -325,11 +336,12 @@ def dell():
         *(drawn_by_art(ledge(f"lily_pad_{n}_top", x + 2, POND_WATER + 2, 60)) for n, x in enumerate(LILY_PADS)),
         drawn_by_art(ledge("stool_small_cap", STOOL_SMALL_X - 30, stool_small_top, 60)),
         drawn_by_art(ledge("stool_tall_cap", STOOL_TALL_X - 36, stool_tall_top, 72)),
-        # The house's cap is a roof to stand on: up the stepping toadstools,
-        # then a jump to its crown (`magical_toadstool_props.py`).
-        drawn_by_art(ledge("house_cap_top", DELL_HOUSE_X - 110, FLOOR - HOUSE_CAP_TOP + 6, 220)),
+        # The stool's seat is a roof to stand on, from the stepping toadstools.
+        drawn_by_art(ledge("stool_seat", cottage_span(*COTTAGE_SEAT_PX)[0],
+                           FLOOR - (COTTAGE_GROUND_PX - COTTAGE_SEAT_TOP_PX) / COTTAGE_PX,
+                           cottage_span(*COTTAGE_SEAT_PX)[1])),
         solid("west_wall", 0, 0, WALL, FLOOR),
-        # The round red door is the house's own (`dell_toadstool_house`).
+        # The arched door is the cottage's own (`magical_toadstool_house`).
         door("dell_house_door", "in", DELL_HOUSE_X - 24, FLOOR, TOADSTOOL, "toadstool_door").replace(
             "activation:", 'presentation: "SceneArt", activation:'),
         sign("dell_house_sign", 1280, FLOOR - 160, "THE TOADSTOOL: F. FROG & T. TOAD", 360),

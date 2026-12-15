@@ -1664,8 +1664,9 @@ def fractal_woods():
     _, w, h = ROOMS_AT[rid]
     g = WOODS_FLOOR
     e = [
-        framed("woods_far_west", "woods_far_west", 40, 300),
-        framed("woods_far_east", "woods_far_east", 1192, 300),
+        # The far forest is the room's scenery (`math_fractal_woods_layered`,
+        # `tools/ambition_editor/scenes/room_scenery.json`): its trees stand
+        # at their own depths, so the old painted far-tree strips are gone.
         framed("woods_tree", "woods_great_tree", 420, 20),
         framed("woods_things", "woods_curiosities", 1080, 400),
         # The ground, and the hole down to the mine: a ladder down it

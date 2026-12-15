@@ -230,7 +230,9 @@ def rooms(generator):
         (TERMINUS, terminus, "Western Capital · Passenger Terminus", "frontier_capital", "halfway_siding", 2.18),
         (MARKET, market, "Terrace Market", "frontier_capital", "leaden_saddle", 2.15),
         (SALVAGE, salvage, "Capital Salvage Yard", "frontier_capital", "clinker_flats", 2.15),
-        (WORKSHOP, workshop, "Oiler’s Workshop", "frontier_interior", "halfway_siding", 1.66),
+        # Close in (a camera zone's zoom is how much of the room it shows): a
+        # small shop where you can see the two who work in it.
+        (WORKSHOP, workshop, "Oiler’s Workshop", "frontier_interior", "halfway_siding", 1.1),
         (WATERWORKS, waterworks, "Capital Waterworks", "frontier_capital", "clinker_flats", 2.15),
         (CIVIC, civic, "Civic Concourse", "frontier_capital", "leaden_saddle", 2.22),
         (COPPER_WARD, copper_ward, "Copper Ward", "frontier_capital", "leaden_saddle", 2.12),
