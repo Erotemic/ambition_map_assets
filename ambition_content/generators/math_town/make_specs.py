@@ -1957,6 +1957,8 @@ def tower_of_hanoi():
 MEADOW_FLOOR = 704
 MEADOW_SQUARES = ((900, 32), (932, 32), (964, 64), (1028, 96), (1124, 160), (1284, 256))
 MEADOW_LEDGE = (1222, 1282, 496)
+# Eight escaped rabbits, real peaceful actors on the walk plane.
+MEADOW_RABBIT_X = (1620, 1750, 1800, 1990, 2040, 2160, 2290, 2340)
 
 
 def walk(name, x, y, w):
@@ -1999,6 +2001,9 @@ def fibonacci_meadow():
         label("meadow_sign", 160, 300, "THE FIBONACCI MEADOW: each month, the last two months", 520),
         label("meadow_sign_spiral", 900, 380, "GOLDEN SPIRAL (unrolled for your convenience)", 400),
         label("meadow_sign_hutch", 1830, 470, "RABBITS: do not add", 240),
+        *[f'( type: "NpcSpawn", px: [{x}, {g - 20}], size: [28, 20], fields: ( character_id: "rabbit", '
+          f'brain_override: "patrol_peaceful", patrol_radius: 32.0, prompt: "Inspect", dialogue_id: "hall_rabbit" ) ),'
+          for x in MEADOW_RABBIT_X],
         meadow_enemy(1, "npc_dividing_mite", 1700, g, 40, 52, "dividing_mite"),
         meadow_enemy(2, "npc_dividing_mite", 2100, g, 40, 52, "dividing_mite"),
         meadow_enemy(3, "npc_puppy_slug", 2240, g, 28, 44, "combatant", "patroller"),
