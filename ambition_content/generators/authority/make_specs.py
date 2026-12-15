@@ -150,7 +150,8 @@ def concourse():
         start(rid, 540, FLOOR),
         sign("concourse_sign_gate", 300, FLOOR - 360, "LEGAL: THE CONCOURSE", 300),
         # Information.
-        resident("npc_authority_gate_specialist", "concourse_gate_specialist", 250, FLOOR),
+        # The gate specialist minds the dialer, clear of the ring's way out.
+        resident("npc_authority_gate_specialist", "concourse_gate_specialist", 485, FLOOR),
         resident("npc_authority_soldier_female", "concourse_trooper", 640, FLOOR),
         resident("npc_authority_information", "authority_information", 760, FLOOR),
         sign("concourse_sign_information", 760, 380, "INFORMATION", 200),
