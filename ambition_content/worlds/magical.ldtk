@@ -11,7 +11,7 @@
 	"iid": "ambition-magical-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 1009845,
+	"nextUid": 1009858,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -11125,6 +11125,92 @@
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
 								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Default", "__tile": null, "defUid": 1009168, "realEditorValues": [] }
 							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [71,30],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1140,
+							"__worldY": 490,
+							"iid": "Prop-1009845",
+							"width": 170,
+							"height": 150,
+							"defUid": 4351,
+							"px": [1140,490],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "garden_squelch_embassy", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["garden_squelch_embassy"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "garden_squelch_embassy", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["garden_squelch_embassy"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": null, "__tile": null, "defUid": 1009603, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [63,27],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 1015,
+							"__worldY": 444,
+							"iid": "DebugLabel-1009846",
+							"width": 420,
+							"height": 24,
+							"defUid": 2007,
+							"px": [1015,444],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "garden_embassy_sign", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["garden_embassy_sign"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "EMBASSY OF MAGIC  (lemonade, free to the polite)", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["EMBASSY OF MAGIC  (lemonade, free to the polite)"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [82,37],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 1319,
+							"__worldY": 592,
+							"iid": "NpcSpawn-1009847",
+							"width": 34,
+							"height": 48,
+							"defUid": 2006,
+							"px": [1319,592],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "squelch", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["squelch"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "magical_squelch_embassy", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["magical_squelch_embassy"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "patrol_radius", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4123, "realEditorValues": [] },
+								{ "__identifier": "path_id", "__type": "String", "__value": null, "__tile": null, "defUid": 4343, "realEditorValues": [] },
+								{ "__identifier": "requires_facing", "__type": "Bool", "__value": false, "__tile": null, "defUid": 7038, "realEditorValues": [] },
+								{ "__identifier": "present_when", "__type": "String", "__value": null, "__tile": null, "defUid": 1009372, "realEditorValues": [] }
+							]
 						}
 					]
 				},
@@ -12776,6 +12862,142 @@
 									"params": ["square_house_door"]
 								}] }
 							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [77,37],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 3285,
+							"__worldY": 597,
+							"iid": "NpcSpawn-1009848",
+							"width": 27,
+							"height": 43,
+							"defUid": 2006,
+							"px": [1237,597],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "teapot", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["teapot"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "magical_teapot", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["magical_teapot"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "patrol_radius", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4123, "realEditorValues": [] },
+								{ "__identifier": "path_id", "__type": "String", "__value": null, "__tile": null, "defUid": 4343, "realEditorValues": [] },
+								{ "__identifier": "requires_facing", "__type": "Bool", "__value": false, "__tile": null, "defUid": 7038, "realEditorValues": [] },
+								{ "__identifier": "present_when", "__type": "String", "__value": null, "__tile": null, "defUid": 1009372, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [81,38],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 3345,
+							"__worldY": 612,
+							"iid": "NpcSpawn-1009849",
+							"width": 27,
+							"height": 28,
+							"defUid": 2006,
+							"px": [1297,612],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "teacup", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["teacup"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "magical_teacup", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["magical_teacup"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "patrol_radius", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4123, "realEditorValues": [] },
+								{ "__identifier": "path_id", "__type": "String", "__value": null, "__tile": null, "defUid": 4343, "realEditorValues": [] },
+								{ "__identifier": "requires_facing", "__type": "Bool", "__value": false, "__tile": null, "defUid": 7038, "realEditorValues": [] },
+								{ "__identifier": "present_when", "__type": "String", "__value": null, "__tile": null, "defUid": 1009372, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [107,36],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 3762,
+							"__worldY": 591,
+							"iid": "NpcSpawn-1009850",
+							"width": 32,
+							"height": 49,
+							"defUid": 2006,
+							"px": [1714,591],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "helmfoot", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["helmfoot"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "magical_helmfoot", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["magical_helmfoot"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "patrol_radius", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4123, "realEditorValues": [] },
+								{ "__identifier": "path_id", "__type": "String", "__value": null, "__tile": null, "defUid": 4343, "realEditorValues": [] },
+								{ "__identifier": "requires_facing", "__type": "Bool", "__value": false, "__tile": null, "defUid": 7038, "realEditorValues": [] },
+								{ "__identifier": "present_when", "__type": "String", "__value": null, "__tile": null, "defUid": 1009372, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [138,36],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 4269,
+							"__worldY": 586,
+							"iid": "NpcSpawn-1009851",
+							"width": 38,
+							"height": 54,
+							"defUid": 2006,
+							"px": [2221,586],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "fan_belly", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["fan_belly"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "magical_fan_belly", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["magical_fan_belly"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "patrol_radius", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4123, "realEditorValues": [] },
+								{ "__identifier": "path_id", "__type": "String", "__value": null, "__tile": null, "defUid": 4343, "realEditorValues": [] },
+								{ "__identifier": "requires_facing", "__type": "Bool", "__value": false, "__tile": null, "defUid": 7038, "realEditorValues": [] },
+								{ "__identifier": "present_when", "__type": "String", "__value": null, "__tile": null, "defUid": 1009372, "realEditorValues": [] }
+							]
 						}
 					]
 				},
@@ -14402,6 +14624,40 @@
 									"id": "V_String",
 									"params": ["hollow_star_rib"]
 								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [117,33],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 2904,
+							"__worldY": 1304,
+							"iid": "NpcSpawn-1009856",
+							"width": 40,
+							"height": 40,
+							"defUid": 2006,
+							"px": [1880,536],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "avecicicic", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["avecicicic"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "magical_avecicicic", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["magical_avecicicic"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "patrol_radius", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4123, "realEditorValues": [] },
+								{ "__identifier": "path_id", "__type": "String", "__value": null, "__tile": null, "defUid": 4343, "realEditorValues": [] },
+								{ "__identifier": "requires_facing", "__type": "Bool", "__value": false, "__tile": null, "defUid": 7038, "realEditorValues": [] },
+								{ "__identifier": "present_when", "__type": "String", "__value": null, "__tile": null, "defUid": 1009372, "realEditorValues": [] }
 							]
 						}
 					]
@@ -16178,6 +16434,108 @@
 									"id": "V_String",
 									"params": ["road_spring_crates"]
 								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [99,37],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 6192,
+							"__worldY": 594,
+							"iid": "NpcSpawn-1009852",
+							"width": 33,
+							"height": 46,
+							"defUid": 2006,
+							"px": [1584,594],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "nettle_cap", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["nettle_cap"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "magical_nettle_cap", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["magical_nettle_cap"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "patrol_radius", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4123, "realEditorValues": [] },
+								{ "__identifier": "path_id", "__type": "String", "__value": null, "__tile": null, "defUid": 4343, "realEditorValues": [] },
+								{ "__identifier": "requires_facing", "__type": "Bool", "__value": false, "__tile": null, "defUid": 7038, "realEditorValues": [] },
+								{ "__identifier": "present_when", "__type": "String", "__value": null, "__tile": null, "defUid": 1009372, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [142,38],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 6895,
+							"__worldY": 609,
+							"iid": "NpcSpawn-1009853",
+							"width": 27,
+							"height": 31,
+							"defUid": 2006,
+							"px": [2287,609],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "clack", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["clack"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "magical_clack", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["magical_clack"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "patrol_radius", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4123, "realEditorValues": [] },
+								{ "__identifier": "path_id", "__type": "String", "__value": null, "__tile": null, "defUid": 4343, "realEditorValues": [] },
+								{ "__identifier": "requires_facing", "__type": "Bool", "__value": false, "__tile": null, "defUid": 7038, "realEditorValues": [] },
+								{ "__identifier": "present_when", "__type": "String", "__value": null, "__tile": null, "defUid": 1009372, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [164,37],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 7241,
+							"__worldY": 600,
+							"iid": "NpcSpawn-1009854",
+							"width": 35,
+							"height": 40,
+							"defUid": 2006,
+							"px": [2633,600],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "rindle", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["rindle"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "magical_rindle", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["magical_rindle"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "patrol_radius", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4123, "realEditorValues": [] },
+								{ "__identifier": "path_id", "__type": "String", "__value": null, "__tile": null, "defUid": 4343, "realEditorValues": [] },
+								{ "__identifier": "requires_facing", "__type": "Bool", "__value": false, "__tile": null, "defUid": 7038, "realEditorValues": [] },
+								{ "__identifier": "present_when", "__type": "String", "__value": null, "__tile": null, "defUid": 1009372, "realEditorValues": [] }
 							]
 						}
 					]
@@ -32058,6 +32416,46 @@
 									"params": ["wastes_fallen_branch"]
 								}] }
 							]
+						},
+						{
+							"__identifier": "EnemySpawn",
+							"__grid": [103,29],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF6B6B",
+							"__worldX": 14588,
+							"__worldY": 2516,
+							"iid": "EnemySpawn-1009857",
+							"width": 76,
+							"height": 108,
+							"defUid": 2008,
+							"px": [1660,468],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "magical_void_wastes_void_wyvern", "__tile": null, "defUid": 3018, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["magical_void_wastes_void_wyvern"]
+								}] },
+								{ "__identifier": "brain", "__type": "String", "__value": "combatant", "__tile": null, "defUid": 3019, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["combatant"]
+								}] },
+								{ "__identifier": "character_id", "__type": "String", "__value": "void_wyvern", "__tile": null, "defUid": 6854, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["void_wyvern"]
+								}] },
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 8092, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReenter"]
+								}] },
+								{ "__identifier": "path_id", "__type": "String", "__value": null, "__tile": null, "defUid": 4344, "realEditorValues": [] },
+								{ "__identifier": "mounted_on", "__type": "EntityRef", "__value": null, "__tile": null, "defUid": 6805, "realEditorValues": [] },
+								{ "__identifier": "disposition", "__type": "String", "__value": null, "__tile": null, "defUid": 6857, "realEditorValues": [] },
+								{ "__identifier": "brain_profile", "__type": "String", "__value": null, "__tile": null, "defUid": 6859, "realEditorValues": [] },
+								{ "__identifier": "depth_plane", "__type": "String", "__value": null, "__tile": null, "defUid": 6895, "realEditorValues": [] },
+								{ "__identifier": "path_ref", "__type": "EntityRef", "__value": null, "__tile": null, "defUid": 6858, "realEditorValues": [] },
+								{ "__identifier": "grounding", "__type": "String", "__value": null, "__tile": null, "defUid": 7044, "realEditorValues": [] }
+							]
 						}
 					]
 				},
@@ -34188,6 +34586,40 @@
 									"id": "V_String",
 									"params": ["heights_west_clouds"]
 								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [74,37],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 3234,
+							"__worldY": -167,
+							"iid": "NpcSpawn-1009855",
+							"width": 28,
+							"height": 39,
+							"defUid": 2006,
+							"px": [1186,601],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "belle_bloom", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["belle_bloom"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "magical_belle_bloom", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["magical_belle_bloom"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "patrol_radius", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4123, "realEditorValues": [] },
+								{ "__identifier": "path_id", "__type": "String", "__value": null, "__tile": null, "defUid": 4343, "realEditorValues": [] },
+								{ "__identifier": "requires_facing", "__type": "Bool", "__value": false, "__tile": null, "defUid": 7038, "realEditorValues": [] },
+								{ "__identifier": "present_when", "__type": "String", "__value": null, "__tile": null, "defUid": 1009372, "realEditorValues": [] }
 							]
 						}
 					]
