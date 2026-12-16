@@ -194,9 +194,11 @@ def builders(kit):
                'action: "ResetEncounter", target_encounter: "" ) ),'),
               health("service_first_aid", 560, floor),
               kit.label("reaper_notice", 480, 240, "GRAM REAPER / Final checkout", 540)]
-        e += painted_door(f"{rid}_lift", "the service lift to the wing entrance", 160, floor,
+        e += platform("service_lift_step_lower", 96, floor - 48, 128)
+        e += platform("service_lift_step_upper", 140, floor - 96, 120)
+        e += painted_door(f"{rid}_lift", "the service lift to the wing entrance", 160, floor - 96,
                           LANDING, f"{LANDING}_service")
-        e.append(kit.lock_wall(f"{rid}_lift_lock", "the service lift gate", 148, floor - 126, 72, 126,
+        e.append(kit.lock_wall(f"{rid}_lift_lock", "the service lift gate", 148, floor - 222, 72, 126,
                                f"world.switch_on {SHORTCUT}", "hylbert_lift_gate"))
         return finish(rid, e, "The service landing. Restore the lift before the last guest.")
 
@@ -212,7 +214,8 @@ def builders(kit):
                             f"boss.cleared {BOSS}", "hylbert_treasury_seal"),
               (f'( type: "BossSpawn", px: [{955 - boss_w // 2}, {floor - 14 - boss_h}], size: [{boss_w}, {boss_h}], '
                f'fields: ( name: "Gram Reaper", brain: "PhaseScript:gram_reaper_boss", encounter_id: "{BOSS}" ) ),')]
-        for i, (x, y, w) in enumerate([(224, 608, 160), (1184, 608, 160)]):
+        for i, (x, y, w) in enumerate([(144, 656, 80), (224, 608, 160),
+                                       (1184, 608, 160), (1344, 656, 64)]):
             e += platform(f"reaper_ledge_{i}", x, y, w)
         return finish(rid, e, "The Gram Reaper. The treasury opens after the final checkout.")
 
