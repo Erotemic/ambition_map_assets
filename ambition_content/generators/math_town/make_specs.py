@@ -68,6 +68,7 @@ import gates  # noqa: E402
 import haunted_wing  # noqa: E402
 import shifting_wing  # noqa: E402
 from district_kit import HALL_OF_BOSSES_LDTK, make_rooms, paint_text, run, supports  # noqa: E402
+from district_kit import prop as district_prop  # noqa: E402
 
 MATH_LDTK = default_worlds_dir() / "math.ldtk"
 INTRO_LDTK = default_worlds_dir() / "fantasy.ldtk"
@@ -808,6 +809,8 @@ def counting_gardens():
 INTERIOR = "math_interior"
 INSIDE_FLOOR = 64
 INSIDE_CEILING = 32
+# Let the floor trim cover the bottom of the wall.
+WALL_FLOOR_OVERLAP = 4
 COUNTER_H, GALLERY_FLOOR, PLATFORM_FLOOR, PIECE_MARGIN = 40, 90, 60, 6
 
 
@@ -1185,12 +1188,17 @@ def pick(group, variant, kind, x, bottom, k=0):
     return piece(f"pick.{group}.{variant}.{k}", kind, x, bottom)
 
 
+def wall_panel(name, kind, x, y, w, h):
+    # Use the terrain plane so the wall and the room shell meet in perspective.
+    return district_prop(name, kind, x, y, w, h, draw="Structure", scenery_depth=-0.5)
+
+
 def walls(w, floor, paper=None):
     """A guest room's walls, ceiling to floor: the paper `paper`, or (None)
     every paper as a variant of the group `paper`."""
     def wall(name, paper):
-        return (f'( type: "Prop", px: [0, {INSIDE_CEILING}], size: [{w}, {floor - INSIDE_CEILING}], '
-                f'fields: ( name: "{name}", kind: "math_hotel_wall_{paper}" ) ),')
+        height = floor - INSIDE_CEILING + WALL_FLOOR_OVERLAP
+        return wall_panel(name, f"math_hotel_wall_{paper}", 0, INSIDE_CEILING, w, height)
     if paper:
         return [wall("guest_wall", paper)]
     return [wall(f"pick.paper.{paper}.0", paper) for paper in PAPERS]
@@ -1431,8 +1439,8 @@ def courtyard():
     floor = h - 64
     wall_height = 220
     e = [
-        (f'( type: "Prop", px: [0, {floor - wall_height}], size: [{w}, {wall_height}], '
-         f'fields: ( name: "courtyard_wall", kind: "math_hotel_courtyard_wall" ) ),'),
+        wall_panel("courtyard_wall", "math_hotel_courtyard_wall", 0, floor - wall_height, w,
+                   wall_height + WALL_FLOOR_OVERLAP),
         solid("floor", 0, floor, w, 64),
         (f'( type: "Prop", px: [0, {floor}], size: [{w}, 64], fields: ( name: "courtyard_ground", '
          f'kind: "math_hotel_courtyard_ground", draw: "Enclosure" ) ),'),
@@ -2197,11 +2205,11 @@ def main(argv):
                         "--add-field", "look:String:", "--in-place")
         if code and "already" not in out and "duplicate" not in out.lower():
             return code
-        # A corridor's floor is drawn over its solid (`draw: "Enclosure"`).
-        code, out = run("def", "update-entity", "Prop", str(MATH_LDTK),
-                        "--add-field", "draw:String:", "--in-place")
-        if code and "already" not in out and "duplicate" not in out.lower():
-            return code
+        for field in ("draw:String:", "scenery_depth:Float:"):
+            code, out = run("def", "update-entity", "Prop", str(MATH_LDTK),
+                            "--add-field", field, "--in-place")
+            if code and "already" not in out and "duplicate" not in out.lower():
+                return code
         # A door of the hotel draws a door skin (`LoadingZonePresentation::SceneDoor`).
         code, out = run("def", "update-entity", "LoadingZone", str(MATH_LDTK),
                         "--add-field", "door_skin:String:", "--in-place")

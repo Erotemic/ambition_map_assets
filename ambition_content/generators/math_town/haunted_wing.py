@@ -90,7 +90,7 @@ def builders(kit):
         panel_h = round(box_w * 4 / 3)
         top = 32 - min(panel_h - wall_height, 32)
         lefts = [k * panel_w for k in range(quarters // 4)] + ([w - panel_w] if quarters % 4 else [])
-        e = [prop(f"{rid}_wall_{i}", "hylbert_wallpaper_panel", min(round(x), w - box_w), top, box_w, panel_h)
+        e = [kit.wall_panel(f"{rid}_wall_{i}", "hylbert_wallpaper_panel", min(round(x), w - box_w), top, box_w, panel_h)
              for i, x in enumerate(lefts)]
         e += [kit.solid("ceiling", 0, 0, w, 32),
               kit.solid("west_wall", 0, 32, 16, floor - 128),
