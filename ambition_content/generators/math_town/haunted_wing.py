@@ -109,7 +109,7 @@ def builders(kit):
         opposite = "west" if direction == "east" else "east"
         return kit.edge(f"{rid}_{direction}", "through the haunted wing",
                         w - 16 if direction == "east" else 0, FLOORS[rid] - 96, 96,
-                        other, f"{other}_{opposite}")
+                        other, f"{other}_{opposite}", continuous=True)
 
     def finish(rid, e, title):
         return rid, kit.room(rid, e, title, theme="math_haunted",
@@ -122,7 +122,8 @@ def builders(kit):
                           kit.LOBBY, f"{kit.LOBBY}_spectral")
         e += painted_door(f"{rid}_service", "the service lift", 360, floor - 160,
                           SERVICE, f"{SERVICE}_lift")
-        e += platform("service_lift_step", 224, floor - 80, 112)
+        e += platform("service_lift_step", 168, floor - 56, 120)
+        e += platform("service_lift_step_upper", 252, floor - 112, 112)
         e += platform("service_lift_landing", 340, floor - 160, 112)
         e += [kit.solid("landing_west_wall", 0, floor - 96, 16, 96),
               # The lift's gate, shut over its door until the breaker below
@@ -157,8 +158,8 @@ def builders(kit):
               prop("the_spectral_gap", "hylbert_spectral_gap", 608, floor - 112, 384, 336),
               *marble("gap_bottom", 608, 928, 384)]
         # The upper path crosses the gap. The lower steps let a fallen body return.
-        for i, (x, y, w) in enumerate([(648, 640, 112), (824, 592, 112),
-                                       (624, 848, 112), (752, 768, 112), (872, 688, 112)]):
+        for i, (x, y, w) in enumerate([(648, 640, 112), (784, 592, 120), (928, 640, 96),
+                                       (624, 864, 112), (752, 800, 112), (872, 736, 112)]):
             e += platform(f"gap_step_{i}", x, y, w)
         e += [enemy(rid, 1, "eigenghost", 610, 536, 48, 60),
               enemy(rid, 2, "spectral_perturbation", 1020, 500, 64, 62),
@@ -193,8 +194,12 @@ def builders(kit):
                'action: "ResetEncounter", target_encounter: "" ) ),'),
               health("service_first_aid", 560, floor),
               kit.label("reaper_notice", 480, 240, "GRAM REAPER / Final checkout", 540)]
-        e += painted_door(f"{rid}_lift", "the service lift to the wing entrance", 160, floor,
+        e += platform("service_lift_step_lower", 520, floor - 64, 112)
+        e += platform("service_lift_step_upper", 368, floor - 112, 128)
+        e += painted_door(f"{rid}_lift", "the service lift to the wing entrance", 388, floor - 112,
                           LANDING, f"{LANDING}_service")
+        e.append(kit.lock_wall(f"{rid}_lift_lock", "the service lift gate", 376, floor - 238, 72, 126,
+                               f"world.switch_on {SHORTCUT}", "hylbert_lift_gate"))
         return finish(rid, e, "The service landing. Restore the lift before the last guest.")
 
     def arena():
@@ -209,7 +214,8 @@ def builders(kit):
                             f"boss.cleared {BOSS}", "hylbert_treasury_seal"),
               (f'( type: "BossSpawn", px: [{955 - boss_w // 2}, {floor - 14 - boss_h}], size: [{boss_w}, {boss_h}], '
                f'fields: ( name: "Gram Reaper", brain: "PhaseScript:gram_reaper_boss", encounter_id: "{BOSS}" ) ),')]
-        for i, (x, y, w) in enumerate([(224, 608, 160), (1184, 608, 160)]):
+        for i, (x, y, w) in enumerate([(144, 656, 80), (224, 608, 160),
+                                       (1184, 608, 160), (1344, 656, 64)]):
             e += platform(f"reaper_ledge_{i}", x, y, w)
         return finish(rid, e, "The Gram Reaper. The treasury opens after the final checkout.")
 
@@ -219,9 +225,9 @@ def builders(kit):
         e += [join(rid, "west", ARENA), kit.solid("vault_east_wall", 784, floor - 96, 16, 96),
               chest("the spectral wing's unclaimed deposits", 420, floor, 250),
               health("treasury_first_aid", 580, floor)]
-        e += painted_door(f"{rid}_return", "the lift back to the wing entrance", 160, floor,
-                          LANDING, f"{LANDING}_entry")
-        # The return lift has no entrance at its destination.
+        e += painted_door(f"{rid}_return", "staff lift to the lobby", 160, floor,
+                          kit.LOBBY, f"{kit.LOBBY}_staff")
+        # The staff door in the lobby is for arrivals.
         e[-1] = e[-1].replace("bidirectional: true", "bidirectional: false")
         return finish(rid, e, "The unclaimed deposits. The hotel can always take one more.")
 
