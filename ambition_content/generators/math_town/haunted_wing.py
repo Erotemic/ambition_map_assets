@@ -194,11 +194,11 @@ def builders(kit):
                'action: "ResetEncounter", target_encounter: "" ) ),'),
               health("service_first_aid", 560, floor),
               kit.label("reaper_notice", 480, 240, "GRAM REAPER / Final checkout", 540)]
-        e += platform("service_lift_step_lower", 96, floor - 48, 128)
-        e += platform("service_lift_step_upper", 140, floor - 96, 120)
-        e += painted_door(f"{rid}_lift", "the service lift to the wing entrance", 160, floor - 96,
+        e += platform("service_lift_step_lower", 520, floor - 64, 112)
+        e += platform("service_lift_step_upper", 368, floor - 112, 128)
+        e += painted_door(f"{rid}_lift", "the service lift to the wing entrance", 388, floor - 112,
                           LANDING, f"{LANDING}_service")
-        e.append(kit.lock_wall(f"{rid}_lift_lock", "the service lift gate", 148, floor - 222, 72, 126,
+        e.append(kit.lock_wall(f"{rid}_lift_lock", "the service lift gate", 376, floor - 238, 72, 126,
                                f"world.switch_on {SHORTCUT}", "hylbert_lift_gate"))
         return finish(rid, e, "The service landing. Restore the lift before the last guest.")
 
