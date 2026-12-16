@@ -43,6 +43,7 @@ terminal. `specs/gate_network/make_gates.py` turns an old Gate 7 into it.
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 import tempfile
@@ -131,6 +132,10 @@ KNOT_LEVER = "math_roots_knot_lever"
 CONJECTURES = "math_conjectures"
 #: East of the woods by a side exit, floors level: the Fibonacci Meadow.
 MEADOW = "math_fibonacci_meadow"
+TAKAGI_ASCENT = "math_takagi_ascent"
+TAKAGI_SADDLE = "math_takagi_saddle"
+CANTOR_GORGE = "math_cantor_gorge"
+MOUNTAIN_COLLISION = HERE.parents[4] / "tools" / "ambition_editor" / "authoring" / "math_mountains_v12_collision.json"
 #: Under the gate hall, down a hole in its floor (a ladder down it).
 HANOI = "math_tower_of_hanoi"
 #: The aqueduct's deck over the gate hall's roof, from the street to Zeno's.
@@ -146,6 +151,19 @@ STREET_W, COMMONS_W, GARDENS_W = 3200, 1792, 1920
 COMMONS_X = STREET_X + STREET_W
 GARDENS_X = COMMONS_X + COMMONS_W
 WOODS_X = GARDENS_X + GARDENS_W
+MEADOW_X = WOODS_X + 2560
+MEADOW_W = 2400
+MEADOW_FLOOR = 704
+MOUNTAIN_FLOOR_Y = 560
+TAKAGI_ZERO_Y = 1472
+CANTOR_ZERO_Y = 1408
+TAKAGI_WEST, TAKAGI_CREST, TAKAGI_EAST = -384, 1856, 4272
+CANTOR_MOUTH, CANTOR_SEAM, CANTOR_EAST = 0, 240, 2080
+TAKAGI_SUMMIT = 1152
+MOUNTAIN_BOTTOM = 192
+TAKAGI_X = MEADOW_X + MEADOW_W
+SADDLE_X = TAKAGI_X + TAKAGI_CREST - TAKAGI_WEST
+CANTOR_X = SADDLE_X + TAKAGI_EAST - TAKAGI_CREST + CANTOR_SEAM - CANTOR_MOUTH
 #: The hole in the gate hall's floor down to the Tower of Hanoi (hall x),
 #: between the Manifest Office's booth and the west ledge, out of the way
 #: from the gate to the street.
@@ -208,7 +226,10 @@ ROOMS_AT = {
     ROOTS: (WOODS_X + 2288 - 96 - 1600, 1600, 640),
     # At the west end of the woods, west of the roots.
     CONJECTURES: (WOODS_X, 592, 640),
-    MEADOW: (WOODS_X + 2560, 2400, 768),
+    MEADOW: (MEADOW_X, MEADOW_W, 768),
+    TAKAGI_ASCENT: (TAKAGI_X, TAKAGI_CREST - TAKAGI_WEST, TAKAGI_ZERO_Y + MOUNTAIN_BOTTOM),
+    TAKAGI_SADDLE: (SADDLE_X, CANTOR_X - SADDLE_X, TAKAGI_ZERO_Y + MOUNTAIN_BOTTOM),
+    CANTOR_GORGE: (CANTOR_X, CANTOR_EAST - CANTOR_SEAM, CANTOR_ZERO_Y + MOUNTAIN_BOTTOM),
 }
 #: Vertical room positions. Rooms touch at their edge exits.
 ROOMS_Y = {
@@ -231,7 +252,10 @@ ROOMS_Y = {
     # Right under the gate hall.
     HANOI: ROOMS_AT[STREET][2],
     # Level with the woods, east of them.
-    MEADOW: 560 - 704,
+    MEADOW: MOUNTAIN_FLOOR_Y - MEADOW_FLOOR,
+    TAKAGI_ASCENT: MOUNTAIN_FLOOR_Y - TAKAGI_ZERO_Y,
+    TAKAGI_SADDLE: MOUNTAIN_FLOOR_Y - TAKAGI_ZERO_Y,
+    CANTOR_GORGE: MOUNTAIN_FLOOR_Y - CANTOR_ZERO_Y,
 }
 
 ROOMS_AT.update(haunted_wing.ROOMS_AT)
@@ -319,7 +343,7 @@ def gate(ring, portal, zone, x, floor, to_room, to_zone, name):
 DANGEROUS = {"math_zeno_aqueduct", *haunted_wing.ROOMS_AT, *shifting_wing.ROOMS_AT}
 
 
-def room(rid, entities, label_text, theme=BIOME, *, bg=BG, music=MUSIC, zoom=None, camera_offset=None, practice=False, backdrop=None):
+def room(rid, entities, label_text, theme=BIOME, *, bg=BG, music=MUSIC, zoom=None, camera_offset=None, practice=False, backdrop=None, paint=()):
     world_x, w, h = ROOMS_AT[rid]
     danger = "\n    dangerous: true," if rid in DANGEROUS else ""
     if practice:
@@ -329,7 +353,10 @@ def room(rid, entities, label_text, theme=BIOME, *, bg=BG, music=MUSIC, zoom=Non
     offset = f", target_offset_y: {camera_offset}" if camera_offset is not None else ""
     # The room's ladders are painted as it is made (`PAINT`), so the room made
     # alone (`level regenerate`) keeps them.
-    painted = paint_text([(layer, value, px, size) for room_id, layer, value, px, size in PAINT if room_id == rid])
+    painted = paint_text([
+        *((layer, value, px, size) for room_id, layer, value, px, size in PAINT if room_id == rid),
+        *paint,
+    ])
     fixtures = [
         f'( type: "CameraZone", px: [0, 0], size: [{w}, {h}], fields: ( id: "{rid}_camera", name: "{rid}_camera", mode: "Default"{zoomed}{offset} ) ),',
     ]
@@ -1955,7 +1982,6 @@ def tower_of_hanoi():
 
 #: The meadow (`math_meadow_props.py` draws on these): the ground, the
 #: squares (x0, side; their tops walked), the ledge up to the last.
-MEADOW_FLOOR = 704
 MEADOW_SQUARES = ((900, 32), (932, 32), (964, 64), (1028, 96), (1124, 160), (1284, 256))
 MEADOW_LEDGE = (1222, 1282, 496)
 # Eight escaped rabbits, real peaceful actors on the walk plane.
@@ -1990,8 +2016,9 @@ def fibonacci_meadow():
         framed("meadow_field", "meadow_field", 1590, 380),
         solid("ground", 0, g, w, h - g),
         solid("west_wall", 0, 0, WALL, g - 112),
-        solid("east_wall", w - WALL, 0, WALL, g),
+        solid("east_wall", w - WALL, 0, WALL, g - 112),
         edge(f"{rid}_west", "back to the Fractal Woods", 0, g - 96, 96, WOODS, f"{WOODS}_east"),
+        edge(f"{rid}_east", "to the Takagi Mountains", w - WALL, g - 96, 96, TAKAGI_ASCENT, f"{TAKAGI_ASCENT}_west"),
         f'( type: "PlayerStart", px: [260, {g - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
         *[walk(f"square_{i}", x0, g - side, side) for i, (x0, side) in enumerate(MEADOW_SQUARES)],
         walk("square_ledge", MEADOW_LEDGE[0], MEADOW_LEDGE[2], MEADOW_LEDGE[1] - MEADOW_LEDGE[0]),
@@ -2003,17 +2030,63 @@ def fibonacci_meadow():
         label("meadow_sign_spiral", 900, 380, "GOLDEN SPIRAL (unrolled for your convenience)", 400),
         label("meadow_sign_hutch", 1830, 470, "RABBITS: do not add", 240),
         *[f'( type: "NpcSpawn", px: [{x}, {g - 20}], size: [28, 20], fields: ( character_id: "rabbit", '
-          f'brain_override: "patrol_peaceful", patrol_radius: 32.0, prompt: "Inspect", dialogue_id: "hall_rabbit" ) ),'
+          f'brain_override: "patrol_peaceful", patrol_radius: 32.0, prompt: "Inspect", dialogue_id: "hall_rabbit", requires_facing: false ) ),'
           for x in MEADOW_RABBIT_X],
         meadow_enemy(1, "npc_dividing_mite", 1700, g, 40, 52, "dividing_mite"),
         meadow_enemy(2, "npc_dividing_mite", 2100, g, 40, 52, "dividing_mite"),
         meadow_enemy(3, "npc_puppy_slug", 2240, g, 28, 44, "combatant", "patroller"),
     ]
-    return rid, room(rid, e, "The Fibonacci Meadow: it adds up.")
+    return rid, room(rid, e, "The Fibonacci Meadow: it adds up.", backdrop="scenery_math_fibonacci_meadow")
+
+
+def mountain_room(rid, spans, zero_y, spawn_x, spawn_y, exits):
+    """Convert the study rectangles to room-local Collision cells."""
+    proposal = json.loads(MOUNTAIN_COLLISION.read_text())
+    if proposal["grid"] != WALL or proposal["rectangle_order"] != ["left", "right", "top", "bottom"]:
+        raise ValueError(f"Unexpected collision format in {MOUNTAIN_COLLISION}")
+    paint = []
+    offset = 0
+    for section, west, east in spans:
+        for left, right, top, bottom in proposal[section]["solids"]:
+            left, right = max(left, west), min(right, east)
+            if left < right:
+                paint.append(("Collision", 1, (offset + left - west, zero_y - top), (right - left, top - bottom)))
+        offset += east - west
+    _, width, _ = ROOMS_AT[rid]
+    entities = [
+        f'( type: "PlayerStart", px: [{spawn_x}, {zero_y - spawn_y - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
+    ]
+    for side, title, landing_y, target, continuous in exits:
+        x = 0 if side == "west" else width - WALL
+        target_side = "east" if side == "west" else "west"
+        entities.append(edge(f"{rid}_{side}", title, x, zero_y - landing_y - 96, 96, target,
+                             f"{target}_{target_side}", continuous=continuous))
+    return rid, room(rid, entities, "", paint=paint, backdrop=f"scenery_{rid}")
+
+
+def takagi_ascent():
+    return mountain_room(TAKAGI_ASCENT, [("takagi", TAKAGI_WEST, TAKAGI_CREST)], TAKAGI_ZERO_Y, 144, 0, (
+        ("west", "back to the Fibonacci Meadow", 0, MEADOW, False),
+        ("east", "across the Takagi summit", TAKAGI_SUMMIT, TAKAGI_SADDLE, True),
+    ))
+
+
+def takagi_saddle():
+    spans = [("takagi", TAKAGI_CREST, TAKAGI_EAST), ("cantor", CANTOR_MOUTH, CANTOR_SEAM)]
+    return mountain_room(TAKAGI_SADDLE, spans, TAKAGI_ZERO_Y, 48, TAKAGI_SUMMIT, (
+        ("west", "back across the Takagi summit", TAKAGI_SUMMIT, TAKAGI_ASCENT, True),
+        ("east", "to Cantor Gorge", 0, CANTOR_GORGE, True),
+    ))
+
+
+def cantor_gorge():
+    return mountain_room(CANTOR_GORGE, [("cantor", CANTOR_SEAM, CANTOR_EAST)], CANTOR_ZERO_Y, 80, 0, (
+        ("west", "back to the Takagi Mountains", 0, TAKAGI_SADDLE, True),
+    ))
 
 
 # Move the east rooms before the rooms that use their old positions.
-ROOMS = (fibonacci_meadow, fractal_woods, mobius_mine, fractal_roots, conjectures,
+ROOMS = (cantor_gorge, takagi_saddle, takagi_ascent, fibonacci_meadow, fractal_woods, mobius_mine, fractal_roots, conjectures,
          counting_gardens, tessellation_commons, street, hotel_square, aqueduct_end, zeno_aqueduct, gate_hall,
          cafe, surveyors_office, observatory, hotel_lobby, hotel_corridor, hotel_lift,
          hotel_ballroom, hotel_floor, guest_room, guest_room_twin, guest_suite, girdle_apartment, courtyard,
