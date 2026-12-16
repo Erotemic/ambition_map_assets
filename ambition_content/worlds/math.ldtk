@@ -11,7 +11,7 @@
 	"iid": "ambition-math-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 215315,
+	"nextUid": 215611,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -33891,90 +33891,31 @@
 						},
 						{
 							"__identifier": "LoadingZone",
-							"__grid": [58,22],
+							"__grid": [59,24],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FFD166",
-							"__worldX": 9436,
-							"__worldY": 2756,
-							"iid": "LoadingZone-211935",
-							"width": 88,
-							"height": 156,
+							"__worldX": 9450,
+							"__worldY": 2792,
+							"iid": "LoadingZone-215322",
+							"width": 60,
+							"height": 120,
 							"defUid": 2002,
-							"px": [936,356],
+							"px": [950,392],
 							"fieldInstances": [
-								{ "__identifier": "id", "__type": "String", "__value": "math_hotel_lobby_lift", "__tile": null, "defUid": 3002, "realEditorValues": [{
+								{ "__identifier": "id", "__type": "String", "__value": "math_hotel_lobby_staff", "__tile": null, "defUid": 3002, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["math_hotel_lobby_lift"]
+									"params": ["math_hotel_lobby_staff"]
 								}] },
-								{ "__identifier": "name", "__type": "String", "__value": "into the lift", "__tile": null, "defUid": 3003, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "staff door", "__tile": null, "defUid": 3003, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["into the lift"]
+									"params": ["staff door"]
 								}] },
 								{ "__identifier": "activation", "__type": "String", "__value": "Door", "__tile": null, "defUid": 3004, "realEditorValues": [] },
-								{ "__identifier": "target_room", "__type": "String", "__value": "math_hotel_lift", "__tile": null, "defUid": 3005, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["math_hotel_lift"]
-								}] },
-								{ "__identifier": "target_zone", "__type": "String", "__value": "math_hotel_lift_door", "__tile": null, "defUid": 3006, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["math_hotel_lift_door"]
-								}] },
-								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
 								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "SceneArt", "__tile": null, "defUid": 210871, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["SceneArt"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "Prop",
-							"__grid": [65,25],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#9966CC",
-							"__worldX": 9546,
-							"__worldY": 2800,
-							"iid": "Prop-213528",
-							"width": 24,
-							"height": 40,
-							"defUid": 4351,
-							"px": [1046,400],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "lobby_call_button", "__tile": null, "defUid": 4349, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["lobby_call_button"]
-								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "math_hotel_call_button", "__tile": null, "defUid": 4350, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["math_hotel_call_button"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "Prop",
-							"__grid": [57,19],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#9966CC",
-							"__worldX": 9420,
-							"__worldY": 2712,
-							"iid": "Prop-213181",
-							"width": 120,
-							"height": 200,
-							"defUid": 4351,
-							"px": [920,312],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "lobby_lift_doors", "__tile": null, "defUid": 4349, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["lobby_lift_doors"]
-								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "math_hotel_lift_doors", "__tile": null, "defUid": 4350, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["math_hotel_lift_doors"]
 								}] }
 							]
 						},
@@ -34410,9 +34351,9 @@
 									"id": "V_String",
 									"params": ["hotel_directory_way"]
 								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "Floor 0: east, past the lift", "__tile": null, "defUid": 3016, "realEditorValues": [{
+								{ "__identifier": "text", "__type": "String", "__value": "Floor 0 and lift →", "__tile": null, "defUid": 3016, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["Floor 0: east, past the lift"]
+									"params": ["Floor 0 and lift →"]
 								}] },
 								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
 							]
@@ -34898,13 +34839,13 @@
 									"params": ["out of the lift"]
 								}] },
 								{ "__identifier": "activation", "__type": "String", "__value": "Door", "__tile": null, "defUid": 3004, "realEditorValues": [] },
-								{ "__identifier": "target_room", "__type": "String", "__value": "math_hotel_lobby", "__tile": null, "defUid": 3005, "realEditorValues": [{
+								{ "__identifier": "target_room", "__type": "String", "__value": "hotel/floor/0", "__tile": null, "defUid": 3005, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["math_hotel_lobby"]
+									"params": ["hotel/floor/0"]
 								}] },
-								{ "__identifier": "target_zone", "__type": "String", "__value": "math_hotel_lobby_lift", "__tile": null, "defUid": 3006, "realEditorValues": [{
+								{ "__identifier": "target_zone", "__type": "String", "__value": "lift_landing", "__tile": null, "defUid": 3006, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["math_hotel_lobby_lift"]
+									"params": ["lift_landing"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
 								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "SceneArt", "__tile": null, "defUid": 210871, "realEditorValues": [{
@@ -56785,6 +56726,86 @@
 						},
 						{
 							"__identifier": "LoadingZone",
+							"__grid": [7,20],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFD166",
+							"__worldX": 9900,
+							"__worldY": 2756,
+							"iid": "LoadingZone-215354",
+							"width": 88,
+							"height": 156,
+							"defUid": 2002,
+							"px": [120,324],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "lift_landing", "__tile": null, "defUid": 3002, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["lift_landing"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "into the lift", "__tile": null, "defUid": 3003, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["into the lift"]
+								}] },
+								{ "__identifier": "activation", "__type": "String", "__value": "Door", "__tile": null, "defUid": 3004, "realEditorValues": [] },
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "SceneArt", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["SceneArt"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [6,17],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 9884,
+							"__worldY": 2712,
+							"iid": "Prop-215355",
+							"width": 120,
+							"height": 200,
+							"defUid": 4351,
+							"px": [104,280],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "landing_lift_doors", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["landing_lift_doors"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "math_hotel_lift_doors", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["math_hotel_lift_doors"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [13,23],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 9996,
+							"__worldY": 2800,
+							"iid": "Prop-215356",
+							"width": 24,
+							"height": 40,
+							"defUid": 4351,
+							"px": [216,368],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "landing_call_button", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["landing_call_button"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "math_hotel_call_button", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["math_hotel_call_button"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "LoadingZone",
 							"__grid": [0,27],
 							"__pivot": [0,0],
 							"__tags": [],
@@ -58654,7 +58675,11 @@
 									"id": "V_String",
 									"params": ["math_hotel_spectral_landing_east"]
 								}] },
-								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
+								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Continuous"]
+								}] }
 							]
 						},
 						{
@@ -58692,7 +58717,11 @@
 									"id": "V_String",
 									"params": ["math_hotel_spectral_gap_west"]
 								}] },
-								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
+								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Continuous"]
+								}] }
 							]
 						},
 						{
@@ -60379,7 +60408,11 @@
 									"id": "V_String",
 									"params": ["math_hotel_spectral_gap_east"]
 								}] },
-								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
+								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Continuous"]
+								}] }
 							]
 						},
 						{
@@ -60417,7 +60450,11 @@
 									"id": "V_String",
 									"params": ["math_hotel_service_landing_west"]
 								}] },
-								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
+								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Continuous"]
+								}] }
 							]
 						},
 						{
@@ -61788,7 +61825,11 @@
 									"id": "V_String",
 									"params": ["math_hotel_shifted_suites_east"]
 								}] },
-								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
+								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Continuous"]
+								}] }
 							]
 						},
 						{
@@ -61826,7 +61867,11 @@
 									"id": "V_String",
 									"params": ["math_hotel_gram_reaper_west"]
 								}] },
-								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
+								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Continuous"]
+								}] }
 							]
 						},
 						{
@@ -61973,6 +62018,39 @@
 									"params": ["math_hotel_spectral_landing_service"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "LockWall",
+							"__grid": [9,28],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9E9E9E",
+							"__worldX": 15368,
+							"__worldY": 4978,
+							"iid": "LockWall-215605",
+							"width": 72,
+							"height": 126,
+							"defUid": 4084,
+							"px": [148,450],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "math_hotel_service_landing_lift_lock", "__tile": null, "defUid": 4082, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["math_hotel_service_landing_lift_lock"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "the service lift gate", "__tile": null, "defUid": 4083, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["the service lift gate"]
+								}] },
+								{ "__identifier": "gated_by", "__type": "String", "__value": "world.switch_on math_hotel_service_lift", "__tile": null, "defUid": 6860, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.switch_on math_hotel_service_lift"]
+								}] },
+								{ "__identifier": "look", "__type": "String", "__value": "hylbert_lift_gate", "__tile": null, "defUid": 7407, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hylbert_lift_gate"]
+								}] }
 							]
 						},
 						{
@@ -62794,7 +62872,11 @@
 									"id": "V_String",
 									"params": ["math_hotel_gram_reaper_east"]
 								}] },
-								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
+								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Continuous"]
+								}] }
 							]
 						},
 						{
@@ -62895,18 +62977,18 @@
 									"id": "V_String",
 									"params": ["math_hotel_spectral_treasury_return"]
 								}] },
-								{ "__identifier": "name", "__type": "String", "__value": "the lift back to the wing entrance", "__tile": null, "defUid": 3003, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "staff lift to the lobby", "__tile": null, "defUid": 3003, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["the lift back to the wing entrance"]
+									"params": ["staff lift to the lobby"]
 								}] },
 								{ "__identifier": "activation", "__type": "String", "__value": "Door", "__tile": null, "defUid": 3004, "realEditorValues": [] },
-								{ "__identifier": "target_room", "__type": "String", "__value": "math_hotel_spectral_landing", "__tile": null, "defUid": 3005, "realEditorValues": [{
+								{ "__identifier": "target_room", "__type": "String", "__value": "math_hotel_lobby", "__tile": null, "defUid": 3005, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["math_hotel_spectral_landing"]
+									"params": ["math_hotel_lobby"]
 								}] },
-								{ "__identifier": "target_zone", "__type": "String", "__value": "math_hotel_spectral_landing_entry", "__tile": null, "defUid": 3006, "realEditorValues": [{
+								{ "__identifier": "target_zone", "__type": "String", "__value": "math_hotel_lobby_staff", "__tile": null, "defUid": 3006, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["math_hotel_spectral_landing_entry"]
+									"params": ["math_hotel_lobby_staff"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": false, "__tile": null, "defUid": 3007, "realEditorValues": [{
 									"id": "V_Bool",
@@ -63231,16 +63313,16 @@
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,
 						1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -64106,7 +64188,11 @@
 									"id": "V_String",
 									"params": ["math_hotel_eigen_gallery_west"]
 								}] },
-								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
+								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Continuous"]
+								}] }
 							]
 						},
 						{
@@ -64561,7 +64647,7 @@
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -64569,7 +64655,8 @@
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,2,2,
+						2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -64578,7 +64665,6 @@
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -64586,19 +64672,19 @@
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,
+						2,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
 						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
 						1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
 						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,1,1,1,
+						1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,
 						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
 						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
 						1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,
 						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
 						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,
+						0,0,0,0,0,0,0,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,
 						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
 						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
@@ -64606,10 +64692,10 @@
 						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
 						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,
+						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
 						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						1,1,1,1,1,1,1,1,1,1,1,1,1,0,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
 						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
 						1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,
@@ -65289,7 +65375,11 @@
 									"id": "V_String",
 									"params": ["math_hotel_eigen_gallery_east"]
 								}] },
-								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
+								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Continuous"]
+								}] }
 							]
 						},
 						{
@@ -65327,7 +65417,11 @@
 									"id": "V_String",
 									"params": ["math_hotel_shifted_suites_west"]
 								}] },
-								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
+								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Continuous"]
+								}] }
 							]
 						},
 						{
@@ -66940,7 +67034,11 @@
 									"id": "V_String",
 									"params": ["math_hotel_service_landing_east"]
 								}] },
-								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
+								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Continuous"]
+								}] }
 							]
 						},
 						{
@@ -66978,7 +67076,11 @@
 									"id": "V_String",
 									"params": ["math_hotel_spectral_treasury_west"]
 								}] },
-								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
+								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Continuous"]
+								}] }
 							]
 						},
 						{
@@ -68360,28 +68462,36 @@
 						},
 						{
 							"__identifier": "LoadingZone",
-							"__grid": [2,18],
+							"__grid": [2,16],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FFD166",
 							"__worldX": 18152,
-							"__worldY": 2688,
-							"iid": "LoadingZone-212410",
+							"__worldY": 2658,
+							"iid": "LoadingZone-215385",
 							"width": 48,
-							"height": 96,
+							"height": 126,
 							"defUid": 2002,
-							"px": [40,288],
+							"px": [40,258],
 							"fieldInstances": [
 								{ "__identifier": "id", "__type": "String", "__value": "guest_room_door", "__tile": null, "defUid": 3002, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["guest_room_door"]
 								}] },
-								{ "__identifier": "name", "__type": "String", "__value": "back to the corridor", "__tile": null, "defUid": 3003, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "to the corridor", "__tile": null, "defUid": 3003, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["back to the corridor"]
+									"params": ["to the corridor"]
 								}] },
-								{ "__identifier": "activation", "__type": "String", "__value": "Door", "__tile": null, "defUid": 3004, "realEditorValues": [] }
+								{ "__identifier": "activation", "__type": "String", "__value": "Door", "__tile": null, "defUid": 3004, "realEditorValues": [] },
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "SceneLabel", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["SceneLabel"]
+								}] },
+								{ "__identifier": "door_skin", "__type": "String", "__value": "math_interior", "__tile": null, "defUid": 212346, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["math_interior"]
+								}] }
 							]
 						},
 						{
@@ -69599,28 +69709,36 @@
 						},
 						{
 							"__identifier": "LoadingZone",
-							"__grid": [2,18],
+							"__grid": [2,16],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FFD166",
 							"__worldX": 19208,
-							"__worldY": 2688,
-							"iid": "LoadingZone-212427",
+							"__worldY": 2658,
+							"iid": "LoadingZone-215427",
 							"width": 48,
-							"height": 96,
+							"height": 126,
 							"defUid": 2002,
-							"px": [40,288],
+							"px": [40,258],
 							"fieldInstances": [
 								{ "__identifier": "id", "__type": "String", "__value": "guest_room_door", "__tile": null, "defUid": 3002, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["guest_room_door"]
 								}] },
-								{ "__identifier": "name", "__type": "String", "__value": "back to the corridor", "__tile": null, "defUid": 3003, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "to the corridor", "__tile": null, "defUid": 3003, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["back to the corridor"]
+									"params": ["to the corridor"]
 								}] },
-								{ "__identifier": "activation", "__type": "String", "__value": "Door", "__tile": null, "defUid": 3004, "realEditorValues": [] }
+								{ "__identifier": "activation", "__type": "String", "__value": "Door", "__tile": null, "defUid": 3004, "realEditorValues": [] },
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "SceneLabel", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["SceneLabel"]
+								}] },
+								{ "__identifier": "door_skin", "__type": "String", "__value": "math_interior", "__tile": null, "defUid": 212346, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["math_interior"]
+								}] }
 							]
 						},
 						{
@@ -70862,28 +70980,36 @@
 						},
 						{
 							"__identifier": "LoadingZone",
-							"__grid": [2,18],
+							"__grid": [2,16],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FFD166",
 							"__worldX": 20264,
-							"__worldY": 2688,
-							"iid": "LoadingZone-212442",
+							"__worldY": 2658,
+							"iid": "LoadingZone-215469",
 							"width": 48,
-							"height": 96,
+							"height": 126,
 							"defUid": 2002,
-							"px": [40,288],
+							"px": [40,258],
 							"fieldInstances": [
 								{ "__identifier": "id", "__type": "String", "__value": "guest_room_door", "__tile": null, "defUid": 3002, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["guest_room_door"]
 								}] },
-								{ "__identifier": "name", "__type": "String", "__value": "back to the corridor", "__tile": null, "defUid": 3003, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "to the corridor", "__tile": null, "defUid": 3003, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["back to the corridor"]
+									"params": ["to the corridor"]
 								}] },
-								{ "__identifier": "activation", "__type": "String", "__value": "Door", "__tile": null, "defUid": 3004, "realEditorValues": [] }
+								{ "__identifier": "activation", "__type": "String", "__value": "Door", "__tile": null, "defUid": 3004, "realEditorValues": [] },
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "SceneLabel", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["SceneLabel"]
+								}] },
+								{ "__identifier": "door_skin", "__type": "String", "__value": "math_interior", "__tile": null, "defUid": 212346, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["math_interior"]
+								}] }
 							]
 						},
 						{
@@ -71907,28 +72033,36 @@
 						},
 						{
 							"__identifier": "LoadingZone",
-							"__grid": [2,18],
+							"__grid": [2,16],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FFD166",
 							"__worldX": 21800,
-							"__worldY": 2688,
-							"iid": "LoadingZone-212461",
+							"__worldY": 2658,
+							"iid": "LoadingZone-215501",
 							"width": 48,
-							"height": 96,
+							"height": 126,
 							"defUid": 2002,
-							"px": [40,288],
+							"px": [40,258],
 							"fieldInstances": [
 								{ "__identifier": "id", "__type": "String", "__value": "guest_room_door", "__tile": null, "defUid": 3002, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["guest_room_door"]
 								}] },
-								{ "__identifier": "name", "__type": "String", "__value": "back to the corridor", "__tile": null, "defUid": 3003, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "to the corridor", "__tile": null, "defUid": 3003, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["back to the corridor"]
+									"params": ["to the corridor"]
 								}] },
-								{ "__identifier": "activation", "__type": "String", "__value": "Door", "__tile": null, "defUid": 3004, "realEditorValues": [] }
+								{ "__identifier": "activation", "__type": "String", "__value": "Door", "__tile": null, "defUid": 3004, "realEditorValues": [] },
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "SceneLabel", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["SceneLabel"]
+								}] },
+								{ "__identifier": "door_skin", "__type": "String", "__value": "math_interior", "__tile": null, "defUid": 212346, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["math_interior"]
+								}] }
 							]
 						},
 						{
@@ -72906,9 +73040,9 @@
 									"id": "V_String",
 									"params": ["courtyard_sign"]
 								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "To Girdle's apartment", "__tile": null, "defUid": 3016, "realEditorValues": [{
+								{ "__identifier": "text", "__type": "String", "__value": "To the apartment", "__tile": null, "defUid": 3016, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["To Girdle's apartment"]
+									"params": ["To the apartment"]
 								}] },
 								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
 							]
@@ -81502,28 +81636,36 @@
 						},
 						{
 							"__identifier": "LoadingZone",
-							"__grid": [2,18],
+							"__grid": [2,16],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FFD166",
 							"__worldX": 24904,
-							"__worldY": 2688,
-							"iid": "LoadingZone-213273",
+							"__worldY": 2658,
+							"iid": "LoadingZone-215525",
 							"width": 48,
-							"height": 96,
+							"height": 126,
 							"defUid": 2002,
-							"px": [40,288],
+							"px": [40,258],
 							"fieldInstances": [
 								{ "__identifier": "id", "__type": "String", "__value": "guest_room_door", "__tile": null, "defUid": 3002, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["guest_room_door"]
 								}] },
-								{ "__identifier": "name", "__type": "String", "__value": "back to the corridor", "__tile": null, "defUid": 3003, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "to the corridor", "__tile": null, "defUid": 3003, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["back to the corridor"]
+									"params": ["to the corridor"]
 								}] },
-								{ "__identifier": "activation", "__type": "String", "__value": "Door", "__tile": null, "defUid": 3004, "realEditorValues": [] }
+								{ "__identifier": "activation", "__type": "String", "__value": "Door", "__tile": null, "defUid": 3004, "realEditorValues": [] },
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "SceneLabel", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["SceneLabel"]
+								}] },
+								{ "__identifier": "door_skin", "__type": "String", "__value": "math_interior", "__tile": null, "defUid": 212346, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["math_interior"]
+								}] }
 							]
 						},
 						{
@@ -82137,28 +82279,36 @@
 						},
 						{
 							"__identifier": "LoadingZone",
-							"__grid": [2,18],
+							"__grid": [2,16],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FFD166",
 							"__worldX": 25976,
-							"__worldY": 2688,
-							"iid": "LoadingZone-213287",
+							"__worldY": 2658,
+							"iid": "LoadingZone-215543",
 							"width": 48,
-							"height": 96,
+							"height": 126,
 							"defUid": 2002,
-							"px": [40,288],
+							"px": [40,258],
 							"fieldInstances": [
 								{ "__identifier": "id", "__type": "String", "__value": "guest_room_door", "__tile": null, "defUid": 3002, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["guest_room_door"]
 								}] },
-								{ "__identifier": "name", "__type": "String", "__value": "back to the corridor", "__tile": null, "defUid": 3003, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "to the corridor", "__tile": null, "defUid": 3003, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["back to the corridor"]
+									"params": ["to the corridor"]
 								}] },
-								{ "__identifier": "activation", "__type": "String", "__value": "Door", "__tile": null, "defUid": 3004, "realEditorValues": [] }
+								{ "__identifier": "activation", "__type": "String", "__value": "Door", "__tile": null, "defUid": 3004, "realEditorValues": [] },
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "SceneLabel", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["SceneLabel"]
+								}] },
+								{ "__identifier": "door_skin", "__type": "String", "__value": "math_interior", "__tile": null, "defUid": 212346, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["math_interior"]
+								}] }
 							]
 						},
 						{
@@ -82822,28 +82972,36 @@
 						},
 						{
 							"__identifier": "LoadingZone",
-							"__grid": [2,18],
+							"__grid": [2,16],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FFD166",
 							"__worldX": 27048,
-							"__worldY": 2688,
-							"iid": "LoadingZone-213301",
+							"__worldY": 2658,
+							"iid": "LoadingZone-215563",
 							"width": 48,
-							"height": 96,
+							"height": 126,
 							"defUid": 2002,
-							"px": [40,288],
+							"px": [40,258],
 							"fieldInstances": [
 								{ "__identifier": "id", "__type": "String", "__value": "guest_room_door", "__tile": null, "defUid": 3002, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["guest_room_door"]
 								}] },
-								{ "__identifier": "name", "__type": "String", "__value": "back to the corridor", "__tile": null, "defUid": 3003, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "to the corridor", "__tile": null, "defUid": 3003, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["back to the corridor"]
+									"params": ["to the corridor"]
 								}] },
-								{ "__identifier": "activation", "__type": "String", "__value": "Door", "__tile": null, "defUid": 3004, "realEditorValues": [] }
+								{ "__identifier": "activation", "__type": "String", "__value": "Door", "__tile": null, "defUid": 3004, "realEditorValues": [] },
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "SceneLabel", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["SceneLabel"]
+								}] },
+								{ "__identifier": "door_skin", "__type": "String", "__value": "math_interior", "__tile": null, "defUid": 212346, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["math_interior"]
+								}] }
 							]
 						},
 						{

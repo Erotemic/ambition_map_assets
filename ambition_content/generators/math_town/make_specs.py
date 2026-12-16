@@ -196,7 +196,7 @@ ROOMS_AT = {
     # the room's top and bottom, and holds the walker's place on screen into
     # the next floor's corridor.
     CORRIDOR: (8500 + 1280, 1600, 448 + 2 * 96),
-    # The lift's shaft, behind the lobby's lift gate (a door: it is inside).
+    # The lift cabin has a door to the landing at each stop.
     LIFT: (11600, 640, 448),
     # The ballroom, through a door west of the front desk: one game-show
     # stage, the shape of the screen, so the camera shows all of it: the
@@ -1022,8 +1022,7 @@ def floor_tiles(w, floor):
 
 
 def hotel_lobby():
-    """Place the desk, the lift, the doors of the ballroom and the spectral
-    wing, and the way east to floor 0's corridor in the lobby."""
+    """Place the desk and the doors to the wings and the ground floor."""
     rid = LOBBY
     _, w, h = ROOMS_AT[rid]
     floor = h - INSIDE_FLOOR
@@ -1036,9 +1035,8 @@ def hotel_lobby():
         solid("east_wall", w - WALL, INSIDE_CEILING, WALL, floor - 96 - INSIDE_CEILING - 16),
         door(f"{rid}_door", "out to Hotel Square", 40, floor, HOTEL_SQUARE, f"{rid}_street", height=114),
         edge(f"{rid}_east", "to rooms 1 to 6", w - WALL, floor - EDGE_H, EDGE_H, HOTEL_GROUND_FLOOR, "corridor_west", continuous=True),
-        door(f"{rid}_lift", "into the lift", 936, floor, LIFT, f"{LIFT}_door", width=88, height=156, scene_art=True),
-        call_button("lobby_call_button", 936 + 88 + 22, floor),
-        lift_doors("lobby_lift_doors", 936, floor),
+        pad(f"{rid}_staff", "staff door", 950, floor - 120, 60, 120, "Door",
+            presentation="SceneArt"),
         door(f"{rid}_spectral", "into the haunted spectral wing", LOBBY_SPECTRAL_X, floor,
              haunted_wing.LANDING, f"{haunted_wing.LANDING}_entry", width=LOBBY_SPECTRAL_W, height=126, scene_art=True),
         door(f"{rid}_ballroom", "to the ballroom", 280, floor, BALLROOM, f"{BALLROOM}_door", width=88, height=120),
@@ -1061,7 +1059,7 @@ def hotel_lobby():
         label("hotel_directory_furrier", 196, 224, "4 · Joseph Furrier", 230),
         label("hotel_directory_goras", 196, 252, "6 · Python Goras", 230),
         label("hotel_directory_girdle", 196, 280, "Girdle · ask at the desk", 230),
-        label("hotel_directory_way", 196, 308, "Floor 0: east, past the lift", 230),
+        label("hotel_directory_way", 196, 308, "Floor 0 and lift →", 230),
     ]
     return rid, room(rid, e, None, theme=INTERIOR)
 
@@ -1101,8 +1099,8 @@ def corridor_shell(rid, *, ground):
     numbered doors (drawn) with their signs, the floor's sign (the game
     writes it), and the stair at its east end. Its west end is the way in
     from the floor below (floor 0's: from the lobby); its east end, at the
-    top of the stair, the way on to the floor above. Every floor but 0 has
-    the lift's landing near its west end. On the last floor in budget the
+    top of the stair, the way on to the floor above. The lift landing is
+    near the west end of each floor. On the last floor in budget the
     game walls the way east up (`ambition_content::hotel::source`)."""
     _, w, h = ROOMS_AT[rid]
     floor = h - INSIDE_FLOOR - STAIR_RISE
@@ -1133,16 +1131,16 @@ def corridor_shell(rid, *, ground):
         label("stair_up_sign", w - 200, top - 196, "Floor n+1 ▲", 180),
         label("stair_down_sign", 2, floor - 150, "▼ Floor n−1", 100),
         f'( type: "PlayerStart", px: [{LIFT_LANDING_X + LIFT_LANDING_W + 40}, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
+        pad("lift_landing", "into the lift", LIFT_LANDING_X, floor - 156, LIFT_LANDING_W, 156, "Door",
+            presentation="SceneArt"),
+        lift_doors("landing_lift_doors", LIFT_LANDING_X, floor),
+        call_button("landing_call_button", LIFT_LANDING_X + LIFT_LANDING_W + 8, floor),
     ]
     if ground:
         e += [pad("corridor_west", "back to the lobby", 0, floor - EDGE_H, 16, EDGE_H, "EdgeExit", presentation="Continuous")]
     else:
         e += [pad("corridor_west", "down the stair to the floor below", 0, floor - EDGE_H, 16, EDGE_H, "EdgeExit",
-                  presentation="Continuous"),
-              pad("lift_landing", "into the lift", LIFT_LANDING_X, floor - 156, LIFT_LANDING_W, 156, "Door",
-                  presentation="SceneArt"),
-              lift_doors("landing_lift_doors", LIFT_LANDING_X, floor),
-              call_button("landing_call_button", LIFT_LANDING_X + LIFT_LANDING_W + 8, floor)]
+                  presentation="Continuous")]
     for k, x in enumerate(CORRIDOR_DOORS):
         # A drawn door: the corridor art paints none at the numbered doors.
         e.append(pad(f"guest_door_{k}", "a guest room", x - 24, floor - 126, 48, 126, "Door",
@@ -1211,7 +1209,8 @@ def guest_shell(rid, paper=None):
         solid("ceiling", 0, 0, w, INSIDE_CEILING),
         solid("west_wall", 0, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
         solid("east_wall", w - WALL, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
-        pad("guest_room_door", "back to the corridor", 40, floor - 96, 48, 96, "Door"),
+        pad("guest_room_door", "to the corridor", 40, floor - 126, 48, 126, "Door",
+            presentation="SceneLabel", skin="math_interior"),
         # The room's number and its card, over the door, clear of the
         # furniture beside it (which is under them).
         label("guest_room_sign", 0, floor - 236, "Room n", 128),
@@ -1442,7 +1441,7 @@ def courtyard():
         pad("courtyard_east", "the next row", w - WALL, floor - 96, 16, 96, "EdgeExit", presentation="SceneArt"),
         pad("courtyard_door", "back to the apartment", 120, floor - 126, 48, 126, "Door",
             presentation="SceneLabel", skin="math_interior"),
-        label("courtyard_sign", 30, floor - 232, "To Girdle's apartment", 200),
+        label("courtyard_sign", 30, floor - 232, "To the apartment", 200),
         f'( type: "PlayerStart", px: [200, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
     ]
     for k, x in enumerate(range(300, w - 200, 280)):
@@ -1466,9 +1465,9 @@ def hotel_lift():
         solid("ceiling", 0, 0, w, INSIDE_CEILING),
         solid("west_wall", 0, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
         solid("east_wall", w - WALL, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
-        # The cabin's doors: their far side is the landing of the floor the
-        # cabin stands at (a live route); authored, they lead to the lobby.
-        door(f"{rid}_door", "out of the lift", 48, floor, LOBBY, f"{LOBBY}_lift", width=88, height=156, scene_art=True),
+        # The live route follows the cabin's stop. The default is floor 0.
+        door(f"{rid}_door", "out of the lift", 48, floor, HOTEL_GROUND_FLOOR, "lift_landing",
+             width=88, height=156, scene_art=True),
         lift_doors("cabin_lift_doors", 48, floor),
         f'( type: "PlayerStart", px: [200, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
         # The panel: a press opens the keypad for the body that pressed it.
