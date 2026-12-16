@@ -12,8 +12,6 @@ does not use is taken away with its art), and `shifting_exit` (the door
 back to the lobby). Use the Math-town generator to apply it.
 """
 
-import math
-
 ENTRY = "math_shifting_entry"
 HALL = "math_shifting_hall"
 GAP = "math_shifting_gap"
@@ -81,23 +79,10 @@ def builders(kit):
                  f'visual: "hylbert_floor_strip", one_way: false ) ),')
                 for i, (left, right) in enumerate(even_cuts(x, w, 128))]
 
-    def wallpaper(rid):
-        # The haunted wing's paper, in whole 3:4 panels (`haunted_wing.py`).
-        _, w, _ = ROOMS_AT[rid]
-        wall_height = FLOORS[rid] - 32
-        quarters = int(4 * w // (wall_height * 3 / 4))
-        panel_w = 4 * w / quarters
-        box_w = math.ceil(panel_w)
-        panel_h = round(box_w * 4 / 3)
-        top = 32 - min(panel_h - wall_height, 32)
-        lefts = [k * panel_w for k in range(quarters // 4)] + ([w - panel_w] if quarters % 4 else [])
-        return [kit.wall_panel(f"{rid}_wall_{i}", "hylbert_wallpaper_panel", min(round(x), w - box_w), top, box_w, panel_h)
-                for i, x in enumerate(lefts)]
-
     def shell(rid, spans=None):
         _, w, h = ROOMS_AT[rid]
         floor = FLOORS[rid]
-        e = wallpaper(rid)
+        e = [kit.wing_wall(rid, w, floor)]
         e += [kit.solid("ceiling", 0, 0, w, 32),
               kit.solid("west_wall", 0, 32, 16, floor - 128),
               kit.solid("east_wall", w - 16, 32, 16, floor - 128)]

@@ -67,7 +67,7 @@ sys.path.insert(0, str(TOOL_SPECS))
 import gates  # noqa: E402
 import haunted_wing  # noqa: E402
 import shifting_wing  # noqa: E402
-from district_kit import HALL_OF_BOSSES_LDTK, make_rooms, paint_text, run, supports  # noqa: E402
+from district_kit import HALL_OF_BOSSES_LDTK, entity, make_rooms, paint_text, run, supports  # noqa: E402
 from district_kit import prop as district_prop  # noqa: E402
 
 MATH_LDTK = default_worlds_dir() / "math.ldtk"
@@ -809,8 +809,6 @@ def counting_gardens():
 INTERIOR = "math_interior"
 INSIDE_FLOOR = 64
 INSIDE_CEILING = 32
-# Let the floor trim cover the bottom of the wall.
-WALL_FLOOR_OVERLAP = 4
 COUNTER_H, GALLERY_FLOOR, PLATFORM_FLOOR, PIECE_MARGIN = 40, 90, 60, 6
 
 
@@ -1020,8 +1018,7 @@ def floor_tiles(w, floor):
     """A hotel room's floor art: the floor tile repeated across the room
     (`prop_sheets.ron` gives its repeat), drawn in front of bodies like the
     floor it shows."""
-    return [f'( type: "Prop", px: [0, {floor}], size: [{w}, 64], fields: ( name: "floor_tile", '
-            f'kind: "math_hotel_floor_tile", draw: "Enclosure" ) ),']
+    return [district_prop("floor_tile", "math_hotel_floor_tile", 0, floor, w, 64, draw="Enclosure")]
 
 
 def hotel_lobby():
@@ -1188,20 +1185,56 @@ def pick(group, variant, kind, x, bottom, k=0):
     return piece(f"pick.{group}.{variant}.{k}", kind, x, bottom)
 
 
-def wall_panel(name, kind, x, y, w, h):
-    # Use the terrain plane so the wall and the room shell meet in perspective.
-    return district_prop(name, kind, x, y, w, h, draw="Structure", scenery_depth=-0.5)
+WALL_Z = -64
+FLOOR_FRONT_Z = 3
+COURTYARD_TREE_Z = -32
+FLOOR_TILE_WIDTH = 320
 
 
-def walls(w, floor, paper=None):
+def scenery_card(name, kind, x, y, w, h, depth, **fields):
+    return entity("SceneryCard", x, y, w, h, id=name, kind=kind, depth=float(depth), **fields)
+
+
+def tiled_card(name, kind, x, y, width, height, depth, period, **fields):
+    """Repeat from the room origin and clip to the requested width."""
+    left = x // period * period
+    tiles = (x + width - left + period - 1) // period
+    span = tiles * period
+    clip = f"{(x - left) / span:.8f},0,{(x + width - left) / span:.8f},1"
+    return scenery_card(name, kind, left, y, span, height, depth, repeat_x=tiles, clip=clip, **fields)
+
+
+def recessed_wall(name, kind, width, top, floor, period):
+    """Extend the wall past the sides and under the floor joint."""
+    bleed = -WALL_Z
+    return tiled_card(name, kind, -bleed, top, width + 2 * bleed, floor - top,
+                      WALL_Z, period, skirt=float(bleed), foot=0.99)
+
+
+def wing_wall(rid, width, floor):
+    return recessed_wall(f"{rid}_wall", "hylbert_wallpaper_panel", width, 0, floor, round(floor * 3 / 4))
+
+
+def recessed_floor(rid, name, kind, width, floor):
+    """Join the floor face to the wall with a horizontal card."""
+    bleed = -WALL_Z
+    return [
+        entity("Solid", 0, floor, width, INSIDE_FLOOR, name="floor", color="#00000000"),
+        district_prop(name, kind, 0, floor, width, INSIDE_FLOOR,
+                      draw="Enclosure", scenery_depth=float(FLOOR_FRONT_Z)),
+        tiled_card(f"{rid}_floor_surface", kind, -bleed, floor, width + 2 * bleed, FLOOR_FRONT_Z - WALL_Z,
+                   FLOOR_FRONT_Z, FLOOR_TILE_WIDTH, plane="xz"),
+    ]
+
+
+def walls(rid, w, floor, paper):
     """A guest room's walls, ceiling to floor: the paper `paper`, or (None)
     every paper as a variant of the group `paper`."""
     def wall(name, paper):
-        height = floor - INSIDE_CEILING + WALL_FLOOR_OVERLAP
-        return wall_panel(name, f"math_hotel_wall_{paper}", 0, INSIDE_CEILING, w, height)
+        return recessed_wall(name, f"math_hotel_wall_{paper}", w, 0, floor, 320)
     if paper:
-        return [wall("guest_wall", paper)]
-    return [wall(f"pick.paper.{paper}.0", paper) for paper in PAPERS]
+        return [wall(f"{rid}_wall", paper)]
+    return [wall(f"pick.paper.{paper}.{rid}", paper) for paper in PAPERS]
 
 
 def guest_shell(rid, paper=None):
@@ -1211,9 +1244,8 @@ def guest_shell(rid, paper=None):
     _, w, h = ROOMS_AT[rid]
     floor = h - INSIDE_FLOOR
     return [
-        *walls(w, floor, paper),
-        solid("floor", 0, floor, w, INSIDE_FLOOR),
-        *floor_tiles(w, floor),
+        *walls(rid, w, floor, paper),
+        *recessed_floor(rid, "floor_tile", "math_hotel_floor_tile", w, floor),
         solid("ceiling", 0, 0, w, INSIDE_CEILING),
         solid("west_wall", 0, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
         solid("east_wall", w - WALL, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
@@ -1439,11 +1471,8 @@ def courtyard():
     floor = h - 64
     wall_height = 220
     e = [
-        wall_panel("courtyard_wall", "math_hotel_courtyard_wall", 0, floor - wall_height, w,
-                   wall_height + WALL_FLOOR_OVERLAP),
-        solid("floor", 0, floor, w, 64),
-        (f'( type: "Prop", px: [0, {floor}], size: [{w}, 64], fields: ( name: "courtyard_ground", '
-         f'kind: "math_hotel_courtyard_ground", draw: "Enclosure" ) ),'),
+        recessed_wall("courtyard_wall", "math_hotel_courtyard_wall", w, floor - wall_height, floor, 320),
+        *recessed_floor(rid, "courtyard_ground", "math_hotel_courtyard_ground", w, floor),
         solid("sky", 0, 0, w, 16),
         pad("courtyard_west", "the row before", 0, floor - 96, 16, 96, "EdgeExit", presentation="SceneArt"),
         pad("courtyard_east", "the next row", w - WALL, floor - 96, 16, 96, "EdgeExit", presentation="SceneArt"),
@@ -1453,7 +1482,9 @@ def courtyard():
         f'( type: "PlayerStart", px: [200, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
     ]
     for k, x in enumerate(range(300, w - 200, 280)):
-        e.append(piece(f"courtyard_tree_{k}", "math_hotel_orange_tree_tall" if k % 2 else "math_hotel_orange_tree_round", x, floor))
+        form, wide, tall = ("tall", 140, 270) if k % 2 else ("round", 170, 230)
+        e.append(scenery_card(f"courtyard_tree_{k}", f"math_hotel_orange_tree_{form}",
+                              x, floor - tall, wide, tall, COURTYARD_TREE_Z))
     return rid, room(rid, e, None, theme=INTERIOR)
 
 

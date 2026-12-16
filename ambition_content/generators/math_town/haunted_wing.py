@@ -1,7 +1,5 @@
 """The haunted wing of Hylbert's Hotel. Use the Math-town generator to apply it."""
 
-import math
-
 LANDING = "math_hotel_spectral_landing"
 GALLERY = "math_hotel_eigen_gallery"
 GAP = "math_hotel_spectral_gap"
@@ -74,24 +72,7 @@ def builders(kit):
     def shell(rid, spans=None):
         _, w, h = ROOMS_AT[rid]
         floor = FLOORS[rid]
-        wall_height = floor - 32
-        # The wallpaper. A prop is drawn at its art's shape (3:4 here), so
-        # each panel's box is 3:4, as wide as cuts the room into whole
-        # quarter panels: a last panel that does not fit lies over the one
-        # before it by whole quarters, where the art repeats
-        # (`hylbert_wallpaper_panel`), and the paper runs on with no seam. A
-        # panel taller than the wall reaches up behind the ceiling, then down
-        # behind the floor.
-        # Every box is one whole pixel width rounded up, so neighbours meet
-        # with no sliver between them.
-        quarters = int(4 * w // (wall_height * 3 / 4))
-        panel_w = 4 * w / quarters
-        box_w = math.ceil(panel_w)
-        panel_h = round(box_w * 4 / 3)
-        top = 32 - min(panel_h - wall_height, 32)
-        lefts = [k * panel_w for k in range(quarters // 4)] + ([w - panel_w] if quarters % 4 else [])
-        e = [kit.wall_panel(f"{rid}_wall_{i}", "hylbert_wallpaper_panel", min(round(x), w - box_w), top, box_w, panel_h)
-             for i, x in enumerate(lefts)]
+        e = [kit.wing_wall(rid, w, floor)]
         e += [kit.solid("ceiling", 0, 0, w, 32),
               kit.solid("west_wall", 0, 32, 16, floor - 128),
               kit.solid("east_wall", w - 16, 32, 16, floor - 128)]
