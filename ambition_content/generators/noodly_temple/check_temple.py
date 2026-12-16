@@ -13,8 +13,9 @@ It reads the rooms from the map and walks them as a model of the game:
   breaks does not stop it.
 - A `LockWall` stands until its `gated_by` is true. The model reads that
   line as the game does: a first word `not` turns the gate round, a first
-  token with a dot is a condition (`world.switch_on`, `encounter.cleared`),
-  and a bare value is a flag.
+  token with a dot is a condition (`world.switch_on`, `encounter.cleared`,
+  `boss.at_rest`), and a bare value is a flag. A wall on `boss.at_rest`
+  shuts only while its boss fights, so the model takes it as open.
 - A body that touches a key has its flag. A body that touches a lever has
   used it (`switch_<id>_used`) and has turned it (`world.switch_on`). A body
   that enters the strip of a fight is taken to have won it.
@@ -98,6 +99,10 @@ def gate_open(gated_by, facts, wheels_on):
             answer = words[1] in wheels_on
         elif words[0] == "encounter.cleared":
             answer = f"cleared:{words[1]}" in facts
+        elif words[0] == "boss.at_rest":
+            # Shut only while the boss fights, which the model never is in:
+            # open while it sleeps (the way in) and once it is beaten.
+            answer = True
         else:
             raise SystemExit(f"the model does not know the condition `{gated_by}`")
     else:

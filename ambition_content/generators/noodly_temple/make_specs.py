@@ -43,7 +43,8 @@ What each room asks of the player:
 - `noodly_reliquary`: a second fight, of the monster's own. Its end opens
   the vault: the Colander Key.
 - `noodly_sanctum`: the hall of `flying_spaghetti_monster_arena`, with its
-  own encounter id, so its progress is its own.
+  own encounter id, so its progress is its own. Its way in shuts while the
+  monster fights (`boss.at_rest`).
 
 The player flies, so no height shuts a way: each way that is shut is shut by
 a solid wall with one opening, and a door in the opening.
@@ -598,6 +599,10 @@ def reliquary():
     return rid, room(rid, e, "The reliquary. His own keep watch here.", structure=cells)
 
 
+#: The monster's encounter id: what its `BossSpawn` names and its seal asks.
+FSM = "noodly_temple.fsm"
+
+
 def sanctum():
     rid = "noodly_sanctum"
     _, _, w, h = ROOMS_AT[rid]
@@ -612,9 +617,16 @@ def sanctum():
         ledge("ledge_right", 672, 592, 192),
         f'( type: "PlayerStart", px: [96, {floor - 64}], size: [24, 48], fields: ( name: "{rid}_spawn" ) ),',
         passage(f"{rid}_entry", "to the nave", 0, floor, "noodly_nave", "noodly_nave_sanctum"),
+        # The way in shuts while the monster fights, as the other fights of
+        # the temple shut their rooms (Q190, Jon 2026-12-15): open while it
+        # sleeps (the player walks in), shut from its intro until it falls,
+        # open again once it is beaten. It stands in the passage's own column,
+        # so a player who has just come in is clear of it when it shuts.
+        gate(f"{rid}_way_out", "the sanctum's way out", 0, floor - PASSAGE_H, f"boss.at_rest {FSM}",
+             "temple_gate_iron", h=PASSAGE_H, w=WALL),
         prop("Sanctum stone and balconies", "noodly_sanctum_fixtures", 48, 78, 864, 658),
         ('( type: "BossSpawn", px: [480, 240], size: [168, 150], fields: ( name: "Flying Spaghetti Monster", '
-         'brain: "PhaseScript:flying_spaghetti_monster_boss", encounter_id: "noodly_temple.fsm" ) ),'),
+         f'brain: "PhaseScript:flying_spaghetti_monster_boss", encounter_id: "{FSM}" ) ),'),
     ]
     return rid, room(rid, e, "The sanctum.", music=BOSS_MUSIC)
 
