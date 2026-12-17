@@ -608,7 +608,7 @@ COIL_WEST_X, COIL_EAST_X = 460, 760
 #: - the run: a straight way west under it, the arena and the whole castle, a
 #:   step down every `RUN_STEP` (`RUN_STEPS` of them), `RUN_CLEAR` high: the
 #:   head flies it after you with room over it, and nothing hangs in its way;
-#: - the hall at its west end (`FINAL_W`), under the gatehouse, where Kagero
+#: - the hall at its west end (`FINAL_W`), under the gatehouse, where Morinu
 #:   breaks its ward and you finish it. A lever there opens the old drain up
 #:   to the gatehouse.
 THRONE_W, EAST_W, SHAFT_W, FINAL_W = 1920, 1920, 640, 1600
@@ -663,7 +663,7 @@ def throne():
     - The drop: at its end a shaft goes down under it.
     - The run: straight west under the castle, a step down at a time; the
       lab's junk to jump, coils, and the regime's posters on its barricades.
-    - The hall at the end: where Kagero breaks its ward and you finish it.
+    - The hall at the end: where Morinu breaks its ward and you finish it.
       Its west wall holds the old drain up to the gatehouse, behind a wall of
       cracked stone that its lever breaks; the lever is caged until the
       Inugami is dead.

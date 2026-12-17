@@ -17,6 +17,8 @@ The design is in `README.md` here. In short:
 - `ninja_village_street`: the main street, the tea house, and the houses
   whose roofs are a road of their own. The dojo's door.
 - `ninja_village_dojo`: the village dojo and its rank exam (an encounter).
+- `ninja_village_morinu_house`: Morinu's house. Scout may enter. Morinu and
+  her dogs (Honey, Roadie, Bezoar) live here.
 - `ninja_village_forest`: the cedar forest. Its branches step down from the
   west to the floor; at its east end, the door to the Shadow Dojo (the
   `ninja_dojo`, the clan of the Shadow Oni).
@@ -63,6 +65,10 @@ DOJO = "ninja_village_dojo"
 #: Ume's tea house inside, by its door in the street (under the noren).
 TEA = "ninja_village_tea_room"
 TEA_DOOR_X = 1256
+#: Morinu's house inside, by its door in the street (Jon, 2026-12-17: Scout
+#: may enter; Honey, Roadie and Bezoar live with her).
+HOUSE = "ninja_village_morinu_house"
+HOUSE_DOOR_X = 2620
 FOREST = "ninja_village_forest"
 #: Out of the village (Jon, 2026-10-30: "out of town zones with enemies"):
 #: the Bamboo Pass, east of the forest by a side exit.
@@ -113,6 +119,7 @@ ROOMS_AT = {
     # Buildings: under the hidden way, out of its way.
     DOJO: ((1856, VILLAGE_Y + 1600), (1600, 576)),
     TEA: ((768, VILLAGE_Y + 1600), (1024, 512)),
+    HOUSE: ((3584, VILLAGE_Y + 1600), (1024, 512)),
     WAY: ((1024, VILLAGE_Y + 832), (1920, 576)),
     PASS: ((4416 + 2816, VILLAGE_Y - 128), (2400, 960)),
 }
@@ -213,6 +220,8 @@ def street():
         sign("tea_house_sign", 1280, ground - 200, "UME'S TEA HOUSE: gate-sick half price", 360),
         door("street_dojo_door", "into the dojo", 1736, ground, DOJO, "dojo_door"),
         sign("dojo_sign", 1760, 626, "VILLAGE DOJO: rank exams on the hour", 290),
+        door("street_morinu_house_door", "into Morinu's house", HOUSE_DOOR_X, ground, HOUSE, "morinu_house_door"),
+        sign("morinu_house_sign", HOUSE_DOOR_X - 100, ground - 200, "MORINU'S HOUSE: the dogs are friendly. She is not.", 380),
         sign("notice_board", 2240, ground - 140, "NOTICE: rooftop running permitted after the rice is in", 440),
         edge("street_east_low", "to the forest", w - WALL, ground, FOREST, "forest_west_low"),
         edge("street_east_high", "into the branches", w - WALL, east_roof, FOREST, "forest_west_high"),
@@ -293,6 +302,36 @@ def tea_room():
         entity("ChestSpawn", 610, TEA_LOFT[2] - 58, 76, 58, name="a thank-you, left on the pillow", reward="currency:20"),
     ]
     return build(rid, e, "UME'S TEA HOUSE")
+
+
+def house():
+    """Morinu's house inside. Floor 448. The door, Morinu by her dogs,
+    and the dogs' beds. Honey, Roadie and Bezoar roam here with their
+    companion brain; Morinu stands and talks (Jon, 2026-12-17: Scout may
+    enter; the exact location in the village is open)."""
+    rid = HOUSE
+    _, (w, h) = ROOMS_AT[rid]
+    g = 448
+    e = [
+        solid("floor", 0, g, w, h - g),
+        solid("ceiling", 0, 0, w, 32),
+        solid("west_wall", 0, 32, WALL, g - 32),
+        solid("east_wall", w - WALL, 32, WALL, g - 32),
+        door("morinu_house_door", "out to the street", 40, g, STREET, "street_morinu_house_door"),
+        start(rid, 140, g),
+        resident("npc_ninja_morinu", "ninja_village_morinu", 360, g),
+        # The dogs, as the sandbox places them: the greet node, the
+        # companion roam brain from their catalog rows, and a patrol that
+        # keeps them in the room.
+        entity("NpcSpawn", 540, g - 64, 64, 64, character_id="npc_dog_honey", prompt="Greet the dog",
+               dialogue_id="hall_npc_dog_honey", patrol_radius=250.0),
+        entity("NpcSpawn", 680, g - 64, 64, 64, character_id="npc_dog_roadie", prompt="Greet the dog",
+               dialogue_id="hall_npc_dog_roadie", patrol_radius=250.0),
+        entity("NpcSpawn", 820, g - 64, 64, 64, character_id="npc_dog_bezoar", prompt="Greet the dog",
+               dialogue_id="hall_npc_dog_bezoar", patrol_radius=250.0),
+        sign("morinu_house_hearth", 500, 200, "The hearth is warm. The dogs claim the rest of the room.", 420),
+    ]
+    return build(rid, e, "MORINU'S HOUSE")
 
 
 def dojo():
@@ -448,7 +487,7 @@ def hidden_way():
 
 
 # The buildings first (they move out of the hidden way's way).
-ROOMS = (dojo, tea_room, hidden_way, shrine, street, forest, bamboo_pass)
+ROOMS = (dojo, tea_room, house, hidden_way, shrine, street, forest, bamboo_pass)
 
 #: The ladder up the baker's wall: (room, x, top, bottom).
 LADDERS = [(STREET, 400, ROOFS[0][3] - 16, 768), (PASS, PASS_LOOKOUT[1] + 4, PASS_LOOKOUT[2][1] - 16, FOREST_FLOOR),
