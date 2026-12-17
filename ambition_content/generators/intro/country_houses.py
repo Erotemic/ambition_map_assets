@@ -96,12 +96,9 @@ def furniture(key, x, w, top, *, floor=FLOOR, counter=False):
 
 
 def inn_seat(slot, x):
-    """Place the stool and its floor point together."""
+    """Place a stool with the slot name."""
     name = f"inn_party_seat_{slot}"
-    return [
-        prop("port_tavern_stool", x - 15, FLOOR, 30, 15, name=f"{name}_stool", structure=True),
-        entity("DebugLabel", x, FLOOR - 1, 1, 1, name=name, text=""),
-    ]
+    return [prop("port_tavern_stool", x - 15, FLOOR, 30, 15, name=name, structure=True)]
 
 
 def inn_adventurer(slot, character, dialogue, name, x, **size):
@@ -164,14 +161,18 @@ def stock(key):
         table = g - 46
         bar = g - 58
         hearth_x = 889 if is_plough else 985
+        table_x = 283 if is_plough else 327
+        stool_height = 24 if is_plough else 38
         rooms = [
             paned_window(227, 218),
             *hearth(key, hearth_x, 156 if is_plough else 115, 172 if is_plough else 126),
             furniture(f"{key}_bar", 667, 163, bar, counter=True),
-            furniture(f"{key}_table", 327, 118, table),
-            prop("port_tavern_stool", 297, g, 31, 38),
-            prop("port_tavern_stool", 447, g, 31, 38),
-            prop("port_tavern_meal", 351, table, 65, 19),
+            furniture(f"{key}_table", table_x, 118, table),
+            prop("port_tavern_stool", table_x - 30, g, 31, stool_height,
+                 name="inn_common_stool_left" if is_plough else None, structure=is_plough),
+            prop("port_tavern_stool", table_x + 120, g, 31, stool_height,
+                 name="inn_common_stool_right" if is_plough else None, structure=is_plough),
+            prop("port_tavern_meal", table_x + 24, table, 65, 19),
             furnishing(f"{key}_cask", "moor_inn_cask", 839, 43, 43),
             furnishing(f"{key}_beer_mug", "port_tavern_mug", 690, 19, 20, bar),
             lamp(f"{key}_fire", hearth_x + (78 if is_plough else 57), 303),
@@ -180,14 +181,13 @@ def stock(key):
             return rooms + [
                 paned_window(557, 213),
                 prop("hill_guild_banner_red", 1051, 229, 38, 104),
-                entity("DebugLabel", 429, g - 1, 1, 1, name="inn_common_table_work", text=""),
+                entity("DebugLabel", table_x + 102, g - 1, 1, 1, name="inn_common_table_work", text=""),
                 entity("DebugLabel", 800, g - 1, 1, 1, name="inn_counter_service", text=""),
                 resident("npc_valley_innkeeper", "valley_innkeeper", "Talk to Mrs. Tallow", 800,
                          brain="keeps_to_its_tasks"),
                 furniture("inn_party_table", 486, 170, g - 29),
                 prop("ceramic_wide_bowl", 580, g - 29, 24, 11),
                 prop("port_tavern_mug", 541, g - 29, 12, 12),
-                entity("DebugLabel", 580, g - 1, 1, 1, name="inn_party_table_focus", text=""),
                 *inn_seat("one", 467),
                 *inn_seat("two", 516),
                 *inn_seat("three", 565),
