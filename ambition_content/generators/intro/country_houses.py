@@ -95,11 +95,11 @@ def furniture(key, x, w, top, *, floor=FLOOR, counter=False):
     return prop(look, x, floor, w, floor - top, name=key, structure=True)
 
 
-def inn_seat(slot, x, height):
+def inn_seat(slot, x):
     """Place the stool and its floor point together."""
     name = f"inn_party_seat_{slot}"
     return [
-        prop("port_tavern_stool", x - 15, FLOOR, 30, height, name=f"{name}_stool", structure=True),
+        prop("port_tavern_stool", x - 15, FLOOR, 30, 15, name=f"{name}_stool", structure=True),
         entity("DebugLabel", x, FLOOR - 1, 1, 1, name=name, text=""),
     ]
 
@@ -188,12 +188,13 @@ def stock(key):
                 prop("ceramic_wide_bowl", 580, g - 29, 24, 11),
                 prop("port_tavern_mug", 541, g - 29, 12, 12),
                 entity("DebugLabel", 580, g - 1, 1, 1, name="inn_party_table_focus", text=""),
-                *inn_seat("one", 467, 19),
-                *inn_seat("two", 516, 13),
-                *inn_seat("three", 565, 14),
-                *inn_seat("four", 616, 20),
-                *inn_seat("five", 665, 15),
-                # The adventurers meet at the table in the evening.
+                *inn_seat("one", 467),
+                *inn_seat("two", 516),
+                *inn_seat("three", 565),
+                *inn_seat("four", 616),
+                *inn_seat("five", 665),
+                *inn_seat("guest", 710),
+                # The adventurers meet at the table during the day and in the evening.
                 *inn_adventurer("one", "npc_fantasy_knight", "fantasy_knight", "Talk to Sir Cumference", 930),
                 *inn_adventurer("two", "npc_hobford_gordon", "hobford_gordon", "Talk to Gordon", 232, h=48),
                 *inn_adventurer("three", "npc_hobford_duckworth", "hobford_duckworth", "Talk to Duckworth", 735, w=36, h=58),
@@ -341,7 +342,7 @@ def build_house(key, generator):
         start(key, 157, g),
     ]
     map_path = "Brackenford" if street.startswith("fantasy_") else "Hobford"
-    identities = ('\n    entity_identity_fields: {"NpcSpawn": "character_id", "DebugLabel": "name"},'
+    identities = ('\n    entity_identity_fields: {"NpcSpawn": "character_id", "DebugLabel": "name", "Prop": "name"},'
                   if key == "hobford_plough" else "")
     return key, room(key, e, at=at, size=(width, HEIGHT), biome="barrow_vault",
                      music="doves_of_the_commons", bg="#342721", title=title, parallax_theme="fantasy_timber_interior",
