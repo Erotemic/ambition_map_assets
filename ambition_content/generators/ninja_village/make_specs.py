@@ -331,7 +331,9 @@ def house():
                dialogue_id="hall_npc_dog_bezoar", patrol_radius=250.0),
         sign("morinu_house_hearth", 500, 200, "The hearth is warm. The dogs claim the rest of the room.", 420),
     ]
-    return build(rid, e, "MORINU'S HOUSE")
+    # The interior backdrop recipe: wainscot wall, timber ceiling and
+    # residential furnishings (docs/recipes/composable-backdrops.md).
+    return build(rid, e, "MORINU'S HOUSE", extra='\n    backdrop: "interior_timber_lodging",')
 
 
 def dojo():
