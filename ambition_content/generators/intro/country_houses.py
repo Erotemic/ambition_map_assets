@@ -95,6 +95,22 @@ def furniture(key, x, w, top, *, floor=FLOOR, counter=False):
     return prop(look, x, floor, w, floor - top, name=key, structure=True)
 
 
+def inn_seat(slot, x, height):
+    """Place the stool and its floor point together."""
+    name = f"inn_party_seat_{slot}"
+    return [
+        prop("port_tavern_stool", x - 15, FLOOR, 30, height, name=f"{name}_stool", structure=True),
+        entity("DebugLabel", x, FLOOR - 1, 1, 1, name=name, text=""),
+    ]
+
+
+def inn_adventurer(slot, character, dialogue, name, x, **size):
+    return [
+        resident(character, dialogue, name, x, brain="keeps_to_its_tasks", **size),
+        entity("DebugLabel", x, FLOOR - 1, 1, 1, name=f"inn_party_standing_{slot}", text=""),
+    ]
+
+
 def hearth(key, x, w=156, h=172):
     """Join the hearth's flue to the roof."""
     ceiling = LOW_CEILINGS.get(key, CEILING)
@@ -164,17 +180,26 @@ def stock(key):
             return rooms + [
                 paned_window(557, 213),
                 prop("hill_guild_banner_red", 1051, 229, 38, 104),
-                entity("DebugLabel", 460, g - 1, 1, 1, name="inn_common_table_work", text=""),
+                entity("DebugLabel", 429, g - 1, 1, 1, name="inn_common_table_work", text=""),
                 entity("DebugLabel", 800, g - 1, 1, 1, name="inn_counter_service", text=""),
                 resident("npc_valley_innkeeper", "valley_innkeeper", "Talk to Mrs. Tallow", 800,
                          brain="keeps_to_its_tasks"),
-                # The adventurers celebrate the salt mine.
-                resident("npc_fantasy_knight", "fantasy_knight", "Talk to Sir Cumference", 600),
-                resident("npc_hobford_gordon", "hobford_gordon", "Talk to Gordon", 646, h=48),
-                resident("npc_hobford_duckworth", "hobford_duckworth", "Talk to Duckworth", 700, w=36, h=58),
-                resident("npc_hobford_cricket", "hobford_cricket", "Talk to Cricket", 950),
-                resident("npc_hobford_jean_claude", "hobford_jean_claude", "Talk to Jean-Claude", 1004),
-                resident("dwarf_wayfarer", "fantasy_plough_visitor", "Talk to the wayfarer", 531, h=51),
+                furniture("inn_party_table", 486, 170, g - 29),
+                prop("ceramic_wide_bowl", 580, g - 29, 24, 11),
+                prop("port_tavern_mug", 541, g - 29, 12, 12),
+                entity("DebugLabel", 580, g - 1, 1, 1, name="inn_party_table_focus", text=""),
+                *inn_seat("one", 467, 19),
+                *inn_seat("two", 516, 13),
+                *inn_seat("three", 565, 14),
+                *inn_seat("four", 616, 20),
+                *inn_seat("five", 665, 15),
+                # The adventurers meet at the table in the evening.
+                *inn_adventurer("one", "npc_fantasy_knight", "fantasy_knight", "Talk to Sir Cumference", 930),
+                *inn_adventurer("two", "npc_hobford_gordon", "hobford_gordon", "Talk to Gordon", 232, h=48),
+                *inn_adventurer("three", "npc_hobford_duckworth", "hobford_duckworth", "Talk to Duckworth", 735, w=36, h=58),
+                *inn_adventurer("four", "npc_hobford_cricket", "hobford_cricket", "Talk to Cricket", 874),
+                *inn_adventurer("five", "npc_hobford_jean_claude", "hobford_jean_claude", "Talk to Jean-Claude", 1004),
+                resident("dwarf_wayfarer", "fantasy_plough_visitor", "Talk to the wayfarer", 279, h=51),
                 # The cartographers lodge here. This is Alice's one
                 # placement: she walks up to Garrett's workshop in the
                 # morning, home again after, and to the gate when Bob is
@@ -316,6 +341,8 @@ def build_house(key, generator):
         start(key, 157, g),
     ]
     map_path = "Brackenford" if street.startswith("fantasy_") else "Hobford"
+    identities = ('\n    entity_identity_fields: {"NpcSpawn": "character_id", "DebugLabel": "name"},'
+                  if key == "hobford_plough" else "")
     return key, room(key, e, at=at, size=(width, HEIGHT), biome="barrow_vault",
                      music="doves_of_the_commons", bg="#342721", title=title, parallax_theme="fantasy_timber_interior",
-                     generator=generator, extra=f'\n    darkness: 20,\n    ambient: "#51433d",\n    map_path: "{map_path}",')
+                     generator=generator, extra=f'\n    darkness: 20,\n    ambient: "#51433d",\n    map_path: "{map_path}",{identities}')
