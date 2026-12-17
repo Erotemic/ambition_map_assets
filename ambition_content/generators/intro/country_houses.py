@@ -51,12 +51,14 @@ def prop(look, x, bottom, w, h, *, name=None, structure=False):
     return entity("Prop", x, bottom - h, w, h, name=name or look, kind=look, **fields)
 
 
-def resident(character, dialogue, name, x, floor=FLOOR, *, w=32, h=52, roam=False, present_when=None):
+def resident(character, dialogue, name, x, floor=FLOOR, *, w=32, h=52, roam=False,
+             present_when=None, brain=None):
     """Place a resident. `present_when` is a world-flag condition: the
     resident is in the room only while it is true."""
     fields = {"present_when": present_when} if present_when else {}
     return entity("NpcSpawn", x - w // 2, floor - h, w, h, character_id=character,
-                  dialogue_id=dialogue, prompt=name, brain_override="townsfolk_roam" if roam else "stand_still",
+                  dialogue_id=dialogue, prompt=name,
+                  brain_override=brain or ("townsfolk_roam" if roam else "stand_still"),
                   **fields)
 
 
@@ -162,7 +164,10 @@ def stock(key):
             return rooms + [
                 paned_window(557, 213),
                 prop("hill_guild_banner_red", 1051, 229, 38, 104),
-                resident("npc_valley_innkeeper", "valley_innkeeper", "Talk to Mrs. Tallow", 800),
+                entity("DebugLabel", 460, g - 1, 1, 1, name="inn_common_table_work", text=""),
+                entity("DebugLabel", 800, g - 1, 1, 1, name="inn_counter_service", text=""),
+                resident("npc_valley_innkeeper", "valley_innkeeper", "Talk to Mrs. Tallow", 800,
+                         brain="keeps_to_its_tasks"),
                 # The adventurers celebrate the salt mine.
                 resident("npc_fantasy_knight", "fantasy_knight", "Talk to Sir Cumference", 600),
                 resident("npc_hobford_gordon", "hobford_gordon", "Talk to Gordon", 646, h=48),
