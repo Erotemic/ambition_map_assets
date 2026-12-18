@@ -98,6 +98,15 @@ DOJO_MUSIC = "nine_rooftops"
 #: yet, so interiors stay at the room's normal light for now.)
 INTERIOR_THEME = "ninja_timber_interior"
 INTERIOR_BG = "#342721"
+#: Enclosed buildings show the Shadow Dojo's forest backdrop as a
+#: placeholder until a dedicated interior backdrop exists. The `backdrop`
+#: level field names the background only; `parallax_theme` still names the
+#: interior dressing skin (floor, walls, ceiling).
+INTERIOR_EXTRA = '\n    backdrop: "forest",'
+#: Furniture sits a little behind the play plane, away from the floor's
+#: front edge. Room units, negative behind the plane (the survey exhibit
+#: uses -230 and -760 for larger setbacks).
+FURNITURE_BACK_Z = -40.0
 
 #: The village is 10000 px under the port in the PvN world file (`pirates_and_ninjas.ldtk`):
 #: the two were laid out each in its own file, from the same corner.
@@ -308,7 +317,7 @@ def tea_room():
         resident("npc_village_tsuru", "ninja_village_tsuru", 868, TEA_LOFT[2]),
         entity("ChestSpawn", 610, TEA_LOFT[2] - 58, 76, 58, name="a thank-you, left on the pillow", reward="currency:20"),
     ]
-    return build(rid, e, "UME'S TEA HOUSE", bg=INTERIOR_BG, parallax_theme=INTERIOR_THEME)
+    return build(rid, e, "UME'S TEA HOUSE", bg=INTERIOR_BG, parallax_theme=INTERIOR_THEME, extra=INTERIOR_EXTRA)
 
 
 def house():
@@ -339,12 +348,18 @@ def house():
         sign("morinu_house_hearth", 500, 200, "The hearth is warm. The dogs claim the rest of the room.", 420),
         # Furniture on the floor (y = g - h). PropDraw::Structure draws it
         # behind the bodies, so Morinu and the dogs walk in front of it.
-        prop("morinu_wood_crate", "breakable_wood_crate", 160, g - 62, 62, 62, draw="Structure"),
-        prop("morinu_tea_table", "bridge_tea_table", 250, g - 69, 88, 69, draw="Structure"),
-        prop("morinu_bench", "authority_bench", 420, g - 72, 100, 72, draw="Structure"),
-        prop("morinu_bookcase", "eureka_observatory_bookcase", 884, g - 200, 121, 200, draw="Structure"),
+        # A small negative scenery_depth sets each piece back from the
+        # floor's front edge.
+        prop("morinu_wood_crate", "breakable_wood_crate", 160, g - 62, 62, 62,
+             draw="Structure", scenery_depth=FURNITURE_BACK_Z),
+        prop("morinu_tea_table", "bridge_tea_table", 250, g - 69, 88, 69,
+             draw="Structure", scenery_depth=FURNITURE_BACK_Z),
+        prop("morinu_bench", "authority_bench", 420, g - 72, 100, 72,
+             draw="Structure", scenery_depth=FURNITURE_BACK_Z),
+        prop("morinu_bookcase", "eureka_observatory_bookcase", 884, g - 200, 121, 200,
+             draw="Structure", scenery_depth=FURNITURE_BACK_Z),
     ]
-    return build(rid, e, "MORINU'S HOUSE", bg=INTERIOR_BG, parallax_theme=INTERIOR_THEME)
+    return build(rid, e, "MORINU'S HOUSE", bg=INTERIOR_BG, parallax_theme=INTERIOR_THEME, extra=INTERIOR_EXTRA)
 
 
 def dojo():
@@ -374,7 +389,7 @@ def dojo():
         ledge("exam_beam", 1040, floor - 112, 240),
         ledge("exam_beam_east_step", 1312, floor - 64, 80),
     ]
-    return build(rid, e, "THE VILLAGE DOJO", music=DOJO_MUSIC, bg=INTERIOR_BG, parallax_theme=INTERIOR_THEME)
+    return build(rid, e, "THE VILLAGE DOJO", music=DOJO_MUSIC, bg=INTERIOR_BG, parallax_theme=INTERIOR_THEME, extra=INTERIOR_EXTRA)
 
 
 #: The Bamboo Pass: its gorge (x), the stream in it and its bed (y), the
