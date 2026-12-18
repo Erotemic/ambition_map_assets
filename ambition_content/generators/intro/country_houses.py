@@ -158,10 +158,10 @@ def stock(key):
     if key == "hobford_town_office":
         return [
             paned_window(584, 211),
-            furniture("town_office_desk", 492, 178, g - 30),
-            prop("hill_guild_register", 537, g - 30, 46, 17, name="the town register"),
+            furniture("town_office_desk", 505, 155, g - 20),
+            prop("hill_guild_register", 537, g - 20, 46, 17, name="the town register"),
             prop("fantasy_wall_chart", 323, 206, 104, 64),
-            *wall_slate("town_office_hours", 530, 126, "OFFICE HOURS: 9 TO NOON."),
+            *wall_slate("town_office_hours", 530, 62, "OFFICE HOURS: 9 TO NOON."),
             entity("DebugLabel", 440, g - 1, 1, 1, name="town_office_arrival", text=""),
             entity("DebugLabel", 570, g - 1, 1, 1, name="mayor_office_desk", text=""),
             lamp("town_office_desk_light", 610, 282),
