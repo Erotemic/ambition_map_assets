@@ -563,7 +563,9 @@ def workshop():
     return build(rid, e, "THE WORKSHOP", WORKSHOP_MUSIC, look=WORKSHOP_LOOK, bg=BG, dangerous=True,
                  extra=('\n    entry_cutscene: "intro_wake",'
                         f'\n    while_live: "encounter.start encounter:{RAID}",'
-                        '\n    while_live_when: "workshop.raid_in_progress",'))
+                        # The raid runs from the call until the case leaves
+                        # or Garrett's last words are seen.
+                        '\n    while_live_when: "world.flag_set intro_raiders_coming and not world.flag_set intro_case_in_transit and not world.flag_set intro_creator_fragment_seen",'))
 
 
 # ------------------------------------------------------------- the lane

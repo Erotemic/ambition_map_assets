@@ -10601,9 +10601,9 @@
 					"id": "V_String",
 					"params": ["encounter.start encounter:intro_workshop_raid"]
 				}] },
-				{ "__identifier": "while_live_when", "__type": "String", "__value": "workshop.raid_in_progress", "__tile": null, "defUid": 105708, "realEditorValues": [{
+				{ "__identifier": "while_live_when", "__type": "String", "__value": "world.flag_set intro_raiders_coming and not world.flag_set intro_case_in_transit and not world.flag_set intro_creator_fragment_seen", "__tile": null, "defUid": 105708, "realEditorValues": [{
 					"id": "V_String",
-					"params": ["workshop.raid_in_progress"]
+					"params": ["world.flag_set intro_raiders_coming and not world.flag_set intro_case_in_transit and not world.flag_set intro_creator_fragment_seen"]
 				}] },
 				{ "__identifier": "dangerous", "__type": "Bool", "__value": true, "__tile": null, "defUid": 105007, "realEditorValues": [{
 					"id": "V_Bool",
