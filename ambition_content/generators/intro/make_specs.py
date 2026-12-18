@@ -876,12 +876,14 @@ def clearing():
         mark("alice_gate_wait", 1150, hi - 24),
         mark("bob_gate_wait", 990, hi - 24),
         # Both routes reach the public side of the ring barrier.
+        object_art("hill_gate_office", 348, hi, 170, 126, name="precinct incline booth"),
         threshold("ga_precinct_to_service_stairs", "Enter the GA service incline", 426, hi,
                   GA_STAIRS, "ga_service_stairs_to_gate", "hobford_iron", 80),
+        *slate("ga_precinct_incline_sign", 426, hi - 116, "INCLINE", 120),
         object_art("hill_gate_office", 150, hi, 170, 126, name="precinct tram booth"),
         threshold("ga_mail_tram_to_lane", "Ride to the workshop lane", 228, hi,
                   LANE, "lane_to_gate_mail_tram", "hobford_iron", 80),
-        *stake_board("ga_precinct_mail_stop", 310, hi, "WEST MAIL TRAM", "WORKSHOP LANE"),
+        *slate("ga_precinct_mail_stop", 228, hi - 116, "MAIL TRAM", 120),
         # The bear falls out of the sky into the precinct when both are
         # there, just past the barrier and near enough to Scout (at their
         # talk) to see it and come for it: from the dial, 530 away, it did
