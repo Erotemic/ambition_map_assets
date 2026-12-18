@@ -337,6 +337,12 @@ def house():
         entity("NpcSpawn", 820, g - 64, 64, 64, character_id="npc_dog_bezoar", prompt="Greet the dog",
                dialogue_id="hall_npc_dog_bezoar", patrol_radius=250.0),
         sign("morinu_house_hearth", 500, 200, "The hearth is warm. The dogs claim the rest of the room.", 420),
+        # Furniture on the floor (y = g - h). PropDraw::Structure draws it
+        # behind the bodies, so Morinu and the dogs walk in front of it.
+        prop("morinu_wood_crate", "breakable_wood_crate", 160, g - 62, 62, 62, draw="Structure"),
+        prop("morinu_tea_table", "bridge_tea_table", 250, g - 69, 88, 69, draw="Structure"),
+        prop("morinu_bench", "authority_bench", 420, g - 72, 100, 72, draw="Structure"),
+        prop("morinu_bookcase", "eureka_observatory_bookcase", 884, g - 200, 121, 200, draw="Structure"),
     ]
     return build(rid, e, "MORINU'S HOUSE", bg=INTERIOR_BG, parallax_theme=INTERIOR_THEME)
 
@@ -549,6 +555,15 @@ def main(argv):
     # DamageVolume def carries no look field, so add the same optional
     # nullable String the business and frontier worlds have.
     code, out = run("def", "update-entity", "DamageVolume", str(WORLD_LDTK), "--add-field", "look:String:", "--in-place")
+    if code and "already" not in out and "duplicate" not in out.lower():
+        return code
+    # House furniture needs the z-order fields the fantasy Prop def has:
+    # draw (PropDraw::Structure fills the placement box and draws behind the
+    # bodies) and scenery_depth. Unset values keep the engine defaults.
+    code, out = run("def", "update-entity", "Prop", str(WORLD_LDTK), "--add-enum-field", "draw:PropDraw:Decoration|Structure|Enclosure", "--in-place")
+    if code and "already" not in out and "duplicate" not in out.lower():
+        return code
+    code, out = run("def", "update-entity", "Prop", str(WORLD_LDTK), "--add-field", "scenery_depth:Float:", "--in-place")
     if code and "already" not in out and "duplicate" not in out.lower():
         return code
     if code := make_rooms(WORLD_LDTK, made, keep_position="--relayout" not in argv):

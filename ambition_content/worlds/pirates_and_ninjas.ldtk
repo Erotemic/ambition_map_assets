@@ -11,7 +11,7 @@
 	"iid": "ambition-pvn-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 901639,
+	"nextUid": 901662,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -6411,6 +6411,80 @@
 					"allowedRefTags": [],
 					"exportToToc": false,
 					"searchable": true
+				},
+				{
+					"identifier": "draw",
+					"doc": null,
+					"__type": "LocalEnum.PropDraw",
+					"uid": 901640,
+					"type": "F_Enum(901639)",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
+				},
+				{
+					"identifier": "scenery_depth",
+					"doc": null,
+					"__type": "Float",
+					"uid": 901641,
+					"type": "F_Float",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
 				}
 			]
 		},
@@ -8588,6 +8662,11 @@
 			{ "id": "Never", "tileRect": null, "color": 0 },
 			{ "id": "Persistent", "tileRect": null, "color": 0 },
 			{ "id": "AfterSeconds", "tileRect": null, "color": 0 }
+		], "iconTilesetUid": null, "externalRelPath": null, "externalFileChecksum": null, "tags": [] },
+		{ "identifier": "PropDraw", "uid": 901639, "values": [
+			{ "id": "Decoration", "tileRect": null, "color": 0 },
+			{ "id": "Structure", "tileRect": null, "color": 0 },
+			{ "id": "Enclosure", "tileRect": null, "color": 0 }
 		], "iconTilesetUid": null, "externalRelPath": null, "externalFileChecksum": null, "tags": [] }
 	], "externalEnums": [], "levelFields": [
 		{
@@ -39728,6 +39807,122 @@
 									"params": ["The hearth is warm. The dogs claim the rest of the room."]
 								}] },
 								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [10,24],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3744,
+							"__worldY": 11986,
+							"iid": "Prop-901652",
+							"width": 62,
+							"height": 62,
+							"defUid": 4351,
+							"px": [160,386],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "morinu_wood_crate", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["morinu_wood_crate"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "breakable_wood_crate", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["breakable_wood_crate"]
+								}] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 901640, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [15,23],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3834,
+							"__worldY": 11979,
+							"iid": "Prop-901653",
+							"width": 88,
+							"height": 69,
+							"defUid": 4351,
+							"px": [250,379],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "morinu_tea_table", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["morinu_tea_table"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "bridge_tea_table", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["bridge_tea_table"]
+								}] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 901640, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [26,23],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 4004,
+							"__worldY": 11976,
+							"iid": "Prop-901654",
+							"width": 100,
+							"height": 72,
+							"defUid": 4351,
+							"px": [420,376],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "morinu_bench", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["morinu_bench"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_bench", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_bench"]
+								}] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 901640, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [55,15],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 4468,
+							"__worldY": 11848,
+							"iid": "Prop-901655",
+							"width": 121,
+							"height": 200,
+							"defUid": 4351,
+							"px": [884,248],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "morinu_bookcase", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["morinu_bookcase"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "eureka_observatory_bookcase", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["eureka_observatory_bookcase"]
+								}] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 901640, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
 							]
 						},
 						{
