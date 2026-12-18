@@ -153,6 +153,7 @@ def stock(key):
             prop("hill_battery_crate", 592, g, 44, 44),
             prop("hill_oil_crate", 634, g, 37, 37),
             furnishing("gate_goods_oil_jug", "ceramic_water_pitcher", 274, 33, 43),
+            entity("DebugLabel", 654, g - 1, 1, 1, name="temper_trade_counter", text=""),
             resident("dwarf_smith", "fantasy_goods_smith", "Talk to Temper", 716, w=39, h=53),
             lamp("smith_fire", 826, 301),
         ]
