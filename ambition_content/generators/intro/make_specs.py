@@ -1537,7 +1537,8 @@ def fell():
         solid("gorge_east_bank", w - 304, g, 304, h - g),
         edge("gorge_from_farm", "back to the East Farm", 0, g, FARM, "east_farm_to_gorge"),
         edge("fell_to_moor", "east to the burial hills", w - WALL, g, MOOR, "moor_from_fell"),
-        entity("Prop", 144, 480, 1952, 688, name="opposite gorge wall", kind="fantasy_barrow_wet_rock_face"),
+        entity("Prop", 160, 480, 1088, 745, name="west face of the gorge", kind="fantasy_barrow_wet_rock_face"),
+        entity("Prop", 992, 480, 1088, 735, name="east face of the gorge", kind="fantasy_barrow_wet_rock_face"),
         ledge("burial_road_bridge", 288, g, w - 576),
         supports(304, g, w - 608, river - g),
         *[ledge(f"gorge_west_step_{n}", left, y, right - left)
