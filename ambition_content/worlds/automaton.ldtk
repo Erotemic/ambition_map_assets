@@ -11,7 +11,7 @@
 	"iid": "ambition-automaton-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 2008863,
+	"nextUid": 2008867,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -104,7 +104,7 @@
 			"parallaxFactorY": 0,
 			"parallaxScaling": true,
 			"requiredTags": [],
-			"excludedTags": ["Loop"],
+			"excludedTags": [ "Loop", "Label" ],
 			"autoTilesKilledByOtherLayerUid": null,
 			"uiFilterTags": [],
 			"useAsyncRender": false,
@@ -216,6 +216,41 @@
 			"parallaxFactorY": 0,
 			"parallaxScaling": true,
 			"requiredTags": [],
+			"excludedTags": [],
+			"autoTilesKilledByOtherLayerUid": null,
+			"uiFilterTags": [],
+			"useAsyncRender": false,
+			"intGridValues": [],
+			"intGridValuesGroups": [],
+			"autoRuleGroups": [],
+			"autoSourceLayerDefUid": null,
+			"tilesetDefUid": null,
+			"tilePivotX": 0,
+			"tilePivotY": 0,
+			"biomeFieldUid": null
+		},
+		{
+			"__type": "Entities",
+			"identifier": "AmbitionLabels",
+			"type": "Entities",
+			"uid": 6802,
+			"doc": "Annotations (DebugLabel). Hide this layer to see the room.",
+			"uiColor": null,
+			"gridSize": 16,
+			"guideGridWid": 16,
+			"guideGridHei": 16,
+			"displayOpacity": 1,
+			"inactiveOpacity": 0.6,
+			"hideInList": false,
+			"hideFieldsWhenInactive": true,
+			"canSelectWhenInactive": true,
+			"renderInWorldView": true,
+			"pxOffsetX": 0,
+			"pxOffsetY": 0,
+			"parallaxFactorX": 0,
+			"parallaxFactorY": 0,
+			"parallaxScaling": true,
+			"requiredTags": ["Label"],
 			"excludedTags": [],
 			"autoTilesKilledByOtherLayerUid": null,
 			"uiFilterTags": [],
@@ -1424,7 +1459,7 @@
 		{
 			"identifier": "DebugLabel",
 			"uid": 2007,
-			"tags": [],
+			"tags": ["Label"],
 			"exportToToc": false,
 			"allowOutOfBounds": false,
 			"doc": "World-space debug label visible in Ambition debug overlays.",
@@ -10170,58 +10205,6 @@
 							}] }]
 						},
 						{
-							"__identifier": "DebugLabel",
-							"__grid": [11,17],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 180,
-							"__worldY": 280,
-							"iid": "DebugLabel-2008505",
-							"width": 240,
-							"height": 24,
-							"defUid": 2007,
-							"px": [180,280],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "works_sign_gate", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["works_sign_gate"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "CELLS: THE WORKS", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["CELLS: THE WORKS"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [40,11],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 640,
-							"__worldY": 176,
-							"iid": "DebugLabel-2008506",
-							"width": 300,
-							"height": 24,
-							"defUid": 2007,
-							"px": [640,176],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "works_sign_cafe", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["works_sign_cafe"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "THE ESCAPEMENT CAFE", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["THE ESCAPEMENT CAFE"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
 							"__identifier": "NpcSpawn",
 							"__grid": [92,35],
 							"__pivot": [0,0],
@@ -10249,32 +10232,6 @@
 									"id": "V_String",
 									"params": ["stand_still"]
 								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [96,14],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 1550,
-							"__worldY": 236,
-							"iid": "DebugLabel-2008598",
-							"width": 340,
-							"height": 24,
-							"defUid": 2007,
-							"px": [1550,236],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "works_sign_blocks", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["works_sign_blocks"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "UNDER CONSTRUCTION SINCE STEP 1", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["UNDER CONSTRUCTION SINCE STEP 1"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
 							]
 						},
 						{
@@ -10335,118 +10292,6 @@
 									"params": ["tape_door"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [125,31],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 2000,
-							"__worldY": 500,
-							"iid": "DebugLabel-2008511",
-							"width": 200,
-							"height": 24,
-							"defUid": 2007,
-							"px": [2000,500],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "works_sign_tape", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["works_sign_tape"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "THE TAPE ROOM", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["THE TAPE ROOM"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [53,4],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 855,
-							"__worldY": 64,
-							"iid": "DebugLabel-2008512",
-							"width": 690,
-							"height": 24,
-							"defUid": 2007,
-							"px": [855,64],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "automaton_works_blurb_0", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["automaton_works_blurb_0"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "WHERE: the Works, the clockwork town by the gate CELLS. WHEN: on the tick.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["WHERE: the Works, the clockwork town by the gate CELLS. WHEN: on the tick."]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Room"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [45,5],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 734,
-							"__worldY": 88,
-							"iid": "DebugLabel-2008513",
-							"width": 933,
-							"height": 24,
-							"defUid": 2007,
-							"px": [734,88],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "automaton_works_blurb_1", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["automaton_works_blurb_1"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "FACT: the busy beaver is the machine that writes the most ones before it halts; he is still building.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": [
-										"FACT: the busy beaver is the machine that writes the most ones before it halts; he is still building."
-									]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Room"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [46,2],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 750,
-							"__worldY": 40,
-							"iid": "DebugLabel-2008515",
-							"width": 900,
-							"height": 24,
-							"defUid": 2007,
-							"px": [750,40],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "automaton_works_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["automaton_works_title"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "THE WORKS", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["THE WORKS"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
 							]
 						},
 						{
@@ -11220,6 +11065,222 @@
 					"overrideTilesetUid": null,
 					"gridTiles": [],
 					"entityInstances": []
+				},
+				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"iid": "AmbitionLabels-2008863",
+					"layerDefUid": 6802,
+					"intGridCsv": [],
+					"__cWid": 150,
+					"__cHei": 48,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"levelId": 2008491,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"autoLayerTiles": [],
+					"seed": 2008491,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [11,17],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 180,
+							"__worldY": 280,
+							"iid": "DebugLabel-2008505",
+							"width": 240,
+							"height": 24,
+							"defUid": 2007,
+							"px": [180,280],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "works_sign_gate", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["works_sign_gate"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "CELLS: THE WORKS", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["CELLS: THE WORKS"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [40,11],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 640,
+							"__worldY": 176,
+							"iid": "DebugLabel-2008506",
+							"width": 300,
+							"height": 24,
+							"defUid": 2007,
+							"px": [640,176],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "works_sign_cafe", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["works_sign_cafe"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "THE ESCAPEMENT CAFE", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["THE ESCAPEMENT CAFE"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [96,14],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 1550,
+							"__worldY": 236,
+							"iid": "DebugLabel-2008598",
+							"width": 340,
+							"height": 24,
+							"defUid": 2007,
+							"px": [1550,236],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "works_sign_blocks", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["works_sign_blocks"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "UNDER CONSTRUCTION SINCE STEP 1", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["UNDER CONSTRUCTION SINCE STEP 1"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [125,31],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 2000,
+							"__worldY": 500,
+							"iid": "DebugLabel-2008511",
+							"width": 200,
+							"height": 24,
+							"defUid": 2007,
+							"px": [2000,500],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "works_sign_tape", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["works_sign_tape"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "THE TAPE ROOM", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["THE TAPE ROOM"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [53,4],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 855,
+							"__worldY": 64,
+							"iid": "DebugLabel-2008512",
+							"width": 690,
+							"height": 24,
+							"defUid": 2007,
+							"px": [855,64],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "automaton_works_blurb_0", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["automaton_works_blurb_0"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "WHERE: the Works, the clockwork town by the gate CELLS. WHEN: on the tick.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["WHERE: the Works, the clockwork town by the gate CELLS. WHEN: on the tick."]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Room"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [45,5],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 734,
+							"__worldY": 88,
+							"iid": "DebugLabel-2008513",
+							"width": 933,
+							"height": 24,
+							"defUid": 2007,
+							"px": [734,88],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "automaton_works_blurb_1", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["automaton_works_blurb_1"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "FACT: the busy beaver is the machine that writes the most ones before it halts; he is still building.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [
+										"FACT: the busy beaver is the machine that writes the most ones before it halts; he is still building."
+									]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Room"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [46,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 750,
+							"__worldY": 40,
+							"iid": "DebugLabel-2008515",
+							"width": 900,
+							"height": 24,
+							"defUid": 2007,
+							"px": [750,40],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "automaton_works_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["automaton_works_title"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "THE WORKS", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["THE WORKS"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						}
+					]
 				},
 				{
 					"__identifier": "Structure",
@@ -12049,32 +12110,6 @@
 							]
 						},
 						{
-							"__identifier": "DebugLabel",
-							"__grid": [65,44],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 3448,
-							"__worldY": 716,
-							"iid": "DebugLabel-2008527",
-							"width": 280,
-							"height": 24,
-							"defUid": 2007,
-							"px": [1048,716],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "life_sign_block", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["life_sign_block"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "THE BLOCK: A STILL LIFE", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["THE BLOCK: A STILL LIFE"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
 							"__identifier": "KinematicPath",
 							"__grid": [55,34],
 							"__pivot": [0,0],
@@ -12211,32 +12246,6 @@
 							]
 						},
 						{
-							"__identifier": "DebugLabel",
-							"__grid": [50,29],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 3200,
-							"__worldY": 470,
-							"iid": "DebugLabel-2008532",
-							"width": 480,
-							"height": 24,
-							"defUid": 2007,
-							"px": [800,470],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "life_sign_glider", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["life_sign_glider"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "GLIDERS: ONE CELL EACH WAY EVERY FOUR GENERATIONS", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["GLIDERS: ONE CELL EACH WAY EVERY FOUR GENERATIONS"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
 							"__identifier": "LoadingZone",
 							"__grid": [149,22],
 							"__pivot": [0,0],
@@ -12272,32 +12281,6 @@
 									"params": ["arena_to_life"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [129,3],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 4470,
-							"__worldY": 56,
-							"iid": "DebugLabel-2008623",
-							"width": 300,
-							"height": 24,
-							"defUid": 2007,
-							"px": [2070,56],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "life_sign_panel", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["life_sign_panel"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "RULE 90, FROM ONE LIVE CELL", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["RULE 90, FROM ONE LIVE CELL"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
 							]
 						},
 						{
@@ -12455,90 +12438,6 @@
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [52,4],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 3246,
-							"__worldY": 64,
-							"iid": "DebugLabel-2008538",
-							"width": 708,
-							"height": 24,
-							"defUid": 2007,
-							"px": [846,64],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "automaton_life_blurb_0", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["automaton_life_blurb_0"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "WHERE: the Life field, east of the Works. WHEN: generation after generation.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["WHERE: the Life field, east of the Works. WHEN: generation after generation."]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Room"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [53,5],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 3255,
-							"__worldY": 88,
-							"iid": "DebugLabel-2008539",
-							"width": 690,
-							"height": 24,
-							"defUid": 2007,
-							"px": [855,88],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "automaton_life_blurb_1", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["automaton_life_blurb_1"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "FACT: a glider moves one cell diagonally every four generations; ride one.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["FACT: a glider moves one cell diagonally every four generations; ride one."]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Room"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [46,2],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 3150,
-							"__worldY": 40,
-							"iid": "DebugLabel-2008541",
-							"width": 900,
-							"height": 24,
-							"defUid": 2007,
-							"px": [750,40],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "automaton_life_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["automaton_life_title"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "THE LIFE FIELD", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["THE LIFE FIELD"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
 							]
 						},
 						{
@@ -13228,6 +13127,194 @@
 					"overrideTilesetUid": null,
 					"gridTiles": [],
 					"entityInstances": []
+				},
+				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"iid": "AmbitionLabels-2008864",
+					"layerDefUid": 6802,
+					"intGridCsv": [],
+					"__cWid": 150,
+					"__cHei": 64,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"levelId": 2008519,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"autoLayerTiles": [],
+					"seed": 2008519,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [65,44],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 3448,
+							"__worldY": 716,
+							"iid": "DebugLabel-2008527",
+							"width": 280,
+							"height": 24,
+							"defUid": 2007,
+							"px": [1048,716],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "life_sign_block", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["life_sign_block"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "THE BLOCK: A STILL LIFE", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["THE BLOCK: A STILL LIFE"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [50,29],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 3200,
+							"__worldY": 470,
+							"iid": "DebugLabel-2008532",
+							"width": 480,
+							"height": 24,
+							"defUid": 2007,
+							"px": [800,470],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "life_sign_glider", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["life_sign_glider"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "GLIDERS: ONE CELL EACH WAY EVERY FOUR GENERATIONS", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["GLIDERS: ONE CELL EACH WAY EVERY FOUR GENERATIONS"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [129,3],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 4470,
+							"__worldY": 56,
+							"iid": "DebugLabel-2008623",
+							"width": 300,
+							"height": 24,
+							"defUid": 2007,
+							"px": [2070,56],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "life_sign_panel", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["life_sign_panel"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "RULE 90, FROM ONE LIVE CELL", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["RULE 90, FROM ONE LIVE CELL"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [52,4],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 3246,
+							"__worldY": 64,
+							"iid": "DebugLabel-2008538",
+							"width": 708,
+							"height": 24,
+							"defUid": 2007,
+							"px": [846,64],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "automaton_life_blurb_0", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["automaton_life_blurb_0"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "WHERE: the Life field, east of the Works. WHEN: generation after generation.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["WHERE: the Life field, east of the Works. WHEN: generation after generation."]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Room"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [53,5],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 3255,
+							"__worldY": 88,
+							"iid": "DebugLabel-2008539",
+							"width": 690,
+							"height": 24,
+							"defUid": 2007,
+							"px": [855,88],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "automaton_life_blurb_1", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["automaton_life_blurb_1"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "FACT: a glider moves one cell diagonally every four generations; ride one.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["FACT: a glider moves one cell diagonally every four generations; ride one."]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Room"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [46,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 3150,
+							"__worldY": 40,
+							"iid": "DebugLabel-2008541",
+							"width": 900,
+							"height": 24,
+							"defUid": 2007,
+							"px": [750,40],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "automaton_life_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["automaton_life_title"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "THE LIFE FIELD", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["THE LIFE FIELD"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						}
+					]
 				},
 				{
 					"__identifier": "Structure",
@@ -13921,58 +14008,6 @@
 							}] }]
 						},
 						{
-							"__identifier": "DebugLabel",
-							"__grid": [45,14],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 1520,
-							"__worldY": -468,
-							"iid": "DebugLabel-2008552",
-							"width": 160,
-							"height": 24,
-							"defUid": 2007,
-							"px": [720,236],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "tape_sign_tape", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["tape_sign_tape"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "THE TAPE", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["THE TAPE"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [22,10],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 1160,
-							"__worldY": -544,
-							"iid": "DebugLabel-2008554",
-							"width": 400,
-							"height": 24,
-							"defUid": 2007,
-							"px": [360,160],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "tape_sign_count", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["tape_sign_count"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "STEPS: 47,176,870. THEN IT HALTS.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["STEPS: 47,176,870. THEN IT HALTS."]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
 							"__identifier": "NpcSpawn",
 							"__grid": [46,29],
 							"__pivot": [0,0],
@@ -14291,92 +14326,6 @@
 									"params": ["currency:20"]
 								}] }
 							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [28,4],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 1255,
-							"__worldY": -640,
-							"iid": "DebugLabel-2008556",
-							"width": 690,
-							"height": 24,
-							"defUid": 2007,
-							"px": [455,64],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "automaton_tape_room_blurb_0", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["automaton_tape_room_blurb_0"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "WHERE: the Tape Room, in the clock tower. WHEN: step 47,176,870, the last.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["WHERE: the Tape Room, in the clock tower. WHEN: step 47,176,870, the last."]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Room"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [18,5],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 1089,
-							"__worldY": -616,
-							"iid": "DebugLabel-2008557",
-							"width": 1023,
-							"height": 24,
-							"defUid": 2007,
-							"px": [289,88],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "automaton_tape_room_blurb_1", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["automaton_tape_room_blurb_1"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "FACT: five states, one tape: the champion runs 47,176,870 steps and halts with 4,098 ones (BB(5), proved 2024).", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": [
-										"FACT: five states, one tape: the champion runs 47,176,870 steps and halts with 4,098 ones (BB(5), proved 2024)."
-									]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Room"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [21,2],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 1150,
-							"__worldY": -664,
-							"iid": "DebugLabel-2008559",
-							"width": 900,
-							"height": 24,
-							"defUid": 2007,
-							"px": [350,40],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "automaton_tape_room_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["automaton_tape_room_title"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "THE TAPE ROOM", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["THE TAPE ROOM"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
 						}
 					]
 				},
@@ -14661,6 +14610,170 @@
 					"overrideTilesetUid": null,
 					"gridTiles": [],
 					"entityInstances": []
+				},
+				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"iid": "AmbitionLabels-2008865",
+					"layerDefUid": 6802,
+					"intGridCsv": [],
+					"__cWid": 100,
+					"__cHei": 40,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"levelId": 2008545,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"autoLayerTiles": [],
+					"seed": 2008545,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [45,14],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 1520,
+							"__worldY": -468,
+							"iid": "DebugLabel-2008552",
+							"width": 160,
+							"height": 24,
+							"defUid": 2007,
+							"px": [720,236],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "tape_sign_tape", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["tape_sign_tape"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "THE TAPE", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["THE TAPE"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [22,10],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 1160,
+							"__worldY": -544,
+							"iid": "DebugLabel-2008554",
+							"width": 400,
+							"height": 24,
+							"defUid": 2007,
+							"px": [360,160],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "tape_sign_count", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["tape_sign_count"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "STEPS: 47,176,870. THEN IT HALTS.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["STEPS: 47,176,870. THEN IT HALTS."]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [28,4],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 1255,
+							"__worldY": -640,
+							"iid": "DebugLabel-2008556",
+							"width": 690,
+							"height": 24,
+							"defUid": 2007,
+							"px": [455,64],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "automaton_tape_room_blurb_0", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["automaton_tape_room_blurb_0"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "WHERE: the Tape Room, in the clock tower. WHEN: step 47,176,870, the last.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["WHERE: the Tape Room, in the clock tower. WHEN: step 47,176,870, the last."]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Room"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [18,5],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 1089,
+							"__worldY": -616,
+							"iid": "DebugLabel-2008557",
+							"width": 1023,
+							"height": 24,
+							"defUid": 2007,
+							"px": [289,88],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "automaton_tape_room_blurb_1", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["automaton_tape_room_blurb_1"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "FACT: five states, one tape: the champion runs 47,176,870 steps and halts with 4,098 ones (BB(5), proved 2024).", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [
+										"FACT: five states, one tape: the champion runs 47,176,870 steps and halts with 4,098 ones (BB(5), proved 2024)."
+									]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Room"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [21,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 1150,
+							"__worldY": -664,
+							"iid": "DebugLabel-2008559",
+							"width": 900,
+							"height": 24,
+							"defUid": 2007,
+							"px": [350,40],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "automaton_tape_room_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["automaton_tape_room_title"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "THE TAPE ROOM", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["THE TAPE ROOM"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						}
+					]
 				},
 				{
 					"__identifier": "Structure",
@@ -15266,32 +15379,6 @@
 							}] }]
 						},
 						{
-							"__identifier": "DebugLabel",
-							"__grid": [8,12],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 4940,
-							"__worldY": 196,
-							"iid": "DebugLabel-2008687",
-							"width": 240,
-							"height": 24,
-							"defUid": 2007,
-							"px": [140,196],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "arena_sign_log", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["arena_sign_log"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "THE FAILURE LOG", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["THE FAILURE LOG"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
 							"__identifier": "NpcSpawn",
 							"__grid": [24,24],
 							"__pivot": [0,0],
@@ -15352,120 +15439,6 @@
 									"id": "V_String",
 									"params": ["stand_still"]
 								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [64,26],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 5834,
-							"__worldY": 420,
-							"iid": "DebugLabel-2008690",
-							"width": 620,
-							"height": 24,
-							"defUid": 2007,
-							"px": [1034,420],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "arena_sign_rules", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["arena_sign_rules"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "EIGHT NEIGHBOURS. ONE RULE. ONE RING. CHALLENGERS WELCOME.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["EIGHT NEIGHBOURS. ONE RULE. ONE RING. CHALLENGERS WELCOME."]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [39,4],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 5430,
-							"__worldY": 64,
-							"iid": "DebugLabel-2008691",
-							"width": 789,
-							"height": 24,
-							"defUid": 2007,
-							"px": [630,64],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "automaton_arena_blurb_0", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["automaton_arena_blurb_0"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "WHERE: the Cell-ular Arena, east of the Life field. WHEN: the next challenger's turn.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": [
-										"WHERE: the Cell-ular Arena, east of the Life field. WHEN: the next challenger's turn."
-									]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Room"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [27,5],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 5236,
-							"__worldY": 88,
-							"iid": "DebugLabel-2008692",
-							"width": 1176,
-							"height": 24,
-							"defUid": 2007,
-							"px": [436,88],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "automaton_arena_blurb_1", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["automaton_arena_blurb_1"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "FACT: rule 150 on a ring of sixteen cells, from two eight apart, repeats every four generations; the ring's face shows all four.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": [
-										"FACT: rule 150 on a ring of sixteen cells, from two eight apart, repeats every four generations; the ring's face shows all four."
-									]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Room"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [35,2],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 5374,
-							"__worldY": 40,
-							"iid": "DebugLabel-2008694",
-							"width": 900,
-							"height": 24,
-							"defUid": 2007,
-							"px": [574,40],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "automaton_arena_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["automaton_arena_title"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "THE CELL-ULAR ARENA", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["THE CELL-ULAR ARENA"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
 							]
 						}
 					]
@@ -15931,6 +15904,172 @@
 					"overrideTilesetUid": null,
 					"gridTiles": [],
 					"entityInstances": []
+				},
+				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"iid": "AmbitionLabels-2008866",
+					"layerDefUid": 6802,
+					"intGridCsv": [],
+					"__cWid": 128,
+					"__cHei": 56,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"levelId": 2008680,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"autoLayerTiles": [],
+					"seed": 2008680,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [8,12],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 4940,
+							"__worldY": 196,
+							"iid": "DebugLabel-2008687",
+							"width": 240,
+							"height": 24,
+							"defUid": 2007,
+							"px": [140,196],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "arena_sign_log", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["arena_sign_log"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "THE FAILURE LOG", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["THE FAILURE LOG"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [64,26],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 5834,
+							"__worldY": 420,
+							"iid": "DebugLabel-2008690",
+							"width": 620,
+							"height": 24,
+							"defUid": 2007,
+							"px": [1034,420],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "arena_sign_rules", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["arena_sign_rules"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "EIGHT NEIGHBOURS. ONE RULE. ONE RING. CHALLENGERS WELCOME.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["EIGHT NEIGHBOURS. ONE RULE. ONE RING. CHALLENGERS WELCOME."]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [39,4],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 5430,
+							"__worldY": 64,
+							"iid": "DebugLabel-2008691",
+							"width": 789,
+							"height": 24,
+							"defUid": 2007,
+							"px": [630,64],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "automaton_arena_blurb_0", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["automaton_arena_blurb_0"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "WHERE: the Cell-ular Arena, east of the Life field. WHEN: the next challenger's turn.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [
+										"WHERE: the Cell-ular Arena, east of the Life field. WHEN: the next challenger's turn."
+									]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Room"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [27,5],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 5236,
+							"__worldY": 88,
+							"iid": "DebugLabel-2008692",
+							"width": 1176,
+							"height": 24,
+							"defUid": 2007,
+							"px": [436,88],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "automaton_arena_blurb_1", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["automaton_arena_blurb_1"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "FACT: rule 150 on a ring of sixteen cells, from two eight apart, repeats every four generations; the ring's face shows all four.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [
+										"FACT: rule 150 on a ring of sixteen cells, from two eight apart, repeats every four generations; the ring's face shows all four."
+									]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Room"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [35,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 5374,
+							"__worldY": 40,
+							"iid": "DebugLabel-2008694",
+							"width": 900,
+							"height": 24,
+							"defUid": 2007,
+							"px": [574,40],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "automaton_arena_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["automaton_arena_title"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "THE CELL-ULAR ARENA", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["THE CELL-ULAR ARENA"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						}
+					]
 				},
 				{
 					"__identifier": "Structure",

@@ -11,7 +11,7 @@
 	"iid": "ambition-neural-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 1708849,
+	"nextUid": 1708853,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -104,7 +104,7 @@
 			"parallaxFactorY": 0,
 			"parallaxScaling": true,
 			"requiredTags": [],
-			"excludedTags": ["Loop"],
+			"excludedTags": [ "Loop", "Label" ],
 			"autoTilesKilledByOtherLayerUid": null,
 			"uiFilterTags": [],
 			"useAsyncRender": false,
@@ -216,6 +216,41 @@
 			"parallaxFactorY": 0,
 			"parallaxScaling": true,
 			"requiredTags": [],
+			"excludedTags": [],
+			"autoTilesKilledByOtherLayerUid": null,
+			"uiFilterTags": [],
+			"useAsyncRender": false,
+			"intGridValues": [],
+			"intGridValuesGroups": [],
+			"autoRuleGroups": [],
+			"autoSourceLayerDefUid": null,
+			"tilesetDefUid": null,
+			"tilePivotX": 0,
+			"tilePivotY": 0,
+			"biomeFieldUid": null
+		},
+		{
+			"__type": "Entities",
+			"identifier": "AmbitionLabels",
+			"type": "Entities",
+			"uid": 6802,
+			"doc": "Annotations (DebugLabel). Hide this layer to see the room.",
+			"uiColor": null,
+			"gridSize": 16,
+			"guideGridWid": 16,
+			"guideGridHei": 16,
+			"displayOpacity": 1,
+			"inactiveOpacity": 0.6,
+			"hideInList": false,
+			"hideFieldsWhenInactive": true,
+			"canSelectWhenInactive": true,
+			"renderInWorldView": true,
+			"pxOffsetX": 0,
+			"pxOffsetY": 0,
+			"parallaxFactorX": 0,
+			"parallaxFactorY": 0,
+			"parallaxScaling": true,
+			"requiredTags": ["Label"],
 			"excludedTags": [],
 			"autoTilesKilledByOtherLayerUid": null,
 			"uiFilterTags": [],
@@ -1424,7 +1459,7 @@
 		{
 			"identifier": "DebugLabel",
 			"uid": 2007,
-			"tags": [],
+			"tags": ["Label"],
 			"exportToToc": false,
 			"allowOutOfBounds": false,
 			"doc": "World-space debug label visible in Ambition debug overlays.",
@@ -10120,110 +10155,6 @@
 							}] }]
 						},
 						{
-							"__identifier": "DebugLabel",
-							"__grid": [9,17],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 150,
-							"__worldY": 280,
-							"iid": "DebugLabel-1708503",
-							"width": 300,
-							"height": 24,
-							"defUid": 2007,
-							"px": [150,280],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "callosum_sign_gate", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["callosum_sign_gate"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "LATENT: THE CALLOSUM", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["LATENT: THE CALLOSUM"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [39,31],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 630,
-							"__worldY": 501,
-							"iid": "DebugLabel-1708504",
-							"width": 120,
-							"height": 24,
-							"defUid": 2007,
-							"px": [630,501],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "callosum_sign_memory", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["callosum_sign_memory"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "< MEMORY", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["< MEMORY"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [41,34],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 670,
-							"__worldY": 547,
-							"iid": "DebugLabel-1708505",
-							"width": 140,
-							"height": 24,
-							"defUid": 2007,
-							"px": [670,547],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "callosum_sign_attention", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["callosum_sign_attention"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "ATTENTION ^", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["ATTENTION ^"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [45,36],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 730,
-							"__worldY": 581,
-							"iid": "DebugLabel-1708506",
-							"width": 120,
-							"height": 24,
-							"defUid": 2007,
-							"px": [730,581],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "callosum_sign_biases", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["callosum_sign_biases"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "BIASES >", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["BIASES >"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
 							"__identifier": "NpcSpawn",
 							"__grid": [61,36],
 							"__pivot": [0,0],
@@ -10314,94 +10245,6 @@
 									"params": ["weights_to_callosum"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [46,4],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 743,
-							"__worldY": 64,
-							"iid": "DebugLabel-1708510",
-							"width": 915,
-							"height": 24,
-							"defUid": 2007,
-							"px": [743,64],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "neural_callosum_blurb_0", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["neural_callosum_blurb_0"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "WHERE: the Callosum, the bridge between the two halves of the Neural dimension. WHEN: always awake.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": [
-										"WHERE: the Callosum, the bridge between the two halves of the Neural dimension. WHEN: always awake."
-									]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Room"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [40,5],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 653,
-							"__worldY": 88,
-							"iid": "DebugLabel-1708511",
-							"width": 1095,
-							"height": 24,
-							"defUid": 2007,
-							"px": [653,88],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "neural_callosum_blurb_1", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["neural_callosum_blurb_1"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "FACT: the living half is west of the gate and the built half east; the signpost points to memory, attention and biases.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": [
-										"FACT: the living half is west of the gate and the built half east; the signpost points to memory, attention and biases."
-									]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Room"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [46,2],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 750,
-							"__worldY": 40,
-							"iid": "DebugLabel-1708513",
-							"width": 900,
-							"height": 24,
-							"defUid": 2007,
-							"px": [750,40],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "neural_callosum_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["neural_callosum_title"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "THE CALLOSUM", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["THE CALLOSUM"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
 							]
 						}
 					]
@@ -10869,6 +10712,224 @@
 					"overrideTilesetUid": null,
 					"gridTiles": [],
 					"entityInstances": []
+				},
+				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"iid": "AmbitionLabels-1708849",
+					"layerDefUid": 6802,
+					"intGridCsv": [],
+					"__cWid": 150,
+					"__cHei": 48,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"levelId": 1708491,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"autoLayerTiles": [],
+					"seed": 1708491,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [9,17],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 150,
+							"__worldY": 280,
+							"iid": "DebugLabel-1708503",
+							"width": 300,
+							"height": 24,
+							"defUid": 2007,
+							"px": [150,280],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "callosum_sign_gate", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["callosum_sign_gate"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "LATENT: THE CALLOSUM", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["LATENT: THE CALLOSUM"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [39,31],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 630,
+							"__worldY": 501,
+							"iid": "DebugLabel-1708504",
+							"width": 120,
+							"height": 24,
+							"defUid": 2007,
+							"px": [630,501],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "callosum_sign_memory", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["callosum_sign_memory"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "< MEMORY", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["< MEMORY"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [41,34],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 670,
+							"__worldY": 547,
+							"iid": "DebugLabel-1708505",
+							"width": 140,
+							"height": 24,
+							"defUid": 2007,
+							"px": [670,547],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "callosum_sign_attention", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["callosum_sign_attention"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "ATTENTION ^", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["ATTENTION ^"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [45,36],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 730,
+							"__worldY": 581,
+							"iid": "DebugLabel-1708506",
+							"width": 120,
+							"height": 24,
+							"defUid": 2007,
+							"px": [730,581],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "callosum_sign_biases", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["callosum_sign_biases"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "BIASES >", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["BIASES >"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [46,4],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 743,
+							"__worldY": 64,
+							"iid": "DebugLabel-1708510",
+							"width": 915,
+							"height": 24,
+							"defUid": 2007,
+							"px": [743,64],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "neural_callosum_blurb_0", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["neural_callosum_blurb_0"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "WHERE: the Callosum, the bridge between the two halves of the Neural dimension. WHEN: always awake.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [
+										"WHERE: the Callosum, the bridge between the two halves of the Neural dimension. WHEN: always awake."
+									]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Room"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [40,5],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 653,
+							"__worldY": 88,
+							"iid": "DebugLabel-1708511",
+							"width": 1095,
+							"height": 24,
+							"defUid": 2007,
+							"px": [653,88],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "neural_callosum_blurb_1", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["neural_callosum_blurb_1"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "FACT: the living half is west of the gate and the built half east; the signpost points to memory, attention and biases.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [
+										"FACT: the living half is west of the gate and the built half east; the signpost points to memory, attention and biases."
+									]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Room"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [46,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 750,
+							"__worldY": 40,
+							"iid": "DebugLabel-1708513",
+							"width": 900,
+							"height": 24,
+							"defUid": 2007,
+							"px": [750,40],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "neural_callosum_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["neural_callosum_title"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "THE CALLOSUM", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["THE CALLOSUM"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						}
+					]
 				},
 				{
 					"__identifier": "Structure",
@@ -11809,32 +11870,6 @@
 							]
 						},
 						{
-							"__identifier": "DebugLabel",
-							"__grid": [41,15],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": -1740,
-							"__worldY": -134,
-							"iid": "DebugLabel-1708527",
-							"width": 520,
-							"height": 24,
-							"defUid": 2007,
-							"px": [660,250],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "cathedral_sign_gallery", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["cathedral_sign_gallery"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "THE GALLERY OF MEMORIES (SOME OF THEM YOURS)", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["THE GALLERY OF MEMORIES (SOME OF THEM YOURS)"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
 							"__identifier": "EnemySpawn",
 							"__grid": [78,59],
 							"__pivot": [0,0],
@@ -12096,92 +12131,6 @@
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [51,4],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": -1581,
-							"__worldY": -320,
-							"iid": "DebugLabel-1708531",
-							"width": 762,
-							"height": 24,
-							"defUid": 2007,
-							"px": [819,64],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "neural_cathedral_blurb_0", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["neural_cathedral_blurb_0"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "WHERE: the Neural Cathedral, in the Cortex, the living half. WHEN: a busy thought.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["WHERE: the Neural Cathedral, in the Cortex, the living half. WHEN: a busy thought."]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Room"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [48,5],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": -1630,
-							"__worldY": -296,
-							"iid": "DebugLabel-1708532",
-							"width": 861,
-							"height": 24,
-							"defUid": 2007,
-							"px": [770,88],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "neural_cathedral_blurb_1", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["neural_cathedral_blurb_1"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "FACT: cells that fire together are wired together; memories hang in a gallery over the floor.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": [
-										"FACT: cells that fire together are wired together; memories hang in a gallery over the floor."
-									]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Room"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [46,2],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": -1650,
-							"__worldY": -344,
-							"iid": "DebugLabel-1708534",
-							"width": 900,
-							"height": 24,
-							"defUid": 2007,
-							"px": [750,40],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "neural_cathedral_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["neural_cathedral_title"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "THE NEURAL CATHEDRAL", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["THE NEURAL CATHEDRAL"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
 							]
 						}
 					]
@@ -12520,6 +12469,144 @@
 					"overrideTilesetUid": null,
 					"gridTiles": [],
 					"entityInstances": []
+				},
+				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"iid": "AmbitionLabels-1708850",
+					"layerDefUid": 6802,
+					"intGridCsv": [],
+					"__cWid": 150,
+					"__cHei": 72,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"levelId": 1708517,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"autoLayerTiles": [],
+					"seed": 1708517,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [41,15],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": -1740,
+							"__worldY": -134,
+							"iid": "DebugLabel-1708527",
+							"width": 520,
+							"height": 24,
+							"defUid": 2007,
+							"px": [660,250],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "cathedral_sign_gallery", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["cathedral_sign_gallery"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "THE GALLERY OF MEMORIES (SOME OF THEM YOURS)", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["THE GALLERY OF MEMORIES (SOME OF THEM YOURS)"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [51,4],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": -1581,
+							"__worldY": -320,
+							"iid": "DebugLabel-1708531",
+							"width": 762,
+							"height": 24,
+							"defUid": 2007,
+							"px": [819,64],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "neural_cathedral_blurb_0", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["neural_cathedral_blurb_0"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "WHERE: the Neural Cathedral, in the Cortex, the living half. WHEN: a busy thought.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["WHERE: the Neural Cathedral, in the Cortex, the living half. WHEN: a busy thought."]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Room"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [48,5],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": -1630,
+							"__worldY": -296,
+							"iid": "DebugLabel-1708532",
+							"width": 861,
+							"height": 24,
+							"defUid": 2007,
+							"px": [770,88],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "neural_cathedral_blurb_1", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["neural_cathedral_blurb_1"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "FACT: cells that fire together are wired together; memories hang in a gallery over the floor.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [
+										"FACT: cells that fire together are wired together; memories hang in a gallery over the floor."
+									]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Room"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [46,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": -1650,
+							"__worldY": -344,
+							"iid": "DebugLabel-1708534",
+							"width": 900,
+							"height": 24,
+							"defUid": 2007,
+							"px": [750,40],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "neural_cathedral_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["neural_cathedral_title"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "THE NEURAL CATHEDRAL", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["THE NEURAL CATHEDRAL"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						}
+					]
 				},
 				{
 					"__identifier": "Structure",
@@ -13863,136 +13950,6 @@
 							]
 						},
 						{
-							"__identifier": "DebugLabel",
-							"__grid": [13,55],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 2610,
-							"__worldY": 500,
-							"iid": "DebugLabel-1708547",
-							"width": 420,
-							"height": 24,
-							"defUid": 2007,
-							"px": [210,884],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "weights_sign_percy", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["weights_sign_percy"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "PERCEPTRON, MARK I. ASK IT A YES OR NO.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["PERCEPTRON, MARK I. ASK IT A YES OR NO."]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [69,61],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 3510,
-							"__worldY": 596,
-							"iid": "DebugLabel-1708548",
-							"width": 60,
-							"height": 24,
-							"defUid": 2007,
-							"px": [1110,980],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "weights_sign_and", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["weights_sign_and"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "AND", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["AND"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [79,56],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 3670,
-							"__worldY": 516,
-							"iid": "DebugLabel-1708549",
-							"width": 60,
-							"height": 24,
-							"defUid": 2007,
-							"px": [1270,900],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "weights_sign_or", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["weights_sign_or"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "OR", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["OR"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [96,34],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 3950,
-							"__worldY": 172,
-							"iid": "DebugLabel-1708550",
-							"width": 360,
-							"height": 24,
-							"defUid": 2007,
-							"px": [1550,556],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "weights_sign_herring", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["weights_sign_herring"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "RED HERRING (PROBABLE) 99.7%", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["RED HERRING (PROBABLE) 99.7%"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [95,52],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 3920,
-							"__worldY": 462,
-							"iid": "DebugLabel-1708551",
-							"width": 420,
-							"height": 24,
-							"defUid": 2007,
-							"px": [1520,846],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "weights_sign_cats", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["weights_sign_cats"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "PATTERN RECOGNITION: CAT, CAT, CAT, CAT?", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["PATTERN RECOGNITION: CAT, CAT, CAT, CAT?"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
 							"__identifier": "EnemySpawn",
 							"__grid": [105,59],
 							"__pivot": [0,0],
@@ -14083,32 +14040,6 @@
 									"params": ["echo_door"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [135,31],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 4570,
-							"__worldY": 124,
-							"iid": "DebugLabel-1708554",
-							"width": 200,
-							"height": 24,
-							"defUid": 2007,
-							"px": [2170,508],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "weights_sign_echo", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["weights_sign_echo"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "ECHO CHAMBER", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["ECHO CHAMBER"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
 							]
 						},
 						{
@@ -14208,92 +14139,6 @@
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [57,4],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 3327,
-							"__worldY": -320,
-							"iid": "DebugLabel-1708558",
-							"width": 546,
-							"height": 24,
-							"defUid": 2007,
-							"px": [927,64],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "neural_weights_blurb_0", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["neural_weights_blurb_0"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "WHERE: the Weights, the built half. WHEN: during training.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["WHERE: the Weights, the built half. WHEN: during training."]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Room"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [50,5],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 3206,
-							"__worldY": -296,
-							"iid": "DebugLabel-1708559",
-							"width": 789,
-							"height": 24,
-							"defUid": 2007,
-							"px": [806,88],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "neural_weights_blurb_1", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["neural_weights_blurb_1"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "FACT: the classifier is sure a rabbit is a red herring; logic gates cross the spikes.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": [
-										"FACT: the classifier is sure a rabbit is a red herring; logic gates cross the spikes."
-									]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Room"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [46,2],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 3150,
-							"__worldY": -344,
-							"iid": "DebugLabel-1708561",
-							"width": 900,
-							"height": 24,
-							"defUid": 2007,
-							"px": [750,40],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "neural_weights_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["neural_weights_title"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "THE WEIGHTS", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["THE WEIGHTS"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
 							]
 						},
 						{
@@ -14999,6 +14844,274 @@
 					"overrideTilesetUid": null,
 					"gridTiles": [],
 					"entityInstances": []
+				},
+				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"iid": "AmbitionLabels-1708851",
+					"layerDefUid": 6802,
+					"intGridCsv": [],
+					"__cWid": 150,
+					"__cHei": 72,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"levelId": 1708538,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"autoLayerTiles": [],
+					"seed": 1708538,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [13,55],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 2610,
+							"__worldY": 500,
+							"iid": "DebugLabel-1708547",
+							"width": 420,
+							"height": 24,
+							"defUid": 2007,
+							"px": [210,884],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "weights_sign_percy", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["weights_sign_percy"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "PERCEPTRON, MARK I. ASK IT A YES OR NO.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["PERCEPTRON, MARK I. ASK IT A YES OR NO."]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [69,61],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 3510,
+							"__worldY": 596,
+							"iid": "DebugLabel-1708548",
+							"width": 60,
+							"height": 24,
+							"defUid": 2007,
+							"px": [1110,980],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "weights_sign_and", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["weights_sign_and"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "AND", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["AND"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [79,56],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 3670,
+							"__worldY": 516,
+							"iid": "DebugLabel-1708549",
+							"width": 60,
+							"height": 24,
+							"defUid": 2007,
+							"px": [1270,900],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "weights_sign_or", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["weights_sign_or"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "OR", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OR"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [96,34],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 3950,
+							"__worldY": 172,
+							"iid": "DebugLabel-1708550",
+							"width": 360,
+							"height": 24,
+							"defUid": 2007,
+							"px": [1550,556],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "weights_sign_herring", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["weights_sign_herring"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "RED HERRING (PROBABLE) 99.7%", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["RED HERRING (PROBABLE) 99.7%"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [95,52],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 3920,
+							"__worldY": 462,
+							"iid": "DebugLabel-1708551",
+							"width": 420,
+							"height": 24,
+							"defUid": 2007,
+							"px": [1520,846],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "weights_sign_cats", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["weights_sign_cats"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "PATTERN RECOGNITION: CAT, CAT, CAT, CAT?", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["PATTERN RECOGNITION: CAT, CAT, CAT, CAT?"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [135,31],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 4570,
+							"__worldY": 124,
+							"iid": "DebugLabel-1708554",
+							"width": 200,
+							"height": 24,
+							"defUid": 2007,
+							"px": [2170,508],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "weights_sign_echo", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["weights_sign_echo"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "ECHO CHAMBER", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["ECHO CHAMBER"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [57,4],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 3327,
+							"__worldY": -320,
+							"iid": "DebugLabel-1708558",
+							"width": 546,
+							"height": 24,
+							"defUid": 2007,
+							"px": [927,64],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "neural_weights_blurb_0", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["neural_weights_blurb_0"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "WHERE: the Weights, the built half. WHEN: during training.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["WHERE: the Weights, the built half. WHEN: during training."]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Room"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [50,5],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 3206,
+							"__worldY": -296,
+							"iid": "DebugLabel-1708559",
+							"width": 789,
+							"height": 24,
+							"defUid": 2007,
+							"px": [806,88],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "neural_weights_blurb_1", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["neural_weights_blurb_1"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "FACT: the classifier is sure a rabbit is a red herring; logic gates cross the spikes.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [
+										"FACT: the classifier is sure a rabbit is a red herring; logic gates cross the spikes."
+									]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Room"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [46,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 3150,
+							"__worldY": -344,
+							"iid": "DebugLabel-1708561",
+							"width": 900,
+							"height": 24,
+							"defUid": 2007,
+							"px": [750,40],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "neural_weights_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["neural_weights_title"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "THE WEIGHTS", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["THE WEIGHTS"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						}
+					]
 				},
 				{
 					"__identifier": "Structure",
@@ -16447,90 +16560,6 @@
 									"params": ["stand_still"]
 								}] }
 							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [16,4],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 3464,
-							"__worldY": -1040,
-							"iid": "DebugLabel-1708572",
-							"width": 753,
-							"height": 24,
-							"defUid": 2007,
-							"px": [264,64],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "neural_echo_chamber_blurb_0", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["neural_echo_chamber_blurb_0"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "WHERE: the Echo Chamber, up on the deck of the Weights. WHEN: the same as always.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["WHERE: the Echo Chamber, up on the deck of the Weights. WHEN: the same as always."]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Room"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [28,5],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 3657,
-							"__worldY": -1016,
-							"iid": "DebugLabel-1708573",
-							"width": 366,
-							"height": 24,
-							"defUid": 2007,
-							"px": [457,88],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "neural_echo_chamber_blurb_1", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["neural_echo_chamber_blurb_1"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "FACT: every screen says what you said.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["FACT: every screen says what you said."]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Room"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [11,2],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 3390,
-							"__worldY": -1064,
-							"iid": "DebugLabel-1708575",
-							"width": 900,
-							"height": 24,
-							"defUid": 2007,
-							"px": [190,40],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "neural_echo_chamber_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["neural_echo_chamber_title"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "THE ECHO CHAMBER", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["THE ECHO CHAMBER"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
 						}
 					]
 				},
@@ -16642,6 +16671,116 @@
 					"overrideTilesetUid": null,
 					"gridTiles": [],
 					"entityInstances": []
+				},
+				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"iid": "AmbitionLabels-1708852",
+					"layerDefUid": 6802,
+					"intGridCsv": [],
+					"__cWid": 80,
+					"__cHei": 36,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"levelId": 1708565,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"autoLayerTiles": [],
+					"seed": 1708565,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [16,4],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 3464,
+							"__worldY": -1040,
+							"iid": "DebugLabel-1708572",
+							"width": 753,
+							"height": 24,
+							"defUid": 2007,
+							"px": [264,64],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "neural_echo_chamber_blurb_0", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["neural_echo_chamber_blurb_0"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "WHERE: the Echo Chamber, up on the deck of the Weights. WHEN: the same as always.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["WHERE: the Echo Chamber, up on the deck of the Weights. WHEN: the same as always."]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Room"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [28,5],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 3657,
+							"__worldY": -1016,
+							"iid": "DebugLabel-1708573",
+							"width": 366,
+							"height": 24,
+							"defUid": 2007,
+							"px": [457,88],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "neural_echo_chamber_blurb_1", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["neural_echo_chamber_blurb_1"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "FACT: every screen says what you said.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["FACT: every screen says what you said."]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Room"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [11,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 3390,
+							"__worldY": -1064,
+							"iid": "DebugLabel-1708575",
+							"width": 900,
+							"height": 24,
+							"defUid": 2007,
+							"px": [190,40],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "neural_echo_chamber_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["neural_echo_chamber_title"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "THE ECHO CHAMBER", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["THE ECHO CHAMBER"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						}
+					]
 				},
 				{
 					"__identifier": "Structure",

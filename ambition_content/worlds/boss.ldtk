@@ -11,7 +11,7 @@
 	"iid": "ambition-boss-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 1408472,
+	"nextUid": 1408475,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -104,7 +104,7 @@
 			"parallaxFactorY": 0,
 			"parallaxScaling": true,
 			"requiredTags": [],
-			"excludedTags": ["Loop"],
+			"excludedTags": [ "Loop", "Label" ],
 			"autoTilesKilledByOtherLayerUid": null,
 			"uiFilterTags": [],
 			"useAsyncRender": false,
@@ -216,6 +216,41 @@
 			"parallaxFactorY": 0,
 			"parallaxScaling": true,
 			"requiredTags": [],
+			"excludedTags": [],
+			"autoTilesKilledByOtherLayerUid": null,
+			"uiFilterTags": [],
+			"useAsyncRender": false,
+			"intGridValues": [],
+			"intGridValuesGroups": [],
+			"autoRuleGroups": [],
+			"autoSourceLayerDefUid": null,
+			"tilesetDefUid": null,
+			"tilePivotX": 0,
+			"tilePivotY": 0,
+			"biomeFieldUid": null
+		},
+		{
+			"__type": "Entities",
+			"identifier": "AmbitionLabels",
+			"type": "Entities",
+			"uid": 6802,
+			"doc": "Annotations (DebugLabel). Hide this layer to see the room.",
+			"uiColor": null,
+			"gridSize": 16,
+			"guideGridWid": 16,
+			"guideGridHei": 16,
+			"displayOpacity": 1,
+			"inactiveOpacity": 0.6,
+			"hideInList": false,
+			"hideFieldsWhenInactive": true,
+			"canSelectWhenInactive": true,
+			"renderInWorldView": true,
+			"pxOffsetX": 0,
+			"pxOffsetY": 0,
+			"parallaxFactorX": 0,
+			"parallaxFactorY": 0,
+			"parallaxScaling": true,
+			"requiredTags": ["Label"],
 			"excludedTags": [],
 			"autoTilesKilledByOtherLayerUid": null,
 			"uiFilterTags": [],
@@ -1385,7 +1420,7 @@
 		{
 			"identifier": "DebugLabel",
 			"uid": 2007,
-			"tags": [],
+			"tags": ["Label"],
 			"exportToToc": false,
 			"allowOutOfBounds": false,
 			"doc": "World-space debug label visible in Ambition debug overlays.",
@@ -9891,32 +9926,6 @@
 							]
 						},
 						{
-							"__identifier": "DebugLabel",
-							"__grid": [3,21],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 50,
-							"__worldY": 344,
-							"iid": "DebugLabel-1408258",
-							"width": 380,
-							"height": 24,
-							"defUid": 2007,
-							"px": [50,344],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "lobby_sign_gate", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["lobby_sign_gate"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "LEGACY: the last stop on the network", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["LEGACY: the last stop on the network"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
 							"__identifier": "LoadingZone",
 							"__grid": [42,38],
 							"__pivot": [0,0],
@@ -9953,84 +9962,6 @@
 							]
 						},
 						{
-							"__identifier": "DebugLabel",
-							"__grid": [37,25],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 600,
-							"__worldY": 404,
-							"iid": "DebugLabel-1408260",
-							"width": 520,
-							"height": 24,
-							"defUid": 2007,
-							"px": [600,404],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "lobby_sign_poster", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["lobby_sign_poster"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "TONIGHT ONLY: THE BOSSOFTHEGAME, FINAL TOUR", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["TONIGHT ONLY: THE BOSSOFTHEGAME, FINAL TOUR"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [42,27],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 680,
-							"__worldY": 436,
-							"iid": "DebugLabel-1408261",
-							"width": 360,
-							"height": 24,
-							"defUid": 2007,
-							"px": [680,436],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "lobby_sign_support", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["lobby_sign_support"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "with special guest FULL STACK", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["with special guest FULL STACK"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [38,29],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 620,
-							"__worldY": 468,
-							"iid": "DebugLabel-1408262",
-							"width": 480,
-							"height": 24,
-							"defUid": 2007,
-							"px": [620,468],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "lobby_sign_rules", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["lobby_sign_rules"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "NO REFUNDS. NO RESPAWNS. (THERE ARE RESPAWNS.)", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["NO REFUNDS. NO RESPAWNS. (THERE ARE RESPAWNS.)"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
 							"__identifier": "LoadingZone",
 							"__grid": [90,26],
 							"__pivot": [0,0],
@@ -10063,58 +9994,6 @@
 									"params": ["boss_stage_entry"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [84,23],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 1350,
-							"__worldY": 372,
-							"iid": "DebugLabel-1408264",
-							"width": 220,
-							"height": 24,
-							"defUid": 2007,
-							"px": [1350,372],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "lobby_sign_stage", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["lobby_sign_stage"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "MAIN STAGE", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["MAIN STAGE"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [21,2],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 350,
-							"__worldY": 40,
-							"iid": "DebugLabel-1408266",
-							"width": 900,
-							"height": 24,
-							"defUid": 2007,
-							"px": [350,40],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "boss_lobby_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["boss_lobby_title"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "THE LOBBY", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["THE LOBBY"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
 							]
 						}
 					]
@@ -10446,6 +10325,188 @@
 					"overrideTilesetUid": null,
 					"gridTiles": [],
 					"entityInstances": []
+				},
+				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"iid": "AmbitionLabels-1408472",
+					"layerDefUid": 6802,
+					"intGridCsv": [],
+					"__cWid": 100,
+					"__cHei": 48,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"levelId": 1408249,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"autoLayerTiles": [],
+					"seed": 1408249,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [3,21],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 50,
+							"__worldY": 344,
+							"iid": "DebugLabel-1408258",
+							"width": 380,
+							"height": 24,
+							"defUid": 2007,
+							"px": [50,344],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "lobby_sign_gate", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["lobby_sign_gate"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "LEGACY: the last stop on the network", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["LEGACY: the last stop on the network"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [37,25],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 600,
+							"__worldY": 404,
+							"iid": "DebugLabel-1408260",
+							"width": 520,
+							"height": 24,
+							"defUid": 2007,
+							"px": [600,404],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "lobby_sign_poster", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["lobby_sign_poster"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "TONIGHT ONLY: THE BOSSOFTHEGAME, FINAL TOUR", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["TONIGHT ONLY: THE BOSSOFTHEGAME, FINAL TOUR"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [42,27],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 680,
+							"__worldY": 436,
+							"iid": "DebugLabel-1408261",
+							"width": 360,
+							"height": 24,
+							"defUid": 2007,
+							"px": [680,436],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "lobby_sign_support", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["lobby_sign_support"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "with special guest FULL STACK", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["with special guest FULL STACK"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [38,29],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 620,
+							"__worldY": 468,
+							"iid": "DebugLabel-1408262",
+							"width": 480,
+							"height": 24,
+							"defUid": 2007,
+							"px": [620,468],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "lobby_sign_rules", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["lobby_sign_rules"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "NO REFUNDS. NO RESPAWNS. (THERE ARE RESPAWNS.)", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["NO REFUNDS. NO RESPAWNS. (THERE ARE RESPAWNS.)"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [84,23],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 1350,
+							"__worldY": 372,
+							"iid": "DebugLabel-1408264",
+							"width": 220,
+							"height": 24,
+							"defUid": 2007,
+							"px": [1350,372],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "lobby_sign_stage", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["lobby_sign_stage"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "MAIN STAGE", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["MAIN STAGE"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [21,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 350,
+							"__worldY": 40,
+							"iid": "DebugLabel-1408266",
+							"width": 900,
+							"height": 24,
+							"defUid": 2007,
+							"px": [350,40],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "boss_lobby_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["boss_lobby_title"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "THE LOBBY", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["THE LOBBY"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						}
+					]
 				}
 			],
 			"__neighbours": []
@@ -10987,32 +11048,6 @@
 							}] }]
 						},
 						{
-							"__identifier": "DebugLabel",
-							"__grid": [57,7],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 2920,
-							"__worldY": -264,
-							"iid": "DebugLabel-1408368",
-							"width": 720,
-							"height": 24,
-							"defUid": 2007,
-							"px": [920,120],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "boss_main_stage_tour_banner", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["boss_main_stage_tour_banner"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "THE BOSSOFTHEGAME  -  FINAL TOUR", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["THE BOSSOFTHEGAME  -  FINAL TOUR"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
 							"__identifier": "Prop",
 							"__grid": [124,33],
 							"__pivot": [0,0],
@@ -11177,32 +11212,6 @@
 									"params": ["boss_green_stage_door"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [51,2],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 2830,
-							"__worldY": -344,
-							"iid": "DebugLabel-1408278",
-							"width": 900,
-							"height": 24,
-							"defUid": 2007,
-							"px": [830,40],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "boss_main_stage_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["boss_main_stage_title"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "THE MAIN STAGE", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["THE MAIN STAGE"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
 							]
 						}
 					]
@@ -11918,6 +11927,84 @@
 					"overrideTilesetUid": null,
 					"gridTiles": [],
 					"entityInstances": []
+				},
+				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"iid": "AmbitionLabels-1408473",
+					"layerDefUid": 6802,
+					"intGridCsv": [],
+					"__cWid": 160,
+					"__cHei": 72,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"levelId": 1408270,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"autoLayerTiles": [],
+					"seed": 1408270,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [57,7],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 2920,
+							"__worldY": -264,
+							"iid": "DebugLabel-1408368",
+							"width": 720,
+							"height": 24,
+							"defUid": 2007,
+							"px": [920,120],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "boss_main_stage_tour_banner", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["boss_main_stage_tour_banner"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "THE BOSSOFTHEGAME  -  FINAL TOUR", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["THE BOSSOFTHEGAME  -  FINAL TOUR"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [51,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 2830,
+							"__worldY": -344,
+							"iid": "DebugLabel-1408278",
+							"width": 900,
+							"height": 24,
+							"defUid": 2007,
+							"px": [830,40],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "boss_main_stage_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["boss_main_stage_title"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "THE MAIN STAGE", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["THE MAIN STAGE"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						}
+					]
 				}
 			],
 			"__neighbours": []
@@ -12245,32 +12332,6 @@
 							]
 						},
 						{
-							"__identifier": "DebugLabel",
-							"__grid": [26,7],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 5422,
-							"__worldY": 120,
-							"iid": "DebugLabel-1408287",
-							"width": 420,
-							"height": 24,
-							"defUid": 2007,
-							"px": [430,120],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "green_sign", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["green_sign"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "GREEN ROOM: PERFORMERS ONLY", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["GREEN ROOM: PERFORMERS ONLY"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
 							"__identifier": "CutsceneTrigger",
 							"__grid": [15,26],
 							"__pivot": [0,0],
@@ -12325,32 +12386,6 @@
 									"id": "V_Bool",
 									"params": [ false ]
 								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [11,2],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 5182,
-							"__worldY": 40,
-							"iid": "DebugLabel-1408290",
-							"width": 900,
-							"height": 24,
-							"defUid": 2007,
-							"px": [190,40],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "boss_green_room_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["boss_green_room_title"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "THE GREEN ROOM", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["THE GREEN ROOM"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
 							]
 						}
 					]
@@ -12590,6 +12625,84 @@
 					"overrideTilesetUid": null,
 					"gridTiles": [],
 					"entityInstances": []
+				},
+				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"iid": "AmbitionLabels-1408474",
+					"layerDefUid": 6802,
+					"intGridCsv": [],
+					"__cWid": 80,
+					"__cHei": 40,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"levelId": 1408282,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"autoLayerTiles": [],
+					"seed": 1408282,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [26,7],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 5422,
+							"__worldY": 120,
+							"iid": "DebugLabel-1408287",
+							"width": 420,
+							"height": 24,
+							"defUid": 2007,
+							"px": [430,120],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "green_sign", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["green_sign"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "GREEN ROOM: PERFORMERS ONLY", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["GREEN ROOM: PERFORMERS ONLY"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [11,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 5182,
+							"__worldY": 40,
+							"iid": "DebugLabel-1408290",
+							"width": 900,
+							"height": 24,
+							"defUid": 2007,
+							"px": [190,40],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "boss_green_room_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["boss_green_room_title"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "THE GREEN ROOM", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["THE GREEN ROOM"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						}
+					]
 				}
 			],
 			"__neighbours": []

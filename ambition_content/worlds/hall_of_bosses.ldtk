@@ -11,7 +11,7 @@
 	"iid": "ambition-hall-of-bosses-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 2109059,
+	"nextUid": 2109079,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -104,7 +104,7 @@
 			"parallaxFactorY": 0,
 			"parallaxScaling": true,
 			"requiredTags": [],
-			"excludedTags": ["Loop"],
+			"excludedTags": [ "Loop", "Label" ],
 			"autoTilesKilledByOtherLayerUid": null,
 			"uiFilterTags": [],
 			"useAsyncRender": false,
@@ -216,6 +216,41 @@
 			"parallaxFactorY": 0,
 			"parallaxScaling": true,
 			"requiredTags": [],
+			"excludedTags": [],
+			"autoTilesKilledByOtherLayerUid": null,
+			"uiFilterTags": [],
+			"useAsyncRender": false,
+			"intGridValues": [],
+			"intGridValuesGroups": [],
+			"autoRuleGroups": [],
+			"autoSourceLayerDefUid": null,
+			"tilesetDefUid": null,
+			"tilePivotX": 0,
+			"tilePivotY": 0,
+			"biomeFieldUid": null
+		},
+		{
+			"__type": "Entities",
+			"identifier": "AmbitionLabels",
+			"type": "Entities",
+			"uid": 6802,
+			"doc": "Annotations (DebugLabel). Hide this layer to see the room.",
+			"uiColor": null,
+			"gridSize": 16,
+			"guideGridWid": 16,
+			"guideGridHei": 16,
+			"displayOpacity": 1,
+			"inactiveOpacity": 0.6,
+			"hideInList": false,
+			"hideFieldsWhenInactive": true,
+			"canSelectWhenInactive": true,
+			"renderInWorldView": true,
+			"pxOffsetX": 0,
+			"pxOffsetY": 0,
+			"parallaxFactorX": 0,
+			"parallaxFactorY": 0,
+			"parallaxScaling": true,
+			"requiredTags": ["Label"],
 			"excludedTags": [],
 			"autoTilesKilledByOtherLayerUid": null,
 			"uiFilterTags": [],
@@ -1461,7 +1496,7 @@
 		{
 			"identifier": "DebugLabel",
 			"uid": 2007,
-			"tags": [],
+			"tags": ["Label"],
 			"exportToToc": false,
 			"allowOutOfBounds": false,
 			"doc": "World-space debug label visible in Ambition debug overlays.",
@@ -12996,6 +13031,31 @@
 					]
 				},
 				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"__cWid": 113,
+					"__cHei": 32,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"iid": "AmbitionLabels-2109059",
+					"levelId": 2109015,
+					"layerDefUid": 6802,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 4362,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				},
+				{
 					"__identifier": "AmbitionLoops",
 					"__type": "Entities",
 					"__cWid": 113,
@@ -13432,35 +13492,6 @@
 							],
 							"__worldX": 13436,
 							"__worldY": 6289
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [5,38],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"iid": "DebugLabel-6936",
-							"width": 680,
-							"height": 24,
-							"defUid": 2007,
-							"px": [84,620],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "boss sign", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["boss sign"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "Boss cycles slam, side sweep, and halo contact patterns", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Boss cycles slam, side sweep, and halo contact patterns"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Boss", "__tile": null, "defUid": 3017, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Boss"]
-								}] }
-							],
-							"__worldX": 12500,
-							"__worldY": 6444
 						}
 					]
 				},
@@ -13964,6 +13995,61 @@
 					"entityInstances": []
 				},
 				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"__cWid": 119,
+					"__cHei": 62,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"iid": "AmbitionLabels-2109060",
+					"levelId": 2109016,
+					"layerDefUid": 6802,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 0,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [5,38],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"iid": "DebugLabel-6936",
+							"width": 680,
+							"height": 24,
+							"defUid": 2007,
+							"px": [84,620],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "boss sign", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["boss sign"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "Boss cycles slam, side sweep, and halo contact patterns", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Boss cycles slam, side sweep, and halo contact patterns"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Boss", "__tile": null, "defUid": 3017, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Boss"]
+								}] }
+							],
+							"__worldX": 12500,
+							"__worldY": 6444
+						}
+					]
+				},
+				{
 					"__identifier": "AmbitionLoops",
 					"__type": "Entities",
 					"__cWid": 119,
@@ -14251,35 +14337,6 @@
 							],
 							"__worldX": 10408,
 							"__worldY": 6608
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [2,37],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"iid": "DebugLabel-6922",
-							"width": 800,
-							"height": 20,
-							"defUid": 2007,
-							"px": [40,592],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "hall_mockingbird_arena_intro_label", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["hall_mockingbird_arena_intro_label"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "Hall of Bosses: the Mockingbird, for practice. Ride the shark up into its sky.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Hall of Bosses: the Mockingbird, for practice. Ride the shark up into its sky."]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Custom"]
-								}] }
-							],
-							"__worldX": 10392,
-							"__worldY": 6560
 						},
 						{
 							"__identifier": "Solid",
@@ -14694,6 +14751,61 @@
 							],
 							"__worldX": 10352,
 							"__worldY": 5968
+						}
+					]
+				},
+				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"__cWid": 60,
+					"__cHei": 48,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"iid": "AmbitionLabels-2109061",
+					"levelId": 2109017,
+					"layerDefUid": 6802,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 4303,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [2,37],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"iid": "DebugLabel-6922",
+							"width": 800,
+							"height": 20,
+							"defUid": 2007,
+							"px": [40,592],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "hall_mockingbird_arena_intro_label", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hall_mockingbird_arena_intro_label"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "Hall of Bosses: the Mockingbird, for practice. Ride the shark up into its sky.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Hall of Bosses: the Mockingbird, for practice. Ride the shark up into its sky."]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Custom"]
+								}] }
+							],
+							"__worldX": 10392,
+							"__worldY": 6560
 						}
 					]
 				},
@@ -15850,6 +15962,31 @@
 					]
 				},
 				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"__cWid": 80,
+					"__cHei": 45,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"iid": "AmbitionLabels-2109062",
+					"levelId": 2109018,
+					"layerDefUid": 6802,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 7000,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				},
+				{
 					"__identifier": "AmbitionLoops",
 					"__type": "Entities",
 					"__cWid": 80,
@@ -16515,6 +16652,31 @@
 							"__worldY": 6784
 						}
 					]
+				},
+				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"__cWid": 100,
+					"__cHei": 32,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"iid": "AmbitionLabels-2109063",
+					"levelId": 2109019,
+					"layerDefUid": 6802,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 7707,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
 				},
 				{
 					"__identifier": "AmbitionLoops",
@@ -17575,32 +17737,6 @@
 							],
 							"__worldX": 7701,
 							"__worldY": 7396
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [8,76],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"iid": "DebugLabel-6885",
-							"width": 2560,
-							"height": 20,
-							"defUid": 2007,
-							"px": [128,1216],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "gnu_ton_arena_label", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["gnu_ton_arena_label"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "GNU-ton. Jump into the portals and fight on the shoulders.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["GNU-ton. Jump into the portals and fight on the shoulders."]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							],
-							"__worldX": 6608,
-							"__worldY": 7920
 						},
 						{
 							"__identifier": "BossSpawn",
@@ -19667,6 +19803,58 @@
 					]
 				},
 				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"__cWid": 176,
+					"__cHei": 148,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"iid": "AmbitionLabels-2109064",
+					"levelId": 2109020,
+					"layerDefUid": 6802,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 6876,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [8,76],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"iid": "DebugLabel-6885",
+							"width": 2560,
+							"height": 20,
+							"defUid": 2007,
+							"px": [128,1216],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "gnu_ton_arena_label", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["gnu_ton_arena_label"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "GNU-ton. Jump into the portals and fight on the shoulders.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["GNU-ton. Jump into the portals and fight on the shoulders."]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							],
+							"__worldX": 6608,
+							"__worldY": 7920
+						}
+					]
+				},
+				{
 					"__identifier": "AmbitionLoops",
 					"__type": "Entities",
 					"__cWid": 176,
@@ -20204,6 +20392,31 @@
 					"iid": "780bb9c1-48b0-11f1-878d-e9559ed7a7b3",
 					"levelId": 2109021,
 					"layerDefUid": 5743,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 5509024,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				},
+				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"__cWid": 60,
+					"__cHei": 48,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"iid": "AmbitionLabels-2109065",
+					"levelId": 2109021,
+					"layerDefUid": 6802,
 					"pxOffsetX": 0,
 					"pxOffsetY": 0,
 					"visible": true,
@@ -20939,6 +21152,31 @@
 					"entityInstances": []
 				},
 				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"__cWid": 112,
+					"__cHei": 44,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"iid": "AmbitionLabels-2109066",
+					"levelId": 2109022,
+					"layerDefUid": 6802,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 3014183,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				},
+				{
 					"__identifier": "AmbitionLoops",
 					"__type": "Entities",
 					"__cWid": 112,
@@ -21250,32 +21488,6 @@
 							],
 							"__worldX": 272,
 							"__worldY": 7680
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [7,5],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"iid": "DebugLabel-5828",
-							"width": 620,
-							"height": 24,
-							"defUid": 2007,
-							"px": [120,80],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "mode_collapse_arena_label", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["mode_collapse_arena_label"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "Mode Collapse — a summoner that floods the arena with copies of itself.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Mode Collapse — a summoner that floods the arena with copies of itself."]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							],
-							"__worldX": 376,
-							"__worldY": 7248
 						}
 					]
 				},
@@ -21574,6 +21786,58 @@
 							],
 							"__worldX": 256,
 							"__worldY": 7168
+						}
+					]
+				},
+				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"__cWid": 80,
+					"__cHei": 40,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"iid": "AmbitionLabels-2109067",
+					"levelId": 2109023,
+					"layerDefUid": 6802,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 3709859,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [7,5],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"iid": "DebugLabel-5828",
+							"width": 620,
+							"height": 24,
+							"defUid": 2007,
+							"px": [120,80],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "mode_collapse_arena_label", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["mode_collapse_arena_label"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "Mode Collapse — a summoner that floods the arena with copies of itself.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Mode Collapse — a summoner that floods the arena with copies of itself."]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							],
+							"__worldX": 376,
+							"__worldY": 7248
 						}
 					]
 				},
@@ -21886,32 +22150,6 @@
 							],
 							"__worldX": 10416,
 							"__worldY": 4800
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [7,5],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"iid": "DebugLabel-5889",
-							"width": 640,
-							"height": 24,
-							"defUid": 2007,
-							"px": [120,80],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "overflow_arena_label", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["overflow_arena_label"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "Overflow — it crashes into you. Stay mobile.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Overflow — it crashes into you. Stay mobile."]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							],
-							"__worldX": 10520,
-							"__worldY": 4368
 						}
 					]
 				},
@@ -22210,6 +22448,58 @@
 							],
 							"__worldX": 10400,
 							"__worldY": 4288
+						}
+					]
+				},
+				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"__cWid": 80,
+					"__cHei": 40,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"iid": "AmbitionLabels-2109068",
+					"levelId": 2109024,
+					"layerDefUid": 6802,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 9064671,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [7,5],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"iid": "DebugLabel-5889",
+							"width": 640,
+							"height": 24,
+							"defUid": 2007,
+							"px": [120,80],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "overflow_arena_label", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["overflow_arena_label"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "Overflow — it crashes into you. Stay mobile.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Overflow — it crashes into you. Stay mobile."]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							],
+							"__worldX": 10520,
+							"__worldY": 4368
 						}
 					]
 				},
@@ -22971,6 +23261,31 @@
 					]
 				},
 				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"__cWid": 112,
+					"__cHei": 44,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"iid": "AmbitionLabels-2109069",
+					"levelId": 2109025,
+					"layerDefUid": 6802,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 7667,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": []
+				},
+				{
 					"__identifier": "AmbitionLoops",
 					"__type": "Entities",
 					"__cWid": 112,
@@ -23421,32 +23736,6 @@
 									"params": ["hall.marshal_gallus"]
 								}] }
 							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [21,2],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 350,
-							"__worldY": 40,
-							"iid": "DebugLabel-1508621",
-							"width": 900,
-							"height": 24,
-							"defUid": 2007,
-							"px": [350,40],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "hall_marshal_gallus_corral_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["hall_marshal_gallus_corral_title"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "MARSHAL GALLUS (PRACTICE)", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["MARSHAL GALLUS (PRACTICE)"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
 						}
 					]
 				},
@@ -23731,6 +24020,58 @@
 					"overrideTilesetUid": null,
 					"gridTiles": [],
 					"entityInstances": []
+				},
+				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"iid": "AmbitionLabels-2109070",
+					"layerDefUid": 6802,
+					"intGridCsv": [],
+					"__cWid": 100,
+					"__cHei": 40,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"levelId": 2109028,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"autoLayerTiles": [],
+					"seed": 1508614,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [21,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 350,
+							"__worldY": 40,
+							"iid": "DebugLabel-1508621",
+							"width": 900,
+							"height": 24,
+							"defUid": 2007,
+							"px": [350,40],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "hall_marshal_gallus_corral_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hall_marshal_gallus_corral_title"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "MARSHAL GALLUS (PRACTICE)", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["MARSHAL GALLUS (PRACTICE)"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						}
+					]
 				},
 				{
 					"__identifier": "Structure",
@@ -24257,32 +24598,6 @@
 							]
 						},
 						{
-							"__identifier": "DebugLabel",
-							"__grid": [5,17],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 1876,
-							"__worldY": 278,
-							"iid": "DebugLabel-109967",
-							"width": 496,
-							"height": 24,
-							"defUid": 2007,
-							"px": [84,278],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "royal_vigil_inscription", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["royal_vigil_inscription"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "JUMP THE TREMORS. LEAVE THE LAMP'S MARKS.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["JUMP THE TREMORS. LEAVE THE LAMP'S MARKS."]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
 							"__identifier": "Prop",
 							"__grid": [62,17],
 							"__pivot": [0,0],
@@ -24675,32 +24990,6 @@
 								"id": "V_String",
 								"params": ["hall_barrow_king_tomb_spawn"]
 							}] }]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [19,2],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 2110,
-							"__worldY": 40,
-							"iid": "DebugLabel-108742",
-							"width": 900,
-							"height": 24,
-							"defUid": 2007,
-							"px": [318,40],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "hall_barrow_king_tomb_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["hall_barrow_king_tomb_title"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "THE BARROW KING (PRACTICE)", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["THE BARROW KING (PRACTICE)"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
 						}
 					]
 				},
@@ -24953,6 +25242,84 @@
 					"overrideTilesetUid": null,
 					"gridTiles": [],
 					"entityInstances": []
+				},
+				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"iid": "AmbitionLabels-2109071",
+					"layerDefUid": 6802,
+					"intGridCsv": [],
+					"__cWid": 96,
+					"__cHei": 36,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"levelId": 2109029,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"autoLayerTiles": [],
+					"seed": 108725,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [5,17],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 1876,
+							"__worldY": 278,
+							"iid": "DebugLabel-109967",
+							"width": 496,
+							"height": 24,
+							"defUid": 2007,
+							"px": [84,278],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "royal_vigil_inscription", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["royal_vigil_inscription"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "JUMP THE TREMORS. LEAVE THE LAMP'S MARKS.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["JUMP THE TREMORS. LEAVE THE LAMP'S MARKS."]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [19,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 2110,
+							"__worldY": 40,
+							"iid": "DebugLabel-108742",
+							"width": 900,
+							"height": 24,
+							"defUid": 2007,
+							"px": [318,40],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "hall_barrow_king_tomb_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hall_barrow_king_tomb_title"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "THE BARROW KING (PRACTICE)", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["THE BARROW KING (PRACTICE)"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						}
+					]
 				},
 				{
 					"__identifier": "Structure",
@@ -25754,32 +26121,6 @@
 								"id": "V_String",
 								"params": ["hall_mother_lode_arena_spawn"]
 							}] }]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [43,2],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 4222,
-							"__worldY": 40,
-							"iid": "DebugLabel-411955",
-							"width": 900,
-							"height": 24,
-							"defUid": 2007,
-							"px": [702,40],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "hall_mother_lode_arena_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["hall_mother_lode_arena_title"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "MOTHER LODE (PRACTICE)", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["MOTHER LODE (PRACTICE)"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
 						}
 					]
 				},
@@ -26296,6 +26637,58 @@
 					"overrideTilesetUid": null,
 					"gridTiles": [],
 					"entityInstances": []
+				},
+				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"iid": "AmbitionLabels-2109072",
+					"layerDefUid": 6802,
+					"intGridCsv": [],
+					"__cWid": 144,
+					"__cHei": 56,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"levelId": 2109030,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"autoLayerTiles": [],
+					"seed": 411940,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [43,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 4222,
+							"__worldY": 40,
+							"iid": "DebugLabel-411955",
+							"width": 900,
+							"height": 24,
+							"defUid": 2007,
+							"px": [702,40],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "hall_mother_lode_arena_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hall_mother_lode_arena_title"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "MOTHER LODE (PRACTICE)", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["MOTHER LODE (PRACTICE)"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						}
+					]
 				},
 				{
 					"__identifier": "Structure",
@@ -27249,32 +27642,6 @@
 									"params": ["hall.new_car"]
 								}] }
 							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [4,2],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 6086,
-							"__worldY": 40,
-							"iid": "DebugLabel-211902",
-							"width": 900,
-							"height": 24,
-							"defUid": 2007,
-							"px": [70,40],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "hall_new_car_stage_label", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["hall_new_car_stage_label"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "A NEW CAR! (practice)", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["A NEW CAR! (practice)"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
 						}
 					]
 				},
@@ -27645,6 +28012,58 @@
 					"overrideTilesetUid": null,
 					"gridTiles": [],
 					"entityInstances": []
+				},
+				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"iid": "AmbitionLabels-2109073",
+					"layerDefUid": 6802,
+					"intGridCsv": [],
+					"__cWid": 110,
+					"__cHei": 50,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"levelId": 2109031,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"autoLayerTiles": [],
+					"seed": 211885,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [4,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 6086,
+							"__worldY": 40,
+							"iid": "DebugLabel-211902",
+							"width": 900,
+							"height": 24,
+							"defUid": 2007,
+							"px": [70,40],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "hall_new_car_stage_label", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hall_new_car_stage_label"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "A NEW CAR! (practice)", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["A NEW CAR! (practice)"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						}
+					]
 				}
 			],
 			"__neighbours": []
@@ -28787,32 +29206,6 @@
 									"params": [ true ]
 								}] }
 							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [4,2],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 8038,
-							"__worldY": 40,
-							"iid": "DebugLabel-210908",
-							"width": 900,
-							"height": 24,
-							"defUid": 2007,
-							"px": [70,40],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "hall_gram_reaper_arena_label", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["hall_gram_reaper_arena_label"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "Hall of Bosses: the Gram Reaper, checked in for practice.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Hall of Bosses: the Gram Reaper, checked in for practice."]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
 						}
 					]
 				},
@@ -29143,6 +29536,58 @@
 					"overrideTilesetUid": null,
 					"gridTiles": [],
 					"entityInstances": []
+				},
+				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"iid": "AmbitionLabels-2109074",
+					"layerDefUid": 6802,
+					"intGridCsv": [],
+					"__cWid": 100,
+					"__cHei": 48,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"levelId": 2109032,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"autoLayerTiles": [],
+					"seed": 210354,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [4,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 8038,
+							"__worldY": 40,
+							"iid": "DebugLabel-210908",
+							"width": 900,
+							"height": 24,
+							"defUid": 2007,
+							"px": [70,40],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "hall_gram_reaper_arena_label", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hall_gram_reaper_arena_label"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "Hall of Bosses: the Gram Reaper, checked in for practice.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Hall of Bosses: the Gram Reaper, checked in for practice."]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						}
+					]
 				}
 			],
 			"__neighbours": []
@@ -29684,32 +30129,6 @@
 							}] }]
 						},
 						{
-							"__identifier": "DebugLabel",
-							"__grid": [57,7],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 10680,
-							"__worldY": 120,
-							"iid": "DebugLabel-1408383",
-							"width": 720,
-							"height": 24,
-							"defUid": 2007,
-							"px": [920,120],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "hall_bossofthegame_stage_tour_banner", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["hall_bossofthegame_stage_tour_banner"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "THE BOSSOFTHEGAME  -  FINAL TOUR", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["THE BOSSOFTHEGAME  -  FINAL TOUR"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
 							"__identifier": "Prop",
 							"__grid": [124,33],
 							"__pivot": [0,0],
@@ -29811,32 +30230,6 @@
 									"id": "V_String",
 									"params": ["hall.bossofthegame"]
 								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [51,2],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 10590,
-							"__worldY": 40,
-							"iid": "DebugLabel-1408331",
-							"width": 900,
-							"height": 24,
-							"defUid": 2007,
-							"px": [830,40],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "hall_bossofthegame_stage_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["hall_bossofthegame_stage_title"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "THE BOSSOFTHEGAME (PRACTICE)", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["THE BOSSOFTHEGAME (PRACTICE)"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
 							]
 						}
 					]
@@ -30552,6 +30945,84 @@
 					"overrideTilesetUid": null,
 					"gridTiles": [],
 					"entityInstances": []
+				},
+				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"iid": "AmbitionLabels-2109075",
+					"layerDefUid": 6802,
+					"intGridCsv": [],
+					"__cWid": 160,
+					"__cHei": 72,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"levelId": 2109033,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"autoLayerTiles": [],
+					"seed": 1408323,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [57,7],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 10680,
+							"__worldY": 120,
+							"iid": "DebugLabel-1408383",
+							"width": 720,
+							"height": 24,
+							"defUid": 2007,
+							"px": [920,120],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "hall_bossofthegame_stage_tour_banner", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hall_bossofthegame_stage_tour_banner"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "THE BOSSOFTHEGAME  -  FINAL TOUR", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["THE BOSSOFTHEGAME  -  FINAL TOUR"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [51,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 10590,
+							"__worldY": 40,
+							"iid": "DebugLabel-1408331",
+							"width": 900,
+							"height": 24,
+							"defUid": 2007,
+							"px": [830,40],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "hall_bossofthegame_stage_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hall_bossofthegame_stage_title"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "THE BOSSOFTHEGAME (PRACTICE)", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["THE BOSSOFTHEGAME (PRACTICE)"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						}
+					]
 				}
 			],
 			"__neighbours": []
@@ -30949,58 +31420,6 @@
 							}] }]
 						},
 						{
-							"__identifier": "DebugLabel",
-							"__grid": [46,15],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 13252,
-							"__worldY": 244,
-							"iid": "DebugLabel-310269",
-							"width": 440,
-							"height": 24,
-							"defUid": 2007,
-							"px": [740,244],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "hall_supreme_leader_war_room_plan", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["hall_supreme_leader_war_room_plan"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "EVERYTHING IS PROCEEDING", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["EVERYTHING IS PROCEEDING"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [46,16],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 13252,
-							"__worldY": 270,
-							"iid": "DebugLabel-310537",
-							"width": 440,
-							"height": 24,
-							"defUid": 2007,
-							"px": [740,270],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "hall_supreme_leader_war_room_plan_finish", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["hall_supreme_leader_war_room_plan_finish"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "ACCORDING TO PLAN", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["ACCORDING TO PLAN"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
 							"__identifier": "BossSpawn",
 							"__grid": [58,34],
 							"__pivot": [0,0],
@@ -31027,32 +31446,6 @@
 									"id": "V_String",
 									"params": ["hall.supreme_leader"]
 								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [31,2],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 13022,
-							"__worldY": 40,
-							"iid": "DebugLabel-310272",
-							"width": 900,
-							"height": 24,
-							"defUid": 2007,
-							"px": [510,40],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "hall_supreme_leader_war_room_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["hall_supreme_leader_war_room_title"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "THE WAR ROOM", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["THE WAR ROOM"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
 							]
 						}
 					]
@@ -31247,6 +31640,110 @@
 					"overrideTilesetUid": null,
 					"gridTiles": [],
 					"entityInstances": []
+				},
+				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"iid": "AmbitionLabels-2109076",
+					"layerDefUid": 6802,
+					"intGridCsv": [],
+					"__cWid": 120,
+					"__cHei": 48,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"levelId": 2109034,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"autoLayerTiles": [],
+					"seed": 310264,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [46,15],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 13252,
+							"__worldY": 244,
+							"iid": "DebugLabel-310269",
+							"width": 440,
+							"height": 24,
+							"defUid": 2007,
+							"px": [740,244],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "hall_supreme_leader_war_room_plan", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hall_supreme_leader_war_room_plan"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "EVERYTHING IS PROCEEDING", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["EVERYTHING IS PROCEEDING"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [46,16],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 13252,
+							"__worldY": 270,
+							"iid": "DebugLabel-310537",
+							"width": 440,
+							"height": 24,
+							"defUid": 2007,
+							"px": [740,270],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "hall_supreme_leader_war_room_plan_finish", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hall_supreme_leader_war_room_plan_finish"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "ACCORDING TO PLAN", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["ACCORDING TO PLAN"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [31,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 13022,
+							"__worldY": 40,
+							"iid": "DebugLabel-310272",
+							"width": 900,
+							"height": 24,
+							"defUid": 2007,
+							"px": [510,40],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "hall_supreme_leader_war_room_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hall_supreme_leader_war_room_title"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "THE WAR ROOM", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["THE WAR ROOM"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						}
+					]
 				},
 				{
 					"__identifier": "Structure",
@@ -35947,32 +36444,6 @@
 									"params": ["castle_wanted_poster"]
 								}] }
 							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [4,2],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 70,
-							"__worldY": 1528,
-							"iid": "DebugLabel-308735",
-							"width": 900,
-							"height": 24,
-							"defUid": 2007,
-							"px": [70,40],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "hall_wolfenstein_arena_label", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["hall_wolfenstein_arena_label"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "Hall of Bosses: Wolfenstein, on the leash.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Hall of Bosses: Wolfenstein, on the leash."]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
 						}
 					]
 				},
@@ -39146,6 +39617,58 @@
 					"overrideTilesetUid": null,
 					"gridTiles": [],
 					"entityInstances": []
+				},
+				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"iid": "AmbitionLabels-2109077",
+					"layerDefUid": 6802,
+					"intGridCsv": [],
+					"__cWid": 655,
+					"__cHei": 168,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"levelId": 2109035,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"autoLayerTiles": [],
+					"seed": 307831,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [4,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 70,
+							"__worldY": 1528,
+							"iid": "DebugLabel-308735",
+							"width": 900,
+							"height": 24,
+							"defUid": 2007,
+							"px": [70,40],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "hall_wolfenstein_arena_label", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hall_wolfenstein_arena_label"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "Hall of Bosses: Wolfenstein, on the leash.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Hall of Bosses: Wolfenstein, on the leash."]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						}
+					]
 				},
 				{
 					"__identifier": "Structure",
@@ -42666,64 +43189,6 @@
 							"__worldY": 7344
 						},
 						{
-							"__identifier": "DebugLabel",
-							"__grid": [2,29],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"iid": "DebugLabel-105809",
-							"width": 208,
-							"height": 24,
-							"defUid": 2007,
-							"px": [32,464],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "cut_rope_title_label", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["cut_rope_title_label"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "You Have To Cut The Rope", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["You Have To Cut The Rope"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Boss", "__tile": null, "defUid": 3017, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Boss"]
-								}] }
-							],
-							"__worldX": 2080,
-							"__worldY": 7632
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [19,16],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"iid": "DebugLabel-105810",
-							"width": 320,
-							"height": 24,
-							"defUid": 2007,
-							"px": [304,256],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "cut_rope_hint_label", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["cut_rope_hint_label"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "Cut the rope above the boss to drop the anvil.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Cut the rope above the boss to drop the anvil."]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Boss", "__tile": null, "defUid": 3017, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Boss"]
-								}] }
-							],
-							"__worldX": 2352,
-							"__worldY": 7424
-						},
-						{
 							"__identifier": "PogoOrb",
 							"__grid": [67,14],
 							"__pivot": [0,0],
@@ -43085,6 +43550,90 @@
 					"overrideTilesetUid": null,
 					"gridTiles": [],
 					"entityInstances": []
+				},
+				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"__cWid": 80,
+					"__cHei": 48,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"iid": "AmbitionLabels-2109078",
+					"levelId": 2109036,
+					"layerDefUid": 6802,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"intGridCsv": [],
+					"autoLayerTiles": [],
+					"seed": 3109191,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [2,29],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"iid": "DebugLabel-105809",
+							"width": 208,
+							"height": 24,
+							"defUid": 2007,
+							"px": [32,464],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "cut_rope_title_label", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["cut_rope_title_label"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "You Have To Cut The Rope", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["You Have To Cut The Rope"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Boss", "__tile": null, "defUid": 3017, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Boss"]
+								}] }
+							],
+							"__worldX": 2080,
+							"__worldY": 7632
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [19,16],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"iid": "DebugLabel-105810",
+							"width": 320,
+							"height": 24,
+							"defUid": 2007,
+							"px": [304,256],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "cut_rope_hint_label", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["cut_rope_hint_label"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "Cut the rope above the boss to drop the anvil.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Cut the rope above the boss to drop the anvil."]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Boss", "__tile": null, "defUid": 3017, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Boss"]
+								}] }
+							],
+							"__worldX": 2352,
+							"__worldY": 7424
+						}
+					]
 				}
 			],
 			"__neighbours": []
