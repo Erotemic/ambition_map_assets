@@ -1181,6 +1181,15 @@ def downtown():
                      (464, 416, 368, 320, 272, 224, 176, 128)),
         *stake_board("downtown_sign_west", 280, g, "THE MILL", "RIVER ROAD"),
         *stake_board("downtown_sign_town", 1600, g, "UP TO HOBFORD", "USE THE STAIRS"),
+        *[house_prop("fantasy_joinery_post", x, g, 24, 198, name=f"tailor stall post {n}", structure=True)
+          for n, x in enumerate((804, 1264))],
+        house_prop("fantasy_joinery_walk", 796, g - 172, 500, 24, name="tailor stall lintel", structure=True),
+        house_prop("fantasy_wall_textile", 852, g - 76, 69, 81, name="Purl's green cloth"),
+        house_prop("fantasy_wall_textile", 1210, g - 71, 55, 68, name="Purl's smaller cloth"),
+        house_prop("fantasy_trestle", 1116, g, 94, 42, name="Purl's work table", structure=True),
+        house_prop("household_sewing_machine", 1136, g - 42, 54, 34, name="Purl's sewing machine"),
+        house_prop("fantasy_textile_rack", 950, g, 112, 81, name="Purl's bolts of cloth", structure=True),
+        sign("downtown_tailor_sign", 1050, g - 155, "PURL'S MENDING", 180),
         *[object_art("hill_oil_crate", x, g, 40, 40) for x in (442, 481, 1392)],
         *[torch(f"downtown_lamp_{n}", x, g - 100, radius=430)
           for n, x in enumerate((320, 760, 1200, 1670, 2200))],
@@ -1403,6 +1412,12 @@ def salt_run():
                activation="Door", target_room=LANE, target_zone="lane_to_salt_mine", bidirectional=True,
                presentation="SceneArt"),
         sign("salt_run_sign_hatch", 300, 40, "SALT MINE. TAKE A LANTERN.", 360),
+        mark("salt_mine_entry_watch", 132, 191),
+        mark("salt_mine_supply_stop", 260, 191),
+        mark("salt_mine_sample", 382, 239),
+        mark("salt_mine_middle_watch", 538, 287),
+        mark("salt_mine_forward_watch", 706, 335),
+        house_prop("history_salt_slabs", 396, 240, 78, 41, name="A freshly cut salt seam"),
         # A spare lantern by the hatch (the Lantern, TN3): past the well the
         # light is the one you carry.
         entity("PickupSpawn", 200, RUN_FLOOR[0][2] - 28, 24, 24, name="a spare lantern", kind="ability:lantern",
