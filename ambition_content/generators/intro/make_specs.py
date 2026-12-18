@@ -2304,7 +2304,7 @@ def gaol():
         object_art("hamlet_well_bucket", 976, g, 17, 32, name="gaol_cell_bucket"),
         npc("npc_bob", "bob_crypt", "Talk to Bob", GAOL_BOB_COT_X, g, brain="stand_still", present_when=BOB_AFTER_THE_RAID),
         # Where Bob stands to talk through the bars: just inside them.
-        mark("bob_cell_bars", bars + 16 + 20, g - 35),
+        mark("bob_cell_bars", bars + 16 + 8, g - 35),
         entity("CutsceneTrigger", GAOL_BARS_NEAR_X, g - 176, bars - GAOL_BARS_NEAR_X, 176, cutscene="bob_comes_to_the_bars"),
         torch("gaol_table_lamp", 250, 250), torch("gaol_cell_lamp", 700, 260, 220),
         start(rid, 140, g),
