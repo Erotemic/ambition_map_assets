@@ -91,6 +91,13 @@ BG = "#6F8FA8"
 VILLAGE_MUSIC = "morning_on_the_eaves"
 FOREST_MUSIC = "the_last_lantern"
 DOJO_MUSIC = "nine_rooftops"
+#: Enclosed buildings use the shared timber dressing skin (the workshop tiles
+#: Fantasy's interiors alias) and a dark interior fill, so their floor and
+#: walls are interior, not the village's outdoor ground. (Fantasy also dims
+#: with `darkness`/`ambient`; the PvN project does not define those fields
+#: yet, so interiors stay at the room's normal light for now.)
+INTERIOR_THEME = "ninja_timber_interior"
+INTERIOR_BG = "#342721"
 
 #: The village is 10000 px under the port in the PvN world file (`pirates_and_ninjas.ldtk`):
 #: the two were laid out each in its own file, from the same corner.
@@ -125,11 +132,11 @@ ROOMS_AT = {
 }
 
 
-def build(rid, entities, title, music=VILLAGE_MUSIC, **kw):
+def build(rid, entities, title, music=VILLAGE_MUSIC, bg=BG, **kw):
     at, size = ROOMS_AT[rid]
     # The room's scenery (`props.py`) is listed first: it draws behind.
     entities = [*props.scenery(rid), *entities]
-    return rid, room(rid, entities, at=at, size=size, biome=BIOME, music=music, bg=BG, title=title, generator=GENERATOR, **kw)
+    return rid, room(rid, entities, at=at, size=size, biome=BIOME, music=music, bg=bg, title=title, generator=GENERATOR, **kw)
 
 
 def shrine():
@@ -301,7 +308,7 @@ def tea_room():
         resident("npc_village_tsuru", "ninja_village_tsuru", 868, TEA_LOFT[2]),
         entity("ChestSpawn", 610, TEA_LOFT[2] - 58, 76, 58, name="a thank-you, left on the pillow", reward="currency:20"),
     ]
-    return build(rid, e, "UME'S TEA HOUSE")
+    return build(rid, e, "UME'S TEA HOUSE", bg=INTERIOR_BG, parallax_theme=INTERIOR_THEME)
 
 
 def house():
@@ -331,9 +338,7 @@ def house():
                dialogue_id="hall_npc_dog_bezoar", patrol_radius=250.0),
         sign("morinu_house_hearth", 500, 200, "The hearth is warm. The dogs claim the rest of the room.", 420),
     ]
-    # The interior backdrop recipe: wainscot wall, timber ceiling and
-    # residential furnishings (docs/recipes/composable-backdrops.md).
-    return build(rid, e, "MORINU'S HOUSE", extra='\n    backdrop: "interior_timber_lodging",')
+    return build(rid, e, "MORINU'S HOUSE", bg=INTERIOR_BG, parallax_theme=INTERIOR_THEME)
 
 
 def dojo():
@@ -363,7 +368,7 @@ def dojo():
         ledge("exam_beam", 1040, floor - 112, 240),
         ledge("exam_beam_east_step", 1312, floor - 64, 80),
     ]
-    return build(rid, e, "THE VILLAGE DOJO", music=DOJO_MUSIC)
+    return build(rid, e, "THE VILLAGE DOJO", music=DOJO_MUSIC, bg=INTERIOR_BG, parallax_theme=INTERIOR_THEME)
 
 
 #: The Bamboo Pass: its gorge (x), the stream in it and its bed (y), the
