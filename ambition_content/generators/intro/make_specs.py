@@ -875,12 +875,13 @@ def clearing():
         # a talk with one is not taken by the other.
         mark("alice_gate_wait", 1150, hi - 24),
         mark("bob_gate_wait", 990, hi - 24),
-        threshold("ga_precinct_to_service_stairs", "Enter the GA service incline", 2080, hi,
+        # Both routes reach the public side of the ring barrier.
+        threshold("ga_precinct_to_service_stairs", "Enter the GA service incline", 426, hi,
                   GA_STAIRS, "ga_service_stairs_to_gate", "hobford_iron", 80),
-        object_art("hill_gate_office", 2212, hi, 170, 126, name="precinct tram booth"),
-        threshold("ga_mail_tram_to_lane", "Ride to the workshop lane", 2290, hi,
+        object_art("hill_gate_office", 150, hi, 170, 126, name="precinct tram booth"),
+        threshold("ga_mail_tram_to_lane", "Ride to the workshop lane", 228, hi,
                   LANE, "lane_to_gate_mail_tram", "hobford_iron", 80),
-        *stake_board("ga_precinct_mail_stop", 2350, hi, "WEST MAIL TRAM", "WORKSHOP LANE"),
+        *stake_board("ga_precinct_mail_stop", 310, hi, "WEST MAIL TRAM", "WORKSHOP LANE"),
         # The bear falls out of the sky into the precinct when both are
         # there, just past the barrier and near enough to Scout (at their
         # talk) to see it and come for it: from the dial, 530 away, it did
