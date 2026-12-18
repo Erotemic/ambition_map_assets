@@ -183,7 +183,10 @@ def stock(key):
                 paned_window(557, 213),
                 prop("hill_guild_banner_red", 1051, 229, 38, 104),
                 entity("DebugLabel", table_x - 65, g - 1, 1, 1, name="inn_common_arrival", text=""),
-                entity("DebugLabel", table_x + 102, g - 1, 1, 1, name="inn_common_table_work", text=""),
+                # Tallow tidies from the table's west end: the east end is where
+                # Alice lodges (`alice_lodging`), and two speakers on one spot
+                # give the press to whichever is nearer its reach.
+                entity("DebugLabel", table_x + 12, g - 1, 1, 1, name="inn_common_table_work", text=""),
                 entity("DebugLabel", 800, g - 1, 1, 1, name="inn_counter_service", text=""),
                 resident("npc_valley_innkeeper", "valley_innkeeper", "Talk to Mrs. Tallow", 800,
                          brain="keeps_to_its_tasks"),
