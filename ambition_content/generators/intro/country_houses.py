@@ -15,6 +15,10 @@ HOUSES = {
     "brackenford_cottage": ("fantasy_brackenford", "Nell's Outfitter", "hobford_blue", 896),
     "brackenford_inn": ("fantasy_brackenford", "The Alder Arms", "hobford_red", 1152),
     "brackenford_cooperage": ("fantasy_brackenford", "The Cooperage", "hobford_iron", 1024),
+    "hobford_rented_home": ("intro_hobford", "Agnes and Kit's Home", "hobford", 768),
+    "hobford_mayor_home": ("intro_hobford", "The Mayor's House", "hobford_blue", 704),
+    "hobford_town_office": ("intro_hobford", "Hobford Town Office", "hobford_iron", 832),
+    "hobford_forge_home": ("hobford_gate_goods", "The Forge Household", "hobford", 768),
 }
 
 FLOOR, CEILING, HEIGHT = 352, 48, 432
@@ -129,6 +133,50 @@ def wall_slate(key, x, y, text, width=300):
 
 def stock(key):
     g = FLOOR
+    if key == "hobford_rented_home":
+        return [
+            paned_window(242, 225), *hearth(key, 573, w=144),
+            furniture("rented_home_table", 314, 108, g - 38),
+            prop("port_tavern_stool", 286, g, 28, 20),
+            prop("ceramic_wide_bowl", 335, g - 38, 28, 12),
+            prop("ceramic_lidded_crock", 369, g - 38, 25, 29),
+            prop("ranger_station_cot", 437, g, 105, 33, name="kit_bed", structure=True),
+            entity("DebugLabel", 390, g - 1, 1, 1, name="kit_home_arrival", text=""),
+            entity("DebugLabel", 358, g - 1, 1, 1, name="rented_home_table_place", text=""),
+            lamp("rented_home_hearth_light", 649, 300),
+        ]
+    if key == "hobford_mayor_home":
+        return [
+            paned_window(276, 220), *hearth(key, 486, w=138),
+            furniture("mayor_kitchen_table", 293, 105, g - 28),
+            prop("ceramic_water_pitcher", 317, g - 28, 26, 29),
+            prop("hill_guild_coat_stand", 422, g, 30, 69),
+            entity("DebugLabel", 270, g - 1, 1, 1, name="mayor_home_arrival", text=""),
+            entity("DebugLabel", 352, g - 1, 1, 1, name="mayor_kitchen", text=""),
+            lamp("mayor_hearth_light", 555, 303),
+        ]
+    if key == "hobford_town_office":
+        return [
+            paned_window(584, 211),
+            furniture("town_office_desk", 492, 178, g - 30),
+            prop("hill_guild_register", 537, g - 30, 46, 17, name="the town register"),
+            prop("fantasy_wall_chart", 323, 206, 104, 64),
+            *wall_slate("town_office_hours", 530, 126, "OFFICE HOURS: 9 TO NOON."),
+            entity("DebugLabel", 440, g - 1, 1, 1, name="town_office_arrival", text=""),
+            entity("DebugLabel", 570, g - 1, 1, 1, name="mayor_office_desk", text=""),
+            lamp("town_office_desk_light", 610, 282),
+        ]
+    if key == "hobford_forge_home":
+        return [
+            paned_window(245, 222), *hearth(key, 578, w=142),
+            furniture("forge_family_table", 373, 125, g - 43),
+            prop("ceramic_water_pitcher", 397, g - 43, 24, 29),
+            prop("port_tavern_stool", 348, g, 31, 24),
+            prop("port_tavern_stool", 505, g, 31, 24),
+            entity("DebugLabel", 272, g - 1, 1, 1, name="forge_home_arrival", text=""),
+            entity("DebugLabel", 428, g - 1, 1, 1, name="forge_family_table_place", text=""),
+            lamp("forge_home_hearth_light", 656, 302),
+        ]
     if key == "hobford_cottage":
         table = g - 48
         return [
@@ -155,6 +203,8 @@ def stock(key):
             furnishing("gate_goods_oil_jug", "ceramic_water_pitcher", 274, 33, 43),
             entity("DebugLabel", 654, g - 1, 1, 1, name="temper_trade_counter", text=""),
             resident("dwarf_smith", "fantasy_goods_smith", "Talk to Temper", 716, w=39, h=53),
+            front("hobford_forge_home", 883, g, height=78),
+            *wall_slate("forge_home_notice", 881, 215, "PRIVATE", width=96),
             lamp("smith_fire", 826, 301),
         ]
     if key in ("hobford_plough", "brackenford_inn"):
@@ -332,7 +382,11 @@ def build_house(key, generator):
     street, title, skin, width = HOUSES[key]
     n = list(HOUSES).index(key)
     # Put interiors in rows north of the outdoor map.
-    at = (12400 + (n % 4) * 1280, 512 + (n // 4) * 480)
+    new_houses = ("hobford_rented_home", "hobford_mayor_home", "hobford_town_office", "hobford_forge_home")
+    if key in new_houses:
+        at = (31104 + new_houses.index(key) * 896, 512)
+    else:
+        at = (12400 + (n % 4) * 1280, 512 + (n // 4) * 480)
     g, ceiling = FLOOR, LOW_CEILINGS.get(key, CEILING)
     wall = "fantasy_interior_bay_sage" if key in SAGE_WALLS else "fantasy_interior_bay"
     bays = max(1, round((width - 2 * WALL) / 192))
@@ -344,7 +398,8 @@ def build_house(key, generator):
         solid("east_wall", width - WALL, ceiling, WALL, g - ceiling),
         *[prop(wall, left, g, right - left, g - ceiling, structure=True,
                name=f"wall_bay_{i}") for i, (left, right) in enumerate(zip(bay_edges, bay_edges[1:]))],
-        threshold(f"{key}_return", "Out to the street", 112, g, street, f"{key}_entry", skin),
+        threshold(f"{key}_return", "Back to Gate Goods" if key == "hobford_forge_home" else "Out to the street",
+                  112, g, street, f"{key}_entry", skin),
         *stock(key),
         start(key, 157, g),
     ]
