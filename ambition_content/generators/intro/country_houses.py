@@ -190,6 +190,9 @@ def stock(key):
                 furniture("inn_party_table", 486, 170, g - 29),
                 prop("ceramic_wide_bowl", 580, g - 29, 24, 11),
                 prop("port_tavern_mug", 541, g - 29, 12, 12),
+                prop("port_tavern_meal", 554, g - 29, 25, 12, name="inn_party_serving_board"),
+                *[prop("ceramic_wide_bowl", x, g - 29, 20, 9, name=f"inn_party_bowl_{i}")
+                  for i, x in enumerate((493, 518, 611), start=1)],
                 *inn_seat("one", 467),
                 *inn_seat("two", 516),
                 *inn_seat("three", 565),
