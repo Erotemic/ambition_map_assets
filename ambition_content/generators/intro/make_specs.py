@@ -1047,8 +1047,8 @@ def millstream():
         piece("hill_mill_flour_sack", 1775, g - 201, name="mill_loft_flour_sack_east"),
         # The miller, on the bank by his door.
         npc("npc_valley_miller", "valley_miller", "Talk to Rusk", 1440, g),
-        # Goose, retired, fishing off the east bank.
-        npc("npc_hobford_goose", "hobford_goose", "Talk to Goose", 1340, g, brain="stand_still", w=37, h=53),
+        mark("goose_fishing_bank", 1340, g - 1),
+        npc("npc_hobford_goose", "hobford_goose", "Talk to Goose", 1340, g, brain="keeps_to_its_tasks", w=37, h=53),
         # Frogs on the stepping stones. They do not fight.
         *[entity("EnemySpawn", (STONES[n][0] + STONES[n][1]) // 2 - 10, g - 15, 20, 15, name=f"millstream_frog_{n}",
                  character_id="wild_frog", disposition="Peaceful", respawn="OnRoomReenter") for n in (1, 3)],
@@ -1063,7 +1063,7 @@ def millstream():
         *grass("millstream", ((100, g), (302, g), (1341, g), (1872, g), (2022, g), (2163, g), (2309, g))),
         start(rid, 240, g),
     ]
-    return build(rid, e, "THE MILLSTREAM", COUNTRY_MUSIC, dangerous=True)
+    return build(rid, e, "THE MILLSTREAM", COUNTRY_MUSIC, dangerous=True, extra=spatial_backdrop(rid))
 
 
 # --------------------------------------------------------------- Hobford

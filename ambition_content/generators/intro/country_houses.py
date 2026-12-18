@@ -181,6 +181,7 @@ def stock(key):
             return rooms + [
                 paned_window(557, 213),
                 prop("hill_guild_banner_red", 1051, 229, 38, 104),
+                entity("DebugLabel", table_x - 65, g - 1, 1, 1, name="inn_common_arrival", text=""),
                 entity("DebugLabel", table_x + 102, g - 1, 1, 1, name="inn_common_table_work", text=""),
                 entity("DebugLabel", 800, g - 1, 1, 1, name="inn_counter_service", text=""),
                 resident("npc_valley_innkeeper", "valley_innkeeper", "Talk to Mrs. Tallow", 800,
