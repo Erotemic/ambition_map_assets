@@ -532,8 +532,11 @@ def workshop():
         # The bench top is a board on trestles: bodies go under it, so it
         # stands between the Creator and the door without barring the way.
         *framed_walk("bench", 1088, BENCH[2], 144),
+        # The case is the story's while it lies in the workshop: no hand
+        # takes it here but the brute's errand, between scenes and across a
+        # reload. Carried away, any hand takes it.
         entity("GroundItem", 1140, BENCH[2] - 20, 28, 20, id="intro_bench_case",
-               name="Garrett's case", held_item="creator_case"),
+               name="Garrett's case", held_item="creator_case", errand_only_where_placed=True),
         # The raid: its trigger is in the roof, where no body goes, so only
         # the room's line starts it (`while_live`, when the story calls it).
         entity("EncounterTrigger", 64, 0, 32, 32, id=RAID, name=f"{RAID}_trigger"),
