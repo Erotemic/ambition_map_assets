@@ -1053,6 +1053,8 @@ def millstream():
         *[entity("EnemySpawn", (STONES[n][0] + STONES[n][1]) // 2 - 10, g - 15, 20, 15, name=f"millstream_frog_{n}",
                  character_id="wild_frog", disposition="Peaceful", respawn="OnRoomReenter") for n in (1, 3)],
         npc("centaur", "fantasy_millstream_centaur", "Talk to the woodland centaur", 1936, g, w=80, h=84),
+        mark("millstream_trail_watch", 2180, g - 1),
+        mark("millstream_trail_turn", 2240, g - 1),
         ledge("mill_porch", 1520, g - 48, 160),
         ledge("mill_upper_floor", 1600, g - 112, 220),
         ledge("mill_loft_window", 1720, g - 176, 120),
