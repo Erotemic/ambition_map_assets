@@ -201,7 +201,7 @@ def stock(key):
                 *inn_adventurer("three", "npc_hobford_duckworth", "hobford_duckworth", "Talk to Duckworth", 735, w=36, h=58),
                 *inn_adventurer("four", "npc_hobford_cricket", "hobford_cricket", "Talk to Cricket", 874),
                 *inn_adventurer("five", "npc_hobford_jean_claude", "hobford_jean_claude", "Talk to Jean-Claude", 1004),
-                resident("dwarf_wayfarer", "fantasy_plough_visitor", "Talk to the wayfarer", 279, h=51),
+                resident("dwarf_wayfarer", "fantasy_plough_visitor", "Talk to the wayfarer", 337, h=51),
                 # The cartographers lodge here. This is Alice's one
                 # placement: she walks up to Garrett's workshop in the
                 # morning, home again after, and to the gate when Bob is
