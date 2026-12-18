@@ -11,7 +11,7 @@
 	"iid": "ambition-intro-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 117068,
+	"nextUid": 117167,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "GridVania",
@@ -75660,41 +75660,27 @@
 							]
 						},
 						{
-							"__identifier": "LoadingZone",
-							"__grid": [102,26],
+							"__identifier": "Prop",
+							"__grid": [102,31],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
-							"__smartColor": "#FFD166",
+							"__smartColor": "#9966CC",
 							"__worldX": 6568,
-							"__worldY": 3232,
-							"iid": "LoadingZone-106416",
+							"__worldY": 3312,
+							"iid": "Prop-117108",
 							"width": 48,
-							"height": 96,
-							"defUid": 2002,
-							"px": [1640,416],
+							"height": 16,
+							"defUid": 104426,
+							"px": [1640,496],
 							"fieldInstances": [
-								{ "__identifier": "id", "__type": "String", "__value": "woods_to_salt_run", "__tile": null, "defUid": 3002, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "closed mine hatch", "__tile": null, "defUid": 104424, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["woods_to_salt_run"]
+									"params": ["closed mine hatch"]
 								}] },
-								{ "__identifier": "name", "__type": "String", "__value": "down among the roots", "__tile": null, "defUid": 3003, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "hill_salt_run_hatch", "__tile": null, "defUid": 104425, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["down among the roots"]
-								}] },
-								{ "__identifier": "activation", "__type": "String", "__value": "Door", "__tile": null, "defUid": 3004, "realEditorValues": [] },
-								{ "__identifier": "target_room", "__type": "String", "__value": "intro_salt_run", "__tile": null, "defUid": 3005, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["intro_salt_run"]
-								}] },
-								{ "__identifier": "target_zone", "__type": "String", "__value": "salt_run_from_woods", "__tile": null, "defUid": 3006, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["salt_run_from_woods"]
-								}] },
-								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
-								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "SceneArt", "__tile": null, "defUid": 105004, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["SceneArt"]
+									"params": ["hill_salt_run_hatch"]
 								}] }
 							]
 						},
@@ -85714,6 +85700,31 @@
 							]
 						},
 						{
+							"__identifier": "Prop",
+							"__grid": [9,30],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 18544,
+							"__worldY": 3296,
+							"iid": "Prop-117073",
+							"width": 1952,
+							"height": 688,
+							"defUid": 104426,
+							"px": [144,480],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "opposite gorge wall", "__tile": null, "defUid": 104424, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["opposite gorge wall"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "fantasy_barrow_wet_rock_face", "__tile": null, "defUid": 104425, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["fantasy_barrow_wet_rock_face"]
+								}] }
+							]
+						},
+						{
 							"__identifier": "WaterVolume",
 							"__grid": [61,67],
 							"__pivot": [0,0],
@@ -94408,6 +94419,58 @@
 						},
 						{
 							"__identifier": "Prop",
+							"__grid": [26,8],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 4933,
+							"__worldY": 3590,
+							"iid": "Prop-117134",
+							"width": 22,
+							"height": 34,
+							"defUid": 104426,
+							"px": [421,134],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "lantern survey", "__tile": null, "defUid": 104424, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["lantern survey"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "hill_salt_run_lantern", "__tile": null, "defUid": 104425, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hill_salt_run_lantern"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "LightSource",
+							"__grid": [26,8],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFD27A",
+							"__worldX": 4931,
+							"__worldY": 3598,
+							"iid": "LightSource-117135",
+							"width": 32,
+							"height": 32,
+							"defUid": 106502,
+							"px": [419,142],
+							"fieldInstances": [
+								{ "__identifier": "radius", "__type": "Float", "__value": 260.0, "__tile": null, "defUid": 106499, "realEditorValues": [{ "id": "V_Float", "params": [260.0] }] },
+								{ "__identifier": "color", "__type": "String", "__value": "#ffc070", "__tile": null, "defUid": 106500, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["#ffc070"]
+								}] },
+								{ "__identifier": "intensity", "__type": "Float", "__value": 0.95, "__tile": null, "defUid": 106501, "realEditorValues": [{ "id": "V_Float", "params": [0.95] }] },
+								{ "__identifier": "name", "__type": "String", "__value": "salt_run_lamp_survey", "__tile": null, "defUid": 106503, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["salt_run_lamp_survey"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
 							"__grid": [24,12],
 							"__pivot": [0,0],
 							"__tags": [],
@@ -95032,42 +95095,29 @@
 							]
 						},
 						{
-							"__identifier": "LoadingZone",
-							"__grid": [382,6],
+							"__identifier": "DebugLabel",
+							"__grid": [374,3],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
-							"__smartColor": "#FFD166",
-							"__worldX": 10624,
-							"__worldY": 3552,
-							"iid": "LoadingZone-106464",
-							"width": 48,
-							"height": 96,
-							"defUid": 2002,
-							"px": [6112,96],
+							"__smartColor": "#FFFFFF",
+							"__worldX": 10500,
+							"__worldY": 3504,
+							"iid": "DebugLabel-117159",
+							"width": 184,
+							"height": 24,
+							"defUid": 2007,
+							"px": [5988,48],
 							"fieldInstances": [
-								{ "__identifier": "id", "__type": "String", "__value": "salt_run_from_woods", "__tile": null, "defUid": 3002, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "salt_run_sealed_hatch", "__tile": null, "defUid": 3015, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["salt_run_from_woods"]
+									"params": ["salt_run_sealed_hatch"]
 								}] },
-								{ "__identifier": "name", "__type": "String", "__value": "up through the roots", "__tile": null, "defUid": 3003, "realEditorValues": [{
+								{ "__identifier": "text", "__type": "String", "__value": "OLD HATCH CLOSED", "__tile": null, "defUid": 3016, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["up through the roots"]
+									"params": ["OLD HATCH CLOSED"]
 								}] },
-								{ "__identifier": "activation", "__type": "String", "__value": "Door", "__tile": null, "defUid": 3004, "realEditorValues": [] },
-								{ "__identifier": "target_room", "__type": "String", "__value": "intro_woods", "__tile": null, "defUid": 3005, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["intro_woods"]
-								}] },
-								{ "__identifier": "target_zone", "__type": "String", "__value": "woods_to_salt_run", "__tile": null, "defUid": 3006, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["woods_to_salt_run"]
-								}] },
-								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
-								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "SceneArt", "__tile": null, "defUid": 105004, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["SceneArt"]
-								}] }
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
 							]
 						},
 						{

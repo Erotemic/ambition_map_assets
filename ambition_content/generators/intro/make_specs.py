@@ -1347,10 +1347,8 @@ def woods():
         npc("faerie", "fantasy_woodland_faerie", "Talk to the woodland faerie", 1290, g - 22,
             brain="stand_still", w=24, h=32),
         *[ledge(f"hollow_oak_{n}", x, y, 96) for n, (x, y) in enumerate(HOLLOW)],
-        # Between the oak's roots, a gap a body fits down: the salt run.
-        entity("LoadingZone", 1640, g - 96, 48, 96, id="woods_to_salt_run", name="down among the roots",
-               activation="Door", target_room=SALT_RUN, target_zone="salt_run_from_woods", bidirectional=True,
-               presentation="SceneArt"),
+        # The boards close the old mine hatch under the oak.
+        object_art("hill_salt_run_hatch", 1640, g, 48, 16, name="closed mine hatch"),
         piece("hill_woods_hollow_oak", 1440, 20),
         entity("PickupSpawn", 1740, HOLLOW[-1][1] - 28, 24, 24, name="a can of oil", kind="health:2"),
         hen(rid, 1, 1880, g, dialogue="hobford_lost_hen"),
@@ -1445,6 +1443,7 @@ def salt_run():
         mark("salt_mine_sample", 382, 239),
         mark("salt_mine_middle_watch", 538, 287),
         mark("salt_mine_forward_watch", 706, 335),
+        *lamp("survey", 420, 132),
         house_prop("history_salt_slabs", 396, 240, 78, 41, name="A freshly cut salt seam"),
         # A spare lantern by the hatch (the Lantern, TN3): past the well the
         # light is the one you carry.
@@ -1467,9 +1466,7 @@ def salt_run():
              "A NOTE: IF YOU CAN READ THIS, YOU ARE NOT WORTH YOUR SALT. TURN BACK.", 560),
         piece("hill_salt_run_ladder", w - WALL - 112, 0, name="the roots ladder"),
         torch("salt_run_roots_light", w - WALL - 130, 96, 176),
-        entity("LoadingZone", w - WALL - 112, RUN_FLOOR[-1][2] - 96, 48, 96, id="salt_run_from_woods",
-               name="up through the roots", activation="Door", target_room=WOODS, target_zone="woods_to_salt_run",
-               bidirectional=True, presentation="SceneArt"),
+        sign("salt_run_sealed_hatch", w - 160, 48, "OLD HATCH CLOSED", 184),
         start(rid, 160, RUN_FLOOR[0][2]),
     ]
     return build(rid, e, "THE SALT MINE", "vault_in_the_dark", look="cave", bg="#0c0a08", dangerous=True,
@@ -1540,6 +1537,7 @@ def fell():
         solid("gorge_east_bank", w - 304, g, 304, h - g),
         edge("gorge_from_farm", "back to the East Farm", 0, g, FARM, "east_farm_to_gorge"),
         edge("fell_to_moor", "east to the burial hills", w - WALL, g, MOOR, "moor_from_fell"),
+        entity("Prop", 144, 480, 1952, 688, name="opposite gorge wall", kind="fantasy_barrow_wet_rock_face"),
         ledge("burial_road_bridge", 288, g, w - 576),
         supports(304, g, w - 608, river - g),
         *[ledge(f"gorge_west_step_{n}", left, y, right - left)
