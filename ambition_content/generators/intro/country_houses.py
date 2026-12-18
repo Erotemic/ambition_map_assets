@@ -206,13 +206,7 @@ def stock(key):
                 *inn_adventurer("four", "npc_hobford_cricket", "hobford_cricket", "Talk to Cricket", 874),
                 *inn_adventurer("five", "npc_hobford_jean_claude", "hobford_jean_claude", "Talk to Jean-Claude", 1004),
                 resident("dwarf_wayfarer", "fantasy_plough_visitor", "Talk to the wayfarer", 337, h=51),
-                # The cartographers lodge here. This is Alice's one
-                # placement: she walks up to Garrett's workshop in the
-                # morning, home again after, and to the gate when Bob is
-                # free (`actor.travel_to`). She goes home through the gate
-                # with Scout.
-                resident("npc_alice", "alice_plough", "Talk to Alice", 386, h=48,
-                         present_when="not world.flag_set intro_departed"),
+                # The cartographers lodge here. Their journeys end at these places.
                 entity("DebugLabel", 386, FLOOR - 24, 1, 1, name="alice_lodging", text=""),
                 # Where Bob comes back to, beside her, after the Barrows.
                 entity("DebugLabel", 440, FLOOR - 24, 1, 1, name="bob_lodging", text=""),

@@ -68,6 +68,7 @@ LOW_MEADOW = "hobford_lower_meadow"
 CLEARING = "intro_gate_clearing"
 FREIGHT_STORE = "hobford_gate_freight_store"
 SIDING = "intro_freight_yard"
+EAST_PASS = "hobford_eastern_pass"
 FELL = "intro_fell"
 MILLSTREAM = "intro_millstream"
 VILLAGE = "intro_hobford"
@@ -251,6 +252,7 @@ ROOMS_AT = {
     BARROW: ((BARROW_X, BARROW_Y), (BARROW_W, BARROW_H)),
     CAIRNFIELD: ((MOOR_X + MOOR_W, MOOR_Y), (CAIRNFIELD_W, MOOR_H)),
     SIDING: ((MOOR_X + MOOR_W + CAIRNFIELD_W, LOWER_Y), (SIDING_W, LOW_H)),
+    EAST_PASS: ((MOOR_X + MOOR_W + CAIRNFIELD_W + SIDING_W, LOWER_Y), (1024, LOW_H)),
     VOTIVE: ((BARROW_X + BARROW_W, BARROW_Y + BARROW_FLOOR - VOTIVE_FLOOR), (VOTIVE_W, VOTIVE_H)),
     WATCH_CRYPT: ((TALLY_X - WATCH_W, TALLY_Y + TALLY_FLOOR - WATCH_FLOOR), (WATCH_W, WATCH_H)),
     TALLY_VAULT: ((TALLY_X, TALLY_Y), (TALLY_W, TALLY_H)),
@@ -498,6 +500,11 @@ def workshop():
         breakable_prop("workshop_loft_pot", "ceramic_wide_bowl", 272, LOFT[2], 44, 26,
                        respawn="OnRoomReload"),
         *slate("workshop_sign_loft", 270, LOFT[2] - 64, "GAUGES GO BACK ON THE SHELF", 260),
+        entity("ShrineSpawn", 124, g - 76, 48, 76, id="workshop_recharge", name="Workshop charger"),
+        house_prop("castle_workshop_control", 232, g, 68, 60, name="Charger rest controls"),
+        entity("Switch", 248, g - 54, 36, 50, id="workshop_overnight_rest", name="Overnight rest control",
+               prompt="Rest until night", action="ToggleFlag", on_activate="workshop.rest"),
+        *slate("workshop_sign_charger", 211, g - 127, "CHARGER", 120),
         npc("npc_creator", "creator_intro", "Talk to Garrett", CREATOR_X, g),
         mark("alice_visit", ALICE_VISIT_X, g - 24),
         # The stations the Creator walks to are the slates over them.
@@ -635,6 +642,8 @@ def lane():
         *walls(w, hi, west=[RIDGE_LANDING, hi], east=[lo]),
         solid("barn_level", 0, hi, BANK_TOP, h - hi),
         edge("lane_from_workshop", "into the workshop", 0, hi, WORKSHOP, "workshop_to_lane"),
+        npc("npc_alice", "alice_plough", "Talk to Alice", 344, hi, brain="stand_still",
+            present_when="not world.flag_set intro_departed"),
         edge("lane_to_roof_road", "across the workshop ridge", 0, RIDGE_LANDING,
              MOUNTAIN_ASCENT, "ascent_to_lane"),
         hen(rid, 1, 260, hi),
@@ -909,9 +918,12 @@ def siding():
     g = LOW_FLOOR
     check_reach(rid, [("platform", g), ("crate a", FREIGHT[0][3]), ("pallets a", PALLETS[0][3])])
     e = [
-        *walls(w, g, west=[g]),
+        *walls(w, g, west=[g], east=[g]),
         solid("platform", 0, g, w, h - g),
         edge("camp_from_burial_hills", "back to the burial hills", 0, g, CAIRNFIELD, "cairnfield_to_camp"),
+        edge("camp_to_east_pass", "on into the Eastern Pass", w - WALL, g, EAST_PASS, "east_pass_from_camp"),
+        entity("LockWall", w - 96, 0, 48, g, id="hobford_eastern_pass_rockfall", name="Rockfall on the Eastern Pass",
+               gated_by="world.flag_set hobford_eastern_pass_open", look="castle_cracked_wall"),
         # The foreman's words and the fight start on the platform only: a
         # body on the gantry overhead goes by unseen (YARD_REACH).
         entity("CutsceneTrigger", 300, g - YARD_REACH, 64, YARD_REACH, cutscene="foreman_siding"),
@@ -937,12 +949,25 @@ def siding():
         # The goblins' crate: its consignment label is its name.
         entity("ChestSpawn", 1560, g - 58, 76, 58, name="1 CASE, LOCKED. PAID BY THE POUND.", reward="currency:4",
                look="hill_goblins_crate"),
-        mark("intro_case_recovery", 1652, g - 12),
         entity("Switch", 1700, g - 32, 24, 32, id=f"{YARD_FIGHT}_again", name="the platform bell",
                prompt="Ring the platform bell", target_encounter=YARD_FIGHT, action="ResetEncounter"),
         start(rid, 200, g),
     ]
     return build(rid, e, "THE EASTERN CAMP", GOBLIN_MUSIC, dangerous=True, extra=GATESIDE)
+
+
+def eastern_pass():
+    """The outer trail beyond the rockfall."""
+    _, (w, h) = ROOMS_AT[EAST_PASS]
+    g = LOW_FLOOR
+    e = [
+        *walls(w, g, west=[g]),
+        solid("pass_floor", 0, g, w, h - g),
+        edge("east_pass_from_camp", "back toward Hobford", 0, g, SIDING, "camp_to_east_pass"),
+        mark("hobford_outbound_shipment", 848, g - 12),
+        start(EAST_PASS, 120, g),
+    ]
+    return build(EAST_PASS, e, "THE EASTERN PASS", COUNTRY_MUSIC)
 
 
 # ------------------------------------------------------- the millstream
@@ -996,7 +1021,7 @@ def millstream():
         # The miller, on the bank by his door.
         npc("npc_valley_miller", "valley_miller", "Talk to Rusk", 1440, g),
         mark("goose_fishing_bank", 1340, g - 1),
-        npc("npc_hobford_goose", "hobford_goose", "Talk to Goose", 1340, g, brain="keeps_to_its_tasks", w=37, h=53),
+        npc("npc_hobford_goose", "hobford_goose", "Talk to Goose", 1340, g, brain="goes_on_its_way", w=37, h=53),
         # Frogs on the stepping stones. They do not fight.
         *[entity("EnemySpawn", (STONES[n][0] + STONES[n][1]) // 2 - 10, g - 15, 20, 15, name=f"millstream_frog_{n}",
                  character_id="wild_frog", disposition="Peaceful", respawn="OnRoomReenter") for n in (1, 3)],
@@ -1134,6 +1159,9 @@ def village():
         # The smith who sells gate goods, at his door; the innkeeper at the
         # Plough's, where the board sends people about lost things.
         npc("npc_valley_trader", "valley_trader", "Talk to Tuppence", 1000, g),
+        mark("anvil_forge_home", 1120, g - 1),
+        npc("npc_hobford_anvil", "hobford_anvil", "Talk to Anvil", 1120, g,
+            brain="goes_on_its_way", w=34, h=51),
         # Hobford's people about the street (the residents of the story's
         # `hobford-residents.md`): the grocer at his stall, the mayor at the
         # well, a jam-maker; the tailor and the repairer on the upper street.
@@ -1489,7 +1517,9 @@ def east_farm():
         *[breakable_prop(f"farm_rye_{n}", "fantasy_rye_grass", x, g, 46, 54, respawn="OnRoomReload")
           for n, x in enumerate((110, 160, 220, 554, 600, 716, 2190, 2240))],
         *grass("pond_bank", ((1100, bank), (1216, bank), (1280, bank), (1728, bank), (1800, bank))),
-        mark("hobford_pond_west", 1240, bank - 1),
+        house_prop("hill_pond_rod", 1142, bank + 13, 184, 70, name="anvil_pond_rod", structure=True),
+        house_prop("hill_pond_rod", 1234, bank + 13, 184, 70, name="goose_pond_rod", structure=True),
+        mark("hobford_pond_west", 1120, bank - 1),
         mark("hobford_pond_east", 1720, bank - 1),
         start(FARM, 120, g),
     ]
@@ -2984,7 +3014,7 @@ ROOMS = {
     ADIT: slatewater_adit, RESERVOIR: slatewater_reservoir,
     REEDWATER: reedwater, REED_FERRY: reed_ferry,
     REED_CHAPEL: reed_chapel, REED_UNDERCROFT: reed_undercroft,
-    FELL: fell, FARM: east_farm, SIDING: siding, CLEARING: clearing, FREIGHT_STORE: freight_store,
+    FELL: fell, FARM: east_farm, SIDING: siding, EAST_PASS: eastern_pass, CLEARING: clearing, FREIGHT_STORE: freight_store,
     MEADOW: meadow, LOW_MEADOW: lower_meadow, WOODS: woods, VILLAGE: village, GUILD: guild_room,
     MILLSTREAM: millstream, DOWNTOWN: downtown,
     LANE: lane, WORKSHOP: workshop, MARKET: market, UNDER_TOWN: culvert, SALT_RUN: salt_run,
