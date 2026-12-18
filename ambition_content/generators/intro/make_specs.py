@@ -2295,8 +2295,6 @@ def gaol():
         sign("gaol_key_notice", 252, g - 176, "THE KEY STAYS WITH HIS MAJESTY.", 320),
         *[object_art("fantasy_grave_niche", x, g, 128, 112, name=f"gaol_old_cell_{n}")
           for n, x in enumerate((424, 576))],
-        enemy("gaol_old_prisoner", "barrow_skeleton", 520, g, 33, 57),
-        enemy("gaol_rat", "plague_rat", 660, g, 43, 30),
         # The cell: a stone lintel from the vault down to the bars.
         solid("gaol_cell_lintel", bars, ROOF, 16, g - bars_h - ROOF),
         entity("LockWall", bars, g - bars_h, 16, bars_h, id="bob_cage_door", name="the cell door",
