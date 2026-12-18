@@ -1186,7 +1186,9 @@ def village():
         npc("npc_hobford_agnes", "hobford_agnes", "Talk to Agnes", 600, g, brain="stand_still"),
         npc("npc_hobford_widdershins", "hobford_widdershins", "Talk to the mayor", 1360, g, brain="stand_still"),
         npc("npc_hobford_purl", "hobford_purl", "Talk to Purl", 1360, u, brain="stand_still", w=48, h=40),
-        npc("npc_hobford_kit", "hobford_kit", "Talk to Kit", 1500, u, brain="stand_still", w=28, h=42),
+        mark("kit_repair_pickup", 1465, u - 1),
+        house_prop("hill_receiver_repair_bench", 1505, u, 86, 48, name="kit_repair_bench", structure=True),
+        npc("npc_hobford_kit", "hobford_kit", "Talk to Kit", 1465, u, brain="keeps_to_its_tasks", w=28, h=42),
         npc("minotaur_ash", "fantasy_hobford_minotaur", "Talk to the ash minotaur", 1760, g, w=48, h=88),
         # The valley's adventurers, in fantasy kit with the gate's imports: the
         # knight with her laser sword reads the board for work; the hedge
@@ -1205,7 +1207,8 @@ def village():
         edge("hobford_to_woods", "the road into the woods", w - WALL, g, WOODS, "woods_from_hobford"),
         start(rid, 120, g),
     ]
-    return build(rid, e, VILLAGE_NAME.upper(), VILLAGE_MUSIC, extra=spatial_backdrop(rid))
+    return build(rid, e, VILLAGE_NAME.upper(), VILLAGE_MUSIC,
+                 extra=spatial_backdrop(rid) + '\n    entity_identity_fields: {"NpcSpawn": "character_id"},')
 
 
 #: The trophy room's floor and the underside of its ceiling, and where the
