@@ -213,6 +213,11 @@ def stock(key):
                 entity("DebugLabel", 386, FLOOR - 24, 1, 1, name="alice_lodging", text=""),
                 # Where Bob comes back to, beside her, after the Barrows.
                 entity("DebugLabel", 440, FLOOR - 24, 1, 1, name="bob_lodging", text=""),
+                furniture("cartographers_writing_table", 130, 80, g - 42),
+                prop("hill_guild_register", 158, g - 42, 35, 16, name="survey notebook"),
+                prop("hill_battery_crate", 919, g, 34, 34, name="survey instrument case"),
+                entity("DebugLabel", 182, g - 24, 1, 1, name="alice_report_place", text=""),
+                entity("DebugLabel", 941, g - 24, 1, 1, name="bob_packing_place", text=""),
             ]
         return rooms + [
             paned_window(555, 193), prop("fantasy_wall_textile", 883, 169, 57, 67),

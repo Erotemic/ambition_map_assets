@@ -66,6 +66,7 @@ LANE = "intro_hobford_lane"
 MEADOW = "intro_high_meadow"
 LOW_MEADOW = "hobford_lower_meadow"
 CLEARING = "intro_gate_clearing"
+GA_STAIRS = "hobford_ga_service_stairs"
 FREIGHT_STORE = "hobford_gate_freight_store"
 SIDING = "intro_freight_yard"
 EAST_PASS = "hobford_eastern_pass"
@@ -164,6 +165,7 @@ HILL_H = LOWER_Y + LOW_H - UPPER_Y
 VALLEY_FLOOR = LOWER_Y + LOW_FLOOR - UPPER_Y
 LANE_W, MEADOW_W, CLEARING_W, SIDING_W = 3328, 3104, 2496, 1920
 FREIGHT_STORE_W, FARM_W = 768, 2304
+GA_STAIRS_W, GA_STAIRS_H, GA_STAIRS_TOP = 2112, 800, 144
 LOW_MEADOW_W = CLEARING_W + FREIGHT_STORE_W
 PRECINCT_H = LOWER_Y - UPPER_Y
 DOWNTOWN_Y = LOWER_Y + LOW_H
@@ -245,6 +247,7 @@ ROOMS_AT = {
     ),
     CLEARING: ((CLEARING_X, UPPER_Y), (CLEARING_W, PRECINCT_H)),
     FREIGHT_STORE: ((CLEARING_X + CLEARING_W, UPPER_Y), (FREIGHT_STORE_W, PRECINCT_H)),
+    GA_STAIRS: ((28000, 1024), (GA_STAIRS_W, GA_STAIRS_H)),
     MILLSTREAM: ((VILLAGE_X - COUNTRY_W, DOWNTOWN_Y), (COUNTRY_W, LOW_H)),
     DOWNTOWN: ((VILLAGE_X, DOWNTOWN_Y), (COUNTRY_W, LOW_H)),
     # The moor: the outskirts, east of the fell's top and level with it.
@@ -503,7 +506,7 @@ def workshop():
         entity("ShrineSpawn", 124, g - 76, 48, 76, id="workshop_recharge", name="Workshop charger"),
         house_prop("castle_workshop_control", 232, g, 68, 60, name="Charger rest controls"),
         entity("Switch", 248, g - 54, 36, 50, id="workshop_overnight_rest", name="Overnight rest control",
-               prompt="Rest until night", action="ToggleFlag", on_activate="workshop.rest"),
+               prompt="Rest until night", action="ToggleFlag", on_activate="world.set_flag intro_rest_requested true"),
         *slate("workshop_sign_charger", 211, g - 127, "CHARGER", 120),
         npc("npc_creator", "creator_intro", "Talk to Garrett", CREATOR_X, g),
         mark("alice_visit", ALICE_VISIT_X, g - 24),
@@ -575,7 +578,6 @@ def workshop():
 
 #: Bob surveys the bank landing on the day before the raid. After the raid
 #: night (`intro_raid_ready`) he has gone to survey the Barrows.
-BOB_LANE_X = 2080
 #: The bank path down from the barn's level to the stream's: two pitches,
 #: and a landing between them where the mill's sign stands.
 BANK_TOP = 1200
@@ -638,7 +640,7 @@ def lane():
     the west hill, with the valley below it (the village roofs, the mill) and
     the gate far off on the east hill. Alice's survey station is beside the
     lane. Past it the bank path goes down to the mill in two pitches. On the
-    day before the raid Bob surveys the landing between them."""
+    upper landing is the west stop of the Authority mail tram."""
     rid = LANE
     w, h, hi, lo = LANE_W, HILL_H, COUNTRY_FLOOR, VALLEY_FLOOR
     l0, l1, ly = BANK_LANDING
@@ -647,6 +649,10 @@ def lane():
         *walls(w, hi, west=[RIDGE_LANDING, hi], east=[lo]),
         solid("barn_level", 0, hi, BANK_TOP, h - hi),
         edge("lane_from_workshop", "into the workshop", 0, hi, WORKSHOP, "workshop_to_lane"),
+        object_art("hill_gate_office", 636, hi, 162, 118, name="west tram booth"),
+        threshold("lane_to_gate_mail_tram", "Ride to the GA precinct", 706, hi,
+                  CLEARING, "ga_mail_tram_to_lane", "hobford_iron", 84),
+        *stake_board("lane_mail_stop", 816, hi, "WEST MAIL STOP", "GA PASS REQUIRED"),
         npc("npc_alice", "alice_plough", "Talk to Alice", 344, hi, brain="stand_still",
             present_when="not world.flag_set intro_departed"),
         edge("lane_to_roof_road", "across the workshop ridge", 0, RIDGE_LANDING,
@@ -662,8 +668,6 @@ def lane():
         # The way down to the mill, on a fingerpost on the landing.
         piece("hill_fingerpost", (l0 + l1) // 2 - 75, ly - 120, name="the mill's fingerpost"),
         sign("lane_sign_mill", (l0 + l1) // 2 + 3, ly - 109, "THE MILL", 90),
-        npc("npc_bob", "bob_lane", "Talk to Bob", BOB_LANE_X, ly, brain="stand_still",
-            present_when="not world.flag_set intro_raid_ready"),
         # The oak at the landing's east end: from Bob's survey crates up its
         # boughs to a seat over the valley, a coin in the fork.
         piece("hill_meadow_oak", LANE_OAK_X, ly - 472, name="the lane oak"),
@@ -735,10 +739,19 @@ def lower_meadow():
         solid("lower_meadow_road", 0, g, w, h - g),
         edge("lower_meadow_from_meadow", "back to the meadow", 0, g, MEADOW, "meadow_to_lower_meadow"),
         edge("lower_meadow_to_hobford", "east into Hobford", w - WALL, g, VILLAGE, "hobford_from_meadow"),
+        piece("hill_gate_office", w - 1004, g - 212, name="service incline entrance"),
+        threshold("meadow_to_ga_service_stairs", "Enter the GA service incline", w - 860, g,
+                  GA_STAIRS, "ga_service_stairs_to_meadow", "hobford_iron", 84),
+        *stake_board("lower_meadow_service_stairs", w - 720, g, "GA CHECKPOINT", "WEST MAIL TRAM"),
+        piece("hill_survey_station", w - 585, g - 112),
+        npc("npc_bob", "bob_survey_meeting", "Talk to Bob", w - 500, g, brain="stand_still",
+            present_when="not world.flag_set intro_departed"),
+        npc("npc_hobford_widdershins", "hobford_widdershins", "Talk to the mayor", w - 370, g,
+            brain="stand_still"),
         *stake_board("lower_meadow_hobford", 480, g, "HOBFORD", "PUBLIC ROAD"),
         *[sheep(x, g) for x in (920, 1180)],
         *[piece("hill_meadow_wall", x, g - 32, name=f"pasture wall {n}")
-          for n, x in enumerate((670, 1020, 1370, 1750, 2060, 2660))],
+          for n, x in enumerate((670, 1020, 1370, 1750, 2060))],
         *grass("lower_meadow", tuple((x, g) for x in (180, 512, 782, 1090, 1560, 1860, 2320, 2890))),
         start(LOW_MEADOW, 120, g),
     ]
@@ -797,6 +810,36 @@ def gate_precinct(floor):
     ]
 
 
+def ga_service_stairs():
+    """The Authority carries mail up an enclosed incline."""
+    w, h, top = GA_STAIRS_W, GA_STAIRS_H, GA_STAIRS_TOP
+    g = top + VALLEY_FLOOR - COUNTRY_FLOOR
+    foot, head = 256, 1792
+    e = [
+        *walls(w, g),
+        solid("service_incline_roof", 0, 0, w, 32),
+        solid("service_incline_lower_landing", 0, g, foot, h - g),
+        solid("service_incline_upper_landing", head, top, w - head, h - top),
+        solid("service_incline_footing", foot, g, head - foot, h - g),
+        slope("service_incline", foot, g, head, top),
+        *[house_prop("fantasy_interior_bay_sage", x, y, 256, y - 32,
+                     name=f"service incline wall {x}", structure=True)
+          for x, y in ((16, 752), (272, 752), (528, 656), (784, 544), (1040, 448), (1296, 352), (1552, 248), (1808, 144))],
+        threshold("ga_service_stairs_to_meadow", "Out to the meadow", 116, g,
+                  LOW_MEADOW, "meadow_to_ga_service_stairs", "hobford_iron", 80),
+        threshold("ga_service_stairs_to_gate", "Out to the precinct", 1940, top,
+                  CLEARING, "ga_precinct_to_service_stairs", "hobford_iron", 80),
+        object_art("hill_freight_crates", 174, g, 68, 42, name="westbound mail sacks"),
+        object_art("gate_power_cabinet", 1990, top, 58, 88, name="incline switch cabinet"),
+        *[entity("LightSource", x, y, 24, 24, name=f"incline lamp {x}", radius=255, color="#ffdfb0", intensity=0.7)
+          for x, y in ((150, 626), (650, 509), (1096, 343), (1536, 166), (1976, 40))],
+        start(GA_STAIRS, 196, g),
+    ]
+    return GA_STAIRS, room(GA_STAIRS, e, at=ROOMS_AT[GA_STAIRS][0], size=(w, h), biome="barrow_vault",
+                          music=COUNTRY_MUSIC, bg="#262a25", title="AUTHORITY SERVICE INCLINE",
+                          parallax_theme="fantasy_timber_interior", generator=GENERATOR, extra=KIT)
+
+
 def clearing():
     """The upper meadow gate and GA perimeter."""
     rid = CLEARING
@@ -832,6 +875,12 @@ def clearing():
         # a talk with one is not taken by the other.
         mark("alice_gate_wait", 1150, hi - 24),
         mark("bob_gate_wait", 990, hi - 24),
+        threshold("ga_precinct_to_service_stairs", "Enter the GA service incline", 2080, hi,
+                  GA_STAIRS, "ga_service_stairs_to_gate", "hobford_iron", 80),
+        object_art("hill_gate_office", 2212, hi, 170, 126, name="precinct tram booth"),
+        threshold("ga_mail_tram_to_lane", "Ride to the workshop lane", 2290, hi,
+                  LANE, "lane_to_gate_mail_tram", "hobford_iron", 80),
+        *stake_board("ga_precinct_mail_stop", 2350, hi, "WEST MAIL TRAM", "WORKSHOP LANE"),
         # The bear falls out of the sky into the precinct when both are
         # there, just past the barrier and near enough to Scout (at their
         # talk) to see it and come for it: from the dial, 530 away, it did
@@ -1172,7 +1221,7 @@ def village():
         # well, a jam-maker; the tailor and the repairer on the upper street.
         npc("npc_hobford_gherkin", "hobford_gherkin", "Talk to Gherkin", 420, g, brain="stand_still"),
         npc("npc_hobford_agnes", "hobford_agnes", "Talk to Agnes", 600, g, brain="stand_still"),
-        npc("npc_hobford_widdershins", "hobford_widdershins", "Talk to the mayor", 1360, g, brain="stand_still"),
+        mark("hobford_mayor_commons", 1360, g - 24),
         mark("kit_repair_pickup", 1465, u - 1),
         house_prop("hill_receiver_repair_bench", 1505, u, 86, 48, name="kit_repair_bench", structure=True),
         npc("npc_hobford_kit", "hobford_kit", "Talk to Kit", 1465, u, brain="keeps_to_its_tasks", w=28, h=42),
@@ -1656,6 +1705,7 @@ def moor():
         raider(rid, 1, CACHE[-1][0] + CRATE_W // 2, CACHE[-1][1]),
         # The barrow's door at the foot of its mound: into the grave.
         *mound_front("moor_to_barrow", "Into the King's Barrow", BARROW_DOOR_X + 24, g, BARROW, "barrow_from_moor"),
+        mark("bob_barrow_survey", BARROW_DOOR_X - 108, g - 24),
         *stake_board("moor_sign_barrow", 1120, g, "THE BARROW", "KNOCK. NOBODY WILL."),
         slope("mound_west", m0, g, m1, mt),
         solid("mound_top", m1, mt, m2 - m1, h - mt),
@@ -1848,6 +1898,8 @@ def barrow():
         e.append(solid(f"step_{n}", x0, top, x1 - x0, h - top))
     e += [
         *grave_exit("barrow_from_moor", "Out to the moor", 88, BARROW_STEPS[0][2], MOOR, "moor_to_barrow"),
+        mark("alice_barrow_search", 268, BARROW_STEPS[0][2] - 24),
+        object_art("hill_oil_crate", 288, BARROW_STEPS[0][2], 28, 28, name="survey supply box"),
         sign("barrow_sign_door", 380, 128, "THE CROWN RESTS BELOW. THE HOUSEHOLDS REST HERE.", 580),
         object_art("fantasy_grave_niche", 615, 400, 128, 112),
         breakable_prop("family_grave_bones", "barrow_bone_pile", 754, 400, 72, 37,
@@ -2275,6 +2327,8 @@ CRYPT_KEY = "barrowcryptkey"
 #: Bob is in the world from the raid until he goes home through the gate:
 #: in the king's gaol until Scout frees him, then a traveler
 #: (`actor.travel_to`). His row says where he is.
+
+
 BOB_AFTER_THE_RAID = "world.flag_set intro_raid_ready and not world.flag_set intro_departed"
 
 
@@ -3017,7 +3071,7 @@ ROOMS = {
     REEDWATER: reedwater, REED_FERRY: reed_ferry,
     REED_CHAPEL: reed_chapel, REED_UNDERCROFT: reed_undercroft,
     FELL: fell, FARM: east_farm, SIDING: siding, EAST_PASS: eastern_pass, CLEARING: clearing, FREIGHT_STORE: freight_store,
-    MEADOW: meadow, LOW_MEADOW: lower_meadow, WOODS: woods, VILLAGE: village, GUILD: guild_room,
+    MEADOW: meadow, LOW_MEADOW: lower_meadow, GA_STAIRS: ga_service_stairs, WOODS: woods, VILLAGE: village, GUILD: guild_room,
     MILLSTREAM: millstream, DOWNTOWN: downtown,
     LANE: lane, WORKSHOP: workshop, MARKET: market, UNDER_TOWN: culvert, SALT_RUN: salt_run,
 }
