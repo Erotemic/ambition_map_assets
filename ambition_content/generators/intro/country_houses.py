@@ -131,6 +131,41 @@ def wall_slate(key, x, y, text, width=300):
     ]
 
 
+def music_loft():
+    """Put the stage and its approach above the common room."""
+    y = 208
+    slots = [
+        ("mara", "Mara", 430, 52),
+        ("roan", "Roan", 473, 55),
+        ("sable", "Sable", 520, 51),
+    ]
+    return [
+        *framed_walk("inn_music_step", 192, 304, 96),
+        *framed_walk("inn_music_landing", 272, 256, 128),
+        *framed_walk("inn_music_deck", 384, y, 704),
+        paned_window(478, 189),
+        *wall_slate("inn_set_notice", 712, 100, "THE GATE ROAD TRIO  ·  EVENING SET", width=300),
+        lamp("inn_music_piano_lamp", 659, 134),
+        lamp("inn_music_drum_lamp", 949, 132),
+        prop("tavern_upright_piano", 602, y, 138, 76, name="inn_stage_piano", structure=True),
+        entity("Prop", 772, y - 84, 150, 84, name="inn_stage_drums", kind="band_drum_kit", draw="Enclosure"),
+        entity("DebugLabel", 974, y - 1, 1, 1, name="inn_stage_guitar", text=""),
+        entity("DebugLabel", 1020, y - 1, 1, 1, name="inn_stage_triangle", text=""),
+        entity("GroundItem", 959, y - 12, 30, 12, name="Electric guitar",
+               id="inn_loose_guitar", held_item="band_guitar"),
+        entity("GroundItem", 1013, y - 14, 14, 14, name="Triangle",
+               id="inn_loose_triangle", held_item="band_triangle"),
+        entity("DebugLabel", 411, y - 1, 1, 1, name="inn_music_arrival", text=""),
+        *[
+            row for role, name, x, h in slots for row in (
+                entity("DebugLabel", x, y - 1, 1, 1, name=f"inn_bard_{role}_rest", text=""),
+                resident(f"npc_hobford_bard_{role}", f"hobford_bard_{role}", f"Talk to {name}",
+                         x, y, h=h, brain="keeps_to_its_tasks"),
+            )
+        ],
+    ]
+
+
 def stock(key):
     g = FLOOR
     if key == "hobford_rented_home":
@@ -230,7 +265,7 @@ def stock(key):
         ]
         if is_plough:
             return rooms + [
-                paned_window(557, 213),
+                *music_loft(),
                 prop("hill_guild_banner_red", 1051, 229, 38, 104),
                 entity("DebugLabel", table_x - 65, g - 1, 1, 1, name="inn_common_arrival", text=""),
                 # Tallow tidies from the table's west end: the east end is where
