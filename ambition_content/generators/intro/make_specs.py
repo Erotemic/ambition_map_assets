@@ -653,7 +653,9 @@ def lane():
         object_art("hill_gate_office", 636, hi, 162, 118, name="west tram booth"),
         threshold("lane_to_gate_mail_tram", "Ride to the GA precinct", 706, hi,
                   CLEARING, "ga_mail_tram_to_lane", "hobford_iron", 84),
-        *stake_board("lane_mail_stop", 816, hi, "WEST MAIL STOP", "GA PASS REQUIRED"),
+        # On the booth, as at the precinct end of the line: a board on stakes
+        # here stood in front of the booth's door.
+        *slate("lane_mail_stop", 706, hi - 108, "MAIL TRAM", 120),
         npc("npc_alice", "alice_plough", "Talk to Alice", 344, hi, brain="stand_still",
             present_when="not world.flag_set intro_departed"),
         edge("lane_to_roof_road", "across the workshop ridge", 0, RIDGE_LANDING,
@@ -1289,7 +1291,7 @@ def downtown():
         *[object_art("hill_oil_crate", x, g, 40, 40) for x in (442, 481, 1392)],
         *[torch(f"downtown_lamp_{n}", x, g - 100, radius=430)
           for n, x in enumerate((320, 760, 1200, 1670, 2200))],
-        npc("npc_hobford_purl", "hobford_purl", "Talk to Purl", 1088, g, brain="stand_still", w=48, h=40),
+        npc("npc_hobford_purl", "hobford_purl", "Talk to Purl", 1088, g, brain="keeps_to_its_tasks", w=48, h=40),
         mark("hobford_tailor_workshop", 1056, g - 1),
         start(DOWNTOWN, 1900, g),
     ]
