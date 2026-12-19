@@ -11,7 +11,7 @@
 	"iid": "ambition-sanic-speedway-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 107477,
+	"nextUid": 107478,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -104,7 +104,7 @@
 			"parallaxFactorY": 0,
 			"parallaxScaling": true,
 			"requiredTags": [],
-			"excludedTags": ["Loop"],
+			"excludedTags": [ "Loop", "Label" ],
 			"autoTilesKilledByOtherLayerUid": null,
 			"uiFilterTags": [],
 			"useAsyncRender": false,
@@ -2247,6 +2247,41 @@
 		},
 		{
 			"__type": "Entities",
+			"identifier": "AmbitionLabels",
+			"type": "Entities",
+			"uid": 6802,
+			"doc": "Annotations (DebugLabel). Hide this layer to see the room.",
+			"uiColor": null,
+			"gridSize": 16,
+			"guideGridWid": 16,
+			"guideGridHei": 16,
+			"displayOpacity": 1,
+			"inactiveOpacity": 0.6,
+			"hideInList": false,
+			"hideFieldsWhenInactive": true,
+			"canSelectWhenInactive": true,
+			"renderInWorldView": true,
+			"pxOffsetX": 0,
+			"pxOffsetY": 0,
+			"parallaxFactorX": 0,
+			"parallaxFactorY": 0,
+			"parallaxScaling": true,
+			"requiredTags": ["Label"],
+			"excludedTags": [],
+			"autoTilesKilledByOtherLayerUid": null,
+			"uiFilterTags": [],
+			"useAsyncRender": false,
+			"intGridValues": [],
+			"intGridValuesGroups": [],
+			"autoRuleGroups": [],
+			"autoSourceLayerDefUid": null,
+			"tilesetDefUid": null,
+			"tilePivotX": 0,
+			"tilePivotY": 0,
+			"biomeFieldUid": null
+		},
+		{
+			"__type": "Entities",
 			"identifier": "AmbitionLoops",
 			"type": "Entities",
 			"uid": 6891,
@@ -3286,7 +3321,7 @@
 					"uid": 7038,
 					"type": "F_Bool",
 					"isArray": false,
-					"canBeNull": true,
+					"canBeNull": false,
 					"arrayMinLength": null,
 					"arrayMaxLength": null,
 					"editorDisplayMode": "RefLinkBetweenCenters",
@@ -3305,7 +3340,10 @@
 					"regex": null,
 					"acceptFileTypes": null,
 					"tilesetUid": null,
-					"defaultOverride": null,
+					"defaultOverride": {
+						"id": "V_Bool",
+						"params": [ false ]
+					},
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -3321,7 +3359,7 @@
 		{
 			"identifier": "DebugLabel",
 			"uid": 2007,
-			"tags": [],
+			"tags": ["Label"],
 			"exportToToc": false,
 			"allowOutOfBounds": false,
 			"doc": "World-space debug label visible in Ambition debug overlays.",
@@ -5647,7 +5685,7 @@
 					"uid": 7039,
 					"type": "F_Bool",
 					"isArray": false,
-					"canBeNull": true,
+					"canBeNull": false,
 					"arrayMinLength": null,
 					"arrayMaxLength": null,
 					"editorDisplayMode": "RefLinkBetweenCenters",
@@ -5666,7 +5704,10 @@
 					"regex": null,
 					"acceptFileTypes": null,
 					"tilesetUid": null,
-					"defaultOverride": null,
+					"defaultOverride": {
+						"id": "V_Bool",
+						"params": [ false ]
+					},
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -6025,7 +6066,7 @@
 					"uid": 4334,
 					"type": "F_Bool",
 					"isArray": false,
-					"canBeNull": true,
+					"canBeNull": false,
 					"arrayMinLength": null,
 					"arrayMaxLength": null,
 					"editorDisplayMode": "NameAndValue",
@@ -6687,7 +6728,7 @@
 					"uid": 7040,
 					"type": "F_Bool",
 					"isArray": false,
-					"canBeNull": true,
+					"canBeNull": false,
 					"arrayMinLength": null,
 					"arrayMaxLength": null,
 					"editorDisplayMode": "RefLinkBetweenCenters",
@@ -6706,7 +6747,10 @@
 					"regex": null,
 					"acceptFileTypes": null,
 					"tilesetUid": null,
-					"defaultOverride": null,
+					"defaultOverride": {
+						"id": "V_Bool",
+						"params": [ false ]
+					},
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -7624,7 +7668,7 @@
 					"uid": 6999,
 					"type": "F_Bool",
 					"isArray": false,
-					"canBeNull": true,
+					"canBeNull": false,
 					"arrayMinLength": null,
 					"arrayMaxLength": null,
 					"editorDisplayMode": "RefLinkBetweenCenters",
@@ -7643,7 +7687,10 @@
 					"regex": null,
 					"acceptFileTypes": null,
 					"tilesetUid": null,
-					"defaultOverride": null,
+					"defaultOverride": {
+						"id": "V_Bool",
+						"params": [ false ]
+					},
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -8744,7 +8791,7 @@
 					"uid": 6813,
 					"type": "F_Bool",
 					"isArray": false,
-					"canBeNull": true,
+					"canBeNull": false,
 					"arrayMinLength": null,
 					"arrayMaxLength": null,
 					"editorDisplayMode": "RefLinkBetweenCenters",
@@ -11411,10 +11458,10 @@
 					"entityInstances": []
 				},
 				{
-					"__identifier": "AmbitionLoops",
+					"__identifier": "AmbitionLabels",
 					"__type": "Entities",
-					"iid": "AmbitionLoops-107453",
-					"layerDefUid": 6891,
+					"iid": "AmbitionLabels-107477",
+					"layerDefUid": 6802,
 					"intGridCsv": [],
 					"__cWid": 400,
 					"__cHei": 51,
@@ -11434,76 +11481,6 @@
 					"overrideTilesetUid": null,
 					"gridTiles": [],
 					"entityInstances": [
-						{
-							"__identifier": "SurfaceLoop",
-							"__grid": [126,14],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#2EC4B6",
-							"__worldX": 2020,
-							"__worldY": 228,
-							"iid": "SurfaceLoop-107338",
-							"width": 360,
-							"height": 360,
-							"defUid": 6818,
-							"px": [2020,228],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "sanic_loop", "__tile": null, "defUid": 6815, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["sanic_loop"]
-								}] },
-								{ "__identifier": "attach_to", "__type": "String", "__value": "terrain", "__tile": null, "defUid": 6890, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["terrain"]
-								}] }
-							]
-						}
-					]
-				},
-				{
-					"__identifier": "Ambition",
-					"__type": "Entities",
-					"iid": "Ambition-107336",
-					"layerDefUid": 1070,
-					"intGridCsv": [],
-					"__cWid": 400,
-					"__cHei": 51,
-					"__gridSize": 16,
-					"__opacity": 1,
-					"__pxTotalOffsetX": 0,
-					"__pxTotalOffsetY": 0,
-					"__tilesetDefUid": null,
-					"__tilesetRelPath": null,
-					"levelId": 107334,
-					"pxOffsetX": 0,
-					"pxOffsetY": 0,
-					"visible": true,
-					"optionalRules": [],
-					"autoLayerTiles": [],
-					"seed": 107334,
-					"overrideTilesetUid": null,
-					"gridTiles": [],
-					"entityInstances": [
-						{
-							"__identifier": "PlayerStart",
-							"__grid": [9,39],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#41D1FF",
-							"__worldX": 146,
-							"__worldY": 626,
-							"iid": "PlayerStart-107337",
-							"width": 28,
-							"height": 46,
-							"defUid": 2000,
-							"px": [146,626],
-							"fieldInstances": [{ "__identifier": "name", "__type": "String", "__value": "sanic_start", "__tile": null, "defUid": 3000, "realEditorValues": [{
-								"id": "V_String",
-								"params": ["sanic_start"]
-							}] }]
-						},
 						{
 							"__identifier": "DebugLabel",
 							"__grid": [50,24],
@@ -11633,6 +11610,130 @@
 								}] },
 								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
 							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [18,27],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 292,
+							"__worldY": 434,
+							"iid": "DebugLabel-107455",
+							"width": 16,
+							"height": 16,
+							"defUid": 2007,
+							"px": [292,434],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "start_sign", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["start_sign"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "START   {action:jump}: JUMP   DOWN+{action:spin_dash}: REV   RELEASE DOWN: DASH   {action:transform}: SUPER", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [
+										"START   {action:jump}: JUMP   DOWN+{action:spin_dash}: REV   RELEASE DOWN: DASH   {action:transform}: SUPER"
+									]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						}
+					]
+				},
+				{
+					"__identifier": "AmbitionLoops",
+					"__type": "Entities",
+					"iid": "AmbitionLoops-107453",
+					"layerDefUid": 6891,
+					"intGridCsv": [],
+					"__cWid": 400,
+					"__cHei": 51,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"levelId": 107334,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"autoLayerTiles": [],
+					"seed": 107334,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "SurfaceLoop",
+							"__grid": [126,14],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#2EC4B6",
+							"__worldX": 2020,
+							"__worldY": 228,
+							"iid": "SurfaceLoop-107338",
+							"width": 360,
+							"height": 360,
+							"defUid": 6818,
+							"px": [2020,228],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "sanic_loop", "__tile": null, "defUid": 6815, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["sanic_loop"]
+								}] },
+								{ "__identifier": "attach_to", "__type": "String", "__value": "terrain", "__tile": null, "defUid": 6890, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["terrain"]
+								}] }
+							]
+						}
+					]
+				},
+				{
+					"__identifier": "Ambition",
+					"__type": "Entities",
+					"iid": "Ambition-107336",
+					"layerDefUid": 1070,
+					"intGridCsv": [],
+					"__cWid": 400,
+					"__cHei": 51,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"levelId": 107334,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"autoLayerTiles": [],
+					"seed": 107334,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "PlayerStart",
+							"__grid": [9,39],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#41D1FF",
+							"__worldX": 146,
+							"__worldY": 626,
+							"iid": "PlayerStart-107337",
+							"width": 28,
+							"height": 46,
+							"defUid": 2000,
+							"px": [146,626],
+							"fieldInstances": [{ "__identifier": "name", "__type": "String", "__value": "sanic_start", "__tile": null, "defUid": 3000, "realEditorValues": [{
+								"id": "V_String",
+								"params": ["sanic_start"]
+							}] }]
 						},
 						{
 							"__identifier": "ReboundPad",
@@ -12884,34 +12985,6 @@
 								"id": "V_String",
 								"params": ["monitor_speed"]
 							}] }]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [18,27],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 292,
-							"__worldY": 434,
-							"iid": "DebugLabel-107455",
-							"width": 16,
-							"height": 16,
-							"defUid": 2007,
-							"px": [292,434],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "start_sign", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["start_sign"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "START   {action:jump}: JUMP   DOWN+{action:spin_dash}: REV   RELEASE DOWN: DASH   {action:transform}: SUPER", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": [
-										"START   {action:jump}: JUMP   DOWN+{action:spin_dash}: REV   RELEASE DOWN: DASH   {action:transform}: SUPER"
-									]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
 						}
 					]
 				},
