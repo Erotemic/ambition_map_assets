@@ -1001,8 +1001,9 @@ def siding():
         solid("platform", 0, g, w, h - g),
         edge("camp_from_burial_hills", "back to the burial hills", 0, g, CAIRNFIELD, "cairnfield_to_camp"),
         edge("camp_to_east_pass", "on into the Eastern Pass", w - WALL, g, EAST_PASS, "east_pass_from_camp"),
-        entity("LockWall", w - 96, 0, 48, g, id="hobford_eastern_pass_rockfall", name="Rockfall on the Eastern Pass",
-               gated_by="world.flag_set hobford_eastern_pass_open", look="castle_cracked_wall"),
+        # The rockfall: a crag of fallen rock across the pass.
+        entity("LockWall", w - 176, 0, 128, g, id="hobford_eastern_pass_rockfall", name="Rockfall on the Eastern Pass",
+               gated_by="world.flag_set hobford_eastern_pass_open", look="fantasy_barrow_wet_rock_face"),
         # The foreman's words and the fight start on the platform only: a
         # body on the gantry overhead goes by unseen (YARD_REACH).
         entity("CutsceneTrigger", 300, g - YARD_REACH, 64, YARD_REACH, cutscene="foreman_siding"),
