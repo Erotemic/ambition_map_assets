@@ -36,7 +36,7 @@ The hall's gate is a dialed ring of the gate network (address TANGENT,
 `data/gate_network.ron`), with its terminal beside the cradle; LEGAL, the
 way home, is written on it.
 
-And in the Home dimension, in `gate_stack_lower` (`fantasy.ldtk`, the gate
+And in the Home dimension, in `gate_stack_lower` (the gate
 station by the creator's lab), Ring 7: a dialed ring tuned to the Math line
 only, powered through its breaker (`math_gate_switch`), with its own
 terminal. `specs/gate_network/make_gates.py` turns an old Gate 7 into it.
@@ -60,6 +60,7 @@ TOOLS = TOOL_ROOT
 if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
+from ambition_ldtk_tools.ldtk.locate import find_world  # noqa: E402
 from ambition_ldtk_tools.ldtk.paths import default_worlds_dir  # noqa: E402
 
 sys.path.insert(0, str(TOOL_SPECS / "gate_network"))
@@ -71,7 +72,6 @@ from district_kit import HALL_OF_BOSSES_LDTK, entity, make_rooms, paint_text, ru
 from district_kit import prop as district_prop  # noqa: E402
 
 MATH_LDTK = default_worlds_dir() / "math.ldtk"
-INTRO_LDTK = default_worlds_dir() / "fantasy.ldtk"
 
 BIOME = "math_town"
 MUSIC = "math_town_day"
@@ -2209,10 +2209,6 @@ deletes:
 """
 
 
-def home_gate_is_placed() -> bool:
-    return HOME_ZONE in INTRO_LDTK.read_text()
-
-
 def main(argv):
     made = []
     for build in ROOMS:
@@ -2225,6 +2221,7 @@ def main(argv):
     gate_path.write_text(home_gate_yaml())
     print(gate_path)
     if "--apply" in argv:
+        stack_world = find_world("gate_stack_lower", directory=default_worlds_dir())
         code, _ = run("level", "add-field-def", "backdrop", "--type", "String",
                       "--doc", "Backdrop recipe for the room.", str(MATH_LDTK), "--in-place")
         if code:
@@ -2255,14 +2252,14 @@ def main(argv):
             return code
         if code := make_rooms(HALL_OF_BOSSES_LDTK, [hall_path], keep_position=True):
             return code
-        if not home_gate_is_placed():
-            if "gate_stack_manifest_label" in INTRO_LDTK.read_text():
+        if HOME_ZONE not in stack_world.read_text():
+            if "gate_stack_manifest_label" in stack_world.read_text():
                 delete = HERE / "home_gate_manifest_sign_delete.yaml"
                 delete.write_text(MANIFEST_LABEL_DELETE)
-                code, _ = run("entity", "delete", str(delete), "--ldtk", str(INTRO_LDTK), "--in-place")
+                code, _ = run("entity", "delete", str(delete), "--ldtk", str(stack_world), "--in-place")
                 if code != 0:
                     return code
-            code, _ = run("entity", "add", str(gate_path), "--ldtk", str(INTRO_LDTK), "--in-place")
+            code, _ = run("entity", "add", str(gate_path), "--ldtk", str(stack_world), "--in-place")
             if code != 0:
                 return code
         if HALL_STAGE_DOOR not in HALL_OF_BOSSES_LDTK.read_text():
@@ -2271,7 +2268,7 @@ def main(argv):
             code, _ = run("entity", "add", str(door_path), "--ldtk", str(HALL_OF_BOSSES_LDTK), "--in-place")
             if code != 0:
                 return code
-        for world in (MATH_LDTK, INTRO_LDTK, HALL_OF_BOSSES_LDTK):
+        for world in (MATH_LDTK, stack_world, HALL_OF_BOSSES_LDTK):
             code, _ = run("validate", str(world))
             if code != 0:
                 return code

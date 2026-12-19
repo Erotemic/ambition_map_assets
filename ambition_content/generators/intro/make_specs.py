@@ -50,6 +50,7 @@ sys.path.insert(0, str(TOOL_SPECS))
 from district_kit import (  # noqa: E402
     HALL_OF_BOSSES_LDTK, WALL, WORLDS, add_entities, breakable_prop, door, entity, ledge, make_rooms, paint, room, run, sign, solid, start, supports, water,
 )
+from ambition_ldtk_tools.ldtk.locate import worlds_for_levels  # noqa: E402
 from district_scenery import piece  # noqa: E402
 from ambition_ldtk_tools.area.structure import intgrid_ron, post  # noqa: E402
 
@@ -3252,12 +3253,14 @@ def main(argv):
     moved = {rid for arg in argv if arg.startswith("--relayout=") for rid in arg.split("=", 1)[1].split(",")}
     if unknown := moved - {path.stem for path in made}:
         raise SystemExit(f"--relayout names no room of this generator: {sorted(unknown)}")
-    for world, paths in (
-        (WORLD_LDTK, [path for path in made if path.stem != HALL_TOMB]),
-        (HALL_OF_BOSSES_LDTK, [path for path in made if path.stem == HALL_TOMB]),
-    ):
-        if not paths:
-            continue
+    # A room can move to a different world between generator runs.
+    owners = worlds_for_levels((path.stem for path in made), sorted(WORLDS.glob("*.ldtk")))
+    batches = {}
+    for path in made:
+        default = HALL_OF_BOSSES_LDTK if path.stem == HALL_TOMB else WORLD_LDTK
+        world = owners.setdefault(path.stem, default)
+        batches.setdefault(world, []).append(path)
+    for world, paths in batches.items():
         relayout = [path for path in paths if "--relayout" in argv or path.stem in moved]
         if code := make_rooms(world, relayout, overwrite_hand_edits=overwrite):
             return code
@@ -3267,16 +3270,16 @@ def main(argv):
     # The sump is murky water (2): a body sinks into it, and it hides what is
     # under its surface.
     for rid, x0, y0, x1, y1 in SUMP:
-        if code := paint(WORLD_LDTK, rid, "Water", 2, x0, y0, x1 - x0, y1 - y0):
+        if code := paint(owners[rid], rid, "Water", 2, x0, y0, x1 - x0, y1 - y0):
             return code
     if not selected or HALL_TOMB in selected:
         if code := add_entities(HALL_DOOR_YAML, HALL_OF_BOSSES_LDTK, SPEC_OUT / "hall_barrow_king.yaml", unless=HALL_DOOR):
             return code
-        code, _ = run("validate", str(HALL_OF_BOSSES_LDTK))
+    for world in batches:
+        code, _ = run("validate", str(world))
         if code:
             return code
-    code, _ = run("validate", str(WORLD_LDTK))
-    return code
+    return 0
 
 
 if __name__ == "__main__":
