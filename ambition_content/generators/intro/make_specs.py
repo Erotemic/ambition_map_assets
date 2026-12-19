@@ -825,8 +825,10 @@ def gate_precinct(floor):
     return [
         entity("Prop", fence_x, floor - FENCE_H, FENCE_W, FENCE_H, name="the precinct fence", kind="moor_wire"),
         # The board is at the fence's west end (screenshot of 2026-12-14).
-        sign("precinct_notice", fence_x + 85, floor - FENCE_H + 30, "GATE AUTHORITY", 180),
-        sign("precinct_notice_rule", fence_x + 85, floor - FENCE_H + 14, "TRAVELLERS ONLY", 180),
+        # The title over the rule, 24 apart: closer, the two lines' text
+        # boxes overlap and the label layout pushes one over the other.
+        sign("precinct_notice", fence_x + 85, floor - FENCE_H + 8, "GATE AUTHORITY", 180),
+        sign("precinct_notice_rule", fence_x + 85, floor - FENCE_H + 32, "TRAVELLERS ONLY", 180),
         # One floodlight between the board and the ring's power cabinet.
         entity("Prop", 1500, floor - 254, 35, 254, name="the precinct floodlight", kind="authority_lamp_post"),
         entity("Prop", 1600, floor - 90, 62, 90, name="the ring's power cabinet", kind="gate_power_cabinet"),
@@ -888,8 +890,8 @@ def clearing():
         front("clearing_gate_office", 1194, hi, height=84),
         # On the office's front, between the eaves and the window: a line
         # does not wrap, so two short ones over the office's middle.
-        sign("clearing_sign_post", 1150, hi - 178, "GATE OFFICE", 100),
-        sign("clearing_sign_hours", 1150, hi - 160, "BY APPOINTMENT", 120),
+        sign("clearing_sign_post", 1150, hi - 181, "GATE OFFICE", 100),
+        sign("clearing_sign_hours", 1150, hi - 157, "BY APPOINTMENT", 120),
         # The gatekeeper, at the office door on the road's side of the barrier.
         npc("npc_valley_gatekeeper", "valley_gatekeeper", "Talk to the gatekeeper", 1100, hi),
         # Alice and Bob wait at the gate from when Bob is free until they
@@ -1021,8 +1023,8 @@ def siding():
         *[supports(x0, top, x1 - x0, g - top) for n, x0, x1, top in PALLETS],
         # The platform's notice, its words on its board.
         piece("hill_siding_notice", 450, g - 112, name="the platform notice"),
-        sign("siding_sign_platform", 570, g - 106, "RAIDERS CAMP", 120),
-        sign("siding_sign_persons", 570, g - 86, "KEEP WATCH", 220),
+        sign("siding_sign_platform", 570, g - 108, "RAIDERS CAMP", 120),
+        sign("siding_sign_persons", 570, g - 84, "KEEP WATCH", 220),
         # The camp before the fight: two raiders and the foreman wait for
         # the freight window where the fight's goblins come in. They leave
         # when the foreman sees Scout (the fight's goblins take their
@@ -1271,8 +1273,8 @@ def village():
         # wizard with his calculator stands at the cottage door.
         npc("npc_valley_knight", "valley_knight", "Talk to the knight", 1960, g),
         # On the smithy's front under the thatch, in two lines over its door.
-        sign("hobford_sign_smithy", 1077, g - 100, "GATE GOODS", 100),
-        sign("hobford_sign_goods", 1077, g - 82, "OIL, SALT, BATTERIES", 170),
+        sign("hobford_sign_smithy", 1077, g - 103, "GATE GOODS", 100),
+        sign("hobford_sign_goods", 1077, g - 79, "OIL, SALT, BATTERIES", 170),
         sign("hobford_sign_inn", 1610, g - 150, "THE DROVER'S REST", 240),
         sign("hobford_board_1", 2090, g - 200, "FREIGHT WINDOW: TOMORROW, NOON.", 360),
         sign("hobford_board_2", 2090, g - 170, "LOST: ONE SPECKLED HEN. ASK AT THE INN.", 420),
