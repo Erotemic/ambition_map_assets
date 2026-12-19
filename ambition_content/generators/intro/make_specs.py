@@ -1308,7 +1308,10 @@ def downtown():
         house_prop("household_sewing_machine", 1136, g - 42, 54, 34, name="Purl's sewing machine"),
         house_prop("fantasy_textile_rack", 950, g, 112, 81, name="Purl's bolts of cloth", structure=True),
         sign("downtown_tailor_sign", 1050, g - 155, "PURL'S MENDING", 180),
-        *[object_art("hill_oil_crate", x, g, 40, 40) for x in (442, 481, 1392)],
+        *[object_art("hill_oil_crate", x, g, 40, 40) for x in (442, 481)],
+        # One crate by the river road is somebody's cache: break it.
+        breakable_prop("downtown_cache_crate", "hill_oil_crate", 1392, g, 40, 40,
+                       respawn="Persistent", reward="Currency", reward_amount=6),
         *[torch(f"downtown_lamp_{n}", x, g - 100, radius=430)
           for n, x in enumerate((320, 760, 1200, 1670, 2200))],
         npc("npc_hobford_purl", "hobford_purl", "Talk to Purl", 1088, g, brain="keeps_to_its_tasks", w=48, h=40),
