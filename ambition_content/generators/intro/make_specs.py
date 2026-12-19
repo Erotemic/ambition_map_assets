@@ -1683,8 +1683,9 @@ def east_farm():
 
 #: The clam divers' store in the gorge's west bank: (x0 of its back wall,
 #: top of its roof); its floor is the clam beds' (1056), and its cracked
-#: wall stands at x 288..304, facing the west shelf.
-DIVERS_STORE = (200, 976)
+#: wall (a rock seam) stands at x 272..304, facing the west shelf.
+DIVERS_STORE = (176, 976)
+DIVERS_WALL_X = 272
 
 
 def fell():
@@ -1703,11 +1704,14 @@ def fell():
         solid("gorge_west_bank", 0, g, 304, DIVERS_STORE[1] - g),
         solid("gorge_west_bank_low", 0, 1056, 304, h - 1056),
         solid("gorge_west_bank_back", 0, DIVERS_STORE[1], DIVERS_STORE[0], 1056 - DIVERS_STORE[1]),
-        entity("BreakablePlatform", 288, DIVERS_STORE[1], 16, 1056 - DIVERS_STORE[1], id="gorge_divers_wall",
-               name="a cracked wall", max_hp=1.0, respawn="Persistent", collision="Solid", trigger="OnHit",
+        entity("BreakablePlatform", DIVERS_WALL_X, DIVERS_STORE[1], 304 - DIVERS_WALL_X, 1056 - DIVERS_STORE[1],
+               id="gorge_divers_wall", name="a cracked seam, walled up", look="mine_seam_wall", max_hp=1.0, respawn="Persistent", collision="Solid", trigger="OnHit",
                blast_only=True, break_banner=True),
         entity("ChestSpawn", DIVERS_STORE[0] + 8, 1056 - 58, 76, 58, name="the clam divers' tin", reward="currency:20"),
-        sign("gorge_sign_divers", 400, 1056 - 112, "IN CHALK: DIVERS' STORE. USE POWDER.", 260),
+        # The store's hollow, and the divers' slate on the bank over it.
+        object_art("fantasy_cave_wet_wall", DIVERS_STORE[0], 1056, DIVERS_WALL_X - DIVERS_STORE[0], 1056 - DIVERS_STORE[1],
+                   name="the divers' store"),
+        *slate("gorge_sign_divers", 150, DIVERS_STORE[1] - 52, "DIVERS' STORE. USE POWDER.", 260),
         solid("gorge_east_bank", w - 304, g, 304, h - g),
         edge("gorge_from_farm", "back to the East Farm", 0, g, FARM, "east_farm_to_gorge"),
         edge("fell_to_moor", "east to the burial hills", w - WALL, g, MOOR, "moor_from_fell"),
