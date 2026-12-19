@@ -1685,6 +1685,12 @@ def fell():
         *[object_art("hill_oil_crate", x, 1056, 40, 40) for x in (1408, 1464)],
         *grass("gorge_lip", ((120, g), (228, g), (2008, g), (2112, g))),
         mark("hobford_clam_bank", 920, 1055),
+        # A reason to go down: a pearl on the clam rock in the river, and
+        # otters on the clam banks, who pay Scout no mind.
+        entity("PickupSpawn", 1108, river - 16 - 28, 24, 24, name="a river pearl", kind="currency:15",
+               respawn="Persistent"),
+        *[entity("EnemySpawn", x - 18, 1056 - 18, 36, 18, name=f"gorge_otter_{n}", character_id="river_otter",
+                 disposition="Peaceful", respawn="OnRoomReenter") for n, x in enumerate((820, 1420), start=1)],
         start(FELL, 120, g),
     ]
     return build(FELL, e, "THE GORGE BRIDGE", COUNTRY_MUSIC)
