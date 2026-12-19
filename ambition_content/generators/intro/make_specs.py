@@ -1230,7 +1230,10 @@ def village():
         # Hobford's people about the street (the residents of the story's
         # `hobford-residents.md`): the grocer at his stall, the mayor at the
         # well, a jam-maker; the tailor and the repairer on the upper street.
-        npc("npc_hobford_gherkin", "hobford_gherkin", "Talk to Gherkin", 420, g, brain="stand_still"),
+        # Gherkin keeps a day (`npc_lives.ron`, grocer_day): his stall, the
+        # inn with vegetables, the commons with his biggest cabbage.
+        mark("gherkin_stall", 420, g - 1),
+        npc("npc_hobford_gherkin", "hobford_gherkin", "Talk to Gherkin", 420, g, brain="keeps_to_its_tasks"),
         npc("npc_hobford_agnes", "hobford_agnes", "Talk to Agnes", 600, g, brain="stand_still"),
         mark("hobford_mayor_commons", 1360, g - 24),
         mark("kit_repair_pickup", 1465, u - 1),
