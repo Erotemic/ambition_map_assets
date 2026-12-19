@@ -144,7 +144,8 @@ def music_loft():
         *framed_walk("inn_music_landing", 272, 256, 128),
         *framed_walk("inn_music_deck", 384, y, 704),
         paned_window(478, 189),
-        *wall_slate("inn_set_notice", 712, 100, "THE GATE ROAD TRIO  ·  EVENING SET", width=300),
+        # Clear of the window to its left.
+        *wall_slate("inn_set_notice", 740, 100, "THE GATE ROAD TRIO  ·  EVENING SET", width=300),
         lamp("inn_music_piano_lamp", 659, 134),
         lamp("inn_music_drum_lamp", 949, 132),
         prop("tavern_upright_piano", 602, y, 138, 76, name="inn_stage_piano", structure=True),
