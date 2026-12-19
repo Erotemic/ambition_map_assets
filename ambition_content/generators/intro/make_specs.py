@@ -1459,9 +1459,11 @@ RUN_HEADROOM = 192
 #: to the salt-cutters' shelf under its roof.
 BRINE_CAVERN = (4096, 4544, 352)
 #: The salt crystals' boxes, (x, top), 64 x 54 (the crystal cluster's
-#: shape): each is a pogo bounce up from the one before (a pogo rises about
-#: 115, a jump about 88).
-BRINE_CRYSTALS = [(4164, 322), (4264, 206)]
+#: shape): each is a pogo bounce up from the one before. Measured
+#: (`the_brine_cavern_is_climbed_by_pogo`): a jump's feet reach 317, a pogo
+#: off the first crystal 157, off the second 96; the first sat at 322 and
+#: a full jump cleared it by 5.
+BRINE_CRYSTALS = [(4164, 338), (4264, 206)]
 #: The salt-cutters' shelf: (x0, x1, top), a ledge under the cavern's roof.
 BRINE_SHELF = (4340, 4460, 160)
 #: The channel's water: ankle deep.
