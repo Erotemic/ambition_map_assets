@@ -2446,6 +2446,12 @@ def royal_tomb():
         edge("royal_to_cistern", "Through to the bell cistern", ROYAL_W - WALL, g, CISTERN, "cistern_to_royal"),
         *barrow_gate("royal_treasury_grille", 1216, g, f"boss.cleared {KING_ENCOUNTER}",
                      "temple_gate_iron", "the grave goods grille"),
+        # The story's reward for the first victory: the king's bomb bag, with
+        # two of his bombs beside it.
+        entity("PickupSpawn", 1268, g - 41, 36, 41, name="the king's bomb bag", kind="item:bombbag",
+               respawn="Never", sprite="hill_mill_flour_sack"),
+        *[entity("PickupSpawn", x, g - 24, 24, 24, name=f"the king's bomb {n}", kind="item:bomb", respawn="Never")
+          for n, x in ((1, 1306), (2, 1326))],
         entity("ChestSpawn", 1350, g - 58, 76, 58, name="the king's grave goods", reward="currency:30"),
         entity("PickupSpawn", 1450, g - 54, 74, 54, name="the king's key ring",
                kind=f"item:{CRYPT_KEY}", respawn="Never", sprite="castle_kitchen_keys"),
