@@ -1640,6 +1640,10 @@ def east_farm():
         supports(1312, bank, 384, 64),
         *stake_board("east_farm_sign", 280, g, "BURDOCK'S FARM", "POND BELOW"),
         piece("hill_meadow_hut", 426, g - 64),
+        # The hut's turf roof stands a jump up, and a hen has laid on it.
+        ledge("farm_hut_roof", 426, g - 64, 176),
+        entity("PickupSpawn", 560, g - 64 - 28, 24, 24, name="an egg a hen hid", kind="health:2",
+               respawn="OnRoomReload"),
         *[hen(FARM, n, x, g) for n, x in enumerate((240, 484, 642))],
         *[breakable_prop(f"farm_rye_{n}", "fantasy_rye_grass", x, g, 46, 54, respawn="OnRoomReload")
           for n, x in enumerate((110, 160, 220, 554, 600, 716, 2190, 2240))],
