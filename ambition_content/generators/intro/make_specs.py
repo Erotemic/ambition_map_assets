@@ -1552,10 +1552,9 @@ def salt_run():
         mark("salt_mine_forward_watch", 706, 335),
         *lamp("survey", 420, 132),
         house_prop("history_salt_slabs", 396, 240, 78, 41, name="A freshly cut salt seam"),
-        # A spare lantern by the hatch (the Lantern, TN3): past the well the
-        # light is the one you carry.
-        entity("PickupSpawn", 200, RUN_FLOOR[0][2] - 28, 24, 24, name="a spare lantern", kind="ability:lantern",
-               respawn="Persistent"),
+        # Past the well the light is the one you carry: a lantern from
+        # Temper's (the story's purchasable lantern superseded the spare one
+        # that lay here), or the party's on their trip.
         water(f"{rid}_race", x0, race_top - depth, x1 - x0, depth),
         # Toads in the race's water, in the dark.
         *[entity("EnemySpawn", x - 10, race_top - 14, 20, 14, name=f"salt_run_toad_{n}", character_id="wild_toad",
