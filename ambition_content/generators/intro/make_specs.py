@@ -1681,6 +1681,12 @@ def east_farm():
     return build(FARM, e, "THE EAST FARM", COUNTRY_MUSIC)
 
 
+#: The clam divers' store in the gorge's west bank: (x0 of its back wall,
+#: top of its roof); its floor is the clam beds' (1056), and its cracked
+#: wall stands at x 288..304, facing the west shelf.
+DIVERS_STORE = (200, 976)
+
+
 def fell():
     """A bridge above the river and footpaths down to the clam beds."""
     w, h, g = FELL_W, FELL_H, FELL_FLOOR
@@ -1691,7 +1697,17 @@ def fell():
     check_reach(FELL, [("river bank", 1056), *[("river steps", y) for _, _, y in reversed(shelves)], ("bridge", g)])
     e = [
         *walls(w, h, west=[g], east=[g]),
-        solid("gorge_west_bank", 0, g, 304, h - g),
+        # The west bank, with the clam divers' old store cut into it at the
+        # clam beds, walled up: a cracked wall only a bomb breaks (story:
+        # bombs open walls swords cannot).
+        solid("gorge_west_bank", 0, g, 304, DIVERS_STORE[1] - g),
+        solid("gorge_west_bank_low", 0, 1056, 304, h - 1056),
+        solid("gorge_west_bank_back", 0, DIVERS_STORE[1], DIVERS_STORE[0], 1056 - DIVERS_STORE[1]),
+        entity("BreakablePlatform", 288, DIVERS_STORE[1], 16, 1056 - DIVERS_STORE[1], id="gorge_divers_wall",
+               name="a cracked wall", max_hp=1.0, respawn="Persistent", collision="Solid", trigger="OnHit",
+               blast_only=True, break_banner=True),
+        entity("ChestSpawn", DIVERS_STORE[0] + 8, 1056 - 58, 76, 58, name="the clam divers' tin", reward="currency:20"),
+        sign("gorge_sign_divers", 400, 1056 - 112, "IN CHALK: DIVERS' STORE. USE POWDER.", 260),
         solid("gorge_east_bank", w - 304, g, 304, h - g),
         edge("gorge_from_farm", "back to the East Farm", 0, g, FARM, "east_farm_to_gorge"),
         edge("fell_to_moor", "east to the burial hills", w - WALL, g, MOOR, "moor_from_fell"),
