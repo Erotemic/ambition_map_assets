@@ -1080,7 +1080,8 @@ def millstream():
         piece("hill_mill_flour_sack", 1758, g - 201, name="mill_loft_flour_sack_west"),
         piece("hill_mill_flour_sack", 1775, g - 201, name="mill_loft_flour_sack_east"),
         # The miller, on the bank by his door.
-        npc("npc_valley_miller", "valley_miller", "Talk to Rusk", 1440, g),
+        mark("rusk_mill_door", 1440, g - 1),
+        npc("npc_valley_miller", "valley_miller", "Talk to Rusk", 1440, g, brain="keeps_to_its_tasks"),
         mark("goose_fishing_bank", 1340, g - 1),
         npc("npc_hobford_goose", "hobford_goose", "Talk to Goose", 1340, g, brain="goes_on_its_way", w=37, h=53),
         # Frogs on the stepping stones. They do not fight.
@@ -1225,7 +1226,8 @@ def village():
         *grass("upper_hobford", ((1180, u), (1450, u), (1894, u), (2260, u))),
         # The smith who sells gate goods, at his door; the innkeeper at the
         # Plough's, where the board sends people about lost things.
-        npc("npc_valley_trader", "valley_trader", "Talk to Tuppence", 1000, g),
+        mark("tuppence_counter", 1000, g - 1),
+        npc("npc_valley_trader", "valley_trader", "Talk to Tuppence", 1000, g, brain="keeps_to_its_tasks"),
         mark("anvil_forge_home", 1120, g - 1),
         npc("npc_hobford_anvil", "hobford_anvil", "Talk to Anvil", 1120, g,
             brain="goes_on_its_way", w=34, h=51),
