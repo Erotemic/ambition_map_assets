@@ -1468,6 +1468,18 @@ BRINE_CRYSTALS = [(4164, 338), (4264, 206)]
 BRINE_SHELF = (4340, 4460, 160)
 #: The channel's water: ankle deep.
 RACE = (800, 1504, 32)
+#: The surveyors' chimney (story: the salt mine's hidden pogo challenge for
+#: an early gate authorization device, with the base kit and independent of
+#: the slug and the strongbox): over the dip in the run (floor 448), a dark
+#: opening in the roof. Its funnel (x0, x1, top) is open over the first
+#: crystal; the chimney (x0, x1, top) goes on up to a niche (x0, x1, top).
+#: Each crystal is a pogo up from the one before (a jump's feet rise 83, a
+#: pogo's 165, measured in the brine cavern).
+CHIMNEY_DIP = (3104, 3456, 448)
+CHIMNEY_FUNNEL = (3168, 3328, 128)
+CHIMNEY = (3232, 3328, 16)
+CHIMNEY_CRYSTALS = [(3176, 384), (3248, 250)]
+CHIMNEY_NICHE = (3232, 3328, 112)
 #: Up to the shelf under the oak: boards the smugglers wedged between the
 #: roots, (x0, x1, top).
 ROOTS = [(4704, 4832, 336), (4560, 4688, 272), (4704, 4832, 208)]
@@ -1511,6 +1523,15 @@ def salt_run():
         # The root chamber and the shelf are open to the oak.
         if x0 >= ROOTS[1][0] - 16:
             continue
+        if (x0, x1, top) == CHIMNEY_DIP:
+            # The roof with the surveyors' chimney in it.
+            fx0, fx1, ftop = CHIMNEY_FUNNEL
+            cx0, cx1, ctop = CHIMNEY
+            e += [solid(f"roof_{n}_west", x0, 0, fx0 - x0, roof),
+                  solid(f"roof_{n}_funnel", fx0, 0, cx0 - fx0, ftop),
+                  solid(f"roof_{n}_chimney_top", cx0, 0, cx1 - cx0, ctop),
+                  solid(f"roof_{n}_east", cx1, 0, x1 - cx1, roof)]
+            continue
         if roof > 0:
             e.append(solid(f"roof_{n}", x0, 0, x1 - x0, roof))
     x0, x1, depth = RACE
@@ -1545,6 +1566,15 @@ def salt_run():
         enemy("salt_run_plague_rat", "plague_rat", 3950, 400, 60, 50),
         # Under the inn, the smugglers' tally on the wall.
         sign("salt_run_sign_tally", 2100, 352 - 150, "IN CHALK: 112 SACKS. 0 TOLLS.", 360),
+        # The surveyors' chimney: in the dark, a chalk arrow is all that says so.
+        sign("salt_run_sign_chimney", CHIMNEY_FUNNEL[0] - 48, CHIMNEY_DIP[2] - 112, "IN CHALK: AN ARROW, UP.", 240),
+        *[entity("BreakablePogoOrb", x, top, 64, 54, name=f"chimney crystal {n}", max_hp=2,
+                 respawn="AfterSeconds:4.0", look="noodle_terrain_sugar_crystal_cluster")
+          for n, (x, top) in enumerate(CHIMNEY_CRYSTALS, start=1)],
+        ledge("surveyors_niche", CHIMNEY_NICHE[0], CHIMNEY_NICHE[2], CHIMNEY_NICHE[1] - CHIMNEY_NICHE[0]),
+        entity("PickupSpawn", (CHIMNEY_NICHE[0] + CHIMNEY_NICHE[1]) // 2 - 16, CHIMNEY_NICHE[2] - 28, 32, 28,
+               name="a gate authorization device", kind=f"item:{GATE_DEVICE}", respawn="Never",
+               sprite="barrow_salvage_receiver"),
         *[part for n, (x, y) in enumerate(LAMPS) for part in lamp(n, x, y)],
         entity("PickupSpawn", 3920, 400 - 28, 24, 24, name="a lost wage packet", kind="currency:30"),
         *[ledge(f"root_board_{n}", a, top, b - a) for n, (a, b, top) in enumerate(ROOTS)],
@@ -2369,6 +2399,8 @@ def royal_tomb():
                  lighting='\n    darkness: 35,\n    ambient: "#26212c",' + spatial_backdrop(rid))
 
 
+#: The salt mine's hidden reward (`items.ron`).
+GATE_DEVICE = "gateauthorization"
 #: The king keeps his prisoner's key with his grave goods.
 CRYPT_KEY = "barrowcryptkey"
 #: Bob is in the world from the raid until he goes home through the gate:
