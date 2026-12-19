@@ -735,9 +735,16 @@ def meadow():
     return build(rid, e, "THE MEADOW", COUNTRY_MUSIC, extra=spatial_backdrop(rid))
 
 
+#: The pasture oak on the lower meadow: the lane oak's art and its climb
+#: (Mutton's feed crate, then the boughs of `LANE_OAK_BOUGHS`).
+MEADOW_OAK_X = 1440
+
+
 def lower_meadow():
     """The through road below the gate precinct."""
     w, h, g = LOW_MEADOW_W, LOW_H, LOW_FLOOR
+    crate = MEADOW_OAK_X + (LANE_CRATES[0] - LANE_OAK_X)
+    check_reach(LOW_MEADOW, [("road", g), ("feed crate", g - 64)] + [(name, g - up) for name, _, _, up in LANE_OAK_BOUGHS])
     e = [
         *walls(w, g, west=[g], east=[g]),
         solid("lower_meadow_road", 0, g, w, h - g),
@@ -755,7 +762,18 @@ def lower_meadow():
         *stake_board("lower_meadow_hobford", 480, g, "HOBFORD", "PUBLIC ROAD"),
         *[sheep(x, g) for x in (920, 1180)],
         *[piece("hill_meadow_wall", x, g - 32, name=f"pasture wall {n}")
-          for n, x in enumerate((670, 1020, 1370, 1750, 2060))],
+          for n, x in enumerate((670, 1020, 1370, 1900, 2060))],
+        # The pasture oak, climbed from Mutton's feed crate to a magpie's
+        # coin in its fork.
+        piece("hill_meadow_oak", MEADOW_OAK_X, g - 472, name="the pasture oak"),
+        object_art("hill_oil_crate", crate, g, 32, 32, name="Mutton's feed crate"),
+        object_art("hill_battery_crate", crate, g - 32, 32, 32, name="Mutton's salt crate"),
+        # A step on the crates' top, not a wall across the through road
+        # (residents and travellers walk it between the meadow and Hobford).
+        ledge("feed_crates", crate, g - 64, 32),
+        *[ledge(f"pasture_{name}", MEADOW_OAK_X + dx0, g - up, dx1 - dx0) for name, dx0, dx1, up in LANE_OAK_BOUGHS],
+        entity("PickupSpawn", MEADOW_OAK_X + 40, g - LANE_OAK_BOUGHS[-1][3] - 28, 24, 24,
+               name="a coin a magpie dropped", kind="currency:8"),
         *grass("lower_meadow", tuple((x, g) for x in (180, 512, 782, 1090, 1560, 1860, 2320, 2890))),
         start(LOW_MEADOW, 120, g),
     ]
