@@ -828,8 +828,8 @@ def gate_precinct(floor):
         # The board is at the fence's west end (screenshot of 2026-12-14).
         # The title over the rule, 24 apart: closer, the two lines' text
         # boxes overlap and the label layout pushes one over the other.
-        sign("precinct_notice", fence_x + 85, floor - FENCE_H + 8, "GATE AUTHORITY", 180),
-        sign("precinct_notice_rule", fence_x + 85, floor - FENCE_H + 32, "TRAVELLERS ONLY", 180),
+        sign("precinct_notice", fence_x + 102, floor - FENCE_H + 2, "GATE AUTHORITY", 180),
+        sign("precinct_notice_rule", fence_x + 102, floor - FENCE_H + 26, "TRAVELLERS ONLY", 180),
         # One floodlight between the board and the ring's power cabinet.
         entity("Prop", 1500, floor - 254, 35, 254, name="the precinct floodlight", kind="authority_lamp_post"),
         entity("Prop", 1600, floor - 90, 62, 90, name="the ring's power cabinet", kind="gate_power_cabinet"),
@@ -891,8 +891,8 @@ def clearing():
         front("clearing_gate_office", 1194, hi, height=84),
         # On the office's front, between the eaves and the window: a line
         # does not wrap, so two short ones over the office's middle.
-        sign("clearing_sign_post", 1150, hi - 181, "GATE OFFICE", 100),
-        sign("clearing_sign_hours", 1150, hi - 157, "BY APPOINTMENT", 120),
+        sign("clearing_sign_post", 1150, hi - 187, "GATE OFFICE", 100),
+        sign("clearing_sign_hours", 1150, hi - 163, "BY APPOINTMENT", 120),
         # The gatekeeper, at the office door on the road's side of the barrier.
         npc("npc_valley_gatekeeper", "valley_gatekeeper", "Talk to the gatekeeper", 1100, hi),
         # Alice and Bob wait at the gate from when Bob is free until they
