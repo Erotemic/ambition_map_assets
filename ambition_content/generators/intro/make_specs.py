@@ -728,7 +728,10 @@ def meadow():
         ledge("meadow_oak_high", 688, lo - 176, 144),
         entity("ChestSpawn", 720, lo - 234, 76, 58, name="a crow's nest", reward="currency:15"),
         *[sheep(x, lo) for x in (630, 1584, 2040)],
-        npc("npc_valley_shepherd", "valley_shepherd", "Talk to Mutton", 1720, lo),
+        # Mutton keeps a day (npc_lives.ron shepherd_day): his flock here,
+        # Purl's stall, the inn door, his bothy.
+        npc("npc_valley_shepherd", "valley_shepherd", "Talk to Mutton", 1720, lo, brain="keeps_to_its_tasks"),
+        entity("DebugLabel", 1690, lo - 1, 1, 1, name="meadow_flock", text=""),
         *grass("meadow_ground", ((242, lo), (570, lo), (920, lo), (1510, lo), (2000, lo), (2720, lo))),
         start(rid, 120, lo),
     ]

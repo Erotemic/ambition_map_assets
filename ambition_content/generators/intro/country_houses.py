@@ -381,7 +381,9 @@ def stock(key):
             prop("port_tavern_stool", 496, g, 31, 38),
             furnishing("bothy_lidded_crock", "ceramic_lidded_crock", 223, 38, 37),
             prop("fantasy_textile_rack", 377, g, 125, 82),
-            resident("npc_valley_shepherd", "fantasy_bothy_shepherd", "Talk to Mutton", 539),
+            # Mutton comes home here in the evening (shepherd_day); he is
+            # placed once, on the meadow, so there is one of him.
+            entity("DebugLabel", 539, g - 1, 1, 1, name="bothy_hearth", text=""),
             lamp("bothy_fire", 655, 300),
         ]
     if key == "clearing_gate_office":
