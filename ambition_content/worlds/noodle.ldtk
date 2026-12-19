@@ -364,8 +364,8 @@
 			"showName": true,
 			"tilesetId": 6803,
 			"tileRenderMode": "FitInside",
-			"tileRect": { "tilesetUid": 6803, "x": 1553, "y": 6837, "w": 75, "h": 105 },
-			"uiTileRect": { "tilesetUid": 6803, "x": 1553, "y": 6837, "w": 75, "h": 105 },
+			"tileRect": { "tilesetUid": 6803, "x": 0, "y": 6958, "w": 75, "h": 105 },
+			"uiTileRect": { "tilesetUid": 6803, "x": 0, "y": 6958, "w": 75, "h": 105 },
 			"nineSliceBorders": [],
 			"maxCount": 0,
 			"limitScope": "PerLayer",
@@ -9323,13 +9323,13 @@
 		},
 		{
 			"__cWid": 128,
-			"__cHei": 758,
+			"__cHei": 763,
 			"identifier": "EntityPictures",
 			"uid": 6803,
 			"relPath": "../editor_art/entity_pictures.png",
 			"embedAtlas": null,
 			"pxWid": 2048,
-			"pxHei": 12128,
+			"pxHei": 12223,
 			"tileGridSize": 16,
 			"spacing": 0,
 			"padding": 0,
@@ -9342,7 +9342,11 @@
 		}
 	], "enums": [
 		{ "identifier": "BreakablePlatformCollision", "uid": 5002, "values": [ { "id": "Solid", "tileRect": null, "color": 14180189 }, { "id": "OneWayUp", "tileRect": null, "color": 10802479 } ], "iconTilesetUid": null, "externalRelPath": null, "externalFileChecksum": null, "tags": [] },
-		{ "identifier": "LoadingZonePresentation", "uid": 800007, "values": [ { "id": "Default", "tileRect": null, "color": 0 }, { "id": "SceneArt", "tileRect": null, "color": 0 } ], "iconTilesetUid": null, "externalRelPath": null, "externalFileChecksum": null, "tags": [] },
+		{ "identifier": "LoadingZonePresentation", "uid": 800007, "values": [
+			{ "id": "Default", "tileRect": null, "color": 0 },
+			{ "id": "SceneArt", "tileRect": null, "color": 0 },
+			{ "id": "SceneLabel", "tileRect": null, "color": 0 }
+		], "iconTilesetUid": null, "externalRelPath": null, "externalFileChecksum": null, "tags": [] },
 		{ "identifier": "FractureProgress", "uid": 800431, "values": [
 			{ "id": "None", "tileRect": null, "color": 0 },
 			{ "id": "Cracks", "tileRect": null, "color": 0 },
@@ -10669,7 +10673,10 @@
 									"id": "V_Bool",
 									"params": [ false ]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6804, "realEditorValues": [] }
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 446, "y": 6958, "w": 54, "h": 117 }, "__tile": { "tilesetUid": 6803, "x": 446, "y": 6958, "w": 54, "h": 117 }, "defUid": 6804, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["446,6958,54,117"]
+								}] }
 							],
 							"__worldX": 68320,
 							"__worldY": 1210
@@ -10829,9 +10836,9 @@
 									"id": "V_String",
 									"params": ["noodly_narthex_fixtures"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 387, "y": 10347, "w": 128, "h": 60 }, "__tile": { "tilesetUid": 6803, "x": 387, "y": 10347, "w": 128, "h": 60 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1290, "y": 10457, "w": 128, "h": 60 }, "__tile": { "tilesetUid": 6803, "x": 1290, "y": 10457, "w": 128, "h": 60 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["387,10347,128,60"]
+									"params": ["1290,10457,128,60"]
 								}] }
 							]
 						}
@@ -11839,9 +11846,9 @@
 									"id": "V_String",
 									"params": ["noodly_nave_fixtures"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 516, "y": 10347, "w": 71, "h": 128 }, "__tile": { "tilesetUid": 6803, "x": 516, "y": 10347, "w": 71, "h": 128 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1419, "y": 10457, "w": 71, "h": 128 }, "__tile": { "tilesetUid": 6803, "x": 1419, "y": 10457, "w": 71, "h": 128 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["516,10347,71,128"]
+									"params": ["1419,10457,71,128"]
 								}] }
 							]
 						},
@@ -13857,9 +13864,9 @@
 									"id": "V_String",
 									"params": ["noodly_scullery_fixtures"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 588, "y": 10347, "w": 128, "h": 52 }, "__tile": { "tilesetUid": 6803, "x": 588, "y": 10347, "w": 128, "h": 52 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1491, "y": 10457, "w": 128, "h": 52 }, "__tile": { "tilesetUid": 6803, "x": 1491, "y": 10457, "w": 128, "h": 52 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["588,10347,128,52"]
+									"params": ["1491,10457,128,52"]
 								}] }
 							]
 						},
@@ -15385,9 +15392,9 @@
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1416, "y": 6063, "w": 88, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 1416, "y": 6063, "w": 88, "h": 85 }, "defUid": 6816, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1948, "y": 6055, "w": 88, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 1948, "y": 6055, "w": 88, "h": 85 }, "defUid": 6816, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["1416,6063,88,85"]
+									"params": ["1948,6055,88,85"]
 								}] }
 							]
 						},
@@ -15422,9 +15429,9 @@
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1416, "y": 6063, "w": 88, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 1416, "y": 6063, "w": 88, "h": 85 }, "defUid": 6816, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1948, "y": 6055, "w": 88, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 1948, "y": 6055, "w": 88, "h": 85 }, "defUid": 6816, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["1416,6063,88,85"]
+									"params": ["1948,6055,88,85"]
 								}] }
 							]
 						},
@@ -15459,9 +15466,9 @@
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1416, "y": 6063, "w": 88, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 1416, "y": 6063, "w": 88, "h": 85 }, "defUid": 6816, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1948, "y": 6055, "w": 88, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 1948, "y": 6055, "w": 88, "h": 85 }, "defUid": 6816, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["1416,6063,88,85"]
+									"params": ["1948,6055,88,85"]
 								}] }
 							]
 						},
@@ -15488,9 +15495,9 @@
 									"id": "V_String",
 									"params": ["noodly_cistern_plumbing"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 717, "y": 10347, "w": 128, "h": 79 }, "__tile": { "tilesetUid": 6803, "x": 717, "y": 10347, "w": 128, "h": 79 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1620, "y": 10457, "w": 128, "h": 79 }, "__tile": { "tilesetUid": 6803, "x": 1620, "y": 10457, "w": 128, "h": 79 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["717,10347,128,79"]
+									"params": ["1620,10457,128,79"]
 								}] }
 							]
 						}
@@ -16946,9 +16953,9 @@
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 0, "y": 5547, "w": 128, "h": 108 }, "__tile": { "tilesetUid": 6803, "x": 0, "y": 5547, "w": 128, "h": 108 }, "defUid": 6816, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 487, "y": 5547, "w": 128, "h": 108 }, "__tile": { "tilesetUid": 6803, "x": 487, "y": 5547, "w": 128, "h": 108 }, "defUid": 6816, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["0,5547,128,108"]
+									"params": ["487,5547,128,108"]
 								}] }
 							],
 							"__worldX": 67878,
@@ -17283,9 +17290,9 @@
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1416, "y": 6063, "w": 88, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 1416, "y": 6063, "w": 88, "h": 85 }, "defUid": 6816, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1948, "y": 6055, "w": 88, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 1948, "y": 6055, "w": 88, "h": 85 }, "defUid": 6816, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["1416,6063,88,85"]
+									"params": ["1948,6055,88,85"]
 								}] }
 							],
 							"__worldX": 68208,
@@ -17314,9 +17321,9 @@
 									"id": "V_String",
 									"params": ["noodly_belfry_fixtures"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 846, "y": 10347, "w": 112, "h": 128 }, "__tile": { "tilesetUid": 6803, "x": 846, "y": 10347, "w": 112, "h": 128 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1749, "y": 10457, "w": 112, "h": 128 }, "__tile": { "tilesetUid": 6803, "x": 1749, "y": 10457, "w": 112, "h": 128 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["846,10347,112,128"]
+									"params": ["1749,10457,112,128"]
 								}] }
 							]
 						}
@@ -18665,9 +18672,9 @@
 									"id": "V_String",
 									"params": ["noodly_reliquary_fixtures"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 959, "y": 10347, "w": 128, "h": 37 }, "__tile": { "tilesetUid": 6803, "x": 959, "y": 10347, "w": 128, "h": 37 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1862, "y": 10457, "w": 128, "h": 37 }, "__tile": { "tilesetUid": 6803, "x": 1862, "y": 10457, "w": 128, "h": 37 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["959,10347,128,37"]
+									"params": ["1862,10457,128,37"]
 								}] }
 							]
 						},
@@ -19554,9 +19561,9 @@
 									"id": "V_String",
 									"params": ["noodly_sanctum_fixtures"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1088, "y": 10347, "w": 128, "h": 97 }, "__tile": { "tilesetUid": 6803, "x": 1088, "y": 10347, "w": 128, "h": 97 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 0, "y": 10586, "w": 128, "h": 97 }, "__tile": { "tilesetUid": 6803, "x": 0, "y": 10586, "w": 128, "h": 97 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["1088,10347,128,97"]
+									"params": ["0,10586,128,97"]
 								}] }
 							]
 						},
@@ -20683,9 +20690,9 @@
 									"id": "V_String",
 									"params": ["stand_still"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1319, "y": 4902, "w": 75, "h": 105 }, "__tile": { "tilesetUid": 6803, "x": 1319, "y": 4902, "w": 75, "h": 105 }, "defUid": 6804, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1925, "y": 4902, "w": 75, "h": 105 }, "__tile": { "tilesetUid": 6803, "x": 1925, "y": 4902, "w": 75, "h": 105 }, "defUid": 6804, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["1319,4902,75,105"]
+									"params": ["1925,4902,75,105"]
 								}] }
 							]
 						},
@@ -20712,9 +20719,9 @@
 									"id": "V_String",
 									"params": ["noodle_brothlehem_fixtures"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1217, "y": 10347, "w": 128, "h": 22 }, "__tile": { "tilesetUid": 6803, "x": 1217, "y": 10347, "w": 128, "h": 22 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 129, "y": 10586, "w": 128, "h": 22 }, "__tile": { "tilesetUid": 6803, "x": 129, "y": 10586, "w": 128, "h": 22 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["1217,10347,128,22"]
+									"params": ["129,10586,128,22"]
 								}] }
 							]
 						}
@@ -21836,9 +21843,9 @@
 									"id": "V_String",
 									"params": ["noodle_market_curry_entrance"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1346, "y": 10347, "w": 128, "h": 86 }, "__tile": { "tilesetUid": 6803, "x": 1346, "y": 10347, "w": 128, "h": 86 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 258, "y": 10586, "w": 128, "h": 86 }, "__tile": { "tilesetUid": 6803, "x": 258, "y": 10586, "w": 128, "h": 86 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["1346,10347,128,86"]
+									"params": ["258,10586,128,86"]
 								}] }
 							]
 						},
@@ -21865,9 +21872,9 @@
 									"id": "V_String",
 									"params": ["noodle_market_racks"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1475, "y": 10347, "w": 128, "h": 22 }, "__tile": { "tilesetUid": 6803, "x": 1475, "y": 10347, "w": 128, "h": 22 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 387, "y": 10586, "w": 128, "h": 22 }, "__tile": { "tilesetUid": 6803, "x": 387, "y": 10586, "w": 128, "h": 22 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["1475,10347,128,22"]
+									"params": ["387,10586,128,22"]
 								}] }
 							]
 						},
@@ -21963,9 +21970,9 @@
 									"id": "V_String",
 									"params": ["stand_still"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 455, "y": 6192, "w": 39, "h": 128 }, "__tile": { "tilesetUid": 6803, "x": 455, "y": 6192, "w": 39, "h": 128 }, "defUid": 6804, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 975, "y": 6184, "w": 39, "h": 128 }, "__tile": { "tilesetUid": 6803, "x": 975, "y": 6184, "w": 39, "h": 128 }, "defUid": 6804, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["455,6192,39,128"]
+									"params": ["975,6184,39,128"]
 								}] }
 							]
 						}
@@ -22929,9 +22936,9 @@
 									"id": "V_String",
 									"params": ["noodle_curry_house_fixtures"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1604, "y": 10347, "w": 128, "h": 54 }, "__tile": { "tilesetUid": 6803, "x": 1604, "y": 10347, "w": 128, "h": 54 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 516, "y": 10586, "w": 128, "h": 54 }, "__tile": { "tilesetUid": 6803, "x": 516, "y": 10586, "w": 128, "h": 54 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["1604,10347,128,54"]
+									"params": ["516,10586,128,54"]
 								}] }
 							]
 						},
@@ -22958,9 +22965,9 @@
 									"id": "V_String",
 									"params": ["noodle_curry_pot"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1733, "y": 10347, "w": 79, "h": 49 }, "__tile": { "tilesetUid": 6803, "x": 1733, "y": 10347, "w": 79, "h": 49 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 645, "y": 10586, "w": 79, "h": 49 }, "__tile": { "tilesetUid": 6803, "x": 645, "y": 10586, "w": 79, "h": 49 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["1733,10347,79,49"]
+									"params": ["645,10586,79,49"]
 								}] }
 							]
 						},
@@ -22987,9 +22994,9 @@
 									"id": "V_String",
 									"params": ["noodle_spice_jar_copper"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1813, "y": 10347, "w": 28, "h": 43 }, "__tile": { "tilesetUid": 6803, "x": 1813, "y": 10347, "w": 28, "h": 43 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 725, "y": 10586, "w": 28, "h": 43 }, "__tile": { "tilesetUid": 6803, "x": 725, "y": 10586, "w": 28, "h": 43 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["1813,10347,28,43"]
+									"params": ["725,10586,28,43"]
 								}] }
 							]
 						},
@@ -23016,9 +23023,9 @@
 									"id": "V_String",
 									"params": ["noodle_spice_jar_teal"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1842, "y": 10347, "w": 28, "h": 43 }, "__tile": { "tilesetUid": 6803, "x": 1842, "y": 10347, "w": 28, "h": 43 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 754, "y": 10586, "w": 28, "h": 43 }, "__tile": { "tilesetUid": 6803, "x": 754, "y": 10586, "w": 28, "h": 43 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["1842,10347,28,43"]
+									"params": ["754,10586,28,43"]
 								}] }
 							]
 						},
@@ -23045,9 +23052,9 @@
 									"id": "V_String",
 									"params": ["noodle_spice_jar_gold"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1871, "y": 10347, "w": 28, "h": 43 }, "__tile": { "tilesetUid": 6803, "x": 1871, "y": 10347, "w": 28, "h": 43 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 783, "y": 10586, "w": 28, "h": 43 }, "__tile": { "tilesetUid": 6803, "x": 783, "y": 10586, "w": 28, "h": 43 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["1871,10347,28,43"]
+									"params": ["783,10586,28,43"]
 								}] }
 							]
 						},
@@ -23074,9 +23081,9 @@
 									"id": "V_String",
 									"params": ["noodle_spice_jar_red"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1900, "y": 10347, "w": 28, "h": 43 }, "__tile": { "tilesetUid": 6803, "x": 1900, "y": 10347, "w": 28, "h": 43 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 812, "y": 10586, "w": 28, "h": 43 }, "__tile": { "tilesetUid": 6803, "x": 812, "y": 10586, "w": 28, "h": 43 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["1900,10347,28,43"]
+									"params": ["812,10586,28,43"]
 								}] }
 							]
 						},
@@ -23108,9 +23115,9 @@
 									"id": "V_String",
 									"params": ["stand_still"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1395, "y": 4902, "w": 39, "h": 114 }, "__tile": { "tilesetUid": 6803, "x": 1395, "y": 4902, "w": 39, "h": 114 }, "defUid": 6804, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 2001, "y": 4902, "w": 39, "h": 114 }, "__tile": { "tilesetUid": 6803, "x": 2001, "y": 4902, "w": 39, "h": 114 }, "defUid": 6804, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["1395,4902,39,114"]
+									"params": ["2001,4902,39,114"]
 								}] }
 							]
 						},
@@ -23994,9 +24001,9 @@
 									"id": "V_String",
 									"params": ["noodle_terraces_fixtures"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 0, "y": 10476, "w": 128, "h": 96 }, "__tile": { "tilesetUid": 6803, "x": 0, "y": 10476, "w": 128, "h": 96 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 841, "y": 10586, "w": 128, "h": 96 }, "__tile": { "tilesetUid": 6803, "x": 841, "y": 10586, "w": 128, "h": 96 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["0,10476,128,96"]
+									"params": ["841,10586,128,96"]
 								}] }
 							]
 						},
@@ -24028,9 +24035,9 @@
 									"id": "V_String",
 									"params": ["OnRoomReload"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 129, "y": 10476, "w": 80, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 129, "y": 10476, "w": 80, "h": 85 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 970, "y": 10586, "w": 80, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 970, "y": 10586, "w": 80, "h": 85 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["129,10476,80,85"]
+									"params": ["970,10586,80,85"]
 								}] }
 							]
 						},
@@ -24062,9 +24069,9 @@
 									"id": "V_String",
 									"params": ["OnRoomReload"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 129, "y": 10476, "w": 80, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 129, "y": 10476, "w": 80, "h": 85 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 970, "y": 10586, "w": 80, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 970, "y": 10586, "w": 80, "h": 85 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["129,10476,80,85"]
+									"params": ["970,10586,80,85"]
 								}] }
 							]
 						},
@@ -24096,9 +24103,9 @@
 									"id": "V_String",
 									"params": ["OnRoomReload"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 129, "y": 10476, "w": 80, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 129, "y": 10476, "w": 80, "h": 85 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 970, "y": 10586, "w": 80, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 970, "y": 10586, "w": 80, "h": 85 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["129,10476,80,85"]
+									"params": ["970,10586,80,85"]
 								}] }
 							]
 						},
@@ -24130,9 +24137,9 @@
 									"id": "V_String",
 									"params": ["OnRoomReload"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 129, "y": 10476, "w": 80, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 129, "y": 10476, "w": 80, "h": 85 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 970, "y": 10586, "w": 80, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 970, "y": 10586, "w": 80, "h": 85 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["129,10476,80,85"]
+									"params": ["970,10586,80,85"]
 								}] }
 							]
 						},
@@ -24164,9 +24171,9 @@
 									"id": "V_String",
 									"params": ["OnRoomReload"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 129, "y": 10476, "w": 80, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 129, "y": 10476, "w": 80, "h": 85 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 970, "y": 10586, "w": 80, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 970, "y": 10586, "w": 80, "h": 85 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["129,10476,80,85"]
+									"params": ["970,10586,80,85"]
 								}] }
 							]
 						},
@@ -24198,9 +24205,9 @@
 									"id": "V_String",
 									"params": ["OnRoomReload"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 129, "y": 10476, "w": 80, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 129, "y": 10476, "w": 80, "h": 85 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 970, "y": 10586, "w": 80, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 970, "y": 10586, "w": 80, "h": 85 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["129,10476,80,85"]
+									"params": ["970,10586,80,85"]
 								}] }
 							]
 						},
@@ -24232,9 +24239,9 @@
 									"id": "V_String",
 									"params": ["OnRoomReload"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 129, "y": 10476, "w": 80, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 129, "y": 10476, "w": 80, "h": 85 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 970, "y": 10586, "w": 80, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 970, "y": 10586, "w": 80, "h": 85 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["129,10476,80,85"]
+									"params": ["970,10586,80,85"]
 								}] }
 							]
 						},
@@ -24266,9 +24273,9 @@
 									"id": "V_String",
 									"params": ["OnRoomReload"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 129, "y": 10476, "w": 80, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 129, "y": 10476, "w": 80, "h": 85 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 970, "y": 10586, "w": 80, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 970, "y": 10586, "w": 80, "h": 85 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["129,10476,80,85"]
+									"params": ["970,10586,80,85"]
 								}] }
 							]
 						},
@@ -24300,9 +24307,9 @@
 									"id": "V_String",
 									"params": ["OnRoomReload"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 129, "y": 10476, "w": 80, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 129, "y": 10476, "w": 80, "h": 85 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 970, "y": 10586, "w": 80, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 970, "y": 10586, "w": 80, "h": 85 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["129,10476,80,85"]
+									"params": ["970,10586,80,85"]
 								}] }
 							]
 						},
@@ -24461,9 +24468,9 @@
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1416, "y": 6063, "w": 88, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 1416, "y": 6063, "w": 88, "h": 85 }, "defUid": 6816, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1948, "y": 6055, "w": 88, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 1948, "y": 6055, "w": 88, "h": 85 }, "defUid": 6816, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["1416,6063,88,85"]
+									"params": ["1948,6055,88,85"]
 								}] }
 							]
 						},
@@ -24498,9 +24505,9 @@
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1416, "y": 6063, "w": 88, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 1416, "y": 6063, "w": 88, "h": 85 }, "defUid": 6816, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1948, "y": 6055, "w": 88, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 1948, "y": 6055, "w": 88, "h": 85 }, "defUid": 6816, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["1416,6063,88,85"]
+									"params": ["1948,6055,88,85"]
 								}] }
 							]
 						}
@@ -27413,9 +27420,9 @@
 									"id": "V_String",
 									"params": ["noodle_fizzy_flats_fixtures"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 210, "y": 10476, "w": 128, "h": 19 }, "__tile": { "tilesetUid": 6803, "x": 210, "y": 10476, "w": 128, "h": 19 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1051, "y": 10586, "w": 128, "h": 19 }, "__tile": { "tilesetUid": 6803, "x": 1051, "y": 10586, "w": 128, "h": 19 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["210,10476,128,19"]
+									"params": ["1051,10586,128,19"]
 								}] }
 							]
 						},
@@ -27447,9 +27454,9 @@
 									"id": "V_String",
 									"params": ["stand_still"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 503, "y": 4902, "w": 72, "h": 128 }, "__tile": { "tilesetUid": 6803, "x": 503, "y": 4902, "w": 72, "h": 128 }, "defUid": 6804, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1109, "y": 4902, "w": 72, "h": 128 }, "__tile": { "tilesetUid": 6803, "x": 1109, "y": 4902, "w": 72, "h": 128 }, "defUid": 6804, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["503,4902,72,128"]
+									"params": ["1109,4902,72,128"]
 								}] }
 							]
 						},
@@ -27484,9 +27491,9 @@
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1416, "y": 6063, "w": 88, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 1416, "y": 6063, "w": 88, "h": 85 }, "defUid": 6816, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1948, "y": 6055, "w": 88, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 1948, "y": 6055, "w": 88, "h": 85 }, "defUid": 6816, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["1416,6063,88,85"]
+									"params": ["1948,6055,88,85"]
 								}] }
 							]
 						},
@@ -27521,9 +27528,9 @@
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1416, "y": 6063, "w": 88, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 1416, "y": 6063, "w": 88, "h": 85 }, "defUid": 6816, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1948, "y": 6055, "w": 88, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 1948, "y": 6055, "w": 88, "h": 85 }, "defUid": 6816, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["1416,6063,88,85"]
+									"params": ["1948,6055,88,85"]
 								}] }
 							]
 						}
@@ -28778,9 +28785,9 @@
 									"id": "V_String",
 									"params": ["noodle_fizzuvius_slopes_fixtures"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 339, "y": 10476, "w": 128, "h": 78 }, "__tile": { "tilesetUid": 6803, "x": 339, "y": 10476, "w": 128, "h": 78 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1180, "y": 10586, "w": 128, "h": 78 }, "__tile": { "tilesetUid": 6803, "x": 1180, "y": 10586, "w": 128, "h": 78 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["339,10476,128,78"]
+									"params": ["1180,10586,128,78"]
 								}] }
 							]
 						},
@@ -28807,9 +28814,9 @@
 									"id": "V_String",
 									"params": ["noodle_fizzuvius_slope_step"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 468, "y": 10476, "w": 120, "h": 34 }, "__tile": { "tilesetUid": 6803, "x": 468, "y": 10476, "w": 120, "h": 34 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1309, "y": 10586, "w": 120, "h": 34 }, "__tile": { "tilesetUid": 6803, "x": 1309, "y": 10586, "w": 120, "h": 34 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["468,10476,120,34"]
+									"params": ["1309,10586,120,34"]
 								}] }
 							]
 						},
@@ -28836,9 +28843,9 @@
 									"id": "V_String",
 									"params": ["noodle_fizzuvius_slope_step"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 468, "y": 10476, "w": 120, "h": 34 }, "__tile": { "tilesetUid": 6803, "x": 468, "y": 10476, "w": 120, "h": 34 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1309, "y": 10586, "w": 120, "h": 34 }, "__tile": { "tilesetUid": 6803, "x": 1309, "y": 10586, "w": 120, "h": 34 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["468,10476,120,34"]
+									"params": ["1309,10586,120,34"]
 								}] }
 							]
 						},
@@ -28865,9 +28872,9 @@
 									"id": "V_String",
 									"params": ["noodle_fizzuvius_slope_step"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 468, "y": 10476, "w": 120, "h": 34 }, "__tile": { "tilesetUid": 6803, "x": 468, "y": 10476, "w": 120, "h": 34 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1309, "y": 10586, "w": 120, "h": 34 }, "__tile": { "tilesetUid": 6803, "x": 1309, "y": 10586, "w": 120, "h": 34 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["468,10476,120,34"]
+									"params": ["1309,10586,120,34"]
 								}] }
 							]
 						},
@@ -28894,9 +28901,9 @@
 									"id": "V_String",
 									"params": ["noodle_fizzuvius_slope_step"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 468, "y": 10476, "w": 120, "h": 34 }, "__tile": { "tilesetUid": 6803, "x": 468, "y": 10476, "w": 120, "h": 34 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1309, "y": 10586, "w": 120, "h": 34 }, "__tile": { "tilesetUid": 6803, "x": 1309, "y": 10586, "w": 120, "h": 34 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["468,10476,120,34"]
+									"params": ["1309,10586,120,34"]
 								}] }
 							]
 						},
@@ -28923,9 +28930,9 @@
 									"id": "V_String",
 									"params": ["noodle_fizzuvius_slope_step"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 468, "y": 10476, "w": 120, "h": 34 }, "__tile": { "tilesetUid": 6803, "x": 468, "y": 10476, "w": 120, "h": 34 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1309, "y": 10586, "w": 120, "h": 34 }, "__tile": { "tilesetUid": 6803, "x": 1309, "y": 10586, "w": 120, "h": 34 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["468,10476,120,34"]
+									"params": ["1309,10586,120,34"]
 								}] }
 							]
 						},
@@ -28989,9 +28996,9 @@
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 0, "y": 5547, "w": 128, "h": 108 }, "__tile": { "tilesetUid": 6803, "x": 0, "y": 5547, "w": 128, "h": 108 }, "defUid": 6816, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 487, "y": 5547, "w": 128, "h": 108 }, "__tile": { "tilesetUid": 6803, "x": 487, "y": 5547, "w": 128, "h": 108 }, "defUid": 6816, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["0,5547,128,108"]
+									"params": ["487,5547,128,108"]
 								}] }
 							]
 						},
@@ -29026,9 +29033,9 @@
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 0, "y": 5547, "w": 128, "h": 108 }, "__tile": { "tilesetUid": 6803, "x": 0, "y": 5547, "w": 128, "h": 108 }, "defUid": 6816, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 487, "y": 5547, "w": 128, "h": 108 }, "__tile": { "tilesetUid": 6803, "x": 487, "y": 5547, "w": 128, "h": 108 }, "defUid": 6816, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["0,5547,128,108"]
+									"params": ["487,5547,128,108"]
 								}] }
 							]
 						},
@@ -30614,9 +30621,9 @@
 									"id": "V_String",
 									"params": ["noodle_fizzuvius_caldera_fixtures"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 589, "y": 10476, "w": 128, "h": 46 }, "__tile": { "tilesetUid": 6803, "x": 589, "y": 10476, "w": 128, "h": 46 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1430, "y": 10586, "w": 128, "h": 46 }, "__tile": { "tilesetUid": 6803, "x": 1430, "y": 10586, "w": 128, "h": 46 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["589,10476,128,46"]
+									"params": ["1430,10586,128,46"]
 								}] }
 							]
 						},
@@ -30820,9 +30827,9 @@
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1416, "y": 6063, "w": 88, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 1416, "y": 6063, "w": 88, "h": 85 }, "defUid": 6816, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1948, "y": 6055, "w": 88, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 1948, "y": 6055, "w": 88, "h": 85 }, "defUid": 6816, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["1416,6063,88,85"]
+									"params": ["1948,6055,88,85"]
 								}] }
 							]
 						},
@@ -30857,9 +30864,9 @@
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1416, "y": 6063, "w": 88, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 1416, "y": 6063, "w": 88, "h": 85 }, "defUid": 6816, "realEditorValues": [{
+								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1948, "y": 6055, "w": 88, "h": 85 }, "__tile": { "tilesetUid": 6803, "x": 1948, "y": 6055, "w": 88, "h": 85 }, "defUid": 6816, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["1416,6063,88,85"]
+									"params": ["1948,6055,88,85"]
 								}] }
 							]
 						},

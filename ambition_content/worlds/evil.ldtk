@@ -11,7 +11,7 @@
 	"iid": "ambition-evil-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 310907,
+	"nextUid": 310908,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -364,8 +364,8 @@
 			"showName": true,
 			"tilesetId": 6803,
 			"tileRenderMode": "FitInside",
-			"tileRect": { "tilesetUid": 6803, "x": 1553, "y": 6837, "w": 75, "h": 105 },
-			"uiTileRect": { "tilesetUid": 6803, "x": 1553, "y": 6837, "w": 75, "h": 105 },
+			"tileRect": { "tilesetUid": 6803, "x": 0, "y": 6958, "w": 75, "h": 105 },
+			"uiTileRect": { "tilesetUid": 6803, "x": 0, "y": 6958, "w": 75, "h": 105 },
 			"nineSliceBorders": [],
 			"maxCount": 0,
 			"limitScope": "PerLayer",
@@ -1952,7 +1952,7 @@
 					"identifier": "respawn",
 					"doc": "Respawn policy for THIS placement: DeadStaysDead, OnRest, OnRoomReenter. Empty = whatever the archetype says. Spawn-context (ADR 0022), not a property of the character.",
 					"__type": "String",
-					"uid": 6858,
+					"uid": 310907,
 					"type": "F_String",
 					"isArray": false,
 					"canBeNull": true,
@@ -9477,13 +9477,13 @@
 		},
 		{
 			"__cWid": 128,
-			"__cHei": 758,
+			"__cHei": 763,
 			"identifier": "EntityPictures",
 			"uid": 6803,
 			"relPath": "../editor_art/entity_pictures.png",
 			"embedAtlas": null,
 			"pxWid": 2048,
-			"pxHei": 12128,
+			"pxHei": 12223,
 			"tileGridSize": 16,
 			"spacing": 0,
 			"padding": 0,
@@ -9496,7 +9496,11 @@
 		}
 	], "enums": [
 		{ "identifier": "BreakablePlatformCollision", "uid": 5002, "values": [ { "id": "Solid", "tileRect": null, "color": 14180189 }, { "id": "OneWayUp", "tileRect": null, "color": 10802479 } ], "iconTilesetUid": null, "externalRelPath": null, "externalFileChecksum": null, "tags": [] },
-		{ "identifier": "LoadingZonePresentation", "uid": 310247, "values": [ { "id": "Default", "tileRect": null, "color": 0 }, { "id": "SceneArt", "tileRect": null, "color": 0 } ], "iconTilesetUid": null, "externalRelPath": null, "externalFileChecksum": null, "tags": [] },
+		{ "identifier": "LoadingZonePresentation", "uid": 310247, "values": [
+			{ "id": "Default", "tileRect": null, "color": 0 },
+			{ "id": "SceneArt", "tileRect": null, "color": 0 },
+			{ "id": "SceneLabel", "tileRect": null, "color": 0 }
+		], "iconTilesetUid": null, "externalRelPath": null, "externalFileChecksum": null, "tags": [] },
 		{ "identifier": "FractureProgress", "uid": 310592, "values": [
 			{ "id": "None", "tileRect": null, "color": 0 },
 			{ "id": "Cracks", "tileRect": null, "color": 0 },
@@ -11311,7 +11315,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_zombie"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -11348,7 +11352,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_zombie"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -11385,7 +11389,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_zombie"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -11422,7 +11426,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_zombie"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -11459,7 +11463,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_spectral_wolf"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -12653,7 +12657,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_zombie"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -12690,7 +12694,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_zombie"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -12727,7 +12731,7 @@
 									"id": "V_String",
 									"params": ["npc_fascist_enforcer"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -12764,7 +12768,7 @@
 									"id": "V_String",
 									"params": ["npc_fascist_enforcer"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -12801,7 +12805,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_attack_hound"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -12838,7 +12842,7 @@
 									"id": "V_String",
 									"params": ["npc_searchlight_crawler"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -14370,7 +14374,7 @@
 									"id": "V_String",
 									"params": ["npc_fascist_enforcer"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -14407,7 +14411,7 @@
 									"id": "V_String",
 									"params": ["npc_fascist_enforcer"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -14444,7 +14448,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_attack_hound"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -14481,7 +14485,7 @@
 									"id": "V_String",
 									"params": ["npc_fascist_clubman"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -14518,7 +14522,7 @@
 									"id": "V_String",
 									"params": ["npc_searchlight_crawler"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -14555,7 +14559,7 @@
 									"id": "V_String",
 									"params": ["npc_searchlight_crawler"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -14617,7 +14621,7 @@
 									"id": "V_String",
 									"params": ["npc_shock_warden"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -14654,7 +14658,7 @@
 									"id": "V_String",
 									"params": ["npc_fascist_swordsman"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -14691,7 +14695,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_failed_prototype"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -14728,7 +14732,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_failed_prototype"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -14765,7 +14769,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_failed_prototype"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -14802,7 +14806,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_heavy"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -16153,7 +16157,7 @@
 									"id": "V_String",
 									"params": ["npc_fascist_enforcer"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -16190,7 +16194,7 @@
 									"id": "V_String",
 									"params": ["npc_searchlight_crawler"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -16227,7 +16231,7 @@
 									"id": "V_String",
 									"params": ["npc_fascist_enforcer"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -16438,7 +16442,7 @@
 									"id": "V_String",
 									"params": ["npc_shock_warden"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -16500,7 +16504,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_failed_prototype"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -16537,7 +16541,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_failed_prototype"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -16574,7 +16578,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_failed_prototype"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -34058,7 +34062,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_spectral_wolf"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -34095,7 +34099,7 @@
 									"id": "V_String",
 									"params": ["npc_shock_warden"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -34132,7 +34136,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_zombie"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -35832,7 +35836,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_zombie"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -35869,7 +35873,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_failed_prototype"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -35906,7 +35910,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_zombie"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -35943,7 +35947,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_zombie_crawler"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -35980,7 +35984,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_spectral_wolf"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -37285,7 +37289,7 @@
 									"id": "V_String",
 									"params": ["npc_searchlight_crawler"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -37322,7 +37326,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_attack_hound"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -37359,7 +37363,7 @@
 									"id": "V_String",
 									"params": ["npc_fascist_enforcer"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -37396,7 +37400,7 @@
 									"id": "V_String",
 									"params": ["npc_fascist_clubman"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -38836,7 +38840,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_zombie"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -38873,7 +38877,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_spectral_wolf"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -38910,7 +38914,7 @@
 									"id": "V_String",
 									"params": ["npc_fascist_enforcer"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -43386,7 +43390,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_zombie_crawler"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -43423,7 +43427,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_attack_hound"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -43460,7 +43464,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_failed_prototype"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -43497,7 +43501,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_zombie"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -45154,7 +45158,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_attack_hound"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -45191,7 +45195,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_attack_hound"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -45228,7 +45232,7 @@
 									"id": "V_String",
 									"params": ["npc_searchlight_crawler"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -45265,7 +45269,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_failed_prototype"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -45302,7 +45306,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_zombie"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -45339,7 +45343,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_zombie"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -49037,7 +49041,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_zombie_crawler"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
@@ -49994,7 +49998,7 @@
 									"id": "V_String",
 									"params": ["npc_evil_zombie_crawler"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 6858, "realEditorValues": [{
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 310907, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReenter"]
 								}] },
