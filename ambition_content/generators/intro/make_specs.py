@@ -1326,6 +1326,8 @@ def downtown():
 #: The trophy room's floor and the underside of its ceiling, and where the
 #: plate's field begins (`hill_guild_trophy_room` is drawn on these).
 TROPHY_FLOOR, TROPHY_CEILING, PLATE_X = 384, 64, 480
+#: The trophy room's walls: as thick as its picture's margin.
+GUILD_SIDE = 32
 
 
 def guild_room():
@@ -1340,9 +1342,10 @@ def guild_room():
     e = [
         solid("ceiling", 0, 0, w, ceil),
         solid("floor", 0, f, w, h - f),
-        solid("west_wall", 0, ceil, WALL, f - ceil),
-        solid("east_wall", w - WALL, ceil, WALL, f - ceil),
-        piece("hill_guild_trophy_room", 32, ceil),
+        # The walls are the room picture's own (it spans 32..w - 32).
+        solid("west_wall", 0, ceil, GUILD_SIDE, f - ceil),
+        solid("east_wall", w - GUILD_SIDE, ceil, GUILD_SIDE, f - ceil),
+        piece("hill_guild_trophy_room", GUILD_SIDE, ceil),
         piece("hill_guild_counter", 175, 333),
         piece("hill_guild_register", 214, 308),
         piece("hill_guild_coat_stand", 350, 282),
@@ -1359,7 +1362,7 @@ def guild_room():
               breakable=True, respawn="OnRoomReload"),
         threshold("guild_to_hobford", "Out onto the gallery", 88, f,
                   VILLAGE, "hobford_to_guild", "hobford_iron", 84),
-        entity("GravityZone", PLATE_X, ceil, w - WALL - PLATE_X, f - ceil, id="guild_upside_down_plate",
+        entity("GravityZone", PLATE_X, ceil, w - GUILD_SIDE - PLATE_X, f - ceil, id="guild_upside_down_plate",
                name="the plate fitted upside down", dir="up", oscillate_amplitude=0.0, oscillate_freq=1.0),
         # What the guild keeps up there, for whoever walks on its ceiling.
         entity("PickupSpawn", 860, ceil + 4, 24, 24, name="the guild's float", kind="currency:30"),
