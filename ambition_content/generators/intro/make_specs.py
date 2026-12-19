@@ -454,14 +454,14 @@ RAID = "intro_workshop_raid"
 #: Where Alice stands in the morning, between the cart and the bench. She
 #: walks up from the Plough to it (`intro_wake`) and home when her visit
 #: ends (`actor.travel_to`).
-ALICE_VISIT_X = 1010
+ALICE_VISIT_X = 1072
 
 
 def workshop():
     """THE WORKSHOP. Garrett's barn outside Hobford: the loft, the test
     plinth, the charging cart, his bench, the barred barn door, and the yard
     outside. In the morning Alice visits about the survey. In the evening
-    Garrett writes at his bench. The raid comes in the night, after Scout
+    Garrett writes at his desk. The raid comes in the night, after Scout
     rests (`intro_raid_ready`, set by the nightfall scene); the room's line
     starts it then. The goblins come up the yard and break the door's bar.
     The yard is open at all times: Scout can go out before the raid."""
@@ -506,10 +506,14 @@ def workshop():
         entity("ShrineSpawn", 124, g - 76, 48, 76, id="workshop_recharge", name="Workshop charger"),
         house_prop("castle_workshop_control", 232, g, 68, 60, name="Charger rest controls"),
         entity("Switch", 248, g - 54, 36, 50, id="workshop_overnight_rest", name="Overnight rest control",
-               prompt="Rest until night", action="ToggleFlag", on_activate="world.set_flag intro_rest_requested true"),
+               prompt="Rest until night", action="Activate", on_activate="world.set_flag intro_charger_used true"),
         *slate("workshop_sign_charger", 211, g - 127, "CHARGER", 120),
         npc("npc_creator", "creator_intro", "Talk to Garrett", CREATOR_X, g),
         mark("alice_visit", ALICE_VISIT_X, g - 24),
+        mark("intro_writing_station", 1012, g - 24),
+        house_prop("math_hotel_writing_desk", 1018, g, 50, 38, name="Garrett's writing desk", structure=True),
+        house_prop("port_tavern_stool", 997, g, 30, 15, name="Garrett's seat", structure=True),
+        house_prop("port_tavern_stool", ALICE_VISIT_X - 15, g, 30, 15, name="Alice's seat", structure=True),
         # The stations the Creator walks to are the slates over them.
         *slate("intro_practice_station", 700, g - 136, "PRACTICE", 120),
         entity("EnemySpawn", 463, g - 56, 34, 56, name="workshop_practice_bag",
@@ -1110,8 +1114,8 @@ def millstream():
         mark("goose_fishing_bank", 1340, g - 1),
         npc("npc_hobford_goose", "hobford_goose", "Talk to Goose", 1340, g, brain="goes_on_its_way", w=37, h=53),
         # Frogs on the stepping stones. They do not fight.
-        *[entity("EnemySpawn", (STONES[n][0] + STONES[n][1]) // 2 - 10, g - 15, 20, 15, name=f"millstream_frog_{n}",
-                 character_id="wild_frog", disposition="Peaceful", respawn="OnRoomReenter") for n in (1, 3)],
+        *[entity("NpcSpawn", (STONES[n][0] + STONES[n][1]) // 2 - 10, g - 15, 20, 15, patrol_radius=48,
+                 character_id="wild_frog", brain_override="patrol_peaceful") for n in (1, 3)],
         npc("centaur", "fantasy_millstream_centaur", "Talk to the woodland centaur", 1936, g, w=80, h=84),
         mark("millstream_trail_watch", 2180, g - 1),
         mark("millstream_trail_turn", 2240, g - 1),
@@ -1444,8 +1448,8 @@ def woods():
         # A spider in the crowns, beside the magpie's hoard: the canopy's
         # fight. In the brook, frogs; a slug on the dry bank above it.
         enemy("woods_crown_spider", "giant_spider", 1300, CANOPY[3][3], 58, 45),
-        *[entity("EnemySpawn", x - 10, bed - 15, 20, 15, name=f"woods_brook_frog_{n}", character_id="wild_frog",
-                 disposition="Peaceful", respawn="OnRoomReenter") for n, x in enumerate((820, 980), start=1)],
+        *[entity("NpcSpawn", x - 10, bed - 15, 20, 15, patrol_radius=48, character_id="wild_frog",
+                 brain_override="patrol_peaceful") for n, x in enumerate((820, 980), start=1)],
         slug(rid, 1, gx1 + 120, g),
         npc("faerie", "fantasy_woodland_faerie", "Talk to the woodland faerie", 1290, g - 22,
             brain="stand_still", w=24, h=32),
@@ -1588,8 +1592,8 @@ def salt_run():
         # that lay here), or the party's on their trip.
         water(f"{rid}_race", x0, race_top - depth, x1 - x0, depth),
         # Toads in the race's water, in the dark.
-        *[entity("EnemySpawn", x - 10, race_top - 14, 20, 14, name=f"salt_run_toad_{n}", character_id="wild_toad",
-                 disposition="Peaceful", respawn="OnRoomReenter") for n, x in enumerate((1000, 1300), start=1)],
+        *[entity("NpcSpawn", x - 10, race_top - 14, 20, 14, patrol_radius=48, character_id="wild_toad",
+                 brain_override="patrol_peaceful") for n, x in enumerate((1000, 1300), start=1)],
         enemy("salt_run_rat", "giant_rat", 1820, 352, 40, 32),
         entity("EnemySpawn", 2714, 209, 78, 45, name="salt_run_ceiling_spider",
                character_id="giant_spider", grounding="Ceiling", respawn="OnRoomReenter"),
@@ -1747,8 +1751,8 @@ def fell():
         # otters on the clam banks, who pay Scout no mind.
         entity("PickupSpawn", 1108, river - 16 - 28, 24, 24, name="a river pearl", kind="currency:15",
                respawn="Persistent"),
-        *[entity("EnemySpawn", x - 18, 1056 - 18, 36, 18, name=f"gorge_otter_{n}", character_id="river_otter",
-                 disposition="Peaceful", respawn="OnRoomReenter") for n, x in enumerate((820, 1420), start=1)],
+        *[entity("NpcSpawn", x - 18, 1056 - 18, 36, 18, patrol_radius=48, character_id="river_otter",
+                 brain_override="patrol_peaceful") for n, x in enumerate((820, 1420), start=1)],
         start(FELL, 120, g),
     ]
     return build(FELL, e, "THE GORGE BRIDGE", COUNTRY_MUSIC)

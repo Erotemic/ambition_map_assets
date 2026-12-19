@@ -11,7 +11,7 @@
 	"iid": "ambition-intro-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 119553,
+	"nextUid": 119789,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "GridVania",
@@ -12141,22 +12141,47 @@
 						},
 						{
 							"__identifier": "DebugLabel",
+							"__grid": [67,20],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 752,
+							"__worldY": 2696,
+							"iid": "DebugLabel-119580",
+							"width": 1,
+							"height": 1,
+							"defUid": 2007,
+							"px": [1072,328],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "alice_visit", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["alice_visit"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [""]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
 							"__grid": [63,20],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FFFFFF",
-							"__worldX": 690,
+							"__worldX": 692,
 							"__worldY": 2696,
-							"iid": "DebugLabel-114905",
+							"iid": "DebugLabel-119581",
 							"width": 1,
 							"height": 1,
 							"defUid": 2007,
-							"px": [1010,328],
+							"px": [1012,328],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "alice_visit", "__tile": null, "defUid": 3015, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "intro_writing_station", "__tile": null, "defUid": 3015, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["alice_visit"]
+									"params": ["intro_writing_station"]
 								}] },
 								{ "__identifier": "text", "__type": "String", "__value": "", "__tile": null, "defUid": 3016, "realEditorValues": [{
 									"id": "V_String",
@@ -13001,13 +13026,13 @@
 									"id": "V_String",
 									"params": ["Rest until night"]
 								}] },
-								{ "__identifier": "action", "__type": "String", "__value": "ToggleFlag", "__tile": null, "defUid": 4050, "realEditorValues": [{
+								{ "__identifier": "action", "__type": "String", "__value": "Activate", "__tile": null, "defUid": 4050, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["ToggleFlag"]
+									"params": ["Activate"]
 								}] },
-								{ "__identifier": "on_activate", "__type": "String", "__value": "world.set_flag intro_rest_requested true", "__tile": null, "defUid": 104935, "realEditorValues": [{
+								{ "__identifier": "on_activate", "__type": "String", "__value": "world.set_flag intro_charger_used true", "__tile": null, "defUid": 104935, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["world.set_flag intro_rest_requested true"]
+									"params": ["world.set_flag intro_charger_used true"]
 								}] }
 							]
 						},
@@ -13070,6 +13095,93 @@
 								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 683, "y": 2451, "w": 41, "h": 128 }, "__tile": { "tilesetUid": 6803, "x": 683, "y": 2451, "w": 41, "h": 128 }, "defUid": 6804, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["683,2451,41,128"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [63,19],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 698,
+							"__worldY": 2682,
+							"iid": "Prop-119582",
+							"width": 50,
+							"height": 38,
+							"defUid": 104426,
+							"px": [1018,314],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "Garrett's writing desk", "__tile": null, "defUid": 104424, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Garrett's writing desk"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "math_hotel_writing_desk", "__tile": null, "defUid": 104425, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["math_hotel_writing_desk"]
+								}] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 109698, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [62,21],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 677,
+							"__worldY": 2705,
+							"iid": "Prop-119583",
+							"width": 30,
+							"height": 15,
+							"defUid": 104426,
+							"px": [997,337],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "Garrett's seat", "__tile": null, "defUid": 104424, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Garrett's seat"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "port_tavern_stool", "__tile": null, "defUid": 104425, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["port_tavern_stool"]
+								}] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 109698, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [66,21],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 737,
+							"__worldY": 2705,
+							"iid": "Prop-119584",
+							"width": 30,
+							"height": 15,
+							"defUid": 104426,
+							"px": [1057,337],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "Alice's seat", "__tile": null, "defUid": 104424, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Alice's seat"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "port_tavern_stool", "__tile": null, "defUid": 104425, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["port_tavern_stool"]
+								}] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 109698, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
 								}] }
 							]
 						},
@@ -25375,76 +25487,54 @@
 							]
 						},
 						{
-							"__identifier": "EnemySpawn",
+							"__identifier": "NpcSpawn",
 							"__grid": [48,31],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
-							"__smartColor": "#FF6B6B",
+							"__smartColor": "#FF9EEA",
 							"__worldX": 12078,
 							"__worldY": 3953,
-							"iid": "EnemySpawn-114484",
+							"iid": "NpcSpawn-119672",
 							"width": 20,
 							"height": 15,
-							"defUid": 2008,
+							"defUid": 2006,
 							"px": [782,497],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "millstream_frog_1", "__tile": null, "defUid": 3018, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["millstream_frog_1"]
-								}] },
-								{ "__identifier": "character_id", "__type": "String", "__value": "wild_frog", "__tile": null, "defUid": 104930, "realEditorValues": [{
+								{ "__identifier": "character_id", "__type": "String", "__value": "wild_frog", "__tile": null, "defUid": 3012, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["wild_frog"]
 								}] },
-								{ "__identifier": "disposition", "__type": "String", "__value": "Peaceful", "__tile": null, "defUid": 104931, "realEditorValues": [{
+								{ "__identifier": "patrol_radius", "__type": "Float", "__value": 48.0, "__tile": null, "defUid": 4123, "realEditorValues": [{ "id": "V_Float", "params": [48.0] }] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "patrol_peaceful", "__tile": null, "defUid": 104917, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["Peaceful"]
-								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 118250, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["OnRoomReenter"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 997, "y": 2709, "w": 128, "h": 92 }, "__tile": { "tilesetUid": 6803, "x": 997, "y": 2709, "w": 128, "h": 92 }, "defUid": 6816, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["997,2709,128,92"]
+									"params": ["patrol_peaceful"]
 								}] }
 							]
 						},
 						{
-							"__identifier": "EnemySpawn",
+							"__identifier": "NpcSpawn",
 							"__grid": [68,31],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
-							"__smartColor": "#FF6B6B",
+							"__smartColor": "#FF9EEA",
 							"__worldX": 12398,
 							"__worldY": 3953,
-							"iid": "EnemySpawn-114485",
+							"iid": "NpcSpawn-119673",
 							"width": 20,
 							"height": 15,
-							"defUid": 2008,
+							"defUid": 2006,
 							"px": [1102,497],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "millstream_frog_3", "__tile": null, "defUid": 3018, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["millstream_frog_3"]
-								}] },
-								{ "__identifier": "character_id", "__type": "String", "__value": "wild_frog", "__tile": null, "defUid": 104930, "realEditorValues": [{
+								{ "__identifier": "character_id", "__type": "String", "__value": "wild_frog", "__tile": null, "defUid": 3012, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["wild_frog"]
 								}] },
-								{ "__identifier": "disposition", "__type": "String", "__value": "Peaceful", "__tile": null, "defUid": 104931, "realEditorValues": [{
+								{ "__identifier": "patrol_radius", "__type": "Float", "__value": 48.0, "__tile": null, "defUid": 4123, "realEditorValues": [{ "id": "V_Float", "params": [48.0] }] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "patrol_peaceful", "__tile": null, "defUid": 104917, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["Peaceful"]
-								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 118250, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["OnRoomReenter"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 997, "y": 2709, "w": 128, "h": 92 }, "__tile": { "tilesetUid": 6803, "x": 997, "y": 2709, "w": 128, "h": 92 }, "defUid": 6816, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["997,2709,128,92"]
+									"params": ["patrol_peaceful"]
 								}] }
 							]
 						},
@@ -31152,76 +31242,54 @@
 							]
 						},
 						{
-							"__identifier": "EnemySpawn",
+							"__identifier": "NpcSpawn",
 							"__grid": [50,35],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
-							"__smartColor": "#FF6B6B",
+							"__smartColor": "#FF9EEA",
 							"__worldX": 5738,
 							"__worldY": 3377,
-							"iid": "EnemySpawn-114779",
+							"iid": "NpcSpawn-119632",
 							"width": 20,
 							"height": 15,
-							"defUid": 2008,
+							"defUid": 2006,
 							"px": [810,561],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "woods_brook_frog_1", "__tile": null, "defUid": 3018, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["woods_brook_frog_1"]
-								}] },
-								{ "__identifier": "character_id", "__type": "String", "__value": "wild_frog", "__tile": null, "defUid": 104930, "realEditorValues": [{
+								{ "__identifier": "character_id", "__type": "String", "__value": "wild_frog", "__tile": null, "defUid": 3012, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["wild_frog"]
 								}] },
-								{ "__identifier": "disposition", "__type": "String", "__value": "Peaceful", "__tile": null, "defUid": 104931, "realEditorValues": [{
+								{ "__identifier": "patrol_radius", "__type": "Float", "__value": 48.0, "__tile": null, "defUid": 4123, "realEditorValues": [{ "id": "V_Float", "params": [48.0] }] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "patrol_peaceful", "__tile": null, "defUid": 104917, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["Peaceful"]
-								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 118250, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["OnRoomReenter"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 997, "y": 2709, "w": 128, "h": 92 }, "__tile": { "tilesetUid": 6803, "x": 997, "y": 2709, "w": 128, "h": 92 }, "defUid": 6816, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["997,2709,128,92"]
+									"params": ["patrol_peaceful"]
 								}] }
 							]
 						},
 						{
-							"__identifier": "EnemySpawn",
+							"__identifier": "NpcSpawn",
 							"__grid": [60,35],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
-							"__smartColor": "#FF6B6B",
+							"__smartColor": "#FF9EEA",
 							"__worldX": 5898,
 							"__worldY": 3377,
-							"iid": "EnemySpawn-114780",
+							"iid": "NpcSpawn-119633",
 							"width": 20,
 							"height": 15,
-							"defUid": 2008,
+							"defUid": 2006,
 							"px": [970,561],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "woods_brook_frog_2", "__tile": null, "defUid": 3018, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["woods_brook_frog_2"]
-								}] },
-								{ "__identifier": "character_id", "__type": "String", "__value": "wild_frog", "__tile": null, "defUid": 104930, "realEditorValues": [{
+								{ "__identifier": "character_id", "__type": "String", "__value": "wild_frog", "__tile": null, "defUid": 3012, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["wild_frog"]
 								}] },
-								{ "__identifier": "disposition", "__type": "String", "__value": "Peaceful", "__tile": null, "defUid": 104931, "realEditorValues": [{
+								{ "__identifier": "patrol_radius", "__type": "Float", "__value": 48.0, "__tile": null, "defUid": 4123, "realEditorValues": [{ "id": "V_Float", "params": [48.0] }] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "patrol_peaceful", "__tile": null, "defUid": 104917, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["Peaceful"]
-								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 118250, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["OnRoomReenter"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 997, "y": 2709, "w": 128, "h": 92 }, "__tile": { "tilesetUid": 6803, "x": 997, "y": 2709, "w": 128, "h": 92 }, "defUid": 6816, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["997,2709,128,92"]
+									"params": ["patrol_peaceful"]
 								}] }
 							]
 						},
@@ -33408,68 +33476,54 @@
 							]
 						},
 						{
-							"__identifier": "EnemySpawn",
+							"__identifier": "NpcSpawn",
 							"__grid": [50,64],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
-							"__smartColor": "#FF6B6B",
+							"__smartColor": "#FF9EEA",
 							"__worldX": 19202,
 							"__worldY": 3854,
-							"iid": "EnemySpawn-118834",
+							"iid": "NpcSpawn-119779",
 							"width": 36,
 							"height": 18,
-							"defUid": 2008,
+							"defUid": 2006,
 							"px": [802,1038],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "gorge_otter_1", "__tile": null, "defUid": 3018, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["gorge_otter_1"]
-								}] },
-								{ "__identifier": "character_id", "__type": "String", "__value": "river_otter", "__tile": null, "defUid": 104930, "realEditorValues": [{
+								{ "__identifier": "character_id", "__type": "String", "__value": "river_otter", "__tile": null, "defUid": 3012, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["river_otter"]
 								}] },
-								{ "__identifier": "disposition", "__type": "String", "__value": "Peaceful", "__tile": null, "defUid": 104931, "realEditorValues": [{
+								{ "__identifier": "patrol_radius", "__type": "Float", "__value": 48.0, "__tile": null, "defUid": 4123, "realEditorValues": [{ "id": "V_Float", "params": [48.0] }] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "patrol_peaceful", "__tile": null, "defUid": 104917, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["Peaceful"]
-								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 118250, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["OnRoomReenter"]
+									"params": ["patrol_peaceful"]
 								}] }
 							]
 						},
 						{
-							"__identifier": "EnemySpawn",
+							"__identifier": "NpcSpawn",
 							"__grid": [87,64],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
-							"__smartColor": "#FF6B6B",
+							"__smartColor": "#FF9EEA",
 							"__worldX": 19802,
 							"__worldY": 3854,
-							"iid": "EnemySpawn-118835",
+							"iid": "NpcSpawn-119780",
 							"width": 36,
 							"height": 18,
-							"defUid": 2008,
+							"defUid": 2006,
 							"px": [1402,1038],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "gorge_otter_2", "__tile": null, "defUid": 3018, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["gorge_otter_2"]
-								}] },
-								{ "__identifier": "character_id", "__type": "String", "__value": "river_otter", "__tile": null, "defUid": 104930, "realEditorValues": [{
+								{ "__identifier": "character_id", "__type": "String", "__value": "river_otter", "__tile": null, "defUid": 3012, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["river_otter"]
 								}] },
-								{ "__identifier": "disposition", "__type": "String", "__value": "Peaceful", "__tile": null, "defUid": 104931, "realEditorValues": [{
+								{ "__identifier": "patrol_radius", "__type": "Float", "__value": 48.0, "__tile": null, "defUid": 4123, "realEditorValues": [{ "id": "V_Float", "params": [48.0] }] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "patrol_peaceful", "__tile": null, "defUid": 104917, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["Peaceful"]
-								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 118250, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["OnRoomReenter"]
+									"params": ["patrol_peaceful"]
 								}] }
 							]
 						},
@@ -35681,76 +35735,54 @@
 							]
 						},
 						{
-							"__identifier": "EnemySpawn",
+							"__identifier": "NpcSpawn",
 							"__grid": [61,24],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
-							"__smartColor": "#FF6B6B",
+							"__smartColor": "#FF9EEA",
 							"__worldX": 5502,
 							"__worldY": 3842,
-							"iid": "EnemySpawn-114806",
+							"iid": "NpcSpawn-119712",
 							"width": 20,
 							"height": 14,
-							"defUid": 2008,
+							"defUid": 2006,
 							"px": [990,386],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "salt_run_toad_1", "__tile": null, "defUid": 3018, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["salt_run_toad_1"]
-								}] },
-								{ "__identifier": "character_id", "__type": "String", "__value": "wild_toad", "__tile": null, "defUid": 104930, "realEditorValues": [{
+								{ "__identifier": "character_id", "__type": "String", "__value": "wild_toad", "__tile": null, "defUid": 3012, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["wild_toad"]
 								}] },
-								{ "__identifier": "disposition", "__type": "String", "__value": "Peaceful", "__tile": null, "defUid": 104931, "realEditorValues": [{
+								{ "__identifier": "patrol_radius", "__type": "Float", "__value": 48.0, "__tile": null, "defUid": 4123, "realEditorValues": [{ "id": "V_Float", "params": [48.0] }] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "patrol_peaceful", "__tile": null, "defUid": 104917, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["Peaceful"]
-								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 118250, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["OnRoomReenter"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 827, "y": 2967, "w": 128, "h": 94 }, "__tile": { "tilesetUid": 6803, "x": 827, "y": 2967, "w": 128, "h": 94 }, "defUid": 6816, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["827,2967,128,94"]
+									"params": ["patrol_peaceful"]
 								}] }
 							]
 						},
 						{
-							"__identifier": "EnemySpawn",
+							"__identifier": "NpcSpawn",
 							"__grid": [80,24],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
-							"__smartColor": "#FF6B6B",
+							"__smartColor": "#FF9EEA",
 							"__worldX": 5802,
 							"__worldY": 3842,
-							"iid": "EnemySpawn-114807",
+							"iid": "NpcSpawn-119713",
 							"width": 20,
 							"height": 14,
-							"defUid": 2008,
+							"defUid": 2006,
 							"px": [1290,386],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "salt_run_toad_2", "__tile": null, "defUid": 3018, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["salt_run_toad_2"]
-								}] },
-								{ "__identifier": "character_id", "__type": "String", "__value": "wild_toad", "__tile": null, "defUid": 104930, "realEditorValues": [{
+								{ "__identifier": "character_id", "__type": "String", "__value": "wild_toad", "__tile": null, "defUid": 3012, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["wild_toad"]
 								}] },
-								{ "__identifier": "disposition", "__type": "String", "__value": "Peaceful", "__tile": null, "defUid": 104931, "realEditorValues": [{
+								{ "__identifier": "patrol_radius", "__type": "Float", "__value": 48.0, "__tile": null, "defUid": 4123, "realEditorValues": [{ "id": "V_Float", "params": [48.0] }] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "patrol_peaceful", "__tile": null, "defUid": 104917, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["Peaceful"]
-								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 118250, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["OnRoomReenter"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 827, "y": 2967, "w": 128, "h": 94 }, "__tile": { "tilesetUid": 6803, "x": 827, "y": 2967, "w": 128, "h": 94 }, "defUid": 6816, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["827,2967,128,94"]
+									"params": ["patrol_peaceful"]
 								}] }
 							]
 						},
