@@ -405,7 +405,7 @@ def walls(w, floor_h, *, west=(), east=(), top=0):
 SMALL_KIT_WITHHELD = (
     "double_jump wall_jump wall_cling wall_climb ledge_grab dash double_dash dodge "
     "fly fly_toggle glide blink precision_blink blink_through_soft_walls "
-    "blink_through_hard_walls pogo directional_special shield grab morph ranged"
+    "blink_through_hard_walls directional_special shield grab morph ranged"
 )
 KIT = f'\n    withheld_verbs: "{SMALL_KIT_WITHHELD}",'
 
@@ -1445,6 +1445,18 @@ RUN_FLOOR = [
 ]
 #: Headroom over the run's floor: a jump and a body under the roof.
 RUN_HEADROOM = 192
+#: The brine cavern, where the run widens past the plague rat: (x0, x1) of
+#: the floor stretch whose roof is high, and its headroom. The Great Puppy
+#: Slug lives in it, on its floor, walls and roof; two salt crystals hang in
+#: it that a down strike bounces from (the pogo is in the starting kit), up
+#: to the salt-cutters' shelf under its roof.
+BRINE_CAVERN = (4096, 4544, 352)
+#: The salt crystals' boxes, (x, top), 64 x 54 (the crystal cluster's
+#: shape): each is a pogo bounce up from the one before (a pogo rises about
+#: 115, a jump about 88).
+BRINE_CRYSTALS = [(4164, 322), (4264, 206)]
+#: The salt-cutters' shelf: (x0, x1, top), a ledge under the cavern's roof.
+BRINE_SHELF = (4340, 4460, 160)
 #: The channel's water: ankle deep.
 RACE = (800, 1504, 32)
 #: Up to the shelf under the oak: boards the smugglers wedged between the
@@ -1486,7 +1498,7 @@ def salt_run():
     e = [solid("west_end", 0, 0, WALL, h), solid("east_end", w - WALL, 0, WALL, h)]
     for n, (x0, x1, top) in enumerate(RUN_FLOOR):
         e.append(solid(f"floor_{n}", x0, top, x1 - x0, h - top))
-        roof = top - RUN_HEADROOM
+        roof = top - (BRINE_CAVERN[2] if (x0, x1) == BRINE_CAVERN[:2] else RUN_HEADROOM)
         # The root chamber and the shelf are open to the oak.
         if x0 >= ROOTS[1][0] - 16:
             continue
@@ -1527,7 +1539,22 @@ def salt_run():
         *[part for n, (x, y) in enumerate(LAMPS) for part in lamp(n, x, y)],
         entity("PickupSpawn", 3920, 400 - 28, 24, 24, name="a lost wage packet", kind="currency:30"),
         *[ledge(f"root_board_{n}", a, top, b - a) for n, (a, b, top) in enumerate(ROOTS)],
-        sign("salt_run_sign_note", 4400, 400 - 160,
+        # The brine cavern. Its slug is the mine's big beast: it crawls the
+        # floor, the walls and the roof, and a hit knocks it off them.
+        torch("salt_run_cavern_light", BRINE_CAVERN[0] + 40, 400 - 150, 300),
+        entity("EnemySpawn", 4290, 400 - 64, 144, 64, name="salt_run_great_slug", character_id="great_puppy_slug",
+               respawn="OnRoomReenter"),
+        # Up the crystals to the shelf under the roof: the salt-cutters'
+        # cache, a health cell in a brine jar.
+        *[entity("BreakablePogoOrb", x, top, 64, 54, name=f"salt crystal {n}", max_hp=2,
+                 respawn="AfterSeconds:4.0", look="noodle_terrain_sugar_crystal_cluster")
+          for n, (x, top) in enumerate(BRINE_CRYSTALS, start=1)],
+        ledge("salt_cutters_shelf", BRINE_SHELF[0], BRINE_SHELF[2], BRINE_SHELF[1] - BRINE_SHELF[0]),
+        entity("PickupSpawn", (BRINE_SHELF[0] + BRINE_SHELF[1]) // 2 - 12, BRINE_SHELF[2] - 28, 24, 24,
+               name="a health cell in a brine jar", kind="item:healthcell", respawn="Persistent"),
+        entity("ChestSpawn", BRINE_CAVERN[1] - 110, 400 - 58, 76, 58, name="the salt-cutters' strongbox",
+               reward="currency:25"),
+        sign("salt_run_sign_note", 4840, 400 - 160,
              "A NOTE: IF YOU CAN READ THIS, YOU ARE NOT WORTH YOUR SALT. TURN BACK.", 560),
         piece("hill_salt_run_ladder", w - WALL - 112, 0, name="the roots ladder"),
         torch("salt_run_roots_light", w - WALL - 130, 96, 176),
