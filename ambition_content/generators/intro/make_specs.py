@@ -1611,8 +1611,11 @@ def salt_run():
         ledge("salt_cutters_shelf", BRINE_SHELF[0], BRINE_SHELF[2], BRINE_SHELF[1] - BRINE_SHELF[0]),
         entity("PickupSpawn", (BRINE_SHELF[0] + BRINE_SHELF[1]) // 2 - 12, BRINE_SHELF[2] - 28, 24, 24,
                name="a health cell in a brine jar", kind="item:healthcell", respawn="Persistent"),
+        # Renewable treasure (story: the salt mine): the cutters restock
+        # their strongbox, so it is full again after Scout rests.
         entity("ChestSpawn", BRINE_CAVERN[1] - 110, 400 - 58, 76, 58, name="the salt-cutters' strongbox",
-               reward="currency:25"),
+               reward="currency:25", renews=True),
+        sign("salt_run_sign_strongbox", BRINE_CAVERN[1] - 72, 400 - 120, "CUTTERS' SHARE. RESTOCKED EACH REST.", 300),
         sign("salt_run_sign_note", 4840, 400 - 160,
              "A NOTE: IF YOU CAN READ THIS, YOU ARE NOT WORTH YOUR SALT. TURN BACK.", 560),
         piece("hill_salt_run_ladder", w - WALL - 112, 0, name="the roots ladder"),
