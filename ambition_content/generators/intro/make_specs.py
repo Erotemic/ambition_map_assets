@@ -374,7 +374,7 @@ def slug(rid, n, x, floor):
 
 def hen(rid, n, x, floor, dialogue="hobford_hen"):
     """A hen of the farm. She walks about and pays the player no mind."""
-    return npc("chicken_hen", dialogue, "Look at the hen", x, floor, brain="townsfolk_roam", w=32, h=44)
+    return npc("farm_hen", dialogue, "Look at the hen", x, floor, brain="townsfolk_roam", w=32, h=44)
 
 
 def sheep(x, floor):
@@ -492,7 +492,6 @@ def workshop():
                presentation="SceneArt"),
         *slate("workshop_sign_cart", x0 + 128, 116, "DO NOT SWITCH ON UNTIL FINISHED", 300),
         solid("test_plinth", PLINTH[0], PLINTH[2], PLINTH[1] - PLINTH[0], g - PLINTH[2]),
-        *slate("workshop_sign_plinth", (PLINTH[0] + PLINTH[1]) // 2, PLINTH[2] - 88, "LOAD TEST", 96),
         sign("intro_training_landing", (PLINTH[0] + PLINTH[1]) // 2, PLINTH[2] - 12, "▼", 24),
         solid("loft_crate", LOFT_CRATE[0], LOFT_CRATE[2], LOFT_CRATE[1] - LOFT_CRATE[0], g - LOFT_CRATE[2]),
         *framed_walk("parts_loft", LOFT[0], LOFT[2], LOFT[1] - LOFT[0]),
@@ -518,7 +517,9 @@ def workshop():
                        respawn="OnRoomReload"),
         *slate("workshop_sign_sandbag", 450, g - 112, "STRIKE TEST", 120),
         *slate("intro_bench_station", 1060, BENCH[2] - 64, "PAPERS. DO NOT TIDY.", 180),
-        *slate("workshop_sign_keep_clear", 1148, g - 136, "KEEP CLEAR", 120),
+        # Fewer slates than once: at play scale each is a banner, and a row of
+        # them read as a menu over the first room (the LOAD TEST and KEEP
+        # CLEAR slates went; KEEP CLEAR covered the bench's).
         # Where the raiders form up when the door is down: on the floor
         # between Scout and the doorway, the first at the door and the rest
         # toward the bench (`actor.form_up` with negative spacing). A mark
@@ -662,7 +663,8 @@ def lane():
         *ridge_steps(),
         *stake_board("lane_ridge_waymark", 536, hi, "BRACKENFORD", "THE HIGH ROAD"),
         piece("hill_survey_station", 960, 560),
-        *stake_board("lane_sign_station", 830, hi, "SURVEY STATION", "MIND THE TRIPOD"),
+        # (Its "SURVEY STATION" board stood on the mail stop's: the tripod and
+        # the tent say what the station is.)
         slope("bank_path_upper", BANK_TOP, hi, l0, ly),
         solid("bank_landing", l0, ly, l1 - l0, h - ly),
         # The way down to the mill, on a fingerpost on the landing.
