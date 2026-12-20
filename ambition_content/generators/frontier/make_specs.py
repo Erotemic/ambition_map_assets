@@ -601,6 +601,9 @@ def lie_down_inn():
         ledge("linen_chest", 368, floor - 64, 80),
         ledge("inn_stair", 976, floor - 64, 112),
         ledge("inn_gallery", 464, floor - 128, w - WALL - 464),
+        entity("ShrineSpawn", 1168, floor - 76, 48, 76, id="inn_recharge", name="Inn charger"),
+        prop("inn_charger_slate", "workshop_slate_96", 1144, 400, 96, 32),
+        sign("inn_charger_sign", 1192, 404, "CHARGER", 80),
         sign("inn_sign_rates", 560, 120, "ROOMS BY THE HOUR. A BUCKET WITH EVERY COT.", 520),
         sign("inn_sign_quiet", 736, 308, "QUIET PLEASE: GUESTS ARE GATE-SICK", 320),
     ]
