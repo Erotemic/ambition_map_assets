@@ -78,6 +78,10 @@ DOWNTOWN = "hobford_downtown"
 FARM = "hobford_east_farm"
 WOODS = "intro_woods"
 SALT_ADIT = "intro_salt_adit"
+FALLS = "hobford_western_falls"
+UPPER_RIVER = "hobford_narrows"
+MILL_RACE = "hobford_mill_race"
+LOWER_RIVER = "hobford_clam_banks"
 SALT_RUN = "intro_salt_run"
 MOOR = "intro_moor"
 BARROW = "intro_barrow"
@@ -171,6 +175,9 @@ GA_STAIRS_W, GA_STAIRS_H, GA_STAIRS_TOP = 2112, 800, 144
 LOW_MEADOW_W = CLEARING_W + FREIGHT_STORE_W
 PRECINCT_H = LOWER_Y - UPPER_Y
 DOWNTOWN_Y = LOWER_Y + LOW_H
+RIVER_Y = DOWNTOWN_Y + LOW_H
+MILL_STAIR = (1952, 2112)
+GORGE_STAIR = (1536, 1696)
 FELL_W, FELL_H, FELL_FLOOR = 2240, 1280, LOW_FLOOR
 
 #: Where the country's rooms begin in the world: the lane's west edge. The
@@ -293,6 +300,10 @@ ROOMS_AT = {
     # The guild's trophy room: over the village's east half.
     GUILD: ((8528, 1536), (GUILD_W, GUILD_H)),
     # The salt run connects the workshop cliff to the hollow oak.
+    FALLS: ((-1024, 3072), (1664, 1536)),
+    UPPER_RIVER: ((640, RIVER_Y), (7200, 512)),
+    MILL_RACE: ((7840, RIVER_Y), (7360, 512)),
+    LOWER_RIVER: ((15200, RIVER_Y), (5440, 512)),
     SALT_ADIT: ((COUNTRY_X - ADIT_W, LOWER_Y + LOW_FLOOR - ADIT_TOP), (ADIT_W, ADIT_BOTTOM + 96)),
     SALT_RUN: ((SALT_RUN_X, LOWER_Y + LOW_H), (SALT_RUN_W, LOW_H)),
     # The town under the gate stack (not level 1).
@@ -576,6 +587,7 @@ def workshop():
         # or the yard Scout is: a fight carries Scout out into the yard, and a
         # strip at the door was already behind him.
         entity("CutsceneTrigger", WALL, 32, w - 2 * WALL, g - 32, cutscene="creator_final_fragment", after_encounter=RAID),
+        object_art("fantasy_cave_water_cascade", 1536, g, 208, g, name="the western falls"),
         *grass("workshop_yard", ((1382, g), (1601, g), (1676, g), (1772, g), (1864, g))),
         open_edge("workshop_to_lane", "out into the lane", w - WALL, g, LANE, "lane_from_workshop"),
     ]
@@ -1072,6 +1084,147 @@ STREAM = (500, 1300, LOW_FLOOR + 96)
 STONES = [(592, 672), (752, 832), (912, 992), (1072, 1152), (1216, 1280)]
 
 
+def river_stair(name, shaft, bank, height, destination, zone, player_label):
+    """Leave a continuous deck over the route down to the river."""
+    a, b = shaft
+    return [
+        ledge(f"{name}_grate", a - 16, bank, b - a + 32),
+        *drop_shaft_steps(name, shaft, range(bank + 48, height - 16, 48), height),
+        shaft_exit(name, player_label, shaft, height - WALL, destination, zone),
+        *stake_board(f"{name}_sign", a - 112, bank, "RIVER WALK", "DROP THROUGH"),
+    ]
+
+
+def headwaters():
+    """Behind the workshop, the cascade cuts through the mountain."""
+    _, (w, h) = ROOMS_AT[FALLS]
+    shelf = ADIT_BOTTOM
+    foot = h - 128
+    e = [
+        solid("west_cliff", 0, 0, WALL, h),
+        solid("east_cliff", w - 320, 0, 320, shelf - 160),
+        solid("upper_shelf", w - 320, shelf, 320, 1024 - shelf),
+        edge("falls_to_adit", "East through the salt workings", w - WALL, shelf, SALT_ADIT, "adit_to_falls", h=160),
+        edge("falls_to_river", "Follow the gorge east", w - WALL, foot, UPPER_RIVER, "river_to_falls", h=384),
+        solid("plunge_pool", 0, foot + 64, w, 64),
+        water("falls_pool", 0, foot + 8, w, 56),
+        object_art("fantasy_cave_granite_open_vault", 16, foot, w - 32, foot),
+        object_art("fantasy_cave_water_cascade", 158, foot + 26, 412, foot + 26),
+        object_art("fantasy_barrow_wet_rock_face", 614, foot, 728, 1016),
+        *stake_board("falls_level", w - 172, shelf, "WESTERN FALLS", "LOW WATER PATH"),
+        start(FALLS, w - 96, shelf),
+    ]
+    # Follow the two turns of the path down the face. The overhang
+    # ends above the last five steps.
+    for n, left in enumerate((1144, 1008, 872, 736, 600, 464, 328, 464, 600, 736, 872, 1008), 1):
+        top = shelf + n * 64
+        e += [ledge(f"falls_step_{n}", left, top, 160),
+              object_art("fantasy_flagstone_ledge", left, top + 24, 160, 24, name=f"falls ledge {n}")]
+    e += [
+        ledge("falls_bank", 1136, foot, w - 1136),
+        object_art("fantasy_cave_rimstone_terrace", 1136, foot + 80, w - 1136, 80),
+        *lamp("falls", 1136, shelf - 112),
+        *lamp("pool", 1088, foot - 160),
+        entity("ChestSpawn", 88, foot + 64 - 58, 76, 58, name="a waterlogged box", reward="currency:25"),
+    ]
+    return build(FALLS, e, "THE WESTERN FALLS", COUNTRY_MUSIC, look="cave", bg="#283d49")
+
+
+def river_reach(rid):
+    """The flood ledges carry a dry path above a shallow channel."""
+    (left, _), (w, h) = ROOMS_AT[rid]
+    g = h - 128
+    titles = {UPPER_RIVER: "THE NARROWS", MILL_RACE: "THE OLD MILL RACE", LOWER_RIVER: "THE CLAM BANKS"}
+    upstream, downstream = {
+        UPPER_RIVER: ((FALLS, "falls_to_river"), (MILL_RACE, "race_to_narrows")),
+        MILL_RACE: ((UPPER_RIVER, "narrows_to_race"), (LOWER_RIVER, "banks_to_race")),
+        LOWER_RIVER: ((MILL_RACE, "race_to_banks"), None),
+    }[rid]
+    west, east = {
+        UPPER_RIVER: ("river_to_falls", "narrows_to_race"),
+        MILL_RACE: ("race_to_narrows", "race_to_banks"),
+        LOWER_RIVER: ("banks_to_race", None),
+    }[rid]
+    e = [
+        solid("river_bed", 0, g + 64, w, 64),
+        water(f"{rid}_current", 0, g + 8, w, 56),
+        open_edge(west, "Upstream toward the falls", 0, g, *upstream),
+        start(rid, 112, g),
+    ]
+    if downstream:
+        e += [open_edge(east, "Downstream toward the gorge", w - WALL, g, *downstream)]
+    else:
+        e += [solid("east_cliff", w - WALL, 0, WALL, h)]
+    # Old retaining walls carried the mill path. Away from the mill
+    # the path follows the rock and passes under hanging roots.
+    rock = {
+        UPPER_RIVER: "fantasy_cave_granite_open_vault",
+        MILL_RACE: "fantasy_cave_limestone_wall",
+        LOWER_RIVER: "fantasy_cave_slate_open_vault",
+    }[rid]
+    for i, x in enumerate(range(0, w, 1024)):
+        span = min(1024, w - x)
+        e.append(object_art(rock, x, h, span, h, name=f"river bank {i}"))
+        if span < 640:
+            continue
+        if rid == MILL_RACE:
+            e += [object_art("fantasy_barrow_approach_ruined_retaining_wall", x + 112, g + 48, 432, 228,
+                             name=f"old flood wall {i}")]
+        elif i % 2 == 0:
+            e += [object_art("fantasy_cave_root_drape", x + 172, 178, 424, 178, name=f"river roots {i}")]
+        else:
+            e += [object_art("fantasy_cave_water_ribbon", x + 400, g + 16, 128, g + 16, name=f"river seep {i}")]
+    # Leave shallow pools between outcrops. A traveler can wade to
+    # the next step even after a missed jump.
+    bank = "fantasy_cave_rimstone_terrace"
+    spans = ((0, 400), (32, 208), (64, 272), (0, 192), (0, 496), (48, 304))
+    x, n = 0, 0
+    while x < w:
+        rise, span = spans[n % len(spans)]
+        if w - x <= span + 400:
+            span, rise = w - x, 0
+        y = g - rise
+        e += [ledge(f"bank_{n}", x, y, span),
+              object_art(bank, x, g + 64, span, rise + 64, name=f"river shelf {n}")]
+        if rise:
+            e += [piece("hill_stream_rock", x + 22, g, name=f"river rock {n}")]
+        elif n % 3 == 0 and x > 0:
+            e += grass(f"{rid}_bank_{n}", [(x + 60, y)])
+        x += span + (80 if rise else 112)
+        n += 1
+    if rid == LOWER_RIVER:
+        e += [
+            mark("clam_diver_landing", w - 230, g - 1),
+            object_art("hill_oil_crate", w - 166, g, 40, 40),
+            object_art("hill_oil_crate", w - 124, g, 40, 40),
+            *[entity("NpcSpawn", x, g - 18, 36, 18, patrol_radius=84, character_id="river_otter",
+                     brain_override="patrol_peaceful") for x in (1824, w - 336)],
+        ]
+    if rid == UPPER_RIVER:
+        e += [
+            *stake_board("narrows_warning", 376, g, "ROCK FALL", "USE POWDER"),
+            solid("narrows_overhang", 640, 0, 128, 240),
+            entity("BreakablePlatform", 672, 240, 64, g + 64 - 240, id="narrows_seam", name="cracked stone",
+                   look="mine_seam_wall", max_hp=1.0, respawn="Persistent", collision="Solid", trigger="OnHit",
+                   blast_only=True, break_banner=True),
+        ]
+    else:
+        up, slot, source, target, title = (
+            (MILLSTREAM, MILL_STAIR, "race_to_mill", "mill_to_race", "THE MILL")
+            if rid == MILL_RACE else (FELL, GORGE_STAIR, "banks_to_gorge", "gorge_to_banks", "THE BRIDGE")
+        )
+        shaft = tuple(x + ROOMS_AT[up][0][0] - left for x in slot)
+        center = sum(shaft) // 2
+        e += [
+            shaft_exit(source, f"Up to {title.lower()}", shaft, 0, up, target),
+            *shaft_steps(rid, source, shaft, g, (320, 256, 192, 128)),
+            *stake_board(f"{source}_sign", center - 244, g, title, "JUMP UP"),
+            *lamp(source, center + 124, 96),
+            object_art("fantasy_cave_water_cascade", center + 212, g + 20, 112, g + 20),
+        ]
+    return build(rid, e, titles[rid], COUNTRY_MUSIC, look="cave", bg="#273f48")
+
+
 def millstream():
     """THE MILLSTREAM. The bank path comes down from the lane; stepping
     stones cross the stream; past it the mill, whose porch and upper floor
@@ -1105,7 +1258,10 @@ def millstream():
         *[solid(f"stone_{n}", x0, g, x1 - x0, s_bed - g) for n, (x0, x1) in enumerate(STONES)],
         *[piece("hill_stepping_stone" if x1 - x0 == 80 else "hill_stepping_stone_narrow", x0, g, name=f"stepping stone {n}")
           for n, (x0, x1) in enumerate(STONES)],
-        solid("east_bank", s1, g, w - s1, h - g),
+        solid("east_bank", s1, g, MILL_STAIR[0] - s1, h - g),
+        solid("east_towpath", MILL_STAIR[1], g, w - MILL_STAIR[1], h - g),
+        *river_stair("mill_to_race", MILL_STAIR, g, h, MILL_RACE, "race_to_mill", "Down to the mill race"),
+        object_art("fantasy_cave_water_ribbon", 1142, g + 28, 144, 306, name="mill feeder"),
         piece("hill_village_mill", 1500, 220),
         front("millstream_mill", 1710, g, height=80),
         piece("hill_mill_flour_sack", 1758, g - 201, name="mill_loft_flour_sack_west"),
@@ -1553,7 +1709,8 @@ def salt_adit():
     steps = [(544, top + 64), (416, top + 128), (288, top + 192), (160, top + 256)]
     check_reach(SALT_ADIT, [("lower road", bottom), *[("salt ledge", y) for _, y in reversed(steps)], ("upper road", top)])
     e = [
-        solid("rock_face", 0, 0, WALL, bottom),
+        solid("rock_face", 0, 0, WALL, bottom - 160),
+        edge("adit_to_falls", "Toward the falls", 0, bottom, FALLS, "falls_to_adit", h=160),
         solid("crown", 0, 0, w, top - 160),
         solid("upper_road", 672, top, w - 672, bottom - 192 - top),
         solid("lower_road", 0, bottom, w, 96),
@@ -1567,6 +1724,7 @@ def salt_adit():
         *lamp("foot", 82, bottom - 144),
         *lamp("workings", 770, bottom - 188),
         *stake_board("adit_daylight", 736, top, "DAYLIGHT EAST", "MINE BELOW"),
+        *stake_board("adit_west", 206, bottom, "FALLS WEST", "MINE EAST"),
         *stake_board("adit_workings", 464, bottom, "BRINE CHANNEL", "EAST"),
         house_prop("history_salt_slabs", 96, bottom, 86, 46, name="abandoned salt"),
         start(SALT_ADIT, 856, top),
@@ -1782,7 +1940,9 @@ def fell():
         *[ledge(f"gorge_east_step_{n}", w - right, y, right - left)
           for n, (left, right, y) in enumerate(shelves)],
         solid("gorge_west_shelf", 304, 1056, 680, h - 1056),
-        solid("gorge_east_shelf", w - 984, 1056, 680, h - 1056),
+        solid("gorge_east_shelf", w - 984, 1056, GORGE_STAIR[0] - (w - 984), h - 1056),
+        solid("gorge_salvage_bank", GORGE_STAIR[1], 1056, w - 304 - GORGE_STAIR[1], h - 1056),
+        *river_stair("gorge_to_banks", GORGE_STAIR, 1056, h, LOWER_RIVER, "banks_to_gorge", "Down to the clam banks"),
         solid("gorge_river_bed", 984, river + 64, w - 1968, h - river - 64),
         water("hobford_gorge_river", 984, river - 8, w - 1968, 72),
         solid("gorge_clam_rock", 1072, river - 16, 96, 96),
@@ -2238,6 +2398,7 @@ def tally_vault():
     rid, g = TALLY_VAULT, TALLY_FLOOR
     left, right = TALLY_WHEEL_SHAFT
     e = [
+        mark("bob_vault_survey", 360, g - 34),
         solid("tally_floor", 0, g, left, TALLY_H - g),
         *drop_shaft_steps("tally_shaft_step", TALLY_WHEEL_SHAFT, (g + 16, g + 64, g + 112), TALLY_H),
         solid("tally_floor_east", right, g, TALLY_W - right, TALLY_H - g),
@@ -2493,6 +2654,7 @@ def royal_tomb():
     """Put the grave goods beyond the king's arena."""
     rid, g = ROYAL_TOMB, ROYAL_FLOOR
     e = royal_tomb_floor(KING_ENCOUNTER) + [
+        mark("bob_royal_survey", 290, g - 34),
         edge("royal_to_tally", "back to the tally vault", 0, g, TALLY_VAULT, "tally_to_royal"),
         edge("royal_to_cistern", "Through to the bell cistern", ROYAL_W - WALL, g, CISTERN, "cistern_to_royal"),
         *barrow_gate("royal_treasury_grille", 1216, g, f"boss.cleared {KING_ENCOUNTER}",
@@ -3261,7 +3423,8 @@ ROOMS = {
     REED_CHAPEL: reed_chapel, REED_UNDERCROFT: reed_undercroft,
     FELL: fell, FARM: east_farm, SIDING: siding, EAST_PASS: eastern_pass, CLEARING: clearing, FREIGHT_STORE: freight_store,
     MEADOW: meadow, LOW_MEADOW: lower_meadow, GA_STAIRS: ga_service_stairs, WOODS: woods, VILLAGE: village, GUILD: guild_room,
-    MILLSTREAM: millstream, DOWNTOWN: downtown,
+    MILLSTREAM: millstream, DOWNTOWN: downtown, FALLS: headwaters,
+    **{rid: lambda rid=rid: river_reach(rid) for rid in (UPPER_RIVER, MILL_RACE, LOWER_RIVER)},
     LANE: lane, WORKSHOP: workshop, MARKET: market, UNDER_TOWN: culvert, SALT_ADIT: salt_adit, SALT_RUN: salt_run,
 }
 
