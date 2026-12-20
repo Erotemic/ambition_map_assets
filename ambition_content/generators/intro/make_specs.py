@@ -1047,7 +1047,7 @@ def siding():
         *[npc(character, dialogue, "Talk to the goblin", x, g, brain="stand_still", h=h, present_when=CAMP_WAITS)
           for character, dialogue, x, h in CAMPERS],
         # The goblins' crate: its consignment label is its name.
-        entity("ChestSpawn", 1560, g - 58, 76, 58, name="1 CASE, LOCKED. PAID BY THE POUND.", reward="currency:4",
+        entity("ChestSpawn", 1560, g - 58, 76, 58, name="PAYROLL", reward="currency:4",
                look="hill_goblins_crate"),
         # The feet stop ten pixels above the base of the 216-pixel frame.
         object_art("bell_with_stand", 1651, g + 4, 90, 94, name="camp signal bell"),
@@ -2851,9 +2851,8 @@ def mountain_ascent():
                 (1904, 2496, 640), (2496, 2656, 704), (2656, 2864, 752), (2864, 3056, 816),
                 (3056, 3616, 880), (3616, w, trailhead)]
     e = [
-        solid("west_wall", 0, 0, WALL, 144),
         *mountain_terraces(rid, landings),
-        edge("ascent_to_pass", "toward the high pass", 0, 240, MOUNTAIN_PASS, "pass_to_ascent"),
+        open_edge("ascent_to_pass", "toward the high pass", 0, 240, MOUNTAIN_PASS, "pass_to_ascent"),
         open_edge("ascent_to_lane", "onto the workshop steps", w - WALL, trailhead, LANE, "lane_to_roof_road"),
         npc("npc_fantasy_trail_keeper", "fantasy_trail_keeper", "Talk to Mara", 1260, 448, brain="townsfolk_roam"),
         npc("centaur_ranger", "fantasy_ridge_centaur", "Talk to the trail centaur", 1160, 448, w=80, h=84),
@@ -2890,10 +2889,10 @@ def mountain_pass():
     rid, w = MOUNTAIN_PASS, 2048
     summit, summit_depth = 224, 64
     gallery = [(0, 224, 304), (224, 320, 336), (320, 496, 384), (496, 592, 416),
-               (592, 688, 448), (688, 800, 480), (800, 912, 512), (912, 1024, 544),
-               (1024, w, 560)]
+               (592, 688, 448), (688, 800, 480), (800, 912, 512), (912, 1088, 544),
+               (1088, w, 560)]
     shelves = [(384, 512, 256, 64), (544, 1040, summit, summit_depth), (1088, 1232, 272, 48),
-               (1280, 1424, 320, 48), (1472, 1584, 384, 48), (1632, 1744, 432, 64)]
+               (1248, 1376, 320, 48), (1408, 1488, 384, 48), (1600, 1744, 432, 64)]
     shelf_tops = [("west approach", 288), *[(f"shelf {i}", y) for i, (_, _, y, _) in enumerate(shelves)],
                   ("east approach", 496), ("east entrance", 560)]
     check_reach(rid, shelf_tops)
@@ -2901,7 +2900,6 @@ def mountain_pass():
     gallery_posts = [post(x, summit + summit_depth, next(y for left, right, y in gallery if left <= x < right))
                      for x in (576, 672, 816, 976)]
     e = [
-        *walls(w, 560, west=[304], east=[560]),
         *mountain_terraces(rid, gallery),
         *[solid(f"pass_shelf_{i}", x0, y, x1 - x0, depth)
           for i, (x0, x1, y, depth) in enumerate(shelves)],
@@ -2912,7 +2910,7 @@ def mountain_pass():
         supports(1776, 496, 144, 64, rails=False),
         entity("PickupSpawn", 1152, 168, 24, 24, name="oil on the lookout", kind="health:2"),
         # From the gallery, this ledge gives access to the east shelf.
-        ledge("pass_recovery_ledge", 1504, 512, 112),
+        ledge("pass_recovery_ledge", 1456, 496, 64),
         entity("LockWall", 448, 320, 16, 64, id="high_pass_gallery_west", name="west gallery shutter",
                gated_by=f"world.flag_set {PASS_GALLERY_OPEN}", look="hill_gate_barrier"),
         entity("LockWall", 1696, 496, 16, 64, id="high_pass_gallery_east", name="east gallery shutter",
@@ -2926,13 +2924,13 @@ def mountain_pass():
         object_art("barrow_mechanism_crank", 636, summit - 8, 64, 64, name="winch handle"),
         entity("Switch", 636, summit - 72, 64, 64, id=PASS_WINCH, name="the gallery winch",
                prompt="Open the service gallery", action="ToggleFlag", on_activate=f"world.set_flag {PASS_GALLERY_OPEN} true"),
-        edge("pass_to_ascent", "down to the workshop ridge", w - WALL, 560, MOUNTAIN_ASCENT, "ascent_to_pass"),
-        edge("pass_to_descent", "across the divide", 0, 304, MOUNTAIN_DESCENT, "descent_to_pass"),
+        open_edge("pass_to_ascent", "down to the workshop ridge", w - WALL, 560, MOUNTAIN_ASCENT, "ascent_to_pass"),
+        open_edge("pass_to_descent", "across the divide", 0, 304, MOUNTAIN_DESCENT, "descent_to_pass"),
         threshold("pass_to_shelter", "Into the storm shelter", 901, summit,
                   MOUNTAIN_SHELTER, "shelter_to_pass", "hobford_iron", 86),
         object_art("fantasy_shelter_face", 783, summit, 232, 132),
-        terrace_rock(shelves, 1300, 108, 82),
-        terrace_rock(shelves, 1488, 80, 60),
+        terrace_rock(shelves, 1258, 108, 82),
+        terrace_rock(shelves, 1408, 80, 60),
         piece("hill_fell_cairn", 722, summit - 48),
         *stake_board("pass_east_route", 1916, 560, "HIGH PASS", "TAKE THE STONE SHELVES"),
         sheep(176, 304),
@@ -2979,10 +2977,9 @@ def mountain_descent():
                 (1616, 1968, 448), (1968, 2128, 384), (2128, 2272, 336), (2272, 2416, 288),
                 (2416, w, 256)]
     e = [
-        *walls(w, 880, west=[880], east=[256]),
         *mountain_terraces(rid, landings),
-        edge("descent_to_pass", "back up to the pass", w - WALL, 256, MOUNTAIN_PASS, "pass_to_descent"),
-        edge("descent_to_brackenford", "down to Brackenford", 0, 880, BRACKENFORD, "brackenford_to_descent"),
+        open_edge("descent_to_pass", "back up to the pass", w - WALL, 256, MOUNTAIN_PASS, "pass_to_descent"),
+        open_edge("descent_to_brackenford", "down to Brackenford", 0, 880, BRACKENFORD, "brackenford_to_descent"),
         terrace_rock(landings, 1980, 132, 108),
         object_art("fantasy_pines", 1728, 448, 146, 158),
         object_art("fantasy_pines", 1018, 656, 146, 158),
@@ -3000,10 +2997,9 @@ def mountain_descent():
 def brackenford():
     rid, w, g = BRACKENFORD, 2688, 416
     e = [
-        *walls(w, g, west=[g], east=[g]),
         *mountain_road(rid, [(0, w, g)]),
-        edge("brackenford_to_descent", "back up the alder road", w - WALL, g, MOUNTAIN_DESCENT, "descent_to_brackenford"),
-        edge("brackenford_to_watch", "toward the old watch", 0, g, OLD_WATCH, "old_watch_to_brackenford"),
+        open_edge("brackenford_to_descent", "back up the alder road", w - WALL, g, MOUNTAIN_DESCENT, "descent_to_brackenford"),
+        open_edge("brackenford_to_watch", "toward the old watch", 0, g, OLD_WATCH, "old_watch_to_brackenford"),
         piece("hill_village_cottage", 400, g - 212),
         piece("hill_village_inn", 1456, g - 212),
         piece("hill_village_well", 1108, g - 142),
@@ -3050,10 +3046,9 @@ def brackenford():
 def old_watch():
     rid, w, g = OLD_WATCH, 1600, 416
     e = [
-        *walls(w, g, west=[352], east=[g]),
         *mountain_road(rid, [(0, 320, 352), (560, w, g)]),
-        edge("old_watch_to_brackenford", "back to Brackenford", w - WALL, g, BRACKENFORD, "brackenford_to_watch"),
-        edge("watch_to_slatepine", "west into Slatepine", 0, 352, SLATEPINE, "slatepine_to_watch"),
+        open_edge("old_watch_to_brackenford", "back to Brackenford", w - WALL, g, BRACKENFORD, "brackenford_to_watch"),
+        open_edge("watch_to_slatepine", "west into Slatepine", 0, 352, SLATEPINE, "slatepine_to_watch"),
         solid("ruin_threshold", 608, g - 48, 80, 48),
         solid("watch_fold_wall", 688, g - 48, 48, 48),
         ledge("watch_entry_lookout", 1328, g - 64, 112),
@@ -3122,10 +3117,9 @@ def slatepine():
     terraces = [(0, 448, g), (448, 704, 400), (704, 1376, 448),
                 (1376, 1600, 400), (1600, w, g)]
     e = [
-        *walls(w, g, west=[g], east=[g]),
         *mountain_terraces(rid, terraces),
-        edge("slatepine_to_watch", "back to the Old Watch", w - WALL, g, OLD_WATCH, "watch_to_slatepine"),
-        edge("slatepine_to_slatewater", "down the quarry road", 0, g, SLATEWATER, "slatewater_to_slatepine"),
+        open_edge("slatepine_to_watch", "back to the Old Watch", w - WALL, g, OLD_WATCH, "watch_to_slatepine"),
+        open_edge("slatepine_to_slatewater", "down the quarry road", 0, g, SLATEWATER, "slatewater_to_slatepine"),
         start(rid, 2000, g),
         object_art("fantasy_pines", 1800, g, 212, 178),
         object_art("fantasy_pines", 380, g, 178, 156),
@@ -3146,10 +3140,9 @@ def slatepine():
 def slatewater():
     rid, w, g = SLATEWATER, 2048, 352
     e = [
-        *walls(w, g, west=[g], east=[g]),
         *mountain_road(rid, [(0, w, g)]),
-        edge("slatewater_to_slatepine", "up the quarry road", w - WALL, g, SLATEPINE, "slatepine_to_slatewater"),
-        edge("slatewater_to_spillway", "follow the spillway", 0, g, SPILLWAY, "spillway_to_slatewater"),
+        open_edge("slatewater_to_slatepine", "up the quarry road", w - WALL, g, SLATEPINE, "slatepine_to_slatewater"),
+        open_edge("slatewater_to_spillway", "follow the spillway", 0, g, SPILLWAY, "spillway_to_slatewater"),
         start(rid, 1890, g),
         object_art("fantasy_cooper_facade", 676, g, 316, 204),
         object_art("fantasy_market_canopy", 1272, g, 184, 84),
@@ -3175,10 +3168,9 @@ def slatewater():
 def slatewater_spillway():
     rid, w, g = SPILLWAY, 1920, 352
     e = [
-        *walls(w, 448, west=[448], east=[g]),
         *mountain_terraces(rid, [(0, 656, 448), (656, 1248, 400), (1248, w, g)]),
-        edge("spillway_to_slatewater", "back to Slatewater", w - WALL, g, SLATEWATER, "slatewater_to_spillway"),
-        edge("spillway_to_reedwater", "follow the stream", 0, 448, REEDWATER, "reedwater_to_spillway"),
+        open_edge("spillway_to_slatewater", "back to Slatewater", w - WALL, g, SLATEWATER, "slatewater_to_spillway"),
+        open_edge("spillway_to_reedwater", "follow the stream", 0, 448, REEDWATER, "reedwater_to_spillway"),
         start(rid, 1750, g),
         object_art("fantasy_pines", 1344, g, 190, 152),
         object_art("fantasy_strata", 512, 448, 140, 116),
@@ -3254,15 +3246,14 @@ def reedwater():
     at, (w, h) = ROOMS_AT[rid]
     piers = [(x, 96) for x in range(592, 1376, 112)] + [(1376, 64)]
     e = [
-        *walls(w, g, west=[g], east=[g]),
         solid("reedwater_west_shore", 0, g, 576, h - g),
         solid("reedwater_channel", 576, g + 32, 880, h - g - 32),
         solid("reedwater_east_shore", 1456, g, 656, h - g),
         water("reedwater_floodplain", 576, g - 8, 880, 40),
         *[solid(f"reedwater_pier_{x}", x, g, width, 32) for x, width in piers],
         *[object_art("hill_stepping_stone", x, g + 32, width, 44) for x, width in piers],
-        edge("reedwater_to_spillway", "up to the spillway", w - WALL, g, SPILLWAY, "spillway_to_reedwater"),
-        edge("reedwater_to_ferry", "toward the ferry", 0, g, REED_FERRY, "ferry_to_reedwater"),
+        open_edge("reedwater_to_spillway", "up to the spillway", w - WALL, g, SPILLWAY, "spillway_to_reedwater"),
+        open_edge("reedwater_to_ferry", "toward the ferry", 0, g, REED_FERRY, "ferry_to_reedwater"),
         start(rid, 1920, g),
         object_art("fantasy_moor_sedge", 1756, g, 140, 78),
         object_art("fantasy_moor_sedge", 376, g, 126, 70),
@@ -3283,9 +3274,9 @@ def reedwater():
 def reed_ferry():
     rid, w, g = REED_FERRY, 1792, 448
     e = [
-        *walls(w, g, east=[g]),
+        solid("west_wall", 0, 0, WALL, g),
         *mountain_road(rid, [(0, w, g)]),
-        edge("ferry_to_reedwater", "out along the reed banks", w - WALL, g, REEDWATER, "reedwater_to_ferry"),
+        open_edge("ferry_to_reedwater", "out along the reed banks", w - WALL, g, REEDWATER, "reedwater_to_ferry"),
         start(rid, 1616, g),
         object_art("fantasy_market_canopy", 960, g, 198, 106),
         piece("hill_village_cottage", 680, g - 212),
