@@ -512,12 +512,12 @@ def siding_station():
     platform = floor - 32
     e = [
         solid("apron", 0, floor, w, h - floor),
-        *side_walls(w, h, None, floor),
+        solid("west_wall", 0, 0, WALL, h),
         *gates.as_ron(gates.ring("Halfway Siding Gate", "frontier_siding_gate", 96, floor, "the gate")),
         *gates.as_ron(gates.terminal("Halfway Siding Gate", "frontier_siding_terminal", 420, floor)),
         start(rid, 520, floor),
-        sign("station_sign_gate", 260, floor - 360, "AUXILIARY GATE TERMINAL", 300),
-        sign("station_sign_rest", 260, floor - 332, "ARRIVALS: REST BEFORE YOU TRAVEL ON", 400),
+        sign("station_sign_gate", 633, 419, "SIDING GATE", 150),
+        sign("station_sign_rest", 633, 449, "INN TO THE EAST", 154),
         # Level ground between the east ramp and the street edge: a walker
         # plans its way out from a floor, not from the foot of a slope.
         slope("station_west_ramp", 544, floor, 640, platform),
@@ -526,10 +526,10 @@ def siding_station():
         ledge("station_roof", 720, platform - 160, 480),
         ledge("baggage_table", 576, platform - 48, 64),
         ledge("baggage_awning", 640, platform - 112, 96),
-        ledge("trunks_low", 1168, platform - 48, 96),
-        ledge("trunks_high", 1216, platform - 112, 96),
-        sign("station_sign_name", 960, platform - 216, "HALFWAY SIDING", 260),
-        sign("station_sign_times", 1240, platform - 200, "NO. 9 ORE FREIGHT, DOWN THE GULCH: 9:40", 420),
+        ledge("trunks_low", 1232, platform - 48, 96),
+        ledge("trunks_high", 1280, platform - 112, 96),
+        sign("station_sign_name", 960, 385, "HALFWAY SIDING", 260),
+        sign("station_sign_times", 1360, 405, "NO. 9 ORE FREIGHT TO THE GULCH   9:40", 396),
         # Augusta Pell, the agent, at the ticket window.
         resident("npc_frontier_station_agent", "frontier_station_agent", 900, platform),
         # Alice and Bob come out of the ring behind Scout, gate-sick, and walk
@@ -539,7 +539,7 @@ def siding_station():
                  present_when="world.flag_set intro_departed"),
         resident("npc_bob", "frontier_station_bob", 352, floor,
                  present_when="world.flag_set intro_departed"),
-        edge("station_to_street", "into town", w - WALL, floor, SIDING_STREET, "street_from_station"),
+        edge("station_to_street", "into town", w - WALL, floor, SIDING_STREET, "street_from_station", h=floor),
     ]
     return build(rid, e, "HALFWAY SIDING STATION", SIDING_MUSIC, biome="frontier_siding")
 
@@ -554,12 +554,13 @@ def siding_street():
     porch = walk - 112
     e = [
         solid("street", 0, floor, w, h - floor),
-        *side_walls(w, h, floor, floor),
-        edge("street_from_station", "to the station", 0, floor, STATION, "station_to_street"),
+        solid("east_wall", w - WALL, 0, WALL, floor - 96),
+        edge("street_from_station", "to the station", 0, floor, STATION, "station_to_street", h=floor),
         edge("street_to_trestle", "to the trestle", w - WALL, floor, TRESTLE, "trestle_from_street"),
         start(rid, 48, floor),
-        slope("inn_ramp", 80, floor, 160, walk),
-        solid("boardwalk_west", 160, walk, 928, floor - walk),
+        # Keep the gate party on level ground until each body clears the arrival.
+        slope("inn_ramp", 128, floor, 208, walk),
+        solid("boardwalk_west", 208, walk, 880, floor - walk),
         slope("mercantile_ramp", 1088, walk, 1168, floor),
         slope("telegraph_ramp", 1360, floor, 1440, walk),
         solid("boardwalk_east", 1440, walk, 720, floor - walk),
@@ -573,11 +574,11 @@ def siding_street():
         ledge("windmill_platform", 1136, porch - 64, 208),
         chest("a coffee tin of coins on the windmill", "currency:15", 1206, porch - 64),
         door("street_inn_door", "into The Lie-Down Inn", 396, walk, INN, "inn_door"),
-        sign("street_sign_inn", 420, porch - 32, "THE LIE-DOWN INN", 240),
-        sign("street_sign_store", 880, porch - 32, "HALFWAY MERCANTILE", 240),
-        sign("street_sign_telegraph", 1620, porch - 32, "TELEGRAPH", 160),
-        sign("street_sign_post_1", 2020, floor - 200, "SPROCKET ROW, MECHANICS: OVER THE TRESTLE", 440),
-        sign("street_sign_post_2", 2020, floor - 172, "DRY DOCK: BY RAIL, DOWN THE GULCH", 380),
+        sign("street_sign_inn", 420, porch - 44, "THE LIE-DOWN INN", 240),
+        sign("street_sign_store", 880, porch - 44, "HALFWAY MERCANTILE", 240),
+        sign("street_sign_telegraph", 1620, porch - 44, "TELEGRAPH", 160),
+        sign("street_sign_post_1", 2020, 428, "SPROCKET ROW OVER THE TRESTLE", 410),
+        sign("street_sign_post_2", 2020, 456, "RAIL TO DRY DOCK", 346),
     ]
     ladder = "\n    intgrid: (climbable: [(kind: \"Ladder\", px: [1344, 400], size: [32, 240])]),"
     return build(rid, e, "HALFWAY SIDING", SIDING_MUSIC, biome="frontier_siding", extra=ladder)
