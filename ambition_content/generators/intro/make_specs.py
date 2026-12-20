@@ -1580,6 +1580,8 @@ def salt_run():
                activation="Door", target_room=LANE, target_zone="lane_to_salt_mine", bidirectional=True,
                presentation="SceneArt"),
         sign("salt_run_sign_hatch", 300, 40, "SALT MINE. TAKE A LANTERN.", 360),
+        sign("salt_run_sign_exit", 90, 81, "LANE EXIT", 112),
+        sign("salt_run_sign_ladder", 90, 105, "INTERACT", 112),
         mark("salt_mine_entry_watch", 132, 191),
         mark("salt_mine_supply_stop", 260, 191),
         mark("salt_mine_sample", 382, 239),
