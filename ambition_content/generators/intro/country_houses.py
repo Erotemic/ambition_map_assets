@@ -19,6 +19,10 @@ HOUSES = {
     "hobford_mayor_home": ("intro_hobford", "The Mayor's House", "hobford_blue", 704),
     "hobford_town_office": ("intro_hobford", "Hobford Town Office", "hobford_iron", 832),
     "hobford_forge_home": ("hobford_gate_goods", "The Forge Household", "hobford", 768),
+    "hobford_schoolhouse": ("hobford_downtown", "Thimble's Schoolhouse", "hobford_blue", 864),
+    "hobford_tailor_home": ("hobford_downtown", "Purl and Bobbin's Home", "hobford_red", 736),
+    "hobford_practice_yard": ("hobford_downtown", "Jean-Claude's Practice Yard", "hobford_iron", 880),
+    "millstream_goose_cottage": ("intro_millstream", "Goose's Cottage", "hobford_blue", 720),
 }
 
 FLOOR, CEILING, HEIGHT = 352, 48, 432
@@ -167,11 +171,77 @@ def music_loft():
     ]
 
 
+def sleeping_loft(key, beds):
+    """The last post and the step leave room for the flue."""
+    span = 32 + 112 * len(beds)
+    y = FLOOR - 128
+    return [
+        *framed_walk(f"{key}_loft", 32, y, span),
+        *framed_walk(f"{key}_step", 32 + span, y + 64, 80),
+        *[prop("ranger_station_cot", 52 + 112 * i, y, 103, 33,
+               name=f"{resident}_bed", structure=True) for i, resident in enumerate(beds)],
+    ]
+
+
 def stock(key):
     g = FLOOR
+    if key == "hobford_schoolhouse":
+        return [
+            *sleeping_loft("school", ("thimble", "cricket")),
+            prop("fantasy_wall_textile", 96, 178, 58, 68),
+            prop("eureka_observatory_bookcase", 176, g, 90, 110),
+            *wall_slate("school_lesson", 598, 142, "TIDES AND THE MOON", width=260),
+            prop("fantasy_wall_chart", 528, 266, 140, 86),
+            prop("hill_guild_cloud_jar", 717, 268, 44, 64),
+            furniture("thimble_desk", 703, 112, 268),
+            prop("hill_guild_register", 764, 268, 46, 20),
+            *[part for i, x in enumerate((388, 542)) for part in (
+                furniture(f"school_table_{i}", x, 97, g - 34),
+                prop("port_tavern_stool", x - 32, g, 29, 20, name=f"school_seat_{i}"),
+                prop("hill_guild_register", x + 29, g - 34, 37, 16, name=f"school_book_{i}"),
+            )],
+            lamp("school_lesson_light", 620, 210),
+        ]
+    if key == "hobford_tailor_home":
+        return [
+            *sleeping_loft("tailor", ("purl", "bobbin")), *hearth(key, 546, 144),
+            prop("fantasy_wall_chart", 116, 173, 116, 72),
+            prop("fantasy_textile_rack", 155, g, 108, 76),
+            prop("fantasy_wall_textile", 407, 220, 87, 103),
+            furniture("tailor_table", 378, 118, g - 42),
+            prop("ceramic_water_pitcher", 398, g - 42, 23, 26),
+            prop("port_tavern_stool", 500, g, 32, 26),
+            entity("DebugLabel", 450, g - 1, 1, 1, name="tailor_hearth", text=""),
+            lamp("tailor_fire", 608, 296),
+        ]
+    if key == "hobford_practice_yard":
+        return [
+            *sleeping_loft("fencer", ("jean_claude",)),
+            prop("hill_guild_coat_stand", 167, g, 38, 86),
+            furniture("fencer_table", 301, 127, g - 44),
+            prop("hill_guild_helmet_display", 346, g - 44, 53, 52),
+            prop("fantasy_trade_tool_rack", 292, 208, 142, 67),
+            *wall_slate("practice_code", 646, 168, "GUARD. STEP. STRIKE.", width=260),
+            prop("hill_guild_banner_red", 796, 286, 37, 106),
+            entity("EnemySpawn", 688, g - 56, 34, 56, name="practice_yard_bag",
+                   brain="sandbag_infinite", character_id="practice_sandbag", respawn="OnRoomReenter"),
+            lamp("practice_lamp", 640, 250),
+        ]
+    if key == "millstream_goose_cottage":
+        return [
+            paned_window(248, 210), *hearth(key, 532, 145),
+            prop("ranger_station_cot", 164, g, 110, 36, name="goose_bed", structure=True),
+            furniture("goose_games_table", 337, 114, g - 40),
+            prop("hill_guild_tankard", 352, g - 40, 24, 25),
+            prop("hill_draughts_board", 375, g - 40, 71, 21),
+            *[prop("port_tavern_stool", x, g, 31, 24) for x in (300, 464)],
+            prop("hill_pond_rod", 339, 230, 156, 60),
+            entity("DebugLabel", 390, g - 1, 1, 1, name="goose_kitchen", text=""),
+            lamp("goose_fire", 606, 300),
+        ]
     if key == "hobford_rented_home":
         return [
-            paned_window(242, 225), *hearth(key, 573, w=144),
+            *sleeping_loft("rented", ("agnes",)), paned_window(242, 225), *hearth(key, 573, w=144),
             furniture("rented_home_table", 314, 108, g - 38),
             prop("port_tavern_stool", 286, g, 28, 20),
             prop("ceramic_wide_bowl", 335, g - 38, 28, 12),
@@ -185,7 +255,7 @@ def stock(key):
         ]
     if key == "hobford_mayor_home":
         return [
-            paned_window(276, 220), *hearth(key, 486, w=138),
+            *sleeping_loft("mayor", ("widdershins",)), paned_window(276, 220), *hearth(key, 486, w=138),
             furniture("mayor_kitchen_table", 293, 105, g - 28),
             prop("ceramic_water_pitcher", 317, g - 28, 26, 29),
             prop("hill_guild_coat_stand", 422, g, 30, 69),
@@ -210,9 +280,12 @@ def stock(key):
         ]
     if key == "hobford_forge_home":
         return [
-            paned_window(245, 222), *hearth(key, 578, w=142),
+            *sleeping_loft("household", ("flint", "ruby", "anvil")),
+            prop("ranger_station_cot", 162, g, 87, 33, name="temper_bed", structure=True),
+            prop("ranger_station_cot", 251, g, 87, 33, name="prudence_bed", structure=True),
+            paned_window(245, 183), *hearth(key, 578, w=142),
             furniture("forge_family_table", 373, 125, g - 43),
-            prop("fantasy_trade_tool_rack", 336, 222, 144, 68, name="Temper's spare tools"),
+            prop("fantasy_trade_tool_rack", 411, 180, 144, 68, name="Temper's spare tools"),
             prop("ceramic_water_pitcher", 397, g - 43, 24, 29),
             prop("port_tavern_stool", 348, g, 31, 24),
             prop("port_tavern_stool", 505, g, 31, 24),
@@ -236,14 +309,20 @@ def stock(key):
     if key == "hobford_gate_goods":
         shelf = g - 48
         return [
-            paned_window(368, 213), *hearth(key, 746),
+            paned_window(376, 209), *hearth(key, 746, w=110),
+            *wall_slate("jeweler_trade", 268, 177, "PRUDENCE  ·  JEWELRY", width=180),
+            furniture("prudence_bench", 175, 184, g - 44),
+            prop("eureka_patent_lamp", 183, g - 44, 34, 63),
+            prop("hill_goldsmith_display", 225, g - 44, 78, 48),
+            prop("ceramic_wide_bowl", 312, g - 44, 36, 15),
+            lamp("jeweler_light", 220, g - 82),
             prop("fantasy_trade_tool_rack", 594, 226, 144, 68),
             *framed_walk("battery_shelf", 400, shelf, 176),
             prop("hill_battery_crate", 430, shelf, 32, 32),
             prop("hill_oil_crate", 515, shelf, 32, 32),
             prop("hill_battery_crate", 592, g, 44, 44),
             prop("hill_oil_crate", 634, g, 37, 37),
-            furnishing("gate_goods_oil_jug", "ceramic_water_pitcher", 274, 33, 43),
+            furnishing("gate_goods_oil_jug", "ceramic_water_pitcher", 361, 33, 43),
             entity("DebugLabel", 654, g - 1, 1, 1, name="temper_trade_counter", text=""),
             resident("dwarf_smith", "fantasy_goods_smith", "Talk to Temper", 716, w=39, h=53,
                      brain="keeps_to_its_tasks"),
@@ -368,6 +447,13 @@ def stock(key):
             paned_window(269, 202), prop("fantasy_millstones", 786, g, 285, 195),
             *framed_walk("flour_step", 384, g - 48, 128),
             *framed_walk("flour_loft", 480, loft, 320),
+            *framed_walk("mill_sleeping_gallery", 64, loft, 320),
+            prop("ranger_station_cot", 92, loft, 108, 35, name="rusk_bed", structure=True),
+            prop("ranger_station_cot", 218, loft, 86, 30, name="pip_bed", structure=True),
+            furniture("mill_puzzle_table", 178, 114, g - 36),
+            prop("history_star_compass", 196, g - 36, 42, 30),
+            prop("hill_guild_register", 244, g - 36, 34, 16),
+            entity("DebugLabel", 236, g - 1, 1, 1, name="mill_kitchen", text=""),
             prop("hill_mill_flour_sack", 527, loft, 36, 41),
             prop("hill_mill_flour_sack", 575, loft, 36, 41),
             prop("castle_kitchen_sacks", 903, g, 61, 44),
@@ -438,7 +524,8 @@ def build_house(key, generator):
     street, title, skin, width = HOUSES[key]
     n = list(HOUSES).index(key)
     # Put interiors in rows north of the outdoor map.
-    new_houses = ("hobford_rented_home", "hobford_mayor_home", "hobford_town_office", "hobford_forge_home")
+    new_houses = ("hobford_rented_home", "hobford_mayor_home", "hobford_town_office", "hobford_forge_home",
+                  "hobford_schoolhouse", "hobford_tailor_home", "hobford_practice_yard", "millstream_goose_cottage")
     if key in new_houses:
         at = (31104 + new_houses.index(key) * 896, 512)
     else:
