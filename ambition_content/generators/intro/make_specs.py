@@ -562,11 +562,11 @@ def workshop():
         # the room's line starts it (`while_live`, when the story calls it).
         entity("EncounterTrigger", 64, 0, 32, 32, id=RAID, name=f"{RAID}_trigger"),
         object_art("fantasy_workshop_barn_jamb", BARN_DOOR_X - 20, g, 64, 128),
-        # The barn door stands open by day. Garrett bars it at nightfall
-        # (`intro_door_barred`), and the raiders' charge breaks it open
-        # (the arrival scene clears the flag), so it never bars Scout in.
-        entity("LockWall", BARN_DOOR_X, g - DOOR_H, 24, DOOR_H, id="intro_barn_door", name="the barn door",
-               look="fantasy_workshop_barn_door", gated_by="not world.flag_set intro_door_barred"),
+        # Garrett fits the timber bar at night. A blast breaks the door.
+        entity("BreakablePlatform", BARN_DOOR_X, g - DOOR_H, 24, DOOR_H,
+               id="intro_barn_door", name="the barn door", look="fantasy_workshop_barn_door",
+               collision="Solid", trigger="OnHit", blast_only=True, max_hp=1.0, material="wood",
+               respawn="Persistent", present_when="world.flag_set intro_door_barred"),
         # Inside the barn the camera stops at the barn's front wall, so the
         # yard is out of shot until Scout goes out into it: the raiders come
         # up the yard unseen and are first seen in the doorway.

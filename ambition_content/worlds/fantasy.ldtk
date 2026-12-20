@@ -11,7 +11,7 @@
 	"iid": "ambition-intro-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 124235,
+	"nextUid": 124281,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "GridVania",
@@ -3941,6 +3941,43 @@
 						"id": "V_Bool",
 						"params": [ false ]
 					},
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
+				},
+				{
+					"identifier": "present_when",
+					"doc": null,
+					"__type": "String",
+					"uid": 124235,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": null,
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -13278,35 +13315,50 @@
 							]
 						},
 						{
-							"__identifier": "LockWall",
+							"__identifier": "BreakablePlatform",
 							"__grid": [82,15],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
-							"__smartColor": "#9E9E9E",
+							"__smartColor": "#D8A15D",
 							"__worldX": 1000,
 							"__worldY": 2608,
-							"iid": "LockWall-113843",
+							"iid": "BreakablePlatform-124280",
 							"width": 24,
 							"height": 112,
-							"defUid": 4084,
+							"defUid": 5000,
 							"px": [1320,240],
 							"fieldInstances": [
-								{ "__identifier": "id", "__type": "String", "__value": "intro_barn_door", "__tile": null, "defUid": 4082, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["intro_barn_door"]
-								}] },
-								{ "__identifier": "name", "__type": "String", "__value": "the barn door", "__tile": null, "defUid": 4083, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "the barn door", "__tile": null, "defUid": 5010, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["the barn door"]
 								}] },
-								{ "__identifier": "gated_by", "__type": "String", "__value": "not world.flag_set intro_door_barred", "__tile": null, "defUid": 104934, "realEditorValues": [{
+								{ "__identifier": "max_hp", "__type": "Float", "__value": 1.0, "__tile": null, "defUid": 5011, "realEditorValues": [{ "id": "V_Float", "params": [1.0] }] },
+								{ "__identifier": "respawn", "__type": "String", "__value": "Persistent", "__tile": null, "defUid": 5012, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["not world.flag_set intro_door_barred"]
+									"params": ["Persistent"]
 								}] },
-								{ "__identifier": "look", "__type": "String", "__value": "fantasy_workshop_barn_door", "__tile": null, "defUid": 106405, "realEditorValues": [{
+								{ "__identifier": "collision", "__type": "LocalEnum.BreakablePlatformCollision", "__value": "Solid", "__tile": null, "defUid": 5014, "realEditorValues": [] },
+								{ "__identifier": "trigger", "__type": "String", "__value": "OnHit", "__tile": null, "defUid": 5015, "realEditorValues": [] },
+								{ "__identifier": "id", "__type": "String", "__value": "intro_barn_door", "__tile": null, "defUid": 105133, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["intro_barn_door"]
+								}] },
+								{ "__identifier": "material", "__type": "String", "__value": "wood", "__tile": null, "defUid": 109668, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["wood"]
+								}] },
+								{ "__identifier": "look", "__type": "String", "__value": "fantasy_workshop_barn_door", "__tile": null, "defUid": 110096, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["fantasy_workshop_barn_door"]
+								}] },
+								{ "__identifier": "blast_only", "__type": "Bool", "__value": true, "__tile": null, "defUid": 118985, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set intro_door_barred", "__tile": null, "defUid": 124235, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set intro_door_barred"]
 								}] }
 							]
 						},
