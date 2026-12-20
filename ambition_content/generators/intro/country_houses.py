@@ -376,11 +376,21 @@ def stock(key):
             lamp("mill_work_lamp", 677, 167),
         ]
     if key == "meadow_bothy":
+        loft = g - 128
+        table = g - 38
         return [
-            paned_window(320, 225), *hearth(key, 578, 154, 170),
-            prop("port_tavern_stool", 496, g, 31, 38),
-            furnishing("bothy_lidded_crock", "ceramic_lidded_crock", 223, 38, 37),
-            prop("fantasy_textile_rack", 377, g, 125, 82),
+            *hearth(key, 578, 154, 170),
+            *framed_walk("bothy_loft", 32, loft, 384),
+            *framed_walk("bothy_step", 416, g - 64, 80),
+            paned_window(174, loft - 3),
+            *[prop("ranger_station_cot", x, loft, 105, 33,
+                   name=f"bothy_bed_{i}", structure=True)
+              for i, x in enumerate((58, 174, 290))],
+            prop("fantasy_textile_rack", 159, g, 103, 75),
+            furniture("bothy_table", 296, 100, table),
+            prop("port_tavern_meal", 315, table, 59, 17),
+            prop("port_tavern_stool", 264, g, 30, 22),
+            furnishing("bothy_lidded_crock", "ceramic_lidded_crock", 438, 38, 37),
             # Mutton comes home here in the evening (shepherd_day); he is
             # placed once, on the meadow, so there is one of him.
             entity("DebugLabel", 539, g - 1, 1, 1, name="bothy_hearth", text=""),
