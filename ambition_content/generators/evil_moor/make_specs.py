@@ -61,8 +61,8 @@ SPEC_OUT = Path(tempfile.gettempdir()) / "ambition_evil_moor_specs"
 SPEC_OUT.mkdir(exist_ok=True)
 sys.path.insert(0, str(TOOL_SPECS))
 
-from district_kit import WALL, WORLDS, add_entities, breakable_wall, door, edge, entity, ledge, make_rooms, paint, resident, room, run, sign, solid, start  # noqa: E402
-from district_scenery import piece  # noqa: E402
+from district_kit import WALL, WORLDS, add_entities, breakable_wall, door, edge, entity, ledge, make_rooms, paint, prop, resident, room, run, sign, solid, start  # noqa: E402
+from district_scenery import body_box, piece  # noqa: E402
 
 WORLD = WORLDS / "evil.ldtk"
 GENERATOR = "game/ambition_map_assets/ambition_content/generators/evil_moor/make_specs.py"
@@ -280,6 +280,52 @@ HAMLET_PIECES = (
 )
 
 
+# The doors line up with the two lit cottage doors west of the bakery.
+BELLOWS = "evil_bellows_cottage"
+CRUMB = "evil_crumb_cottage"
+
+
+def cottage(rid):
+    w, h, g = 960, 416, 352
+    crier = rid == BELLOWS
+    paper = "claret" if crier else "green"
+    dogs = ("ink", "frank") if crier else ("biscuit", "pepper")
+    e = [
+        entity("SceneryCard", 0, 0, w, g, id="wallpaper", kind=f"math_hotel_wall_{paper}",
+               depth=-64.0, repeat_x=3, foot=0.99),
+        solid("floor", 0, g, w, h - g),
+        solid("ceiling", 0, 0, w, 32),
+        solid("west_wall", 0, 32, WALL, g - 32),
+        solid("east_wall", w - WALL, 32, WALL, g - 32),
+        door("front_door", "out to Lower Godwin", 48, g, HAMLET, f"hamlet_{rid}"),
+        start(rid, 144, g),
+    ]
+
+    def furnish(item, x, bottom=g):
+        kind = "math_hotel_" + item
+        _, _, width, height = body_box(kind)
+        e.append(prop(item, kind, x, bottom - round(height/2), round(width/2), round(height/2)))
+
+    furnish("window", 214 if crier else 486, 244)
+    furnish("floor_lamp", 704)
+    furnish("bed_single_blue" if crier else "bed_single_cream", 758)
+    if crier:
+        furnish("writing_desk", 146)
+        furnish("chair", 274)
+        furnish("trunk", 550)
+        furnish("painting_harbour", 800, 204)
+    else:
+        furnish("stove", 145)
+        furnish("kitchen_table", 394)
+        furnish("armchair", 616)
+    for dog, x in zip(dogs, (350, 628) if crier else (286, 556)):
+        e.append(entity("NpcSpawn", x - 32, g - 64, 64, 64, character_id=f"npc_dog_{dog}_booties",
+                        dialogue_id=f"godwin_{dog}", prompt=f"Greet {dog.title()}", patrol_radius=108.0))
+    return rid, room(rid, e, at=(-6800 if crier else -5760, 1600), size=(w, h), biome="castle_godwin",
+                     music="crooked_lantern", bg="#382325", generator=GENERATOR,
+                     title="BARNABY BELLOWS' COTTAGE" if crier else "PRUDENCE CRUMB'S COTTAGE")
+
+
 def hamlet():
     w = HAMLET_W
     p0, p1, py = HAMLET_PLATFORM
@@ -298,7 +344,7 @@ def hamlet():
         ledge("crier_platform", p0, py, p1 - p0),
         # The bell tower: its ladder (`main`) up out of the room's top to the
         # hill.
-        piece("hamlet_belltower", BELL_TOWER[0] - 20, 0, name="hamlet_belltower"),
+        prop("hamlet_belltower", "hamlet_belltower", 1024, 4, 152, FLOOR - 4),
         entity("LoadingZone", BELL_TOWER[0], 0, BELL_TOWER[1] - BELL_TOWER[0], 16, id="hamlet_belltower_top",
                name="up the bell tower to Gallows Hill", activation="EdgeExit", target_room=HILL,
                target_zone="hill_belltower", bidirectional=True),
@@ -306,6 +352,8 @@ def hamlet():
         sign("hamlet_sign_bell_hours", 1262, 441, "Rung at dusk, at dawn, and whenever.", 256),
         resident("npc_evil_bellows", "evil_bellows", 1320, py),
         resident("npc_evil_crumb", "evil_crumb", 780, FLOOR),
+        door(f"hamlet_{BELLOWS}", "into Barnaby Bellows' cottage", 208, FLOOR, BELLOWS, "front_door"),
+        door(f"hamlet_{CRUMB}", "into Prudence Crumb's cottage", 455, FLOOR, CRUMB, "front_door"),
         door("hamlet_bakery_door", "into Crumb's bakery", BAKERY_DOOR_X, FLOOR, BAKERY, "bakery_door"),
         sign("hamlet_sign", 400, 400, "LOWER GODWIN", 296),
         sign("hamlet_sign_twin", 400, 426, "Twinned with nowhere, by order.", 296),
@@ -600,7 +648,7 @@ entities:
 def main(argv):
     paths = []
     # The inn first (it moves out of the catacombs' way), then the crypt.
-    for rid, text in (inn(), crypt(), ossuary(), catacombs(), ridge(), hill(), bakery(), hamlet(), allotments(), moor()):
+    for rid, text in (inn(), crypt(), ossuary(), catacombs(), ridge(), hill(), bakery(), cottage(BELLOWS), cottage(CRUMB), hamlet(), allotments(), moor()):
         path = SPEC_OUT / f"{rid}.ron"
         path.write_text(text)
         print(path)
