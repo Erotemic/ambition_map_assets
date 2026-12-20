@@ -509,7 +509,7 @@ def workshop():
         # The hub's door comes out here (one way: nothing leads back).
         entity("LoadingZone", x0 + 64, 198, 48, 96, id="wake_room_arrival", name="wake room arrival", activation="Door",
                presentation="SceneArt"),
-        *slate("workshop_sign_cart", x0 + 128, 116, "DO NOT SWITCH ON UNTIL FINISHED", 300),
+        house_prop("workshop_assembly_plan", x0 + 10, 182, 140, 88, name="Scout assembly drawing", structure=True),
         solid("test_plinth", PLINTH[0], PLINTH[2], PLINTH[1] - PLINTH[0], g - PLINTH[2]),
         sign("intro_training_landing", (PLINTH[0] + PLINTH[1]) // 2, PLINTH[2] - 12, "▼", 24),
         solid("loft_crate", LOFT_CRATE[0], LOFT_CRATE[2], LOFT_CRATE[1] - LOFT_CRATE[0], g - LOFT_CRATE[2]),
@@ -520,29 +520,23 @@ def workshop():
         entity("PickupSpawn", 372, LOFT[2] - 28, 24, 24, name="a can of oil", kind="health:2"),
         breakable_prop("workshop_loft_pot", "ceramic_wide_bowl", 272, LOFT[2], 44, 26,
                        respawn="OnRoomReload"),
-        *slate("workshop_sign_loft", 270, LOFT[2] - 64, "GAUGES GO BACK ON THE SHELF", 260),
         entity("ShrineSpawn", 124, g - 76, 48, 76, id="workshop_recharge", name="Workshop charger"),
-        house_prop("castle_workshop_control", 232, g, 68, 60, name="Charger rest controls"),
-        entity("Switch", 248, g - 54, 36, 50, id="workshop_overnight_rest", name="Overnight rest control",
+        house_prop("workshop_charge_station", 123, g, 180, 96, name="Charger rest controls", structure=True),
+        entity("Switch", 242, g - 68, 36, 50, id="workshop_overnight_rest", name="Overnight rest control",
                prompt="Rest until night", action="Activate", on_activate="world.set_flag intro_charger_used true"),
-        *slate("workshop_sign_charger", 211, g - 127, "CHARGER", 120),
+        *slate("workshop_sign_charger", 68, g - 95, "CHARGER", 96),
         npc("npc_creator", "creator_intro", "Talk to Garrett", CREATOR_X, g),
         mark("alice_visit", ALICE_VISIT_X, g - 24),
         mark("intro_writing_station", 1012, g - 24),
-        house_prop("math_hotel_writing_desk", 1018, g, 50, 38, name="Garrett's writing desk", structure=True),
-        house_prop("port_tavern_stool", 997, g, 30, 15, name="Garrett's seat", structure=True),
-        house_prop("port_tavern_stool", ALICE_VISIT_X - 15, g, 30, 15, name="Alice's seat", structure=True),
-        # The stations the Creator walks to are the slates over them.
-        *slate("intro_practice_station", 700, g - 136, "PRACTICE", 120),
+        house_prop("workshop_manuscript_desk", 1008, g, 68, 74, name="Garrett's writing desk", structure=True),
+        house_prop("port_tavern_stool", 991, g, 26, 19, name="Garrett's seat", structure=True),
+        house_prop("port_tavern_stool", ALICE_VISIT_X - 5, g, 26, 19, name="Alice's seat", structure=True),
+        mark("intro_practice_station", 700, g - 32),
         entity("EnemySpawn", 463, g - 56, 34, 56, name="workshop_practice_bag",
                brain="sandbag_infinite", character_id="practice_sandbag", respawn="OnRoomReenter"),
         breakable_prop("workshop_practice_jar", "ceramic_green_stoneware_jar", 636, g, 35, 44,
                        respawn="OnRoomReload"),
-        *slate("workshop_sign_sandbag", 450, g - 112, "STRIKE TEST", 120),
-        *slate("intro_bench_station", 1060, BENCH[2] - 64, "PAPERS. DO NOT TIDY.", 180),
-        # Fewer slates than once: at play scale each is a banner, and a row of
-        # them read as a menu over the first room (the LOAD TEST and KEEP
-        # CLEAR slates went; KEEP CLEAR covered the bench's).
+        mark("intro_bench_station", 1060, g - 32),
         # Where the raiders form up when the door is down: on the floor
         # between Scout and the doorway, the first at the door and the rest
         # toward the bench (`actor.form_up` with negative spacing). A mark
@@ -573,7 +567,6 @@ def workshop():
         # (the arrival scene clears the flag), so it never bars Scout in.
         entity("LockWall", BARN_DOOR_X, g - DOOR_H, 24, DOOR_H, id="intro_barn_door", name="the barn door",
                look="fantasy_workshop_barn_door", gated_by="not world.flag_set intro_door_barred"),
-        *slate("workshop_sign_door", BARN_DOOR_X - 160, 116, "SHUT THE DOOR. THE HENS GET IN.", 300),
         # Inside the barn the camera stops at the barn's front wall, so the
         # yard is out of shot until Scout goes out into it: the raiders come
         # up the yard unseen and are first seen in the doorway.
@@ -587,8 +580,8 @@ def workshop():
         # or the yard Scout is: a fight carries Scout out into the yard, and a
         # strip at the door was already behind him.
         entity("CutsceneTrigger", WALL, 32, w - 2 * WALL, g - 32, cutscene="creator_final_fragment", after_encounter=RAID),
-        house_prop("fantasy_cave_wet_tile", front, g, w - front, g, name="western cliff", structure=True),
-        house_prop("falls_cascade", 1552, g, 132, g, name="the western falls", structure=True),
+        house_prop("fantasy_barrow_wet_rock_face", front, g, w - front, g, name="western cliff", structure=True),
+        house_prop("fantasy_cave_water_cascade", 1524, g, 188, g, name="the western falls", structure=True),
         *[object_art("fantasy_flagstone_ledge", x, g, 112, 52, name=f"bank {x}") for x in (1456, 1664)],
         *grass("workshop_yard", ((1382, g), (1601, g), (1676, g), (1772, g), (1864, g))),
         open_edge("workshop_to_lane", "out into the lane", w - WALL, g, LANE, "lane_from_workshop"),
