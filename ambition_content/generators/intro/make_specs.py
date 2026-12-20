@@ -905,8 +905,8 @@ def clearing():
         front("clearing_gate_office", 1100, hi, height=84),
         # On the office's front, between the eaves and the window: a line
         # does not wrap, so two short ones over the office's middle.
-        sign("clearing_sign_post", 1056, hi - 186, "GATE OFFICE", 100),
-        sign("clearing_sign_hours", 1056, hi - 162, "BY APPOINTMENT", 120),
+        entity("DebugLabel", 996, hi - 178, 120, 16, name="clearing_sign_post", text="GATE OFFICE", category="Custom"),
+        entity("DebugLabel", 996, hi - 162, 120, 16, name="clearing_sign_hours", text="BY APPOINTMENT", category="Custom"),
         # The gatekeeper, at the office door on the road's side of the barrier.
         npc("npc_valley_gatekeeper", "valley_gatekeeper", "Talk to the gatekeeper", 1010, hi),
         # Alice and Bob wait at the gate from when Bob is free until they
@@ -1047,7 +1047,9 @@ def siding():
         # The goblins' crate: its consignment label is its name.
         entity("ChestSpawn", 1560, g - 58, 76, 58, name="1 CASE, LOCKED. PAID BY THE POUND.", reward="currency:4",
                look="hill_goblins_crate"),
-        entity("Switch", 1700, g - 32, 24, 32, id=f"{YARD_FIGHT}_again", name="the platform bell",
+        # The feet stop ten pixels above the base of the 216-pixel frame.
+        object_art("bell_with_stand", 1651, g + 4, 90, 94, name="camp signal bell"),
+        entity("Switch", 1669, g - 68, 54, 52, id=f"{YARD_FIGHT}_again", name="the platform bell",
                prompt="Ring the platform bell", target_encounter=YARD_FIGHT, action="ResetEncounter"),
         start(rid, 200, g),
     ]
@@ -2913,7 +2915,14 @@ def mountain_pass():
                gated_by=f"world.flag_set {PASS_GALLERY_OPEN}", look="hill_gate_barrier"),
         entity("LockWall", 1696, 496, 16, 64, id="high_pass_gallery_east", name="east gallery shutter",
                gated_by=f"world.flag_set {PASS_GALLERY_OPEN}", look="hill_gate_barrier"),
-        entity("Switch", 656, summit - 32, 24, 32, id=PASS_WINCH, name="the gallery winch",
+        *[house_prop("fantasy_joinery_post", x, summit, 13, 108,
+                     name=f"winch upright {x}", structure=True) for x in (628, 695)],
+        house_prop("fantasy_joinery_walk", 619, summit - 99, 98, 12, name="winch beam", structure=True),
+        object_art("barrow_mechanism_belt", 656, summit - 34, 7, 59, name="winch west chain"),
+        object_art("barrow_mechanism_belt", 673, summit - 34, 7, 59, name="winch east chain"),
+        object_art("barrow_mechanism_sheave", 654, summit - 75, 28, 28, name="winch pulley"),
+        object_art("barrow_mechanism_crank", 636, summit - 8, 64, 64, name="winch handle"),
+        entity("Switch", 636, summit - 72, 64, 64, id=PASS_WINCH, name="the gallery winch",
                prompt="Open the service gallery", action="ToggleFlag", on_activate=f"world.set_flag {PASS_GALLERY_OPEN} true"),
         edge("pass_to_ascent", "down to the workshop ridge", w - WALL, 560, MOUNTAIN_ASCENT, "ascent_to_pass"),
         edge("pass_to_descent", "across the divide", 0, 304, MOUNTAIN_DESCENT, "descent_to_pass"),
