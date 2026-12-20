@@ -764,14 +764,15 @@ def meadow():
         edge("meadow_from_woods", "into the woodland", 0, lo, WOODS, "woods_to_meadow", h=LOW_FLOOR),
         solid("viaduct_east_abutment", 0, hi, WALL, PRECINCT_H - hi),
         open_edge("meadow_to_viaduct", "GA high road", 0, hi, VIADUCT, "viaduct_to_meadow"),
-        ledge("western_meadow_road", 0, hi, 2400),
+        # Leave the last step open to the sky so a jump can land on it.
+        ledge("western_meadow_road", 0, hi, 2064),
         *stake_board("meadow_high_road", 546, hi, "WORKSHOP WEST", "GA PASS ONLY"),
         edge("meadow_to_lower_meadow", "follow the road to Hobford", w - WALL, lo,
              LOW_MEADOW, "lower_meadow_from_meadow", h=LOW_FLOOR),
         open_edge("meadow_to_clearing", "on to the GA gate", w - WALL, hi, CLEARING, "clearing_from_meadow"),
         *stake_board("meadow_sign_fork", 278, lo, "HOBFORD EAST", "GA GATE ABOVE"),
         *[ledge(f"meadow_approach_{n}", x, y, 240) for n, (x, y) in enumerate(approaches)],
-        ledge("upper_meadow_road", 2400, hi, w - 2400),
+        ledge("upper_meadow_road", 2176, hi, w - 2176),
         piece("hill_meadow_hut", terrace_x, terrace_y - 196),
         front("meadow_bothy", terrace_x + 60, terrace_y),
         npc("npc_companion_dog", "hobford_dog", "Greet the dog", terrace_x + 155, terrace_y,
@@ -790,7 +791,7 @@ def meadow():
     ]
     # Keep the opening between the posts clear for the cottage and its door.
     posts = [post(x, hi, lo) for x in (16, 224, 432, 640, 864, 1088, 1184, 1424, 1648, 1872,
-                                      2096, 2320, 2512, 2704, 2896, w - 32)]
+                                      2048, 2176, 2320, 2512, 2704, 2896, w - 32)]
     return build(rid, e, "THE MEADOW", COUNTRY_MUSIC,
                  extra=spatial_backdrop(rid) + "\n    " + intgrid_ron(structure=posts))
 
