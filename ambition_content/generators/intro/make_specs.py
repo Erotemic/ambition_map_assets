@@ -580,9 +580,7 @@ def workshop():
         # or the yard Scout is: a fight carries Scout out into the yard, and a
         # strip at the door was already behind him.
         entity("CutsceneTrigger", WALL, 32, w - 2 * WALL, g - 32, cutscene="creator_final_fragment", after_encounter=RAID),
-        house_prop("fantasy_barrow_wet_rock_face", front, g, w - front, g, name="western cliff", structure=True),
-        house_prop("fantasy_cave_water_cascade", 1524, g, 188, g, name="the western falls", structure=True),
-        *[object_art("fantasy_flagstone_ledge", x, g, 112, 52, name=f"bank {x}") for x in (1456, 1664)],
+        house_prop("hill_western_falls", front, g, w - front, g, name="the western falls", structure=True),
         *grass("workshop_yard", ((1382, g), (1601, g), (1676, g), (1772, g), (1864, g))),
         open_edge("workshop_to_lane", "out into the lane", w - WALL, g, LANE, "lane_from_workshop"),
     ]
@@ -681,12 +679,12 @@ def lane():
         # (Its "SURVEY STATION" board stood on the mail stop's: the tripod and
         # the tent say what the station is.)
         solid("valley_floor", BANK_TOP, lo, w - BANK_TOP, h - lo),
-        *[house_prop("fantasy_cave_granite_tile", x, lo, 300, 160, name=f"adit stone {x}", structure=True)
-          for x in range(0, BANK_TOP, 300)],
-        *[part for n, x in enumerate((128, 528, 880, 1140)) for part in lamp(f"approach_{n}", x, lo - 106)],
-        object_art("fantasy_cave_granite_overhang", 1008, lo - 112, 224, 56, name="cliff lip"),
+        *[piece("hill_salt_gallery", x, lo - 160, name=f"adit stone {x}") for x in (0, 400)],
+        piece("hill_salt_mouth", BANK_TOP - 400, lo - 256),
+        *[entity("LightSource", x - 16, lo - 118, 32, 32, name=f"mine approach {x}", radius=126.,
+                 color="#ffb25b", intensity=.8) for x in (93, 293, 493, 693, 893, 1093)],
         edge("lane_to_salt_mine", "Into the Salt Mine", 0, lo, SALT_ADIT, "adit_to_lane", h=160),
-        *stake_board("lane_mine_board", 1312, lo, "SALT MINE", "WEST"),
+        sign("lane_mine_board", BANK_TOP + 98, lo - 60, "SALT MINE", 94),
         *[mark(f"salt_mine_rally_{n}", 1360 + n * 76, lo - 1) for n in range(5)],
         *[part for n, (x, top) in enumerate(CLIFF_STEPS) for part in (
             ledge(f"cliff_step_{n}", x, top, 144),
@@ -1082,12 +1080,15 @@ STONES = [(592, 672), (752, 832), (912, 992), (1072, 1152), (1216, 1280)]
 def river_stair(name, shaft, bank, height, destination, zone, player_label):
     """Leave a continuous deck over the route down to the river."""
     a, b = shaft
+    notice = (slate(f"{name}_sign", b + 106, bank - 42, "DROP TO RIVER", 180)
+              if destination == LOWER_RIVER else
+              stake_board(f"{name}_sign", b + 108, bank, "RIVER WALK", "DROP THROUGH"))
     return [
         ledge(f"{name}_grate", a - 16, bank, b - a + 32),
-        house_prop("fantasy_cave_wet_tile", a, height, b - a, height - bank, name=f"{name}_cut", structure=True),
+        object_art("fantasy_cave_wet_wall", a, height, b - a, height - bank, name=f"{name}_cut"),
         *drop_shaft_steps(name, shaft, range(bank + 48, height - 16, 48), height),
         shaft_exit(name, player_label, shaft, height - WALL, destination, zone),
-        *stake_board(f"{name}_sign", a - 112, bank, "RIVER WALK", "DROP THROUGH"),
+        *notice,
     ]
 
 
@@ -1117,10 +1118,10 @@ def headwaters():
         e += [ledge(f"falls_step_{n}", left, top, 160),
               object_art("fantasy_flagstone_ledge", left, top + 24, 160, 24, name=f"falls ledge {n}")]
     e += [
-        ledge("falls_bank", 1136, foot, w - 1136),
+        solid("falls_bank", 1136, foot, w - 1136, 64),
         object_art("fantasy_cave_rimstone_terrace", 1136, foot + 80, w - 1136, 80),
-        *lamp("falls", 1136, shelf - 112),
-        *lamp("pool", 1088, foot - 160),
+        *lamp("falls", 1184, shelf - 112, shelf + 64),
+        *lamp("pool", 1088, foot - 160, foot - 64),
         entity("ChestSpawn", 88, foot + 64 - 58, 76, 58, name="a waterlogged box", reward="currency:25"),
     ]
     return build(FALLS, e, "THE WESTERN FALLS", COUNTRY_MUSIC, look="cave", bg="#283d49")
@@ -1180,8 +1181,13 @@ def river_reach(rid):
         if w - x <= span + 400:
             span, rise = w - x, 0
         y = g - rise
-        e += [ledge(f"bank_{n}", x, y, span),
-              object_art(bank, x, g + 64, span, rise + 64, name=f"river shelf {n}")]
+        # Close each bank below the exit. A swimmer must surface
+        # before the crossing.
+        if x == 0 or x + span == w:
+            e.append(solid(f"bank_{n}", x, y, span, rise + 64))
+        else:
+            e.append(ledge(f"bank_{n}", x, y, span))
+        e.append(object_art(bank, x, g + 64, span, rise + 64, name=f"river shelf {n}"))
         if rise:
             e += [piece("hill_stream_rock", x + 22, g, name=f"river rock {n}")]
         elif n % 3 == 0 and x > 0:
@@ -1214,9 +1220,14 @@ def river_reach(rid):
         e += [
             shaft_exit(source, f"Up to {title.lower()}", shaft, 0, up, target),
             *shaft_steps(rid, source, shaft, g, (320, 256, 192, 128)),
-            supports(center - 112, 128, 224, g + 64 - 128, rails=False),
+            *[house_prop("fantasy_joinery_post", center + dx, base, 15, 160,
+                         name=f"{source}_post_{dx}_{base}", structure=True)
+              for dx in (-91, -36, 46) for base in (288, 448)],
+            *[house_prop("fantasy_joinery_knee", center + dx + 12, top + 39, 28, 32,
+                         name=f"{source}_knee_{top}", structure=True)
+              for dx, top in ((-36, 128), (-91, 192), (46, 256), (-91, 320))],
             *stake_board(f"{source}_sign", center - 244, g, title, "JUMP UP"),
-            *lamp(source, center + 124, 96),
+            *lamp(source, center + 124, 96, g + 64),
             object_art("fantasy_cave_water_cascade", center + 212, g + 20, 112, g + 20),
         ]
     return build(rid, e, titles[rid], COUNTRY_MUSIC, look="cave", bg="#273f48")
@@ -1685,9 +1696,11 @@ LAMPS = [(250, 92), (680, 186), (1540, 200), (1808, 224), (2688, 216)]
 LAMP_RADIUS = 260
 
 
-def lamp(n, x, y):
-    """A lantern on its bracket at (x, y), and its light at the glass."""
+def lamp(n, x, y, ground):
+    """Set the bracket in a post and center the light on the glass."""
     return [
+        house_prop("fantasy_joinery_post", x - 12, ground, 15, ground - y + 6,
+                   name=f"lamp post {n}", structure=True),
         piece("hill_salt_run_lantern", x, y, name=f"lantern {n}"),
         entity("LightSource", x + 15 - 16, y + 26 - 16, 32, 32, name=f"salt_run_lamp_{n}", radius=float(LAMP_RADIUS),
                color="#ffc070", intensity=0.95),
@@ -1696,6 +1709,7 @@ def lamp(n, x, y):
 
 #: The run is dark: it is under the hill (dark rooms, DR1).
 UNDERGROUND_DARK = '\n    darkness: 75,\n    ambient: "#0a0806",'
+MINE_LIGHT = '\n    darkness: 58,\n    ambient: "#251e22",'
 BARROW_LIGHT = '\n    darkness: 55,\n    ambient: "#291e19",'
 TOMB_LIGHT = '\n    darkness: 44,\n    ambient: "#26212c",'
 
@@ -1703,8 +1717,8 @@ TOMB_LIGHT = '\n    darkness: 44,\n    ambient: "#26212c",'
 def salt_adit():
     """Walk west into the mountain and descend to the east working."""
     w, top, bottom = ADIT_W, ADIT_TOP, ADIT_BOTTOM
-    steps = [(544, top + 64), (416, top + 128), (288, top + 192), (160, top + 256)]
-    check_reach(SALT_ADIT, [("lower road", bottom), *[("salt ledge", y) for _, y in reversed(steps)], ("upper road", top)])
+    steps = [(528, top + 64, 128), (400, top + 128, 112), (272, top + 192, 112), (144, top + 256, 112)]
+    check_reach(SALT_ADIT, [("lower road", bottom), *[("salt ledge", y) for _, y, _ in reversed(steps)], ("upper road", top)])
     e = [
         solid("rock_face", 0, 0, WALL, bottom - 160),
         edge("adit_to_falls", "Toward the falls", 0, bottom, FALLS, "falls_to_adit", h=160),
@@ -1713,20 +1727,23 @@ def salt_adit():
         solid("lower_road", 0, bottom, w, 96),
         edge("adit_to_lane", "Back to the cliff", w - WALL, top, LANE, "lane_to_salt_mine", h=160),
         edge("adit_to_run", "Into the workings", w - WALL, bottom, SALT_RUN, "salt_run_from_adit", h=192),
-        *[ledge(f"adit_step_{n}", x, y, 160) for n, (x, y) in enumerate(steps)],
-        *[object_art("fantasy_flagstone_ledge", x, y + 26, 160, 26, name=f"adit stone {n}")
-          for n, (x, y) in enumerate(steps)],
-        *lamp("mouth", 815, top - 152),
-        *lamp("turn", 352, top + 48),
-        *lamp("foot", 82, bottom - 144),
-        *lamp("workings", 770, bottom - 188),
+        *[ledge(f"adit_step_{n}", x, y, width) for n, (x, y, width) in enumerate(steps[:-1])],
+        solid("adit_step_3", *steps[-1], 64),
+        *[object_art("fantasy_flagstone_ledge", x, y + 26, width, 26, name=f"adit stone {n}")
+          for n, (x, y, width) in enumerate(steps)],
+        entity("LightSource", w - 64, top - 96, 32, 32, name="daylight at the adit", radius=360.,
+               color="#c9efff", intensity=1.2),
+        *lamp("mouth", 904, top - 152, top),
+        *lamp("turn", 352, top + 48, top + 192),
+        *lamp("foot", 82, bottom - 144, bottom),
+        *lamp("workings", 770, bottom - 188, bottom),
         *stake_board("adit_daylight", 784, top, "DAYLIGHT EAST", "MINE BELOW"),
-        *stake_board("adit_west", 206, bottom, "FALLS WEST", "MINE EAST"),
+        *stake_board("adit_west", 206, bottom - 64, "FALLS WEST", "MINE EAST"),
         house_prop("history_salt_slabs", 96, bottom, 86, 46, name="abandoned salt"),
         start(SALT_ADIT, 856, top),
     ]
     return build(SALT_ADIT, e, "THE SALT ADIT", "vault_in_the_dark", look="cave", bg="#0c0a08",
-                 extra=UNDERGROUND_DARK)
+                 extra=MINE_LIGHT)
 
 
 def salt_run():
@@ -1759,14 +1776,14 @@ def salt_run():
     race_top = next(top for a, _, top in RUN_FLOOR if a == x0)
     e += [
         edge("salt_run_from_adit", "Back up to the cliff", 0, 192, SALT_ADIT, "adit_to_run", h=192),
-        *lamp("adit", 112, 32),
+        *lamp("adit", 112, 32, 192),
         *stake_board("mine_direction", 400, 240, "BRINE CHANNEL", "OAK EXIT EAST"),
         mark("salt_mine_entry_watch", 5496, 191),
         mark("salt_mine_supply_stop", 5576, 191),
         mark("salt_mine_sample", 5656, 191),
         mark("salt_mine_middle_watch", 5736, 191),
         mark("salt_mine_forward_watch", 5816, 191),
-        *lamp("survey", 5630, 72),
+        *lamp("survey", 5630, 72, 192),
         house_prop("history_salt_slabs", 5670, 192, 78, 41, name="A freshly cut salt seam"),
         *[house_prop("history_salt_slabs", x, top, 60, 32, name=f"cut salt {n}")
           for n, (x, top) in enumerate(((532, 288), (1548, 352), (2496, 400), (5130, 304)))],
@@ -1794,7 +1811,7 @@ def salt_run():
         entity("PickupSpawn", (CHIMNEY_NICHE[0] + CHIMNEY_NICHE[1]) // 2 - 16, CHIMNEY_NICHE[2] - 28, 32, 28,
                name="a gate authorization device", kind=f"item:{GATE_DEVICE}", respawn="Never",
                sprite="barrow_salvage_receiver"),
-        *[part for n, (x, y) in enumerate(LAMPS) for part in lamp(n, x, y)],
+        *[part for n, (x, y) in enumerate(LAMPS) for part in lamp(n, x, y, next(top for a, b, top in RUN_FLOOR if a <= x < b))],
         entity("PickupSpawn", 3920, 400 - 28, 24, 24, name="a lost wage packet", kind="currency:30"),
         *[ledge(f"root_board_{n}", a, top, b - a) for n, (a, b, top) in enumerate(ROOTS)],
         # The brine cavern. Its slug is the mine's big beast: it crawls the
@@ -1815,7 +1832,7 @@ def salt_run():
         entity("ChestSpawn", BRINE_CAVERN[1] - 110, 400 - 58, 76, 58, name="the salt-cutters' strongbox",
                reward="currency:25", renews=True),
         sign("salt_run_sign_strongbox", BRINE_CAVERN[1] - 72, 400 - 120, "CUTTERS' SHARE. RESTOCKED EACH REST.", 300),
-        *lamp("roots", 5120, 172),
+        *lamp("roots", 5120, 172, 304),
         *stake_board("mine_ascent", 4970, 352, "TO THE WOODS", "UP THE STEPS"),
         piece("hill_salt_run_ladder", w - WALL - 112, 0, name="the roots ladder"),
         torch("salt_run_roots_light", w - WALL - 130, 96, 176),
@@ -1826,7 +1843,7 @@ def salt_run():
         start(rid, 238, RUN_FLOOR[0][2]),
     ]
     return build(rid, e, "THE SALT MINE", "vault_in_the_dark", look="cave", bg="#0c0a08", dangerous=True,
-                 extra=UNDERGROUND_DARK)
+                 extra=MINE_LIGHT)
 
 
 # -------------------------------------------------------------- the fell
