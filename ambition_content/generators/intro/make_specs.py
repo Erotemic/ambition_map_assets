@@ -176,10 +176,11 @@ FELL_W, FELL_H, FELL_FLOOR = 2240, 1280, LOW_FLOOR
 #: workshop is west of it, ending there.
 COUNTRY_X = 1600
 
-#: The salt run, under the valley: its west end under the millstream's
-#: hollow (400 into the millstream), its east end under the woods' hollow
-#: oak. Its top is the valley rooms' bottom.
-SALT_RUN_X = COUNTRY_X + LANE_W - 416
+#: Align the west arch with the entrance below the workshop.
+BANK_TOP = 1200
+MINE_MOUTH = BANK_TOP + 112
+MINE_ARCH = 160
+SALT_RUN_X = COUNTRY_X + MINE_MOUTH - MINE_ARCH
 SALT_RUN_W = 3 * COUNTRY_W - 400 - (COUNTRY_W - 1840)
 
 
@@ -289,8 +290,7 @@ ROOMS_AT = {
     DRAGON_CAVE: ((-9872, 2176), (1792, 704)),
     # The guild's trophy room: over the village's east half.
     GUILD: ((8528, 1536), (GUILD_W, GUILD_H)),
-    # The salt run: under the valley, from behind the mill wheel to the
-    # woods' hollow oak.
+    # The salt run connects the workshop cliff to the hollow oak.
     SALT_RUN: ((SALT_RUN_X, LOWER_Y + LOW_H), (SALT_RUN_W, LOW_H)),
     # The town under the gate stack (not level 1).
     MARKET: ((GATE_STACK_WEST - MARKET_W, STREET_WORLD_Y - 608), (MARKET_W, 768)),
@@ -582,13 +582,9 @@ def workshop():
 
 # ------------------------------------------------------------- the lane
 
-#: Bob surveys the bank landing on the day before the raid. After the raid
-#: night (`intro_raid_ready`) he has gone to survey the Barrows.
-#: The bank path down from the barn's level to the stream's: two pitches,
-#: and a landing between them where the mill's sign stands.
-BANK_TOP = 1200
-BANK_LANDING = (1952, 2368, COUNTRY_FLOOR + 304)
-BANK_FOOT = 3120
+# The road passes below the last ledge. The entrance is in the rock
+# face under the workshop. The first two landings leave the arch clear.
+CLIFF_STEPS = [(BANK_TOP + 96 * n, COUNTRY_FLOOR + 64 * (n + 1)) for n in range(9)]
 
 
 #: How far up the camera looks on a hilltop (world px, negative is up): the
@@ -637,19 +633,16 @@ def ridge_steps():
 #: crates beside it (x, top: 64 over the landing), and its boughs (name, x0
 #: and x1 from the oak's x, height over the landing), each a hop up.
 LANE_OAK_X = 2148
-LANE_CRATES = (2200, COUNTRY_FLOOR + 304 - 64)
+LANE_CRATES = (2200, VALLEY_FLOOR - 64)
 LANE_OAK_BOUGHS = [("lane_oak_low_bough", 84, 196, 128), ("lane_oak_high_bough", -12, 160, 192)]
 
 
 def lane():
-    """HOBFORD LANE. The first open air: the lane outside the barn, high on
-    the west hill, with the valley below it (the village roofs, the mill) and
-    the gate far off on the east hill. Alice's survey station is beside the
-    lane. Past it the bank path goes down to the mill in two pitches. On the
-    upper landing is the west stop of the Authority mail tram."""
+    """The workshop cliff, the mine at its foot and the road to the woods."""
     rid = LANE
     w, h, hi, lo = LANE_W, HILL_H, COUNTRY_FLOOR, VALLEY_FLOOR
-    l0, l1, ly = BANK_LANDING
+    ly = lo
+    check_reach(rid, [("road", lo), *[(f"cliff {x}", y) for x, y in reversed(CLIFF_STEPS)], ("workshop", hi)])
     check_reach(rid, [("landing", ly), ("survey crates", LANE_CRATES[1])] + [(name, ly - up) for name, _, _, up in LANE_OAK_BOUGHS])
     e = [
         *walls(w, hi, west=[RIDGE_LANDING, hi], east=[lo]),
@@ -672,11 +665,21 @@ def lane():
         piece("hill_survey_station", 960, 560),
         # (Its "SURVEY STATION" board stood on the mail stop's: the tripod and
         # the tent say what the station is.)
-        slope("bank_path_upper", BANK_TOP, hi, l0, ly),
-        solid("bank_landing", l0, ly, l1 - l0, h - ly),
-        # The way down to the mill, on a fingerpost on the landing.
-        piece("hill_fingerpost", (l0 + l1) // 2 - 75, ly - 120, name="the mill's fingerpost"),
-        sign("lane_sign_mill", (l0 + l1) // 2 + 3, ly - 109, "THE MILL", 90),
+        solid("valley_floor", BANK_TOP, lo, w - BANK_TOP, h - lo),
+        object_art("fantasy_cave_granite_wall", BANK_TOP - 32, lo, 288, 300, name="mountain face"),
+        object_art("fantasy_barrow_embedded_portal", MINE_MOUTH - 164, lo, 328, 158, name="salt adit"),
+        torch("mine_mouth_light", MINE_MOUTH - 16, lo - 96, 192),
+        entity("LoadingZone", MINE_MOUTH - 32, lo - 96, 64, 96, id="lane_to_salt_mine", name="Into the Salt Mine",
+               activation="Door", target_room=SALT_RUN, target_zone="salt_run_from_millstream",
+               bidirectional=True, presentation="SceneArt"),
+        *stake_board("lane_mine_board", 1510, lo, "SALT MINE", "INTERACT AT ARCH"),
+        *[mark(f"salt_mine_rally_{n}", 1384 + n * 76, lo - 1) for n in range(5)],
+        *[part for n, (x, top) in enumerate(CLIFF_STEPS) for part in (
+            ledge(f"cliff_step_{n}", x, top, 144),
+            object_art("fantasy_flagstone_ledge", x, top + 26, 144, 26, name=f"cliff stone {n}"),
+        )],
+        *grass("cliff", [(1250, 736), (1524, 928), (1810, 1120), (1752, lo), (1930, lo)]),
+        *stake_board("lane_to_woods", 2780, lo, "HOBFORD", "THROUGH THE WOODS"),
         # The oak at the landing's east end: from Bob's survey crates up its
         # boughs to a seat over the valley, a coin in the fork.
         piece("hill_meadow_oak", LANE_OAK_X, ly - 472, name="the lane oak"),
@@ -686,17 +689,13 @@ def lane():
         *[ledge(name, LANE_OAK_X + dx0, ly - up, dx1 - dx0) for name, dx0, dx1, up in LANE_OAK_BOUGHS],
         entity("PickupSpawn", LANE_OAK_X + 40, ly - LANE_OAK_BOUGHS[-1][3] - 28, 24, 24,
                name="a coin in the fork of the oak", kind="currency:5"),
-        slope("bank_path_lower", l1, ly, BANK_FOOT, lo),
-        solid("valley_floor", BANK_FOOT, lo, w - BANK_FOOT, h - lo),
-        threshold("lane_to_salt_mine", "Into the Salt Mine", BANK_FOOT + 54, lo,
-                  SALT_RUN, "salt_run_from_millstream", "hobford_iron", 72),
         edge("lane_to_woodland", "into the woodland", w - WALL, lo, WOODS, "woods_from_lane"),
         start(rid, 120, hi),
         # The first view outside: on the hilltop the camera looks out, not
         # down. Framed on Scout, the hill's earth filled the lower half and
         # hid the valley, the village and the gate in the background; lifted,
         # the ground is low in the frame and the world is above it.
-        entity("CameraZone", 0, 0, l0, h, id="intro_lane_lookout", name="the lookout", mode="Default",
+        entity("CameraZone", 0, 0, BANK_TOP, hi + 16, id="intro_lane_lookout", name="the lookout", mode="Default",
                target_offset_y=LOOKOUT_LIFT),
     ]
     return build(rid, e, f"{VILLAGE_NAME.upper()} LANE", COUNTRY_MUSIC, dangerous=True, air_jump=True,
@@ -1454,8 +1453,11 @@ def woods():
         npc("faerie", "fantasy_woodland_faerie", "Talk to the woodland faerie", 1290, g - 22,
             brain="stand_still", w=24, h=32),
         *[ledge(f"hollow_oak_{n}", x, y, 96) for n, (x, y) in enumerate(HOLLOW)],
-        # The boards close the old mine hatch under the oak.
-        object_art("hill_salt_run_hatch", 1640, g, 48, 16, name="closed mine hatch"),
+        object_art("hill_salt_run_hatch", 1640, g, 48, 16, name="miners' hatch"),
+        entity("LoadingZone", 1640, g - 96, 48, 96, id="woods_to_salt_run", name="Down to the salt mine",
+               activation="Door", target_room=SALT_RUN, target_zone="salt_run_to_woods",
+               bidirectional=True, presentation="SceneArt"),
+        *stake_board("woodland_mine_board", 1552, g, "MINE HATCH", "INTERACT"),
         piece("hill_woods_hollow_oak", 1440, 20),
         entity("PickupSpawn", 1740, HOLLOW[-1][1] - 28, 24, 24, name="a can of oil", kind="health:2"),
         hen(rid, 1, 1880, g, dialogue="hobford_lost_hen"),
@@ -1474,7 +1476,7 @@ def woods():
 
 # --------------------------------------------------------- the salt run
 
-#: The run's floor, west to east: (x0, x1, top). From the hatch the old mill
+#: The run's floor, west to east: (x0, x1, top). From the arch the old mill
 #: race steps down to the channel, climbs out under the village, passes the
 #: foot of the well, and runs on to the oak's roots, which climb to a shelf
 #: under the oak. Each step is a walk down or one jump up, both ways.
@@ -1483,7 +1485,8 @@ RUN_FLOOR = [
     (800, 1504, 400),
     (1504, 1696, 352), (1696, 2400, 352), (2400, 3104, 400), (3104, 3456, 448), (3456, 4096, 400),
     (4096, 4544, 400), (4544, 4880, 400),
-    (4880, SALT_RUN_W, 192),
+    (4880, 5056, 352), (5056, 5232, 304), (5232, 5408, 256),
+    (5408, SALT_RUN_W, 192),
 ]
 #: Headroom over the run's floor: a jump and a body under the roof.
 RUN_HEADROOM = 192
@@ -1547,10 +1550,10 @@ def salt_run():
     """The salt workings under the foothills, with an old miners' way out."""
     rid = SALT_RUN
     _, (w, h) = ROOMS_AT[rid]
-    floors = [("hatch", RUN_FLOOR[0][2])] + [(f"floor {n}", top) for n, (_, _, top) in enumerate(RUN_FLOOR[1:-1])]
-    check_reach(rid, floors + [(f"root {n}", top) for n, (_, _, top) in enumerate(ROOTS)] + [("shelf", RUN_FLOOR[-1][2])])
-    # And back: west from the channel up the race's steps to the hatch.
-    check_reach(rid, [(n, top) for n, top in reversed(floors[:6])])
+    floors = [("arch", RUN_FLOOR[0][2])] + [(f"floor {n}", top) for n, (_, _, top) in enumerate(RUN_FLOOR[1:-1])]
+    check_reach(rid, floors + [("shelf", RUN_FLOOR[-1][2])])
+    # And back: west from the channel up the steps to the arch.
+    check_reach(rid, [(n, top) for n, top in reversed(floors)])
     e = [solid("west_end", 0, 0, WALL, h), solid("east_end", w - WALL, 0, WALL, h)]
     for n, (x0, x1, top) in enumerate(RUN_FLOOR):
         e.append(solid(f"floor_{n}", x0, top, x1 - x0, h - top))
@@ -1572,23 +1575,25 @@ def salt_run():
     x0, x1, depth = RACE
     race_top = next(top for a, _, top in RUN_FLOOR if a == x0)
     e += [
-        # The ways out are the smugglers' ladders up to a trapdoor (the scene
-        # draws them; no door in the rock).
-        piece("hill_salt_run_ladder", 64, 0, name="the hatch ladder"),
-        torch("salt_run_hatch_light", 116, 98, 178),
-        entity("LoadingZone", 64, RUN_FLOOR[0][2] - 96, 48, 96, id="salt_run_from_millstream", name="back to the lane",
+        object_art("fantasy_barrow_embedded_portal", 0, 192, 2 * MINE_ARCH, 158, name="mountain daylight"),
+        torch("salt_run_hatch_light", MINE_ARCH - 16, 98, 178),
+        entity("LoadingZone", MINE_ARCH - 32, 96, 64, 96, id="salt_run_from_millstream", name="Back to the cliff",
                activation="Door", target_room=LANE, target_zone="lane_to_salt_mine", bidirectional=True,
                presentation="SceneArt"),
-        sign("salt_run_sign_hatch", 300, 40, "SALT MINE. TAKE A LANTERN.", 360),
-        sign("salt_run_sign_exit", 90, 81, "LANE EXIT", 112),
-        sign("salt_run_sign_ladder", 90, 105, "INTERACT", 112),
-        mark("salt_mine_entry_watch", 132, 191),
-        mark("salt_mine_supply_stop", 260, 191),
-        mark("salt_mine_sample", 382, 239),
-        mark("salt_mine_middle_watch", 538, 287),
-        mark("salt_mine_forward_watch", 706, 335),
-        *lamp("survey", 420, 132),
-        house_prop("history_salt_slabs", 396, 240, 78, 41, name="A freshly cut salt seam"),
+        sign("salt_run_sign_exit", MINE_ARCH, 67, "CLIFF EXIT", 148),
+        sign("salt_run_sign_ladder", MINE_ARCH, 91, "INTERACT", 144),
+        *stake_board("mine_direction", 400, 240, "BRINE CHANNEL", "OAK EXIT EAST"),
+        mark("salt_mine_entry_watch", 5496, 191),
+        mark("salt_mine_supply_stop", 5576, 191),
+        mark("salt_mine_sample", 5656, 191),
+        mark("salt_mine_middle_watch", 5736, 191),
+        mark("salt_mine_forward_watch", 5816, 191),
+        *lamp("survey", 5630, 72),
+        house_prop("history_salt_slabs", 5670, 192, 78, 41, name="A freshly cut salt seam"),
+        *[house_prop("history_salt_slabs", x, top, 60, 32, name=f"cut salt {n}")
+          for n, (x, top) in enumerate(((532, 288), (1548, 352), (2496, 400), (5130, 304)))],
+        ledge("brine_walk", x0, 352, x1 - x0),
+        supports(x0, 352, x1 - x0, 48, rails=False),
         # Past the well the light is the one you carry: a lantern from
         # Temper's (the story's purchasable lantern superseded the spare one
         # that lay here), or the party's on their trip.
@@ -1632,12 +1637,15 @@ def salt_run():
         entity("ChestSpawn", BRINE_CAVERN[1] - 110, 400 - 58, 76, 58, name="the salt-cutters' strongbox",
                reward="currency:25", renews=True),
         sign("salt_run_sign_strongbox", BRINE_CAVERN[1] - 72, 400 - 120, "CUTTERS' SHARE. RESTOCKED EACH REST.", 300),
-        sign("salt_run_sign_note", 4840, 400 - 160,
-             "A NOTE: IF YOU CAN READ THIS, YOU ARE NOT WORTH YOUR SALT. TURN BACK.", 560),
+        *lamp("roots", 5120, 172),
+        *stake_board("mine_ascent", 4970, 352, "TO THE WOODS", "UP THE STEPS"),
         piece("hill_salt_run_ladder", w - WALL - 112, 0, name="the roots ladder"),
         torch("salt_run_roots_light", w - WALL - 130, 96, 176),
-        sign("salt_run_sealed_hatch", w - 160, 48, "OLD HATCH CLOSED", 184),
-        start(rid, 160, RUN_FLOOR[0][2]),
+        entity("LoadingZone", w - WALL - 112, 96, 48, 96, id="salt_run_to_woods", name="Up to the hollow oak",
+               activation="Door", target_room=WOODS, target_zone="woods_to_salt_run",
+               bidirectional=True, presentation="SceneArt"),
+        *stake_board("mine_oak_exit", w - 232, 192, "FOREST EXIT", "INTERACT"),
+        start(rid, 238, RUN_FLOOR[0][2]),
     ]
     return build(rid, e, "THE SALT MINE", "vault_in_the_dark", look="cave", bg="#0c0a08", dangerous=True,
                  extra=UNDERGROUND_DARK)
