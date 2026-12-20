@@ -11,7 +11,7 @@
 	"iid": "ambition-frontier-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 1512303,
+	"nextUid": 1512322,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -21565,6 +21565,56 @@
 						},
 						{
 							"__identifier": "DebugLabel",
+							"__grid": [22,38],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": -18440,
+							"__worldY": -920,
+							"iid": "DebugLabel-1512320",
+							"width": 1,
+							"height": 1,
+							"defUid": 2007,
+							"px": [360,616],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "alice_station_rest", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["alice_station_rest"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [""]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [27,38],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": -18360,
+							"__worldY": -920,
+							"iid": "DebugLabel-1512321",
+							"width": 1,
+							"height": 1,
+							"defUid": 2007,
+							"px": [440,616],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "bob_station_rest", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["bob_station_rest"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [""]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
 							"__grid": [20,4],
 							"__pivot": [0,0],
 							"__tags": [],
@@ -21959,82 +22009,6 @@
 								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1953, "y": 3999, "w": 36, "h": 128 }, "__tile": { "tilesetUid": 6803, "x": 1953, "y": 3999, "w": 36, "h": 128 }, "defUid": 6804, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["1953,3999,36,128"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "NpcSpawn",
-							"__grid": [17,36],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FF9EEA",
-							"__worldX": -18516,
-							"__worldY": -960,
-							"iid": "NpcSpawn-1511604",
-							"width": 32,
-							"height": 64,
-							"defUid": 2006,
-							"px": [284,576],
-							"fieldInstances": [
-								{ "__identifier": "character_id", "__type": "String", "__value": "npc_alice", "__tile": null, "defUid": 3012, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["npc_alice"]
-								}] },
-								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
-								{ "__identifier": "dialogue_id", "__type": "String", "__value": "frontier_station_alice", "__tile": null, "defUid": 3014, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["frontier_station_alice"]
-								}] },
-								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["stand_still"]
-								}] },
-								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set intro_departed", "__tile": null, "defUid": 8265, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["world.flag_set intro_departed"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 845, "y": 2580, "w": 57, "h": 128 }, "__tile": { "tilesetUid": 6803, "x": 845, "y": 2580, "w": 57, "h": 128 }, "defUid": 6804, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["845,2580,57,128"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "NpcSpawn",
-							"__grid": [21,36],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FF9EEA",
-							"__worldX": -18464,
-							"__worldY": -960,
-							"iid": "NpcSpawn-1511605",
-							"width": 32,
-							"height": 64,
-							"defUid": 2006,
-							"px": [336,576],
-							"fieldInstances": [
-								{ "__identifier": "character_id", "__type": "String", "__value": "npc_bob", "__tile": null, "defUid": 3012, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["npc_bob"]
-								}] },
-								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
-								{ "__identifier": "dialogue_id", "__type": "String", "__value": "frontier_station_bob", "__tile": null, "defUid": 3014, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["frontier_station_bob"]
-								}] },
-								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["stand_still"]
-								}] },
-								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set intro_departed", "__tile": null, "defUid": 8265, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["world.flag_set intro_departed"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1729, "y": 3741, "w": 82, "h": 128 }, "__tile": { "tilesetUid": 6803, "x": 1729, "y": 3741, "w": 82, "h": 128 }, "defUid": 6804, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["1729,3741,82,128"]
 								}] }
 							]
 						},

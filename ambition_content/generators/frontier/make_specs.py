@@ -532,13 +532,8 @@ def siding_station():
         sign("station_sign_times", 1360, 405, "NO. 9 ORE FREIGHT TO THE GULCH   9:40", 396),
         # Augusta Pell, the agent, at the ticket window.
         resident("npc_frontier_station_agent", "frontier_station_agent", 900, platform),
-        # Alice and Bob come out of the ring behind Scout, gate-sick, and walk
-        # to the inn (`intro_siding_to_the_inn`): from here on these two are
-        # the travellers, so they are not authored again at the inn.
-        resident("npc_alice", "frontier_station_alice", 300, floor,
-                 present_when="world.flag_set intro_departed"),
-        resident("npc_bob", "frontier_station_bob", 352, floor,
-                 present_when="world.flag_set intro_departed"),
+        entity("DebugLabel", 360, floor - 24, 1, 1, name="alice_station_rest", text=""),
+        entity("DebugLabel", 440, floor - 24, 1, 1, name="bob_station_rest", text=""),
         edge("station_to_street", "into town", w - WALL, floor, SIDING_STREET, "street_from_station", h=floor),
     ]
     return build(rid, e, "HALFWAY SIDING STATION", SIDING_MUSIC, biome="frontier_siding")
