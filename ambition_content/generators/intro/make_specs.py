@@ -580,12 +580,15 @@ def workshop():
         # or the yard Scout is: a fight carries Scout out into the yard, and a
         # strip at the door was already behind him.
         entity("CutsceneTrigger", WALL, 32, w - 2 * WALL, g - 32, cutscene="creator_final_fragment", after_encounter=RAID),
-        house_prop("hill_western_falls", front, g, w - front, g, name="the western falls", structure=True),
+        house_prop("hill_western_falls", BARN_DOOR_X - 20, g, w - BARN_DOOR_X + 20, g, name="the western falls", structure=True),
         *grass("workshop_yard", ((1382, g), (1601, g), (1676, g), (1772, g), (1864, g))),
+        # The wall meets the jamb. The floor covers the lower edge.
+        house_prop("workshop_rear_wall", 0, g + 4, front, g + 4, structure=True),
         open_edge("workshop_to_lane", "out into the lane", w - WALL, g, LANE, "lane_from_workshop"),
     ]
     return build(rid, e, "THE WORKSHOP", WORKSHOP_MUSIC, look=WORKSHOP_LOOK, bg=BG, dangerous=True,
-                 extra=('\n    entry_cutscene: "intro_wake",'
+                 extra=('\n    backdrop: "interior_empty_plaster",'
+                        '\n    entry_cutscene: "intro_wake",'
                         f'\n    while_live: "encounter.start encounter:{RAID}",'
                         # The raid runs from the call until the case leaves
                         # or Garrett's last words are seen.
@@ -679,8 +682,8 @@ def lane():
         # (Its "SURVEY STATION" board stood on the mail stop's: the tripod and
         # the tent say what the station is.)
         solid("valley_floor", BANK_TOP, lo, w - BANK_TOP, h - lo),
-        *[piece("hill_salt_gallery", x, lo - 160, name=f"adit stone {x}") for x in (0, 400)],
-        piece("hill_salt_mouth", BANK_TOP - 400, lo - 256),
+        *[house_prop("hill_salt_gallery", x, lo, 400, 160, name=f"adit stone {x}", structure=True) for x in (0, 400)],
+        house_prop("hill_salt_mouth", BANK_TOP - 400, lo, 576, 256, structure=True),
         *[entity("LightSource", x - 16, lo - 118, 32, 32, name=f"mine approach {x}", radius=126.,
                  color="#ffb25b", intensity=.8) for x in (93, 293, 493, 693, 893, 1093)],
         edge("lane_to_salt_mine", "Into the Salt Mine", 0, lo, SALT_ADIT, "adit_to_lane", h=160),

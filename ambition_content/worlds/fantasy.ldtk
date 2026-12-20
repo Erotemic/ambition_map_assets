@@ -11,7 +11,7 @@
 	"iid": "ambition-intro-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 123952,
+	"nextUid": 124088,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "GridVania",
@@ -11752,6 +11752,10 @@
 						"world.flag_set intro_raiders_coming and not world.flag_set intro_case_in_transit and not world.flag_set intro_creator_fragment_seen"
 					]
 				}] },
+				{ "__identifier": "backdrop", "__type": "String", "__value": "interior_empty_plaster", "__tile": null, "defUid": 105766, "realEditorValues": [{
+					"id": "V_String",
+					"params": ["interior_empty_plaster"]
+				}] },
 				{ "__identifier": "dangerous", "__type": "Bool", "__value": true, "__tile": null, "defUid": 105007, "realEditorValues": [{
 					"id": "V_Bool",
 					"params": [ true ]
@@ -13333,18 +13337,18 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [84,0],
+							"__grid": [81,0],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 1024,
+							"__worldX": 980,
 							"__worldY": 2368,
-							"iid": "Prop-122018",
-							"width": 576,
+							"iid": "Prop-124087",
+							"width": 620,
 							"height": 352,
 							"defUid": 104426,
-							"px": [1344,0],
+							"px": [1300,0],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "the western falls", "__tile": null, "defUid": 104424, "realEditorValues": [{
 									"id": "V_String",
@@ -13542,6 +13546,35 @@
 								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1123, "y": 2451, "w": 86, "h": 98 }, "__tile": { "tilesetUid": 6803, "x": 1123, "y": 2451, "w": 86, "h": 98 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["1123,2451,86,98"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [0,0],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": -320,
+							"__worldY": 2368,
+							"iid": "Prop-124006",
+							"width": 1344,
+							"height": 356,
+							"defUid": 104426,
+							"px": [0,0],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "workshop_rear_wall", "__tile": null, "defUid": 104424, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["workshop_rear_wall"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "workshop_rear_wall", "__tile": null, "defUid": 104425, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["workshop_rear_wall"]
+								}] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 109698, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
 								}] }
 							]
 						},
@@ -17170,6 +17203,10 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "hill_salt_gallery", "__tile": null, "defUid": 104425, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["hill_salt_gallery"]
+								}] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 109698, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
 								}] }
 							]
 						},
@@ -17195,6 +17232,10 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "hill_salt_gallery", "__tile": null, "defUid": 104425, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["hill_salt_gallery"]
+								}] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 109698, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
 								}] }
 							]
 						},
@@ -17206,12 +17247,12 @@
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": 2400,
-							"__worldY": 3076,
-							"iid": "Prop-122410",
-							"width": 556,
-							"height": 252,
+							"__worldY": 3072,
+							"iid": "Prop-124038",
+							"width": 576,
+							"height": 256,
 							"defUid": 104426,
-							"px": [800,1028],
+							"px": [800,1024],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "hill_salt_mouth", "__tile": null, "defUid": 104424, "realEditorValues": [{
 									"id": "V_String",
@@ -17220,6 +17261,10 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "hill_salt_mouth", "__tile": null, "defUid": 104425, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["hill_salt_mouth"]
+								}] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 109698, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
 								}] }
 							]
 						},
