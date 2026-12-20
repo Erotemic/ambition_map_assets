@@ -11,7 +11,7 @@
 	"iid": "ambition-intro-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 124281,
+	"nextUid": 124377,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "GridVania",
@@ -12969,18 +12969,18 @@
 						},
 						{
 							"__identifier": "NpcSpawn",
-							"__grid": [42,19],
+							"__grid": [45,15],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FF9EEA",
-							"__worldX": 364,
-							"__worldY": 2672,
-							"iid": "NpcSpawn-105566",
+							"__worldX": 412,
+							"__worldY": 2614,
+							"iid": "NpcSpawn-124304",
 							"width": 32,
 							"height": 48,
 							"defUid": 2006,
-							"px": [684,304],
+							"px": [732,246],
 							"fieldInstances": [
 								{ "__identifier": "character_id", "__type": "String", "__value": "npc_creator", "__tile": null, "defUid": 3012, "realEditorValues": [{
 									"id": "V_String",
@@ -12993,10 +12993,6 @@
 								{ "__identifier": "dialogue_id", "__type": "String", "__value": "creator_intro", "__tile": null, "defUid": 3014, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["creator_intro"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 683, "y": 2451, "w": 41, "h": 128 }, "__tile": { "tilesetUid": 6803, "x": 683, "y": 2451, "w": 41, "h": 128 }, "defUid": 6804, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["683,2451,41,128"]
 								}] }
 							]
 						},
@@ -24008,11 +24004,9 @@
 									"id": "V_String",
 									"params": ["stand_still"]
 								}] },
-								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set intro_departure_begun and world.flag_set alice_at_the_gate and world.flag_set bob_at_the_gate and not world.flag_set intro_bear_runs_seen", "__tile": null, "defUid": 106703, "realEditorValues": [{
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set intro_bear_drop and not world.flag_set intro_bear_runs_seen", "__tile": null, "defUid": 106703, "realEditorValues": [{
 									"id": "V_String",
-									"params": [
-										"world.flag_set intro_departure_begun and world.flag_set alice_at_the_gate and world.flag_set bob_at_the_gate and not world.flag_set intro_bear_runs_seen"
-									]
+									"params": ["world.flag_set intro_bear_drop and not world.flag_set intro_bear_runs_seen"]
 								}] }
 							]
 						},
@@ -105283,18 +105277,18 @@
 					"entityInstances": [
 						{
 							"__identifier": "DebugLabel",
-							"__grid": [33,23],
+							"__grid": [33,24],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FFFFFF",
-							"__worldX": 14226,
-							"__worldY": 3830,
-							"iid": "DebugLabel-123017",
+							"__worldX": 14232,
+							"__worldY": 3848,
+							"iid": "DebugLabel-124339",
 							"width": 104,
 							"height": 24,
 							"defUid": 2007,
-							"px": [530,374],
+							"px": [536,392],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "hobford_schoolhouse_sign", "__tile": null, "defUid": 3015, "realEditorValues": [{
 									"id": "V_String",
@@ -105309,18 +105303,18 @@
 						},
 						{
 							"__identifier": "DebugLabel",
-							"__grid": [83,23],
+							"__grid": [86,24],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FFFFFF",
-							"__worldX": 15024,
-							"__worldY": 3830,
-							"iid": "DebugLabel-123022",
+							"__worldX": 15082,
+							"__worldY": 3848,
+							"iid": "DebugLabel-124343",
 							"width": 104,
 							"height": 24,
 							"defUid": 2007,
-							"px": [1328,374],
+							"px": [1386,392],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "hobford_tailor_home_sign", "__tile": null, "defUid": 3015, "realEditorValues": [{
 									"id": "V_String",
@@ -105335,18 +105329,18 @@
 						},
 						{
 							"__identifier": "DebugLabel",
-							"__grid": [138,23],
+							"__grid": [139,24],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FFFFFF",
-							"__worldX": 15910,
-							"__worldY": 3830,
-							"iid": "DebugLabel-123027",
+							"__worldX": 15930,
+							"__worldY": 3848,
+							"iid": "DebugLabel-124347",
 							"width": 104,
 							"height": 24,
 							"defUid": 2007,
-							"px": [2214,374],
+							"px": [2234,392],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "hobford_practice_yard_sign", "__tile": null, "defUid": 3015, "realEditorValues": [{
 									"id": "V_String",
@@ -105413,18 +105407,18 @@
 						},
 						{
 							"__identifier": "DebugLabel",
-							"__grid": [94,26],
+							"__grid": [96,26],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FFFFFF",
-							"__worldX": 15206,
+							"__worldX": 15242,
 							"__worldY": 3876,
-							"iid": "DebugLabel-116668",
+							"iid": "DebugLabel-124375",
 							"width": 180,
 							"height": 24,
 							"defUid": 2007,
-							"px": [1510,420],
+							"px": [1546,420],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "downtown_sign_town_1", "__tile": null, "defUid": 3015, "realEditorValues": [{
 									"id": "V_String",
@@ -105439,18 +105433,18 @@
 						},
 						{
 							"__identifier": "DebugLabel",
-							"__grid": [94,27],
+							"__grid": [96,27],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FFFFFF",
-							"__worldX": 15206,
+							"__worldX": 15242,
 							"__worldY": 3900,
-							"iid": "DebugLabel-116669",
+							"iid": "DebugLabel-124376",
 							"width": 180,
 							"height": 24,
 							"defUid": 2007,
-							"px": [1510,444],
+							"px": [1546,444],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "downtown_sign_town_2", "__tile": null, "defUid": 3015, "realEditorValues": [{
 									"id": "V_String",
@@ -105769,55 +105763,26 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [28,21],
+							"__grid": [28,15],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 14156,
-							"__worldY": 3796,
-							"iid": "Prop-123013",
-							"width": 244,
-							"height": 172,
+							"__worldX": 14146,
+							"__worldY": 3708,
+							"iid": "Prop-124336",
+							"width": 264,
+							"height": 260,
 							"defUid": 104426,
-							"px": [460,340],
+							"px": [450,252],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "hobford_schoolhouse front", "__tile": null, "defUid": 104424, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["hobford_schoolhouse front"]
 								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "fantasy_interior_bay_sage", "__tile": null, "defUid": 104425, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "hill_village_guild_hall", "__tile": null, "defUid": 104425, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["fantasy_interior_bay_sage"]
-								}] },
-								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 109698, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Structure"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "Prop",
-							"__grid": [28,20],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#9966CC",
-							"__worldX": 14151,
-							"__worldY": 3790,
-							"iid": "Prop-123014",
-							"width": 254,
-							"height": 14,
-							"defUid": 104426,
-							"px": [455,334],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "hobford_schoolhouse lintel", "__tile": null, "defUid": 104424, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["hobford_schoolhouse lintel"]
-								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "fantasy_joinery_walk", "__tile": null, "defUid": 104425, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["fantasy_joinery_walk"]
+									"params": ["hill_village_guild_hall"]
 								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 109698, "realEditorValues": [{
 									"id": "V_String",
@@ -105832,13 +105797,13 @@
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FFD166",
-							"__worldX": 14256,
+							"__worldX": 14262,
 							"__worldY": 3888,
-							"iid": "LoadingZone-123015",
+							"iid": "LoadingZone-124337",
 							"width": 44,
 							"height": 80,
 							"defUid": 2002,
-							"px": [560,432],
+							"px": [566,432],
 							"fieldInstances": [
 								{ "__identifier": "id", "__type": "String", "__value": "hobford_schoolhouse_entry", "__tile": null, "defUid": 3002, "realEditorValues": [{
 									"id": "V_String",
@@ -105870,18 +105835,18 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [32,23],
+							"__grid": [33,24],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 14218,
-							"__worldY": 3826,
-							"iid": "Prop-123016",
+							"__worldX": 14224,
+							"__worldY": 3844,
+							"iid": "Prop-124338",
 							"width": 120,
 							"height": 32,
 							"defUid": 104426,
-							"px": [522,370],
+							"px": [528,388],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "hobford_schoolhouse_sign slate", "__tile": null, "defUid": 104424, "realEditorValues": [{
 									"id": "V_String",
@@ -105895,55 +105860,26 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [81,21],
+							"__grid": [81,18],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 14998,
-							"__worldY": 3796,
-							"iid": "Prop-123018",
-							"width": 156,
-							"height": 172,
+							"__worldX": 14994,
+							"__worldY": 3748,
+							"iid": "Prop-124340",
+							"width": 240,
+							"height": 220,
 							"defUid": 104426,
-							"px": [1302,340],
+							"px": [1298,292],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "hobford_tailor_home front", "__tile": null, "defUid": 104424, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["hobford_tailor_home front"]
 								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "fantasy_interior_bay", "__tile": null, "defUid": 104425, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "hill_village_upper_cottage", "__tile": null, "defUid": 104425, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["fantasy_interior_bay"]
-								}] },
-								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 109698, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Structure"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "Prop",
-							"__grid": [81,20],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#9966CC",
-							"__worldX": 14993,
-							"__worldY": 3790,
-							"iid": "Prop-123019",
-							"width": 166,
-							"height": 14,
-							"defUid": 104426,
-							"px": [1297,334],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "hobford_tailor_home lintel", "__tile": null, "defUid": 104424, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["hobford_tailor_home lintel"]
-								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "fantasy_joinery_walk", "__tile": null, "defUid": 104425, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["fantasy_joinery_walk"]
+									"params": ["hill_village_upper_cottage"]
 								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 109698, "realEditorValues": [{
 									"id": "V_String",
@@ -105953,18 +105889,18 @@
 						},
 						{
 							"__identifier": "LoadingZone",
-							"__grid": [84,27],
+							"__grid": [90,27],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FFD166",
-							"__worldX": 15054,
+							"__worldX": 15141,
 							"__worldY": 3888,
-							"iid": "LoadingZone-123020",
+							"iid": "LoadingZone-124341",
 							"width": 44,
 							"height": 80,
 							"defUid": 2002,
-							"px": [1358,432],
+							"px": [1445,432],
 							"fieldInstances": [
 								{ "__identifier": "id", "__type": "String", "__value": "hobford_tailor_home_entry", "__tile": null, "defUid": 3002, "realEditorValues": [{
 									"id": "V_String",
@@ -105996,18 +105932,18 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [82,23],
+							"__grid": [86,24],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 15016,
-							"__worldY": 3826,
-							"iid": "Prop-123021",
+							"__worldX": 15074,
+							"__worldY": 3844,
+							"iid": "Prop-124342",
 							"width": 120,
 							"height": 32,
 							"defUid": 104426,
-							"px": [1320,370],
+							"px": [1378,388],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "hobford_tailor_home_sign slate", "__tile": null, "defUid": 104424, "realEditorValues": [{
 									"id": "V_String",
@@ -106021,55 +105957,26 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [135,21],
+							"__grid": [134,20],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 15863,
-							"__worldY": 3796,
-							"iid": "Prop-123023",
-							"width": 198,
-							"height": 172,
+							"__worldX": 15846,
+							"__worldY": 3778,
+							"iid": "Prop-124344",
+							"width": 244,
+							"height": 190,
 							"defUid": 104426,
-							"px": [2167,340],
+							"px": [2150,322],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "hobford_practice_yard front", "__tile": null, "defUid": 104424, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["hobford_practice_yard front"]
 								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "fantasy_interior_bay", "__tile": null, "defUid": 104425, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "hill_village_smithy", "__tile": null, "defUid": 104425, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["fantasy_interior_bay"]
-								}] },
-								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 109698, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Structure"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "Prop",
-							"__grid": [135,20],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#9966CC",
-							"__worldX": 15858,
-							"__worldY": 3790,
-							"iid": "Prop-123024",
-							"width": 208,
-							"height": 14,
-							"defUid": 104426,
-							"px": [2162,334],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "hobford_practice_yard lintel", "__tile": null, "defUid": 104424, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["hobford_practice_yard lintel"]
-								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "fantasy_joinery_walk", "__tile": null, "defUid": 104425, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["fantasy_joinery_walk"]
+									"params": ["hill_village_smithy"]
 								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 109698, "realEditorValues": [{
 									"id": "V_String",
@@ -106084,13 +105991,13 @@
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FFD166",
-							"__worldX": 15940,
+							"__worldX": 15942,
 							"__worldY": 3888,
-							"iid": "LoadingZone-123025",
+							"iid": "LoadingZone-124345",
 							"width": 44,
 							"height": 80,
 							"defUid": 2002,
-							"px": [2244,432],
+							"px": [2246,432],
 							"fieldInstances": [
 								{ "__identifier": "id", "__type": "String", "__value": "hobford_practice_yard_entry", "__tile": null, "defUid": 3002, "realEditorValues": [{
 									"id": "V_String",
@@ -106122,18 +106029,18 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [137,23],
+							"__grid": [139,24],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 15902,
-							"__worldY": 3826,
-							"iid": "Prop-123026",
+							"__worldX": 15922,
+							"__worldY": 3844,
+							"iid": "Prop-124346",
 							"width": 120,
 							"height": 32,
 							"defUid": 104426,
-							"px": [2206,370],
+							"px": [2226,388],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "hobford_practice_yard_sign slate", "__tile": null, "defUid": 104424, "realEditorValues": [{
 									"id": "V_String",
@@ -106440,18 +106347,18 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [107,22],
+							"__grid": [108,22],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 15410,
+							"__worldX": 15434,
 							"__worldY": 3810,
-							"iid": "Prop-123527",
+							"iid": "Prop-124359",
 							"width": 15,
 							"height": 158,
 							"defUid": 104426,
-							"px": [1714,354],
+							"px": [1738,354],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "lamp post river_road_3", "__tile": null, "defUid": 104424, "realEditorValues": [{
 									"id": "V_String",
@@ -106469,18 +106376,18 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [107,22],
+							"__grid": [109,22],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 15423,
+							"__worldX": 15447,
 							"__worldY": 3818,
-							"iid": "Prop-123528",
+							"iid": "Prop-124360",
 							"width": 22,
 							"height": 34,
 							"defUid": 104426,
-							"px": [1727,362],
+							"px": [1751,362],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "lantern river_road_3", "__tile": null, "defUid": 104424, "realEditorValues": [{
 									"id": "V_String",
@@ -106494,18 +106401,18 @@
 						},
 						{
 							"__identifier": "LightSource",
-							"__grid": [107,23],
+							"__grid": [109,23],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FFD27A",
-							"__worldX": 15421,
+							"__worldX": 15445,
 							"__worldY": 3826,
-							"iid": "LightSource-123529",
+							"iid": "LightSource-124361",
 							"width": 32,
 							"height": 32,
 							"defUid": 106502,
-							"px": [1725,370],
+							"px": [1749,370],
 							"fieldInstances": [
 								{ "__identifier": "radius", "__type": "Float", "__value": 260.0, "__tile": null, "defUid": 106499, "realEditorValues": [{ "id": "V_Float", "params": [260.0] }] },
 								{ "__identifier": "color", "__type": "String", "__value": "#ffc070", "__tile": null, "defUid": 106500, "realEditorValues": [{
@@ -106801,18 +106708,18 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [93,25],
+							"__grid": [96,25],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 15196,
+							"__worldX": 15232,
 							"__worldY": 3868,
-							"iid": "Prop-116667",
+							"iid": "Prop-124374",
 							"width": 200,
 							"height": 100,
 							"defUid": 104426,
-							"px": [1500,412],
+							"px": [1536,412],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "downtown_sign_town", "__tile": null, "defUid": 104424, "realEditorValues": [{
 									"id": "V_String",
@@ -106821,10 +106728,6 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "hill_stake_board", "__tile": null, "defUid": 104425, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["hill_stake_board"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 716, "y": 2580, "w": 128, "h": 64 }, "__tile": { "tilesetUid": 6803, "x": 716, "y": 2580, "w": 128, "h": 64 }, "defUid": 6830, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["716,2580,128,64"]
 								}] }
 							]
 						},

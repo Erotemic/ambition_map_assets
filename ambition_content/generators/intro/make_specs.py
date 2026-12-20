@@ -462,7 +462,7 @@ PLINTH = (540, 620, WORKSHOP_FLOOR - 48)
 LOFT_CRATE = (396, 460, WORKSHOP_FLOOR - 48)
 LOFT = (112, 432, WORKSHOP_FLOOR - 112)
 #: The Creator, and his bench between him and the barn door.
-CREATOR_X = 700
+CREATOR_X = 748
 BENCH = (1100, 1220, WORKSHOP_FLOOR - 48)
 #: The barn door, and the yard outside it. The raiders come up the yard, out
 #: of shot while Scout is in the barn (its camera zone ends at the door), and
@@ -525,7 +525,7 @@ def workshop():
         entity("Switch", 242, g - 68, 36, 50, id="workshop_overnight_rest", name="Overnight rest control",
                prompt="Rest until night", action="Activate", on_activate="world.set_flag intro_charger_used true"),
         *slate("workshop_sign_charger", 68, g - 95, "CHARGER", 96),
-        npc("npc_creator", "creator_intro", "Talk to Garrett", CREATOR_X, g),
+        npc("npc_creator", "creator_intro", "Talk to Garrett", CREATOR_X, bed),
         mark("alice_visit", ALICE_VISIT_X, g - 24),
         mark("intro_writing_station", 1012, g - 24),
         house_prop("workshop_manuscript_desk", 1008, g, 68, 74, name="Garrett's writing desk", structure=True),
@@ -814,10 +814,8 @@ BARRIER_LEVER = "hobford_barrier_lever"
 #: Set by the lever, and never cleared: the barrier stays up once lifted, so
 #: a second pull cannot shut a body out on either side of it.
 BARRIER_LIFTED = "hobford_barrier_lifted"
-#: The bear is in the clearing from the moment both are at the gate after
-#: they set off, until it has smashed the dial and gone.
-BEAR_FALLING = ("world.flag_set intro_departure_begun and world.flag_set alice_at_the_gate"
-                " and world.flag_set bob_at_the_gate and not world.flag_set intro_bear_runs_seen")
+#: The camera must frame the dial before the bear enters the room.
+BEAR_FALLING = "world.flag_set intro_bear_drop and not world.flag_set intro_bear_runs_seen"
 GATE_ZONE = "hobford_gate_zone"
 GATE_TERMINAL = "hobford_gate_terminal"
 GATE_ROAD_CAMERA_LIFT = -56
@@ -1493,32 +1491,28 @@ def downtown():
                    VILLAGE, "hobford_to_downtown"),
         *shaft_steps(DOWNTOWN, "downtown_stair", DOWNTOWN_SHAFT, g,
                      (464, 416, 368, 320, 272, 224, 176, 128)),
-        # Room for each threshold under a timber lintel. The upper
-        # street is directly above the masonry and the open stair.
         *[object_art("fantasy_cave_slate_wall", x, g, 480, g - 64,
                      name=f"slate bank {x}") for x in range(0, w, 480)],
-        *[part for i, (home, label, cx, width) in enumerate((
-            ("hobford_schoolhouse", "SCHOOLHOUSE", 582, 244),
-            ("hobford_tailor_home", "PURL & BOBBIN", 1380, 156),
-            ("hobford_practice_yard", "PRACTICE YARD", 2266, 198),
-        )) for part in (
-            house_prop("fantasy_interior_bay_sage" if i == 0 else "fantasy_interior_bay",
-                       cx - width // 2, g, width, 172, name=f"{home} front", structure=True),
-            house_prop("fantasy_joinery_walk", cx - width // 2 - 5, g - 164, width + 10, 14,
-                       name=f"{home} lintel", structure=True),
-            front(home, cx, g),
-            *slate(f"{home}_sign", cx, g - 142, label, 120),
+        # Each facade includes its roof. Keep doors clear of porch posts and windows.
+        *[part for home, label, look, left, width, height, door, sign in (
+            ("hobford_schoolhouse", "SCHOOLHOUSE", "hill_village_guild_hall", 450, 264, 260, 588, 588),
+            ("hobford_tailor_home", "PURL & BOBBIN", "hill_village_upper_cottage", 1298, 240, 220, 1467, 1438),
+            ("hobford_practice_yard", "PRACTICE YARD", "hill_village_smithy", 2150, 244, 190, 2268, 2286),
+        ) for part in (
+            house_prop(look, left, g, width, height, name=f"{home} front", structure=True),
+            front(home, door, g),
+            *slate(f"{home}_sign", sign, g - 124, label, 120),
         )],
         object_art("hill_guild_banner_blue", 498, g - 38, 32, 86, name="school banner"),
         object_art("fantasy_wall_chart", 619, g - 49, 76, 47, name="school map"),
-        *[part for n, x in enumerate((422, 737, 1312, 1726, 2140))
+        *[part for n, x in enumerate((422, 737, 1312, 1750, 2140))
           for part in lamp(f"river_road_{n}", x, g - 152, g)],
         *[house_prop("fantasy_joinery_post", x, g, 18, 382, name=f"stair post {x}", structure=True)
           for x in (1904, 2078)],
         *[house_prop("fantasy_joinery_knee", 1920, y + 42, 34, 35,
                      name=f"stair knee {y}", structure=True) for y in (176, 272, 368, 464)],
         *stake_board("downtown_sign_west", 190, g, "THE MILL", "RIVER ROAD"),
-        *stake_board("downtown_sign_town", 1600, g, "UP TO HOBFORD", "USE THE STAIRS"),
+        *stake_board("downtown_sign_town", 1636, g, "UP TO HOBFORD", "USE THE STAIRS"),
         *[house_prop("fantasy_joinery_post", x, g, 24, 198, name=f"tailor stall post {n}", structure=True)
           for n, x in enumerate((804, 1264))],
         house_prop("fantasy_joinery_walk", 796, g - 172, 500, 24, name="tailor stall lintel", structure=True),
