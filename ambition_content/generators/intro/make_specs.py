@@ -917,6 +917,8 @@ def clearing():
         # a talk with one is not taken by the other.
         mark("alice_gate_wait", 1150, hi - 24),
         mark("bob_gate_wait", 960, hi - 24),
+        mark("alice_gate_defense", 1510, hi - 24),
+        mark("bob_gate_defense", 1400, hi - 24),
         # Both routes reach the public side of the ring barrier.
         object_art("hill_gate_office", 348, hi, 170, 126, name="precinct incline booth"),
         threshold("ga_precinct_to_service_stairs", "Enter the GA service incline", 426, hi,
