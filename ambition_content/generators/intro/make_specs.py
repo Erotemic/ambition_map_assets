@@ -587,7 +587,9 @@ def workshop():
         # or the yard Scout is: a fight carries Scout out into the yard, and a
         # strip at the door was already behind him.
         entity("CutsceneTrigger", WALL, 32, w - 2 * WALL, g - 32, cutscene="creator_final_fragment", after_encounter=RAID),
-        object_art("fantasy_cave_water_cascade", 1536, g, 208, g, name="the western falls"),
+        house_prop("fantasy_cave_wet_tile", front, g, w - front, g, name="western cliff", structure=True),
+        house_prop("falls_cascade", 1552, g, 132, g, name="the western falls", structure=True),
+        *[object_art("fantasy_flagstone_ledge", x, g, 112, 52, name=f"bank {x}") for x in (1456, 1664)],
         *grass("workshop_yard", ((1382, g), (1601, g), (1676, g), (1772, g), (1864, g))),
         open_edge("workshop_to_lane", "out into the lane", w - WALL, g, LANE, "lane_from_workshop"),
     ]
@@ -686,9 +688,9 @@ def lane():
         # (Its "SURVEY STATION" board stood on the mail stop's: the tripod and
         # the tent say what the station is.)
         solid("valley_floor", BANK_TOP, lo, w - BANK_TOP, h - lo),
-        *[object_art("fantasy_cave_granite_wall", x, lo, 304, 160, name=f"adit stone {x}")
+        *[house_prop("fantasy_cave_granite_tile", x, lo, 300, 160, name=f"adit stone {x}", structure=True)
           for x in range(0, BANK_TOP, 300)],
-        *[part for n, x in enumerate((128, 528, 928, 1152)) for part in lamp(f"approach_{n}", x, lo - 156)],
+        *[part for n, x in enumerate((128, 528, 880, 1140)) for part in lamp(f"approach_{n}", x, lo - 106)],
         object_art("fantasy_cave_granite_overhang", 1008, lo - 112, 224, 56, name="cliff lip"),
         edge("lane_to_salt_mine", "Into the Salt Mine", 0, lo, SALT_ADIT, "adit_to_lane", h=160),
         *stake_board("lane_mine_board", 1312, lo, "SALT MINE", "WEST"),
@@ -1089,6 +1091,7 @@ def river_stair(name, shaft, bank, height, destination, zone, player_label):
     a, b = shaft
     return [
         ledge(f"{name}_grate", a - 16, bank, b - a + 32),
+        house_prop("fantasy_cave_wet_tile", a, height, b - a, height - bank, name=f"{name}_cut", structure=True),
         *drop_shaft_steps(name, shaft, range(bank + 48, height - 16, 48), height),
         shaft_exit(name, player_label, shaft, height - WALL, destination, zone),
         *stake_board(f"{name}_sign", a - 112, bank, "RIVER WALK", "DROP THROUGH"),
@@ -1218,6 +1221,7 @@ def river_reach(rid):
         e += [
             shaft_exit(source, f"Up to {title.lower()}", shaft, 0, up, target),
             *shaft_steps(rid, source, shaft, g, (320, 256, 192, 128)),
+            supports(center - 112, 128, 224, g + 64 - 128, rails=False),
             *stake_board(f"{source}_sign", center - 244, g, title, "JUMP UP"),
             *lamp(source, center + 124, 96),
             object_art("fantasy_cave_water_cascade", center + 212, g + 20, 112, g + 20),
@@ -1684,7 +1688,7 @@ ROOTS = [(4704, 4832, 336), (4560, 4688, 272), (4704, 4832, 208)]
 #: wall over dry floor, a little over a body's head, where the smugglers
 #: could reach to light it: the two by the race stand at either bank of the
 #: channel, which they light across, not over the water.
-LAMPS = [(250, 92), (680, 186), (1540, 200), (2060, 196), (2688, 216)]
+LAMPS = [(250, 92), (680, 186), (1540, 200), (1808, 224), (2688, 216)]
 LAMP_RADIUS = 260
 
 
@@ -1723,9 +1727,8 @@ def salt_adit():
         *lamp("turn", 352, top + 48),
         *lamp("foot", 82, bottom - 144),
         *lamp("workings", 770, bottom - 188),
-        *stake_board("adit_daylight", 736, top, "DAYLIGHT EAST", "MINE BELOW"),
+        *stake_board("adit_daylight", 784, top, "DAYLIGHT EAST", "MINE BELOW"),
         *stake_board("adit_west", 206, bottom, "FALLS WEST", "MINE EAST"),
-        *stake_board("adit_workings", 464, bottom, "BRINE CHANNEL", "EAST"),
         house_prop("history_salt_slabs", 96, bottom, 86, 46, name="abandoned salt"),
         start(SALT_ADIT, 856, top),
     ]
@@ -1922,7 +1925,7 @@ def fell():
         solid("gorge_east_bank_low", w - 304, 992, 304, h - 992),
         solid("salvage_back", w - WALL, 832, WALL, 160),
         solid("gorge_salvage_shelf", w - 528, 992, 224, 64),
-        object_art("fantasy_cave_slate_wall", w - 304, 992, 288, 160, name="gorge_salvage_recess"),
+        house_prop("fantasy_cave_slate_tile", w - 304, 992, 288, 160, name="gorge_salvage_recess", structure=True),
         object_art("fantasy_cave_granite_fissure", w - 118, 992, 102, 160, name="gorge_salvage_fissure"),
         object_art("fantasy_junk_heap", 1948, 992, 160, 100, name="gorge_junk_heap"),
         object_art("household_vacuum_left", 1890, 992, 52, 75),
