@@ -580,8 +580,8 @@ def workshop():
         # or the yard Scout is: a fight carries Scout out into the yard, and a
         # strip at the door was already behind him.
         entity("CutsceneTrigger", WALL, 32, w - 2 * WALL, g - 32, cutscene="creator_final_fragment", after_encounter=RAID),
-        # The fence ends behind the inner doorpost.
-        entity("Prop", BARN_DOOR_X - 20, g - 80, w - BARN_DOOR_X + 20, 80,
+        # The fence starts behind the outer doorpost.
+        entity("Prop", front, g - 80, w - front, 80,
                name="yard fence", kind="hill_yard_rail", draw="Structure", scenery_depth=-6.0),
         *grass("workshop_yard", ((1382, g), (1601, g), (1676, g), (1772, g), (1864, g))),
         # The wall meets the jamb. The floor covers the lower edge.
