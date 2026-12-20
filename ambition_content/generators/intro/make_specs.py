@@ -901,14 +901,14 @@ def clearing():
         ledge("trilithon_beam", TRILITHON[0], TRILITHON[2], TRILITHON[1] - TRILITHON[0]),
         entity("PickupSpawn", (TRILITHON[0] + TRILITHON[1]) // 2 - 12, TRILITHON[2] - 28, 24, 24,
                name="a coin left on the beam", kind="currency:10"),
-        piece("hill_gate_office", 1050, 460),
-        front("clearing_gate_office", 1194, hi, height=84),
+        piece("hill_gate_office", 956, 460),
+        front("clearing_gate_office", 1100, hi, height=84),
         # On the office's front, between the eaves and the window: a line
         # does not wrap, so two short ones over the office's middle.
-        sign("clearing_sign_post", 1150, hi - 187, "GATE OFFICE", 100),
-        sign("clearing_sign_hours", 1150, hi - 163, "BY APPOINTMENT", 120),
+        sign("clearing_sign_post", 1056, hi - 186, "GATE OFFICE", 100),
+        sign("clearing_sign_hours", 1056, hi - 162, "BY APPOINTMENT", 120),
         # The gatekeeper, at the office door on the road's side of the barrier.
-        npc("npc_valley_gatekeeper", "valley_gatekeeper", "Talk to the gatekeeper", 1100, hi),
+        npc("npc_valley_gatekeeper", "valley_gatekeeper", "Talk to the gatekeeper", 1010, hi),
         # Alice and Bob wait at the gate from when Bob is free until they
         # come out at Halfway Siding. They walk here (`intro_bob_freed`):
         # Alice and Bob walk from the Plough, by the meadow, to the office,
@@ -916,7 +916,7 @@ def clearing():
         # them. Bob waits west of the office, not at the gatekeeper's door:
         # a talk with one is not taken by the other.
         mark("alice_gate_wait", 1150, hi - 24),
-        mark("bob_gate_wait", 990, hi - 24),
+        mark("bob_gate_wait", 960, hi - 24),
         # Both routes reach the public side of the ring barrier.
         object_art("hill_gate_office", 348, hi, 170, 126, name="precinct incline booth"),
         threshold("ga_precinct_to_service_stairs", "Enter the GA service incline", 426, hi,
@@ -933,7 +933,8 @@ def clearing():
         *gate_precinct(hi),
         entity("LockWall", BARRIER_X, hi - BARRIER_H, 24, BARRIER_H, id="hobford_barrier", name="the barrier",
                gated_by=f"world.flag_set {BARRIER_LIFTED}", look="hill_gate_barrier"),
-        entity("Switch", BARRIER_X - 56, hi - 32, 24, 32, id=BARRIER_LEVER, name="the barrier lever",
+        object_art("hill_gate_pedestal", BARRIER_X - 66, hi, 44, 84),
+        entity("Switch", BARRIER_X - 58, hi - 74, 28, 40, id=BARRIER_LEVER, name="the barrier lever",
                prompt="Lift the barrier", action="ToggleFlag", on_activate=f"world.set_flag {BARRIER_LIFTED} true"),
         # The ring: a dialed ring of the gate network (`gate_network.ron`,
         # `gate_portals.ron`), the props it is drawn with, and its terminal.
@@ -2233,11 +2234,6 @@ def barrow_gate(gate, x, bottom, condition, look, name, *, top=64, gap=112):
     ]
 
 
-def barrow_lever(switch, x, floor, name):
-    return entity("Switch", x, floor - 36, 28, 36, id=switch, name=name,
-                  prompt=f"Turn {name}", action="ToggleFlag")
-
-
 def barrow_shrine(rid, name, x, floor):
     return entity("ShrineSpawn", x, floor - 80, 44, 80, id=f"{rid}_shrine", name=name)
 
@@ -2454,6 +2450,10 @@ def tally_vault():
 def wheelworks_mechanism(floor):
     """Place the moving parts at their pivots in the gantry."""
     x, y = 193, floor - 216
+    def wheel(switch, name, cx, cy):
+        return entity("Switch", cx - 32, cy - 32, 64, 64, id=switch, name=name,
+                      prompt=f"Turn {name}", action="ToggleFlag")
+
     parts = [object_art("barrow_counterweights", x, floor, 186, 216)]
     for name, look, cx, cy, w, h in (
         ("wheel_belt_west", "belt", 85, 106, 8, 90),
@@ -2461,13 +2461,15 @@ def wheelworks_mechanism(floor):
         ("wheel_sheave_west", "sheave", 55, 54, 28, 28),
         ("wheel_sheave_east", "sheave", 131, 54, 28, 28),
         ("wheel_capstan", "capstan", 93, 62, 26, 26),
-        ("wheel_crank", "crank", 93, 157, 64, 64),
         ("wheel_weight_west", "weight", 44, 123, 36, 48),
         ("wheel_weight_east", "weight", 142, 173, 36, 48),
     ):
         parts.append(object_art(f"barrow_mechanism_{look}", x + cx - w // 2, y + cy + h // 2, w, h,
                                 name=name))
     parts.extend([
+        wheel(COUNTERWEIGHT, "the counterweight wheel", x + 93, y + 157),
+        object_art("barrow_mechanism_crank", x + 61, y + 189, 64, 64, name="wheel_crank"),
+        wheel(SLUICE, "the sluice wheel", 918, floor - 56),
         object_art("barrow_sluice_pipe", 853, floor, 190, 204),
         object_art("barrow_sluice_handwheel", 886, floor - 24, 64, 64, name="wheel_sluice"),
     ])
@@ -2505,8 +2507,6 @@ def wheelworks():
         ledge("sluice_east_step", 1092, SLUICE_EAST_STEP, 64),
         entity("LockWall", 848, 416, 48, 96, id="wheel_sluice_recess", name="the sluice recess",
                gated_by=on, look="barrow_latch_weight"),
-        barrow_lever(COUNTERWEIGHT, 262, g, "the counterweight wheel"),
-        barrow_lever(SLUICE, 908, g, "the sluice wheel"),
         *wheelworks_mechanism(g),
         # One blade sweeps the passage between the sluice end wall (x=1092)
         # and the counterweight bolt (x=1232). The sluice bay west of the
@@ -2516,8 +2516,8 @@ def wheelworks():
                look="circular_saw_fantasy"),
         breakable_prop("wheelworks_censer", "barrow_bronze_censer", 684, g, 40, 43,
                        respawn="OnRoomReload"),
-        sign("wheel_weight_clue", 292, 317, "RAISE ONE PORTCULLIS. LOWER THE OTHER.", 380),
-        sign("wheel_drain_clue", 865, 312, "TURN THE SLUICE. RETURN THE COUNTERWEIGHT TO ITS REST.", 540),
+        *slate("wheel_weight_clue", 286, 245, "ONE GATE UP. ONE GATE DOWN.", 300),
+        *slate("wheel_drain_clue", 948, 258, "TURN SLUICE. RESET WEIGHT.", 300),
         *barrow_gate("wheel_weight_bolt", 1232, g, off, "barrow_latch_weight", "the counterweight bolt"),
         *barrow_gate("wheel_sluice_bolt", 1392, g, f"world.switch_on {SLUICE}",
                      "barrow_latch_water", "the sluice grille"),
