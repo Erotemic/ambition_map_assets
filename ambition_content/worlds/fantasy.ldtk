@@ -11,7 +11,7 @@
 	"iid": "ambition-intro-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 124088,
+	"nextUid": 124186,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "GridVania",
@@ -11752,9 +11752,9 @@
 						"world.flag_set intro_raiders_coming and not world.flag_set intro_case_in_transit and not world.flag_set intro_creator_fragment_seen"
 					]
 				}] },
-				{ "__identifier": "backdrop", "__type": "String", "__value": "interior_empty_plaster", "__tile": null, "defUid": 105766, "realEditorValues": [{
+				{ "__identifier": "backdrop", "__type": "String", "__value": "scenery_intro_wake_room", "__tile": null, "defUid": 105766, "realEditorValues": [{
 					"id": "V_String",
-					"params": ["interior_empty_plaster"]
+					"params": ["scenery_intro_wake_room"]
 				}] },
 				{ "__identifier": "dangerous", "__type": "Bool", "__value": true, "__tile": null, "defUid": 105007, "realEditorValues": [{
 					"id": "V_Bool",
@@ -13337,31 +13337,32 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [81,0],
+							"__grid": [81,17],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": 980,
-							"__worldY": 2368,
-							"iid": "Prop-124087",
+							"__worldY": 2640,
+							"iid": "Prop-124185",
 							"width": 620,
-							"height": 352,
+							"height": 80,
 							"defUid": 104426,
-							"px": [1300,0],
+							"px": [1300,272],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "the western falls", "__tile": null, "defUid": 104424, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "yard fence", "__tile": null, "defUid": 104424, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["the western falls"]
+									"params": ["yard fence"]
 								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "hill_western_falls", "__tile": null, "defUid": 104425, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "hill_yard_rail", "__tile": null, "defUid": 104425, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["hill_western_falls"]
+									"params": ["hill_yard_rail"]
 								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 109698, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
-								}] }
+								}] },
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -6.0, "__tile": null, "defUid": 115074, "realEditorValues": [{ "id": "V_Float", "params": [-6.0] }] }
 							]
 						},
 						{
@@ -13575,7 +13576,8 @@
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 109698, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
-								}] }
+								}] },
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -1.5, "__tile": null, "defUid": 115074, "realEditorValues": [{ "id": "V_Float", "params": [-1.5] }] }
 							]
 						},
 						{

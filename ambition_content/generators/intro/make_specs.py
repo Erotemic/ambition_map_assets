@@ -580,14 +580,17 @@ def workshop():
         # or the yard Scout is: a fight carries Scout out into the yard, and a
         # strip at the door was already behind him.
         entity("CutsceneTrigger", WALL, 32, w - 2 * WALL, g - 32, cutscene="creator_final_fragment", after_encounter=RAID),
-        house_prop("hill_western_falls", BARN_DOOR_X - 20, g, w - BARN_DOOR_X + 20, g, name="the western falls", structure=True),
+        # The fence ends behind the inner doorpost.
+        entity("Prop", BARN_DOOR_X - 20, g - 80, w - BARN_DOOR_X + 20, 80,
+               name="yard fence", kind="hill_yard_rail", draw="Structure", scenery_depth=-6.0),
         *grass("workshop_yard", ((1382, g), (1601, g), (1676, g), (1772, g), (1864, g))),
         # The wall meets the jamb. The floor covers the lower edge.
-        house_prop("workshop_rear_wall", 0, g + 4, front, g + 4, structure=True),
+        entity("Prop", 0, 0, front, g + 4, name="workshop_rear_wall", kind="workshop_rear_wall",
+               draw="Structure", scenery_depth=-1.5),
         open_edge("workshop_to_lane", "out into the lane", w - WALL, g, LANE, "lane_from_workshop"),
     ]
     return build(rid, e, "THE WORKSHOP", WORKSHOP_MUSIC, look=WORKSHOP_LOOK, bg=BG, dangerous=True,
-                 extra=('\n    backdrop: "interior_empty_plaster",'
+                 extra=(spatial_backdrop(rid) +
                         '\n    entry_cutscene: "intro_wake",'
                         f'\n    while_live: "encounter.start encounter:{RAID}",'
                         # The raid runs from the call until the case leaves
