@@ -1165,9 +1165,7 @@ def headwaters():
         edge("falls_to_river", "Follow the gorge east", w - WALL, foot, UPPER_RIVER, "river_to_falls", h=384),
         solid("plunge_pool", 0, foot + 64, w, 64),
         water("falls_pool", 0, foot + 8, w, 56),
-        object_art("fantasy_cave_granite_open_vault", 16, foot, w - 32, foot),
         object_art("fantasy_cave_water_cascade", 158, foot + 26, 412, foot + 26),
-        object_art("fantasy_barrow_wet_rock_face", 614, foot, 728, 1016),
         *stake_board("falls_level", w - 172, shelf, "WESTERN FALLS", "LOW WATER PATH"),
         start(FALLS, w - 96, shelf),
     ]
@@ -1176,10 +1174,11 @@ def headwaters():
     for n, left in enumerate((1144, 1008, 872, 736, 600, 464, 328, 464, 600, 736, 872, 1008), 1):
         top = shelf + n * 64
         e += [ledge(f"falls_step_{n}", left, top, 160),
-              object_art("fantasy_flagstone_ledge", left, top + 24, 160, 24, name=f"falls ledge {n}")]
+              object_art("fantasy_flagstone_ledge", left - 16, top + 27, 192, 30, name=f"falls ledge {n}")]
     e += [
         solid("falls_bank", 1136, foot, w - 1136, 64),
-        object_art("fantasy_cave_rimstone_terrace", 1136, foot + 80, w - 1136, 80),
+        *[object_art("fantasy_flagstone_ledge", x, foot + 27, 192, 30, name=f"pool lip {x}")
+          for x in range(1120, w - 160, 176)],
         *lamp("falls", 1184, shelf - 112, shelf + 64),
         *lamp("pool", 1088, foot - 160, foot - 64),
         entity("ChestSpawn", 88, foot + 64 - 58, 76, 58, name="a waterlogged box", reward="currency:25"),
@@ -1260,6 +1259,7 @@ def river_reach(rid):
             object_art("hill_oil_crate", w - 166, g, 40, 40),
             object_art("hill_oil_crate", w - 124, g, 40, 40),
             *[entity("NpcSpawn", x, g - 18, 36, 18, patrol_radius=84, character_id="river_otter",
+                     dialogue_id="hobford_otter", prompt="Watch the otter",
                      brain_override="patrol_peaceful") for x in (1824, w - 336)],
         ]
     if rid == UPPER_RIVER:
@@ -1784,7 +1784,7 @@ def lamp(n, x, y, ground):
 
 #: The run is dark: it is under the hill (dark rooms, DR1).
 UNDERGROUND_DARK = '\n    darkness: 75,\n    ambient: "#0a0806",'
-MINE_LIGHT = '\n    darkness: 58,\n    ambient: "#251e22",'
+MINE_LIGHT = '\n    darkness: 72,\n    ambient: "#181421",'
 BARROW_LIGHT = '\n    darkness: 55,\n    ambient: "#291e19",'
 TOMB_LIGHT = '\n    darkness: 44,\n    ambient: "#26212c",'
 
@@ -1988,6 +1988,7 @@ def fell():
                (496, 672, 768), (560, 736, 832), (624, 800, 896),
                (688, 864, 960), (768, 984, 1024)]
     river = 1088
+    bed = h - 16
     check_reach(FELL, [("river bank", 1056), *[("river steps", y) for _, _, y in reversed(shelves)], ("bridge", g)])
     e = [
         # The west bank, with the clam divers' old store cut into it at the
@@ -2031,19 +2032,20 @@ def fell():
         solid("gorge_east_shelf", w - 984, 1056, GORGE_STAIR[0] - (w - 984), h - 1056),
         solid("gorge_salvage_bank", GORGE_STAIR[1], 1056, w - 304 - GORGE_STAIR[1], h - 1056),
         *river_stair("gorge_to_banks", GORGE_STAIR, 1056, h, LOWER_RIVER, "banks_to_gorge", "Down to the clam banks"),
-        solid("gorge_river_bed", 984, river + 64, w - 1968, h - river - 64),
-        water("hobford_gorge_river", 984, river - 8, w - 1968, 72),
-        solid("gorge_clam_rock", 1072, river - 16, 96, 96),
+        solid("gorge_river_bed", 984, bed, w - 1968, h - bed),
+        water("hobford_gorge_river", 984, river - 8, w - 1968, bed - river + 8),
+        solid("gorge_clam_rock", 1072, river - 16, 96, 32),
         *stake_board("gorge_sign", 216, g, "BURIAL HILLS EAST", "CLAM BEDS BELOW"),
         *[piece("hill_stream_rock", x, 1056, name=f"clam bank rock {n}") for n, x in enumerate((756, 860, 1360))],
         *[object_art("hill_oil_crate", x, 1056, 40, 40) for x in (1408, 1464)],
         *grass("gorge_lip", ((120, g), (228, g), (2008, g), (2112, g))),
         mark("hobford_clam_bank", 920, 1055),
         # A reason to go down: a pearl on the clam rock in the river, and
-        # otters on the clam banks, who pay Scout no mind.
+        # otters on the clam banks.
         entity("PickupSpawn", 1108, river - 16 - 28, 24, 24, name="a river pearl", kind="currency:15",
                respawn="Persistent"),
         *[entity("NpcSpawn", x - 18, 1056 - 18, 36, 18, patrol_radius=48, character_id="river_otter",
+                     dialogue_id="hobford_otter", prompt="Watch the otter",
                  brain_override="patrol_peaceful") for n, x in enumerate((820, 1420), start=1)],
         start(FELL, 120, g),
     ]
@@ -2392,7 +2394,8 @@ def cairnfield():
         *[piece("hill_fell_cairn", x, top - 48, name=f"the {name} cairn") for name, x, top in FIELD_CAIRNS],
         entity("PickupSpawn", FIELD_CAIRNS[0][1] + 20, FIELD_CAIRNS[0][2] - 48 - 28, 24, 24,
                name="a stone left on the cairn", kind="currency:15"),
-        enemy("cairnfield_crow", "crow", FIELD_CAIRNS[1][1] + 32, FIELD_CAIRNS[1][2] - 48, 36, 30, brain="combatant"),
+        entity("NpcSpawn", FIELD_CAIRNS[1][1] + 14, FIELD_CAIRNS[1][2] - 78, 36, 30,
+               character_id="crow", patrol_radius=112),
         # Something that came up out of the votive mound in the night, at
         # the empty survey shelter.
         enemy("cairnfield_shambler", "barrow_shambler", 1580, g, 30, 54),
