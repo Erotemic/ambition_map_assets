@@ -67,7 +67,6 @@ LANE = "intro_hobford_lane"
 MEADOW = "intro_high_meadow"
 LOW_MEADOW = "hobford_lower_meadow"
 CLEARING = "intro_gate_clearing"
-GA_STAIRS = "hobford_ga_service_stairs"
 FREIGHT_STORE = "hobford_gate_freight_store"
 SIDING = "intro_freight_yard"
 EAST_PASS = "hobford_eastern_pass"
@@ -172,7 +171,6 @@ HILL_H = LOWER_Y + LOW_H - UPPER_Y
 VALLEY_FLOOR = LOWER_Y + LOW_FLOOR - UPPER_Y
 LANE_W, MEADOW_W, CLEARING_W, SIDING_W = 3328, 3104, 2496, 1920
 FREIGHT_STORE_W, FARM_W = 768, 2304
-GA_STAIRS_W, GA_STAIRS_H, GA_STAIRS_TOP = 2112, 800, 144
 LOW_MEADOW_W = CLEARING_W + FREIGHT_STORE_W
 PRECINCT_H = LOWER_Y - UPPER_Y
 DOWNTOWN_Y = LOWER_Y + LOW_H
@@ -260,7 +258,6 @@ ROOMS_AT = {
     VIADUCT: ((COUNTRY_X + LANE_W, UPPER_Y), (COUNTRY_W, PRECINCT_H)),
     CLEARING: ((CLEARING_X, UPPER_Y), (CLEARING_W, PRECINCT_H)),
     FREIGHT_STORE: ((CLEARING_X + CLEARING_W, UPPER_Y), (FREIGHT_STORE_W, PRECINCT_H)),
-    GA_STAIRS: ((28000, 1024), (GA_STAIRS_W, GA_STAIRS_H)),
     MILLSTREAM: ((VILLAGE_X - COUNTRY_W, DOWNTOWN_Y), (COUNTRY_W, LOW_H)),
     DOWNTOWN: ((VILLAGE_X, DOWNTOWN_Y), (COUNTRY_W, LOW_H)),
     # The moor: the outskirts, east of the fell's top and level with it.
@@ -657,6 +654,28 @@ LANE_CRATES = (2200, VALLEY_FLOOR - 64)
 LANE_OAK_BOUGHS = [("lane_oak_low_bough", 84, 196, 128), ("lane_oak_high_bough", -12, 160, 192)]
 
 
+def shelf(name, x, top, width):
+    """Set the grass at the contact line. Leave the underside clear."""
+    # Props keep their aspect ratio and sit on the bottom of their box.
+    left = x // 16 * 16
+    span = (x + width + 15) // 16 * 16 - left
+    height = round(span * 48 / 160)
+    return [ledge(name, x, top, width),
+            object_art("fantasy_turf_shelf", left, top + height - round(span * 5 / 160) - 3,
+                       span, height, name=name + " turf")]
+
+
+def hillside(x, floor, width, height):
+    """Place rock behind the route. Only the ledges support a body."""
+    return object_art("fantasy_fell_bank", x, floor, width, height, name=f"fell at {x}")
+
+
+def ridge_road(name, x, top, length):
+    """Use one continuous grass line across the ridge."""
+    return [ledge(name, x, top, length),
+            object_art("fantasy_slate_rim", x, top + 56, length, 64, name=name + " rim")]
+
+
 def lane():
     """The workshop cliff, the mine at its foot and the road to the woods."""
     rid = LANE
@@ -671,7 +690,9 @@ def lane():
         solid("mine_approach", 0, lo, BANK_TOP, h - lo),
         edge("lane_from_workshop", "into the workshop", 0, hi, WORKSHOP, "workshop_to_lane", h=WORKSHOP_FLOOR),
         *stake_board("lane_pass", 804, hi, "GA PASS ONLY", "HOBFORD BELOW"),
-        ledge("viaduct_approach", bridge, hi, w - bridge),
+        hillside(340, lo, 1880, 640),
+        hillside(1700, lo, w - 1700, 522),
+        *ridge_road("viaduct_approach", bridge, hi, w - bridge),
         *stake_board("lane_descent", 1120, hi, "STEPS BELOW", "MINE AND WOODS"),
         open_edge("lane_to_viaduct", "GA high road", w - WALL, hi, VIADUCT, "viaduct_to_lane"),
         solid("viaduct_west_abutment", w - WALL, hi, WALL, PRECINCT_H - hi),
@@ -691,10 +712,8 @@ def lane():
         edge("lane_to_salt_mine", "Into the Salt Mine", 0, lo, SALT_ADIT, "adit_to_lane", h=160),
         sign("lane_mine_board", BANK_TOP + 98, lo - 60, "SALT MINE", 94),
         *[mark(f"salt_mine_rally_{n}", 1360 + n * 76, lo - 1) for n in range(5)],
-        *[part for n, (x, top) in enumerate(CLIFF_STEPS) for part in (
-            ledge(f"cliff_step_{n}", x, top, 144),
-            object_art("fantasy_flagstone_ledge", x, top + 26, 144, 26, name=f"cliff stone {n}"),
-        )],
+        *[part for n, (x, top) in enumerate(CLIFF_STEPS)
+          for part in shelf(f"cliff_step_{n}", x, top, (144, 128, 176, 144, 160, 128, 144, 128, 176)[n])],
         *grass("cliff", [(1250, 736), (1524, 928), (1810, 1120), (1752, lo), (1930, lo)]),
         *stake_board("lane_to_woods", 2780, lo, "HOBFORD", "THROUGH THE WOODS"),
         # The oak at the landing's east end: from Bob's survey crates up its
@@ -715,47 +734,36 @@ def lane():
         entity("CameraZone", 0, 0, BANK_TOP, hi + 16, id="intro_lane_lookout", name="the lookout", mode="Default",
                target_offset_y=LOOKOUT_LIFT),
     ]
-    # Each cliff step shares a post with the road above it.
-    posts = [post(x + 80, hi, lo) for x, _ in CLIFF_STEPS]
-    posts.extend(post(x, hi, lo) for x in range(2288, w, 208))
     return build(rid, e, f"{VILLAGE_NAME.upper()} LANE", COUNTRY_MUSIC, dangerous=True, air_jump=True,
-                 extra=spatial_backdrop(rid) + "\n    " + intgrid_ron(structure=posts))
+                 extra=spatial_backdrop(rid))
 
 
 # ----------------------------------------------------------- the meadow
 
 def viaduct():
-    """The staffed road above the woods."""
+    """The ridge above the woods leads to the west side of the outpost."""
     w, g = COUNTRY_W, COUNTRY_FLOOR
     e = [
         solid("viaduct_deck", 0, g, w, PRECINCT_H - g),
         open_edge("viaduct_to_lane", "west to the workshop", 0, g, LANE, "lane_to_viaduct"),
         open_edge("viaduct_to_meadow", "east to the gate", w - WALL, g, MEADOW, "meadow_to_viaduct"),
-        *stake_board("viaduct_west", 112, g, "GATE AUTHORITY", "SURVEY PASS"),
-        *stake_board("viaduct_east", w - 112, g, "GATE AUTHORITY", "SURVEY PASS"),
-        piece("hill_gate_office", 1056, g - 212, name="viaduct watch house"),
-        npc("npc_authority_gatekeeper", "viaduct_watch", "Talk to the watch officer", 990, g),
-        entity("DebugLabel", 1096, g - 178, 120, 16, name="watch_house", text="HIGH ROAD", category="Custom"),
-        entity("DebugLabel", 1096, g - 162, 120, 16, name="watch_office", text="PASS OFFICE", category="Custom"),
+        hillside(48, g, 1104, 380),
+        hillside(1088, g, w - 1088, 258),
+        *[object_art("fantasy_pines", x, g, width, height) for x, width, height in
+          ((72, 172, 198), (202, 120, 148), (792, 184, 211), (1750, 215, 236), (1940, 112, 130))],
+        *stake_board("ridge_distance", 1250, g, "WORKSHOP WEST", "GATE EAST"),
+        *grass("ridge_verge", [(310, g), (372, g), (914, g), (1570, g), (2018, g), (2110, g)]),
         start(VIADUCT, 540, g),
     ]
-    for side, x in (("west", 288), ("east", w - 320)):
-        e += [
-            entity("LockWall", x, g - 208, 32, 208, id=f"viaduct_{side}", name="survey checkpoint",
-                   gated_by="world.flag_set hobford_ga_survey_pass", look="hill_gate_barrier"),
-            object_art("hill_gate_pedestal", x - 48, g, 44, 84),
-            object_art("hill_gate_pedestal", x + 40, g, 44, 84),
-            entity("LightSource", x, g - 104, 32, 32, name=f"{side} lantern", radius=144.,
-                   color="#ffd598", intensity=.7),
-        ]
-    return build(VIADUCT, e, "THE HIGH ROAD", COUNTRY_MUSIC)
+    return build(VIADUCT, e, "PINE RIDGE", COUNTRY_MUSIC)
 
 
 def meadow():
     """The public road runs below the raised approach to the gate."""
     rid = MEADOW
     w, h, hi, lo = MEADOW_W, HILL_H, COUNTRY_FLOOR, VALLEY_FLOOR
-    approaches = [(320 + 224 * n, lo - 64 * (n + 1)) for n in range(9)]
+    approaches = [(x, lo - 64 * (n + 1))
+                  for n, x in enumerate((320, 530, 760, 980, 1168, 1440, 1632, 1824, 1992))]
     check_reach(rid, [("road", lo), *[("gate approach", y) for _, y in approaches], ("gate road", hi)])
     terrace_x, terrace_y = approaches[4]
     e = [
@@ -765,14 +773,18 @@ def meadow():
         solid("viaduct_east_abutment", 0, hi, WALL, PRECINCT_H - hi),
         open_edge("meadow_to_viaduct", "GA high road", 0, hi, VIADUCT, "viaduct_to_meadow"),
         # Leave the last step open to the sky so a jump can land on it.
-        ledge("western_meadow_road", 0, hi, 2064),
+        hillside(760, lo, 944, 530),
+        hillside(1650, lo, 1320, 640),
+        *ridge_road("western_meadow_road", 0, hi, 2064),
         *stake_board("meadow_high_road", 546, hi, "WORKSHOP WEST", "GA PASS ONLY"),
         edge("meadow_to_lower_meadow", "follow the road to Hobford", w - WALL, lo,
              LOW_MEADOW, "lower_meadow_from_meadow", h=LOW_FLOOR),
         open_edge("meadow_to_clearing", "on to the GA gate", w - WALL, hi, CLEARING, "clearing_from_meadow"),
         *stake_board("meadow_sign_fork", 278, lo, "HOBFORD EAST", "GA GATE ABOVE"),
-        *[ledge(f"meadow_approach_{n}", x, y, 240) for n, (x, y) in enumerate(approaches)],
-        ledge("upper_meadow_road", 2176, hi, w - 2176),
+        *[part for n, (x, y) in enumerate(approaches)
+          for part in shelf(f"meadow_approach_{n}", x, y, (210, 202, 188, 166, 292, 174, 148, 156, 208)[n])],
+        *ridge_road("upper_meadow_road", 2176, hi, w - 2176),
+        *grass("cottage_garden", [(terrace_x+2, terrace_y), (terrace_x+231, terrace_y)]),
         piece("hill_meadow_hut", terrace_x, terrace_y - 196),
         front("meadow_bothy", terrace_x + 60, terrace_y),
         npc("npc_companion_dog", "hobford_dog", "Greet the dog", terrace_x + 155, terrace_y,
@@ -789,43 +801,65 @@ def meadow():
         *grass("meadow_ground", ((242, lo), (570, lo), (920, lo), (1510, lo), (2000, lo), (2720, lo))),
         start(rid, 120, lo),
     ]
-    # Keep the opening between the posts clear for the cottage and its door.
-    posts = [post(x, hi, lo) for x in (16, 224, 432, 640, 864, 1088, 1184, 1424, 1648, 1872,
-                                      2048, 2176, 2320, 2512, 2704, 2896, w - 32)]
-    return build(rid, e, "THE MEADOW", COUNTRY_MUSIC,
-                 extra=spatial_backdrop(rid) + "\n    " + intgrid_ron(structure=posts))
+    return build(rid, e, "THE MEADOW", COUNTRY_MUSIC, extra=spatial_backdrop(rid))
 
 
 #: The pasture oak on the lower meadow: the lane oak's art and its climb
 #: (Mutton's feed crate, then the boughs of `LANE_OAK_BOUGHS`).
-MEADOW_OAK_X = 1440
+MEADOW_OAK_X = 1328
+
+
+def freight_lift(floor, *, upper):
+    """Align both landings on the same shaft in the valley."""
+    x = 2404
+    low, high = "meadow_lift_up", "precinct_lift_down"
+    return [
+        object_art("hill_gate_office", x - 74, floor, 148, 122, name="freight lift"),
+        threshold(high if upper else low, "Lift to the meadow" if upper else "Lift to the freight gate",
+                  x, floor, LOW_MEADOW if upper else CLEARING, low if upper else high, "hobford_iron"),
+        *slate("lift_destination", x, floor - 116, "MEADOW" if upper else "GA LIFT", 120),
+    ]
 
 
 def lower_meadow():
     """The through road below the gate precinct."""
     w, h, g = LOW_MEADOW_W, LOW_H, LOW_FLOOR
+    # The ford has a shallow bed. The stone ridge needs two approach jumps on each side.
+    steps = [(432, 128, 48), (560, 144, 112), (704, 128, 64), (1904, 144, 176)]
+    check_reach(LOW_MEADOW, [("field", g), ("foot", g-64), ("shelf", g-128), ("crest", g-176)])
     crate = MEADOW_OAK_X + (LANE_CRATES[0] - LANE_OAK_X)
     check_reach(LOW_MEADOW, [("road", g), ("feed crate", g - 64)] + [(name, g - up) for name, _, _, up in LANE_OAK_BOUGHS])
     e = [
-        solid("lower_meadow_road", 0, g, w, h - g),
+        hillside(0, g, 838, 270),
+        hillside(1040, g, 1410, 356),
+        hillside(2048, g, 848, 198),
+        solid("west_pasture", 0, g, 864, h - g),
+        solid("ford_bed", 864, g + 64, 400, h - g - 64),
+        water("meadow_ford", 864, g + 36, 400, 28),
+        solid("east_pasture", 1264, g, w - 1264, h - g),
+        *shelf("ford_west", 896, g, 80),
+        *shelf("ford_middle", 1024, g - 48, 96),
+        *shelf("ford_east", 1168, g, 80),
         open_edge("lower_meadow_from_meadow", "back to the meadow", 0, g, MEADOW, "meadow_to_lower_meadow"),
         open_edge("lower_meadow_to_hobford", "east into Hobford", w - WALL, g, VILLAGE, "hobford_from_meadow"),
-        piece("hill_gate_office", w - 1004, g - 212, name="service incline entrance"),
-        threshold("meadow_to_ga_service_stairs", "Enter the GA service incline", w - 860, g,
-                  GA_STAIRS, "ga_service_stairs_to_meadow", "hobford_iron", 84),
-        *stake_board("lower_meadow_service_stairs", w - 720, g, "GA CHECKPOINT", "UPPER ROAD"),
+        *freight_lift(g, upper=False),
+        *stake_board("lower_meadow_checkpoint", 2600, g, "GA PASS ONLY", "UPPER ROAD"),
         piece("hill_survey_station", w - 585, g - 112),
         npc("npc_bob", "bob_survey_meeting", "Talk to Bob", w - 500, g, brain="stand_still"),
         npc("npc_hobford_widdershins", "hobford_widdershins", "Talk to the mayor", w - 370, g,
             brain="stand_still"),
-        *stake_board("lower_meadow_hobford", 480, g, "HOBFORD", "PUBLIC ROAD"),
-        *[sheep(x, g) for x in (920, 1180)],
-        # A pair of field walls. Each step is within the basic jump.
-        *[part for x, width, height in ((608, 128, 48), (1792, 96, 48), (1888, 144, 96), (2032, 96, 48))
-          for part in (solid(f"field_wall_{x}", x, g - height, width, height),
-                       object_art("fantasy_flagstone_ledge", x, g - height + 26, width, 26, name=f"field stone {x}"))],
-        *[piece("hill_meadow_wall", x, g - 32, name=f"pasture wall {n}")
-          for n, x in enumerate((1020, 1370))],
+        *stake_board("lower_meadow_hobford", 180, g, "HOBFORD", "ACROSS THE FORD"),
+        *[sheep(x, g) for x in (318, 1552)],
+        *[part for x, width, height in steps for part in (
+            solid(f"field_wall_{x}", x, g - height, width, height),
+            object_art("fantasy_flagstone_ledge", x, g - height + 26, width, 26, name=f"field stone {x}"))],
+        *shelf("millstone", 1600, g - 64, 112),
+        *shelf("upper_millstone", 1752, g - 128, 120),
+        *shelf("east_millstone", 2080, g - 128, 112),
+        *shelf("footstone", 2200, g - 64, 104),
+        *shelf("kite_perch", 1552, g - 240, 116),
+        *shelf("kite_landing", 1728, g - 288, 132),
+        entity("PickupSpawn", 1784, g - 316, 24, 24, name="the surveyor's tip", kind="currency:12"),
         # The pasture oak, climbed from Mutton's feed crate to a magpie's
         # coin in its fork.
         piece("hill_meadow_oak", MEADOW_OAK_X, g - 472, name="the pasture oak"),
@@ -837,7 +871,7 @@ def lower_meadow():
         *[ledge(f"pasture_{name}", MEADOW_OAK_X + dx0, g - up, dx1 - dx0) for name, dx0, dx1, up in LANE_OAK_BOUGHS],
         entity("PickupSpawn", MEADOW_OAK_X + 40, g - LANE_OAK_BOUGHS[-1][3] - 28, 24, 24,
                name="a coin a magpie dropped", kind="currency:8"),
-        *grass("lower_meadow", tuple((x, g) for x in (180, 512, 782, 1090, 1560, 1700, 2320, 2890))),
+        *grass("lower_meadow", [(370,g), (510,g-48), (656,g-112), (735,g-64), (1320,g), (1970,g-176), (2300,g), (2890,g)]),
         start(LOW_MEADOW, 120, g),
     ]
     return build(LOW_MEADOW, e, "LOWER MEADOW", COUNTRY_MUSIC)
@@ -895,41 +929,13 @@ def gate_precinct(floor):
     ]
 
 
-def ga_service_stairs():
-    """The Authority carries mail up an enclosed incline."""
-    w, h, top = GA_STAIRS_W, GA_STAIRS_H, GA_STAIRS_TOP
-    g = top + VALLEY_FLOOR - COUNTRY_FLOOR
-    foot, head = 256, 1792
-    e = [
-        *walls(w, g),
-        solid("service_incline_roof", 0, 0, w, 32),
-        solid("service_incline_lower_landing", 0, g, foot, h - g),
-        solid("service_incline_upper_landing", head, top, w - head, h - top),
-        solid("service_incline_footing", foot, g, head - foot, h - g),
-        slope("service_incline", foot, g, head, top),
-        *[house_prop("fantasy_interior_bay_sage", x, y, 256, y - 32,
-                     name=f"service incline wall {x}", structure=True)
-          for x, y in ((16, 752), (272, 752), (528, 656), (784, 544), (1040, 448), (1296, 352), (1552, 248), (1808, 144))],
-        threshold("ga_service_stairs_to_meadow", "Out to the meadow", 116, g,
-                  LOW_MEADOW, "meadow_to_ga_service_stairs", "hobford_iron", 80),
-        threshold("ga_service_stairs_to_gate", "Out to the precinct", 1940, top,
-                  CLEARING, "ga_precinct_to_service_stairs", "hobford_iron", 80),
-        object_art("hill_freight_crates", 174, g, 68, 42, name="westbound mail sacks"),
-        object_art("gate_power_cabinet", 1990, top, 58, 88, name="incline switch cabinet"),
-        *[entity("LightSource", x, y, 24, 24, name=f"incline lamp {x}", radius=255, color="#ffdfb0", intensity=0.7)
-          for x, y in ((150, 626), (650, 509), (1096, 343), (1536, 166), (1976, 40))],
-        start(GA_STAIRS, 196, g),
-    ]
-    return GA_STAIRS, room(GA_STAIRS, e, at=ROOMS_AT[GA_STAIRS][0], size=(w, h), biome="barrow_vault",
-                          music=COUNTRY_MUSIC, bg="#262a25", title="AUTHORITY SERVICE INCLINE",
-                          parallax_theme="fantasy_timber_interior", generator=GENERATOR, extra=KIT)
-
-
 def clearing():
     """The upper meadow gate and GA perimeter."""
     rid = CLEARING
     w, h, hi = CLEARING_W, PRECINCT_H, COUNTRY_FLOOR
     check_reach(rid, [("clearing", hi), ("stone", hi - 48), ("beam", TRILITHON[2]), ("stone", hi - 48), ("clearing", hi)])
+    # The same clearance opens both walls. The lever remains available for direct access.
+    clearance = "world.flag_set hobford_barrier_lifted or world.flag_set hobford_ga_survey_pass"
     ring_x = 1780
     dial_x = 1722
     e = [
@@ -962,18 +968,23 @@ def clearing():
         mark("bob_gate_wait", 960, hi - 24),
         mark("alice_gate_defense", 1510, hi - 24),
         mark("bob_gate_defense", 1400, hi - 24),
-        # Both routes reach the public side of the ring barrier.
-        object_art("hill_gate_office", 348, hi, 170, 126, name="precinct incline booth"),
-        threshold("ga_precinct_to_service_stairs", "Enter the GA service incline", 426, hi,
-                  GA_STAIRS, "ga_service_stairs_to_gate", "hobford_iron", 80),
-        *slate("ga_precinct_incline_sign", 426, hi - 116, "INCLINE", 120),
+        *freight_lift(hi, upper=True),
+        object_art("fantasy_watch_tower", 1276, hi, 132, 324, name="west watch"),
+        object_art("fantasy_watch_tower", 2090, hi, 132, 324, name="freight watch"),
+        npc("npc_authority_gatekeeper", "viaduct_watch", "Talk to the watch officer", 2340, hi),
+        object_art("hill_freight_crates", 2140, hi, 72, 48, name="freight for Halfway"),
+        object_art("hill_village_terrace_wall_0", 32, hi, 470, 136, name="quartermaster wall"),
+        object_art("hill_freight_crates", 322, hi, 106, 68, name="outbound cases"),
+        object_art("authority_lamp_post", 136, hi, 28, 220),
+        entity("LockWall", 2256, hi - BARRIER_H, 24, BARRIER_H, id="hobford_freight_barrier",
+               name="freight barrier", gated_by=clearance, look="hill_gate_barrier"),
         # The bear falls on the dial before the fight.
         mark("gate_dial_impact", dial_x, hi - 1),
         npc("npc_bear_mauler", "hall_npc_bear_mauler", "Talk to the bear", dial_x, hi - 520, brain="stand_still",
             w=80, h=73, present_when=BEAR_FALLING),
         *gate_precinct(hi),
         entity("LockWall", BARRIER_X, hi - BARRIER_H, 24, BARRIER_H, id="hobford_barrier", name="the barrier",
-               gated_by=f"world.flag_set {BARRIER_LIFTED}", look="hill_gate_barrier"),
+               gated_by=clearance, look="hill_gate_barrier"),
         object_art("hill_gate_pedestal", BARRIER_X - 66, hi, 44, 84),
         entity("Switch", BARRIER_X - 58, hi - 74, 28, 40, id=BARRIER_LEVER, name="the barrier lever",
                prompt="Lift the barrier", action="ToggleFlag", on_activate=f"world.set_flag {BARRIER_LIFTED} true"),
@@ -986,7 +997,7 @@ def clearing():
         entity("Prop", dial_x - 32, hi - 56, 64, 56, name="Clearing Gate Dialer", kind="gate_dialer_triangle"),
         entity("Switch", 1710, hi - 44, 24, 32, id=GATE_TERMINAL, name=f"{VILLAGE_NAME} gate terminal", prompt="Dial the gate",
                action="GateTerminal"),
-        *stake_board("clearing_sign_ring", ring_x + 380, hi, f"{VILLAGE_NAME.upper()} GATE", "TIMES ON THE BOARD"),
+
         open_edge("clearing_to_siding", "to the freight store", w - WALL, hi,
              FREIGHT_STORE, "gate_freight_from_gate"),
         start(rid, 120, hi),
@@ -1633,11 +1644,11 @@ HOLLOW = [(1700, LOW_FLOOR - 64), (1600, LOW_FLOOR - 128), (1700, LOW_FLOOR - 19
 #: gully (GULLY: x0, x1, its bed). Above, the rangers' high walk: a root,
 #: the fallen trunk, two steps, a deck over the gully, a deck against the oak,
 #: the deck east of the oak, and the goblins' lookout over the trail (x0,
-#: x1, top). Each is one jump up or a drop from the one before. The decks
-#: stand on posts (HIGH_WALK); the fallen trunk carries its own.
+#: x1, top). Each is one jump up or a drop from the one before. The turf shelves
+#: follow the tree crowns.
 GULLY = (704, 1104, LOW_FLOOR + 64)
 CANOPY = [
-    ("fallen_trunk", 416, 656, LOW_FLOOR - 104),
+    ("fallen_trunk", 416, 656, LOW_FLOOR - 112),
     ("low_branch", 592, 752, LOW_FLOOR - 160),
     ("high_branch", 832, 992, LOW_FLOOR - 208),
     ("crown_walk", 1056, 1344, LOW_FLOOR - 240),
@@ -1645,19 +1656,10 @@ CANOPY = [
     ("east_crowns", 1856, 2016, LOW_FLOOR - 240),
 ]
 LOOKOUT = (2096, 2256, LOW_FLOOR - 176)
-#: The canopy ledges the rangers built: each stands on posts to the ground.
-HIGH_WALK = ("low_branch", "high_branch", "crown_walk", "oak_crown", "east_crowns")
 
 
 def woods():
-    """HOBFORD WOODS. Two ways east. Below, the forest floor: a brook gully
-    with frogs in it, the woodland faerie, the hollow oak (whose roots go
-    down to the salt run), the ranger and the lost hen. Above, the canopy,
-    from a root and the fallen trunk through the crowns to the oak's crown
-    and on to the goblins' lookout over the trail. The canopy is the
-    rangers' high walk, decks on posts (the posts in the gully stand in the
-    brook). It goes over the gully past a spider; the lookout's goblin is in
-    the way of both."""
+    """The stream route and the higher route through the tree crowns."""
     rid = WOODS
     w, h, g = COUNTRY_W, LOW_H, LOW_FLOOR
     gx0, gx1, bed = GULLY
@@ -1675,11 +1677,8 @@ def woods():
         open_edge("woods_from_lane", "back to Hobford Lane", 0, g, LANE, "lane_to_woodland"),
         solid("root_1", 304, g - 48, 80, 48),
         piece("hill_woods_root", 304, g - 48, name="root 1"),
-        *[ledge(name, x0, top, x1 - x0) for name, x0, x1, top in CANOPY],
-        # A railing only on the long deck over the gully: on the steps it
-        # would read as a barrier between one step and the next.
-        *[supports(x0, top, x1 - x0, h - top, rails=name == "crown_walk")
-          for name, x0, x1, top in CANOPY if name in HIGH_WALK],
+        hillside(540, bed, 1220, 306),
+        *[part for name, x0, x1, top in CANOPY for part in shelf(name, x0, top, x1 - x0)],
         piece("hill_woods_fallen_trunk", CANOPY[0][1], CANOPY[0][3], name="the fallen trunk"),
         entity("ChestSpawn", 1180, CANOPY[3][3] - 58, 76, 58, name="a magpie's hoard", reward="currency:12"),
         # A spider in the crowns, beside the magpie's hoard: the canopy's
@@ -1690,7 +1689,7 @@ def woods():
         slug(rid, 1, gx1 + 120, g),
         npc("faerie", "fantasy_woodland_faerie", "Talk to the woodland faerie", 1290, g - 22,
             brain="stand_still", w=24, h=32),
-        *[ledge(f"hollow_oak_{n}", x, y, 96) for n, (x, y) in enumerate(HOLLOW)],
+        *[part for n, (x, y) in enumerate(HOLLOW) for part in shelf(f"hollow_oak_{n}", x, y, 96)],
         object_art("hill_salt_run_hatch", 1640, g, 48, 16, name="miners' hatch"),
         entity("LoadingZone", 1640, g - 96, 48, 96, id="woods_to_salt_run", name="Down to the salt mine",
                activation="Door", target_room=SALT_RUN, target_zone="salt_run_to_woods",
@@ -1703,7 +1702,7 @@ def woods():
         npc("npc_valley_ranger", "valley_ranger", "Talk to the ranger", 1980, g),
         # The goblins' lookout: a deck on legs over the trail, a goblin on it.
         ledge("goblin_lookout", lx0, lookout, lx1 - lx0),
-        supports(lx0, lookout, lx1 - lx0, g - lookout),
+        object_art("hill_woods_root", lx0, g, lx1 - lx0, g - lookout),
         raider(rid, 1, (lx0 + lx1) // 2, lookout),
         open_edge("woods_to_meadow", "out into the meadow", w - WALL, g, MEADOW, "meadow_from_woods"),
         start(rid, 120, g),
@@ -3505,7 +3504,7 @@ ROOMS = {
     REEDWATER: reedwater, REED_FERRY: reed_ferry,
     REED_CHAPEL: reed_chapel, REED_UNDERCROFT: reed_undercroft,
     FELL: fell, FARM: east_farm, SIDING: siding, EAST_PASS: eastern_pass, CLEARING: clearing, FREIGHT_STORE: freight_store,
-    VIADUCT: viaduct, MEADOW: meadow, LOW_MEADOW: lower_meadow, GA_STAIRS: ga_service_stairs, WOODS: woods, VILLAGE: village, GUILD: guild_room,
+    VIADUCT: viaduct, MEADOW: meadow, LOW_MEADOW: lower_meadow, WOODS: woods, VILLAGE: village, GUILD: guild_room,
     MILLSTREAM: millstream, DOWNTOWN: downtown, FALLS: headwaters,
     **{rid: lambda rid=rid: river_reach(rid) for rid in (UPPER_RIVER, MILL_RACE, LOWER_RIVER)},
     LANE: lane, WORKSHOP: workshop, MARKET: market, UNDER_TOWN: culvert, SALT_ADIT: salt_adit, SALT_RUN: salt_run,
