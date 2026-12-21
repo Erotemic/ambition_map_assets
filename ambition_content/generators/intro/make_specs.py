@@ -665,6 +665,12 @@ def shelf(name, x, top, width):
                        span, height, name=name + " turf")]
 
 
+def oak_shelves(site, x, floor):
+    """Keep the coin route beside the trunk on both roads."""
+    return [part for name, left, right, rise in LANE_OAK_BOUGHS
+            for part in shelf(name if site == "lane" else f"{site}_{name}", x + left, floor - rise, right - left)]
+
+
 def hillside(x, floor, width, height):
     """Place rock behind the route. Only the ledges support a body."""
     return object_art("fantasy_fell_bank", x, floor, width, height, name=f"fell at {x}")
@@ -722,7 +728,7 @@ def lane():
         object_art("hill_oil_crate", LANE_CRATES[0], ly, 32, 32, name="Bob's survey crate"),
         object_art("hill_battery_crate", LANE_CRATES[0], ly - 32, 32, 32, name="Bob's battery crate"),
         solid("survey_crates", LANE_CRATES[0], LANE_CRATES[1], 32, ly - LANE_CRATES[1]),
-        *[ledge(name, LANE_OAK_X + dx0, ly - up, dx1 - dx0) for name, dx0, dx1, up in LANE_OAK_BOUGHS],
+        *oak_shelves("lane", LANE_OAK_X, ly),
         entity("PickupSpawn", LANE_OAK_X + 40, ly - LANE_OAK_BOUGHS[-1][3] - 28, 24, 24,
                name="a coin in the fork of the oak", kind="currency:5"),
         edge("lane_to_woodland", "into the woodland", w - WALL, lo, WOODS, "woods_from_lane", h=LOW_FLOOR),
@@ -762,8 +768,7 @@ def meadow():
     """The public road runs below the raised approach to the gate."""
     rid = MEADOW
     w, h, hi, lo = MEADOW_W, HILL_H, COUNTRY_FLOOR, VALLEY_FLOOR
-    approaches = [(x, lo - 64 * (n + 1))
-                  for n, x in enumerate((320, 530, 760, 980, 1168, 1440, 1632, 1824, 1992))]
+    approaches = [(320 + 224 * n, lo - 64 * (n + 1)) for n in range(9)]
     check_reach(rid, [("road", lo), *[("gate approach", y) for _, y in approaches], ("gate road", hi)])
     terrace_x, terrace_y = approaches[4]
     e = [
@@ -782,7 +787,7 @@ def meadow():
         open_edge("meadow_to_clearing", "on to the GA gate", w - WALL, hi, CLEARING, "clearing_from_meadow"),
         *stake_board("meadow_sign_fork", 278, lo, "HOBFORD EAST", "GA GATE ABOVE"),
         *[part for n, (x, y) in enumerate(approaches)
-          for part in shelf(f"meadow_approach_{n}", x, y, (210, 202, 188, 166, 292, 174, 148, 156, 208)[n])],
+          for part in shelf(f"meadow_approach_{n}", x, y, 240)],
         *ridge_road("upper_meadow_road", 2176, hi, w - 2176),
         *grass("cottage_garden", [(terrace_x+2, terrace_y), (terrace_x+231, terrace_y)]),
         piece("hill_meadow_hut", terrace_x, terrace_y - 196),
@@ -790,8 +795,8 @@ def meadow():
         npc("npc_companion_dog", "hobford_dog", "Greet the dog", terrace_x + 155, terrace_y,
             brain="companion_dog_roam", w=64, h=64),
         piece("hill_meadow_oak", 700, lo - 472),
-        ledge("meadow_oak_low", 742, lo - 112, 148),
-        ledge("meadow_oak_high", 688, lo - 176, 144),
+        *shelf("meadow_oak_low", 742, lo - 112, 148),
+        *shelf("meadow_oak_high", 688, lo - 176, 144),
         entity("ChestSpawn", 720, lo - 234, 76, 58, name="a crow's nest", reward="currency:15"),
         *[sheep(x, lo) for x in (630, 1584, 2040)],
         # Mutton keeps a day (npc_lives.ron shepherd_day): his flock here,
@@ -868,7 +873,7 @@ def lower_meadow():
         # A step on the crates' top, not a wall across the through road
         # (residents and travellers walk it between the meadow and Hobford).
         ledge("feed_crates", crate, g - 64, 32),
-        *[ledge(f"pasture_{name}", MEADOW_OAK_X + dx0, g - up, dx1 - dx0) for name, dx0, dx1, up in LANE_OAK_BOUGHS],
+        *oak_shelves("pasture", MEADOW_OAK_X, g),
         entity("PickupSpawn", MEADOW_OAK_X + 40, g - LANE_OAK_BOUGHS[-1][3] - 28, 24, 24,
                name="a coin a magpie dropped", kind="currency:8"),
         *grass("lower_meadow", [(370,g), (510,g-48), (656,g-112), (735,g-64), (1320,g), (1970,g-176), (2300,g), (2890,g)]),
@@ -1700,9 +1705,7 @@ def woods():
         hen(rid, 1, 1880, g, dialogue="hobford_lost_hen"),
         # A ranger on the goblins' trail, short of their lookout.
         npc("npc_valley_ranger", "valley_ranger", "Talk to the ranger", 1980, g),
-        # The goblins' lookout: a deck on legs over the trail, a goblin on it.
-        ledge("goblin_lookout", lx0, lookout, lx1 - lx0),
-        object_art("hill_woods_root", lx0, g, lx1 - lx0, g - lookout),
+        *shelf("goblin_lookout", lx0, lookout, lx1 - lx0),
         raider(rid, 1, (lx0 + lx1) // 2, lookout),
         open_edge("woods_to_meadow", "out into the meadow", w - WALL, g, MEADOW, "meadow_from_woods"),
         start(rid, 120, g),
