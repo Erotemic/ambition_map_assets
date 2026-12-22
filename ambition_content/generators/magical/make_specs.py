@@ -361,14 +361,17 @@ def toadstool_house():
     x0, x1, loft_y = LOFT
     e = [
         piece("toadstool_parlour", 0, 0, px=1.5),
-        piece("toadstool_door", TOADSTOOL_DOOR_X - 40, f - 115),
-        piece("toadstool_hearth", 236, 112),
-        piece("toadstool_rug", 366, f - 4),
-        piece("toadstool_table", 486, f - 100),
-        piece("toadstool_armchair", 640, f - 112),
-        piece("toadstool_loft", x0, loft_y - 92),
-        piece("toadstool_ladder", LOFT_LADDER_X - 20, loft_y - 10),
-        piece("toadstool_shelf", 876, f - 160),
+        piece("toadstool_door", TOADSTOOL_DOOR_X - 40, f - 115, px=4),
+        # Its fire is the engine's (`ignition_looks.ron`).
+        piece("toadstool_hearth", 211, 112, px=3),
+        piece("toadstool_rug", 366, f - 4, px=4),
+        piece("toadstool_stool", 462, f - 36, px=4, name="stool_fred"),
+        piece("toadstool_stool", 594, f - 36, px=4, name="stool_theo"),
+        piece("toadstool_table", 486, f - 100, px=4),
+        piece("toadstool_cookies", 578, f - 79, px=4),
+        piece("toadstool_armchair", 640, f - 112, px=4),
+        piece("toadstool_loft", x0, loft_y - 92, px=4),
+        piece("toadstool_shelf", 876, f - 160, px=4),
         solid("floor", 0, f, w, h - f),
         solid("ceiling", 0, 0, w, 104),
         solid("west_wall", 0, 0, WALL, f),
@@ -376,7 +379,7 @@ def toadstool_house():
         drawn_by_art(ledge("loft", x0, loft_y, x1 - x0)),
         door("toadstool_door", "out to the dell", TOADSTOOL_DOOR_X - 24, f, DELL, "dell_house_door").replace(
             "activation:", 'presentation: "SceneArt", activation:'),
-        resident("npc_toad_theo", "magical_theo_toad", 440, f, h=48),
+        resident("npc_toad_theo", "magical_theo_toad", 420, f, h=54),
         start(rid, TOADSTOOL_DOOR_X + 80, f),
     ]
     paint = [("Climbable", 1, (LOFT_LADDER_X - 16, loft_y - 16), (32, f - loft_y + 16))]
