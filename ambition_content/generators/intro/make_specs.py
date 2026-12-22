@@ -173,6 +173,8 @@ LANE_W, MEADOW_W, CLEARING_W, SIDING_W = 3328, 3104, 2496, 1920
 FREIGHT_STORE_W, FARM_W = 768, 2304
 LOW_MEADOW_W = CLEARING_W + FREIGHT_STORE_W
 PRECINCT_H = LOWER_Y - UPPER_Y
+#: How far the raised forest goes up over the high road's own band.
+HIGH_WOOD = 512
 DOWNTOWN_Y = LOWER_Y + LOW_H
 RIVER_Y = DOWNTOWN_Y + LOW_H
 MILL_STAIR = (1952, 2112)
@@ -255,7 +257,7 @@ ROOMS_AT = {
         (FARM, LOWER_Y, (FARM_W, 896)),
         (FELL, LOWER_Y, (FELL_W, FELL_H)),
     ),
-    VIADUCT: ((COUNTRY_X + LANE_W, UPPER_Y), (COUNTRY_W, PRECINCT_H)),
+    VIADUCT: ((COUNTRY_X + LANE_W, UPPER_Y - HIGH_WOOD), (COUNTRY_W, HIGH_WOOD + PRECINCT_H)),
     CLEARING: ((CLEARING_X, UPPER_Y), (CLEARING_W, PRECINCT_H)),
     FREIGHT_STORE: ((CLEARING_X + CLEARING_W, UPPER_Y), (FREIGHT_STORE_W, PRECINCT_H)),
     MILLSTREAM: ((VILLAGE_X - COUNTRY_W, DOWNTOWN_Y), (COUNTRY_W, LOW_H)),
@@ -429,8 +431,16 @@ SMALL_KIT_WITHHELD = (
 KIT = f'\n    withheld_verbs: "{SMALL_KIT_WITHHELD}",'
 
 
+#: Jon, 2026-12-22: "The goblins should only be in the far east camp, that's
+#: it." (The workshop's raid and the camp's fight bring theirs by encounter.)
+GOBLINS = ("npc_goblin_", "npc_lab_raider", "npc_raid_brute")
+
+
 def build(rid, entities, title, music, *, look=COUNTRY_LOOK, bg=COUNTRY_BG, dangerous=False, extra="", air_jump=False):
     """A room of level 1: it withholds the large kit."""
+    goblins = [name for name in GOBLINS if any(name in str(e) for e in entities)]
+    if goblins and rid != SIDING:
+        raise SystemExit(f"{rid}: {goblins}: the valley's goblins are all at the eastern camp ({SIDING})")
     at, size = ROOMS_AT[rid]
     kit = KIT.replace("double_jump ", "") if air_jump else KIT
     return rid, room(rid, entities, at=at, size=size, biome=look, music=music, bg=bg, title=title,
@@ -749,22 +759,101 @@ def lane():
 
 # ----------------------------------------------------------- the meadow
 
+#: The raised forest (`viaduct`), by the room's own y. The road is at its foot.
+RIDGE_ROAD = HIGH_WOOD + COUNTRY_FLOOR
+#: The way through the tree tops (name, x0, x1, top): up the old oak on the
+#: knoll, then west from crown to crown to the lookout; or east from the oak's
+#: high bough over the brook. Each is one jump up or across from the one before.
+RIDGE_CROWNS = [
+    ("old_oak_stub", 608, 736, 1072), ("old_oak_low", 784, 928, 1008), ("old_oak_fork", 640, 768, 944),
+    ("old_oak_high", 800, 960, 880), ("oak_crown", 640, 768, 816), ("mast_low", 432, 576, 752),
+    ("mast_fork", 624, 752, 688), ("mast_high", 432, 560, 624), ("mast_crown", 608, 736, 560), ("ridge_lookout", 416, 560, 496),
+]
+RIDGE_EAST = [("windfall", 1040, 1184, 880), ("spread_oak", 1264, 1408, 848)]
+RIDGE_KNOLL, RIDGE_BROOK = (448, 1024, RIDGE_ROAD - 48), (1136, 1424, RIDGE_ROAD + 48)
+#: The crag over the road (x0, x1, top, the tunnel's roof): the salt mine
+#: comes out under the hollow oak on it. Its top is out of one jump's reach
+#: from everything a body with one jump can stand on, and its steps down
+#: (`CLIFF_DROP`, x0, x1, top) are each more than one jump apart: with one
+#: jump the mine's way out is only a way out. A second jump climbs them.
+RIDGE_CLIFF = (1600, 2144, 576, RIDGE_ROAD - 160)
+CLIFF_DROP = [(2144, 2256, 696), (2224, 2336, 816), (2144, 2256, 936), (2224, 2336, 1056)]
+#: The least height one jump does not reach (a jump rises about 88).
+ONE_WAY_DROP = 112
+
+
+def bough(name, x0, x1, top):
+    """A windfall lodged in the branches: a mossy log to stand on."""
+    span = x1 - x0 + 16
+    height = round(span * 126 / 350)
+    return [ledge(name, x0, top, x1 - x0),
+            object_art("fantasy_forest_fallen_log", x0 - 8, top + round(height * .56), span, height, name=name + " log")]
+
+
 def viaduct():
-    """The ridge above the woods leads to the west side of the outpost."""
-    w, g = COUNTRY_W, COUNTRY_FLOOR
+    """THE RAISED FOREST on the ridge between the workshop and the meadow.
+    The high road goes through at its foot: over a knoll, across a brook on a
+    fallen trunk and through a crag, quick enough that the pass is
+    worth having. Over the road the forest goes up: from crown to crown to a
+    lookout in the west, and in the east a cliff with the hollow oak on it,
+    where the old miners' way comes out."""
+    rid = VIADUCT
+    w, g = COUNTRY_W, RIDGE_ROAD
+    h = HIGH_WOOD + PRECINCT_H
+    k0, k1, knoll = RIDGE_KNOLL
+    b0, b1, bed = RIDGE_BROOK
+    c0, c1, cliff, arch = RIDGE_CLIFF
+    crowns = {name: top for name, _, _, top in RIDGE_CROWNS}
+    check_reach(rid, [("road", g), ("knoll", knoll), *crowns.items()])
+    check_reach(rid, [("old_oak_high", crowns["old_oak_high"]), *[(name, top) for name, _, _, top in RIDGE_EAST]])
+    check_reach(rid, [("brook", bed), ("road", g)])
+    drops = [cliff, *[top for _, _, top in CLIFF_DROP], g]
+    if min(b - a for a, b in zip(drops, drops[1:])) < ONE_WAY_DROP:
+        raise SystemExit(f"{rid}: a body with one jump can climb the cliff: {drops}")
     e = [
-        solid("viaduct_deck", 0, g, w, PRECINCT_H - g),
-        open_edge("viaduct_to_lane", "west to the workshop", 0, g, LANE, "lane_to_viaduct"),
-        open_edge("viaduct_to_meadow", "east to the gate", w - WALL, g, MEADOW, "meadow_to_viaduct"),
-        hillside(48, g, 1104, 380),
-        hillside(1088, g, w - 1088, 258),
-        *[object_art("fantasy_pines", x, g, width, height) for x, width, height in
-          ((72, 172, 198), (202, 120, 148), (792, 184, 211), (1750, 215, 236), (1940, 112, 130))],
-        *stake_board("ridge_distance", 1250, g, "WORKSHOP WEST", "GATE EAST"),
-        *grass("ridge_verge", [(310, g), (372, g), (914, g), (1570, g), (2018, g), (2110, g)]),
-        start(VIADUCT, 540, g),
+        # Over the neighbours' own bands the ridge ends in rock.
+        solid("ridge_side_west", 0, 0, WALL, HIGH_WOOD),
+        solid("ridge_side_east", w - WALL, 0, WALL, HIGH_WOOD),
+        solid("ridge_west", 0, g, b0, h - g),
+        solid("ridge_knoll", k0, knoll, k1 - k0, g - knoll),
+        solid("brook_bed", b0, bed, b1 - b0, h - bed),
+        water(f"{rid}_brook", b0, bed - 24, b1 - b0, 24),
+        solid("ridge_east", b1, g, w - b1, h - g),
+        ledge("ridge_trunk_bridge", b0 - 16, g, b1 - b0 + 32),
+        object_art("fantasy_cave_wet_wall", b0, bed, b1 - b0, bed - g, name="ridge_brook_cut"),
+        object_art("fantasy_forest_fallen_log", b0 - 24, g + 92, b1 - b0 + 48, 121, name="the trunk over the brook"),
+        edge("viaduct_to_lane", "west to the workshop", 0, g, LANE, "lane_to_viaduct", h=COUNTRY_FLOOR),
+        edge("viaduct_to_meadow", "east to the gate", w - WALL, g, MEADOW, "meadow_to_viaduct", h=COUNTRY_FLOOR),
+        # The trees the crowns' way goes through, behind the walk.
+        object_art("fantasy_forest_beech", 130, g, 860, 790, name="the mast beech"),
+        object_art("fantasy_forest_old_oak", 440, knoll, 690, 573, name="the old oak"),
+        object_art("fantasy_forest_leaning_oak", 20, g, 640, 422, name="the leaning oak"),
+        object_art("fantasy_forest_beech", 860, g, 470, 431, name="the brook beech"),
+        object_art("fantasy_forest_spreading_oak", 980, g, 720, 466, name="the spreading oak"),
+        # The crag: the road goes through it in a tunnel.
+        solid("ridge_cliff", c0, cliff, c1 - c0, arch - cliff),
+        object_art("fantasy_forest_crag", c0 - 16, g, c1 - c0 + 32, g - cliff, name="the crag"),
+        piece("hill_woods_hollow_oak", c0 + 8, cliff - 492, name="the hollow oak"),
+        entity("LoadingZone", c0 + 208, cliff - 96, 48, 96, id="ridge_to_salt_run", name="Down to the salt mine",
+               activation="Door", target_room=SALT_RUN, target_zone="salt_run_to_ridge",
+               bidirectional=True, presentation="SceneArt"),
+        *[part for n, (x0, x1, top) in enumerate(CLIFF_DROP) for part in shelf(f"cliff_drop_{n}", x0, top, x1 - x0)],
+        *[part for name, x0, x1, top in (*RIDGE_CROWNS, *RIDGE_EAST) for part in bough(name, x0, x1, top)],
+        object_art("fantasy_forest_stump", 1460, g, 84, 77),
+        *[object_art("fantasy_forest_ferns", x, y, 168, 66, name=f"ferns {x}")
+          for x, y in ((250, g), (470, knoll), (1900, cliff), (2190, g))],
+        object_art("fantasy_forest_fungi", 1690, g, 90, 37),
+        object_art("fantasy_forest_mixed_understory", 860, knoll, 160, 62),
+        enemy("ridge_crown_spider", "giant_spider", 1336, RIDGE_EAST[-1][3], 58, 45),
+        entity("PickupSpawn", 1384, RIDGE_EAST[-1][3] - 28, 24, 24, name="a coin in the spreading oak", kind="currency:5"),
+        entity("ChestSpawn", 98, crowns["ridge_lookout"] - 58, 76, 58, name="the lookout's cache", reward="currency:15"),
+        *[entity("NpcSpawn", x - 10, bed - 15, 20, 15, patrol_radius=48, character_id="wild_frog",
+                 brain_override="patrol_peaceful") for x in (1230, 1350)],
+        *stake_board("ridge_distance", 250, g, "WORKSHOP WEST", "GATE EAST"),
+        *grass("ridge_verge", [(396, g), (1080, g), (1560, g), (2060, cliff), (2330, g)]),
+        start(rid, 120, g),
     ]
-    return build(VIADUCT, e, "PINE RIDGE", COUNTRY_MUSIC, extra=spatial_backdrop(VIADUCT))
+    return build(rid, e, "PINE RIDGE", COUNTRY_MUSIC, look=WOODS_LOOK, dangerous=True, extra=spatial_backdrop(rid))
 
 
 def meadow():
@@ -1652,7 +1741,7 @@ HOLLOW = [(1700, LOW_FLOOR - 64), (1600, LOW_FLOOR - 128), (1700, LOW_FLOOR - 19
 #: The woods' two ways east. Below, the forest floor dips into a brook
 #: gully (GULLY: x0, x1, its bed). Above, the rangers' high walk: a root,
 #: the fallen trunk, two steps, a deck over the gully, a deck against the oak,
-#: the deck east of the oak, and the goblins' lookout over the trail (x0,
+#: the deck east of the oak, and the lookout over the trail (x0,
 #: x1, top). Each is one jump up or a drop from the one before. The turf shelves
 #: follow the tree crowns.
 GULLY = (704, 1104, LOW_FLOOR + 64)
@@ -1699,18 +1788,15 @@ def woods():
         npc("faerie", "fantasy_woodland_faerie", "Talk to the woodland faerie", 1290, g - 22,
             brain="stand_still", w=24, h=32),
         *[part for n, (x, y) in enumerate(HOLLOW) for part in shelf(f"hollow_oak_{n}", x, y, 96)],
-        object_art("hill_salt_run_hatch", 1640, g, 48, 16, name="miners' hatch"),
-        entity("LoadingZone", 1640, g - 96, 48, 96, id="woods_to_salt_run", name="Down to the salt mine",
-               activation="Door", target_room=SALT_RUN, target_zone="salt_run_to_woods",
-               bidirectional=True, presentation="SceneArt"),
-        *stake_board("woodland_mine_board", 1552, g, "MINE HATCH", "INTERACT"),
         piece("hill_woods_hollow_oak", 1440, 20),
         entity("PickupSpawn", 1740, HOLLOW[-1][1] - 28, 24, 24, name="a can of oil", kind="health:2"),
         hen(rid, 1, 1880, g, dialogue="hobford_lost_hen"),
-        # A ranger on the goblins' trail, short of their lookout.
+        # The ranger, short of the lookout over the trail. No goblin is on
+        # the way to Hobford: the raid has been, and the next are past the
+        # burial hills (Jon, 2026-12-22).
         npc("npc_valley_ranger", "valley_ranger", "Talk to the ranger", 1980, g),
-        *shelf("goblin_lookout", lx0, lookout, lx1 - lx0),
-        raider(rid, 1, (lx0 + lx1) // 2, lookout),
+        *shelf("trail_lookout", lx0, lookout, lx1 - lx0),
+        entity("PickupSpawn", (lx0 + lx1) // 2 - 12, lookout - 28, 24, 24, name="a coin on the lookout", kind="currency:3"),
         open_edge("woods_to_meadow", "out into the meadow", w - WALL, g, MEADOW, "meadow_from_woods"),
         start(rid, 120, g),
     ]
@@ -1856,7 +1942,7 @@ def salt_run():
     e += [
         edge("salt_run_from_adit", "Back up to the cliff", 0, 192, SALT_ADIT, "adit_to_run", h=192),
         *lamp("adit", 112, 32, 192),
-        *stake_board("mine_direction", 400, 240, "BRINE CHANNEL", "OAK EXIT EAST"),
+        *stake_board("mine_direction", 400, 240, "BRINE CHANNEL", "FOREST EXIT EAST"),
         mark("salt_mine_entry_watch", 5496, 191),
         mark("salt_mine_supply_stop", 5576, 191),
         mark("salt_mine_sample", 5656, 191),
@@ -1912,11 +1998,11 @@ def salt_run():
                reward="currency:25", renews=True),
         sign("salt_run_sign_strongbox", BRINE_CAVERN[1] - 72, 400 - 120, "CUTTERS' SHARE. RESTOCKED EACH REST.", 300),
         *lamp("roots", 5120, 172, 304),
-        *stake_board("mine_ascent", 4970, 352, "TO THE WOODS", "UP THE STEPS"),
+        *stake_board("mine_ascent", 4970, 352, "TO THE FOREST", "UP THE STEPS"),
         piece("hill_salt_run_ladder", w - WALL - 112, 0, name="the roots ladder"),
         torch("salt_run_roots_light", w - WALL - 130, 96, 176),
-        entity("LoadingZone", w - WALL - 112, 96, 48, 96, id="salt_run_to_woods", name="Up to the hollow oak",
-               activation="Door", target_room=WOODS, target_zone="woods_to_salt_run",
+        entity("LoadingZone", w - WALL - 112, 96, 48, 96, id="salt_run_to_ridge", name="Up to the raised forest",
+               activation="Door", target_room=VIADUCT, target_zone="ridge_to_salt_run",
                bidirectional=True, presentation="SceneArt"),
         *stake_board("mine_oak_exit", w - 232, 192, "FOREST EXIT", "INTERACT"),
         start(rid, 238, RUN_FLOOR[0][2]),
@@ -2072,11 +2158,9 @@ MOUND = (1600, 1856, 2112, 2368, MOOR_FLOOR - 96)
 BARROW_DOOR_X = 1552
 #: Eli stands between the stone row's knoll and the barrow's door.
 ELI_X = 1490
-#: Goblin scavengers in pairs: (x, character).
-SCAVENGERS = [(824, "npc_goblin_scavenger"), (2640, "npc_goblin_scavenger")]
 #: The tor west of the peat cut: a rock outcrop in two shelves, (x0, x1,
-#: top), each one jump above the ground below it. A scavenger keeps a
-#: lookout on the top shelf, and his partner waits at the cut.
+#: top), each one jump above the ground below it. A crawler from the
+#: barrow suns itself on the top shelf.
 TOR = [(512, 736, MOOR_FLOOR - 48), (576, 688, MOOR_FLOOR - 112)]
 #: The stone row before the barrow's door: a knoll (x0, x1, top) with old
 #: stones on it and before it, (x, the ground it stands on). Each stone is
@@ -2085,24 +2169,19 @@ TOR = [(512, 736, MOOR_FLOOR - 48), (576, 688, MOOR_FLOOR - 112)]
 #: both ways (a stone's top is 96 over the heather: more than a jump).
 ROW_KNOLL = (1296, 1424, MOOR_FLOOR - 48)
 STONE_ROW = [(1232, MOOR_FLOOR), (1328, MOOR_FLOOR - 48)]
-#: The scavengers' cache east of the mound: freight crates stacked two high,
+#: Lost freight east of the mound: crates stacked two high,
 #: (x0, top), a crate on each side of the top one so the stack is a step
-#: both ways. The raider keeps watch on top.
+#: both ways. What came out of one of them walks on top.
 CACHE = [(2400, MOOR_FLOOR - 48), (2496, MOOR_FLOOR - 48), (2448, MOOR_FLOOR - 96)]
 CRATE_W, CRATE_H = 96, 48
-
-
-def scavenger(rid, n, x, floor, character):
-    return entity("EnemySpawn", x - 16, floor - 48, 32, 48, name=f"{rid}_scavenger_{n}", brain="medium_striker",
-                  character_id=character, respawn="OnRoomReenter")
 
 
 def moor():
     """THE MOOR. Past the fell's top, the valley's edge: heather and a peat
     cut crossed on an old causeway, a row of old stones, and the barrow, a grave older than the village,
-    in its mound. Goblin scavengers work the moor in pairs, armed with what
-    they took off the freight: the most dangerous ground in the valley, and
-    where the adventurers want to go."""
+    in its mound. What the barrow lets out walks here. The goblins are all at
+    their camp past the burial hills, and nowhere else in the valley
+    (Jon, 2026-12-22)."""
     rid = MOOR
     w, h, g = MOOR_W, MOOR_H, MOOR_FLOOR
     p0, p1, pb = PEAT_CUT
@@ -2126,10 +2205,11 @@ def moor():
         # Clear of the row stones (1232) and the cache crates (2400-2592):
         # a tuft in a solid is a breakable nobody can reach.
         *grass("moor", ((217, g), (470, g), (632, TOR[1][2]), (790, g), (1160, g), (1399, g), (1500, g), (2600, g), (2685, g)), species=2),
-        # The tor: the scavengers' lookout over the peat cut.
+        # The tor over the peat cut.
         *[solid(f"tor_{n}", x0, top, x1 - x0, h - top) for n, (x0, x1, top) in enumerate(TOR)],
         dress("hill_fell_rocks", TOR[0][0] + 8, TOR[0][2], 4),
-        scavenger(rid, 9, (TOR[1][0] + TOR[1][1]) // 2, TOR[1][2], "npc_goblin_scavenger"),
+        enemy("moor_tor_crawler", "barrow_crawler", (TOR[1][0] + TOR[1][1]) // 2, TOR[1][2], 58, 30),
+        enemy("moor_cut_rat", "giant_rat", 824, g, 44, 30),
         # Eli, a barrow boy with his barrow at the Barrows' door: candles,
         # string and chalk for the people who go in.
         npc("npc_moor_eli", "moor_eli", "Talk to Eli", ELI_X, g, brain="stand_still"),
@@ -2139,25 +2219,25 @@ def moor():
         *[piece("hill_standing_stone", x, y - 48, name=f"row stone {n}") for n, (x, y) in enumerate(STONE_ROW)],
         entity("PickupSpawn", STONE_ROW[-1][0] + 12, STONE_ROW[-1][1] - 48 - 28, 24, 24,
                name="an offering on the stone", kind="currency:20"),
-        # The scavengers' cache: freight they took, stacked, and a raider on it.
+        # Freight that went astray, stacked, and an appliance that got out.
         *[solid(f"cache_crate_{n}", x, top, CRATE_W, CRATE_H) for n, (x, top) in enumerate(CACHE)],
         *[piece("hill_freight_crates", x, top, name=f"cache crate {n}") for n, (x, top) in enumerate(CACHE)],
-        raider(rid, 1, CACHE[-1][0] + CRATE_W // 2, CACHE[-1][1]),
+        enemy("moor_stray_toaster", "barrow_toaster", CACHE[-1][0] + CRATE_W // 2, CACHE[-1][1], 42, 38),
         # The barrow's door at the foot of its mound: into the grave.
         *mound_front("moor_to_barrow", "Into the King's Barrow", BARROW_DOOR_X + 24, g, BARROW, "barrow_from_moor"),
         mark("bob_barrow_survey", BARROW_DOOR_X - 108, g - 24),
         *stake_board("moor_sign_barrow", 1120, g, "THE BARROW", "KNOCK. NOBODY WILL."),
         slope("mound_west", m0, g, m1, mt),
         solid("mound_top", m1, mt, m2 - m1, h - mt),
-        enemy("moor_mound_spearman", "npc_goblin_forest_spear", (m1 + m2) // 2, mt, 32, 48),
+        enemy("moor_mound_shambler", "barrow_shambler", (m1 + m2) // 2, mt, 30, 54),
         slope("mound_east", m2, mt, m3, g),
         solid("heather_east", m3, g, w - m3, h - g),
         dress("hill_fell_rocks", 2900 - 300, g, 3),
         *grass("moor_summit", ((1874, mt), (2019, mt), (2168, mt)), species=2),
-        *[scavenger(rid, n, x, g, character) for n, (x, character) in enumerate(SCAVENGERS)],
+        enemy("moor_road_shambler", "barrow_shambler", 2680, g, 30, 54),
         start(rid, 120, g),
     ]
-    return build(rid, e, "THE MOOR", "first_goblin_tune_v2_radio", dangerous=True, extra=spatial_backdrop(rid))
+    return build(rid, e, "THE MOOR", COUNTRY_MUSIC, dangerous=True, extra=spatial_backdrop(rid))
 
 
 # -------------------------------------------------------- the barrow

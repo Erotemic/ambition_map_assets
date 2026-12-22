@@ -18,8 +18,8 @@ Site Office is the cabin's inside, so its way in is a door:
                              (the void under it)
 
 - `unfinished_staging`: the gate and terminal; the site cabin and its door;
-  Subclause 4(b) at the survey post; the half-painted trees; the scaffold
-  (access steps, two main decks, and a chest on top).
+  Subclause 4(b) at the survey post; Wren (Fixer) by the half-painted trees;
+  the scaffold (access steps, two main decks, and a chest on top).
 - `unfinished_draft`: the built ground ends; slabs on cranes' cables over
   the void, a jump apart, the painter's platform among them with Subclause
   4(c); the outlines between are drawings and hold nothing; a built corner
@@ -147,6 +147,7 @@ def staging():
         sign("staging_sign_office", 740, 420, "SITE OFFICE", 200),
         # The survey post.
         resident("npc_unfinished_subclause_surveyor", "unfinished_surveyor", 1050, FLOOR, w=28, h=40),
+        resident("npc_unfinished_wren", "unfinished_wren", 1250, FLOOR, w=28, h=40),
         sign("staging_sign_dust", 1440, 260, "PARDON OUR DUST: A WORLD IS UNDER CONSTRUCTION", 460),
         # The scaffold.
         resident("npc_unfinished_geppetto_builder", "unfinished_geppetto_builder", 1900, DECKS[0], w=28, h=40),
