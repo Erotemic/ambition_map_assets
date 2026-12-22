@@ -33,6 +33,8 @@ W, H, FLOOR = 1600, 480, 416
 AT = (194000, 0)
 #: Each find: its id, its middle, and the coins it holds.
 FINDS = (("metal_detector_lab_ring", 700, 25), ("metal_detector_lab_buckle", 1250, 10))
+#: A piece of terrain the Void can erase.
+BOULDER = "metal_detector_lab_boulder"
 
 
 def buried(id, x, coins):
@@ -50,6 +52,11 @@ def specs() -> dict[str, str]:
         start(LAB, 160, FLOOR),
         sign("lab sign", 260, 200, "Something is buried here. Dig where the detector sings.", 560),
         *(buried(id, x, coins) for id, x, coins in FINDS),
+        # Erasable terrain (story mechanics SM7): a wall that stands until
+        # `world.erase metal_detector_lab_boulder` and returns on
+        # `actor.restore metal_detector_lab_boulder`.
+        entity("LockWall", 1400, FLOOR - 160, 48, 160, id=BOULDER, name="erasable boulder",
+               gated_by=f"world.flag_set erased_{BOULDER}"),
     ]
     return {LAB: room(LAB, lab, at=AT, size=(W, H), title="Metal detector lab", biome="lab",
                       music="tech_bros_disruption", bg="#1c1a22", generator=GENERATOR)}
