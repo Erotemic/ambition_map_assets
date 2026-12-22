@@ -1503,6 +1503,9 @@ def village():
         *drop_shaft_steps("town_stair", DOWNTOWN_SHAFT, (g + 48, g + 96), h),
         shaft_exit("hobford_to_downtown", "down to downtown", DOWNTOWN_SHAFT, h - WALL,
                    DOWNTOWN, "downtown_to_hobford"),
+        # The stair well's slate, the same as downtown's under it, at the same
+        # scale. The street's earth and the terrace wall cover its margins.
+        object_art("fantasy_cave_slate_wall", DOWNTOWN_SHAFT[0] - 96, h, 480, 350, name="stair well slate"),
         # The terrace wall and the bank behind the upper street, first, so
         # every house draws in front of them.
         piece("hill_village_terrace_bank", 1100, u - 200),
