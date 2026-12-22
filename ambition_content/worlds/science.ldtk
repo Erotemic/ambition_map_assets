@@ -11,7 +11,7 @@
 	"iid": "ambition-gnu-ton-handle-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 412443,
+	"nextUid": 412494,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -8132,6 +8132,46 @@
 					"doc": null,
 					"__type": "Bool",
 					"uid": 412441,
+					"type": "F_Bool",
+					"isArray": false,
+					"canBeNull": false,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": {
+						"id": "V_Bool",
+						"params": [ false ]
+					},
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
+				},
+				{
+					"identifier": "flip_x",
+					"doc": null,
+					"__type": "Bool",
+					"uid": 412443,
 					"type": "F_Bool",
 					"isArray": false,
 					"canBeNull": false,
@@ -48319,6 +48359,84 @@
 					]
 				},
 				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"iid": "AmbitionLabels-412416",
+					"layerDefUid": 6802,
+					"intGridCsv": [],
+					"__cWid": 160,
+					"__cHei": 60,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"levelId": 411137,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"autoLayerTiles": [],
+					"seed": 411137,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [30,18],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 14048,
+							"__worldY": -932,
+							"iid": "DebugLabel-411152",
+							"width": 400,
+							"height": 24,
+							"defUid": 2007,
+							"px": [480,300],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "gallery_chandeliers_sign", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["gallery_chandeliers_sign"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "THIS GALLERY IS HUNG BOTH WAYS UP", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["THIS GALLERY IS HUNG BOTH WAYS UP"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [4,13],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 13632,
+							"__worldY": -1024,
+							"iid": "DebugLabel-411154",
+							"width": 900,
+							"height": 24,
+							"defUid": 2007,
+							"px": [64,208],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "gnu_ton_inversion_gallery_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["gnu_ton_inversion_gallery_title"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "THE INVERSION GALLERY: THE WHOLE ROOM TURNS OVER", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["THE INVERSION GALLERY: THE WHOLE ROOM TURNS OVER"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						}
+					]
+				},
+				{
 					"__identifier": "Ambition",
 					"__type": "Entities",
 					"iid": "Ambition-411139",
@@ -48666,18 +48784,43 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [27,10],
+							"__grid": [26,10],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 14000,
+							"__worldX": 13999,
 							"__worldY": -1072,
-							"iid": "Prop-412310",
-							"width": 96,
-							"height": 94,
+							"iid": "Prop-412457",
+							"width": 98,
+							"height": 99,
 							"defUid": 4351,
-							"px": [432,160],
+							"px": [431,160],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "gallery_chandelier_hung", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["gallery_chandelier_hung"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "gallery_chandelier_hung", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["gallery_chandelier_hung"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [26,49],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 13999,
+							"__worldY": -435,
+							"iid": "Prop-412483",
+							"width": 98,
+							"height": 99,
+							"defUid": 4351,
+							"px": [431,797],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "gallery_chandelier_hung", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -48687,38 +48830,279 @@
 									"id": "V_String",
 									"params": ["gallery_chandelier_hung"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 70, "y": 11965, "w": 128, "h": 124 }, "__tile": { "tilesetUid": 6803, "x": 70, "y": 11965, "w": 128, "h": 124 }, "defUid": 6830, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["70,11965,128,124"]
+								{ "__identifier": "flip_y", "__type": "Bool", "__value": true, "__tile": null, "defUid": 412105, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
 								}] }
 							]
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [27,50],
+							"__grid": [27,10],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 14000,
-							"__worldY": -429,
-							"iid": "Prop-412311",
-							"width": 96,
-							"height": 93,
+							"__worldX": 14001,
+							"__worldY": -1058,
+							"iid": "Prop-412459",
+							"width": 12,
+							"height": 22,
 							"defUid": 4351,
-							"px": [432,803],
+							"px": [433,174],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "gallery_chandelier_stood", "__tile": null, "defUid": 4349, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "candle_flame", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["gallery_chandelier_stood"]
+									"params": ["candle_flame"]
 								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "gallery_chandelier_stood", "__tile": null, "defUid": 4350, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "candle_flame", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["gallery_chandelier_stood"]
+									"params": ["candle_flame"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [28,11],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 14023,
+							"__worldY": -1055,
+							"iid": "Prop-412460",
+							"width": 12,
+							"height": 22,
+							"defUid": 4351,
+							"px": [455,177],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "candle_flame", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["candle_flame"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 199, "y": 11965, "w": 128, "h": 123 }, "__tile": { "tilesetUid": 6803, "x": 199, "y": 11965, "w": 128, "h": 123 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "candle_flame", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["199,11965,128,123"]
+									"params": ["candle_flame"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [29,11],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 14042,
+							"__worldY": -1044,
+							"iid": "Prop-412461",
+							"width": 12,
+							"height": 22,
+							"defUid": 4351,
+							"px": [474,188],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "candle_flame", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["candle_flame"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "candle_flame", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["candle_flame"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [30,11],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 14061,
+							"__worldY": -1055,
+							"iid": "Prop-412462",
+							"width": 12,
+							"height": 22,
+							"defUid": 4351,
+							"px": [493,177],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "candle_flame", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["candle_flame"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "candle_flame", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["candle_flame"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [32,10],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 14083,
+							"__worldY": -1058,
+							"iid": "Prop-412463",
+							"width": 12,
+							"height": 22,
+							"defUid": 4351,
+							"px": [515,174],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "candle_flame", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["candle_flame"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "candle_flame", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["candle_flame"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [27,53],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 14001,
+							"__worldY": -372,
+							"iid": "Prop-412489",
+							"width": 12,
+							"height": 22,
+							"defUid": 4351,
+							"px": [433,860],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "candle_flame", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["candle_flame"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "candle_flame", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["candle_flame"]
+								}] },
+								{ "__identifier": "flip_y", "__type": "Bool", "__value": true, "__tile": null, "defUid": 412105, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [28,53],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 14023,
+							"__worldY": -375,
+							"iid": "Prop-412490",
+							"width": 12,
+							"height": 22,
+							"defUid": 4351,
+							"px": [455,857],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "candle_flame", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["candle_flame"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "candle_flame", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["candle_flame"]
+								}] },
+								{ "__identifier": "flip_y", "__type": "Bool", "__value": true, "__tile": null, "defUid": 412105, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [29,52],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 14042,
+							"__worldY": -386,
+							"iid": "Prop-412491",
+							"width": 12,
+							"height": 22,
+							"defUid": 4351,
+							"px": [474,846],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "candle_flame", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["candle_flame"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "candle_flame", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["candle_flame"]
+								}] },
+								{ "__identifier": "flip_y", "__type": "Bool", "__value": true, "__tile": null, "defUid": 412105, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [30,53],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 14061,
+							"__worldY": -375,
+							"iid": "Prop-412492",
+							"width": 12,
+							"height": 22,
+							"defUid": 4351,
+							"px": [493,857],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "candle_flame", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["candle_flame"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "candle_flame", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["candle_flame"]
+								}] },
+								{ "__identifier": "flip_y", "__type": "Bool", "__value": true, "__tile": null, "defUid": 412105, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [32,53],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 14083,
+							"__worldY": -372,
+							"iid": "Prop-412493",
+							"width": 12,
+							"height": 22,
+							"defUid": 4351,
+							"px": [515,860],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "candle_flame", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["candle_flame"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "candle_flame", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["candle_flame"]
+								}] },
+								{ "__identifier": "flip_y", "__type": "Bool", "__value": true, "__tile": null, "defUid": 412105, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
 								}] }
 							]
 						},
@@ -49354,84 +49738,6 @@
 					"overrideTilesetUid": null,
 					"gridTiles": [],
 					"entityInstances": []
-				},
-				{
-					"__identifier": "AmbitionLabels",
-					"__type": "Entities",
-					"iid": "AmbitionLabels-412416",
-					"layerDefUid": 6802,
-					"intGridCsv": [],
-					"__cWid": 160,
-					"__cHei": 60,
-					"__gridSize": 16,
-					"__opacity": 1,
-					"__pxTotalOffsetX": 0,
-					"__pxTotalOffsetY": 0,
-					"__tilesetDefUid": null,
-					"__tilesetRelPath": null,
-					"levelId": 411137,
-					"pxOffsetX": 0,
-					"pxOffsetY": 0,
-					"visible": true,
-					"optionalRules": [],
-					"autoLayerTiles": [],
-					"seed": 411137,
-					"overrideTilesetUid": null,
-					"gridTiles": [],
-					"entityInstances": [
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [30,18],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 14048,
-							"__worldY": -932,
-							"iid": "DebugLabel-411152",
-							"width": 400,
-							"height": 24,
-							"defUid": 2007,
-							"px": [480,300],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "gallery_chandeliers_sign", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["gallery_chandeliers_sign"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "THIS GALLERY IS HUNG BOTH WAYS UP", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["THIS GALLERY IS HUNG BOTH WAYS UP"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [4,13],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 13632,
-							"__worldY": -1024,
-							"iid": "DebugLabel-411154",
-							"width": 900,
-							"height": 24,
-							"defUid": 2007,
-							"px": [64,208],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "gnu_ton_inversion_gallery_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["gnu_ton_inversion_gallery_title"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "THE INVERSION GALLERY: THE WHOLE ROOM TURNS OVER", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["THE INVERSION GALLERY: THE WHOLE ROOM TURNS OVER"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						}
-					]
 				},
 				{
 					"__identifier": "Structure",

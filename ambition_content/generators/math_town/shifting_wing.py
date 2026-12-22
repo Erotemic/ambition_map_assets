@@ -33,9 +33,9 @@ ROOMS_Y = {rid: 6400 - FLOORS[rid] for rid in ROOMS_AT}
 def builders(kit):
     """The wing's rooms, with the hotel family's helpers."""
 
-    def prop(name, kind, x, y, w, h):
+    def prop(name, kind, x, y, w, h, flip_x=False):
         return (f'( type: "Prop", px: [{x}, {y}], size: [{w}, {h}], '
-                f'fields: ( name: "{name}", kind: "{kind}" ) ),')
+                f'fields: ( name: "{name}", kind: "{kind}"{", flip_x: true" if flip_x else ""} ) ),')
 
     def door(zone, name, x, floor):
         # The door's art is a prop named after its zone, so the game takes
@@ -79,6 +79,15 @@ def builders(kit):
                  f'visual: "hylbert_floor_strip", one_way: false ) ),')
                 for i, (left, right) in enumerate(even_cuts(x, w, 128))]
 
+    # The luggage on a cart's deck, each a thing that breaks. The deck is 25
+    # over the cart's feet (`hylbert_haunt_fittings.py`, `CART_DECK`).
+    def loaded_cart(key, x, floor):
+        def case(kind, dx, up, w, h):
+            return kit.breakable_prop(f"{key}_{kind}", f"hylbert_case_{kind}", x + dx, floor - 25 - up, w, h, respawn="OnRoomReload")
+
+        return [prop(key, "hylbert_luggage_cart", x, floor - 120, 128, 120),
+                case("trunk", 16, 0, 60, 33), case("valise", 76, 0, 32, 44), case("open", 18, 27, 52, 49)]
+
     def shell(rid, spans=None):
         _, w, h = ROOMS_AT[rid]
         floor = FLOORS[rid]
@@ -91,6 +100,10 @@ def builders(kit):
                   *marble(f"{rid}_floor_{i}", left, floor, right - left)]
         for i, x in enumerate(range(320, w - 120, 320)):
             e.append(prop(f"{rid}_sconce_{i}", "hylbert_wall_sconce", x, floor - 248, 36, 54))
+        # The wing's light comes up through the marble, never under a gap's edge.
+        for i, (left, right) in enumerate(spans if spans is not None else [(0, w)]):
+            for x in range(left + 190, right - 80, 530):
+                e.append(prop(f"{rid}_crack_{i}_{x}", "hylbert_floor_crack", x, floor, 40, 32, flip_x=(x // 10) % 2 == 1))
         e.append(f'( type: "PlayerStart", px: [120, {floor - 48}], size: [28, 48], fields: ( name: "{rid}_spawn" ) ),')
         return e
 
@@ -104,7 +117,7 @@ def builders(kit):
         e += door("shifting_exit", "back to the lobby", 120, floor)
         e += door("shifting_door_a", "a side room", 760, floor)
         e += [sealed(rid, "west"), side(rid, "east"),
-              prop("shifting_luggage", "hylbert_luggage_cart", 420, floor - 120, 128, 120),
+              *loaded_cart("shifting_luggage", 420, floor),
               enemy(rid, 1, "eigenghost", 1000, floor - 48, 48, 60),
               kit.label("shifting_sign", 300, 200, "THE SHIFTING WING / Rearranged nightly", 560)]
         return finish(rid, e, "The shifting wing. Housekeeping has moved the rooms again.")

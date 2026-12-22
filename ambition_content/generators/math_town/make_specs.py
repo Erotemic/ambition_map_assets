@@ -68,7 +68,7 @@ sys.path.insert(0, str(TOOL_SPECS))
 import gates  # noqa: E402
 import haunted_wing  # noqa: E402
 import shifting_wing  # noqa: E402
-from district_kit import HALL_OF_BOSSES_LDTK, entity, make_rooms, paint_text, run, supports  # noqa: E402
+from district_kit import HALL_OF_BOSSES_LDTK, breakable_prop, entity, make_rooms, paint_text, run, supports  # noqa: E402
 from district_kit import prop as district_prop  # noqa: E402
 
 MATH_LDTK = default_worlds_dir() / "math.ldtk"

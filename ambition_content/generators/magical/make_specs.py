@@ -540,7 +540,10 @@ def heights():
         *gates.as_ron(gates.ring("Heights Arch", "magical_heights_arch", HEIGHTS_ARCH_MID - ARCH_HALF_W, FLOOR, "the heights arch", shape="starlit_arch")),
         *gates.as_ron(gates.terminal("Heights Arch", "magical_heights_arch_terminal", HEIGHTS_ARCH_MID + 176, FLOOR, shape="starlit_arch")),
         sign("heights_gap_sign", gap[0] - 120, 540, "GAP IN THE CLOUDS (down to the road)", 360),
-        piece("heights_star_clouds", 1968, 232),
+        *[piece(f"star_cloud_{art}", x + (width - art) // 2 - 12, y - 6, px=4, name=f"star_cloud_art_{i}")
+          for i, (x, y, width) in enumerate(STAR_CLOUDS)
+          for art in [min((160, 192, 232, 272), key=lambda n: abs(n - width))]],
+        piece("star_line", 2722, 210, px=4),
         *[entity("MovingPlatform", x, y, width, 16, id=f"heights_star_cloud_{i}", name="star cloud",
                  speed=0.0, one_way=True, visual="none") for i, (x, y, width) in enumerate(STAR_CLOUDS)],
         entity("ChestSpawn", 2774, 336 - 58, 76, 58, name="a star hung out to dry", reward="currency:120"),
