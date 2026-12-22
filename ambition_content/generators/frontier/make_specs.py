@@ -638,7 +638,7 @@ def freight_under_trestle(w, h):
         points = f"{x},{y};{east},{y};{east},{under};{west},{under};{west},{y}"
         e += [
             entity("KinematicPath", 0, y - 8, w, 16, name=f"freight track {n}",
-                   id=path_id, points=points, speed=FREIGHT_SPEED, mode="Loop"),
+                   id=path_id, points=points, speed=FREIGHT_SPEED, mode="Timetable"),
             entity("MovingPlatform", x - car_w // 2, y - car_h // 2, car_w, car_h, id=f"{TRESTLE}_freight_car_{n}",
                    name=f"freight car {n}", path_id=path_id, one_way=True, visual="history_rail_wagon"),
         ]
