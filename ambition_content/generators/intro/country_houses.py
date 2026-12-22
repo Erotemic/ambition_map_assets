@@ -164,6 +164,7 @@ def music_loft():
         entity("GroundItem", 911, y - 14, 14, 14, name="Triangle",
                id="inn_loose_triangle", held_item="band_triangle"),
         entity("DebugLabel", 411, y - 1, 1, 1, name="inn_music_arrival", text=""),
+        entity("DebugLabel", 565, y - 1, 1, 1, name="inn_wren_listens", text=""),
         *[
             row for role, name, x, h in slots for row in (
                 entity("DebugLabel", x, y - 1, 1, 1, name=f"inn_bard_{role}_rest", text=""),
