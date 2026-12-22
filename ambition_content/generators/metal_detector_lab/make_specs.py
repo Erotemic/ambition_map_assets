@@ -57,6 +57,9 @@ def specs() -> dict[str, str]:
         # `actor.restore metal_detector_lab_boulder`.
         entity("LockWall", 1400, FLOOR - 160, 48, 160, id=BOULDER, name="erasable boulder",
                gated_by=f"world.flag_set erased_{BOULDER}"),
+        # A stationary Void (story mechanics SM7): what enters it, other than
+        # a player, is removed (`removal_` names a removal volume).
+        entity("DamageVolume", 960, FLOOR - 128, 96, 128, name="removal_lab_void", damage=0.0),
     ]
     return {LAB: room(LAB, lab, at=AT, size=(W, H), title="Metal detector lab", biome="lab",
                       music="tech_bros_disruption", bg="#1c1a22", generator=GENERATOR)}
