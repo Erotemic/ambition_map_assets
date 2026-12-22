@@ -108,8 +108,11 @@ SADDLE_X = 140
 #: the band's drummer sits at it as the show opens
 #: (`ambition_content_modules::bossofthegame::BAND`; change the two together).
 DRUMS_X = 760
-#: The kit's box (its art is 288 x 208, a little wider than a body is tall).
-DRUMS_W, DRUMS_H = 104, 75
+#: The kit's box, at the scale of a body (`SIZE_CM` of `band_drum_kit.py`).
+DRUMS_W, DRUMS_H = 76, 64
+#: The throne, from the west side of the box: it is under Clause. He faces
+#: east, so the kit is mirrored.
+THRONE_X = 10
 
 
 def lobby():
@@ -182,8 +185,8 @@ def stage_floor_plan(rid, placement, *, entry, home_room, home_zone):
         ledge("riser_east_high", 2176, high, 240),
         ledge("truss_east", 1560, truss, 640),
         # The band's drum kit, where Clause plays it until the Boss calls him.
-        entity("Prop", w // 2 + DRUMS_X - DRUMS_W // 2, truss - DRUMS_H, DRUMS_W, DRUMS_H, name="the drum kit",
-               kind="band_drum_kit"),
+        entity("Prop", w // 2 + DRUMS_X - THRONE_X, truss - DRUMS_H, DRUMS_W, DRUMS_H, name="the drum kit",
+               kind="band_drum_kit", draw="Structure", flip_x=True),
         # Full Stack at the middle of the stage, behind the playable plane,
         # and the Boss on its right shoulder (the catalog's saddle, 140 right
         # of its middle, beside its robot's head).
@@ -323,13 +326,20 @@ def main(argv):
                     str(WORLD), "--in-place")
     if code and "already" not in out:
         return code
+    # Clause's kit is mirrored.
+    for world in (WORLD, HALL_OF_BOSSES_LDTK):
+        code, out = run("def", "update-entity", "Prop", str(world), "--add-field", "flip_x:Bool:false", "--in-place")
+        if code and "already" not in out:
+            return code
     if code := ensure_cutscene_trigger_def():
         return code
     keep_position = "--relayout" not in argv
-    if code := make_rooms(WORLD, [path for path in paths if path.stem != HALL_STAGE], keep_position=keep_position):
+    overwrite = "--overwrite-hand-edits" in argv
+    if code := make_rooms(WORLD, [path for path in paths if path.stem != HALL_STAGE], keep_position=keep_position,
+                          overwrite_hand_edits=overwrite):
         return code
     hall_path = SPEC_OUT / f"{HALL_STAGE}.ron"
-    if code := make_rooms(HALL_OF_BOSSES_LDTK, [hall_path], keep_position=keep_position):
+    if code := make_rooms(HALL_OF_BOSSES_LDTK, [hall_path], keep_position=keep_position, overwrite_hand_edits=overwrite):
         return code
     if "--hall" in argv:
         if code := add_entities(HALL_DOOR_YAML, HALL_OF_BOSSES_LDTK, SPEC_OUT / "hall_door.yaml", unless=HALL_DOOR):

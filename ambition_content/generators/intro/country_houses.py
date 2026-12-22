@@ -153,7 +153,7 @@ def music_loft():
         lamp("inn_music_piano_lamp", 606, 134),
         lamp("inn_music_drum_lamp", 916, 132),
         prop("tavern_upright_piano", 580, y, 50, 61, name="inn_stage_piano", structure=True),
-        entity("Prop", 678, y - 84, 150, 84, name="inn_stage_drums", kind="band_drum_kit", draw="Enclosure"),
+        entity("Prop", 690, y - 64, 76, 64, name="inn_stage_drums", kind="tavern_drum_kit", draw="Structure"),
         entity("DebugLabel", 872, y - 1, 1, 1, name="inn_stage_guitar", text=""),
         entity("DebugLabel", 918, y - 1, 1, 1, name="inn_stage_triangle", text=""),
         entity("DebugLabel", 1002, y - 1, 1, 1, name="inn_stage_bass", text=""),
@@ -164,6 +164,7 @@ def music_loft():
         entity("GroundItem", 911, y - 14, 14, 14, name="Triangle",
                id="inn_loose_triangle", held_item="band_triangle"),
         entity("DebugLabel", 411, y - 1, 1, 1, name="inn_music_arrival", text=""),
+        entity("DebugLabel", 565, y - 1, 1, 1, name="inn_wren_listens", text=""),
         *[
             row for role, name, x, h in slots for row in (
                 entity("DebugLabel", x, y - 1, 1, 1, name=f"inn_bard_{role}_rest", text=""),
