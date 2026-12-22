@@ -579,6 +579,9 @@ def workshop():
         # or the yard Scout is: a fight carries Scout out into the yard, and a
         # strip at the door was already behind him.
         entity("CutsceneTrigger", WALL, 32, w - 2 * WALL, g - 32, cutscene="creator_final_fragment", after_encounter=RAID),
+        # Outside the barn the ground is the lane's turf and earth, not the
+        # barn's boards: drawn over the floor from the door to the room's edge.
+        object_art("fantasy_workshop_yard_ground", front, h, w - front, h - g + 4),
         # The fence starts behind the outer doorpost.
         entity("Prop", front, g - 80, w - front, 80,
                name="yard fence", kind="hill_yard_rail", draw="Structure", scenery_depth=-6.0),
@@ -635,7 +638,7 @@ RIDGE_STEPS = (
 
 def ridge_steps():
     """Set the last ledge 144 units above the takeoff step."""
-    e = [object_art("fantasy_ridge_buttress", 36, COUNTRY_FLOOR, 486, COUNTRY_FLOOR - RIDGE_LANDING)]
+    e = [object_art("fantasy_ridge_buttress", 0, COUNTRY_FLOOR, 522, COUNTRY_FLOOR - RIDGE_LANDING)]
     for n, (x, width, top) in enumerate(RIDGE_STEPS):
         e += [ledge(f"ridge_step_{n}", x, top, width),
               object_art("fantasy_flagstone_ledge", x, top + 26, width, 26)]
