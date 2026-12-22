@@ -11,7 +11,7 @@
 	"iid": "ambition-frontier-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 1512322,
+	"nextUid": 1512341,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -25744,6 +25744,290 @@
 					"overrideTilesetUid": null,
 					"gridTiles": [],
 					"entityInstances": [
+						{
+							"__identifier": "KinematicPath",
+							"__grid": [0,69],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#4ECDC4",
+							"__worldX": -14800,
+							"__worldY": -428,
+							"iid": "KinematicPath-1512333",
+							"width": 2400,
+							"height": 16,
+							"defUid": 2012,
+							"px": [0,1108],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "freight track 0", "__tile": null, "defUid": 3029, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["freight track 0"]
+								}] },
+								{ "__identifier": "points", "__type": "String", "__value": "200,1116;3040,1116;3040,2136;-640,2136;-640,1116", "__tile": null, "defUid": 3030, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["200,1116;3040,1116;3040,2136;-640,2136;-640,1116"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 240.0, "__tile": null, "defUid": 3031, "realEditorValues": [{ "id": "V_Float", "params": [240.0] }] },
+								{ "__identifier": "mode", "__type": "String", "__value": "Loop", "__tile": null, "defUid": 3032, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Loop"]
+								}] },
+								{ "__identifier": "id", "__type": "String", "__value": "frontier_siding_trestle_freight_track_0", "__tile": null, "defUid": 4341, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_siding_trestle_freight_track_0"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [2,68],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": -14760,
+							"__worldY": -436,
+							"iid": "MovingPlatform-1512334",
+							"width": 320,
+							"height": 32,
+							"defUid": 4251,
+							"px": [40,1100],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "frontier_siding_trestle_freight_car_0", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_siding_trestle_freight_car_0"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "freight car 0", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["freight car 0"]
+								}] },
+								{ "__identifier": "path_id", "__type": "String", "__value": "frontier_siding_trestle_freight_track_0", "__tile": null, "defUid": 4342, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_siding_trestle_freight_track_0"]
+								}] },
+								{ "__identifier": "visual", "__type": "String", "__value": "history_rail_wagon", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["history_rail_wagon"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "KinematicPath",
+							"__grid": [0,69],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#4ECDC4",
+							"__worldX": -14800,
+							"__worldY": -428,
+							"iid": "KinematicPath-1512335",
+							"width": 2400,
+							"height": 16,
+							"defUid": 2012,
+							"px": [0,1108],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "freight track 1", "__tile": null, "defUid": 3029, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["freight track 1"]
+								}] },
+								{ "__identifier": "points", "__type": "String", "__value": "560,1116;3040,1116;3040,2136;-640,2136;-640,1116", "__tile": null, "defUid": 3030, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["560,1116;3040,1116;3040,2136;-640,2136;-640,1116"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 240.0, "__tile": null, "defUid": 3031, "realEditorValues": [{ "id": "V_Float", "params": [240.0] }] },
+								{ "__identifier": "mode", "__type": "String", "__value": "Loop", "__tile": null, "defUid": 3032, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Loop"]
+								}] },
+								{ "__identifier": "id", "__type": "String", "__value": "frontier_siding_trestle_freight_track_1", "__tile": null, "defUid": 4341, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_siding_trestle_freight_track_1"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [25,68],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": -14400,
+							"__worldY": -436,
+							"iid": "MovingPlatform-1512336",
+							"width": 320,
+							"height": 32,
+							"defUid": 4251,
+							"px": [400,1100],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "frontier_siding_trestle_freight_car_1", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_siding_trestle_freight_car_1"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "freight car 1", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["freight car 1"]
+								}] },
+								{ "__identifier": "path_id", "__type": "String", "__value": "frontier_siding_trestle_freight_track_1", "__tile": null, "defUid": 4342, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_siding_trestle_freight_track_1"]
+								}] },
+								{ "__identifier": "visual", "__type": "String", "__value": "history_rail_wagon", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["history_rail_wagon"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "KinematicPath",
+							"__grid": [0,69],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#4ECDC4",
+							"__worldX": -14800,
+							"__worldY": -428,
+							"iid": "KinematicPath-1512337",
+							"width": 2400,
+							"height": 16,
+							"defUid": 2012,
+							"px": [0,1108],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "freight track 2", "__tile": null, "defUid": 3029, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["freight track 2"]
+								}] },
+								{ "__identifier": "points", "__type": "String", "__value": "920,1116;3040,1116;3040,2136;-640,2136;-640,1116", "__tile": null, "defUid": 3030, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["920,1116;3040,1116;3040,2136;-640,2136;-640,1116"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 240.0, "__tile": null, "defUid": 3031, "realEditorValues": [{ "id": "V_Float", "params": [240.0] }] },
+								{ "__identifier": "mode", "__type": "String", "__value": "Loop", "__tile": null, "defUid": 3032, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Loop"]
+								}] },
+								{ "__identifier": "id", "__type": "String", "__value": "frontier_siding_trestle_freight_track_2", "__tile": null, "defUid": 4341, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_siding_trestle_freight_track_2"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [47,68],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": -14040,
+							"__worldY": -436,
+							"iid": "MovingPlatform-1512338",
+							"width": 320,
+							"height": 32,
+							"defUid": 4251,
+							"px": [760,1100],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "frontier_siding_trestle_freight_car_2", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_siding_trestle_freight_car_2"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "freight car 2", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["freight car 2"]
+								}] },
+								{ "__identifier": "path_id", "__type": "String", "__value": "frontier_siding_trestle_freight_track_2", "__tile": null, "defUid": 4342, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_siding_trestle_freight_track_2"]
+								}] },
+								{ "__identifier": "visual", "__type": "String", "__value": "history_rail_wagon", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["history_rail_wagon"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "KinematicPath",
+							"__grid": [0,69],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#4ECDC4",
+							"__worldX": -14800,
+							"__worldY": -428,
+							"iid": "KinematicPath-1512339",
+							"width": 2400,
+							"height": 16,
+							"defUid": 2012,
+							"px": [0,1108],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "freight track 3", "__tile": null, "defUid": 3029, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["freight track 3"]
+								}] },
+								{ "__identifier": "points", "__type": "String", "__value": "1280,1116;3040,1116;3040,2136;-640,2136;-640,1116", "__tile": null, "defUid": 3030, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["1280,1116;3040,1116;3040,2136;-640,2136;-640,1116"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 240.0, "__tile": null, "defUid": 3031, "realEditorValues": [{ "id": "V_Float", "params": [240.0] }] },
+								{ "__identifier": "mode", "__type": "String", "__value": "Loop", "__tile": null, "defUid": 3032, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Loop"]
+								}] },
+								{ "__identifier": "id", "__type": "String", "__value": "frontier_siding_trestle_freight_track_3", "__tile": null, "defUid": 4341, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_siding_trestle_freight_track_3"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [70,68],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": -13680,
+							"__worldY": -436,
+							"iid": "MovingPlatform-1512340",
+							"width": 320,
+							"height": 32,
+							"defUid": 4251,
+							"px": [1120,1100],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "frontier_siding_trestle_freight_car_3", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_siding_trestle_freight_car_3"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "freight car 3", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["freight car 3"]
+								}] },
+								{ "__identifier": "path_id", "__type": "String", "__value": "frontier_siding_trestle_freight_track_3", "__tile": null, "defUid": 4342, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_siding_trestle_freight_track_3"]
+								}] },
+								{ "__identifier": "visual", "__type": "String", "__value": "history_rail_wagon", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["history_rail_wagon"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
 						{
 							"__identifier": "Prop",
 							"__grid": [0,25],

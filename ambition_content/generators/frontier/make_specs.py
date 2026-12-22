@@ -613,6 +613,38 @@ HATCH_WIDTH = 64
 INSPECTION_WALK = 848
 
 
+#: The Number 9 freight under the trestle (story mechanics SM1, cut T1): its
+#: cars are moving platforms that ride one closed track, along the gulch and
+#: back under the room, so a body that drops through the planks can land on
+#: a car and ride it. Each car has its own copy of the track that starts one
+#: car further along, so the cars keep their spacing.
+FREIGHT_CARS = 4
+FREIGHT_CAR_SIZE = (320, 32)
+FREIGHT_SPACING = 360
+FREIGHT_SPEED = 240
+FREIGHT_TOP = 1100
+
+
+def freight_under_trestle(w, h):
+    car_w, car_h = FREIGHT_CAR_SIZE
+    y = FREIGHT_TOP + car_h // 2
+    west, east, under = -2 * car_w, w + 2 * car_w, h + 600
+    e = []
+    for n in range(FREIGHT_CARS):
+        # Each car starts inside the room; its track runs on past the east
+        # wall, under the room and back in from the west.
+        x = car_w // 2 + 40 + n * FREIGHT_SPACING
+        path_id = f"{TRESTLE}_freight_track_{n}"
+        points = f"{x},{y};{east},{y};{east},{under};{west},{under};{west},{y}"
+        e += [
+            entity("KinematicPath", 0, y - 8, w, 16, name=f"freight track {n}",
+                   id=path_id, points=points, speed=FREIGHT_SPEED, mode="Loop"),
+            entity("MovingPlatform", x - car_w // 2, y - car_h // 2, car_w, car_h, id=f"{TRESTLE}_freight_car_{n}",
+                   name=f"freight car {n}", path_id=path_id, one_way=True, visual="history_rail_wagon"),
+        ]
+    return e
+
+
 def siding_trestle():
     """The rail trestle's road deck over the gulch. Its loose planks (a
     one-way floor: a body that drops through them falls) are over the gulch
@@ -641,6 +673,7 @@ def siding_trestle():
         sign("trestle_sign_name", 600, DECK - 200, "THE HALFWAY TRESTLE: 300 FEET TO THE GULCH FLOOR", 520),
         sign("trestle_sign_planks", PLANKS_X0 + 80, DECK - 120, "LOOSE PLANKS. STEP LIGHTLY.", 300),
         sign("trestle_sign_sprocket", 2100, DECK - 200, "SPROCKET ROW", 200),
+        *freight_under_trestle(w, h),
     ]
     ladders = f"""
     intgrid: (climbable: [
