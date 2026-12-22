@@ -579,6 +579,9 @@ def workshop():
         # or the yard Scout is: a fight carries Scout out into the yard, and a
         # strip at the door was already behind him.
         entity("CutsceneTrigger", WALL, 32, w - 2 * WALL, g - 32, cutscene="creator_final_fragment", after_encounter=RAID),
+        # Outside the barn the ground is the lane's turf and earth, not the
+        # barn's boards: drawn over the floor from the door to the room's edge.
+        object_art("fantasy_workshop_yard_ground", front, h, w - front, h - g + 4),
         # The fence starts behind the outer doorpost.
         entity("Prop", front, g - 80, w - front, 80,
                name="yard fence", kind="hill_yard_rail", draw="Structure", scenery_depth=-6.0),
@@ -635,7 +638,7 @@ RIDGE_STEPS = (
 
 def ridge_steps():
     """Set the last ledge 144 units above the takeoff step."""
-    e = [object_art("fantasy_ridge_buttress", 36, COUNTRY_FLOOR, 486, COUNTRY_FLOOR - RIDGE_LANDING)]
+    e = [object_art("fantasy_ridge_buttress", 0, COUNTRY_FLOOR, 522, COUNTRY_FLOOR - RIDGE_LANDING)]
     for n, (x, width, top) in enumerate(RIDGE_STEPS):
         e += [ledge(f"ridge_step_{n}", x, top, width),
               object_art("fantasy_flagstone_ledge", x, top + 26, width, 26)]
@@ -761,7 +764,7 @@ def viaduct():
         *grass("ridge_verge", [(310, g), (372, g), (914, g), (1570, g), (2018, g), (2110, g)]),
         start(VIADUCT, 540, g),
     ]
-    return build(VIADUCT, e, "PINE RIDGE", COUNTRY_MUSIC)
+    return build(VIADUCT, e, "PINE RIDGE", COUNTRY_MUSIC, extra=spatial_backdrop(VIADUCT))
 
 
 def meadow():
@@ -879,7 +882,7 @@ def lower_meadow():
         *grass("lower_meadow", [(370,g), (510,g-48), (656,g-112), (735,g-64), (1320,g), (1970,g-176), (2300,g), (2890,g)]),
         start(LOW_MEADOW, 120, g),
     ]
-    return build(LOW_MEADOW, e, "LOWER MEADOW", COUNTRY_MUSIC)
+    return build(LOW_MEADOW, e, "LOWER MEADOW", COUNTRY_MUSIC, extra=spatial_backdrop(LOW_MEADOW))
 
 
 # ------------------------------------------------------ the gate clearing
@@ -1972,7 +1975,7 @@ def east_farm():
         mark("hobford_pond_east", 1720, bank - 1),
         start(FARM, 120, g),
     ]
-    return build(FARM, e, "THE EAST FARM", COUNTRY_MUSIC)
+    return build(FARM, e, "THE EAST FARM", COUNTRY_MUSIC, extra=spatial_backdrop(FARM))
 
 
 #: The clam divers' store in the gorge's west bank: (x0 of its back wall,
