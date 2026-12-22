@@ -665,11 +665,35 @@ QED_GRID = (600, 1580, 340)
 QED_PRODUCTION_WALK = (1616, 2000, 400)
 
 
+def quine_corner(floor):
+    """The house band's corner of the studio (`npc_lives.ron`,
+    `qed_band_stage`): the kit, a mark on the floor and a loose instrument for
+    each player who stands, and where each waits for the set."""
+    mark = lambda name, x: entity("DebugLabel", x, floor - 1, 1, 1, name=name, text="")
+    people = [("freddy", 480), ("brian_maybe", 536), ("john_beacon", 1080), ("roger_tailor", 1132)]
+    return [
+        entity("Prop", 1262, floor - 84, 150, 84, name="quine_stage_drums", kind="band_drum_kit", draw="Enclosure"),
+        mark("quine_stage_arrival", 1196),
+        mark("quine_stage_bass", 1240),
+        mark("quine_stage_microphone", 1434),
+        mark("quine_stage_guitar", 1484),
+        entity("GroundItem", 1215, floor - 14, 48, 14, name="John Beacon's bass", id="quine_loose_bass", held_item="quine_bass"),
+        entity("GroundItem", 1416, floor - 8, 36, 8, name="Half a microphone stand", id="quine_loose_microphone",
+               held_item="quine_microphone"),
+        entity("GroundItem", 1464, floor - 14, 40, 14, name="Fireplace guitar", id="quine_loose_guitar", held_item="quine_guitar"),
+        *[row for who, x in people for row in (
+            mark(f"quine_{who}_rest", x),
+            resident(f"npc_quine_{who}", f"quine_{who}", x, floor, brain="keeps_to_its_tasks"),
+        )],
+        resident("npc_quine_maclaurin", "quine_maclaurin", 1206, floor),
+    ]
+
+
 def qed_studios():
     """QED-TV: a reception, the studio and the production room in one long
     hall, floor 640. The front desk (y 600) and the couch (y 608); the
-    anchor desk (y 584) and Will Force beside it on his way to the
-    demonstration bench (y 592); the lighting grid (y 340) up a ladder, a
+    anchor desk (y 584) and Will Force beside it; the corner of the house
+    band, Quine, and the demonstration generator; the lighting grid (y 340) up a ladder, a
     box of spare bow ties on it; the vision mixer (y 600) and the weather
     centre's green wall."""
     rid = QED
@@ -701,9 +725,9 @@ def qed_studios():
         walk("lighting_grid", g0, gy, g1 - g0),
         walk("production_walk", bx0, by, bx1 - bx0),
         entity("ChestSpawn", 1120, gy - 58, 76, 58, name="a box of spare bow ties", reward="currency:40"),
-        ledge("demonstration_bench", 1320, floor - 48, 200),
-        sign("qed_sign_demonstration", 1420, floor - 272, "DEMONSTRATION AREA: goggles past this line", 440),
-        sign("qed_sign_excused", 1420, floor - 246, "(The anchor is excused. The hair is insured.)", 440),
+        *quine_corner(floor),
+        sign("qed_sign_demonstration", 1370, 288, "DEMONSTRATION AREA: goggles past this line", 440),
+        sign("qed_sign_excused", 1370, 314, "(The anchor is excused. The hair is insured.)", 440),
         # The production room.
         ledge("vision_mixer", 1700, floor - 40, 240),
         resident("npc_eureka_avery_gadro", "eureka_avery_gadro", 1660, floor),

@@ -16,7 +16,7 @@ from district_kit import supports
 
 #: Sheet pixels per world unit of the pieces published finer than the 2 that
 #: `piece` takes: `prop_density` of each one's frame.
-PX = {"port_tavern_meal": 4, "reef_sandbank": 3, "reef_rock": 4, "reef_false_light": 4,
+PX = {"port_tavern_meal": 4, "pirate_hoard_candle": 4, "reef_sandbank": 3, "reef_rock": 4, "reef_false_light": 4,
       **{f"cove_{name}": 4 for name in ("stair_passage", "docks_tunnel", "arena_mouth", "longboat", "treasure", "perch")},
       **{f"cargo_{name}": 4 for name in ("barrel", "crate", "crate_skull", "rope_coil", "net_heap", "lantern")}}
 
