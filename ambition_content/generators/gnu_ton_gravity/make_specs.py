@@ -175,6 +175,16 @@ def camera(rid, w, h, zoom=None):
     return entity("CameraZone", 0, 0, w, h, id=f"{rid}_camera", name=f"{rid}_camera", mode="Default", **extra)
 
 
+#: Sheet pixels per world unit, where it is not 2.
+PROP_PX = {"gallery_chandelier_hung": 4, "candle_flame": 4}
+#: The height of a frame that is placed upside down: its box turns over in it.
+FLIPPED_H = {"gallery_chandelier_hung": 100, "candle_flame": 28}
+#: A flame on each wick of the two chandeliers (`CANDLE_WICKS` in
+#: `targets/props/gnu_ton_works_props.py`); the flame's root is 12, 26 in its
+#: frame. On the chandelier that stands on the floor they burn downward.
+WICKS = ((-41, 35), (-19, 38), (0, 49), (19, 38), (41, 35))
+CANDLES = (*(("candle_flame", 480 + u - 12, 160 + v - 26) for u, v in WICKS),
+           *(("candle_flame", 480 + u - 12, 896 - v - 2, {"flip_y": True}) for u, v in WICKS))
 #: The art of the works (`targets/props/gnu_ton_orchard_props.py` in the
 #: sprite tools), drawn on these rooms' numbers: each prop's frame's top left
 #: in its room.
@@ -184,7 +194,8 @@ PROPS = {
     # `targets/props/gnu_ton_works_props.py`: a thing in each hall that says
     # what the hall is about.
     HALL: (("hall_cradle", 40, 48), ("hall_lectern", 1664, 716)),
-    GALLERY: (("gallery_chandelier_hung", 424, 160), ("gallery_chandelier_stood", 424, 796),
+    GALLERY: (("gallery_chandelier_hung", 424, 160), ("gallery_chandelier_hung", 424, 796, {"flip_y": True}),
+              *CANDLES,
               # Campaign phase C: down-pull sign at the column entry, on the floor
               # surface the player stands on when the field acts (floor y=896).
               ("gravity_down_sign", 2315, 874)),
@@ -251,9 +262,13 @@ def dressing(rid):
     from district_scenery import body_box
 
     out = []
-    for kind, fx, fy in PROPS.get(rid, ()):
+    for kind, fx, fy, *extra in PROPS.get(rid, ()):
         bx, by, bw, bh = body_box(kind)
-        out.append(entity("Prop", round(fx + bx / 2), round(fy + by / 2), max(1, round(bw / 2)), max(1, round(bh / 2)), name=kind, kind=kind))
+        px = PROP_PX.get(kind, 2)
+        if extra and extra[0].get("flip_y"):
+            by = FLIPPED_H[kind] * px - by - bh
+        out.append(entity("Prop", round(fx + bx / px), round(fy + by / px), max(1, round(bw / px)), max(1, round(bh / px)),
+                          name=kind, kind=kind, **(extra[0] if extra else {})))
     for n, (room_id, character, x, feet, w, h) in enumerate(ENEMIES, 1):
         if room_id == rid:
             out.append(entity("EnemySpawn", x, feet - h, w, h, name=f"{rid}_{character}_{n}", brain="combatant",

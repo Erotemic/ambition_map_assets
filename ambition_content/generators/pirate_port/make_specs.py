@@ -387,7 +387,8 @@ def reef():
         solid("shore", 0, DECK, REEF_SHORE, h - DECK),
         solid("sea_floor", REEF_SHORE, SEA_FLOOR, w - REEF_SHORE, h - SEA_FLOOR),
         water("reef_sea", REEF_SHORE, DECK + 16, w - REEF_SHORE - WALL, SEA_FLOOR - DECK - 16),
-        *[solid(f"reef_rock_{i}", a, t, b - a, SEA_FLOOR - t) for i, (a, b, t) in enumerate(REEF_ROCKS)],
+        # The rocks' art is the prop `reef_rock`: their cells draw nothing.
+        *[entity("Solid", a, t, b - a, SEA_FLOOR - t, name=f"reef_rock_{i}", color="#00000000") for i, (a, b, t) in enumerate(REEF_ROCKS)],
         ledge("boarding_net", REEF_NET[0], REEF_NET[2], REEF_NET[1] - REEF_NET[0]),
         solid("stern", s0, sd, s1 - s0, SEA_FLOOR - sd),
         ledge("aft_castle", REEF_AFT[0], REEF_AFT[2], REEF_AFT[1] - REEF_AFT[0]),

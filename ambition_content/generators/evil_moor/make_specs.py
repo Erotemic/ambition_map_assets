@@ -304,16 +304,18 @@ def cottage(rid):
     def furnish(item, x, bottom=g):
         kind = "math_hotel_" + item
         _, _, width, height = body_box(kind)
-        e.append(prop(item, kind, x, bottom - round(height/2), round(width/2), round(height/2)))
+        # The hotel's furniture is published at four pixels to the unit.
+        e.append(prop(item, kind, x, bottom - round(height/4), round(width/4), round(height/4)))
 
-    furnish("window", 214 if crier else 486, 244)
+    # Curtains on an arch of the wall (one each 320, its middle at 160).
+    furnish("window", 92 if crier else 412, 190)
     furnish("floor_lamp", 704)
     furnish("bed_single_blue" if crier else "bed_single_cream", 758)
     if crier:
         furnish("writing_desk", 146)
         furnish("chair", 274)
         furnish("trunk", 550)
-        furnish("painting_harbour", 800, 204)
+        furnish("painting_harbour", 604, 180)
     else:
         furnish("stove", 145)
         furnish("kitchen_table", 394)

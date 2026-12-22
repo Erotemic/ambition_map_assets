@@ -68,7 +68,7 @@ sys.path.insert(0, str(TOOL_SPECS))
 import gates  # noqa: E402
 import haunted_wing  # noqa: E402
 import shifting_wing  # noqa: E402
-from district_kit import HALL_OF_BOSSES_LDTK, entity, make_rooms, paint_text, run, supports  # noqa: E402
+from district_kit import HALL_OF_BOSSES_LDTK, breakable_prop, entity, make_rooms, paint_text, run, supports  # noqa: E402
 from district_kit import prop as district_prop  # noqa: E402
 
 MATH_LDTK = default_worlds_dir() / "math.ldtk"
@@ -286,6 +286,20 @@ HOTEL_BACKDROPS = {
 #: Pixels of a town prop's frame to one world unit (`math_town_facades.PX`,
 #: `math_town_terraces.PX`).
 PROP_PX = 2
+#: The hotel's and the cafe's loose pieces are published at `prop_density` of
+#: their frames (`_district_props.Piece`): four for a frame up to 384 long.
+FURNITURE_PX = 4
+#: The hotel's sheets that are not: rooms drawn whole, and the lift's doors
+#: and call button, which have targets of their own.
+COARSE_HOTEL = ("math_hotel_lobby_room", "math_hotel_corridor_room", "math_hotel_corridor_floor", "math_hotel_lift_shaft",
+                "math_hotel_lift_cabin", "math_hotel_lift_doors", "math_hotel_call_button", "math_hotel_night_court")
+FINE_TOWN = ("math_cafe_table", "math_cafe_chair", "math_cafe_lamp", "math_olive")
+
+
+def prop_px(kind):
+    """Pixels of `kind`'s published frame to one world unit."""
+    fine = kind in FINE_TOWN or (kind.startswith("math_hotel_") and kind not in COARSE_HOTEL)
+    return FURNITURE_PX if fine else PROP_PX
 
 
 def solid(name, x, y, w, h):
@@ -503,20 +517,23 @@ def body_box(kind):
     return published_body_box(kind)
 
 
-def framed(name, kind, fx, fy):
+def framed(name, kind, fx, fy, *, flip_x=False):
     """Prop `kind` whose FRAME's top left is at (fx, fy): the prop's box is
-    the art's body box in the frame."""
+    the art's body box in the frame. `flip_x` mirrors the art in its box."""
     bx, by, bw, bh = body_box(kind)
-    return (f'( type: "Prop", px: [{round(fx + bx / PROP_PX)}, {round(fy + by / PROP_PX)}], '
-            f'size: [{round(bw / PROP_PX)}, {round(bh / PROP_PX)}], fields: ( name: "{name}", kind: "{kind}" ) ),')
+    mirrored = ", flip_x: true" if flip_x else ""
+    px = prop_px(kind)
+    return (f'( type: "Prop", px: [{round(fx + bx / px)}, {round(fy + by / px)}], '
+            f'size: [{round(bw / px)}, {round(bh / px)}], fields: ( name: "{name}", kind: "{kind}"{mirrored} ) ),')
 
 
-def standing(name, kind, x, floor):
+def standing(name, kind, x, floor, *, flip_x=False):
     """Prop `kind` with the left of its art at `x` and its art's bottom on
     `floor`. Returns the entity and the top left of its frame."""
     bx, by, bw, bh = body_box(kind)
-    fx, fy = x - bx / PROP_PX, floor - (by + bh) / PROP_PX
-    return framed(name, kind, fx, fy), (fx, fy)
+    px = prop_px(kind)
+    fx, fy = x - bx / px, floor - (by + bh) / px
+    return framed(name, kind, fx, fy, flip_x=flip_x), (fx, fy)
 
 
 #: Where each house front's art draws a place to stand, as (x0, x1, y) in
@@ -827,10 +844,10 @@ def shell(rid):
     ], floor
 
 
-def piece(name, kind, x, bottom):
+def piece(name, kind, x, bottom, *, flip_x=False):
     """Furniture `kind` with the left of its drawing at `x` and its foot at
     `bottom`: the piece's frame has `PIECE_MARGIN` round the drawing."""
-    return standing(name, kind, x, bottom)[0]
+    return standing(name, kind, x, bottom, flip_x=flip_x)[0]
 
 
 def cafe():
@@ -844,14 +861,21 @@ def cafe():
     counter_x = 620
     e += [
         f'( type: "PlayerStart", px: [96, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
-        piece("cafe_lamps", "math_cafe_lamps", 120, INSIDE_CEILING + 140),
+        *[piece(f"cafe_lamp_{tag}", "math_cafe_lamp", x, INSIDE_CEILING + 131) for tag, x in (("west", 266), ("middle", 463), ("counter", 610))],
         piece("cafe_window_west", "math_cafe_window", 140, floor - 150),
         piece("cafe_menu", "math_cafe_menu", 330, floor - 190),
         piece("cafe_window_east", "math_cafe_window", 500, floor - 150),
         piece("cafe_shelf", "math_cafe_shelf", 650, floor - 200),
-        piece("cafe_table_a", "math_cafe_table", 170, floor),
-        piece("cafe_table_b", "math_cafe_table", 330, floor),
-        piece("cafe_table_c", "math_cafe_table", 470, floor),
+        # A table for two, one for a reader alone, and one whose second chair
+        # has been taken to the counter.
+        piece("cafe_table_a", "math_cafe_table", 188, floor),
+        piece("cafe_chair_a_west", "math_cafe_chair", 163, floor),
+        piece("cafe_chair_a_east", "math_cafe_chair", 219, floor, flip_x=True),
+        piece("cafe_table_b", "math_cafe_table", 356, floor),
+        piece("cafe_chair_b_east", "math_cafe_chair", 388, floor, flip_x=True),
+        piece("cafe_table_c", "math_cafe_table", 494, floor),
+        piece("cafe_chair_c_west", "math_cafe_chair", 468, floor),
+        piece("cafe_chair_c_east", "math_cafe_chair", 545, floor),
         piece("cafe_counter", "math_cafe_counter", counter_x, floor),
         still("cafe_counter_top", counter_x, floor - COUNTER_H, 220, 4),
         wanderer("cafe_erdish", "npc_erdish", 300, floor, dialogue="erdish"),
@@ -1186,6 +1210,12 @@ def pick(group, variant, kind, x, bottom, k=0):
 
 
 WALL_Z = -64
+#: The court behind the guest rooms' arches, well back, so that it moves
+#: behind the glass as the camera passes.
+COURT_VIEW_Z = -420
+COURT_VIEW = (640, 360)
+#: The arch in each tile of a guest room's wall: its middle, one per 320.
+ARCH_PERIOD, ARCH_MIDDLE = 320, 160
 FLOOR_FRONT_Z = 3
 COURTYARD_TREE_Z = -32
 FLOOR_TILE_WIDTH = 320
@@ -1237,6 +1267,18 @@ def walls(rid, w, floor, paper):
     return [wall(f"pick.paper.{paper}.{rid}", paper) for paper in PAPERS]
 
 
+def night_court(rid, w, floor):
+    """The hotel's own wings by night, behind every arch of the room."""
+    tile_w, tile_h = COURT_VIEW
+    return tiled_card(f"{rid}_court", "math_hotel_night_court", -tile_w, floor - tile_h - 60, w + 2 * tile_w, tile_h,
+                      COURT_VIEW_Z, tile_w)
+
+
+def curtains(name, arch, floor):
+    """Curtains on the wall's arch number `arch`, counted from the west."""
+    return piece(name, "math_hotel_window", ARCH_MIDDLE + ARCH_PERIOD * arch - 68, floor - 178)
+
+
 def guest_shell(rid, paper=None):
     """A guest room (a template): its walls (`paper`, or a choice of every
     paper), floor and ceiling, its door back to the corridor at its west
@@ -1244,6 +1286,7 @@ def guest_shell(rid, paper=None):
     _, w, h = ROOMS_AT[rid]
     floor = h - INSIDE_FLOOR
     return [
+        night_court(rid, w, floor),
         *walls(rid, w, floor, paper),
         *recessed_floor(rid, "floor_tile", "math_hotel_floor_tile", w, floor),
         solid("ceiling", 0, 0, w, INSIDE_CEILING),
@@ -1286,15 +1329,12 @@ def guest_pool(x, floor):
     return [(f'( type: "NpcSpawn", px: [{x}, {floor - 64}], size: [32, 64], fields: ( character_id: "npc_hotel_guest_{k}", '
              f'prompt: "Talk", dialogue_id: "hotel_guest_{k}" ) ),') for k in GUEST_POOL]
 
-def bedside(x, floor, name, *, phone=True):
-    """A nightstand at `x` with its lamp (and telephone), and an apple on it."""
+def bedside(x, floor, name):
+    """A nightstand at `x` with its lamp and an apple on it."""
     top = floor - 50
-    e = [piece(f"{name}_nightstand", "math_hotel_nightstand", x, floor),
-         piece(f"{name}_lamp", "math_hotel_table_lamp", x + 2, top),
-         apple(f"{name}_apple", x + 30, top)]
-    if phone:
-        e.append(piece(f"{name}_telephone", "math_hotel_telephone", x + 22, top - 14))
-    return e
+    return [piece(f"{name}_nightstand", "math_hotel_nightstand", x, floor),
+            piece(f"{name}_lamp", "math_hotel_table_lamp", x + 2, top),
+            apple(f"{name}_apple", x + 30, top)]
 
 
 def west_and_art(floor):
@@ -1310,10 +1350,11 @@ def west_and_art(floor):
 
 
 def seat(x, floor):
-    """The group `seat` at `x`: a writing desk and its chair, or an armchair
-    and a standard lamp."""
+    """The group `seat` at `x`: a writing desk with its telephone and chair,
+    or an armchair and a standard lamp."""
     return [
         pick("seat", "desk", "math_hotel_writing_desk", x, floor),
+        pick("seat", "desk", "math_hotel_telephone", x + 95, floor - 50, k=2),
         pick("seat", "desk", "math_hotel_desk_chair", x + 70, floor, k=1),
         pick("seat", "armchair", "math_hotel_armchair", x + 10, floor),
         pick("seat", "armchair", "math_hotel_floor_lamp", x + 96, floor, k=1),
@@ -1333,8 +1374,8 @@ def guest_room():
         *bedside(420, floor, "guest"),
         pick("bed", "claret", "math_hotel_bed_double_claret", 470, floor),
         pick("bed", "green", "math_hotel_bed_double_green", 470, floor),
-        piece("guest_window", "math_hotel_window", 712, floor - 160),
-        piece("guest_radiator", "math_hotel_radiator", 728, floor),
+        curtains("guest_window", 2, floor),
+        piece("guest_radiator", "math_hotel_radiator", 761, floor),
         *occupant(850, floor),
         *guest_pool(380, floor),
     ]
@@ -1343,7 +1384,7 @@ def guest_room():
 
 def guest_room_twin():
     """A twin room (a template): two single beds (blue or cream) with a
-    nightstand between them, a painting over them, a desk or an armchair,
+    nightstand between them, a painting between the arches, a desk or an armchair,
     the guest's luggage."""
     rid = GUEST_TWIN
     e, floor = guest_shell(rid)
@@ -1355,9 +1396,9 @@ def guest_room_twin():
         pick("bed", "cream", "math_hotel_bed_single_cream", 230, floor),
         pick("bed", "cream", "math_hotel_bed_single_cream", 452, floor, k=1),
         *bedside(402, floor, "twin"),
-        pick("art", "harbour", "math_hotel_painting_harbour", 386, floor - 172),
-        pick("art", "hylbert", "math_hotel_painting_hylbert", 396, floor - 172),
-        pick("art", "proof", "math_hotel_painting_proof", 392, floor - 172),
+        pick("art", "harbour", "math_hotel_painting_harbour", 284, floor - 172),
+        pick("art", "hylbert", "math_hotel_painting_hylbert", 294, floor - 172),
+        pick("art", "proof", "math_hotel_painting_proof", 290, floor - 172),
         *seat(660, floor),
         *occupant(850, floor),
         *guest_pool(560, floor),
@@ -1373,13 +1414,14 @@ def guest_suite():
     rid = GUEST_SUITE
     e, floor = guest_shell(rid)
     e += [
-        piece("suite_window", "math_hotel_window", 180, floor - 160),
-        piece("suite_radiator", "math_hotel_radiator", 196, floor),
+        curtains("suite_window", 0, floor),
+        piece("suite_radiator", "math_hotel_radiator", 121, floor),
         piece("suite_armchair", "math_hotel_armchair", 320, floor),
         piece("suite_lamp", "math_hotel_floor_lamp", 408, floor),
         piece("suite_desk", "math_hotel_writing_desk", 480, floor),
+        piece("suite_telephone", "math_hotel_telephone", 575, floor - 50),
         piece("suite_chair", "math_hotel_desk_chair", 550, floor),
-        piece("suite_portrait", "math_hotel_painting_hylbert", 516, floor - 172),
+        piece("suite_portrait", "math_hotel_painting_hylbert", 614, floor - 172),
         piece("suite_wardrobe", "math_hotel_wardrobe", 700, floor),
         piece("suite_washstand", "math_hotel_washstand", 820, floor),
         *bedside(940, floor, "suite"),
@@ -1387,9 +1429,9 @@ def guest_suite():
         pick("bed", "green", "math_hotel_bed_double_green", 990, floor),
         piece("suite_bedside_east", "math_hotel_nightstand", 1216, floor),
         piece("suite_bedside_east_lamp", "math_hotel_table_lamp", 1218, floor - 50),
-        piece("suite_painting", "math_hotel_painting_harbour", 1060, floor - 180),
+        piece("suite_painting", "math_hotel_painting_harbour", 924, floor - 172),
         piece("suite_trunk", "math_hotel_trunk", 1300, floor),
-        label("suite_sign", 260, 80, "A SQUARE SUITE: n = k × k", 300),
+        label("suite_sign", 222, 80, "A SQUARE SUITE: n = k × k", 196),
     ]
     return rid, room(rid, e, None, theme=INTERIOR)
 
@@ -1422,7 +1464,7 @@ def room_furrier():
                          [("furrier_wardrobe", "math_hotel_wardrobe", 180), ("furrier_trunk", "math_hotel_trunk", 300),
                           ("furrier_nightstand", "math_hotel_nightstand", 590), ("furrier_lamp", "math_hotel_table_lamp", 592, 50),
                           ("furrier_bed", "math_hotel_bed_double_claret", 640),
-                          ("furrier_painting", "math_hotel_painting_harbour", 720, 172)])
+                          ("furrier_painting", "math_hotel_painting_harbour", 604, 172)])
 
 
 def room_goras():
@@ -1431,7 +1473,7 @@ def room_goras():
     return resident_room(ROOM_GORAS, "npc_python_goras", "hotel_python_goras", "blue",
                          [("goras_desk", "math_hotel_writing_desk", 250), ("goras_chair", "math_hotel_desk_chair", 320),
                           ("goras_proof", "math_hotel_painting_proof", 284, 172), ("goras_lamp", "math_hotel_floor_lamp", 640),
-                          ("goras_window", "math_hotel_window", 730, 160), ("goras_radiator", "math_hotel_radiator", 746)])
+                          ("goras_window", "math_hotel_window", 732, 178), ("goras_radiator", "math_hotel_radiator", 761)])
 
 
 def girdle_apartment():
@@ -1509,8 +1551,10 @@ def hotel_lift():
              width=88, height=156, scene_art=True),
         lift_doors("cabin_lift_doors", 48, floor),
         f'( type: "PlayerStart", px: [200, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
-        # The panel: a press opens the keypad for the body that pressed it.
-        (f'( type: "Switch", px: [{w // 2 - 12}, {floor - 72}], size: [24, 32], fields: ( id: "hotel_lift_panel", '
+        # The panel: a press on the lever under it opens the keypad for the
+        # body that pressed it.
+        piece("lift_panel", "math_hotel_lift_panel", w // 2 - 34, floor - 42),
+        (f'( type: "Switch", px: [{w // 2 - 12}, {floor - 40}], size: [24, 32], fields: ( id: "hotel_lift_panel", '
          'name: "the lift panel", prompt: "Choose a floor", action: "Activate", target_encounter: "" ) ),'),
     ]
     return rid, room(rid, e, None, theme=INTERIOR)
@@ -2233,7 +2277,7 @@ def main(argv):
                         "--add-field", "look:String:", "--in-place")
         if code and "already" not in out and "duplicate" not in out.lower():
             return code
-        for field in ("draw:String:", "scenery_depth:Float:"):
+        for field in ("draw:String:", "scenery_depth:Float:", "flip_x:Bool:"):
             code, out = run("def", "update-entity", "Prop", str(MATH_LDTK),
                             "--add-field", field, "--in-place")
             if code and "already" not in out and "duplicate" not in out.lower():

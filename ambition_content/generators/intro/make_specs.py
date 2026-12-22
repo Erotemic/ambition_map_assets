@@ -764,7 +764,7 @@ def viaduct():
         *grass("ridge_verge", [(310, g), (372, g), (914, g), (1570, g), (2018, g), (2110, g)]),
         start(VIADUCT, 540, g),
     ]
-    return build(VIADUCT, e, "PINE RIDGE", COUNTRY_MUSIC)
+    return build(VIADUCT, e, "PINE RIDGE", COUNTRY_MUSIC, extra=spatial_backdrop(VIADUCT))
 
 
 def meadow():
@@ -882,7 +882,7 @@ def lower_meadow():
         *grass("lower_meadow", [(370,g), (510,g-48), (656,g-112), (735,g-64), (1320,g), (1970,g-176), (2300,g), (2890,g)]),
         start(LOW_MEADOW, 120, g),
     ]
-    return build(LOW_MEADOW, e, "LOWER MEADOW", COUNTRY_MUSIC)
+    return build(LOW_MEADOW, e, "LOWER MEADOW", COUNTRY_MUSIC, extra=spatial_backdrop(LOW_MEADOW))
 
 
 # ------------------------------------------------------ the gate clearing
@@ -1618,8 +1618,9 @@ def guild_room():
         piece("hill_guild_coat_stand", 350, 282),
         piece("hill_guild_ceiling_rug", 698, ceil),
         piece("hill_guild_ceiling_table", 768, ceil + 3),
-        piece("hill_guild_ceiling_chair_left", 713, ceil),
-        piece("hill_guild_ceiling_chair_right", 922, ceil),
+        # One upright chair, hung by its feet on either side of the table.
+        piece("hill_guild_chair", 722, ceil + 3, px=4, name="hill_guild_ceiling_chair_left", flip_y=True),
+        piece("hill_guild_chair", 937, ceil + 3, px=4, name="hill_guild_ceiling_chair_right", flip_x=True, flip_y=True),
         piece("hill_guild_tankard", 835, ceil + 47),
         piece("hill_guild_chandelier", 603, f - 84),
         piece("hill_guild_banner_blue", 1031, f - 158),
@@ -1974,7 +1975,7 @@ def east_farm():
         mark("hobford_pond_east", 1720, bank - 1),
         start(FARM, 120, g),
     ]
-    return build(FARM, e, "THE EAST FARM", COUNTRY_MUSIC)
+    return build(FARM, e, "THE EAST FARM", COUNTRY_MUSIC, extra=spatial_backdrop(FARM))
 
 
 #: The clam divers' store in the gorge's west bank: (x0 of its back wall,

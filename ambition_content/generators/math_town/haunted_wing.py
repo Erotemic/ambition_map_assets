@@ -28,9 +28,9 @@ ROOMS_Y = {rid: 5104 - FLOORS[rid] for rid in ROOMS_AT}
 def builders(kit):
     """Use the hotel family's room, doorway, and collision helpers."""
 
-    def prop(name, kind, x, y, w, h):
+    def prop(name, kind, x, y, w, h, flip_x=False):
         return (f'( type: "Prop", px: [{x}, {y}], size: [{w}, {h}], '
-                f'fields: ( name: "{name}", kind: "{kind}" ) ),')
+                f'fields: ( name: "{name}", kind: "{kind}"{", flip_x: true" if flip_x else ""} ) ),')
 
     def even_cuts(x, w, size):
         # `w` cut into equal pieces as near `size` as divide it: a strip of
@@ -69,6 +69,15 @@ def builders(kit):
         return (f'( type: "PickupSpawn", px: [{x}, {floor - 28}], size: [24, 24], '
                 f'fields: ( name: "{name}", kind: "health:2", respawn: "Never" ) ),')
 
+    # The luggage on a cart's deck, each a thing that breaks. The deck is 25
+    # over the cart's feet (`hylbert_haunt_fittings.py`, `CART_DECK`).
+    def loaded_cart(key, x, floor):
+        def case(kind, dx, up, w, h):
+            return kit.breakable_prop(f"{key}_{kind}", f"hylbert_case_{kind}", x + dx, floor - 25 - up, w, h, respawn="OnRoomReload")
+
+        return [prop(key, "hylbert_luggage_cart", x, floor - 120, 128, 120),
+                case("trunk", 16, 0, 60, 33), case("valise", 76, 0, 32, 44), case("open", 18, 27, 52, 49)]
+
     def shell(rid, spans=None):
         _, w, h = ROOMS_AT[rid]
         floor = FLOORS[rid]
@@ -81,6 +90,10 @@ def builders(kit):
                   *marble(f"{rid}_floor_{i}", left, floor, right - left)]
         for i, x in enumerate(range(320, w - 120, 320)):
             e.append(prop(f"{rid}_sconce_{i}", "hylbert_wall_sconce", x, floor - 248, 36, 54))
+        # The wing's light comes up through the marble, never under a gap's edge.
+        for i, (left, right) in enumerate(spans if spans is not None else [(0, w)]):
+            for x in range(left + 190, right - 80, 530):
+                e.append(prop(f"{rid}_crack_{i}_{x}", "hylbert_floor_crack", x, floor, 40, 32, flip_x=(x // 10) % 2 == 1))
         e += [prop(f"{rid}_chandelier", "hylbert_chandelier", w // 2 - 80, 32, 160, 128),
               f'( type: "PlayerStart", px: [80, {floor - 48}], size: [28, 48], fields: ( name: "{rid}_spawn" ) ),']
         return e
@@ -111,7 +124,7 @@ def builders(kit):
               # is thrown: the barrier is drawn as what it is.
               kit.lock_wall(f"{rid}_lift_lock", "the service lift gate", 348, floor - 286, 72, 126,
                             f"world.switch_on {SHORTCUT}", "hylbert_lift_gate"),
-              prop("abandoned_luggage", "hylbert_luggage_cart", 560, floor - 120, 128, 120),
+              *loaded_cart("abandoned_luggage", 560, floor),
               enemy(rid, 1, "eigenghost", 900, floor - 48, 48, 60),
               join(rid, "east", GALLERY),
               kit.label("wing_notice", 80, 240, "THE SPECTRAL WING / Service lift: locked from upstairs", 680)]
@@ -162,7 +175,7 @@ def builders(kit):
               enemy(rid, 3, "shift_operator", 1180, 440, 48, 78),
               enemy(rid, 4, "decomposing_specter", 1480, floor, 36, 70),
               enemy(rid, 5, "eigenghost", 1700, 560, 48, 60),
-              prop("suite_luggage", "hylbert_luggage_cart", 960, floor - 120, 128, 120),
+              *loaded_cart("suite_luggage", 960, floor),
               chest("the room n plus one gratuity", 1240, 544, 55)]
         return finish(rid, e, "The Shifted Suites. Housekeeping moves every guest one room along.")
 

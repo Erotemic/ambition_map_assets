@@ -11,7 +11,7 @@
 	"iid": "ambition-intro-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 125594,
+	"nextUid": 125606,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "GridVania",
@@ -8092,6 +8092,46 @@
 					"allowedRefTags": [],
 					"exportToToc": false,
 					"searchable": true
+				},
+				{
+					"identifier": "flip_x",
+					"doc": null,
+					"__type": "Bool",
+					"uid": 125546,
+					"type": "F_Bool",
+					"isArray": false,
+					"canBeNull": false,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": {
+						"id": "V_Bool",
+						"params": [ false ]
+					},
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
 				}
 			]
 		},
@@ -14101,9 +14141,9 @@
 					"id": "V_String",
 					"params": ["hobford"]
 				}] },
-				{ "__identifier": "backdrop", "__type": "String", "__value": "hobford_gateside", "__tile": null, "defUid": 105766, "realEditorValues": [{
+				{ "__identifier": "backdrop", "__type": "String", "__value": "scenery_intro_freight_yard", "__tile": null, "defUid": 105766, "realEditorValues": [{
 					"id": "V_String",
-					"params": ["hobford_gateside"]
+					"params": ["scenery_intro_freight_yard"]
 				}] },
 				{ "__identifier": "dangerous", "__type": "Bool", "__value": true, "__tile": null, "defUid": 105007, "realEditorValues": [{
 					"id": "V_Bool",
@@ -45995,25 +46035,25 @@
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 9253,
-							"__worldY": 1604,
-							"iid": "Prop-110352",
-							"width": 28,
-							"height": 58,
+							"__worldX": 9250,
+							"__worldY": 1603,
+							"iid": "Prop-125556",
+							"width": 32,
+							"height": 62,
 							"defUid": 104426,
-							"px": [725,68],
+							"px": [722,67],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "hill_guild_ceiling_chair_left", "__tile": null, "defUid": 104424, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["hill_guild_ceiling_chair_left"]
 								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "hill_guild_ceiling_chair_left", "__tile": null, "defUid": 104425, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "hill_guild_chair", "__tile": null, "defUid": 104425, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["hill_guild_ceiling_chair_left"]
+									"params": ["hill_guild_chair"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1118, "y": 3096, "w": 57, "h": 116 }, "__tile": { "tilesetUid": 6803, "x": 1118, "y": 3096, "w": 57, "h": 116 }, "defUid": 6830, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["1118,3096,57,116"]
+								{ "__identifier": "flip_y", "__type": "Bool", "__value": true, "__tile": null, "defUid": 109691, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
 								}] }
 							]
 						},
@@ -46024,25 +46064,29 @@
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 9467,
-							"__worldY": 1604,
-							"iid": "Prop-110353",
-							"width": 28,
-							"height": 58,
+							"__worldX": 9465,
+							"__worldY": 1603,
+							"iid": "Prop-125557",
+							"width": 32,
+							"height": 62,
 							"defUid": 104426,
-							"px": [939,68],
+							"px": [937,67],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "hill_guild_ceiling_chair_right", "__tile": null, "defUid": 104424, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["hill_guild_ceiling_chair_right"]
 								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "hill_guild_ceiling_chair_right", "__tile": null, "defUid": 104425, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "hill_guild_chair", "__tile": null, "defUid": 104425, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["hill_guild_ceiling_chair_right"]
+									"params": ["hill_guild_chair"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1176, "y": 3096, "w": 57, "h": 116 }, "__tile": { "tilesetUid": 6803, "x": 1176, "y": 3096, "w": 57, "h": 116 }, "defUid": 6830, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["1176,3096,57,116"]
+								{ "__identifier": "flip_y", "__type": "Bool", "__value": true, "__tile": null, "defUid": 109691, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
+								{ "__identifier": "flip_x", "__type": "Bool", "__value": true, "__tile": null, "defUid": 125546, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
 								}] }
 							]
 						},
@@ -73933,7 +73977,7 @@
 							"__smartColor": "#FFFFFF",
 							"__worldX": 16020,
 							"__worldY": 719,
-							"iid": "DebugLabel-125592",
+							"iid": "DebugLabel-125604",
 							"width": 1,
 							"height": 1,
 							"defUid": 2007,
@@ -75720,7 +75764,7 @@
 							"__smartColor": "#7FE3C0",
 							"__worldX": 15995,
 							"__worldY": 706,
-							"iid": "GroundItem-125593",
+							"iid": "GroundItem-125605",
 							"width": 48,
 							"height": 14,
 							"defUid": 104945,
@@ -100555,29 +100599,6 @@
 							],
 							"__worldX": 17520,
 							"__worldY": 512
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [39,24],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 18148,
-							"__worldY": 904,
-							"iid": "DebugLabel-125470",
-							"width": 1,
-							"height": 1,
-							"defUid": 2007,
-							"px": [628,392],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "alice_at_bars", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["alice_at_bars"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "Label", "__tile": null, "defUid": 3016, "realEditorValues": [] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
 						}
 					]
 				},
@@ -100734,6 +100755,29 @@
 							],
 							"__worldX": 18420,
 							"__worldY": 928
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [39,24],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 18148,
+							"__worldY": 904,
+							"iid": "DebugLabel-125470",
+							"width": 1,
+							"height": 1,
+							"defUid": 2007,
+							"px": [628,392],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "alice_at_bars", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["alice_at_bars"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "Label", "__tile": null, "defUid": 3016, "realEditorValues": [] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
 						}
 					]
 				},
@@ -100856,6 +100900,10 @@
 				{ "__identifier": "parallax_theme", "__type": "String", "__value": "hobford", "__tile": null, "defUid": 4337, "realEditorValues": [{
 					"id": "V_String",
 					"params": ["hobford"]
+				}] },
+				{ "__identifier": "backdrop", "__type": "String", "__value": "scenery_hobford_east_farm", "__tile": null, "defUid": 105766, "realEditorValues": [{
+					"id": "V_String",
+					"params": ["scenery_hobford_east_farm"]
 				}] },
 				{ "__identifier": "withheld_verbs", "__type": "String", "__value": "double_jump wall_jump wall_cling wall_climb ledge_grab dash double_dash dodge fly fly_toggle glide blink precision_blink blink_through_soft_walls blink_through_hard_walls directional_special shield grab morph ranged", "__tile": null, "defUid": 105338, "realEditorValues": [{
 					"id": "V_String",
@@ -103833,6 +103881,10 @@
 				{ "__identifier": "parallax_theme", "__type": "String", "__value": "hobford", "__tile": null, "defUid": 4337, "realEditorValues": [{
 					"id": "V_String",
 					"params": ["hobford"]
+				}] },
+				{ "__identifier": "backdrop", "__type": "String", "__value": "scenery_hobford_lower_meadow", "__tile": null, "defUid": 105766, "realEditorValues": [{
+					"id": "V_String",
+					"params": ["scenery_hobford_lower_meadow"]
 				}] },
 				{ "__identifier": "withheld_verbs", "__type": "String", "__value": "double_jump wall_jump wall_cling wall_climb ledge_grab dash double_dash dodge fly fly_toggle glide blink precision_blink blink_through_soft_walls blink_through_hard_walls directional_special shield grab morph ranged", "__tile": null, "defUid": 105338, "realEditorValues": [{
 					"id": "V_String",
@@ -132894,6 +132946,10 @@
 				{ "__identifier": "parallax_theme", "__type": "String", "__value": "hobford", "__tile": null, "defUid": 4337, "realEditorValues": [{
 					"id": "V_String",
 					"params": ["hobford"]
+				}] },
+				{ "__identifier": "backdrop", "__type": "String", "__value": "scenery_hobford_ga_viaduct", "__tile": null, "defUid": 105766, "realEditorValues": [{
+					"id": "V_String",
+					"params": ["scenery_hobford_ga_viaduct"]
 				}] },
 				{ "__identifier": "withheld_verbs", "__type": "String", "__value": "double_jump wall_jump wall_cling wall_climb ledge_grab dash double_dash dodge fly fly_toggle glide blink precision_blink blink_through_soft_walls blink_through_hard_walls directional_special shield grab morph ranged", "__tile": null, "defUid": 105338, "realEditorValues": [{
 					"id": "V_String",

@@ -78,6 +78,7 @@ from district_kit import (  # noqa: E402
     WALL, WORLDS, breakable_prop, door, edge, entity, ledge, make_rooms, paint, resident, room, run, sign, solid, start, supports,
 )
 from district_scenery import piece  # noqa: E402
+from ambition_ldtk_tools.area.structure import intgrid_ron, post  # noqa: E402
 import gates  # noqa: E402
 
 #: The noodle dimension's world file: the temple's rooms are in it too.
@@ -254,10 +255,19 @@ def square():
 
 #: The market's drying racks: rails where the noodles hang to dry, a road
 #: over the street (x0, x1, y), west to east.
-RACKS = [("rack_west", 16, 400, VILLAGE_HIGH), ("rack_crate", 380, 470, 512), ("rack_low", 300, 460, 448),
+RACKS = [("rack_west", 16, 400, VILLAGE_HIGH), ("rack_crate", 384, 480, 512), ("rack_low", 304, 464, 448),
          ("rack_spaghetti", 480, 800, 384), ("rack_linguine", 880, 1200, 320), ("rack_lasagne", 1280, 1600, 256),
          ("rack_east", 1680, 1904, 320), ("rack_east_crate", 1760, 1856, 512),
          ("rack_east_bench", 1664, 1776, 432)]
+#: The posts of each rack, by left edge: open bays with no brace, so the
+#: noodles hang clear and none stands before the curry house's door.
+RACK_POSTS = {"rack_west": (16, 192, 384), "rack_low": (304, 448), "rack_spaghetti": (480, 624, 784),
+              "rack_linguine": (880, 1024, 1184), "rack_lasagne": (1280, 1584), "rack_east": (1680, 1888),
+              "rack_east_bench": (1664, 1760)}
+#: The noodles that hang from each rack: (pasta, rail y, left edge of each).
+HANKS = [("spaghetti", VILLAGE_HIGH, (44, 112, 216, 280)), ("spaghetti", 384, (508, 574, 662, 728)),
+         ("linguine", 320, (908, 974, 1062, 1128)), ("lasagne", 256, (1308, 1372, 1464, 1528)),
+         ("linguine", 320, (1724, 1812))]
 CURRY_DOOR_X = 1360
 
 
@@ -277,7 +287,11 @@ def market():
         edge("market_east", "out of town, to the soda springs", w - WALL, g, FLATS, "flats_west"),
         start(rid, 120, g),
         piece("noodle_market_curry_entrance", 1264, 382),
-        piece("noodle_market_racks", 16, 256),
+        *[piece("noodle_crate", x0 + (x1 - x0 - 96) // 2, y, px=4, name=name + "_art")
+          for name, x0, x1, y in RACKS if "crate" in name],
+        # The racks are cells; the noodles hang from their rails.
+        *[piece(f"noodle_hank_{pasta}", x, y + 8, px=4, name=f"hank_{x}", **({"flip_x": True} if i % 2 else {}))
+          for pasta, y, xs in HANKS for i, x in enumerate(xs)],
         *[ledge(name, x0, y, x1 - x0) for name, x0, x1, y in RACKS],
         door("market_curry_door", "into the curry house", CURRY_DOOR_X, g, CURRY, "curry_door"),
         sign("market_sign_curry", CURRY_DOOR_X + 24, g - 200, "THE CURRY HOUSE: M. Curry, prop. Radiantly hot.", 420),
@@ -291,7 +305,8 @@ def market():
     ]
     return build(rid, e + [blurb(rid, "The market of Brothlehem, where the noodles hang to dry. Climbing on the "
                                  "racks is not allowed. The racks are the only way to the roofs.", w // 2, 72)],
-                 "BROTHLEHEM: THE DRYING RACKS", VILLAGE_MUSIC)
+                 "BROTHLEHEM: THE DRYING RACKS", VILLAGE_MUSIC,
+                 extra=intgrid_ron(structure=[post(x, y, g) for name, _, _, y in RACKS for x in RACK_POSTS.get(name, ())]))
 
 
 def curry_house():
