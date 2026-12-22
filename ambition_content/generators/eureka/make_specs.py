@@ -672,20 +672,19 @@ def quine_corner(floor):
     mark = lambda name, x: entity("DebugLabel", x, floor - 1, 1, 1, name=name, text="")
     people = [("freddy", 480), ("brian_maybe", 536), ("john_beacon", 1080), ("roger_tailor", 1132)]
     return [
-        entity("Prop", 1262, floor - 84, 150, 84, name="quine_stage_drums", kind="band_drum_kit", draw="Enclosure"),
+        entity("Prop", 1267, floor - 64, 98, 64, name="quine_stage_drums", kind="quine_drum_kit", draw="Structure"),
         mark("quine_stage_arrival", 1196),
         mark("quine_stage_bass", 1240),
-        mark("quine_stage_microphone", 1434),
-        mark("quine_stage_guitar", 1484),
+        mark("quine_stage_microphone", 1410),
+        mark("quine_stage_guitar", 1464),
         entity("GroundItem", 1215, floor - 14, 48, 14, name="John Beacon's bass", id="quine_loose_bass", held_item="quine_bass"),
-        entity("GroundItem", 1416, floor - 8, 36, 8, name="Half a microphone stand", id="quine_loose_microphone",
+        entity("GroundItem", 1392, floor - 8, 36, 8, name="Half a microphone stand", id="quine_loose_microphone",
                held_item="quine_microphone"),
-        entity("GroundItem", 1464, floor - 14, 40, 14, name="Fireplace guitar", id="quine_loose_guitar", held_item="quine_guitar"),
+        entity("GroundItem", 1444, floor - 14, 40, 14, name="Fireplace guitar", id="quine_loose_guitar", held_item="quine_guitar"),
         *[row for who, x in people for row in (
             mark(f"quine_{who}_rest", x),
             resident(f"npc_quine_{who}", f"quine_{who}", x, floor, brain="keeps_to_its_tasks"),
         )],
-        resident("npc_quine_maclaurin", "quine_maclaurin", 1206, floor),
     ]
 
 

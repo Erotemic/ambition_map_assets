@@ -108,8 +108,10 @@ SADDLE_X = 140
 #: the band's drummer sits at it as the show opens
 #: (`ambition_content_modules::bossofthegame::BAND`; change the two together).
 DRUMS_X = 760
-#: The kit's box (its art is 288 x 208, a little wider than a body is tall).
-DRUMS_W, DRUMS_H = 104, 75
+#: The kit's box, at the scale of a body (`SIZE_CM` of `band_drum_kit.py`).
+DRUMS_W, DRUMS_H = 98, 64
+#: The throne, from the west side of the box: it is under Clause.
+THRONE_X = 73
 
 
 def lobby():
@@ -182,7 +184,7 @@ def stage_floor_plan(rid, placement, *, entry, home_room, home_zone):
         ledge("riser_east_high", 2176, high, 240),
         ledge("truss_east", 1560, truss, 640),
         # The band's drum kit, where Clause plays it until the Boss calls him.
-        entity("Prop", w // 2 + DRUMS_X - DRUMS_W // 2, truss - DRUMS_H, DRUMS_W, DRUMS_H, name="the drum kit",
+        entity("Prop", w // 2 + DRUMS_X - THRONE_X, truss - DRUMS_H, DRUMS_W, DRUMS_H, name="the drum kit",
                kind="band_drum_kit"),
         # Full Stack at the middle of the stage, behind the playable plane,
         # and the Boss on its right shoulder (the catalog's saddle, 140 right
