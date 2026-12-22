@@ -1615,8 +1615,9 @@ def guild_room():
         piece("hill_guild_coat_stand", 350, 282),
         piece("hill_guild_ceiling_rug", 698, ceil),
         piece("hill_guild_ceiling_table", 768, ceil + 3),
-        piece("hill_guild_ceiling_chair_left", 713, ceil),
-        piece("hill_guild_ceiling_chair_right", 922, ceil),
+        # One upright chair, hung by its feet on either side of the table.
+        piece("hill_guild_chair", 722, ceil + 3, px=4, name="hill_guild_ceiling_chair_left", flip_y=True),
+        piece("hill_guild_chair", 937, ceil + 3, px=4, name="hill_guild_ceiling_chair_right", flip_x=True, flip_y=True),
         piece("hill_guild_tankard", 835, ceil + 47),
         piece("hill_guild_chandelier", 603, f - 84),
         piece("hill_guild_banner_blue", 1031, f - 158),

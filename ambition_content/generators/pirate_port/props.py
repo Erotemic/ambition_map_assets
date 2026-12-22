@@ -14,7 +14,14 @@ from __future__ import annotations
 from district_scenery import piece
 from district_kit import supports
 
-#: Room -> [(kind, frame x, frame y)], furthest back first.
+#: Sheet pixels per world unit of the pieces published finer than the 2 that
+#: `piece` takes: `prop_density` of each one's frame.
+PX = {"port_tavern_meal": 4, "reef_sandbank": 3, "reef_rock": 4, "reef_false_light": 4,
+      **{f"cove_{name}": 4 for name in ("stair_passage", "docks_tunnel", "arena_mouth", "longboat", "treasure", "perch")},
+      **{f"cargo_{name}": 4 for name in ("barrel", "crate", "crate_skull", "rope_coil", "net_heap", "lantern")}}
+
+#: Room -> [(kind, frame x, frame y)] and, for a mirrored piece, True after
+#: them; furthest back first.
 TAVERN_STEPS = ((152, 320), (212, 272))
 
 SCENERY = {
@@ -62,7 +69,7 @@ SCENERY = {
         ("port_tavern_counter", 712, 342),
         ("port_tavern_table", 230, 350),
         ("port_tavern_table", 474, 350),
-        ("port_tavern_meal", 486, 336),
+        ("port_tavern_meal", 486, 334),
         *(("port_tavern_stool", x, 362) for x in (206, 314, 450, 558)),
         ("port_tavern_mug", 759, 329),
         ("port_tavern_mug", 879, 329),
@@ -72,7 +79,19 @@ SCENERY = {
     "pirate_sail_loft": [("sail_loft_room", 16, 32)],
     # The Wreckers' Reef (`targets/props/pirate_reef_props.py`): each piece
     # at its frame.
-    "pirate_wreckers_reef": [("reef_shore", 0, 520), ("reef_wreck", 860, 280)],
+    "pirate_wreckers_reef": [
+        ("reef_rock", 498, 738),
+        ("reef_rock", 698, 718, True),
+        ("reef_sandbank", 0, 760),
+        ("reef_false_light", 256, 512),
+        ("cargo_crate", 78, 733),
+        ("cargo_crate_skull", 118, 729),
+        ("cargo_crate", 96, 698, True),
+        ("cargo_barrel", 168, 734),
+        ("cargo_barrel", 196, 734, True),
+        ("cargo_net_heap", 352, 738),
+        ("reef_wreck", 860, 280),
+    ],
     # The Lighthouse Point (`targets/props/pirate_lighthouse_props.py`).
     "pirate_lighthouse_point": [("point_cottage", 290, 760), ("point_lighthouse", 420, 200)],
     "pirate_port_docks": [
@@ -95,9 +114,18 @@ SCENERY = {
 COVE = "pirate_cove"
 COVE_SCENERY = [
     ("cove_cave", 0, 0),
-    ("cove_doorways", 40, 438),
+    ("cove_stair_passage", 30, 464),
+    ("cove_docks_tunnel", 780, 448),
+    ("cove_arena_mouth", 1148, 440),
     ("cove_skyship_pennant", 760, 180),
-    ("cove_dressing", 120, 498),
+    ("cove_longboat", 500, 538),
+    ("cove_treasure", 840, 518),
+    ("cove_perch", 1040, 502),
+    ("cargo_barrel", 137, 574),
+    ("cargo_barrel", 161, 574),
+    ("cargo_rope_coil", 188, 592),
+    ("cargo_crate_skull", 246, 569),
+    ("cargo_crate", 287, 573),
 ]
 
 
@@ -109,9 +137,10 @@ def cove_scenery_yaml(generator: str) -> str:
     rows = []
     for i, (kind, fx, fy) in enumerate(COVE_SCENERY):
         bx, by, bw, bh = body_box(kind)
+        px = PX.get(kind, 2)
         rows.append(f"""  - type: Prop
-    px: [{round(fx + bx / 2)}, {round(fy + by / 2)}]
-    size: [{max(1, round(bw / 2))}, {max(1, round(bh / 2))}]
+    px: [{round(fx + bx / px)}, {round(fy + by / px)}]
+    size: [{max(1, round(bw / px))}, {max(1, round(bh / px))}]
     fields:
       name: {kind}_{i}
       kind: {kind}""")
@@ -135,7 +164,8 @@ SUPPORTS = {
 
 def scenery(room_id: str) -> list[str]:
     """The prop entity lines of `room_id`."""
-    parts = [piece(kind, x, y, name=f"{kind}_{i}") for i, (kind, x, y) in enumerate(SCENERY.get(room_id, ()))]
+    parts = [piece(kind, x, y, px=PX.get(kind, 2), name=f"{kind}_{i}", **({"flip_x": True} if mirrored else {}))
+             for i, (kind, x, y, *mirrored) in enumerate(SCENERY.get(room_id, ()))]
     if room_id == "pirate_port_tavern":
         parts.append(piece("port_tavern_mug", 819, 329, id="tavern_bar_mug",
                            breakable=True, respawn="OnRoomReload"))
