@@ -153,7 +153,7 @@ def music_loft():
         lamp("inn_music_piano_lamp", 606, 134),
         lamp("inn_music_drum_lamp", 916, 132),
         prop("tavern_upright_piano", 580, y, 50, 61, name="inn_stage_piano", structure=True),
-        entity("Prop", 683, y - 64, 98, 64, name="inn_stage_drums", kind="tavern_drum_kit", draw="Structure"),
+        entity("Prop", 690, y - 64, 76, 64, name="inn_stage_drums", kind="tavern_drum_kit", draw="Structure"),
         entity("DebugLabel", 872, y - 1, 1, 1, name="inn_stage_guitar", text=""),
         entity("DebugLabel", 918, y - 1, 1, 1, name="inn_stage_triangle", text=""),
         entity("DebugLabel", 1002, y - 1, 1, 1, name="inn_stage_bass", text=""),

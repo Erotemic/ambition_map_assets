@@ -672,7 +672,7 @@ def quine_corner(floor):
     mark = lambda name, x: entity("DebugLabel", x, floor - 1, 1, 1, name=name, text="")
     people = [("freddy", 480), ("brian_maybe", 536), ("john_beacon", 1080), ("roger_tailor", 1132)]
     return [
-        entity("Prop", 1267, floor - 64, 98, 64, name="quine_stage_drums", kind="quine_drum_kit", draw="Structure"),
+        entity("Prop", 1274, floor - 64, 76, 64, name="quine_stage_drums", kind="quine_drum_kit", draw="Structure"),
         mark("quine_stage_arrival", 1196),
         mark("quine_stage_bass", 1240),
         mark("quine_stage_microphone", 1410),
