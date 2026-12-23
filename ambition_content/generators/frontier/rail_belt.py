@@ -1,8 +1,10 @@
 """Place the two continuous routes under the Frontier towns."""
 
 import cinder_reach
+import glass_flats
 import rail_line
 import red_mesa
+import sage_basin
 import wreckers_cut
 from district_kit import WALL, entity, prop, room, sign, solid, start
 
@@ -21,7 +23,7 @@ HEIGHT = 1536
 WIDTH = 4096
 #: The stretches that have their own land. A module gives the room's `RID`,
 #: `HEIGHT` and `BIOME`, and `segment`, which places the room's edges on it.
-LANDS = {land.RID: land for land in (cinder_reach, red_mesa, wreckers_cut)}
+LANDS = {land.RID: land for land in (cinder_reach, sage_basin, glass_flats, red_mesa, wreckers_cut)}
 CARS_AT = ((0, 2400), (2400, 2800), (5200, 2400))
 WEST = ("frontier_belt_west_salt", "frontier_belt_siding_west")
 EAST = (
