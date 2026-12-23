@@ -97,8 +97,15 @@ ALCOVE_TOP = STAGE_FLOOR - 160
 #: the risers Full Stack's top and the Boss. (2.6 held the whole hall at once
 #: and was far too wide: Jon, 2026-11-13.)
 STAGE_ZOOM = 1.4
+#: The view of the lane at the height of Full Stack's top, where the fight is.
+LANE_ZOOM = 1.7
+LANE_LOOK_Y = -96.0
+#: How far over the lane its view goes on: a jump from it stays in the view.
+LANE_VIEW_UP = 360
 #: Each tier is a double jump over the one under it.
 TIER = 128
+#: A stage lift throws a body a little over a truss (480 up).
+LIFT_IMPULSE = -1600
 #: Full Stack's body box (its feet on the floor, its middle at the stage's
 #: middle). The catalog row `npc_full_stack` has the same size.
 STACK_W, STACK_H = 400, 480
@@ -110,6 +117,8 @@ SADDLE_X = 140
 DRUMS_X = 760
 #: The kit's box, at the scale of a body (`SIZE_CM` of `band_drum_kit.py`).
 DRUMS_W, DRUMS_H = 76, 64
+#: One strip of the audience (`targets/props/boss_crowd.py`).
+CROWD_W, CROWD_H = 360, 132
 #: The throne, from the west side of the box: it is under Clause. He faces
 #: east, so the kit is mirrored.
 THRONE_X = 10
@@ -184,9 +193,24 @@ def stage_floor_plan(rid, placement, *, entry, home_room, home_zone):
         ledge("riser_east_mid", 2000, mid, 240),
         ledge("riser_east_high", 2176, high, 240),
         ledge("truss_east", 1560, truss, 640),
+        # The stage lifts: a body that falls to the floor is back on a truss at
+        # once. The risers are the slow way.
+        entity("ReboundPad", 836, floor - 16, 128, 16, name="the west stage lift", impulseX=0, impulseY=LIFT_IMPULSE),
+        entity("ReboundPad", 1596, floor - 16, 128, 16, name="the east stage lift", impulseX=0, impulseY=LIFT_IMPULSE),
+        sign(f"{rid}_lift_sign", 900, floor - 150, "STAGE LIFT", 200),
+        # The fight's own view, over the lane (the robot's top and the two
+        # trusses): it opens to `LANE_ZOOM` and looks up, so that the note
+        # highway over the robot's head is in the picture.
+        entity("CameraZone", 0, truss - LANE_VIEW_UP, w, LANE_VIEW_UP + 48, id=f"{rid}_lane_camera", name="the lane", mode="Default",
+               priority=1, easing_hz=1.6, zoom=LANE_ZOOM, target_offset_y=LANE_LOOK_Y),
         # The band's drum kit, where Clause plays it until the Boss calls him.
         entity("Prop", w // 2 + DRUMS_X - THRONE_X, truss - DRUMS_H, DRUMS_W, DRUMS_H, name="the drum kit",
                kind="band_drum_kit", draw="Structure", flip_x=True),
+        # The front rows, under each truss, with their lights just below the
+        # lane. They are for him or for you as the fight goes
+        # (`ambition_rhythm::final_boss`).
+        *[entity("Prop", x, truss + 4, CROWD_W, CROWD_H, name=f"the front rows {i}", kind="boss_crowd", draw="Structure", flip_x=bool(i % 2))
+          for i, x in enumerate((16, 376, 736, 1464, 1824, 2184))],
         # Full Stack at the middle of the stage, behind the playable plane,
         # and the Boss on its right shoulder (the catalog's saddle, 140 right
         # of its middle, beside its robot's head).
