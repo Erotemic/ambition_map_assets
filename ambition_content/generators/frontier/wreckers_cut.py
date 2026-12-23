@@ -27,6 +27,8 @@ RAIL = 720
 PIT = (1984, 2880)
 FLOOR = 1664
 HAUL = 2336
+#: Where a body that fell from the rails lies, and where a visit starts.
+SOFT_GROUND = (2280, FLOOR)
 #: The drain, and the shaft from it into the first carriage.
 DRAIN = (576, 1552)
 SHAFT = (576, 704)
@@ -130,8 +132,6 @@ def pit():
         # Nothing of the desert grows in the drain or on the carriages' floors.
         entity("LookZone", DRAIN[0] - 16, STACK[2][2] - TALL, PIT[0] - DRAIN[0] + 16, FLOOR - STACK[2][2] + TALL + 32,
                name="yard_stack_look", terrain=BIOME, bare=True),
-        # Where the story puts a body that fell from the rails.
-        entity("DebugLabel", 2280, FLOOR - 24, 1, 1, name="yard_soft_ground", text=""),
     ]
 
 
@@ -161,5 +161,5 @@ def segment(seams):
     return [
         *viaduct(), *pit(), *crane(), *stack(), *engine(), *bales(),
         *landforms.rock("yard", WIDTH, HEIGHT, SKYLINE, HOLLOWS),
-        *seams, *rail_line.railway(RID), *life(),
+        *seams, *rail_line.railway(RID, begin=SOFT_GROUND), *life(),
     ]

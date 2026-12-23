@@ -235,17 +235,18 @@ def halt_steps(rid):
     )]
 
 
-def railway(rid):
-    """What the room has of the railway."""
-    return [*line_way(rid), *trackside(rid), *trains(rid), *passengers(rid)]
+def railway(rid, begin=None):
+    """What the room has of the railway. `begin` is where a visit starts, as
+    (x, floor), in a room with no station; else it is on the rails."""
+    return [*line_way(rid, begin), *trackside(rid), *trains(rid), *passengers(rid)]
 
 
-def line_way(rid):
+def line_way(rid, begin=None):
     """The room's track and station. A long platform has a stair to the
     road, which goes down through the track: a body on the stair must not land
     on the deck. A halt has a crate at each end to step up on."""
     if rid not in STATIONS:
-        return [*track(rid), start(rid, 176, RAIL)]
+        return [*track(rid), start(rid, *(begin or (176, RAIL)))]
     x, w, _ = STATIONS[rid]
     if w == 1380:
         opening = x + w + 200 + round((RAIL - PLATFORM) / STAIR_FALL)

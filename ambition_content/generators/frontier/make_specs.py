@@ -609,6 +609,13 @@ def lie_down_inn():
 DECK = RIM
 PLANKS_X0, PLANKS_X1 = 1120, 1280
 WEST_HATCH, EAST_HATCH = 544, 1792
+#: Where the scenes of `cutscenes/west.ron` put people on the deck.
+TRESTLE_MARKS = {
+    "bob_trestle_wait": 400, "trestle_bob_near": 1060,
+    "planks_west": 1180, "planks_middle": 1200, "planks_east": 1220,
+    "trestle_driver_near": 1340, "trestle_fireman_near": 1400, "trestle_heaver_near": 1460,
+    "trestle_driver_far": 2060, "trestle_fireman_far": 2130, "trestle_heaver_far": 2200,
+}
 HATCH_WIDTH = 64
 INSPECTION_WALK = 848
 
@@ -660,7 +667,13 @@ def siding_trestle():
         solid("deck_east_end", EAST_HATCH + HATCH_WIDTH, DECK, w - EAST_HATCH - HATCH_WIDTH, 32),
         ledge("west_inspection_hatch", WEST_HATCH, DECK, HATCH_WIDTH),
         ledge("east_inspection_hatch", EAST_HATCH, DECK, HATCH_WIDTH),
-        ledge("loose_planks", PLANKS_X0, DECK, PLANKS_X1 - PLANKS_X0),
+        # Loose: the story takes them out from under Scout
+        # (`cutscenes/west.ron`, `world.erase`), and a hit does not.
+        entity("BreakablePlatform", PLANKS_X0, DECK, PLANKS_X1 - PLANKS_X0, 16, id="trestle_loose_planks", name="loose planks",
+               look="frontier_trestle_planks", collision="OneWayUp", trigger="OnHit", max_hp=9999.0),
+        # A plank's mark is on the deck's line: `actor.landed_at` reads it.
+        *(entity("DebugLabel", x, DECK - (1 if name.startswith("planks") else 24), 1, 1, name=name, text="")
+          for name, x in TRESTLE_MARKS.items()),
         solid("west_inspection_walk", WEST_HATCH - 16, INSPECTION_WALK, PLANKS_X0 - WEST_HATCH + 32, 16),
         solid("east_inspection_walk", PLANKS_X1 - 16, INSPECTION_WALK, EAST_HATCH + HATCH_WIDTH + 32 - PLANKS_X1, 16),
         *side_walls(w, h, DECK, DECK),
@@ -723,6 +736,12 @@ def siding_rail_station():
         *rail_belt.stairs("siding_station_stairs", "down to the railway platform", 1880, floor,
                            rail_belt.SIDING, "frontier_siding_platform_stairs"),
         start(rid, 360, floor),
+        # The Number 12's bay, and the three who ran her.
+        prop("empty_engine_bay", "frontier_empty_engine_bay", 280, floor - 208, 448, 208),
+        *(resident(f"npc_frontier_{who}", f"frontier_{who}", x, floor)
+          for who, x in (("engine_driver", 340), ("engine_fireman", 500), ("coal_heaver", 660))),
+        *(entity("DebugLabel", x, floor - 24, 1, 1, name=name, text="")
+          for name, x in (("bay_driver", 340), ("bay_fireman", 500), ("bay_heaver", 660))),
         sign("siding_departures", 1880, floor - 166, "PLATFORM STAIRS  ↓", 260),
     ]
     at, size = ROOMS_AT[rid]
@@ -770,6 +789,11 @@ def freight_tail():
         solid("box_car_2_roof", 1088, 480, 480, 16),
         car("box_car_2_deck", 1088, 1568, FLAT),
         solid("flat_car_gangway", 1568, FLAT, 80, 16),
+        # Rocq, on the roof under the trestle's hole, while Scout's fall is
+        # the story (`cutscenes/west.ron`).
+        entity("BossSpawn", 1256 - 48, 480 - 140, 96, 140, name="Rocq", brain="PhaseScript:rocq", encounter_id="frontier.rocq",
+               present_when="world.flag_set west_fell_from_the_bridge and not world.flag_set west_thrown_from_the_freight",
+               wakes_when="world.flag_set west_rocq_fight"),
         car("flat_car_1", 1648, w, FLAT),
         solid("crates_low", 1760, FLAT - 64, 128, 64),
         solid("crates_high", 1888, FLAT - 128, 80, 128),
