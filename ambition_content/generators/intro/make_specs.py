@@ -1115,7 +1115,7 @@ def clearing():
         mark("bob_gate_wait", 960, hi - 24),
         # Wren waits here when they are not at the inn (`npc_lives.ron`).
         mark("wren_gate_wait", 850, hi - 24),
-        npc("npc_hobford_wren", "hobford_wren", "Talk to Wren", 850, hi, brain="keeps_to_its_tasks"),
+        npc("npc_wren", "hobford_wren", "Talk to Wren", 850, hi, brain="keeps_to_its_tasks"),
         mark("alice_gate_defense", 1510, hi - 24),
         mark("bob_gate_defense", 1400, hi - 24),
         *freight_lift(hi, upper=True),
