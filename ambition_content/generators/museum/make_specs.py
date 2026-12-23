@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[5]
 sys.path.insert(0, str(ROOT / "tools/ambition_ldtk_tools/specs"))
 
 from district_kit import (
-    WALL, WORLDS, door, edge, ensure_world, entity, make_rooms, prop, resident, room, run, sign, solid, start,
+    WALL, WORLDS, door, edge, ensure_world, ledge, make_rooms, prop, resident, room, run, sign, solid, start,
 )
 
 WORLD = WORLDS / "museum.ldtk"
@@ -98,15 +98,14 @@ def first_morning():
     w, h, floor = 1024, 384, 352
     entities = [
         solid("floor", 0, floor, w, h - floor),
-        solid("ceiling", 0, 0, w, WALL),
-        solid("west_wall", 0, WALL, WALL, floor - WALL - 160),
-        solid("east_wall", w - WALL, WALL, WALL, floor - WALL),
+        solid("ceiling", 0, 0, w, 32),
+        solid("west_wall", 0, 32, 32, floor - 32 - 160),
+        solid("east_wall", w - 32, 32, 32, floor - 32),
         edge("morning_west", PAIRS_TITLE, 0, floor, PAIRS, "pairs_east", h=160),
         start(MORNING, 72, floor),
-        prop("Diagnostic cart", "museum_wake_cart", 120, floor - 124, 192, 128),
+        prop("Diagnostic cart", "museum_wake_cart", 128, floor - 124, 192, 128),
         # Place the one-way surface along the top of the straw.
-        entity("MovingPlatform", 152, floor - 50, 96, 16, id="morning_cart_deck",
-               name="Cart deck", speed=0.0, visual="none", one_way=True),
+        ledge("Cart deck", 160, floor - 48, 96),
         prop("Neural console", "lab_neural_console", 336, 235, 128, 128),
         prop("The Creator", "museum_wake_creator", 416, floor - 88, 80, 96),
         prop("The scout", "museum_wake_scout", 496, floor - 56, 48, 56),
@@ -119,7 +118,7 @@ def first_morning():
     return room(MORNING, entities, at=(FIRST_WIDTH + PAIRS_WIDTH, 576 - floor),
                 size=(w, h), biome="lab", bg="#081E2C",
                 music="tech_bros_disruption", zoom=1.85, generator=GENERATOR,
-                extra='\n    backdrop: "museum_first_morning",')
+                parallax_theme=MORNING)
 
 
 def main():
