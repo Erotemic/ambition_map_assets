@@ -141,7 +141,7 @@ def workshop():
         solid("west_wall", 0, 0, WALL, floor),
         solid("east_wall", w - WALL, 0, WALL, floor),
         solid("ceiling", 0, 0, w, WALL),
-        start(WORKSHOP, 194, floor),
+        start(WORKSHOP, 800, floor),
         threshold("capital_shop_market", "out to Terrace Market", 108, MARKET, "capital_market_shop", floor),
         threshold("capital_shop_salvage", "out to the salvage yard", 1172, SALVAGE, "capital_salvage_shop", floor),
         *steps("shop_gantry", [(468, 496, 144), (604, 432, 168), (762, 368, 352)]),

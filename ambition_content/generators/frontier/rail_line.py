@@ -194,6 +194,39 @@ def trackside(rid):
     return made
 
 
+def closed(line):
+    """The flag that is set while `line` is closed (`world.set_region rail_<line> closed`)."""
+    return f"region.rail_{line}.closed"
+
+
+def signals(rid):
+    """At each station, a signal for each line that stops there, on the side
+    that its trains leave by. The state of the line sets its arm."""
+    x, w, _ = STATIONS[rid]
+    made = []
+    for line in LINES:
+        stops = [stop for stop, _ in line.stops]
+        if rid not in stops:
+            continue
+        east = rid != stops[-1]
+        at = x + w - 100 if east else x + 8
+        shut, slow = f"world.flag_set {closed(line.name)}", f"world.flag_set region.rail_{line.name}.degraded"
+        for aspect, when in (("stop", shut), ("caution", slow), ("clear", f"not {shut} and not {slow}")):
+            made.append(prop(f"{line.name}_signal_{aspect}", f"frontier_line_signal_{aspect}", at, 480, 92, 240,
+                             flip_x=not east, present_when=when))
+    return made
+
+
+#: Rocq's gang cut a coal wagon loose at Cinder Reach, and the Siding line is
+#: closed until the coal is off it (`cutscenes/west.ron`).
+SPILL = "world.flag_set coal_at_cinder_reach"
+
+
+def notice(x, floor):
+    """The board that says why the Siding line is closed."""
+    return prop("line_notice", "frontier_line_notice", x, floor - 108, 216, 108, present_when=SPILL)
+
+
 def stair(x):
     """From a platform's east end at `x` down to the road."""
     foot = x + 200 + round((ROAD - PLATFORM) / STAIR_FALL)
@@ -218,7 +251,9 @@ def platform(rid):
     x, w, _ = STATIONS[rid]
     art = "frontier_line_platform" if w == 1380 else "frontier_line_halt"
     return [
+        *signals(rid),
         prop("station_platform", art, x, PLATFORM - 8, w, 108),
+        *([notice(x + 330, PLATFORM)] if rid in (SIDING, DRY_DOCK) else []),
         # Solid: a drop through a car's floor stops on the platform.
         hidden(f"{rid}_platform_deck", x, PLATFORM, w, one_way=False),
         start(rid, x + 176, PLATFORM),
@@ -235,17 +270,18 @@ def halt_steps(rid):
     )]
 
 
-def railway(rid):
-    """What the room has of the railway."""
-    return [*line_way(rid), *trackside(rid), *trains(rid), *passengers(rid)]
+def railway(rid, begin=None):
+    """What the room has of the railway. `begin` is where a visit starts, as
+    (x, floor), in a room with no station; else it is on the rails."""
+    return [*line_way(rid, begin), *trackside(rid), *trains(rid), *passengers(rid)]
 
 
-def line_way(rid):
+def line_way(rid, begin=None):
     """The room's track and station. A long platform has a stair to the
     road, which goes down through the track: a body on the stair must not land
     on the deck. A halt has a crate at each end to step up on."""
     if rid not in STATIONS:
-        return [*track(rid), start(rid, 176, RAIL)]
+        return [*track(rid), start(rid, *(begin or (176, RAIL)))]
     x, w, _ = STATIONS[rid]
     if w == 1380:
         opening = x + w + 200 + round((RAIL - PLATFORM) / STAIR_FALL)
