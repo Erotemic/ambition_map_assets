@@ -74,7 +74,7 @@ def procession():
     for index, (key, title, alice, bob) in enumerate([
         ("puppets", "I. Jointed puppets", puppet, puppet),
         ("tailors", "II. Coat and tool belt", puppet, puppet),
-        ("satchels", "III. Satchels", "2026-07-12  GPT-5.6", "2026-07-12  joncrall"),
+        ("satchels", "III. Satchels", "2026-07-12  GPT-5.6", "2026-07-12  GPT-5.6"),
         ("ivory", "IV. White coat and wrench", "2026-09-05  GPT-6 Astra", "2026-10-05  Opus 5.5"),
         ("stride", "V. In step", "2026-10-25  Opus 5.5", "2026-12-19  GPT-6"),
     ]):
