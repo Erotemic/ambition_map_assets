@@ -260,6 +260,9 @@ def stage():
         *[entity("NpcSpawn", w // 2 + dx - 16, STAGE_FLOOR - STACK_H - 48, 32, 48, character_id=f"npc_{who}", prompt="Talk",
                  dialogue_id=f"boss_band_{who}", present_when="world.flag_set boss_band_rests")
           for who, dx in (("geppetto", -500), ("wren", 520), ("clause", DRUMS_X))],
+        # Where each fighter walks back to when it is over.
+        *[entity("DebugLabel", w // 2 + dx, truss - 24, 1, 1, name=f"boss_band_mark_{who}", text="")
+          for who, dx in (("geppetto", -500), ("wren", 520), ("clause", DRUMS_X))],
         # The way on: an alcove past the east wall, behind a grille that the
         # Boss's defeat opens.
         solid("east_wall", ALCOVE_X, 32, WALL, ALCOVE_TOP - 32),

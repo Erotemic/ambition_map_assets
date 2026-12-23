@@ -104,6 +104,20 @@ GUEST_ROOM, GUEST_TWIN, GUEST_SUITE = "math_hotel_guest_room", "math_hotel_guest
 #: The named guests' rooms on floor 0 (rooms 3, 4 and 6): the game puts
 #: these templates at those numbers.
 ROOM_BARBER, ROOM_FURRIER, ROOM_GORAS = "math_hotel_room_barber", "math_hotel_room_furrier", "math_hotel_room_goras"
+#: Room 8675309, a long way up: the band that plays there.
+ROOM_TWIN_PRIMES = "math_hotel_room_twin_primes"
+#: The rooms of numbers that a player may know (`hotel::source` `RESIDENTS`).
+ROOM_HITCHHIKER = "math_hotel_room_hitchhiker"
+ROOM_GROTENDECK = "math_hotel_room_grotendeck"
+ROOM_RAT = "math_hotel_room_rat"
+ROOM_BOOKS = "math_hotel_room_books"
+ROOM_TECH_BRO = "math_hotel_room_tech_bro"
+ROOM_PRINCE = "math_hotel_room_prince"
+ROOM_CALCULATOR = "math_hotel_room_calculator"
+ROOM_DEAD_COW = "math_hotel_room_dead_cow"
+ROOM_OVERFLOW = "math_hotel_room_overflow"
+ROOM_MONSTER = "math_hotel_room_monster"
+KNOWN_NUMBERS = (ROOM_HITCHHIKER, ROOM_GROTENDECK, ROOM_RAT, ROOM_BOOKS, ROOM_TECH_BRO, ROOM_PRINCE, ROOM_CALCULATOR, ROOM_DEAD_COW, ROOM_OVERFLOW, ROOM_MONSTER)
 GIRDLE_APARTMENT, COURTYARD = "math_hotel_girdle_apartment", "math_hotel_courtyard"
 #: The addresses the authored rooms lead to.
 HOTEL_GROUND_FLOOR = "hotel/floor/0"
@@ -214,6 +228,17 @@ ROOMS_AT = {
     ROOM_BARBER: (24864, 960, 448),
     ROOM_FURRIER: (25936, 960, 448),
     ROOM_GORAS: (27008, 960, 448),
+    ROOM_TWIN_PRIMES: (28080, 960, 448),
+    ROOM_HITCHHIKER: (29152, 960, 448),
+    ROOM_GROTENDECK: (30224, 960, 448),
+    ROOM_RAT: (31296, 960, 448),
+    ROOM_BOOKS: (32368, 960, 448),
+    ROOM_TECH_BRO: (33440, 960, 448),
+    ROOM_PRINCE: (34512, 960, 448),
+    ROOM_CALCULATOR: (35584, 1440, 448),
+    ROOM_DEAD_COW: (37136, 960, 448),
+    ROOM_OVERFLOW: (38208, 1280, 640),
+    ROOM_MONSTER: (39600, 1120, 576),
     # The practice stage has a wing past each wall (`STAGE_WING`).
     HALL_STAGE: (6016, 1440 + 2 * 160, 800),
     # 160 wider than its art at the east end: ground past the mine's hole for
@@ -240,7 +265,7 @@ ROOMS_Y = {
     # town, out of the way of the woods east of the summit.
     **{rid: INSIDES_Y for rid in (CAFE, OFFICE, OBSERVATORY, LOBBY, LIFT, BALLROOM,
                                   GUEST_ROOM, GUEST_TWIN, GUEST_SUITE, GIRDLE_APARTMENT,
-                                  ROOM_BARBER, ROOM_FURRIER, ROOM_GORAS)},
+                                  ROOM_BARBER, ROOM_FURRIER, ROOM_GORAS, ROOM_TWIN_PRIMES, *KNOWN_NUMBERS)},
     FLOOR: INSIDES_Y + (576 - 64) - (448 + 96 - 64),  # the floor's top, as before
     COURTYARD: INSIDES_Y - 128,
     CORRIDOR: INSIDES_Y + (576 - 64) - (448 + 96 - 64),  # the floor's top, as before
@@ -275,6 +300,8 @@ HOTEL_BACKDROPS = {
     ROOM_BARBER: "hotel_numbered_depth",
     ROOM_FURRIER: "hotel_numbered_depth",
     ROOM_GORAS: "hotel_numbered_depth",
+    ROOM_TWIN_PRIMES: "hotel_numbered_depth",
+    **dict.fromkeys(KNOWN_NUMBERS, "hotel_numbered_depth"),
     GIRDLE_APARTMENT: "hotel_numbered_depth",
     COURTYARD: "hotel_garden_depth",
     BALLROOM: "hotel_theatre_depth",
@@ -1176,6 +1203,10 @@ def corridor_shell(rid, *, ground):
     e.append(piece("housekeeping_cart", "math_hotel_housekeeping_cart", cart_x, floor))
     e.append(f'( type: "NpcSpawn", px: [{cart_x + 50}, {floor - 64}], size: [32, 64], fields: ( character_id: "npc_hotel_housekeeper", '
              f'brain_override: "stand_still", prompt: "Talk", dialogue_id: "hotel_housekeeper" ) ),')
+    # The guest who can not find room 404, at its door (the second of its
+    # floor): the game keeps them on that floor only.
+    if not ground:
+        e.append(guest("npc_hotel_guest_tourist", "hotel_lost_at_404", CORRIDOR_DOORS[1] + 56, floor))
     return e, floor
 
 
@@ -1474,6 +1505,137 @@ def room_goras():
                          [("goras_desk", "math_hotel_writing_desk", 250), ("goras_chair", "math_hotel_desk_chair", 320),
                           ("goras_proof", "math_hotel_painting_proof", 284, 172), ("goras_lamp", "math_hotel_floor_lamp", 640),
                           ("goras_window", "math_hotel_window", 732, 178), ("goras_radiator", "math_hotel_radiator", 761)])
+
+
+def room_twin_primes():
+    """Room 8675309: The Twin Primes, who play all day and all night
+    (`npc_lives.ron`, `twin_primes_room`). The beds are against the walls, the
+    telephone does not stop ringing, and somebody wrote on the wallpaper."""
+    rid = ROOM_TWIN_PRIMES
+    e, floor = guest_shell(rid, "green")
+    mark = lambda name, x: entity("DebugLabel", x, floor - 1, 1, 1, name=name, text="")
+    e += [
+        piece("twin_desk", "math_hotel_writing_desk", 150, floor),
+        piece("twin_telephone", "math_hotel_telephone", 245, floor - 50),
+        label("twin_wall_note", 292, floor - 176, "For a good prime, call 8675309", 210),
+        piece("twin_lamp_west", "math_hotel_floor_lamp", 350, floor),
+        entity("Prop", 530, floor - 64, 76, 64, name="twin_stage_drums", kind="twin_primes_drum_kit", draw="Structure"),
+        mark("twin_stage_arrival", 450),
+        mark("twin_stage_bass", 496),
+        mark("twin_stage_guitar", 668),
+        entity("GroundItem", 471, floor - 14, 48, 14, name="Terry's bass", id="twin_loose_bass", held_item="twin_bass"),
+        entity("GroundItem", 648, floor - 14, 40, 14, name="Perry's guitar", id="twin_loose_guitar", held_item="twin_guitar"),
+        piece("twin_lamp_east", "math_hotel_floor_lamp", 724, floor),
+        piece("twin_bed", "math_hotel_bed_single_blue", 772, floor),
+        apple(f"{rid}_apple", 210, floor - 50),
+    ]
+    for who, x in (("connie_composite", 560), ("terry_prime", 496), ("perry_prime", 668)):
+        e += [mark(f"twin_{who}_rest", x),
+              f'( type: "NpcSpawn", px: [{x - 16}, {floor - 64}], size: [32, 64], fields: ( character_id: "npc_twin_{who}", '
+              f'brain_override: "keeps_to_its_tasks", prompt: "Talk", dialogue_id: "hotel_twin_{who}" ) ),']
+    return rid, room(rid, e, None, theme=INTERIOR)
+
+
+def guest(character, dialogue, x, floor, **fields):
+    """A guest who stands with the middle at `x`."""
+    return entity("NpcSpawn", x - 16, floor - 64, 32, 64, character_id=character, brain_override="stand_still",
+                  prompt="Talk", dialogue_id=dialogue, **fields)
+
+
+def room_hitchhiker():
+    """Room 42: a man in a dressing gown who has his towel."""
+    e, floor = guest_shell(ROOM_HITCHHIKER, "blue")
+    e += [*bedside(560, floor, "hitchhiker"), piece("hitchhiker_bed", "math_hotel_bed_single_cream", 620, floor),
+          piece("hitchhiker_luggage", "math_hotel_luggage", 250, floor), curtains("hitchhiker_window", 1, floor),
+          guest("npc_hotel_hitchhiker", "hotel_room_42", 430, floor)]
+    return ROOM_HITCHHIKER, room(ROOM_HITCHHIKER, e, None, theme=INTERIOR)
+
+
+def room_grotendeck():
+    """Room 57: a geometer who is sure that the number is prime."""
+    e, floor = guest_shell(ROOM_GROTENDECK, "claret")
+    e += [piece("grotendeck_desk", "math_hotel_writing_desk", 250, floor), piece("grotendeck_chair", "math_hotel_desk_chair", 320, floor),
+          piece("grotendeck_proof", "math_hotel_painting_proof", 284, floor - 172), piece("grotendeck_trunk", "math_hotel_trunk", 600, floor),
+          piece("grotendeck_lamp", "math_hotel_floor_lamp", 720, floor), guest("npc_hotel_grotendeck", "hotel_room_57", 470, floor)]
+    return ROOM_GROTENDECK, room(ROOM_GROTENDECK, e, None, theme=INTERIOR)
+
+
+def room_rat():
+    """Room 101: a chair, and a rat."""
+    e, floor = guest_shell(ROOM_RAT, "green")
+    e += [piece("rat_chair", "math_hotel_desk_chair", 460, floor), guest("giant_rat", "hotel_room_101", 640, floor, facing="Left")]
+    return ROOM_RAT, room(ROOM_RAT, e, None, theme=INTERIOR)
+
+
+def room_books():
+    """Room 451: books, on fire. The props' names bind the fire
+    (`ignition_looks.ron`, `prop_placements`)."""
+    e, floor = guest_shell(ROOM_BOOKS, "claret")
+    e += [entity("Prop", x, floor - h, h // 2, h, name=f"hotel_burning_books_{k}", kind="art_book_tower")
+          for k, (x, h) in enumerate(((452, 150), (380, 104), (536, 122), (320, 64), (604, 72)))]
+    return ROOM_BOOKS, room(ROOM_BOOKS, e, None, theme=INTERIOR)
+
+
+def room_tech_bro():
+    """Room 1337: a founder who is here for the number."""
+    e, floor = guest_shell(ROOM_TECH_BRO, "blue")
+    e += [piece("tech_bro_desk", "math_hotel_writing_desk", 260, floor), piece("tech_bro_chair", "math_hotel_desk_chair", 330, floor),
+          piece("tech_bro_armchair", "math_hotel_armchair", 640, floor), piece("tech_bro_lamp", "math_hotel_floor_lamp", 730, floor),
+          guest("npc_tech_bro_disruptor", "hotel_room_1337", 500, floor)]
+    return ROOM_TECH_BRO, room(ROOM_TECH_BRO, e, None, theme=INTERIOR)
+
+
+def room_prince():
+    """Room 9001: a prince who had room 9000, until a new guest came."""
+    e, floor = guest_shell(ROOM_PRINCE, "blue")
+    e += [piece("prince_trunk", "math_hotel_trunk", 230, floor), piece("prince_luggage", "math_hotel_luggage", 330, floor),
+          piece("prince_bed", "math_hotel_bed_double_claret", 640, floor), guest("npc_hotel_prince_vegetal", "hotel_room_9001", 510, floor)]
+    return ROOM_PRINCE, room(ROOM_PRINCE, e, None, theme=INTERIOR)
+
+
+#: Who is in room 58008, from the west. Two of them talk (`overheard.ron`,
+#: `hotel_calculator`).
+CALCULATOR_GUESTS = ("npc_valley_knight", "npc_history_hatshepsut_hats", "npc_primeval_dlamini", "npc_authority_lieutenant",
+                     "npc_neural_grandmother_cell", "dwarf_guard", "npc_station_reyes", "npc_history_edo_tea_keeper")
+
+
+def room_calculator():
+    """Room 58008: eight women who typed the number and turned the
+    calculator over."""
+    e, floor = guest_shell(ROOM_CALCULATOR, "green")
+    e += [piece("calculator_lamp", "math_hotel_floor_lamp", 180, floor), piece("calculator_table", "math_hotel_kitchen_table", 700, floor),
+          piece("calculator_armchair", "math_hotel_armchair", 1290, floor)]
+    e += [guest(who, "hotel_58008_" + who.removeprefix("npc_"), 300 + 128 * k, floor, facing="Right" if k < 4 else "Left")
+          for k, who in enumerate(CALCULATOR_GUESTS)]
+    return ROOM_CALCULATOR, room(ROOM_CALCULATOR, e, None, theme=INTERIOR)
+
+
+def room_dead_cow():
+    """Room 3735928559, which is DEADBEEF in base sixteen."""
+    e, floor = guest_shell(ROOM_DEAD_COW, "green")
+    e += [piece("dead_cow_bed", "math_hotel_bed_double_green", 640, floor), piece("dead_cow_lamp", "math_hotel_floor_lamp", 250, floor),
+          entity("NpcSpawn", 430, floor - 64, 64, 64, character_id="cow", brain_override="stand_still", prompt="Look",
+                 dialogue_id="hotel_dead_cow", pose="death_idle")]
+    return ROOM_DEAD_COW, room(ROOM_DEAD_COW, e, None, theme=INTERIOR)
+
+
+def room_overflow():
+    """Room 2^64 - 1: Overflow, and the space for the fight."""
+    e, floor = guest_shell(ROOM_OVERFLOW, "blue")
+    e += [entity("BossSpawn", 640, 340, 150, 145, name="Overflow", brain="PhaseScript:overflow_boss", encounter_id="hotel.overflow")]
+    return ROOM_OVERFLOW, room(ROOM_OVERFLOW, e, None, theme=INTERIOR)
+
+
+def room_monster():
+    """The room of the order of the monster group: Monster."""
+    e, floor = guest_shell(ROOM_MONSTER, "claret")
+    e += [piece("monster_armchair", "math_hotel_armchair", 260, floor), piece("monster_lamp", "math_hotel_floor_lamp", 360, floor),
+          piece("monster_bed", "math_hotel_bed_double_claret", 800, floor), guest("npc_monster", "hotel_monster", 600, floor)]
+    return ROOM_MONSTER, room(ROOM_MONSTER, e, None, theme=INTERIOR)
+
+
+KNOWN_NUMBER_ROOMS = (room_hitchhiker, room_grotendeck, room_rat, room_books, room_tech_bro, room_prince, room_calculator, room_dead_cow,
+                      room_overflow, room_monster)
 
 
 def girdle_apartment():
@@ -2172,7 +2334,7 @@ ROOMS = (cantor_gorge, takagi_saddle, takagi_ascent, fibonacci_meadow, fractal_w
          counting_gardens, tessellation_commons, street, hotel_square, aqueduct_end, zeno_aqueduct, gate_hall,
          cafe, surveyors_office, observatory, hotel_lobby, hotel_corridor, hotel_lift,
          hotel_ballroom, hotel_floor, guest_room, guest_room_twin, guest_suite, girdle_apartment, courtyard,
-         room_barber, room_furrier, room_goras, hall_stage, tower_of_hanoi)
+         room_barber, room_furrier, room_goras, room_twin_primes, *KNOWN_NUMBER_ROOMS, hall_stage, tower_of_hanoi)
 ROOMS += haunted_wing.builders(sys.modules[__name__])
 ROOMS += shifting_wing.builders(sys.modules[__name__])
 
