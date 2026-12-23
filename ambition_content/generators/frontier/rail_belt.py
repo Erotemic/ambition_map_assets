@@ -3,6 +3,7 @@
 import cinder_reach
 import rail_line
 import red_mesa
+import wreckers_cut
 from district_kit import WALL, entity, prop, room, sign, solid, start
 
 TAIL = "frontier_freight_tail"
@@ -20,7 +21,7 @@ HEIGHT = 1536
 WIDTH = 4096
 #: The stretches that have their own land. A module gives the room's `RID`,
 #: `HEIGHT` and `BIOME`, and `segment`, which places the room's edges on it.
-LANDS = {land.RID: land for land in (cinder_reach, red_mesa)}
+LANDS = {land.RID: land for land in (cinder_reach, red_mesa, wreckers_cut)}
 CARS_AT = ((0, 2400), (2400, 2800), (5200, 2400))
 WEST = ("frontier_belt_west_salt", "frontier_belt_siding_west")
 EAST = (
@@ -147,7 +148,7 @@ def segment(rid):
 def rooms(generator):
     for rid in (*WEST, *EAST):
         x, w = POSITIONS[rid]
-        backdrop = "frontier_rail_belt_city" if rid in (CAPITAL, COPPER, RAIL_CUT, "frontier_belt_capital_freight") else "frontier_rail_belt"
+        backdrop = "frontier_rail_belt_city" if rid in (CAPITAL, COPPER, "frontier_belt_capital_freight") else "frontier_rail_belt"
         yield rid, room(rid, segment(rid), at=(x, 0), size=(w, LANDS[rid].HEIGHT if rid in LANDS else HEIGHT),
                         biome=LANDS[rid].BIOME if rid in LANDS else "frontier",
                         music="halfway_siding", bg="#b88a68", title=None, generator=generator, zoom=2.0,
