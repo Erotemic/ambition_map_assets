@@ -34,6 +34,7 @@ Use `--rooms=<room>[,<room>]` to apply only the selected rooms.
 """
 from __future__ import annotations
 
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -164,7 +165,10 @@ VILLAGE_NAME = "Hobford"
 UPPER_Y, LOWER_Y = 2048, 2816
 COUNTRY_W, COUNTRY_FLOOR = 2400, 672
 LOW_H, LOW_FLOOR = 640, 512
-WORKSHOP_W, WORKSHOP_H, WORKSHOP_FLOOR = 1920, 448, 352
+#: The workshop's barn and yard (`BARN_H`, `BARN_FLOOR`), and the ridge over
+#: them (`BARN_TOP` deep), in one room.
+BARN_TOP, BARN_H, BARN_FLOOR = 768, 448, 352
+WORKSHOP_W, WORKSHOP_H, WORKSHOP_FLOOR = 1920, BARN_TOP + BARN_H, BARN_TOP + BARN_FLOOR
 #: A hill room: from the top of the upper band to the bottom of the lower.
 #: Its hilltop floor is `COUNTRY_FLOOR`, its valley floor `VALLEY_FLOOR`.
 HILL_H = LOWER_Y + LOW_H - UPPER_Y
@@ -280,7 +284,7 @@ ROOMS_AT = {
             (CHOIR_W, CHOIR_H)),
     CISTERN: ((TALLY_X + TALLY_W + ROYAL_W, TALLY_Y + TALLY_FLOOR - ROYAL_FLOOR), (CISTERN_W, CISTERN_H)),
     HALL_TOMB: ((1792, 0), (ROYAL_W, ROYAL_H)),
-    MOUNTAIN_ASCENT: ((-2400, 1344), (4000, 1024)),
+    MOUNTAIN_ASCENT: ((-2400, 1344), (2080, 1024)),
     MOUNTAIN_PASS: ((-4448, 1024), (2048, 640)),
     MOUNTAIN_SHELTER: ((-3904, 1664), (1152, 480)),
     MOUNTAIN_DESCENT: ((-7136, 1072), (2688, 1008)),
@@ -462,7 +466,7 @@ def undertown(rid, entities, title, *, dangerous=False, extra=""):
 #: The charging cart Scout wakes on (`the_cart_of_the_wake_room` measures
 #: it): its bed, and the ramp let down from its back end. It stands beside
 #: the Creator, so the first view holds Scout waking and him at his bench.
-CART_BED = (720, 896, 294)
+CART_BED = (720, 896, BARN_TOP + 294)
 CART_RAMP_FOOT = 998
 #: The test plinth: the first jump, a step of 48, west of the cart.
 PLINTH = (540, 620, WORKSHOP_FLOOR - 48)
@@ -485,8 +489,51 @@ RAID = "intro_workshop_raid"
 ALICE_VISIT_X = 1072
 
 
-#: The workshop's west edge in the ridge room over it.
-RIDGE_X = ROOMS_AT[WORKSHOP][0][0] - ROOMS_AT[MOUNTAIN_ASCENT][0][0]
+#: The ridge over the barn, west to east (x0, x1, top): the mountain path
+#: comes down it to the barn's roof, which ends at its eave (`ROOF_EAVE`). East
+#: of it the yard is open to the sky, and stones (name, x0, x1, top) cross to
+#: the lane's roadhead. One jump crosses each gap; each is wide enough to fall
+#: through, past the waterfall into the yard.
+ROOF_EAVE, BARN_ROOF = 1360, 624
+RIDGE = [(0, 416, 384), (416, 576, 448), (576, 784, 496), (784, 976, 560), (976, ROOF_EAVE, BARN_ROOF)]
+EAVE_STONES = [("eave_stone", 1472, 1600, 640), ("yard_stone", 1712, 1920, 656)]
+
+
+def workshop_ridge(rid, w):
+    """The ridge, the roof and the stones over the yard."""
+    trailhead = EAVE_STONES[-1][3]
+    check_reach(rid, [(f"ridge {x}", top) for x, _, top in RIDGE] + [(name, top) for name, _, _, top in EAVE_STONES])
+    check_reach(rid, [(name, top) for name, _, _, top in EAVE_STONES[::-1]] + [(f"ridge {x}", top) for x, _, top in RIDGE[::-1]])
+    return [
+        *[solid(f"ridge_{n}", x0, top, x1 - x0, BARN_TOP - top) for n, (x0, x1, top) in enumerate(RIDGE)],
+        object_art("fantasy_workshop_roof", 952, BARN_TOP, 424, 240, name="the workshop roof"),
+        *[part for name, a, b, top in EAVE_STONES
+          for part in (ledge(name, a, top, b - a),
+                       object_art("fantasy_flagstone_ledge", a, top + round((b - a) * 26 / 146), b - a,
+                                  round((b - a) * 26 / 146), name=f"{name} rock"))],
+        solid("ridge_abutment", w - WALL, trailhead + 16, WALL, BARN_TOP - trailhead - 16),
+        open_edge("ridge_to_ascent", "up the mountain path", 0, RIDGE[0][2], MOUNTAIN_ASCENT, "ascent_to_ridge"),
+        open_edge("byway_stones_to_lane", "onto the workshop steps", w - WALL, trailhead, LANE, "lane_to_roof_road"),
+        *stake_board("ridge_waymark", 240, RIDGE[0][2], "HIGH PASS", "KEEP TO THE STONE ROAD"),
+        *stake_board("ridge_workshop_overlook", 880, RIDGE[3][2], "DENNIS'S WORKSHOP BELOW", "BRACKENFORD UP THE RIDGE"),
+        sheep(680, RIDGE[2][2]),
+        *grass("ridge_road", ((90, RIDGE[0][2]), (620, RIDGE[2][2]))),
+        # From the roof the view looks down toward the yard the drop leads to.
+        entity("CameraZone", 976, 0, w - 976, BARN_TOP, id="workshop_roof_view", name="above the workshop",
+               mode="Default", priority=1, selection="blend_x", blend_width=384.0, target_offset_y=90),
+    ]
+
+
+def barn_walk(key, x, floor, w):
+    """A framed walk (`country_houses`) on the barn's floor, `BARN_TOP` under
+    a house's."""
+    return [re.sub(r"px: \[(-?\d+), (-?\d+)\]", lambda at: f"px: [{at[1]}, {int(at[2]) + BARN_TOP}]", part)
+            for part in framed_walk(key, x, floor - BARN_TOP, w)]
+
+
+def look_zone(name, x0, y0, x1, y1, terrain, **fields):
+    """The ground from (x0, y0) to (x1, y1) takes the look of `terrain`."""
+    return entity("LookZone", x0, y0, x1 - x0, y1 - y0, name=name, terrain=terrain, **fields)
 
 
 def workshop():
@@ -498,16 +545,18 @@ def workshop():
     starts it then. The goblins come up the yard and break the door's bar.
     The yard is open at all times: Scout can go out before the raid."""
     rid = WORKSHOP
-    w, h, g = WORKSHOP_W, WORKSHOP_H, WORKSHOP_FLOOR
+    w, h, g, top = WORKSHOP_W, WORKSHOP_H, WORKSHOP_FLOOR, BARN_TOP
     x0, x1, bed = CART_BED
     check_reach(rid, [("floor", g), ("plinth", PLINTH[2]), ("floor", g), ("crate", LOFT_CRATE[2]), ("loft", LOFT[2]),
                       ("floor", g), ("bench", BENCH[2]), ("floor", g)])
     front = BARN_DOOR_X + 24
     e = [
         # The barn: its roof ends at its front wall; the yard is open.
-        solid("roof", 0, 0, front, 32),
-        solid("west_wall", 0, 32, WALL, g - 32),
-        solid("barn_front", BARN_DOOR_X, 32, 24, g - DOOR_H - 32),
+        solid("roof", 0, top, front, 32),
+        solid("west_wall", 0, top + 32, WALL, g - top - 32),
+        solid("barn_front", BARN_DOOR_X, top + 32, 24, g - DOOR_H - top - 32),
+        # The barn is boards; the rest of the room is the hill it stands on.
+        look_zone("the barn", 0, top, front, h, WORKSHOP_LOOK, bare=True),
         solid("floor", 0, g, w, h - g),
         # The cart: its bed is a platform that stands still (`speed: 0`; a
         # moving platform with no speed moves), and its back end is let down
@@ -518,15 +567,15 @@ def workshop():
                visual="intro_cart_ramp", one_way=True),
         entity("SurfaceChain", x1, bed - 16, 16, 16, name="Cart ramp", points=f"{x1},{bed}; {CART_RAMP_FOOT},{g}",
                visual="none"),
-        entity("PlayerStart", x0 + 74, 248, 28, 46, name="wake_room_spawn"),
+        entity("PlayerStart", x0 + 74, top + 248, 28, 46, name="wake_room_spawn"),
         # The hub's door comes out here (one way: nothing leads back).
-        entity("LoadingZone", x0 + 64, 198, 48, 96, id="wake_room_arrival", name="wake room arrival", activation="Door",
+        entity("LoadingZone", x0 + 64, top + 198, 48, 96, id="wake_room_arrival", name="wake room arrival", activation="Door",
                presentation="SceneArt"),
-        house_prop("workshop_assembly_plan", x0 + 10, 182, 140, 88, name="Scout assembly drawing", structure=True),
+        house_prop("workshop_assembly_plan", x0 + 10, top + 182, 140, 88, name="Scout assembly drawing", structure=True),
         solid("test_plinth", PLINTH[0], PLINTH[2], PLINTH[1] - PLINTH[0], g - PLINTH[2]),
         sign("intro_training_landing", (PLINTH[0] + PLINTH[1]) // 2, PLINTH[2] - 12, "▼", 24),
         solid("loft_crate", LOFT_CRATE[0], LOFT_CRATE[2], LOFT_CRATE[1] - LOFT_CRATE[0], g - LOFT_CRATE[2]),
-        *framed_walk("parts_loft", LOFT[0], LOFT[2], LOFT[1] - LOFT[0]),
+        *barn_walk("parts_loft", LOFT[0], LOFT[2], LOFT[1] - LOFT[0]),
         # On the loft: the torque gauge he sends Scout for, at the far end of
         # the boards, and an oil can by the crate.
         entity("PickupSpawn", 148, LOFT[2] - 28, 24, 24, name="the torque gauge", kind="flag:intro_torque_gauge_found"),
@@ -565,7 +614,7 @@ def workshop():
         mark("intro_brute_departure", 1804, g - 35),
         # The bench top is a board on trestles: bodies go under it, so it
         # stands between the Creator and the door without barring the way.
-        *framed_walk("bench", 1088, BENCH[2], 144),
+        *barn_walk("bench", 1088, BENCH[2], 144),
         # The case is the story's while it lies in the workshop: no hand
         # takes it here but the brute's errand, between scenes and across a
         # reload. Carried away, any hand takes it.
@@ -573,7 +622,7 @@ def workshop():
                name="Garrett's case", held_item="creator_case", errand_only_where_placed=True),
         # The raid: its trigger is in the roof, where no body goes, so only
         # the room's line starts it (`while_live`, when the story calls it).
-        entity("EncounterTrigger", 64, 0, 32, 32, id=RAID, name=f"{RAID}_trigger"),
+        entity("EncounterTrigger", 64, top, 32, 32, id=RAID, name=f"{RAID}_trigger"),
         object_art("fantasy_workshop_barn_jamb", BARN_DOOR_X - 20, g, 64, 128),
         # Garrett fits the timber bar at night. A blast breaks the door.
         entity("BreakablePlatform", BARN_DOOR_X, g - DOOR_H, 24, DOOR_H,
@@ -583,34 +632,27 @@ def workshop():
         # Inside the barn the camera stops at the barn's front wall, so the
         # yard is out of shot until Scout goes out into it: the raiders come
         # up the yard unseen and are first seen in the doorway.
-        entity("CameraZone", 0, 0, front, h, id="intro_barn_camera", name="the barn", mode="Default",
+        entity("CameraZone", 0, top, front, h - top, id="intro_barn_camera", name="the barn", mode="Default",
                clamp_mode="zone_bounds", priority=1),
         # At the doorway the barn's camera hands over to the yard's in a
         # blend, so stepping out does not jump the view.
-        entity("CameraZone", w // 2, 0, w // 2, h, id="intro_barn_doorway_camera", name="the barn doorway",
+        entity("CameraZone", w // 2, top, w // 2, h - top, id="intro_barn_doorway_camera", name="the barn doorway",
                mode="Default", priority=2, selection="blend_x", blend_width=384.0),
         # His last words, the moment the fight is won, wherever in the barn
         # or the yard Scout is: a fight carries Scout out into the yard, and a
         # strip at the door was already behind him.
-        entity("CutsceneTrigger", WALL, 32, w - 2 * WALL, g - 32, cutscene="creator_final_fragment", after_encounter=RAID),
-        # Outside the barn the ground is the lane's turf and earth, not the
-        # barn's boards: drawn over the floor from the door to the room's edge.
-        object_art("fantasy_workshop_yard_ground", front, h, w - front, h - g + 4),
+        entity("CutsceneTrigger", WALL, top + 32, w - 2 * WALL, g - top - 32, cutscene="creator_final_fragment", after_encounter=RAID),
         # The fence starts behind the outer doorpost.
         entity("Prop", front, g - 80, w - front, 80,
                name="yard fence", kind="hill_yard_rail", draw="Structure", scenery_depth=-6.0),
         *grass("workshop_yard", ((1382, g), (1601, g), (1676, g), (1772, g), (1864, g))),
         # The wall meets the jamb. The floor covers the lower edge.
-        entity("Prop", 0, 0, front, g + 4, name="workshop_rear_wall", kind="workshop_rear_wall",
+        entity("Prop", 0, top, front, g - top + 4, name="workshop_rear_wall", kind="workshop_rear_wall",
                draw="Structure", scenery_depth=-1.5),
-        open_edge("workshop_to_lane", "out into the lane", w - WALL, g, LANE, "lane_from_workshop"),
-        # The yard is open to the ridge over it: a body that falls off the
-        # path up there lands here.
-        entity("LoadingZone", YARD_SKY[0] - RIDGE_X, 0, YARD_SKY[1] - YARD_SKY[0], WALL, id="yard_to_ridge",
-               name="up to the ridge", activation="EdgeExit", target_room=MOUNTAIN_ASCENT, target_zone="ridge_to_yard",
-               bidirectional=True),
+        edge("workshop_to_lane", "out into the lane", w - WALL, g, LANE, "lane_from_workshop", h=g - top),
+        *workshop_ridge(rid, w),
     ]
-    return build(rid, e, "THE WORKSHOP", WORKSHOP_MUSIC, look=WORKSHOP_LOOK, bg=BG, dangerous=True,
+    return build(rid, e, "THE WORKSHOP", WORKSHOP_MUSIC, dangerous=True, air_jump=True,
                  extra=(spatial_backdrop(rid) +
                         '\n    entry_cutscene: "intro_wake",'
                         f'\n    while_live: "encounter.start encounter:{RAID}",'
@@ -713,20 +755,20 @@ def lane():
     check_reach(rid, [("road", lo), *[(f"cliff {x}", y) for x, y in reversed(CLIFF_STEPS)], ("workshop", hi)])
     check_reach(rid, [("landing", ly), ("survey crates", LANE_CRATES[1])] + [(name, ly - up) for name, _, _, up in LANE_OAK_BOUGHS])
     e = [
-        solid("ridge_lip", 0, RIDGE_LANDING, WALL, hi - WORKSHOP_FLOOR - RIDGE_LANDING),
+        solid("ridge_lip", 0, RIDGE_LANDING, WALL, hi - BARN_FLOOR - RIDGE_LANDING),
         solid("barn_level", 0, hi, BANK_TOP, lo - 160 - hi),
         solid("mine_approach", 0, lo, BANK_TOP, h - lo),
-        edge("lane_from_workshop", "into the workshop", 0, hi, WORKSHOP, "workshop_to_lane", h=WORKSHOP_FLOOR),
+        edge("lane_from_workshop", "into the workshop", 0, hi, WORKSHOP, "workshop_to_lane", h=BARN_FLOOR),
         *stake_board("lane_pass", 804, hi, "FOREST AHEAD", "HOBFORD BELOW"),
         hillside(340, lo, 1880, 640),
         hillside(1700, lo, w - 1700, 522),
         *ridge_road("viaduct_approach", bridge, hi, w - bridge),
         *stake_board("lane_descent", 1120, hi, "STEPS BELOW", "MINE AND WOODS"),
-        open_edge("lane_to_viaduct", "the forest road", w - WALL, hi, VIADUCT, "viaduct_to_lane"),
+        open_edge("byway_lane_to_forest", "the forest road", w - WALL, hi, VIADUCT, "viaduct_to_lane"),
         solid("viaduct_west_abutment", w - WALL, hi, WALL, PRECINCT_H - hi),
         npc("npc_alice", "alice_plough", "Talk to Alice", 344, hi, brain="stand_still"),
         open_edge("lane_to_roof_road", "across the workshop ridge", 0, RIDGE_LANDING,
-             MOUNTAIN_ASCENT, "ascent_to_lane"),
+             WORKSHOP, "byway_stones_to_lane"),
         hen(rid, 1, 260, hi),
         hen(rid, 2, 420, hi),
         *ridge_steps(),
@@ -830,8 +872,8 @@ def viaduct():
         ledge("ridge_trunk_bridge", b0 - 16, g, b1 - b0 + 32),
         object_art("fantasy_cave_wet_wall", b0, bed, b1 - b0, bed - g, name="ridge_brook_cut"),
         object_art("fantasy_forest_fallen_log", b0 - 24, g + 92, b1 - b0 + 48, 121, name="the trunk over the brook"),
-        edge("viaduct_to_lane", "west to the workshop", 0, g, LANE, "lane_to_viaduct", h=COUNTRY_FLOOR),
-        edge("viaduct_to_meadow", "east to the gate", w - WALL, g, MEADOW, "meadow_to_viaduct", h=COUNTRY_FLOOR),
+        edge("viaduct_to_lane", "west to the workshop", 0, g, LANE, "byway_lane_to_forest", h=COUNTRY_FLOOR),
+        edge("viaduct_to_meadow", "east to the gate", w - WALL, g, MEADOW, "byway_meadow_to_forest", h=COUNTRY_FLOOR),
         # The trees the crowns' way goes through, behind the walk.
         object_art("fantasy_forest_beech", 130, g, 860, 790, name="the mast beech"),
         object_art("fantasy_forest_old_oak", 440, knoll, 690, 573, name="the old oak"),
@@ -876,7 +918,7 @@ def meadow():
         solid("meadow_road", 0, lo, w, h - lo),
         edge("meadow_from_woods", "into the woodland", 0, lo, WOODS, "woods_to_meadow", h=LOW_FLOOR),
         solid("viaduct_east_abutment", 0, hi, WALL, PRECINCT_H - hi),
-        open_edge("meadow_to_viaduct", "the forest road", 0, hi, VIADUCT, "viaduct_to_meadow"),
+        open_edge("byway_meadow_to_forest", "the forest road", 0, hi, VIADUCT, "viaduct_to_meadow"),
         # Leave the last step open to the sky so a jump can land on it.
         hillside(760, lo, 944, 530),
         hillside(1650, lo, 1320, 640),
@@ -2957,9 +2999,9 @@ def mountain_road(rid, flats):
     return path
 
 
-def mountain_terraces(rid, landings, *, end=None):
+def mountain_terraces(rid, landings):
     _, (w, h) = ROOMS_AT[rid]
-    assert landings[0][0] == 0 and landings[-1][1] == (end or w)
+    assert landings[0][0] == 0 and landings[-1][1] == w
     assert all(a[1] == b[0] for a, b in zip(landings, landings[1:]))
     floors = [(f"terrace {i}", top) for i, (_, _, top) in enumerate(landings)]
     check_reach(rid, floors)
@@ -2981,49 +3023,15 @@ def mountain_outdoors(rid, e, title, *, dangerous=False, alpine=True, extra="", 
                      extra=f'\n    backdrop: "{backdrop}",{extra}')
 
 
-def past_the_room(x0, y0, x1, y1):
-    """Hold a camera zone's view in this box, which can go past the room: at
-    rest (`view_bounds`) and while the camera moves (`transition_bounds`)."""
-    return {f"{kind}_bounds{part}": value for kind in ("view", "transition")
-            for part, value in (("", True), ("_min_x", float(x0)), ("_min_y", float(y0)),
-                                ("_max_x", float(x1)), ("_max_y", float(y1)))}
-
-
-#: The ridge over the workshop, by the ridge room's own x: the roof ends at
-#: its eave, and the sky over the yard is open to the lane's side.
-ROOF_EAVE = 3440
-YARD_SKY = (ROOF_EAVE, 4000 - WALL)
-#: The stones from the eave to the lane's roadhead (name, x0, x1, top). One
-#: jump crosses each gap, and each gap is wide enough to fall through.
-EAVE_STONES = [("eave_stone", 3552, 3680, 896), ("yard_stone", 3792, 4000, 912)]
-
-
 def mountain_ascent():
-    rid, w = MOUNTAIN_ASCENT, 4000
-    trailhead = ROOMS_AT[LANE][0][1] + RIDGE_LANDING - ROOMS_AT[rid][0][1]
+    rid, w = MOUNTAIN_ASCENT, 2080
     landings = [(0, 448, 240), (448, 608, 288), (608, 800, 336), (800, 960, 400),
                 (960, 1408, 448), (1408, 1552, 496), (1552, 1728, 544), (1728, 1904, 592),
-                (1904, 2496, 640), (2496, 2656, 704), (2656, 2864, 752), (2864, 3056, 816),
-                (3056, ROOF_EAVE, 880)]
-    h = ROOMS_AT[rid][1][1]
-    x0, x1 = YARD_SKY
-    check_reach(rid, [("roof", 880), *[(name, top) for name, _, _, top in EAVE_STONES], ("roadhead", trailhead)])
+                (1904, w, 640)]
     e = [
-        *mountain_terraces(rid, landings, end=ROOF_EAVE),
-        # The path goes over the workshop's roof to its eave. East of it the
-        # yard is open to the sky: the stones cross to the lane's roadhead,
-        # and a body that steps off them falls past the waterfall into the
-        # yard (`workshop`: `yard_to_ridge`).
-        object_art("fantasy_workshop_roof", 3032, h, 424, 240, name="the workshop roof"),
-        *[part for name, a, b, top in EAVE_STONES
-          for part in (ledge(name, a, top, b - a),
-                       object_art("fantasy_flagstone_ledge", a, top + round((b - a) * 26 / 146), b - a,
-                                  round((b - a) * 26 / 146), name=f"{name} rock"))],
-        solid("ridge_abutment", w - WALL, trailhead + 16, WALL, h - trailhead - 16),
-        entity("LoadingZone", x0, h - WALL, x1 - x0, WALL, id="ridge_to_yard", name="down into the yard",
-               activation="EdgeExit", target_room=WORKSHOP, target_zone="yard_to_ridge", bidirectional=True),
+        *mountain_terraces(rid, landings),
         open_edge("ascent_to_pass", "toward the high pass", 0, 240, MOUNTAIN_PASS, "pass_to_ascent"),
-        open_edge("ascent_to_lane", "onto the workshop steps", w - WALL, trailhead, LANE, "lane_to_roof_road"),
+        open_edge("ascent_to_ridge", "down to the workshop", w - WALL, 640, WORKSHOP, "ridge_to_ascent"),
         npc("npc_fantasy_trail_keeper", "fantasy_trail_keeper", "Talk to Mara", 1260, 448, brain="townsfolk_roam"),
         npc("centaur_ranger", "fantasy_ridge_centaur", "Talk to the trail centaur", 1160, 448, w=80, h=84),
         object_art("fantasy_pines", 1110, 448, 146, 158),
@@ -3037,19 +3045,10 @@ def mountain_ascent():
                look="unstable_ledge_limestone", break_banner=True),
         solid("ridge_fold_wall", 344, 192, 48, 48),
         piece("hill_fell_fold_wall", 344, 192),
-        *stake_board("ascent_waymark", 2320, 640, "HIGH PASS", "KEEP TO THE STONE ROAD"),
-        *stake_board("ascent_workshop_overlook", 2960, 816, "DENNIS'S WORKSHOP BELOW", "BRACKENFORD UP THE RIDGE"),
-        sheep(2760, 752),
-        *grass("ridge_road", ((2170, 640), (2700, 752))),
-        # From the roof the view goes down past the room's foot, to the falls
-        # behind the yard: what the drop leads to is in the picture.
-        entity("CameraZone", 3056, 256, w - 3056, h - 256, id="workshop_roof_view", name="above the workshop",
-               mode="Default", priority=1, clamp_mode="zone_bounds", selection="blend_x", blend_width=384.0, target_offset_y=90,
-               **past_the_room(0, 0, w, 1200)),
         enemy("workshop_ridge_imp", "imp", 296, 174, 32, 32),
-        start(rid, 3300, 880),
+        start(rid, 1840, 592),
     ]
-    return mountain_outdoors(rid, e, "THE WORKSHOP RIDGE", dangerous=True)
+    return mountain_outdoors(rid, e, "THE MOUNTAIN PATH", dangerous=True)
 
 
 PASS_WINCH = "high_pass_gallery_winch"
