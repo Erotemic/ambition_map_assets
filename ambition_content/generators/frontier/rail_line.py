@@ -39,6 +39,7 @@ SURFACES = (
     ("coach_2", 608, FLOOR, 608, "frontier_line_coach_2"),
     ("coach_2_roof", 614, ROOF, 548, "none"),
     ("flat", 1216, FLOOR, 528, "frontier_line_flat"),
+    ("flat_trunk", 1232, 544, 96, "none"),
     ("flat_crates", 1516, 544, 160, "none"),
     ("box", 1744, ROOF, 480, "frontier_line_box"),
     ("engine", 2248, 528, 230, "frontier_line_engine"),
@@ -110,6 +111,34 @@ LINES = (
     Line("frontier_salt_line", 600, ((CAPITAL, None), (COPPER, 8), (SIDING_WEST, 6))),
 )
 
+#: Each line's passengers: the character, the place of their seat on the first
+#: coach, and the way they face. They talk to each other
+#: (`assets/data/overheard.ron`), and to a traveler who asks.
+PASSENGERS = {
+    "frontier_siding_line": (("piano_tuner", 324, "Right"), ("seed_salesman", 377, "Left")),
+    "frontier_mesa_line": (("schoolteacher", 324, "Right"), ("shearer", 377, "Left")),
+    "frontier_salt_line": (("salt_raker", 324, "Right"), ("telegraphist", 377, "Left")),
+}
+
+_, _, _, SAGE, GLASS, _, RAIL_CUT, _, FREIGHT, EAST_DUNES, _, OUTER_SALT, WEST_SALT, _ = ROOMS
+#: What a rider on the roofs meets. `bridges`: a rider crouches under one, or
+#: goes down between the cars. `mail`: a bag that a jump from a roof takes.
+TRACKSIDE = {
+    SIDING: {"bridges": (2960,)},
+    SAGE: {"bridges": (1480,), "mail": ((2900, "currency:25"),)},
+    GLASS: {"bridges": (2300,), "mail": ((820, "currency:25"),)},
+    RAIL_CUT: {"bridges": (980, 2620)},
+    FREIGHT: {"bridges": (3000,), "mail": ((1500, "currency:25"),)},
+    EAST_DUNES: {"mail": ((1700, "health:2"),)},
+    OUTER_SALT: {"mail": ((1100, "currency:25"), (2700, "currency:25"))},
+    WEST_SALT: {"bridges": (1240, 2860)},
+}
+#: The deck of a low bridge and the foot of its beams.
+BRIDGE_TOP, BRIDGE_FOOT = 376, 440
+#: From a low bridge to the ropes that warn of it, on each side: a second at
+#: the speed of the fast lines.
+WARNING = 620
+
 
 def hidden(name, x, y, w, h=12, one_way=True):
     return entity("MovingPlatform", x, y, w, h, id=name, name=name, visual="none", one_way=one_way, speed=0.0)
@@ -135,6 +164,33 @@ def trains(rid):
                 entity("MovingPlatform", shown, top, w, 16, id=car, name=f"{line.name} {name}",
                        path_id=f"{car}_path", one_way=True, visual=visual),
             ]
+    return made
+
+
+def passengers(rid):
+    """The people in the first coach of each train that passes through."""
+    made = []
+    for line in LINES:
+        if not line.shows_in(rid):
+            continue
+        coach = min(STATIONS.get(rid, (0, 0, 400))[2], WIDTH - 608)
+        for who, along, facing in PASSENGERS[line.name]:
+            made.append(entity("NpcSpawn", coach + along - 14, FLOOR - 48, 28, 48, character_id=f"npc_frontier_{who}",
+                               dialogue_id=f"frontier_{who}", prompt="Talk", rides=f"{line.name}_{rid}_coach_1",
+                               pose="chair_sit_idle", facing=facing))
+    return made
+
+
+def trackside(rid):
+    """The low bridges with their warning ropes, and the mail cranes."""
+    here, made = TRACKSIDE.get(rid, {}), []
+    for x in here.get("bridges", ()):
+        made += [prop(f"low_bridge_{x}", "frontier_line_low_bridge", x - 80, 340, 160, 380),
+                 hidden(f"{rid}_low_bridge_{x}", x - 66, BRIDGE_TOP, 132, BRIDGE_FOOT - BRIDGE_TOP, one_way=False)]
+        made += [prop(f"telltale_{at}", "frontier_line_telltale", at - 84, 348, 148, 372) for at in (x - WARNING, x + WARNING)]
+    for x, kind in here.get("mail", ()):
+        made += [prop(f"mail_crane_{x}", "frontier_line_mail_crane", x - 41, 336, 92, 384),
+                 entity("PickupSpawn", x - 12, 392, 24, 24, name="a bag on the mail crane", kind=kind, respawn="Never")]
     return made
 
 
@@ -180,13 +236,18 @@ def halt_steps(rid):
 
 
 def railway(rid):
-    """The room's track, station and trains. A long platform has a stair to the
+    """What the room has of the railway."""
+    return [*line_way(rid), *trackside(rid), *trains(rid), *passengers(rid)]
+
+
+def line_way(rid):
+    """The room's track and station. A long platform has a stair to the
     road, which goes down through the track: a body on the stair must not land
     on the deck. A halt has a crate at each end to step up on."""
     if rid not in STATIONS:
-        return [*track(rid), start(rid, 176, RAIL), *trains(rid)]
+        return [*track(rid), start(rid, 176, RAIL)]
     x, w, _ = STATIONS[rid]
     if w == 1380:
         opening = x + w + 200 + round((RAIL - PLATFORM) / STAIR_FALL)
-        return [*platform(rid), *track(rid, opening), *stair(x + w), *trains(rid)]
-    return [*platform(rid), *track(rid), *halt_steps(rid), *trains(rid)]
+        return [*platform(rid), *track(rid, opening), *stair(x + w)]
+    return [*platform(rid), *track(rid), *halt_steps(rid)]
