@@ -31,6 +31,8 @@ RAIL_W, RAIL_H = 160, 26
 #: The arena, one picture wide, and the gate at its east end.
 ARENA = (6032, 48, 7248, 832)
 GATE_X = 7248
+#: Of the default view, 568 x 320: 1221 x 688, the arena from wall to wall.
+ARENA_ZOOM = 2.15
 
 #: Air, as (x0, y0, x1, y1). Everything else is stone.
 AIR = [
@@ -185,15 +187,16 @@ def edits(room: str, live: dict) -> list[dict]:
         cuts = [x0 + round((x1 - x0) * k / lengths) for k in range(lengths + 1)]
         for k, (a, b) in enumerate(zip(cuts, cuts[1:])):
             add("DamageVolume", (a, floor + PIT - RAIL_H), (b - a, RAIL_H), name=f"live_rail_{n}_{k}", damage=1.0, look=RAIL)
-    # The arena is one picture at the zoom of the chase, with its floor low in
-    # it, so that a leap to the wall stays in view.
-    arena = live[f"{room}_camera"]
-    out.append({"op": "set", "iid": arena["iid"], "kind": "CameraZone", "at": list(arena["px"]), "fields": {"zoom": 1.6}})
-    # The zones blend where they meet.
-    for zone in ("", "_east", "_drop", "_run", "_final"):
+    # A zone has its full weight half a blend in from its nearest edge, the
+    # bottom one too; the default camera has what is left. So the arena's zone
+    # goes that far past the arena on each side, and holds the camera at its
+    # middle: the arena is one picture, with its floor low in it. The zone of
+    # the final hall ends at the room's floor, so its blend is short.
+    for zone, blend, more in (("", 512.0, {"zoom": ARENA_ZOOM, "cinematic_lock": True, "clamp_mode": "room_bounds"}),
+                              ("_east", 512.0, {}), ("_drop", 512.0, {}), ("_run", 512.0, {}), ("_final", 160.0, {"zoom": ARENA_ZOOM})):
         e = live[f"{room}{zone}_camera"]
         out.append({"op": "set", "iid": e["iid"], "kind": "CameraZone", "at": list(e["px"]),
-                    "fields": {"selection": "blend_edge", "blend_width": 512.0}})
+                    "fields": {"selection": "blend_edge", "blend_width": blend} | more})
     hunt = live["the hunt of the Inugami"]
     out.append({"op": "set", "iid": hunt["iid"], "kind": hunt["__identifier"], "at": list(hunt["px"]),
                 "fields": {"points": ";".join(f"{x},{y}" for x, y in ROUTE)}})
@@ -207,10 +210,11 @@ def places(room: str, live: dict) -> dict[str, tuple]:
     out |= {name: (at, None) for name, at in POSTERS.items()}
     return out | {
         "the east gate of the throne room": ((GATE_X, 48), (32, 736)),
-        f"{room}_camera": ((6000, 0), (1264, 896)),
+        f"{room}_camera": ((5760, 0), (1760, 1104)),
         # Half a blend past the gate: the arena's picture holds still until
         # you run out of it.
         f"{room}_east_camera": ((7520, 0), (2320, 1024)),
+        f"{room}_run_camera": ((1424, 1024), (8416, 1664)),
         "the hunt of the Inugami": (ROUTE[0], None),
     }
 
