@@ -161,7 +161,7 @@ def placed(etype, x, y, w, h, ref, **fields) -> str:
     return entity(etype, x, y, w, h, **fields).replace(f'( type: "{etype}", ', f'( type: "{etype}", ref: "{ref}", ', 1)
 
 
-def stage_floor_plan(rid, placement, *, entry, home_room, home_zone):
+def stage_floor_plan(rid, placement, *, entry, home_room, home_zone, **boss):
     """The stage: the risers, the truss, Full Stack and the Boss on it. The
     main game's and the hall's copy share it."""
     w, h = ROOMS_AT[rid][1]
@@ -217,7 +217,7 @@ def stage_floor_plan(rid, placement, *, entry, home_room, home_zone):
         placed("EnemySpawn", stack_x, floor - STACK_H, STACK_W, STACK_H, mount, name="Full Stack", brain="stand_still",
                character_id="npc_full_stack", disposition="Peaceful", respawn="OnRoomReenter", depth_plane="Behind"),
         entity("BossSpawn", w // 2 + SADDLE_X - 27, floor - STACK_H - 96, 54, 96, name="the bossofthegame",
-               brain="PhaseScript:bossofthegame", mounted_on=mount, encounter_id=placement),
+               brain="PhaseScript:bossofthegame", mounted_on=mount, encounter_id=placement, **boss),
     ]
 
 
@@ -225,7 +225,14 @@ def stage():
     rid = STAGE
     w, h = ROOMS_AT[rid][1]
     floor = STAGE_FLOOR
-    e = stage_floor_plan(rid, PLACEMENT, entry="boss_stage_entry", home_room=LOBBY, home_zone="boss_lobby_stage_door") + [
+    e = stage_floor_plan(rid, PLACEMENT, entry="boss_stage_entry", home_room=LOBBY, home_zone="boss_lobby_stage_door",
+                         # He briefs Full Stack before the first chord.
+                         wakes_when="world.flag_set boss_vibe_kill_seen") + [
+        # The band when the show is over: at its instruments on the trusses,
+        # and willing to talk. The fight's agents leave as these arrive.
+        *[entity("NpcSpawn", w // 2 + dx - 16, STAGE_FLOOR - STACK_H - 48, 32, 48, character_id=f"npc_{who}", prompt="Talk",
+                 dialogue_id=f"boss_band_{who}", present_when="world.flag_set boss_band_rests")
+          for who, dx in (("geppetto", -500), ("wren", 520), ("clause", DRUMS_X))],
         # The way on: an alcove past the east wall, behind a grille that the
         # Boss's defeat opens.
         solid("east_wall", ALCOVE_X, 32, WALL, ALCOVE_TOP - 32),
@@ -266,8 +273,8 @@ def green_room():
         start(rid, 160, floor),
         # A low dais at the far end, where he sits down.
         solid("dais", 760, floor - 48, w - WALL - 760, 48),
-        entity("EnemySpawn", 840, floor - 48 - 96, 54, 96, name="the bossofthegame", brain="stand_still",
-               character_id="npc_bossofthegame", disposition="Peaceful"),
+        entity("NpcSpawn", 851, floor - 48 - 48, 32, 48, character_id="npc_bossofthegame", prompt="Talk",
+               dialogue_id="boss_band_boss", brain_override="stand_still"),
         sign("green_sign", 640, 120, "GREEN ROOM: PERFORMERS ONLY", 420),
         entity("CutsceneTrigger", 240, floor - 160, 160, 160, cutscene="boss_early_access"),
         # Far enough from the wall that its one-way warning, centred over

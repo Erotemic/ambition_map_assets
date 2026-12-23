@@ -790,10 +790,9 @@ def lane():
         *stake_board("lane_descent", 1120, hi, "STEPS BELOW", "MINE AND WOODS"),
         open_edge("byway_lane_to_forest", "the forest road", w - WALL, hi, VIADUCT, "viaduct_to_lane"),
         solid("viaduct_west_abutment", w - WALL, hi, WALL, PRECINCT_H - hi),
-        # She sets off up the lane as Scout wakes. From its foot the walk takes
-        # about 25 seconds: time for Garrett's questions and his offer of
-        # practice before she arrives.
-        npc("npc_alice", "alice_plough", "Talk to Alice", w - 220, lo, brain="stand_still"),
+        # She sets off as Scout wakes, from the top of the lane, and comes in
+        # while Garrett and Scout are still talking.
+        npc("npc_alice", "alice_plough", "Talk to Alice", 344, hi, brain="stand_still"),
         hen(rid, 1, 260, hi),
         hen(rid, 2, 420, hi),
         *ridge_steps(),
