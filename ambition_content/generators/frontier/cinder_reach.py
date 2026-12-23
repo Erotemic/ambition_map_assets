@@ -137,10 +137,23 @@ def life():
     ]
 
 
+def spill():
+    """The coal wagon that lies on the rails over the crater while the line is
+    closed, its coal in heaps that a blade breaks up, and where Abel Stroud
+    stands to it."""
+    return [
+        prop("spilled_wagon", "frontier_line_tipped_wagon", 1592, RAIL - 136, 340, 136, present_when=rail_line.SPILL),
+        *(breakable_wall(f"cinder_coal_heap_{n}", x, RAIL - 60, 96, 60, look=f"frontier_line_coal_heap_{n}", hp=3,
+                         name="a heap of coal", reward="Currency", reward_amount=15, present_when=rail_line.SPILL)
+          for n, x in ((1, 1270), (2, 1382), (3, 1494))),
+        entity("DebugLabel", 1100, RAIL - 24, 1, 1, name="cinder_heaver", text=""),
+    ]
+
+
 def segment(seams):
     """The room's entities. `seams` are its edges on the ring."""
     return [
         *viaduct(), *hollows(), *trestle(), *road_over_the_crater(), *landforms.walks(WALKS, "frontier_cinder_walk"),
         *landforms.rock("cinder", WIDTH, HEIGHT, SKYLINE, HOLLOWS, OUTCROPS),
-        *seams, *rail_line.railway(RID), *life(),
+        *seams, *rail_line.railway(RID), *spill(), *life(),
     ]

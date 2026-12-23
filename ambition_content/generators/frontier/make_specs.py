@@ -36,7 +36,8 @@ the two buildings (the saloon, the livery) by doors:
   (`boss.cleared frontier.marshal_gallus`).
 - `frontier_saddle_lookout`: the mesa path and survey decks lead to the summit.
 - `hall_marshal_gallus_corral`: the practice corral in
-  `hall_of_bosses.ldtk` (placement `hall.marshal_gallus`).
+  `hall_of_bosses.ldtk` (placement `hall.marshal_gallus`), and
+  `hall_rocq_box_car`, the practice Rocq on his box car (`hall.rocq`).
 
 The robot's numbers (`district_kit`): a jump rises 83, a jump and a double
 jump 139; a step of 64 is one jump.
@@ -64,6 +65,7 @@ import capital  # noqa: E402
 import capital_wards  # noqa: E402
 import gates  # noqa: E402
 import rail_belt  # noqa: E402
+import rail_line  # noqa: E402
 from blurbs import BLURB  # noqa: E402
 from props import REFINERY_STEPS, scenery  # noqa: E402
 
@@ -84,6 +86,8 @@ HALL = "hall_of_bosses"
 HALL_DOOR = "hall_to_marshal_gallus_portal"
 HALL_SWITCH = "hall_marshal_gallus_life_switch"
 HALL_PLACEMENT = "hall.marshal_gallus"
+HALL_BOX_CAR = "hall_rocq_box_car"
+HALL_ROOMS = (HALL_CORRAL, HALL_BOX_CAR)
 
 # The first slice west of Dry Dock
 # (`docs/planning/game/techno-western-frontier-first-slice.md`): Halfway
@@ -132,6 +136,7 @@ ROOMS_AT = {
     CORRAL: ((7600, -960), (1600, 640)),
     LOOKOUT: ((9200, -960), (1600, 640)),
     HALL_CORRAL: ((0, 0), (1600, 640)),
+    HALL_BOX_CAR: ((14480, 0), (2400, 768)),
     SIDING_RAIL_STATION: ((-10400, -1536), (2880, 768)),
     # The first slice, west of the pad: the siding on the rim, the trestle
     # down to the gulch floor, the freight under it, Clinker Flats east of
@@ -255,6 +260,7 @@ def landing_pad():
         *gates.as_ron(gates.terminal("Pad Three Gate", "frontier_gate_terminal", 400, floor)),
         *rail_belt.stairs("dry_dock_station_stairs", "down to the railway platform", 1424, floor,
                            rail_belt.DRY_DOCK, "frontier_dry_dock_platform_stairs"),
+        rail_line.notice(1100, floor),
         start(rid, 540, floor),
         sign("pad_sign_name", 300, floor - 360, "PAD THREE", 220),
         sign("pad_sign_toll", 300, floor - 330, "ORDINANCE 2: GATE TOLL, PAYABLE TO THE MARSHAL", 520),
@@ -469,6 +475,24 @@ def hall_corral():
     text = room(rid, scenery(rid) + e, at=at, size=size, biome="frontier_refinery", music=REFINERY_MUSIC, bg=BG,
                 title="MARSHAL GALLUS (PRACTICE)", generator=GENERATOR, dangerous=True,
                 extra="\n    practice: true,")
+    return rid, text
+
+
+def hall_box_car():
+    """The Hall of Bosses' copy of Rocq's box car: the tail of the freight,
+    parked, with the door on its flat car."""
+    rid = HALL_BOX_CAR
+    at, size = ROOMS_AT[rid]
+    w, h = size
+    e = scenery(TAIL) + tail_cars(w) + [
+        solid("west_wall", 0, 0, WALL, h), solid("east_wall", w - WALL, 0, WALL, h),
+        solid("trackbed", WALL, 720, w - 2 * WALL, h - 720),
+        entity("BossSpawn", 1256 - 48, 480 - 140, 96, 140, name="Rocq", brain="PhaseScript:rocq", encounter_id="hall.rocq"),
+        door(f"{rid}_entry", "back to the hall", 2260, FLAT, HALL, "hall_to_rocq_portal"),
+        start(rid, 2190, FLAT),
+    ]
+    text = room(rid, e, at=at, size=size, biome="frontier", music=FREIGHT_MUSIC, bg=BG, title="ROCQ (PRACTICE)",
+                generator=GENERATOR, dangerous=True, extra=f"\n    practice: true,{TAIL_LADDERS}")
     return rid, text
 
 
@@ -742,6 +766,7 @@ def siding_rail_station():
           for who, x in (("engine_driver", 340), ("engine_fireman", 500), ("coal_heaver", 660))),
         *(entity("DebugLabel", x, floor - 24, 1, 1, name=name, text="")
           for name, x in (("bay_driver", 340), ("bay_fireman", 500), ("bay_heaver", 660))),
+        rail_line.notice(1560, floor),
         sign("siding_departures", 1880, floor - 166, "PLATFORM STAIRS  ↓", 260),
     ]
     at, size = ROOMS_AT[rid]
@@ -772,14 +797,9 @@ def build_freight(rid, e, title, music=FREIGHT_MUSIC, extra=""):
 FLAT = 608
 
 
-def freight_tail():
-    """The caboose, two loading cars, and a flat car to the east."""
-    rid = TAIL
-    w, h = ROOMS_AT[rid][1]
-    e = rail_belt.desert(rid, w) + [
-        solid("caboose_boarding_step", 0, FLAT, 112, 16),
-        rail_belt.seam(rid, "rail", "west", 0, FLAT),
-        vertical_edge("freight_from_trestle", "up to the trestle", WALL, w - WALL, 0, TRESTLE, "trestle_to_freight"),
+def tail_cars(w):
+    """What can be stood on of the freight's tail: its caboose, two loading cars and a flat car."""
+    return [
         car("caboose", 32, 480, 512),
         solid("cupola", 160, 448, 140, 64),
         solid("caboose_gangway", 480, FLAT, 64, 16),
@@ -789,27 +809,41 @@ def freight_tail():
         solid("box_car_2_roof", 1088, 480, 480, 16),
         car("box_car_2_deck", 1088, 1568, FLAT),
         solid("flat_car_gangway", 1568, FLAT, 80, 16),
+        car("flat_car_1", 1648, w, FLAT),
+        solid("crates_low", 1760, FLAT - 64, 128, 64),
+        solid("crates_high", 1888, FLAT - 128, 80, 128),
+    ]
+
+
+TAIL_LADDERS = """
+    intgrid: (climbable: [
+        (kind: "Ladder", px: [480, 448], size: [32, 160]),
+        (kind: "Ladder", px: [1040, 448], size: [32, 160]),
+        (kind: "Ladder", px: [1584, 448], size: [32, 160]),
+    ]),"""
+
+
+def freight_tail():
+    """The caboose, two loading cars, and a flat car to the east."""
+    rid = TAIL
+    w, h = ROOMS_AT[rid][1]
+    e = rail_belt.desert(rid, w) + [
+        solid("caboose_boarding_step", 0, FLAT, 112, 16),
+        rail_belt.seam(rid, "rail", "west", 0, FLAT),
+        vertical_edge("freight_from_trestle", "up to the trestle", WALL, w - WALL, 0, TRESTLE, "trestle_to_freight"),
+        *tail_cars(w),
         # Rocq, on the roof under the trestle's hole, while Scout's fall is
         # the story (`cutscenes/west.ron`).
         entity("BossSpawn", 1256 - 48, 480 - 140, 96, 140, name="Rocq", brain="PhaseScript:rocq", encounter_id="frontier.rocq",
                present_when="world.flag_set west_fell_from_the_bridge and not world.flag_set west_thrown_from_the_freight",
                wakes_when="world.flag_set west_rocq_fight"),
-        car("flat_car_1", 1648, w, FLAT),
-        solid("crates_low", 1760, FLAT - 64, 128, 64),
-        solid("crates_high", 1888, FLAT - 128, 80, 128),
         sliding_crate(rid, 1, 2080, FLAT, 200),
         start(rid, 1200, 480),
         # Hollis Teague, the brakeman, on the caboose's roof.
         resident("npc_frontier_brakeman", "frontier_brakeman", 380, 512),
         edge("freight_tail_to_cars", "along the train", w - WALL, FLAT, CARS, "freight_cars_from_tail"),
     ]
-    ladders = """
-    intgrid: (climbable: [
-        (kind: "Ladder", px: [480, 448], size: [32, 160]),
-        (kind: "Ladder", px: [1040, 448], size: [32, 160]),
-        (kind: "Ladder", px: [1584, 448], size: [32, 160]),
-    ]),"""
-    return build_freight(rid, e, "THE NUMBER 9 FREIGHT", extra=ladders)
+    return build_freight(rid, e, "THE NUMBER 9 FREIGHT", extra=TAIL_LADDERS)
 
 
 def freight_cars():
@@ -1021,33 +1055,44 @@ def clinker_railhead():
 SLICE_ROOMS = (siding_station, siding_street, lie_down_inn, siding_trestle, sprocket_row, freight_tail, freight_cars,
                rustler_head, clinker_works, clinker_yard, clinker_row, clinker_railhead)
 
-ROOMS = (wet_whistle, livery, landing_pad, main_street, refinery, ore_corral, saddle_lookout, hall_corral) + SLICE_ROOMS
+ROOMS = (wet_whistle, livery, landing_pad, main_street, refinery, ore_corral, saddle_lookout, hall_corral, hall_box_car) + SLICE_ROOMS
 
-#: The door and the life switch for the practice corral, on the lower floor.
-HALL_DOOR_YAML = f"""# The Hall of Bosses' door to its copy of Marshal Gallus's corral. Written by
+
+def hall_door(zone, name, at, room_id, entry, switch, switch_at, placement):
+    """The Hall of Bosses' door to one practice room, and the life switch beside it."""
+    return f"""# The Hall of Bosses' door to its copy of {name}'s arena. Written by
 # {GENERATOR}.
 level_id: {HALL}
 entities:
   - type: LoadingZone
-    px: [1330, 384]
+    px: [{at[0]}, {at[1]}]
     size: [48, 96]
     fields:
-      id: {HALL_DOOR}
-      name: "to Marshal Gallus"
+      id: {zone}
+      name: "to {name}"
       activation: Door
-      target_room: {HALL_CORRAL}
-      target_zone: {HALL_CORRAL_ENTRY}
+      target_room: {room_id}
+      target_zone: {entry}
       bidirectional: true
   - type: Switch
-    px: [1390, 448]
+    px: [{switch_at[0]}, {switch_at[1]}]
     size: [24, 32]
     fields:
-      id: {HALL_SWITCH}
-      name: "Marshal Gallus life switch"
-      prompt: "Revive or defeat Marshal Gallus"
-      target_encounter: {HALL_PLACEMENT}
+      id: {switch}
+      name: "{name} life switch"
+      prompt: "Revive or defeat {name}"
+      target_encounter: {placement}
       action: BossLife
 """
+
+
+HALL_DOORS = {
+    HALL_DOOR: hall_door(HALL_DOOR, "Marshal Gallus", (1330, 384), HALL_CORRAL, HALL_CORRAL_ENTRY,
+                         HALL_SWITCH, (1390, 448), HALL_PLACEMENT),
+    # On the first upper walk, beside the Clockwork Warden's door.
+    "hall_to_rocq_portal": hall_door("hall_to_rocq_portal", "Rocq", (148, 240), HALL_BOX_CAR, f"{HALL_BOX_CAR}_entry",
+                                     "hall_rocq_life_switch", (196, 304), "hall.rocq"),
+}
 
 
 def main(argv):
@@ -1090,16 +1135,25 @@ def main(argv):
     code, out = run("def", "update-entity", "DamageVolume", str(WORLD), "--add-field", "look:String:", "--in-place")
     if code and "already" not in out and "duplicate" not in out.lower():
         return code
+    # What shows the state of the railway (`rail_line.signals`, the coal at Cinder Reach).
+    for what in ("Prop", "BreakablePlatform"):
+        code, out = run("def", "update-entity", what, str(WORLD), "--add-field", "present_when:String:", "--in-place")
+        if code and "already" not in out and "duplicate" not in out.lower():
+            return code
     keep_position = "--relayout" not in argv
-    if code := make_rooms(WORLD, [path for path in paths if path.stem != HALL_CORRAL], keep_position=keep_position):
+    if code := make_rooms(WORLD, [path for path in paths if path.stem not in HALL_ROOMS], keep_position=keep_position):
         return code
-    hall_paths = [path for path in paths if path.stem == HALL_CORRAL]
+    hall_paths = [path for path in paths if path.stem in HALL_ROOMS]
     if hall_paths:
-        if code := make_rooms(HALL_OF_BOSSES_LDTK, hall_paths, keep_position=keep_position):
-            return code
+        # A new practice room and the hall's door to it name each other, so the
+        # room does not pass alone. The world is validated after both.
+        made = make_rooms(HALL_OF_BOSSES_LDTK, hall_paths, keep_position=keep_position)
+        if made and "--hall" not in argv:
+            return made
     if "--hall" in argv:
-        if code := add_entities(HALL_DOOR_YAML, HALL_OF_BOSSES_LDTK, SPEC_OUT / "hall_door.yaml", unless=HALL_DOOR):
-            return code
+        for zone, yaml in HALL_DOORS.items():
+            if code := add_entities(yaml, HALL_OF_BOSSES_LDTK, SPEC_OUT / f"{zone}.yaml", unless=zone):
+                return code
     if hall_paths or "--hall" in argv:
         code, _ = run("validate", str(HALL_OF_BOSSES_LDTK))
         if code:
