@@ -1,6 +1,8 @@
 """Build the Museum of Superseded Things. Use --apply to write the LDtk file."""
 
+from dataclasses import dataclass
 from pathlib import Path
+from typing import Callable, Iterable
 import sys
 import tempfile
 
@@ -15,12 +17,20 @@ WORLD = WORLDS / "museum.ldtk"
 GENERATOR = Path(__file__).resolve().relative_to(ROOT).as_posix()
 
 
-FIRST = "museum_first_gallery"
+# The studio door targets the original gallery ID.
+HALL = "museum_first_gallery"
+STORE = "museum_storeroom"
+EARLY = "museum_early_works"
 PAIRS = "museum_alice_and_bob"
-PAIRS_TITLE = "The Ascent of Sprite"
 MORNING = "museum_first_morning"
-FIRST_WIDTH = 1728
-PAIRS_WIDTH = 1344
+
+# Select the work for this release. The other works go to the open stores.
+FEATURED = "shark"
+COLLECTION = {
+    "shark": ("Burning Flying Shark", "2026-05-16", "Artist unknown", 216),
+    "watch": ("Lookout and Navigator", "2026-05-21", "Claude Opus 4.7", 280),
+    "command": ("Admiral and Quartermaster", "2026-05-21", "Claude Opus 4.7", 280),
+}
 
 
 def plaque(key, x, y, width, lines):
@@ -31,48 +41,69 @@ def plaque(key, x, y, width, lines):
         yield sign(f"{name}_{key}", x, row, text, width)
 
 
-def first_gallery():
-    rid = FIRST
-    w, h, floor = FIRST_WIDTH, 640, 576
-    entities = [
-        solid("floor", 0, floor, w, h - floor),
-        solid("ceiling", 0, 0, w, 32),
-        solid("west_wall", 0, 32, WALL, floor - 32),
-        solid("east_wall", w - WALL, 32, WALL, floor - 32 - 160),
-        edge("gallery_east", PAIRS_TITLE, w - WALL, floor, PAIRS, "pairs_west", h=160),
-        door("museum_studio_door", "back to the Curator's studio", 48, floor,
-             "art_curators_studio", "studio_museum_door"),
-        start(rid, 152, floor),
-        resident("npc_geppetto", "art_museum_geppetto", 250, floor, h=70),
-    ]
+def hang(key, x, bottom, scale):
+    title, date, credit, width = COLLECTION[key]
+    w, h = round(width * scale), round(152 * scale)
+    yield prop(title, f"museum_{key}", x - w // 2, bottom - h, w, h)
+    yield from plaque(key, x, bottom + 16, 272, [
+        ("label", title), ("credit", f"{date}  {credit}"),
+    ])
+
+
+def grand_hall(w, floor):
+    mid = w // 2
+    yield door("museum_studio_door", "Curator's studio", mid - 24, floor,
+               "art_curators_studio", "studio_museum_door")
+    yield resident("npc_geppetto", "art_museum_geppetto", mid + 104, floor, h=70)
+    yield prop("Director's register", "art_lectern", mid + 138, floor - 88, 64, 88)
+    yield prop("Museum cornice", "village_dojo_sign_board", mid - 240, 76, 480, 54)
+    yield sign("museum_title", mid, 90, "THE MUSEUM OF SUPERSEDED THINGS", 480)
+    yield from hang(FEATURED, mid, 370, 1.5)
+    east = [gallery.title for gallery in ROOMS if gallery.id not in (STORE, HALL)]
+    for side, direction, lines in [
+        ("west", -1, ["<  OPEN STORES", "The reserve collection"]),
+        ("east", 1, ["GALLERIES  >", *east]),
+    ]:
+        x = mid + direction * 414
+        yield prop(f"{side} chandelier", "hylbert_chandelier", x - 80, 32, 160, 128)
+        for i, offset in enumerate((-158, 158)):
+            yield prop(f"{side} column {i}", "history_marble_column", x + offset - 48, floor - 384, 96, 384)
+        yield from plaque(side, x, 280, 212, [(str(i), text) for i, text in enumerate(lines)])
+        yield prop(f"{side} bust", "history_bust", x - 48, floor - 120, 96, 120)
+
+
+def storeroom(w, floor):
+    yield from plaque("stores", w // 2, 95, 320, [("title", "OPEN STORES   |   Reserve collection")])
+    for i, key in enumerate(k for k in COLLECTION if k != FEATURED):
+        x = 320 + i * 480
+        yield prop(f"lamp {i}", "art_palace_catwalk_lamp_amber", x - 40, 32, 80, 100)
+        yield from hang(key, x, floor - 212, 1.25)
+        yield prop(f"packing case {i}", "unfinished_shipping_crate", x - 74, floor - 72, 88, 72)
+        yield prop(f"sea chest {i}", "unfinished_small_crate", x + 14, floor - 48, 60, 48)
+        yield prop(f"small case {i}", "unfinished_small_crate", x - 60, floor - 120, 60, 48)
+    yield prop("Packing bench", "art_easel", 42, floor - 126, 96, 126)
+    yield prop("Shipping papers", "art_lectern", w - 158, floor - 88, 64, 88)
+
+
+def early_works(w, floor):
+    yield from plaque("early", w // 2, 96, 300, [("title", "I. EARLY WORKS")])
+    yield resident("npc_geppetto", "art_museum_early", 184, floor, h=70)
     # Keep the bottom rail of each picture above the visitors.
     for key, title, x, width, height, date, credit in [
-        ("cart", "I. The first cart", 444, 270, 180, "2026-05-16", "Claude Opus 4.7"),
-        ("creator", "II. The Creator", 724, 144, 192, "2026-05-16", "Claude Opus 4.7"),
-        ("puppy_slug", "III. Puppy slug", 1000, 228, 120, "2026-05-23", "Claude Opus 4.7"),
-        ("gnu_ton", "IV. GNU-ton", 1416, 402, 306, "2026-05-18", "Claude Sonnet 4.6"),
+        ("cart", "I. The first cart", 384, 270, 180, "2026-05-16", "Claude Opus 4.7"),
+        ("creator", "II. The Creator", 664, 144, 192, "2026-05-16", "Claude Opus 4.7"),
+        ("puppy_slug", "III. Puppy slug", 940, 228, 120, "2026-05-23", "Claude Opus 4.7"),
+        ("gnu_ton", "IV. GNU-ton", 1356, 402, 306, "2026-05-18", "Claude Sonnet 4.6"),
     ]:
-        entities.append(prop(title, f"museum_{key}", x - width // 2, floor - 136 - height, width, height))
-        entities.extend(plaque(key, x, floor - 126, 224, [
+        yield prop(title, f"museum_{key}", x - width // 2, floor - 136 - height, width, height)
+        yield from plaque(key, x, floor - 126, 224, [
             ("label", title), ("credit", f"{date}  {credit}"),
-        ]))
-    return room(rid, entities, at=(0, 0), size=(w, h), biome="art", bg="#2A1E44",
-                music="artists_guild_chiaroscuro", title="THE MUSEUM OF SUPERSEDED THINGS", zoom=1.7, generator=GENERATOR)
+        ])
 
 
-def procession():
-    w, h, floor = PAIRS_WIDTH, 640, 576
-    entities = [
-        solid("floor", 0, floor, w, h - floor),
-        solid("ceiling", 0, 0, w, 32),
-        solid("west_wall", 0, 32, WALL, floor - 32 - 160),
-        solid("east_wall", w - WALL, 32, WALL, floor - 32 - 160),
-        edge("pairs_east", "The First Morning", w - WALL, floor, MORNING, "morning_west", h=160),
-        edge("pairs_west", "First gallery", 0, floor, FIRST, "gallery_east", h=160),
-        start(PAIRS, 120, floor),
-    ]
-    entities.append(prop("Exhibit title", "village_dojo_sign_board", 524, 124, 296, 36))
-    entities.append(sign("pairs_title", 672, 130, PAIRS_TITLE.upper(), 296))
+def procession(w, floor):
+    entities = [prop("Exhibit title", "village_dojo_sign_board", 524, 124, 296, 36)]
+    entities.append(sign("pairs_title", 672, 130, "THE ASCENT OF SPRITE", 296))
     entities.append(sign("row_a", 190, 175, "A", 32))
     entities.append(sign("row_b", 190, 291, "B", 32))
     # Use the date of the design. Each credit follows its row in the picture.
@@ -89,20 +120,11 @@ def procession():
         entities.extend(plaque(key, x + 100, floor - 154, 200, [
             ("label", title), ("alice", f"A   {alice}"), ("bob", f"B   {bob}"),
         ]))
-    return room(PAIRS, entities, at=(FIRST_WIDTH, 0), size=(w, h), biome="art", bg="#2A1E44",
-                music="artists_guild_chiaroscuro", zoom=1.85, generator=GENERATOR)
+    return entities
 
 
-def first_morning():
-    # The floor in 8e0efb6e09 is 352 px below the top of the room.
-    w, h, floor = 1024, 384, 352
-    entities = [
-        solid("floor", 0, floor, w, h - floor),
-        solid("ceiling", 0, 0, w, 32),
-        solid("west_wall", 0, 32, 32, floor - 32 - 160),
-        solid("east_wall", w - 32, 32, 32, floor - 32),
-        edge("morning_west", PAIRS_TITLE, 0, floor, PAIRS, "pairs_east", h=160),
-        start(MORNING, 72, floor),
+def first_morning(w, floor):
+    return [
         prop("Diagnostic cart", "museum_wake_cart", 128, floor - 124, 192, 128),
         # Place the one-way surface along the top of the straw.
         ledge("Cart deck", 160, floor - 48, 96),
@@ -115,23 +137,79 @@ def first_morning():
         prop("Exhibit title", "village_dojo_sign_board", 302, 48, 420, 46),
         sign("morning_title", 512, 54, "THE FIRST MORNING   |   2026-05-16   Claude Opus 4.7", 420),
     ]
-    return room(MORNING, entities, at=(FIRST_WIDTH + PAIRS_WIDTH, 576 - floor),
-                size=(w, h), biome="lab", bg="#081E2C",
-                music="tech_bros_disruption", zoom=1.85, generator=GENERATOR,
-                parallax_theme=MORNING)
+
+
+@dataclass(frozen=True)
+class Gallery:
+    id: str
+    title: str
+    width: int
+    contents: Callable[[int, int], Iterable[str]]
+    scene: str = "interior_vaulted_hall"
+    height: int = 640
+    floor: int = 576
+    zoom: float = 2.0
+    biome: str = "art"
+    music: str = "artists_guild_chiaroscuro"
+    trim: int = WALL
+    theme: str = "art"
+    colour: str = "#2A1E44"
+    spawn: int = 120
+
+
+# Keep the hall at x=0 when the reserve collection grows to the west.
+STORES = Gallery(STORE, "Open Stores", 160 + 480 * (len(COLLECTION) - 1), storeroom,
+                 scene="interior_vaulted_library")
+ROOMS = [
+    STORES,
+    Gallery(HALL, "Grand Hall", 1728, grand_hall, spawn=864),
+    Gallery(EARLY, "Early Works", 1728, early_works, scene="interior_lancet_gallery"),
+    Gallery(PAIRS, "The Ascent of Sprite", 1344, procession, zoom=1.85),
+    Gallery(MORNING, "The First Morning", 1024, first_morning, scene="", height=384, floor=352,
+            zoom=1.85, biome="lab", music="tech_bros_disruption", trim=32, theme=MORNING,
+            colour="#081E2C", spawn=72),
+]
+
+
+def galleries():
+    left = -STORES.width
+    for index, gallery in enumerate(ROOMS):
+        rid, w, h, floor = gallery.id, gallery.width, gallery.height, gallery.floor
+        trim = gallery.trim
+        entities = [
+            solid("floor", 0, floor, w, h - floor),
+            solid("ceiling", 0, 0, w, 32),
+            start(rid, gallery.spawn, floor),
+        ]
+        for side, step, opposite in [("west", -1, "east"), ("east", 1, "west")]:
+            neighbor = index + step
+            opening = 0
+            if 0 <= neighbor < len(ROOMS):
+                target = ROOMS[neighbor]
+                opening = 160
+                entities.append(edge(f"{rid}_{side}", target.title, 0 if step < 0 else w - WALL, floor,
+                                     target.id, f"{target.id}_{opposite}", h=opening))
+            entities.append(solid(f"{side}_wall", 0 if step < 0 else w - trim, 32, trim, floor - 32 - opening))
+        entities.extend(gallery.contents(w, floor))
+        yield rid, room(rid, entities, at=(left, 576 - floor), size=(w, h),
+                        biome=gallery.biome, bg=gallery.colour, music=gallery.music,
+                        zoom=gallery.zoom, generator=GENERATOR, parallax_theme=gallery.theme,
+                        extra=f'\n    backdrop: "{gallery.scene}",' if gallery.scene else "")
+        left += w
 
 
 def main():
     paths = []
-    for rid, build in ((FIRST, first_gallery), (PAIRS, procession), (MORNING, first_morning)):
+    for rid, spec_text in galleries():
         spec = Path(tempfile.gettempdir()) / f"{rid}.ron"
-        spec.write_text(build())
+        spec.write_text(spec_text)
         paths.append(spec)
         print(spec)
     if "--apply" not in sys.argv:
         return 0
+    # Move the east rooms first to clear space for a new gallery.
     return (ensure_world(WORLD, 2100000)
-            or make_rooms(WORLD, paths, keep_position=True)
+            or make_rooms(WORLD, paths[::-1])
             or run("validate", str(WORLD))[0])
 
 
