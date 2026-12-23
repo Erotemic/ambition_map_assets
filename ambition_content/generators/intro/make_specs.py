@@ -8,9 +8,9 @@ this script also owns.
 
 Run it from the repository root. Design: `docs/planning/game/level-1.md`.
 
-    Workshop                                      GA gate -- freight store
-       |                                              /
-    Lane -- woodland ------ meadow ------ lower meadow -- Hobford -- farm -- gorge -- burial hills -- camp
+    Workshop, lane                                GA gate -- freight store
+    and mine mouth                                    /
+         \\-- woodland ------ meadow ------ lower meadow -- Hobford -- farm -- gorge -- burial hills -- camp
                                |                              |
                          under the wood                mill -- downtown
 
@@ -64,7 +64,6 @@ WORLD_LDTK = WORLDS / "fantasy.ldtk"
 GENERATOR = "game/ambition_map_assets/ambition_content/generators/intro/make_specs.py"
 
 WORKSHOP = "intro_wake_room"
-LANE = "intro_hobford_lane"
 MEADOW = "intro_high_meadow"
 LOW_MEADOW = "hobford_lower_meadow"
 CLEARING = "intro_gate_clearing"
@@ -166,9 +165,11 @@ UPPER_Y, LOWER_Y = 2048, 2816
 COUNTRY_W, COUNTRY_FLOOR = 2400, 672
 LOW_H, LOW_FLOOR = 640, 512
 #: The workshop's barn and yard (`BARN_H`, `BARN_FLOOR`), and the ridge over
-#: them (`BARN_TOP` deep), in one room.
+#: them (`BARN_TOP` deep). The lane is east of the yard and level with it, and
+#: goes down the cliff to the valley; the mine's gallery goes back west under
+#: the barn. All of it is one room: `WORKSHOP_W` is the part under the ridge.
 BARN_TOP, BARN_H, BARN_FLOOR = 768, 448, 352
-WORKSHOP_W, WORKSHOP_H, WORKSHOP_FLOOR = 1920, BARN_TOP + BARN_H, BARN_TOP + BARN_FLOOR
+WORKSHOP_W, YARD_BOTTOM, WORKSHOP_FLOOR = 1920, BARN_TOP + BARN_H, BARN_TOP + BARN_FLOOR
 #: A hill room: from the top of the upper band to the bottom of the lower.
 #: Its hilltop floor is `COUNTRY_FLOOR`, its valley floor `VALLEY_FLOOR`.
 HILL_H = LOWER_Y + LOW_H - UPPER_Y
@@ -185,23 +186,28 @@ MILL_STAIR = (1952, 2112)
 GORGE_STAIR = (1536, 1696)
 FELL_W, FELL_H, FELL_FLOOR = 2240, 1280, LOW_FLOOR
 
-#: Where the country's rooms begin in the world: the lane's west edge. The
-#: workshop is west of it, ending there.
+#: The lane's west edge in the world: the yard ends there.
 COUNTRY_X = 1600
+#: Where the lane's own origin is in the workshop's room.
+LANE_AT = (WORKSHOP_W, WORKSHOP_FLOOR - COUNTRY_FLOOR)
+GROUNDS_W, GROUNDS_H = WORKSHOP_W + LANE_W, LANE_AT[1] + HILL_H
 
-#: The adit turns under the workshop. Both mouths face east.
+#: The mine: its gallery ends under the barn (`GALLERY_WEST`), and a shaft
+#: there (x in the workshop's room) goes down to the salt adit.
 BANK_TOP = 1200
+GALLERY_WEST = 1120
+GALLERY_H = 160
 ADIT_W = 960
-ADIT_TOP = 256
-ADIT_BOTTOM = ADIT_TOP + LOW_H - LOW_FLOOR + 192
+ADIT_FLOOR = 192
+MINE_SHAFT = (1248, 1408)
 SALT_RUN_X = COUNTRY_X
 SALT_RUN_W = 3 * COUNTRY_W - 400 - (COUNTRY_W - 1840)
 
 
-def _line(*rooms):
+def _line(x, *rooms):
     """Each room of the line: its top left in the world and its size, from
-    the west, each one's west side at the last one's east side."""
-    out, x = {}, COUNTRY_X
+    `x`, each one's west side at the last one's east side."""
+    out = {}
     for rid, y, size in rooms:
         out[rid] = ((x, y), size)
         x += size[0]
@@ -251,9 +257,9 @@ GUILD_W, GUILD_H = 1280, 448
 
 #: Each room: where it is in the world (its top left), and its size.
 ROOMS_AT = {
-    WORKSHOP: ((COUNTRY_X - WORKSHOP_W, UPPER_Y + COUNTRY_FLOOR - WORKSHOP_FLOOR), (WORKSHOP_W, WORKSHOP_H)),
+    WORKSHOP: ((COUNTRY_X - WORKSHOP_W, UPPER_Y + COUNTRY_FLOOR - WORKSHOP_FLOOR), (GROUNDS_W, GROUNDS_H)),
     **_line(
-        (LANE, UPPER_Y, (LANE_W, HILL_H)),
+        COUNTRY_X + LANE_W,
         (WOODS, LOWER_Y, (COUNTRY_W, LOW_H)),
         (MEADOW, UPPER_Y, (MEADOW_W, HILL_H)),
         (LOW_MEADOW, LOWER_Y, (LOW_MEADOW_W, LOW_H)),
@@ -305,11 +311,11 @@ ROOMS_AT = {
     # The guild's trophy room: over the village's east half.
     GUILD: ((8528, 1536), (GUILD_W, GUILD_H)),
     # The salt run connects the workshop cliff to the hollow oak.
-    FALLS: ((-1024, 3072), (1664, 1536)),
+    FALLS: ((-1024, LOWER_Y + LOW_H), (1664, 1152)),
     UPPER_RIVER: ((640, RIVER_Y), (7200, 512)),
     MILL_RACE: ((7840, RIVER_Y), (7360, 512)),
     LOWER_RIVER: ((15200, RIVER_Y), (5440, 512)),
-    SALT_ADIT: ((COUNTRY_X - ADIT_W, LOWER_Y + LOW_FLOOR - ADIT_TOP), (ADIT_W, ADIT_BOTTOM + 96)),
+    SALT_ADIT: ((COUNTRY_X - ADIT_W, LOWER_Y + LOW_H), (ADIT_W, LOW_H)),
     SALT_RUN: ((SALT_RUN_X, LOWER_Y + LOW_H), (SALT_RUN_W, LOW_H)),
     # The town under the gate stack (not level 1).
     MARKET: ((GATE_STACK_WEST - MARKET_W, STREET_WORLD_Y - 608), (MARKET_W, 768)),
@@ -501,7 +507,6 @@ EAVE_STONES = [("eave_stone", 1472, 1600, 640), ("yard_stone", 1712, 1920, 656)]
 
 def workshop_ridge(rid, w):
     """The ridge, the roof and the stones over the yard."""
-    trailhead = EAVE_STONES[-1][3]
     check_reach(rid, [(f"ridge {x}", top) for x, _, top in RIDGE] + [(name, top) for name, _, _, top in EAVE_STONES])
     check_reach(rid, [(name, top) for name, _, _, top in EAVE_STONES[::-1]] + [(f"ridge {x}", top) for x, _, top in RIDGE[::-1]])
     return [
@@ -511,15 +516,13 @@ def workshop_ridge(rid, w):
           for part in (ledge(name, a, top, b - a),
                        object_art("fantasy_flagstone_ledge", a, top + round((b - a) * 26 / 146), b - a,
                                   round((b - a) * 26 / 146), name=f"{name} rock"))],
-        solid("ridge_abutment", w - WALL, trailhead + 16, WALL, BARN_TOP - trailhead - 16),
         open_edge("ridge_to_ascent", "up the mountain path", 0, RIDGE[0][2], MOUNTAIN_ASCENT, "ascent_to_ridge"),
-        open_edge("byway_stones_to_lane", "onto the workshop steps", w - WALL, trailhead, LANE, "lane_to_roof_road"),
         *stake_board("ridge_waymark", 240, RIDGE[0][2], "HIGH PASS", "KEEP TO THE STONE ROAD"),
         *stake_board("ridge_workshop_overlook", 880, RIDGE[3][2], "DENNIS'S WORKSHOP BELOW", "BRACKENFORD UP THE RIDGE"),
         sheep(680, RIDGE[2][2]),
         *grass("ridge_road", ((90, RIDGE[0][2]), (620, RIDGE[2][2]))),
         # From the roof the view looks down toward the yard the drop leads to.
-        entity("CameraZone", 976, 0, w - 976, BARN_TOP, id="workshop_roof_view", name="above the workshop",
+        entity("CameraZone", 976, 0, w + BANK_TOP - 976, BARN_TOP, id="workshop_roof_view", name="above the workshop",
                mode="Default", priority=1, selection="blend_x", blend_width=384.0, target_offset_y=90),
     ]
 
@@ -536,8 +539,17 @@ def look_zone(name, x0, y0, x1, y1, terrain, **fields):
     return entity("LookZone", x0, y0, x1 - x0, y1 - y0, name=name, terrain=terrain, **fields)
 
 
+def placed(parts, dx, dy):
+    """`parts`, authored from an origin of their own, at (dx, dy) in the room."""
+    return [re.sub(r"px: \[(-?\d+), (-?\d+)\]", lambda at: f"px: [{int(at[1]) + dx}, {int(at[2]) + dy}]", part)
+            for part in parts]
+
+
 def workshop():
-    """THE WORKSHOP. Garrett's barn outside Hobford: the loft, the test
+    """THE WORKSHOP and its grounds: the barn and its yard, the ridge over
+    them (`workshop_ridge`), the lane east of the yard and the cliff down to
+    the valley (`lane`), and the mine's gallery under the hill
+    (`mine_gallery`). Garrett's barn outside Hobford: the loft, the test
     plinth, the charging cart, his bench, the barred barn door, and the yard
     outside. In the morning Alice visits about the survey. In the evening
     Garrett writes at his desk. The raid comes in the night, after Scout
@@ -545,7 +557,7 @@ def workshop():
     starts it then. The goblins come up the yard and break the door's bar.
     The yard is open at all times: Scout can go out before the raid."""
     rid = WORKSHOP
-    w, h, g, top = WORKSHOP_W, WORKSHOP_H, WORKSHOP_FLOOR, BARN_TOP
+    w, h, g, top = WORKSHOP_W, YARD_BOTTOM, WORKSHOP_FLOOR, BARN_TOP
     x0, x1, bed = CART_BED
     check_reach(rid, [("floor", g), ("plinth", PLINTH[2]), ("floor", g), ("crate", LOFT_CRATE[2]), ("loft", LOFT[2]),
                       ("floor", g), ("bench", BENCH[2]), ("floor", g)])
@@ -555,9 +567,10 @@ def workshop():
         solid("roof", 0, top, front, 32),
         solid("west_wall", 0, top + 32, WALL, g - top - 32),
         solid("barn_front", BARN_DOOR_X, top + 32, 24, g - DOOR_H - top - 32),
-        # The barn is boards; the rest of the room is the hill it stands on.
-        look_zone("the barn", 0, top, front, h, WORKSHOP_LOOK, bare=True),
-        solid("floor", 0, g, w, h - g),
+        # The barn is boards, and has its own music; the rest of the room is
+        # the hill it stands on, over the mine's gallery.
+        look_zone("the barn", 0, top, front, h, WORKSHOP_LOOK, bare=True, music_track=WORKSHOP_MUSIC),
+        solid("floor", 0, g, w + BANK_TOP, GROUNDS_H - LOW_H + LOW_FLOOR - GALLERY_H - g),
         # The cart: its bed is a platform that stands still (`speed: 0`; a
         # moving platform with no speed moves), and its back end is let down
         # as a ramp to the floor.
@@ -635,9 +648,12 @@ def workshop():
         entity("CameraZone", 0, top, front, h - top, id="intro_barn_camera", name="the barn", mode="Default",
                clamp_mode="zone_bounds", priority=1),
         # At the doorway the barn's camera hands over to the yard's in a
-        # blend, so stepping out does not jump the view.
-        entity("CameraZone", w // 2, top, w // 2, h - top, id="intro_barn_doorway_camera", name="the barn doorway",
-               mode="Default", priority=2, selection="blend_x", blend_width=384.0),
+        # blend, so stepping out does not jump the view. The yard's view shows
+        # the hill to `h` and not the deep rock over the mine.
+        entity("CameraZone", w // 2, top, w // 2 + BANK_TOP, h - top, id="intro_barn_doorway_camera", name="the barn doorway",
+               mode="Default", priority=2, selection="blend_x", blend_width=384.0,
+               **{f"{kind}{key}": value for kind in ("view_bounds", "transition_bounds")
+                  for key, value in (("", True), ("_min_x", 0), ("_min_y", 0), ("_max_x", GROUNDS_W), ("_max_y", h))}),
         # His last words, the moment the fight is won, wherever in the barn
         # or the yard Scout is: a fight carries Scout out into the yard, and a
         # strip at the door was already behind him.
@@ -649,10 +665,11 @@ def workshop():
         # The wall meets the jamb. The floor covers the lower edge.
         entity("Prop", 0, top, front, g - top + 4, name="workshop_rear_wall", kind="workshop_rear_wall",
                draw="Structure", scenery_depth=-1.5),
-        edge("workshop_to_lane", "out into the lane", w - WALL, g, LANE, "lane_from_workshop", h=g - top),
         *workshop_ridge(rid, w),
+        *mine_gallery(),
+        *placed(lane(), *LANE_AT),
     ]
-    return build(rid, e, "THE WORKSHOP", WORKSHOP_MUSIC, dangerous=True, air_jump=True,
+    return build(rid, e, "THE WORKSHOP", COUNTRY_MUSIC, dangerous=True, air_jump=True,
                  extra=(spatial_backdrop(rid) +
                         '\n    entry_cutscene: "intro_wake",'
                         f'\n    while_live: "encounter.start encounter:{RAID}",'
@@ -670,7 +687,7 @@ CLIFF_STEPS = [(BANK_TOP + 96 * n, COUNTRY_FLOOR + 64 * (n + 1)) for n in range(
 
 #: How far up the camera looks on a hilltop (world px, negative is up): the
 #: lane, the meadow's top and the clearing's road each have a lookout zone.
-LOOKOUT_LIFT = -180
+LOOKOUT_LIFT = -95
 
 
 def slate(name, cx, top, text, width):
@@ -747,18 +764,16 @@ def ridge_road(name, x, top, length):
 
 
 def lane():
-    """The workshop cliff, the mine at its foot and the road to the woods."""
-    rid = LANE
+    """The parts of the workshop's grounds east of the yard, from the lane's
+    own origin (`LANE_AT`): the cliff, the mine at its foot and the road to
+    the woods."""
+    rid = "intro_lane"
     w, h, hi, lo = LANE_W, HILL_H, COUNTRY_FLOOR, VALLEY_FLOOR
     ly = lo
     bridge = BANK_TOP + 80  # Walk down to the first step or jump across to the high road.
     check_reach(rid, [("road", lo), *[(f"cliff {x}", y) for x, y in reversed(CLIFF_STEPS)], ("workshop", hi)])
     check_reach(rid, [("landing", ly), ("survey crates", LANE_CRATES[1])] + [(name, ly - up) for name, _, _, up in LANE_OAK_BOUGHS])
     e = [
-        solid("ridge_lip", 0, RIDGE_LANDING, WALL, hi - BARN_FLOOR - RIDGE_LANDING),
-        solid("barn_level", 0, hi, BANK_TOP, lo - 160 - hi),
-        solid("mine_approach", 0, lo, BANK_TOP, h - lo),
-        edge("lane_from_workshop", "into the workshop", 0, hi, WORKSHOP, "workshop_to_lane", h=BARN_FLOOR),
         *stake_board("lane_pass", 804, hi, "FOREST AHEAD", "HOBFORD BELOW"),
         hillside(340, lo, 1880, 640),
         hillside(1700, lo, w - 1700, 522),
@@ -767,8 +782,6 @@ def lane():
         open_edge("byway_lane_to_forest", "the forest road", w - WALL, hi, VIADUCT, "viaduct_to_lane"),
         solid("viaduct_west_abutment", w - WALL, hi, WALL, PRECINCT_H - hi),
         npc("npc_alice", "alice_plough", "Talk to Alice", 344, hi, brain="stand_still"),
-        open_edge("lane_to_roof_road", "across the workshop ridge", 0, RIDGE_LANDING,
-             WORKSHOP, "byway_stones_to_lane"),
         hen(rid, 1, 260, hi),
         hen(rid, 2, 420, hi),
         *ridge_steps(),
@@ -779,7 +792,6 @@ def lane():
         house_prop("hill_salt_mouth", BANK_TOP - 400, lo, 576, 256, structure=True),
         *[entity("LightSource", x - 16, lo - 118, 32, 32, name=f"mine approach {x}", radius=126.,
                  color="#ffb25b", intensity=.8) for x in (93, 293, 493, 693, 893, 1093)],
-        edge("lane_to_salt_mine", "Into the Salt Mine", 0, lo, SALT_ADIT, "adit_to_lane", h=160),
         sign("lane_mine_board", BANK_TOP + 98, lo - 60, "SALT MINE", 94),
         *[mark(f"salt_mine_rally_{n}", 1360 + n * 76, lo - 1) for n in range(5)],
         *[part for n, (x, top) in enumerate(CLIFF_STEPS)
@@ -796,16 +808,37 @@ def lane():
         entity("PickupSpawn", LANE_OAK_X + 40, ly - LANE_OAK_BOUGHS[-1][3] - 28, 24, 24,
                name="a coin in the fork of the oak", kind="currency:5"),
         edge("lane_to_woodland", "into the woodland", w - WALL, lo, WOODS, "woods_from_lane", h=LOW_FLOOR),
-        start(rid, 120, hi),
         # The first view outside: on the hilltop the camera looks out, not
         # down. Framed on Scout, the hill's earth filled the lower half and
         # hid the valley, the village and the gate in the background; lifted,
         # the ground is low in the frame and the world is above it.
         entity("CameraZone", 0, 0, BANK_TOP, hi + 16, id="intro_lane_lookout", name="the lookout", mode="Default",
-               target_offset_y=LOOKOUT_LIFT),
+               priority=3, selection="blend_x", blend_width=384.0, target_offset_y=LOOKOUT_LIFT),
     ]
-    return build(rid, e, f"{VILLAGE_NAME.upper()} LANE", COUNTRY_MUSIC, dangerous=True, air_jump=True,
-                 extra=spatial_backdrop(rid))
+    return e
+
+
+def mine_gallery():
+    """The mine's gallery west of the lane's part of it, under the barn: it
+    ends in rock, and a grate over a shaft goes down to the adit."""
+    lo, west = GROUNDS_H - LOW_H + LOW_FLOOR, GALLERY_WEST
+    a, b = MINE_SHAFT
+    return [
+        # The mine's own rock, to its mouth.
+        look_zone("the mine gallery", 0, lo - GALLERY_H, WORKSHOP_W + BANK_TOP - 16, GROUNDS_H, "cave", bare=True),
+        solid("mine_end", 0, lo - GALLERY_H, west, GROUNDS_H - lo + GALLERY_H),
+        solid("mine_floor_west", west, lo, a - west, GROUNDS_H - lo),
+        solid("mine_floor", b, lo, WORKSHOP_W + BANK_TOP - b, GROUNDS_H - lo),
+        *[house_prop("hill_salt_gallery", x, lo, 400, GALLERY_H, name=f"gallery stone {x}", structure=True) for x in (1120, 1520)],
+        *[entity("LightSource", x - 16, lo - 118, 32, 32, name=f"mine gallery {x}", radius=126.,
+                 color="#ffb25b", intensity=.8) for x in (1213, 1413, 1613, 1813)],
+        ledge("gallery_to_adit_grate", a - 16, lo, b - a + 32),
+        object_art("fantasy_cave_wet_wall", a - 24, GROUNDS_H, b - a + 48, GROUNDS_H - lo, name="gallery_to_adit_cut"),
+        *drop_shaft_steps("gallery_to_adit", MINE_SHAFT, range(lo + 48, GROUNDS_H - 16, 48), GROUNDS_H),
+        shaft_exit("gallery_to_adit", "Down to the salt workings", MINE_SHAFT, GROUNDS_H - WALL, SALT_ADIT, "adit_to_gallery"),
+        # Between two of the gallery's lanterns.
+        *slate("gallery_to_adit_sign", 1513, lo - 78, "DROP TO WORKINGS", 180),
+    ]
 
 
 # ----------------------------------------------------------- the meadow
@@ -844,7 +877,7 @@ def bough(name, x0, x1, top):
 def viaduct():
     """THE RAISED FOREST on the ridge between the workshop and the meadow.
     The high road goes through at its foot: over a knoll, across a brook on a
-    fallen trunk and through a crag. Over the road the forest goes up: from crown to crown to a
+    plank deck and through a crag. Over the road the forest goes up: from crown to crown to a
     lookout in the west, and in the east a cliff with the hollow oak on it,
     where the old miners' way comes out."""
     rid = VIADUCT
@@ -871,8 +904,7 @@ def viaduct():
         solid("ridge_east", b1, g, w - b1, h - g),
         ledge("ridge_trunk_bridge", b0 - 16, g, b1 - b0 + 32),
         object_art("fantasy_cave_wet_wall", b0, bed, b1 - b0, bed - g, name="ridge_brook_cut"),
-        object_art("fantasy_forest_fallen_log", b0 - 24, g + 92, b1 - b0 + 48, 121, name="the trunk over the brook"),
-        edge("viaduct_to_lane", "west to the workshop", 0, g, LANE, "byway_lane_to_forest", h=COUNTRY_FLOOR),
+        edge("viaduct_to_lane", "west to the workshop", 0, g, WORKSHOP, "byway_lane_to_forest", h=COUNTRY_FLOOR),
         edge("viaduct_to_meadow", "east to the gate", w - WALL, g, MEADOW, "byway_meadow_to_forest", h=COUNTRY_FLOOR),
         # The trees the crowns' way goes through, behind the walk.
         object_art("fantasy_forest_beech", 130, g, 860, 790, name="the mast beech"),
@@ -897,8 +929,6 @@ def viaduct():
         enemy("ridge_crown_spider", "giant_spider", 1336, RIDGE_EAST[-1][3], 58, 45),
         entity("PickupSpawn", 1384, RIDGE_EAST[-1][3] - 28, 24, 24, name="a coin in the spreading oak", kind="currency:5"),
         entity("ChestSpawn", 98, crowns["ridge_lookout"] - 58, 76, 58, name="the lookout's cache", reward="currency:15"),
-        *[entity("NpcSpawn", x - 10, bed - 15, 20, 15, patrol_radius=48, character_id="wild_frog",
-                 brain_override="patrol_peaceful") for x in (1230, 1350)],
         *stake_board("ridge_distance", 250, g, "WORKSHOP WEST", "GATE EAST"),
         *grass("ridge_verge", [(396, g), (1080, g), (1560, g), (2060, cliff), (2330, g)]),
         start(rid, 120, g),
@@ -931,7 +961,7 @@ def meadow():
         *[part for n, (x, y) in enumerate(approaches)
           for part in shelf(f"meadow_approach_{n}", x, y, 240)],
         *ridge_road("upper_meadow_road", 2176, hi, w - 2176),
-        *grass("cottage_garden", [(terrace_x+2, terrace_y), (terrace_x+231, terrace_y)]),
+        *grass("cottage_garden", [(terrace_x+2, terrace_y), (terrace_x+190, terrace_y)]),
         piece("hill_meadow_hut", terrace_x, terrace_y - 196),
         front("meadow_bothy", terrace_x + 60, terrace_y),
         npc("npc_companion_dog", "hobford_dog", "Greet the dog", terrace_x + 155, terrace_y,
@@ -1300,17 +1330,17 @@ def river_stair(name, shaft, bank, height, destination, zone, player_label):
 def headwaters():
     """Behind the workshop, the cascade cuts through the mountain."""
     _, (w, h) = ROOMS_AT[FALLS]
-    shelf = ADIT_BOTTOM
+    shelf = ADIT_FLOOR
     foot = h - 128
     e = [
         solid("west_cliff", 0, 0, WALL, h),
         solid("east_cliff", w - 320, 0, 320, shelf - 160),
-        solid("upper_shelf", w - 320, shelf, 320, 1024 - shelf),
+        solid("upper_shelf", w - 320, shelf, 320, foot - 384 - shelf),
         edge("falls_to_adit", "East through the salt workings", w - WALL, shelf, SALT_ADIT, "adit_to_falls", h=160),
         edge("falls_to_river", "Follow the gorge east", w - WALL, foot, UPPER_RIVER, "river_to_falls", h=384),
         solid("plunge_pool", 0, foot + 64, w, 64),
         water("falls_pool", 0, foot + 8, w, 56),
-        object_art("fantasy_cave_water_cascade", 158, foot + 26, 412, foot + 26),
+        object_art("fantasy_cave_water_great_cascade", 158, foot + 26, 412, foot + 26),
         *stake_board("falls_level", w - 172, shelf, "WESTERN FALLS", "LOW WATER PATH"),
         start(FALLS, w - 96, shelf),
     ]
@@ -1828,7 +1858,7 @@ def woods():
         solid("floor_east", gx1, g, w - gx1, h - g),
         ledge("woodland_brook_bridge", gx0 - 32, g, gx1 - gx0 + 64),
         supports(gx0, g, gx1 - gx0, bed - g, rails=False),
-        open_edge("woods_from_lane", "back to Hobford Lane", 0, g, LANE, "lane_to_woodland"),
+        open_edge("woods_from_lane", "back to Hobford Lane", 0, g, WORKSHOP, "lane_to_woodland"),
         solid("root_1", 304, g - 48, 80, 48),
         piece("hill_woods_root", 304, g - 48, name="root 1"),
         hillside(540, bed, 1220, 306),
@@ -1936,32 +1966,27 @@ TOMB_LIGHT = '\n    darkness: 44,\n    ambient: "#26212c",'
 
 
 def salt_adit():
-    """Walk west into the mountain and descend to the east working."""
-    w, top, bottom = ADIT_W, ADIT_TOP, ADIT_BOTTOM
-    steps = [(528, top + 64, 128), (400, top + 128, 112), (272, top + 192, 112), (144, top + 256, 112)]
-    check_reach(SALT_ADIT, [("lower road", bottom), *[("salt ledge", y) for _, y, _ in reversed(steps)], ("upper road", top)])
+    """Under the gallery: west to the falls, east to the workings."""
+    w, h, g = ADIT_W, LOW_H, ADIT_FLOOR
+    dx = ROOMS_AT[WORKSHOP][0][0] - ROOMS_AT[SALT_ADIT][0][0]
+    shaft = tuple(x + dx for x in MINE_SHAFT)
     e = [
-        solid("rock_face", 0, 0, WALL, bottom - 160),
-        edge("adit_to_falls", "Toward the falls", 0, bottom, FALLS, "falls_to_adit", h=160),
-        solid("crown", 0, 0, w, top - 160),
-        solid("upper_road", 672, top, w - 672, bottom - 192 - top),
-        solid("lower_road", 0, bottom, w, 96),
-        edge("adit_to_lane", "Back to the cliff", w - WALL, top, LANE, "lane_to_salt_mine", h=160),
-        edge("adit_to_run", "Into the workings", w - WALL, bottom, SALT_RUN, "salt_run_from_adit", h=192),
-        *[ledge(f"adit_step_{n}", x, y, width) for n, (x, y, width) in enumerate(steps[:-1])],
-        solid("adit_step_3", *steps[-1], 64),
-        *[object_art("fantasy_flagstone_ledge", x, y + 26, width, 26, name=f"adit stone {n}")
-          for n, (x, y, width) in enumerate(steps)],
-        entity("LightSource", w - 64, top - 96, 32, 32, name="daylight at the adit", radius=360.,
-               color="#c9efff", intensity=1.2),
-        *lamp("mouth", 904, top - 152, top),
-        *lamp("turn", 352, top + 48, top + 192),
-        *lamp("foot", 82, bottom - 144, bottom),
-        *lamp("workings", 770, bottom - 188, bottom),
-        *stake_board("adit_daylight", 784, top, "DAYLIGHT EAST", "MINE BELOW"),
-        *stake_board("adit_west", 206, bottom - 64, "FALLS WEST", "MINE EAST"),
-        house_prop("history_salt_slabs", 96, bottom, 86, 46, name="abandoned salt"),
-        start(SALT_ADIT, 856, top),
+        solid("rock_face", 0, 0, WALL, g - 160),
+        solid("lower_road", 0, g, w, h - g),
+        edge("adit_to_falls", "Toward the falls", 0, g, FALLS, "falls_to_adit", h=160),
+        edge("adit_to_run", "Into the workings", w - WALL, g, SALT_RUN, "salt_run_from_adit", h=192),
+        shaft_exit("adit_to_gallery", "Up to the mine's mouth", shaft, 0, WORKSHOP, "gallery_to_adit"),
+        *shaft_steps(SALT_ADIT, "adit_to_gallery", shaft, g, (128,)),
+        entity("LightSource", sum(shaft) // 2 - 16, 8, 32, 32, name="light from the gallery", radius=240.,
+               color="#ffc070", intensity=.9),
+        # The gallery above goes on here in the same timber, a little larger
+        # for the higher roof; its lanterns are in the picture.
+        *[house_prop("hill_salt_gallery", x, g, 480, 192, name=f"adit timbers {x}", structure=True) for x in (0, 480)],
+        *[entity("LightSource", x - 16, g - 138, 32, 32, name=f"adit lantern {x}", radius=190.,
+                 color="#ffb25b", intensity=.9) for x in (112, 352, 592, 832)],
+        *slate("adit_daylight", 472, g - 82, "DAYLIGHT: JUMP UP", 180),
+        house_prop("history_salt_slabs", 186, g, 86, 46, name="abandoned salt"),
+        start(SALT_ADIT, 660, g),
     ]
     return build(SALT_ADIT, e, "THE SALT ADIT", "vault_in_the_dark", look="cave", bg="#0c0a08",
                  extra=MINE_LIGHT)
@@ -3643,7 +3668,7 @@ ROOMS = {
     VIADUCT: viaduct, MEADOW: meadow, LOW_MEADOW: lower_meadow, WOODS: woods, VILLAGE: village, GUILD: guild_room,
     MILLSTREAM: millstream, DOWNTOWN: downtown, FALLS: headwaters,
     **{rid: lambda rid=rid: river_reach(rid) for rid in (UPPER_RIVER, MILL_RACE, LOWER_RIVER)},
-    LANE: lane, WORKSHOP: workshop, MARKET: market, UNDER_TOWN: culvert, SALT_ADIT: salt_adit, SALT_RUN: salt_run,
+    SALT_ADIT: salt_adit, WORKSHOP: workshop, MARKET: market, UNDER_TOWN: culvert, SALT_RUN: salt_run,
 }
 
 
