@@ -104,6 +104,8 @@ GUEST_ROOM, GUEST_TWIN, GUEST_SUITE = "math_hotel_guest_room", "math_hotel_guest
 #: The named guests' rooms on floor 0 (rooms 3, 4 and 6): the game puts
 #: these templates at those numbers.
 ROOM_BARBER, ROOM_FURRIER, ROOM_GORAS = "math_hotel_room_barber", "math_hotel_room_furrier", "math_hotel_room_goras"
+#: Room 8675309, a long way up: the band that plays there.
+ROOM_TWIN_PRIMES = "math_hotel_room_twin_primes"
 GIRDLE_APARTMENT, COURTYARD = "math_hotel_girdle_apartment", "math_hotel_courtyard"
 #: The addresses the authored rooms lead to.
 HOTEL_GROUND_FLOOR = "hotel/floor/0"
@@ -214,6 +216,7 @@ ROOMS_AT = {
     ROOM_BARBER: (24864, 960, 448),
     ROOM_FURRIER: (25936, 960, 448),
     ROOM_GORAS: (27008, 960, 448),
+    ROOM_TWIN_PRIMES: (28080, 960, 448),
     # The practice stage has a wing past each wall (`STAGE_WING`).
     HALL_STAGE: (6016, 1440 + 2 * 160, 800),
     # 160 wider than its art at the east end: ground past the mine's hole for
@@ -240,7 +243,7 @@ ROOMS_Y = {
     # town, out of the way of the woods east of the summit.
     **{rid: INSIDES_Y for rid in (CAFE, OFFICE, OBSERVATORY, LOBBY, LIFT, BALLROOM,
                                   GUEST_ROOM, GUEST_TWIN, GUEST_SUITE, GIRDLE_APARTMENT,
-                                  ROOM_BARBER, ROOM_FURRIER, ROOM_GORAS)},
+                                  ROOM_BARBER, ROOM_FURRIER, ROOM_GORAS, ROOM_TWIN_PRIMES)},
     FLOOR: INSIDES_Y + (576 - 64) - (448 + 96 - 64),  # the floor's top, as before
     COURTYARD: INSIDES_Y - 128,
     CORRIDOR: INSIDES_Y + (576 - 64) - (448 + 96 - 64),  # the floor's top, as before
@@ -275,6 +278,7 @@ HOTEL_BACKDROPS = {
     ROOM_BARBER: "hotel_numbered_depth",
     ROOM_FURRIER: "hotel_numbered_depth",
     ROOM_GORAS: "hotel_numbered_depth",
+    ROOM_TWIN_PRIMES: "hotel_numbered_depth",
     GIRDLE_APARTMENT: "hotel_numbered_depth",
     COURTYARD: "hotel_garden_depth",
     BALLROOM: "hotel_theatre_depth",
@@ -1476,6 +1480,35 @@ def room_goras():
                           ("goras_window", "math_hotel_window", 732, 178), ("goras_radiator", "math_hotel_radiator", 761)])
 
 
+def room_twin_primes():
+    """Room 8675309: The Twin Primes, who play all day and all night
+    (`npc_lives.ron`, `twin_primes_room`). The beds are against the walls, the
+    telephone does not stop ringing, and somebody wrote on the wallpaper."""
+    rid = ROOM_TWIN_PRIMES
+    e, floor = guest_shell(rid, "green")
+    mark = lambda name, x: entity("DebugLabel", x, floor - 1, 1, 1, name=name, text="")
+    e += [
+        piece("twin_desk", "math_hotel_writing_desk", 150, floor),
+        piece("twin_telephone", "math_hotel_telephone", 245, floor - 50),
+        label("twin_wall_note", 292, floor - 176, "For a good prime, call 8675309", 210),
+        piece("twin_lamp_west", "math_hotel_floor_lamp", 350, floor),
+        entity("Prop", 530, floor - 64, 76, 64, name="twin_stage_drums", kind="twin_primes_drum_kit", draw="Structure"),
+        mark("twin_stage_arrival", 450),
+        mark("twin_stage_bass", 496),
+        mark("twin_stage_guitar", 668),
+        entity("GroundItem", 471, floor - 14, 48, 14, name="Terry's bass", id="twin_loose_bass", held_item="twin_bass"),
+        entity("GroundItem", 648, floor - 14, 40, 14, name="Perry's guitar", id="twin_loose_guitar", held_item="twin_guitar"),
+        piece("twin_lamp_east", "math_hotel_floor_lamp", 724, floor),
+        piece("twin_bed", "math_hotel_bed_single_blue", 772, floor),
+        apple(f"{rid}_apple", 210, floor - 50),
+    ]
+    for who, x in (("connie_composite", 560), ("terry_prime", 496), ("perry_prime", 668)):
+        e += [mark(f"twin_{who}_rest", x),
+              f'( type: "NpcSpawn", px: [{x - 16}, {floor - 64}], size: [32, 64], fields: ( character_id: "npc_twin_{who}", '
+              f'brain_override: "keeps_to_its_tasks", prompt: "Talk", dialogue_id: "hotel_twin_{who}" ) ),']
+    return rid, room(rid, e, None, theme=INTERIOR)
+
+
 def girdle_apartment():
     """Girdle's apartment (a template the game puts at his number): the
     kitchen, his table of notes, his bed, and the door to the courtyard
@@ -2172,7 +2205,7 @@ ROOMS = (cantor_gorge, takagi_saddle, takagi_ascent, fibonacci_meadow, fractal_w
          counting_gardens, tessellation_commons, street, hotel_square, aqueduct_end, zeno_aqueduct, gate_hall,
          cafe, surveyors_office, observatory, hotel_lobby, hotel_corridor, hotel_lift,
          hotel_ballroom, hotel_floor, guest_room, guest_room_twin, guest_suite, girdle_apartment, courtyard,
-         room_barber, room_furrier, room_goras, hall_stage, tower_of_hanoi)
+         room_barber, room_furrier, room_goras, room_twin_primes, hall_stage, tower_of_hanoi)
 ROOMS += haunted_wing.builders(sys.modules[__name__])
 ROOMS += shifting_wing.builders(sys.modules[__name__])
 
