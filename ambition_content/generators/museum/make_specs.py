@@ -17,6 +17,7 @@ GENERATOR = Path(__file__).resolve().relative_to(ROOT).as_posix()
 
 FIRST = "museum_first_gallery"
 PAIRS = "museum_alice_and_bob"
+PAIRS_TITLE = "The Ascent of Sprite"
 FIRST_WIDTH = 1728
 
 
@@ -36,7 +37,7 @@ def first_gallery():
         solid("ceiling", 0, 0, w, 32),
         solid("west_wall", 0, 32, WALL, floor - 32),
         solid("east_wall", w - WALL, 32, WALL, floor - 32 - 160),
-        edge("gallery_east", "Alice and Bob", w - WALL, floor, PAIRS, "pairs_west", h=160),
+        edge("gallery_east", PAIRS_TITLE, w - WALL, floor, PAIRS, "pairs_west", h=160),
         door("museum_studio_door", "back to the Curator's studio", 48, floor,
              "art_curators_studio", "studio_museum_door"),
         start(rid, 152, floor),
@@ -68,7 +69,9 @@ def procession():
         start(PAIRS, 120, floor),
     ]
     entities.append(prop("Exhibit title", "village_dojo_sign_board", 524, 124, 296, 36))
-    entities.append(sign("pairs_title", 672, 130, "ALICE AND BOB  |  IN STEP", 296))
+    entities.append(sign("pairs_title", 672, 130, PAIRS_TITLE.upper(), 296))
+    entities.append(sign("row_a", 190, 175, "A", 32))
+    entities.append(sign("row_b", 190, 291, "B", 32))
     # Use the date of the design. Each credit follows its row in the picture.
     puppet = "2026-05-21  Opus 4.7"
     for index, (key, title, alice, bob) in enumerate([
