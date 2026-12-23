@@ -20,6 +20,14 @@ PAIRS = "museum_alice_and_bob"
 FIRST_WIDTH = 1728
 
 
+def plaque(key, x, y, width, lines):
+    # The board keeps its aspect ratio. Give each line its own board.
+    for index, (name, text) in enumerate(lines):
+        row = y + index * 25
+        yield prop(f"board_{name}_{key}", "village_dojo_sign_board", x - width // 2, row - 12, width, 34)
+        yield sign(f"{name}_{key}", x, row, text, width)
+
+
 def first_gallery():
     rid = FIRST
     w, h, floor = FIRST_WIDTH, 640, 576
@@ -35,14 +43,16 @@ def first_gallery():
         resident("npc_geppetto", "art_museum_geppetto", 250, floor, h=70),
     ]
     # Keep the bottom rail of each picture above the visitors.
-    for key, title, x, width, height in [
-        ("cart", "I. The first cart", 444, 270, 180),
-        ("creator", "II. The Creator", 724, 144, 192),
-        ("puppy_slug", "III. Puppy slug", 1000, 228, 120),
-        ("gnu_ton", "IV. GNU-ton", 1416, 402, 306),
+    for key, title, x, width, height, date, credit in [
+        ("cart", "I. The first cart", 444, 270, 180, "2026-05-16", "Claude Opus 4.7"),
+        ("creator", "II. The Creator", 724, 144, 192, "2026-05-16", "Claude Opus 4.7"),
+        ("puppy_slug", "III. Puppy slug", 1000, 228, 120, "2026-05-23", "Claude Opus 4.7"),
+        ("gnu_ton", "IV. GNU-ton", 1416, 402, 306, "2026-05-18", "Claude Sonnet 4.6"),
     ]:
         entities.append(prop(title, f"museum_{key}", x - width // 2, floor - 136 - height, width, height))
-        entities.append(sign(f"label_{key}", x, floor - 126, title, 224))
+        entities.extend(plaque(key, x, floor - 126, 224, [
+            ("label", title), ("credit", f"{date}  {credit}"),
+        ]))
     return room(rid, entities, at=(0, 0), size=(w, h), biome="art", bg="#2A1E44",
                 music="artists_guild_chiaroscuro", title="THE MUSEUM OF SUPERSEDED THINGS", zoom=1.7, generator=GENERATOR)
 
@@ -57,19 +67,22 @@ def procession():
         edge("pairs_west", "First gallery", 0, floor, FIRST, "gallery_east", h=160),
         start(PAIRS, 120, floor),
     ]
-    entities.append(prop("Exhibit title", "village_dojo_sign_board", 524, 178, 296, 36))
-    entities.append(sign("pairs_title", 672, 184, "ALICE AND BOB  |  IN STEP", 296))
-    for index, (key, title) in enumerate([
-        ("puppets", "I. Jointed puppets"),
-        ("tailors", "II. Coat and tool belt"),
-        ("satchels", "III. Satchels"),
-        ("ivory", "IV. White coat and wrench"),
-        ("stride", "V. In step"),
+    entities.append(prop("Exhibit title", "village_dojo_sign_board", 524, 124, 296, 36))
+    entities.append(sign("pairs_title", 672, 130, "ALICE AND BOB  |  IN STEP", 296))
+    # Use the date of the design. Each credit follows its row in the picture.
+    puppet = "2026-05-21  Opus 4.7"
+    for index, (key, title, alice, bob) in enumerate([
+        ("puppets", "I. Jointed puppets", puppet, puppet),
+        ("tailors", "II. Coat and tool belt", puppet, puppet),
+        ("satchels", "III. Satchels", "2026-07-12  GPT-5.6", "2026-07-12  joncrall"),
+        ("ivory", "IV. White coat and wrench", "2026-09-05  GPT-6 Astra", "2026-10-05  Opus 5.5"),
+        ("stride", "V. In step", "2026-10-25  Opus 5.5", "2026-12-19  GPT-6"),
     ]):
         x = 172 + index * 200
-        entities.append(prop(title, f"museum_{key}", x - 1, floor - 352, 202, 248))
-        entities.append(prop(f"board_{key}", "village_dojo_sign_board", x, floor - 112, 200, 34))
-        entities.append(sign(f"label_{key}", x + 100, floor - 100, title, 200))
+        entities.append(prop(title, f"museum_{key}", x - 1, floor - 406, 202, 248))
+        entities.extend(plaque(key, x + 100, floor - 154, 200, [
+            ("label", title), ("alice", f"A   {alice}"), ("bob", f"B   {bob}"),
+        ]))
     return room(PAIRS, entities, at=(FIRST_WIDTH, 0), size=(w, h), biome="art", bg="#2A1E44",
                 music="artists_guild_chiaroscuro", zoom=1.85, generator=GENERATOR)
 
