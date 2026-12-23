@@ -1086,11 +1086,12 @@ entities:
 """
 
 
+#: By the life switch, which nothing else names: a practice room names its door.
 HALL_DOORS = {
-    HALL_DOOR: hall_door(HALL_DOOR, "Marshal Gallus", (1330, 384), HALL_CORRAL, HALL_CORRAL_ENTRY,
+    HALL_SWITCH: hall_door(HALL_DOOR, "Marshal Gallus", (1330, 384), HALL_CORRAL, HALL_CORRAL_ENTRY,
                          HALL_SWITCH, (1390, 448), HALL_PLACEMENT),
     # On the first upper walk, beside the Clockwork Warden's door.
-    "hall_to_rocq_portal": hall_door("hall_to_rocq_portal", "Rocq", (148, 240), HALL_BOX_CAR, f"{HALL_BOX_CAR}_entry",
+    "hall_rocq_life_switch": hall_door("hall_to_rocq_portal", "Rocq", (148, 240), HALL_BOX_CAR, f"{HALL_BOX_CAR}_entry",
                                      "hall_rocq_life_switch", (196, 304), "hall.rocq"),
 }
 
@@ -1151,8 +1152,8 @@ def main(argv):
         if made and "--hall" not in argv:
             return made
     if "--hall" in argv:
-        for zone, yaml in HALL_DOORS.items():
-            if code := add_entities(yaml, HALL_OF_BOSSES_LDTK, SPEC_OUT / f"{zone}.yaml", unless=zone):
+        for switch, yaml in HALL_DOORS.items():
+            if code := add_entities(yaml, HALL_OF_BOSSES_LDTK, SPEC_OUT / f"{switch}.yaml", unless=switch):
                 return code
     if hall_paths or "--hall" in argv:
         code, _ = run("validate", str(HALL_OF_BOSSES_LDTK))
