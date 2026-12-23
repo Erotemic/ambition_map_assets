@@ -105,7 +105,7 @@ LANE_VIEW_UP = 360
 #: Each tier is a double jump over the one under it.
 TIER = 128
 #: A stage lift throws a body a little over a truss (480 up).
-LIFT_IMPULSE = -1320
+LIFT_IMPULSE = -1600
 #: Full Stack's body box (its feet on the floor, its middle at the stage's
 #: middle). The catalog row `npc_full_stack` has the same size.
 STACK_W, STACK_H = 400, 480
@@ -197,7 +197,7 @@ def stage_floor_plan(rid, placement, *, entry, home_room, home_zone):
         # once. The risers are the slow way.
         entity("ReboundPad", 836, floor - 16, 128, 16, name="the west stage lift", impulseX=0, impulseY=LIFT_IMPULSE),
         entity("ReboundPad", 1596, floor - 16, 128, 16, name="the east stage lift", impulseX=0, impulseY=LIFT_IMPULSE),
-        sign(f"{rid}_lift_sign", 300, floor - 220, "STAGE LIFT: this way up", 300),
+        sign(f"{rid}_lift_sign", 900, floor - 150, "STAGE LIFT", 200),
         # The fight's own view, over the lane (the robot's top and the two
         # trusses): it opens to `LANE_ZOOM` and looks up, so that the note
         # highway over the robot's head is in the picture.
@@ -210,7 +210,7 @@ def stage_floor_plan(rid, placement, *, entry, home_room, home_zone):
         # lane. They are for him or for you as the fight goes
         # (`ambition_rhythm::final_boss`).
         *[entity("Prop", x, truss + 4, CROWD_W, CROWD_H, name=f"the front rows {i}", kind="boss_crowd", draw="Structure", flip_x=bool(i % 2))
-          for i, x in enumerate((20, 360, 700, 1500, 1840, 2180))],
+          for i, x in enumerate((16, 376, 736, 1464, 1824, 2184))],
         # Full Stack at the middle of the stage, behind the playable plane,
         # and the Boss on its right shoulder (the catalog's saddle, 140 right
         # of its middle, beside its robot's head).
