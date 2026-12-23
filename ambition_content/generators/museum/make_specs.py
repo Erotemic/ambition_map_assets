@@ -118,7 +118,8 @@ def first_morning():
     ]
     return room(MORNING, entities, at=(FIRST_WIDTH + PAIRS_WIDTH, 576 - floor),
                 size=(w, h), biome="lab", bg="#081E2C",
-                music="tech_bros_disruption", zoom=1.85, generator=GENERATOR)
+                music="tech_bros_disruption", zoom=1.85, generator=GENERATOR,
+                extra='\n    backdrop: "museum_first_morning",')
 
 
 def main():
