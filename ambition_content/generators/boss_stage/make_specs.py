@@ -9,20 +9,22 @@
 Run it from the repository root. Change the script, not the rooms.
 
 The bossofthegame's last show. Its ring's address is LEGACY
-(`data/gate_network.ron`, hidden): it dials straight to the lobby, one door
-from the stage. The world file is `boss.ldtk`. The rooms join by doors:
+(`data/gate_network.ron`, hidden): it dials straight to the lobby, one walk
+from the stage. The world file is `boss.ldtk`. The rooms stand edge to edge,
+and the way through is a side exit where their floors meet:
 
-    [ the lobby ] -door-> [ the main stage ] -door (shut until his defeat)-> [ the green room ]
+    [ the lobby ] -side-> [ the main stage ] -side (shut until his defeat)-> [ the green room ]
          ^                                                                          |
          +-------------------------- one way, home ---------------------------------+
 
 - `boss_lobby`: the ring and its terminal at the west end, the tour's
-  posters, and steps up to a landing with the stage door.
+  posters, and steps up to a landing that goes on to the stage.
 - `boss_main_stage`: the arena. Full Stack, the giant amp-stack robot, stands
   at the centre and the Boss stands on its shoulders. Tiered risers at each
   side (low, middle, high) and a lighting truss over each side reach the
-  height of its top. The way on to the green room is in an alcove past the
-  east wall, behind a grille that his defeat opens.
+  height of its top. The player walks in on the west truss, at the height of
+  the fight. The way on to the green room is in an alcove past the east wall,
+  behind a grille that his defeat opens.
 - `boss_green_room`: where he takes a break (a `CutsceneTrigger`,
   `boss_early_access`); a door home to the lobby.
 - `hall_bossofthegame_stage`: the Hall of Bosses' practice copy of the stage
@@ -80,10 +82,12 @@ LOBBY_MUSIC = "scaling_laws"
 GREEN_MUSIC = "a_possible_morning"
 
 #: Each room: where it is in the world, and its size.
+#: The lobby's landing (512) meets the stage's truss (608), and the stage's
+#: floor (1088) meets the green room's (576).
 ROOMS_AT = {
     LOBBY: ((0, 0), (1600, 768)),
-    STAGE: ((2000, -384), (2560, 1152)),
-    GREEN: ((4992, 0), (1280, 640)),
+    STAGE: ((1600, -96), (2560, 1152)),
+    GREEN: ((4160, 416), (1280, 640)),
     HALL_STAGE: ((9760, 0), (2560, 1152)),
 }
 
@@ -119,9 +123,18 @@ DRUMS_X = 760
 DRUMS_W, DRUMS_H = 76, 64
 #: One strip of the audience (`targets/props/boss_crowd.py`).
 CROWD_W, CROWD_H = 360, 132
+#: How far under the lane the strips are: their lights stay under the feet of
+#: the fight, at the bottom of its view.
+CROWD_DROP = 76
 #: The throne, from the west side of the box: it is under Clause. He faces
 #: east, so the kit is mirrored.
 THRONE_X = 10
+
+
+def side(zone, name, x, floor, to_room, to_zone) -> str:
+    """A side exit in the wall at `x`, over the floor `floor`."""
+    return entity("LoadingZone", x, floor - 96, WALL, 96, id=zone, name=name, activation="EdgeExit",
+                  target_room=to_room, target_zone=to_zone, bidirectional=True)
 
 
 def lobby():
@@ -133,7 +146,8 @@ def lobby():
         solid("ground", 0, floor, w, h - floor),
         solid("ceiling", 0, 0, w, 32),
         solid("west_wall", 0, 32, WALL, floor - 32),
-        solid("east_wall", w - WALL, 32, WALL, floor - 32),
+        solid("east_wall", w - WALL, 32, WALL, landing - 96 - 32),
+        solid("east_wall_low", w - WALL, landing, WALL, floor - landing),
         start(rid, 560, floor),
         # The ring (LEGACY) and its terminal: the way in and the way home.
         *gates.as_ron(gates.ring("Lobby Gate", "boss_lobby_gate", 96, floor, "the gate")),
@@ -144,16 +158,16 @@ def lobby():
         sign("lobby_sign_poster", 860, floor - 300, "TONIGHT ONLY: THE BOSSOFTHEGAME, FINAL TOUR", 520),
         sign("lobby_sign_support", 860, floor - 268, "with special guest FULL STACK", 360),
         sign("lobby_sign_rules", 860, floor - 236, "NO REFUNDS. NO RESPAWNS. (THERE ARE RESPAWNS.)", 480),
-        # Three steps up to the landing of the stage door.
+        # Three steps up to the landing, which goes on to the stage.
         solid("step_1", 1040, floor - 64, w - WALL - 1040, 64),
         solid("step_2", 1136, floor - 128, w - WALL - 1136, 64),
         solid("step_3", 1232, landing, w - WALL - 1232, 64),
-        door("boss_lobby_stage_door", "to the main stage", 1440, landing, STAGE, "boss_stage_entry"),
+        side("boss_lobby_stage_door", "to the main stage", w - WALL, landing, STAGE, "boss_stage_entry"),
         sign("lobby_sign_stage", 1460, landing - 140, "MAIN STAGE", 220),
     ]
     at = ROOMS_AT[rid][0]
     return rid, room(rid, e, at=at, size=(w, h), biome=BIOME, music=LOBBY_MUSIC, bg=BG, title="THE LOBBY",
-                     generator=GENERATOR)
+                     generator=GENERATOR, extra='\n    backdrop: "boss_foyer",')
 
 
 def placed(etype, x, y, w, h, ref, **fields) -> str:
@@ -161,9 +175,10 @@ def placed(etype, x, y, w, h, ref, **fields) -> str:
     return entity(etype, x, y, w, h, **fields).replace(f'( type: "{etype}", ', f'( type: "{etype}", ref: "{ref}", ', 1)
 
 
-def stage_floor_plan(rid, placement, *, entry, home_room, home_zone, **boss):
+def stage_floor_plan(rid, placement, *, way_in, **boss):
     """The stage: the risers, the truss, Full Stack and the Boss on it. The
-    main game's and the hall's copy share it."""
+    main game's and the hall's copy share it. `way_in`: the west wall, with
+    the way in through it or before it at the height of the truss."""
     w, h = ROOMS_AT[rid][1]
     floor = STAGE_FLOOR
     # The low riser is a double jump off the floor; each tier over it is
@@ -175,9 +190,10 @@ def stage_floor_plan(rid, placement, *, entry, home_room, home_zone, **boss):
     return [
         solid("stage_floor", 0, floor, w, h - floor),
         solid("ceiling", 0, 0, w, 32),
-        solid("west_wall", 0, 32, WALL, floor - 32),
-        door(entry, "back", 48, floor, home_room, home_zone),
-        start(rid, 176, floor),
+        *way_in,
+        # The way in is at the height of the fight: a catwalk to the west truss.
+        ledge("catwalk_west", WALL, truss, 360 - WALL),
+        start(rid, 176, truss),
         # The tour's name over the show. It is a sign and not part of the
         # backdrop, which some rooms draw mirrored.
         sign(f"{rid}_tour_banner", w // 2, 120, "THE BOSSOFTHEGAME  -  FINAL TOUR", 720),
@@ -206,10 +222,10 @@ def stage_floor_plan(rid, placement, *, entry, home_room, home_zone, **boss):
         # The band's drum kit, where Clause plays it until the Boss calls him.
         entity("Prop", w // 2 + DRUMS_X - THRONE_X, truss - DRUMS_H, DRUMS_W, DRUMS_H, name="the drum kit",
                kind="band_drum_kit", draw="Structure", flip_x=True),
-        # The front rows, under each truss, with their lights just below the
+        # The front rows, under each truss, with their lights below the
         # lane. They are for him or for you as the fight goes
         # (`ambition_rhythm::final_boss`).
-        *[entity("Prop", x, truss + 4, CROWD_W, CROWD_H, name=f"the front rows {i}", kind="boss_crowd", draw="Structure", flip_x=bool(i % 2))
+        *[entity("Prop", x, truss + CROWD_DROP, CROWD_W, CROWD_H, name=f"the front rows {i}", kind="boss_crowd", draw="Structure", flip_x=bool(i % 2))
           for i, x in enumerate((16, 376, 736, 1464, 1824, 2184))],
         # Full Stack at the middle of the stage, behind the playable plane,
         # and the Boss on its right shoulder (the catalog's saddle, 140 right
@@ -225,7 +241,13 @@ def stage():
     rid = STAGE
     w, h = ROOMS_AT[rid][1]
     floor = STAGE_FLOOR
-    e = stage_floor_plan(rid, PLACEMENT, entry="boss_stage_entry", home_room=LOBBY, home_zone="boss_lobby_stage_door",
+    truss = floor - STACK_H
+    way_in = [
+        solid("west_wall", 0, 32, WALL, truss - 96 - 32),
+        solid("west_wall_low", 0, truss, WALL, floor - truss),
+        side("boss_stage_entry", "back", 0, truss, LOBBY, "boss_lobby_stage_door"),
+    ]
+    e = stage_floor_plan(rid, PLACEMENT, way_in=way_in,
                          # He briefs Full Stack before the first chord.
                          wakes_when="world.flag_set boss_vibe_kill_seen") + [
         # The band when the show is over: at its instruments on the trusses,
@@ -237,10 +259,10 @@ def stage():
         # Boss's defeat opens.
         solid("east_wall", ALCOVE_X, 32, WALL, ALCOVE_TOP - 32),
         solid("alcove_roof", ALCOVE_X + WALL, ALCOVE_TOP - 32, w - ALCOVE_X - 2 * WALL, 32),
-        solid("alcove_back", w - WALL, 32, WALL, floor - 32),
+        solid("alcove_back", w - WALL, 32, WALL, floor - 96 - 32),
         entity("LockWall", ALCOVE_X, ALCOVE_TOP, WALL, floor - ALCOVE_TOP, id="boss_stage_green_grille",
                name="the grille of the green room", gated_by=f"boss.cleared {PLACEMENT}", look="temple_gate_iron"),
-        door("boss_stage_green_door", "to the green room", ALCOVE_X + 48, floor, GREEN, "boss_green_stage_door"),
+        side("boss_stage_green_door", "to the green room", w - WALL, floor, GREEN, "boss_green_stage_door"),
     ]
     at = ROOMS_AT[rid][0]
     return rid, room(rid, e, at=at, size=(w, h), biome=BIOME, music=LOBBY_MUSIC, bg=BG, title="THE MAIN STAGE",
@@ -252,7 +274,11 @@ def hall_stage():
     (`hall.bossofthegame`), its door back to the hall and no way on."""
     rid = HALL_STAGE
     w, h = ROOMS_AT[rid][1]
-    e = stage_floor_plan(rid, HALL_PLACEMENT, entry=HALL_STAGE_ENTRY, home_room=HALL, home_zone=HALL_DOOR) + [
+    way_in = [
+        solid("west_wall", 0, 32, WALL, STAGE_FLOOR - 32),
+        door(HALL_STAGE_ENTRY, "back", 48, STAGE_FLOOR - STACK_H, HALL, HALL_DOOR),
+    ]
+    e = stage_floor_plan(rid, HALL_PLACEMENT, way_in=way_in) + [
         solid("east_wall", w - WALL, 32, WALL, STAGE_FLOOR - 32),
     ]
     at = ROOMS_AT[rid][0]
@@ -267,9 +293,9 @@ def green_room():
     e = [
         solid("ground", 0, floor, w, h - floor),
         solid("ceiling", 0, 0, w, 32),
-        solid("west_wall", 0, 32, WALL, floor - 32),
+        solid("west_wall", 0, 32, WALL, floor - 96 - 32),
         solid("east_wall", w - WALL, 32, WALL, floor - 32),
-        door("boss_green_stage_door", "back to the stage", 48, floor, STAGE, "boss_stage_green_door"),
+        side("boss_green_stage_door", "back to the stage", 0, floor, STAGE, "boss_stage_green_door"),
         start(rid, 160, floor),
         # A low dais at the far end, where he sits down.
         solid("dais", 760, floor - 48, w - WALL - 760, 48),
@@ -284,7 +310,7 @@ def green_room():
     ]
     at = ROOMS_AT[rid][0]
     return rid, room(rid, e, at=at, size=(w, h), biome=BIOME, music=GREEN_MUSIC, bg=BG, title="THE GREEN ROOM",
-                     generator=GENERATOR)
+                     generator=GENERATOR, extra='\n    backdrop: "boss_backstage",')
 
 
 ROOMS = (lobby, stage, green_room, hall_stage)
@@ -354,6 +380,12 @@ def main(argv):
     # A world made from the sandbox's defs has no `dangerous` level field.
     code, out = run("level", "add-field-def", "dangerous", "--type", "Bool", "--default", "false", "--doc",
                     "Out of town: an NPC on the player's side joins the player's fights here (RoomMetadata::dangerous).",
+                    str(WORLD), "--in-place")
+    if code and "already" not in out:
+        return code
+    # The lobby and the green room are inside, each with a wall of its own.
+    code, out = run("level", "add-field-def", "backdrop", "--type", "String", "--doc",
+                    "The background's own theme when it is not the room's (RoomVisualProfile::backdrop).",
                     str(WORLD), "--in-place")
     if code and "already" not in out:
         return code
