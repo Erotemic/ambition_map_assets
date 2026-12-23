@@ -20,7 +20,10 @@ HEIGHT = 1536
 BIOME = "frontier"
 ROAD = 1408
 RAIL = 720
-TOP = 176
+TOP = 256
+#: The cap rock. The sky opens over the room's top (`sky.rs`): a jump from
+#: here stays under it.
+CAP = 192
 #: The mesa, and the height of its adit.
 MESA = (944, 3136)
 ADIT = 1248
@@ -31,7 +34,7 @@ TUNNEL_ROOF = 320
 CLIFFS = (1104, 2976)
 
 SKYLINE = (
-    (0, ROAD), (944, 720), (1104, TOP), (1488, 128), (1632, 80), (1888, 128), (2032, TOP), (2976, 720), (3136, ROAD),
+    (0, ROAD), (944, 720), (1104, TOP), (1488, CAP + 32), (1632, CAP), (1888, CAP + 32), (2032, TOP), (2976, 720), (3136, ROAD),
 )
 HOLLOWS = (
     # The adit on each side of the fall, the gallery over it, and its two holes.
@@ -55,10 +58,8 @@ WALKS = (
     (2400, 960, 80), (2480, 896, 80), (2400, 832, 80), (2480, 768, 80),
     # The west scaffold, from the rails to the top.
     (1008, 656, 96), (912, 592, 96), (1008, 528, 96), (912, 464, 96), (1008, 400, 96), (912, 336, 96), (1008, 272, 96),
-    (912, 224, 96),
     # The east one.
     (2976, 656, 96), (3072, 592, 96), (2976, 528, 96), (3072, 464, 96), (2976, 400, 96), (3072, 336, 96), (2976, 272, 96),
-    (3072, 224, 96),
 )
 
 
@@ -105,7 +106,7 @@ def works():
 
 def life():
     return [
-        landforms.enemy("mesa_vulture", "vulture", 2300, 80, 60, 66),
+        landforms.enemy("mesa_vulture", "vulture", 2300, 160, 60, 66),
         landforms.enemy("mesa_bandit", "one_armed_bandit", 1240, TOP, 48, 70),
         landforms.enemy("mesa_big_bandit", "multi_armed_bandit", 2420, TOP, 74, 96),
         landforms.enemy("gallery_earth", "earth_elemental", 1960, GALLERY, 56, 84),
@@ -114,8 +115,8 @@ def life():
         landforms.find("a coin on the fall", "currency:10", 1728, 1120),
         landforms.find("a coin in the shaft", "currency:10", 2520, 768),
         landforms.find("a flask on the scaffold", "health:2", 960, 336),
-        landforms.find("a coin on the cap rock", "currency:25", 1760, 80),
-        landforms.chest("the claim jumper's stake", "currency:120", 1722, 80),
+        landforms.find("a coin on the cap rock", "currency:25", 1760, CAP),
+        landforms.chest("the claim jumper's stake", "currency:120", 1722, CAP),
         breakable_wall("red_mesa_assay_wall", 2688, GALLERY - 112, 48, 112, look="mine_seam_wall", hp=3,
                        name="the cracked seam"),
         landforms.chest("the assayer's float", "currency:80", 2900, GALLERY),

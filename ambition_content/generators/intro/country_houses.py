@@ -122,8 +122,10 @@ def hearth(key, x, w=156, h=172):
     ceiling = LOW_CEILINGS.get(key, CEILING)
     flue_floor = FLOOR - h + round(78 * h / 172)
     flue_width = round(46 * w / 156)
+    # The tall flue keeps its stones square up to a high ceiling.
+    flue = "fantasy_hearth_flue_tall" if flue_floor - ceiling > 140 else "fantasy_hearth_flue"
     return [
-        prop("fantasy_hearth_flue", x + (w - flue_width) // 2, flue_floor, flue_width,
+        prop(flue, x + (w - flue_width) // 2, flue_floor, flue_width,
              flue_floor - ceiling, structure=True),
         prop("fantasy_cottage_hearth", x, FLOOR, w, h, structure=True),
     ]
