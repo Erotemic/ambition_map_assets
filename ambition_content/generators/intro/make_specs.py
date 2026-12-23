@@ -625,6 +625,10 @@ def workshop():
         mark("intro_dennis_impact", 1056, g - 35),
         mark("intro_barn_door_aim", BARN_DOOR_X + 12, g - 56),
         mark("intro_brute_departure", 1804, g - 35),
+        # Where the raid's escort leaves the scene: a zone that leads nowhere,
+        # down the lane and out of the yard's view.
+        entity("LoadingZone", 2700, g - 96, 48, 96, id="way_out_raiders", name="the raiders' way out", activation="Door",
+               presentation="SceneArt"),
         # The bench top is a board on trestles: bodies go under it, so it
         # stands between the Creator and the door without barring the way.
         *barn_walk("bench", 1088, BENCH[2], 144),
