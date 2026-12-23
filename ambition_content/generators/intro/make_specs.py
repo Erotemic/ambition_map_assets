@@ -130,6 +130,9 @@ COUNTRY_BG = "#9CC3E4"
 WORKSHOP_LOOK = "creator_workshop"
 COUNTRY_LOOK = "hobford"
 WOODS_LOOK = "hobford_woods"
+#: The rock under the valley: grey-green stone, in the hue of the scenery
+#: there. (The salt mine keeps the `cave` look: it is seen by lamplight.)
+RIVER_ROCK = "mine_lode"
 #: The country without the gate, behind the rooms where the gate itself
 #: stands in the play (level field `backdrop`; the skin stays the country's).
 GATESIDE = '\n    backdrop: "hobford_gateside",'
@@ -1375,7 +1378,7 @@ def headwaters():
         *lamp("pool", 1088, foot - 160, foot - 64),
         entity("ChestSpawn", 88, foot + 64 - 58, 76, 58, name="a waterlogged box", reward="currency:25"),
     ]
-    return build(FALLS, e, "THE WESTERN FALLS", COUNTRY_MUSIC, look="cave", bg="#283d49")
+    return build(FALLS, e, "THE WESTERN FALLS", COUNTRY_MUSIC, look=RIVER_ROCK, bg="#283d49")
 
 
 def river_reach(rid):
@@ -1482,7 +1485,7 @@ def river_reach(rid):
             *lamp(source, center + 124, 96, g + 64),
             object_art("fantasy_cave_water_cascade", center + 212, g + 20, 112, g + 20),
         ]
-    return build(rid, e, titles[rid], COUNTRY_MUSIC, look="cave", bg="#273f48")
+    return build(rid, e, titles[rid], COUNTRY_MUSIC, look=RIVER_ROCK, bg="#273f48")
 
 
 def millstream():
@@ -1706,10 +1709,13 @@ def village():
         # knight with her laser sword reads the board for work; the hedge
         # wizard with his calculator stands at the cottage door.
         npc("npc_valley_knight", "valley_knight", "Talk to the knight", 1960, g),
-        # On the smithy's front under the thatch, in two lines over its door.
-        sign("hobford_sign_smithy", 1077, g - 103, "GATE GOODS", 100),
-        sign("hobford_sign_goods", 1077, g - 79, "OIL, SALT, BATTERIES", 170),
-        sign("hobford_sign_inn", 1610, g - 150, "THE DROVER'S REST", 240),
+        # On the smithy's front under the thatch, in two lines on its board.
+        # The inn's name is on a board over the eave.
+        piece("hill_smithy_sign", 995, g - 107, name="the smithy's board"),
+        sign("hobford_sign_smithy", 1077, g - 105, "GATE GOODS", 100),
+        sign("hobford_sign_goods", 1077, g - 87, "OIL, SALT, BATTERIES", 170),
+        piece("hill_inn_sign", 1526, g - 147, name="the inn's board"),
+        sign("hobford_sign_inn", 1610, g - 141, "THE DROVER'S REST", 240),
         sign("hobford_board_1", 2090, g - 200, "FREIGHT WINDOW: TOMORROW, NOON.", 360),
         sign("hobford_board_2", 2090, g - 170, "LOST: ONE SPECKLED HEN. ASK AT THE INN.", 420),
         sign("hobford_board_3", 2090, g - 140, "STRANGERS AT THE GATE: SEE THE GATE OFFICE.", 440),
@@ -1753,7 +1759,7 @@ def downtown():
         object_art("fantasy_wall_chart", 619, g - 49, 76, 47, name="school map"),
         *[part for n, x in enumerate((422, 737, 1312, 1750, 2140))
           for part in lamp(f"river_road_{n}", x, g - 152, g)],
-        *[house_prop("fantasy_joinery_post", x, g, 18, 382, name=f"stair post {x}", structure=True)
+        *[house_prop("fantasy_joinery_post_tall", x, g, 18, 382, name=f"stair post {x}", structure=True)
           for x in (1904, 2078)],
         *[house_prop("fantasy_joinery_knee", 1920, y + 42, 34, 35,
                      name=f"stair knee {y}", structure=True) for y in (176, 272, 368, 464)],
@@ -1761,7 +1767,7 @@ def downtown():
         *stake_board("downtown_sign_town", 1636, g, "UP TO HOBFORD", "USE THE STAIRS"),
         *[house_prop("fantasy_joinery_post", x, g, 24, 198, name=f"tailor stall post {n}", structure=True)
           for n, x in enumerate((804, 1264))],
-        house_prop("fantasy_joinery_walk", 796, g - 172, 500, 24, name="tailor stall lintel", structure=True),
+        house_prop("fantasy_joinery_walk_long", 796, g - 172, 500, 24, name="tailor stall lintel", structure=True),
         house_prop("fantasy_wall_textile", 852, g - 76, 69, 81, name="Purl's green cloth"),
         house_prop("fantasy_wall_textile", 1210, g - 71, 55, 68, name="Purl's smaller cloth"),
         house_prop("fantasy_trestle", 1116, g, 94, 42, name="Purl's work table", structure=True),
@@ -1778,7 +1784,8 @@ def downtown():
         mark("hobford_tailor_workshop", 1056, g - 1),
         start(DOWNTOWN, 1900, g),
     ]
-    return build(DOWNTOWN, e, "HOBFORD DOWNTOWN", VILLAGE_MUSIC, look="cave", bg="#241f1c",
+    # Laid limestone in lamplight: a street that people built, not a cave.
+    return build(DOWNTOWN, e, "HOBFORD DOWNTOWN", VILLAGE_MUSIC, look="math_undercroft", bg="#241f1c",
                  extra='\n    darkness: 36,\n    ambient: "#51433d",')
 
 
@@ -1967,7 +1974,7 @@ LAMP_RADIUS = 260
 def lamp(n, x, y, ground):
     """Set the bracket in a post and center the light on the glass."""
     return [
-        house_prop("fantasy_joinery_post", x - 12, ground, 15, ground - y + 6,
+        house_prop("fantasy_joinery_post_tall" if ground - y > 200 else "fantasy_joinery_post", x - 12, ground, 15, ground - y + 6,
                    name=f"lamp post {n}", structure=True),
         piece("hill_salt_run_lantern", x, y, name=f"lantern {n}"),
         entity("LightSource", x + 15 - 16, y + 26 - 16, 32, 32, name=f"salt_run_lamp_{n}", radius=float(LAMP_RADIUS),
@@ -2163,7 +2170,7 @@ def iron_mine():
         *slate("iron_mine_notice", 906, 384 - 84, "SEAM LOST. WATER EAST", 180),
         start(rid, 900, 384),
     ]
-    return build(rid, e, "THE OLD IRON MINE", "vault_in_the_dark", look="cave", bg="#0c0a08", dangerous=True, extra=MINE_LIGHT)
+    return build(rid, e, "THE OLD IRON MINE", "vault_in_the_dark", look=RIVER_ROCK, bg="#0c0a08", dangerous=True, extra=MINE_LIGHT)
 
 
 # -------------------------------------------------------------- the fell

@@ -127,7 +127,17 @@ def salvage():
         threshold("capital_salvage_shop", "into the workshop loading bay", 360, WORKSHOP, "capital_shop_salvage"),
         door("capital_salvage_east_ward", "up to the East Ward", 2120, FLOOR, "frontier_capital_east_ward", "east_ward_salvage"),
         resident("npc_capital_salvager", "capital_salvager", 1060, FLOOR, w=36, h=68),
-        resident("npc_coal_bear", "frontier_coal_bear", 1848, FLOOR, w=54, h=95),
+        resident("npc_coal_bear", "frontier_coal_bear", 1848, FLOOR, w=54, h=95,
+                 present_when="not world.flag_set west_bear_away"),
+        # The warrant (`cutscenes/west.ron`): the sheriff, her two witnesses,
+        # and where Fia stands.
+        *(resident(who, says, x, FLOOR, w=w, h=h,
+                   present_when="world.flag_set west_witnesses_agreed and not world.flag_set west_bear_in_custody")
+          for who, says, x, w, h in (("npc_frontier_sheriff", "capital_sheriff", 1700, 36, 66),
+                                     ("npc_peyote_lean", "basin_outlaws", 1560, 36, 68),
+                                     ("npc_rocq", "basin_outlaws", 1450, 64, 168))),
+        entity("DebugLabel", 1630, FLOOR - 24, 1, 1, name="yard_fia", text=""),
+        entity("DebugLabel", 1690, FLOOR - 24, 1, 1, name="yard_oiler", text=""),
         sign("capital_salvage_bay", 360, FLOOR - 136, "WORKSHOP LOADING BAY", 248),
         sign("capital_coal_supply", 1960, FLOOR - 227, "COAL SUPPLY", 190),
     ]
@@ -146,7 +156,14 @@ def workshop():
         threshold("capital_shop_salvage", "out to the salvage yard", 1172, SALVAGE, "capital_salvage_shop", floor),
         *steps("shop_gantry", [(468, 496, 144), (604, 432, 168), (762, 368, 352)]),
         resident("npc_oiler", "capital_oiler", 398, floor, w=36, h=69),
+        entity("DebugLabel", 398, floor - 24, 1, 1, name="shop_oiler", text=""),
         resident("npc_fia", "capital_fia", 888, floor, w=34, h=64),
+        entity("DebugLabel", 888, floor - 24, 1, 1, name="shop_fia", text=""),
+        resident("npc_frontier_sheriff", "capital_sheriff", 660, floor, w=36, h=66,
+                 present_when="world.flag_set west_line_clear and not world.flag_set west_witnesses_agreed"),
+        # Again with the verdict, until he is back in the yard.
+        resident("npc_frontier_sheriff", "capital_sheriff", 660, floor, w=36, h=66,
+                 present_when="world.flag_set west_rode_the_mary and not world.flag_set west_bear_over_the_horizon"),
     ]
 
 
@@ -192,6 +209,8 @@ def civic():
         *gates.as_ron(gates.terminal("Iron Road Gate", "frontier_capital_terminal", 1336, FLOOR)),
         *rail_belt.stairs("capital_civic_heights", "up to the Civic Heights", 356, FLOOR, HEIGHTS, "heights_to_civic"),
         *steps("civic_steps", [(464, 576, 144), (600, 512, 144)]),
+        resident("npc_frontier_sheriff", "civic_sheriff", 1560, FLOOR, w=36, h=66,
+                 present_when="world.flag_set west_bear_in_custody and not world.flag_set west_rode_the_mary"),
         sign("iron_road_address", 1170, FLOOR - 235, "GATE ADDRESS: SIDELINE", 300),
     ]
 
