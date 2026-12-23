@@ -9,11 +9,12 @@ Run it from the repository root. Change the script, not the rooms.
 
 The world file is `neural.ldtk`. The gate (address LATENT) stands on the
 Callosum, the bridge between the two halves. The three outdoor rooms join
-by edges; the Echo Chamber is a room you go into, so its way in is a door:
+by edges; the Echo Chamber and the Register are rooms you go into, so their
+ways in are doors:
 
-                                                  door
-                                          [the Echo Chamber]
-                                                  |
+                                          door                door
+                                  [the Echo Chamber]    [the Register]
+                                                  |       |
  [ the Neural Cathedral ] ==== [ the Callosum ] ==== [ the Weights ]
 
 - `neural_callosum`: the gate, terminal, signpost, and Grandmother Cell.
@@ -25,6 +26,7 @@ by edges; the Echo Chamber is a room you go into, so its way in is a door:
   bed of spikes crossed by two logic gates; the classifier's board; racks
   up to the deck and the Echo Chamber's door; Attention Heads in the air.
 - `neural_echo_chamber`: a round room of screens, and Echo.
+- `neural_register`: Overflow, and the eight cells that hold his count.
 
 The robot's numbers (`district_kit`): a jump rises 83, a jump and a double
 jump 139; a step of 64 is one jump, 128 a double jump.
@@ -60,18 +62,22 @@ CALLOSUM = "neural_callosum"
 CATHEDRAL = "neural_cathedral"
 WEIGHTS = "neural_weights"
 ECHO = "neural_echo_chamber"
+REGISTER = "neural_register"
+#: The boss placement: its clear is what the save keeps.
+OVERFLOW = "neural.overflow"
 
 BG = "#1A1030"
 MUSIC = "the_algorithm_knows_youre_lonely"
 
 #: Each room: where it is on the flat map, and its size. The three outdoor
 #: rooms are side by side, their floors at one height where they join; the
-#: Echo Chamber is above the Weights.
+#: Echo Chamber and the Register are above the Weights.
 ROOMS_AT = {
     CALLOSUM: ((0, 0), (2400, 768)),
     CATHEDRAL: ((-2400, -384), (2400, 1152)),
     WEIGHTS: ((2400, -384), (2400, 1152)),
     ECHO: ((3200, -1104), (1280, 576)),
+    REGISTER: ((4640, -1168), (1280, 640)),
 }
 
 #: The Callosum (`targets/props/neural_props.py` draws to these).
@@ -104,6 +110,15 @@ ECHO_SEATS = (
     ("east_lower_seats", 992, 1120, 448),
 )
 
+#: The Register. `rhai/overflow.rhai` knows the room's middle and its floor.
+REGISTER_FLOOR = 576
+REGISTER_LEDGES = (
+    ("west_low_bus", 176, 368, 480),
+    ("east_low_bus", 912, 1104, 480),
+    ("west_high_bus", 40, 184, 368),
+    ("east_high_bus", 1096, 1240, 368),
+)
+
 
 def side_walls(w, h, west, east):
     """The side walls of a room, over the floor where each side's edge
@@ -114,12 +129,12 @@ def side_walls(w, h, west, east):
     return out
 
 
-def blurb(rid, x):
+def blurb(rid, x, y=64):
     """The room's blurb (`blurbs.py`): two lines under its title."""
     out = []
     for n, text in enumerate(BLURB[rid]):
         w = len(text) * 9 + 24
-        out.append(entity("DebugLabel", x - w // 2, 64 + n * 24, w, 24, name=f"{rid}_blurb_{n}", text=text, category="Room"))
+        out.append(entity("DebugLabel", x - w // 2, y + n * 24, w, 24, name=f"{rid}_blurb_{n}", text=text, category="Room"))
     return out
 
 
@@ -138,10 +153,10 @@ def ground_enemy(rid, character, x, floor, w, h):
                   character_id=character, respawn="OnRoomReenter")
 
 
-def build(rid, e, title, biome, dangerous=False, extra=""):
+def build(rid, e, title, biome, dangerous=False, extra="", zoom=None, blurb_y=64):
     at, size = ROOMS_AT[rid]
-    text = room(rid, scenery(rid) + e + blurb(rid, size[0] // 2), at=at, size=size, biome=biome, music=MUSIC, bg=BG, title=title,
-                generator=GENERATOR, dangerous=dangerous, extra=extra)
+    text = room(rid, scenery(rid) + e + blurb(rid, size[0] // 2, blurb_y), at=at, size=size, biome=biome, music=MUSIC, bg=BG, title=title,
+                generator=GENERATOR, dangerous=dangerous, extra=extra, zoom=zoom)
     return rid, text
 
 
@@ -264,9 +279,11 @@ def weights():
         *[solid(f"rack_{n}", x0, top, x1 - x0, floor - top) for n, (x0, x1, top) in enumerate(RACKS)],
         *[ledge(f"circuit_walk_{n}", x0, top, x1 - x0) for n, (x0, x1, top) in enumerate(WEIGHTS_WALK)],
         ledge("deck", d0, deck, d1 - d0),
-        chest("a cached result", "currency:35", 2020, deck),
+        chest("a cached result", "currency:35", 1984, deck),
         door("weights_echo_door", "into the Echo Chamber", 2300, deck, ECHO, "echo_door"),
         sign("weights_sign_echo", 2270, deck - 132, "ECHO CHAMBER", 200),
+        door("weights_register_door", "into the Register", 2120, deck, REGISTER, "register_door"),
+        sign("weights_sign_register", 2084, deck - 172, "THE REGISTER: DO NOT EXCEED 255", 320),
         # Attention Heads watch from the air.
         flier(rid, "attention_head", 0, 1112, 832, 36, 36),
         flier(rid, "attention_head", 1, 1500, 520, 36, 36),
@@ -297,7 +314,27 @@ def echo_chamber():
     return build(rid, e, "THE ECHO CHAMBER", "neural_circuit")
 
 
-ROOMS = (callosum, cathedral, weights, echo_chamber)
+def register():
+    """Overflow's room: flat floor, four floating ledges, and nothing else in
+    the way of a shot that leaves by one side and comes in by the other."""
+    rid = REGISTER
+    w, h = ROOMS_AT[rid][1]
+    floor = REGISTER_FLOOR
+    e = [
+        solid("floor", 0, floor, w, h - floor),
+        solid("ceiling", 0, 0, w, 32),
+        solid("west_wall", 0, 32, 16, floor - 32),
+        solid("east_wall", w - 16, 32, 16, floor - 32),
+        door("register_door", "out to the Weights", 40, floor, WEIGHTS, "weights_register_door"),
+        start(rid, 130, floor),
+        *[ledge(name, left, top, right - left) for name, left, right, top in REGISTER_LEDGES],
+        entity("BossSpawn", 565, 250, 150, 145, name="Overflow", brain="PhaseScript:overflow_boss",
+               encounter_id=OVERFLOW),
+    ]
+    return build(rid, e, "THE REGISTER", "neural_circuit", dangerous=True, zoom=2.0, blurb_y=590)
+
+
+ROOMS = (callosum, cathedral, weights, echo_chamber, register)
 
 
 def main(argv):
