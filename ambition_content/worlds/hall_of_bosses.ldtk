@@ -11,7 +11,7 @@
 	"iid": "ambition-hall-of-bosses-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 2109360,
+	"nextUid": 2109362,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -13066,6 +13066,82 @@
 									"id": "V_String",
 									"params": ["BossLife"]
 								}] }
+							]
+						},
+						{
+							"__identifier": "LoadingZone",
+							"__grid": [9,15],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFD166",
+							"__worldX": 8340,
+							"__worldY": 6416,
+							"iid": "LoadingZone-2109360",
+							"width": 48,
+							"height": 96,
+							"defUid": 2002,
+							"px": [148,240],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "hall_to_rocq_portal", "__tile": null, "defUid": 3002, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hall_to_rocq_portal"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "to Rocq", "__tile": null, "defUid": 3003, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["to Rocq"]
+								}] },
+								{ "__identifier": "activation", "__type": "String", "__value": "Door", "__tile": null, "defUid": 3004, "realEditorValues": [] },
+								{ "__identifier": "target_room", "__type": "String", "__value": "hall_rocq_box_car", "__tile": null, "defUid": 3005, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hall_rocq_box_car"]
+								}] },
+								{ "__identifier": "target_zone", "__type": "String", "__value": "hall_rocq_box_car_entry", "__tile": null, "defUid": 3006, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hall_rocq_box_car_entry"]
+								}] },
+								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Default", "__tile": null, "defUid": 8166, "realEditorValues": [] },
+								{ "__identifier": "door_skin", "__type": "String", "__value": null, "__tile": null, "defUid": 8494, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "Switch",
+							"__grid": [12,19],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFC857",
+							"__worldX": 8388,
+							"__worldY": 6480,
+							"iid": "Switch-2109361",
+							"width": 24,
+							"height": 32,
+							"defUid": 4051,
+							"px": [196,304],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "hall_rocq_life_switch", "__tile": null, "defUid": 4046, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hall_rocq_life_switch"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "Rocq life switch", "__tile": null, "defUid": 4047, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Rocq life switch"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Revive or defeat Rocq", "__tile": null, "defUid": 4048, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Revive or defeat Rocq"]
+								}] },
+								{ "__identifier": "target_encounter", "__type": "String", "__value": "hall.rocq", "__tile": null, "defUid": 4049, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hall.rocq"]
+								}] },
+								{ "__identifier": "action", "__type": "String", "__value": "BossLife", "__tile": null, "defUid": 4050, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["BossLife"]
+								}] },
+								{ "__identifier": "on_activate", "__type": "String", "__value": null, "__tile": null, "defUid": 6861, "realEditorValues": [] },
+								{ "__identifier": "requires_facing", "__type": "Bool", "__value": false, "__tile": null, "defUid": 7040, "realEditorValues": [] }
 							]
 						}
 					]
