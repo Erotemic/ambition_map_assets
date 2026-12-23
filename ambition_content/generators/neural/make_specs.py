@@ -77,7 +77,7 @@ ROOMS_AT = {
     CATHEDRAL: ((-2400, -384), (2400, 1152)),
     WEIGHTS: ((2400, -384), (2400, 1152)),
     ECHO: ((3200, -1104), (1280, 576)),
-    REGISTER: ((4640, -1168), (1280, 640)),
+    REGISTER: ((4640, -1168), (1136, 640)),
 }
 
 #: The Callosum (`targets/props/neural_props.py` draws to these).
@@ -111,12 +111,14 @@ ECHO_SEATS = (
 )
 
 #: The Register. `rhai/overflow.rhai` knows the room's middle and its floor.
+#: The room is one view wide: a shot that leaves by one side comes in at the
+#: other, and the light that says where must be on the screen.
 REGISTER_FLOOR = 576
 REGISTER_LEDGES = (
     ("west_low_bus", 176, 368, 480),
-    ("east_low_bus", 912, 1104, 480),
+    ("east_low_bus", 768, 960, 480),
     ("west_high_bus", 40, 184, 368),
-    ("east_high_bus", 1096, 1240, 368),
+    ("east_high_bus", 952, 1096, 368),
 )
 
 
@@ -328,7 +330,7 @@ def register():
         door("register_door", "out to the Weights", 40, floor, WEIGHTS, "weights_register_door"),
         start(rid, 130, floor),
         *[ledge(name, left, top, right - left) for name, left, right, top in REGISTER_LEDGES],
-        entity("BossSpawn", 565, 250, 150, 145, name="Overflow", brain="PhaseScript:overflow_boss",
+        entity("BossSpawn", 493, 250, 150, 145, name="Overflow", brain="PhaseScript:overflow_boss",
                encounter_id=OVERFLOW),
     ]
     return build(rid, e, "THE REGISTER", "neural_circuit", dangerous=True, zoom=2.0, blurb_y=590)
