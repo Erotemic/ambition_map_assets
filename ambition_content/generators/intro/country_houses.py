@@ -54,8 +54,9 @@ def front(key, center, floor, *, height=80):
                      f"{key}_return", skin, height)
 
 
-def prop(look, x, bottom, w, h, *, name=None, structure=False):
-    fields = {"draw": "Structure"} if structure else {}
+def prop(look, x, bottom, w, h, *, name=None, structure=False, **fields):
+    if structure:
+        fields["draw"] = "Structure"
     return entity("Prop", x, bottom - h, w, h, name=name or look, kind=look, **fields)
 
 
@@ -226,7 +227,7 @@ def stock(key):
             prop("hill_guild_helmet_display", 346, g - 44, 53, 52),
             prop("fantasy_trade_tool_rack", 292, 208, 142, 67),
             *wall_slate("practice_code", 646, 168, "GUARD. STEP. STRIKE.", width=260),
-            prop("hill_guild_banner_red", 796, 286, 37, 106),
+            prop("hill_guild_banner_red", 796, 286, 37, 106, flip_y=True),
             entity("EnemySpawn", 688, g - 56, 34, 56, name="practice_yard_bag",
                    brain="sandbag_infinite", character_id="practice_sandbag", respawn="OnRoomReenter"),
             lamp("practice_lamp", 640, 250),
@@ -358,7 +359,7 @@ def stock(key):
         if is_plough:
             return rooms + [
                 *music_loft(),
-                prop("hill_guild_banner_red", 1051, 229, 38, 104),
+                prop("hill_guild_banner_red", 1051, 229, 38, 104, flip_y=True),
                 entity("DebugLabel", table_x - 65, g - 1, 1, 1, name="inn_common_arrival", text=""),
                 # Tallow tidies from the table's west end: the east end is where
                 # Alice lodges (`alice_lodging`), and two speakers on one spot
@@ -422,8 +423,8 @@ def stock(key):
     if key == "hobford_guild_reception":
         desk = g - 59
         return [
-            prop("hill_guild_banner_blue", 278, 243, 41, 112),
-            prop("hill_guild_banner_red", 795, 243, 41, 112),
+            prop("hill_guild_banner_blue", 278, 243, 41, 112, flip_y=True),
+            prop("hill_guild_banner_red", 795, 243, 41, 112, flip_y=True),
             paned_window(350, 228), furniture("guild_intake_counter", 435, 237, desk, counter=True),
             prop("hill_guild_register", 516, desk, 59, 27), prop("hill_guild_coat_stand", 716, g, 51, 102),
             furnishing("guild_entry_jug", "ceramic_water_pitcher", 380, 35, 43),

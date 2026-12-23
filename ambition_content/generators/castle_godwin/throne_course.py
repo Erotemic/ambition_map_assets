@@ -7,7 +7,8 @@ Bosses).
         game/ambition_map_assets/ambition_content/generators/castle_godwin/throne_course.py
 
 The rooms belong to LDtk (`make_specs.py` skips them). This writes only the
-collision, the platforms, the props, the cameras and the head's route, so an
+collision, the platforms, the props, the cameras, the head's route and the
+hall's scenery cards, so an
 edit of anything else in LDtk stays. Run it again after a change here.
 
 Measures (px): a jump from a run rises 88 and carries 150. No jump that the
@@ -123,6 +124,17 @@ POSTERS = {
 #: Posters that hung on barricades that are gone.
 NO_POSTERS = ["run_poster_0", "run_poster_2", "run_poster_3"]
 
+#: The hall behind the course, far to near (the sprite renderer's
+#: `castle_throne_backdrop`): (id, kind, tile width, depth, tiles across,
+#: tiles up, left, top). A tile is 600 high. The phases put a banner behind
+#: the slab in the arena, and the gallery's floor just under the walk of the
+#: arena, the gallery and the final hall.
+HALL = [
+    ("hall_wall", "castle_throne_wall", 1200, -760.0, 10, 6, -960, -310),
+    ("hall_arcade", "castle_throne_arcade", 1600, -380.0, 8, 5, -1560, -264),
+    ("hall_chains", "castle_throne_chains", 1340, -170.0, 9, 5, -600, -264),
+]
+
 
 def grid() -> dict[int, list[tuple[int, int, int, int]]]:
     """The rects of each Collision value: stone, then what is over it."""
@@ -173,6 +185,15 @@ def edits(room: str, live: dict) -> list[dict]:
         cuts = [x0 + round((x1 - x0) * k / lengths) for k in range(lengths + 1)]
         for k, (a, b) in enumerate(zip(cuts, cuts[1:])):
             add("DamageVolume", (a, floor + PIT - RAIL_H), (b - a, RAIL_H), name=f"live_rail_{n}_{k}", damage=1.0, look=RAIL)
+    # The arena is one picture at the zoom of the chase, with its floor low in
+    # it, so that a leap to the wall stays in view.
+    arena = live[f"{room}_camera"]
+    out.append({"op": "set", "iid": arena["iid"], "kind": "CameraZone", "at": list(arena["px"]), "fields": {"zoom": 1.6}})
+    # The zones blend where they meet.
+    for zone in ("", "_east", "_drop", "_run", "_final"):
+        e = live[f"{room}{zone}_camera"]
+        out.append({"op": "set", "iid": e["iid"], "kind": "CameraZone", "at": list(e["px"]),
+                    "fields": {"selection": "blend_edge", "blend_width": 512.0}})
     hunt = live["the hunt of the Inugami"]
     out.append({"op": "set", "iid": hunt["iid"], "kind": hunt["__identifier"], "at": list(hunt["px"]),
                 "fields": {"points": ";".join(f"{x},{y}" for x, y in ROUTE)}})
@@ -186,8 +207,10 @@ def places(room: str, live: dict) -> dict[str, tuple]:
     out |= {name: (at, None) for name, at in POSTERS.items()}
     return out | {
         "the east gate of the throne room": ((GATE_X, 48), (32, 736)),
-        f"{room}_camera": ((6000, 0), (1264, 1024)),
-        f"{room}_east_camera": ((7264, 0), (2576, 1024)),
+        f"{room}_camera": ((6000, 0), (1264, 896)),
+        # Half a blend past the gate: the arena's picture holds still until
+        # you run out of it.
+        f"{room}_east_camera": ((7520, 0), (2320, 1024)),
         "the hunt of the Inugami": (ROUTE[0], None),
     }
 
@@ -200,6 +223,19 @@ def entities(level: dict) -> dict:
             if name:
                 out[name] = e
     return out
+
+
+def lay_hall(path: Path, room: str) -> None:
+    """Write the hall's cards in the card file beside the world `path`."""
+    from ambition_ldtk_tools.ldtk import scenery_file
+
+    rooms = scenery_file.read(path)
+    kept = [card for card in rooms.get(room, []) if card["fields"].get("id") not in {row[0] for row in HALL}]
+    rooms[room] = kept + [
+        {"iid": f"SceneryCard-{room}-{name}", "px": [left, top], "size": [wide * across, 600 * up],
+         "fields": {"id": name, "kind": kind, "depth": depth, "repeat_x": across, "repeat_y": up}}
+        for name, kind, wide, depth, across, up, left, top in HALL]
+    scenery_file.write(path, rooms)
 
 
 def main() -> int:
@@ -228,6 +264,7 @@ def main() -> int:
         if orphans:
             raise SystemExit(f"{room}: nothing to change for {orphans}")
         write_levels(path, project, [room])
+        lay_hall(path, room)
         print(f"{room} ({path.name}): {len(changed)} edits")
     return 0
 

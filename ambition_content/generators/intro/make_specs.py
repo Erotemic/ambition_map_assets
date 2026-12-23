@@ -1702,7 +1702,7 @@ def downtown():
             front(home, door, g),
             *slate(f"{home}_sign", sign, g - 124, label, 120),
         )],
-        object_art("hill_guild_banner_blue", 498, g - 38, 32, 86, name="school banner"),
+        object_art("hill_guild_banner_blue", 498, g - 38, 32, 86, name="school banner", flip_y=True),
         object_art("fantasy_wall_chart", 619, g - 49, 76, 47, name="school map"),
         *[part for n, x in enumerate((422, 737, 1312, 1750, 2140))
           for part in lamp(f"river_road_{n}", x, g - 152, g)],
@@ -2386,8 +2386,8 @@ def torch(name, x, y, radius=240):
     return entity("LightSource", x, y, 32, 32, name=name, radius=radius, color="#f8be78", intensity=0.85)
 
 
-def object_art(kind, x, floor, w, h, *, name=None):
-    return entity("Prop", x, floor - h, w, h, name=name or kind, kind=kind)
+def object_art(kind, x, floor, w, h, *, name=None, **fields):
+    return entity("Prop", x, floor - h, w, h, name=name or kind, kind=kind, **fields)
 
 
 GRASSES = (

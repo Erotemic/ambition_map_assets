@@ -573,9 +573,9 @@ def keep():
     e = [
         # The keep's things (`targets/props/magical_void_props.py`), first.
         piece("keep_gate", 0, 150),
-        piece("keep_banner", 640, 82, name="keep_banner_west"),
-        piece("keep_banner", 1640, 82, name="keep_banner_middle"),
-        piece("keep_banner", 2240, 82, name="keep_banner_east"),
+        piece("keep_banner", 640, 0, px=4, name="keep_banner_west"),
+        piece("keep_banner", 1640, 0, px=4, name="keep_banner_middle"),
+        piece("keep_banner", 2240, 0, px=4, name="keep_banner_east"),
         piece("keep_star_statue", 1220, FLOOR - 240),
         piece("keep_stair", STAIR_WEST[0] - 32, FLOOR - 76, name="keep_stair_west"),
         piece("keep_stair", STAIR_EAST[0] - 32, FLOOR - 76, name="keep_stair_east"),
