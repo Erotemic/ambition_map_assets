@@ -1,0 +1,133 @@
+"""Red Mesa: a mountain that the road goes into and the railway goes through.
+
+The road climbs to an adit in the mesa's side. A fall of rock closes the adit
+half way, so the way through is up into the old gallery, over the fall and
+down. The gallery's shaft goes on up to the halt, which stands in the rail
+tunnel. Outside, scaffolds at each end of the tunnel go up to the mesa's top,
+and the miners' chute comes down from there in one drop.
+
+The art is `targets/props/frontier_red_mesa.py`; the numbers are its.
+"""
+
+from district_kit import breakable_wall, entity, ledge, prop, sign
+
+import landforms
+import rail_line
+
+RID = rail_line.RED_MESA
+WIDTH = 4096
+HEIGHT = 1536
+BIOME = "frontier"
+ROAD = 1408
+RAIL = 720
+TOP = 176
+#: The mesa, and the height of its adit.
+MESA = (944, 3136)
+ADIT = 1248
+GALLERY = 1024
+#: The rail tunnel's roof: the engine's stack goes under it.
+TUNNEL_ROOF = 320
+#: The cliffs over the rails. The mesa is wider under them, by a bench.
+CLIFFS = (1104, 2976)
+
+SKYLINE = (
+    (0, ROAD), (944, 720), (1104, TOP), (1488, 128), (1632, 80), (1888, 128), (2032, TOP), (2976, 720), (3136, ROAD),
+)
+HOLLOWS = (
+    # The adit on each side of the fall, the gallery over it, and its two holes.
+    (944, ADIT - 160, 1760, ADIT), (2080, ADIT - 160, 3136, ADIT),
+    (1376, GALLERY - 144, 2688, GALLERY),
+    (1504, GALLERY, 1760, ADIT - 160), (2080, GALLERY, 2336, ADIT - 160),
+    # The shaft to the rail tunnel, and the tunnel.
+    (2400, RAIL, 2560, GALLERY - 144),
+    (944, TUNNEL_ROOF, 3136, RAIL),
+    # The assay room behind the cracked seam, and the miners' chute.
+    (2736, GALLERY - 112, 3040, GALLERY),
+    (2800, TOP, 2880, TUNNEL_ROOF),
+)
+OUTCROPS = (
+    # The fall's loose rock is the step up to each hole.
+    (1632, 1184, 1760, ADIT), (1696, 1120, 1760, 1184),
+    (2080, 1184, 2208, ADIT), (2080, 1120, 2144, 1184),
+)
+WALKS = (
+    (1504, 1056, 96), (1664, 1056, 96), (2080, 1056, 96), (2240, 1056, 96),
+    (2400, 960, 80), (2480, 896, 80), (2400, 832, 80), (2480, 768, 80),
+    # The west scaffold, from the rails to the top.
+    (1008, 656, 96), (912, 592, 96), (1008, 528, 96), (912, 464, 96), (1008, 400, 96), (912, 336, 96), (1008, 272, 96),
+    (912, 224, 96),
+    # The east one.
+    (2976, 656, 96), (3072, 592, 96), (2976, 528, 96), (3072, 464, 96), (2976, 400, 96), (3072, 336, 96), (2976, 272, 96),
+    (3072, 224, 96),
+)
+
+
+def talus():
+    """The road's climb to the adit on each side of the mesa."""
+    def slope(name, x0, y0, x1, y1):
+        return entity("SurfaceChain", x0, min(y0, y1) - 16, 16, 16, name=name, fill=True,
+                      points=f"{x0 - 32},{y0}; {x0},{y0}; {x1},{y1}; {x1 + 32},{y1}")
+
+    return [slope("west_talus", 544, ROAD, 944, ADIT), slope("east_talus", 3136, ADIT, 3536, ROAD)]
+
+
+def viaduct():
+    """The rail spans up to each tunnel mouth, and the mine's far wall."""
+    west, east = CLIFFS
+    return [
+        *(prop(f"rail_span_{at}", "frontier_belt_rail_span", at, 708, 512, 700) for at in (0, 512, 3072, 3584)),
+        prop("chute_back", "frontier_red_mesa_chute", 2800, TOP, 80, TUNNEL_ROOF - TOP),
+        *(prop(f"scaffold_{x}", "frontier_timber_frame_192", x, 224, 192, 496) for x in (912, 2976)),
+        prop("mine_back", "frontier_red_mesa_mine", west, TUNNEL_ROOF, east - west, ADIT - TUNNEL_ROOF),
+        *(prop(f"adit_back_{x}", "frontier_red_mesa_adit", x, ADIT - 160, 160, 160) for x in (MESA[0], east)),
+        *(prop(f"tunnel_rails_{at}", "frontier_red_mesa_rails", at, 708, 512, 24) for at in (944, 1456, 1968, 2480)),
+        prop("tunnel_rails_end", "frontier_red_mesa_rails", MESA[1] - 512, 708, 512, 24),
+    ]
+
+
+def works():
+    """What the miners left."""
+    sets = [(1000, ADIT), (1240, ADIT), (2380, ADIT), (2640, ADIT), (2900, ADIT)]
+    return [
+        *(prop(f"mine_set_{x}", "mine_brace", x, floor - 160, 111, 160) for x, floor in sets),
+        *(prop(f"adit_lamp_{x}", "mine_lamp", x, ADIT - 160, 28, 54) for x in (1180, 1440, 2580, 2840)),
+        *(prop(f"gallery_lamp_{x}", "mine_lamp", x, GALLERY - 144, 28, 54) for x in (1420, 1880, 2620)),
+        *(prop(f"halt_lamp_{x}", "mine_lamp", x, TUNNEL_ROOF, 28, 54) for x in (1360, 1600, 1840, 2240, 2700)),
+        prop("gallery_rails", "mine_rail", 1760, GALLERY - 20, 240, 20),
+        prop("gallery_cart", "mine_ore_cart", 1840, GALLERY - 33, 97, 29),
+        prop("adit_hopper", "mine_hopper", 2720, ADIT - 104, 146, 104),
+        prop("mesa_headframe", "mine_headframe", 2760, TOP - 160, 160, 160),
+        *landforms.walks(WALKS, "frontier_cinder_walk"),
+        # The chute's grate: a body goes down it, and not up.
+        ledge("chute_grate", 2800, TOP, 80),
+    ]
+
+
+def life():
+    return [
+        landforms.enemy("mesa_vulture", "vulture", 2300, 80, 60, 66),
+        landforms.enemy("mesa_bandit", "one_armed_bandit", 1240, TOP, 48, 70),
+        landforms.enemy("mesa_big_bandit", "multi_armed_bandit", 2420, TOP, 74, 96),
+        landforms.enemy("gallery_earth", "earth_elemental", 1960, GALLERY, 56, 84),
+        landforms.enemy("adit_mite", "npc_exploding_mite", 2820, ADIT, 38, 66),
+        entity("NpcSpawn", 3700, ROAD - 100, 128, 100, character_id="camel", brain_override="townsfolk_roam"),
+        landforms.find("a coin on the fall", "currency:10", 1728, 1120),
+        landforms.find("a coin in the shaft", "currency:10", 2520, 768),
+        landforms.find("a flask on the scaffold", "health:2", 960, 336),
+        landforms.find("a coin on the cap rock", "currency:25", 1760, 80),
+        landforms.chest("the claim jumper's stake", "currency:120", 1722, 80),
+        breakable_wall("red_mesa_assay_wall", 2688, GALLERY - 112, 48, 112, look="mine_seam_wall", hp=3,
+                       name="the cracked seam"),
+        landforms.chest("the assayer's float", "currency:80", 2900, GALLERY),
+        sign("mesa_sign_west", 700, ADIT - 190, "RED MESA ADIT. ROAD GOES THROUGH.", 330),
+        sign("mesa_sign_fall", 1300, ADIT - 100, "ROOF DOWN. USE THE GALLERY.", 270),
+        sign("mesa_sign_halt", 1640, 400, "RED MESA HALT", 240),
+    ]
+
+
+def segment(seams):
+    """The room's entities. `seams` are its edges on the ring."""
+    return [
+        *viaduct(), *works(), *landforms.rock("mesa", WIDTH, HEIGHT, SKYLINE, HOLLOWS, OUTCROPS), *talus(),
+        *seams, *rail_line.railway(RID), *life(),
+    ]
