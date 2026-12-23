@@ -1712,8 +1712,8 @@ def village():
         # On the smithy's front under the thatch, in two lines on its board.
         # The inn's name is on a board over the eave.
         piece("hill_smithy_sign", 995, g - 107, name="the smithy's board"),
-        sign("hobford_sign_smithy", 1077, g - 105, "GATE GOODS", 100),
-        sign("hobford_sign_goods", 1077, g - 87, "OIL, SALT, BATTERIES", 170),
+        sign("hobford_sign_smithy", 1077, g - 98, "GATE GOODS", 100),
+        sign("hobford_sign_goods", 1077, g - 80, "OIL, SALT, BATTERIES", 170),
         piece("hill_inn_sign", 1526, g - 147, name="the inn's board"),
         sign("hobford_sign_inn", 1610, g - 141, "THE DROVER'S REST", 240),
         sign("hobford_board_1", 2090, g - 200, "FREIGHT WINDOW: TOMORROW, NOON.", 360),
@@ -1743,8 +1743,10 @@ def downtown():
                    VILLAGE, "hobford_to_downtown"),
         *shaft_steps(DOWNTOWN, "downtown_stair", DOWNTOWN_SHAFT, g,
                      (464, 416, 368, 320, 272, 224, 176, 128)),
+        # The banks have uneven sides. The first row closes the gaps between
+        # the banks of the second row.
         *[object_art("fantasy_cave_slate_wall", x, g, 480, g - 64,
-                     name=f"slate bank {x}") for x in range(0, w, 480)],
+                     name=f"slate bank {x}") for x in (*range(240, w - 480, 480), *range(0, w, 480))],
         # Each facade includes its roof. Keep doors clear of porch posts and windows.
         *[part for home, label, look, left, width, height, door, sign in (
             ("hobford_schoolhouse", "SCHOOLHOUSE", "hill_village_guild_hall", 450, 264, 260, 588, 588),
