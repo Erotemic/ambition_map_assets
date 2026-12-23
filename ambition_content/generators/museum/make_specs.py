@@ -24,10 +24,13 @@ EARLY = "museum_early_works"
 PAIRS = "museum_alice_and_bob"
 MORNING = "museum_first_morning"
 
+# The May session at 54bf91b54f identifies the model. The art commits do not.
+MAY_ATTRIBUTION = "Likely GPT-5.5"
+
 # Select the work for this release. The other works go to the open stores.
 FEATURED = "shark"
 COLLECTION = {
-    "shark": ("Burning Flying Shark", "2026-05-16", "Artist unknown", 216),
+    "shark": ("Burning Flying Shark", "2026-05-16", MAY_ATTRIBUTION, 216),
     "watch": ("Lookout and Navigator", "2026-05-21", "Claude Opus 4.7", 280),
     "command": ("Admiral and Quartermaster", "2026-05-21", "Claude Opus 4.7", 280),
 }
@@ -115,7 +118,7 @@ def matinee(w, floor):
         ("label", "Goblin"), ("credit", "2026-05-03   Claude Opus 4.7"),
     ])
     yield from plaque("phantom", 1020, 173, 208, [
-        ("label", "AI Slop Zeta"), ("credit", "2026-05-03   Artist unknown"),
+        ("label", "AI Slop Zeta"), ("credit", f"2026-05-03   {MAY_ATTRIBUTION}"),
     ])
     yield ledge("Footlights", 176, 496, 928)
     yield prop("Projection booth", "museum_projector", 74, floor - 144, 144, 144)
@@ -131,7 +134,7 @@ def orrery(w, floor):
     yield resident("npc_geppetto", "art_museum_orrery", mid, floor, h=70)
     for number, x, key, date, credit in [
         (0, 496, "zero", "2026-05-03", "Claude Opus 4.7"),
-        (2, w - 496, "two", "2026-05-13", "Artist unknown"),
+        (2, w - 496, "two", "2026-05-13", MAY_ATTRIBUTION),
     ]:
         yield entity("SceneryCard", x-104, floor-268, 208, 200, id=key, kind="museum_case", depth=-8.0)
         yield prop(key, f"museum_{key}", x-64, floor-235, 128, 128)
