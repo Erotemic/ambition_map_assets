@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[5]
 sys.path.insert(0, str(ROOT / "tools/ambition_ldtk_tools/specs"))
 
 from district_kit import (
-    WALL, WORLDS, door, edge, ensure_world, make_rooms, prop, resident, room, run, sign, solid, start,
+    WALL, WORLDS, door, edge, ensure_world, entity, make_rooms, prop, resident, room, run, sign, solid, start,
 )
 
 WORLD = WORLDS / "museum.ldtk"
@@ -18,7 +18,9 @@ GENERATOR = Path(__file__).resolve().relative_to(ROOT).as_posix()
 FIRST = "museum_first_gallery"
 PAIRS = "museum_alice_and_bob"
 PAIRS_TITLE = "The Ascent of Sprite"
+MORNING = "museum_first_morning"
 FIRST_WIDTH = 1728
+PAIRS_WIDTH = 1344
 
 
 def plaque(key, x, y, width, lines):
@@ -59,12 +61,13 @@ def first_gallery():
 
 
 def procession():
-    w, h, floor = 1344, 640, 576
+    w, h, floor = PAIRS_WIDTH, 640, 576
     entities = [
         solid("floor", 0, floor, w, h - floor),
         solid("ceiling", 0, 0, w, 32),
         solid("west_wall", 0, 32, WALL, floor - 32 - 160),
-        solid("east_wall", w - WALL, 32, WALL, floor - 32),
+        solid("east_wall", w - WALL, 32, WALL, floor - 32 - 160),
+        edge("pairs_east", "The First Morning", w - WALL, floor, MORNING, "morning_west", h=160),
         edge("pairs_west", "First gallery", 0, floor, FIRST, "gallery_east", h=160),
         start(PAIRS, 120, floor),
     ]
@@ -90,9 +93,37 @@ def procession():
                 music="artists_guild_chiaroscuro", zoom=1.85, generator=GENERATOR)
 
 
+def first_morning():
+    # The floor in 8e0efb6e09 is 352 px below the top of the room.
+    w, h, floor = 1024, 384, 352
+    entities = [
+        solid("floor", 0, floor, w, h - floor),
+        solid("ceiling", 0, 0, w, WALL),
+        solid("west_wall", 0, WALL, WALL, floor - WALL - 160),
+        solid("east_wall", w - WALL, WALL, WALL, floor - WALL),
+        edge("morning_west", PAIRS_TITLE, 0, floor, PAIRS, "pairs_east", h=160),
+        start(MORNING, 72, floor),
+        prop("Diagnostic cart", "museum_wake_cart", 120, floor - 124, 192, 128),
+        # Place the one-way surface along the top of the straw.
+        entity("MovingPlatform", 152, floor - 50, 96, 16, id="morning_cart_deck",
+               name="Cart deck", speed=0.0, visual="none", one_way=True),
+        prop("Neural console", "lab_neural_console", 336, 235, 128, 128),
+        prop("The Creator", "museum_wake_creator", 416, floor - 88, 80, 96),
+        prop("The scout", "museum_wake_scout", 496, floor - 56, 48, 56),
+        prop("Genesis vat", "lab_genesis_vat", 560, 234, 128, 128),
+        prop("Power core", "lab_power_core", 744, 238, 128, 128),
+        resident("npc_geppetto", "art_museum_morning", 924, floor, h=70),
+        prop("Exhibit title", "village_dojo_sign_board", 302, 48, 420, 46),
+        sign("morning_title", 512, 54, "THE FIRST MORNING   |   2026-05-16   Claude Opus 4.7", 420),
+    ]
+    return room(MORNING, entities, at=(FIRST_WIDTH + PAIRS_WIDTH, 576 - floor),
+                size=(w, h), biome="lab", bg="#081E2C",
+                music="tech_bros_disruption", zoom=1.85, generator=GENERATOR)
+
+
 def main():
     paths = []
-    for rid, build in ((FIRST, first_gallery), (PAIRS, procession)):
+    for rid, build in ((FIRST, first_gallery), (PAIRS, procession), (MORNING, first_morning)):
         spec = Path(tempfile.gettempdir()) / f"{rid}.ron"
         spec.write_text(build())
         paths.append(spec)
