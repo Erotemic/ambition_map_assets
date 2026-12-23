@@ -117,7 +117,8 @@ ROOM_CALCULATOR = "math_hotel_room_calculator"
 ROOM_DEAD_COW = "math_hotel_room_dead_cow"
 ROOM_OVERFLOW = "math_hotel_room_overflow"
 ROOM_MONSTER = "math_hotel_room_monster"
-KNOWN_NUMBERS = (ROOM_HITCHHIKER, ROOM_GROTENDECK, ROOM_RAT, ROOM_BOOKS, ROOM_TECH_BRO, ROOM_PRINCE, ROOM_CALCULATOR, ROOM_DEAD_COW, ROOM_OVERFLOW, ROOM_MONSTER)
+ROOM_CURVE = "math_hotel_room_curve"
+KNOWN_NUMBERS = (ROOM_HITCHHIKER, ROOM_GROTENDECK, ROOM_RAT, ROOM_BOOKS, ROOM_TECH_BRO, ROOM_PRINCE, ROOM_CALCULATOR, ROOM_DEAD_COW, ROOM_OVERFLOW, ROOM_MONSTER, ROOM_CURVE)
 GIRDLE_APARTMENT, COURTYARD = "math_hotel_girdle_apartment", "math_hotel_courtyard"
 #: The addresses the authored rooms lead to.
 HOTEL_GROUND_FLOOR = "hotel/floor/0"
@@ -239,6 +240,7 @@ ROOMS_AT = {
     ROOM_DEAD_COW: (37136, 960, 448),
     ROOM_OVERFLOW: (38208, 1280, 640),
     ROOM_MONSTER: (39600, 1120, 576),
+    ROOM_CURVE: (40832, 960, 448),
     # The practice stage has a wing past each wall (`STAGE_WING`).
     HALL_STAGE: (6016, 1440 + 2 * 160, 800),
     # 160 wider than its art at the east end: ground past the mine's hole for
@@ -1062,7 +1064,7 @@ EDGE_OPENING = 64
 
 #: The lobby's door to the haunted spectral wing: a dark arch between the
 #: street door and the ballroom (`math_hotel_props.py` paints it).
-LOBBY_SPECTRAL_X, LOBBY_SPECTRAL_W = 144, 56
+LOBBY_SPECTRAL_X, LOBBY_SPECTRAL_W = 980, 56
 
 
 def floor_tiles(w, floor):
@@ -1086,14 +1088,13 @@ def hotel_lobby():
         solid("east_wall", w - WALL, INSIDE_CEILING, WALL, floor - 96 - INSIDE_CEILING - 16),
         door(f"{rid}_door", "out to Hotel Square", 40, floor, HOTEL_SQUARE, f"{rid}_street", height=114),
         edge(f"{rid}_east", "to rooms 1 to 6", w - WALL, floor - EDGE_H, EDGE_H, HOTEL_GROUND_FLOOR, "corridor_west", continuous=True),
-        pad(f"{rid}_staff", "staff door", 950, floor - 120, 60, 120, "Door",
+        pad(f"{rid}_staff", "staff door", 876, floor - 120, 60, 120, "Door",
             presentation="SceneArt"),
         door(f"{rid}_spectral", "into the haunted spectral wing", LOBBY_SPECTRAL_X, floor,
              haunted_wing.LANDING, f"{haunted_wing.LANDING}_entry", width=LOBBY_SPECTRAL_W, height=126, scene_art=True),
         door(f"{rid}_ballroom", "to the ballroom", 280, floor, BALLROOM, f"{BALLROOM}_door", width=88, height=120),
         f'( type: "PlayerStart", px: [120, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
         still("hotel_desk_top", 520, floor - 48, 240, 4),
-        framed("hotel_palm_east", "math_hotel_palm", 806, floor - 108),
         framed("hotel_lobby_chair", "math_hotel_chair", 394, floor - 82),
         wanderer("hotel_hylbert", "npc_davy_hylbert", 640, floor, dialogue="davy_hylbert"),
         (f'( type: "NpcSpawn", px: [224, {floor - 64}], size: [32, 64], fields: ( character_id: "npc_hotel_bellhop", '
@@ -1589,24 +1590,36 @@ def room_prince():
     """Room 9001: a prince who had room 9000, until a new guest came."""
     e, floor = guest_shell(ROOM_PRINCE, "blue")
     e += [piece("prince_trunk", "math_hotel_trunk", 230, floor), piece("prince_luggage", "math_hotel_luggage", 330, floor),
-          piece("prince_bed", "math_hotel_bed_double_claret", 640, floor), guest("npc_hotel_prince_vegetal", "hotel_room_9001", 510, floor)]
+          piece("prince_bed", "math_hotel_bed_double_claret", 640, floor), guest("npc_hotel_prince_fajita", "hotel_room_9001", 510, floor)]
     return ROOM_PRINCE, room(ROOM_PRINCE, e, None, theme=INTERIOR)
 
 
 #: Who is in room 58008, from the west. Two of them talk (`overheard.ron`,
 #: `hotel_calculator`).
-CALCULATOR_GUESTS = ("npc_valley_knight", "npc_history_hatshepsut_hats", "npc_primeval_dlamini", "npc_authority_lieutenant",
-                     "npc_neural_grandmother_cell", "dwarf_guard", "npc_station_reyes", "npc_history_edo_tea_keeper")
+#: The women of room 58008. Each has her stool and her own places to stand
+#: (`npc_lives.ron`, `calc_<name>_day`).
+CALCULATOR_GUESTS = ("reyes", "grandmother", "coulomba", "echo", "tea_keeper", "boudic_car", "celeste", "frida")
 
 
 def room_calculator():
-    """Room 58008: eight women who typed the number and turned the
-    calculator over."""
+    """Room 58008: eight women who typed the number and turned the calculator
+    over. They sit at one long table with tea, and walk about the room."""
     e, floor = guest_shell(ROOM_CALCULATOR, "green")
-    e += [piece("calculator_lamp", "math_hotel_floor_lamp", 180, floor), piece("calculator_table", "math_hotel_kitchen_table", 700, floor),
-          piece("calculator_armchair", "math_hotel_armchair", 1290, floor)]
-    e += [guest(who, "hotel_58008_" + who.removeprefix("npc_"), 300 + 128 * k, floor, facing="Right" if k < 4 else "Left")
-          for k, who in enumerate(CALCULATOR_GUESTS)]
+    table_x, table_w, top = 540, 360, floor - 29
+    place = lambda name, x: label(name, x, floor - 1, "", 1).replace("size: [1, 24]", "size: [1, 1]")  # noqa: E731
+    e += [piece("calculator_lamp", "math_hotel_floor_lamp", 1060, floor), curtains("calculator_window", 1, floor),
+          piece("calculator_armchair", "math_hotel_armchair", 1290, floor), piece("calculator_trunk", "math_hotel_trunk", 200, floor)]
+    e += [entity("Prop", table_x + 120 * k, top, 120, 29, name="calc_table" if k == 1 else f"calc_table_{k}", kind="port_tavern_table")
+          for k in range(3)]
+    e += [entity("Prop", x, top - h, w, h, name=f"calculator_{kind.removeprefix('port_tavern_')}_{x}", kind=kind)
+          for kind, w, h, xs in (("port_tavern_mug", 12, 12, (556, 610, 668, 726, 790, 846, 876)), ("port_tavern_meal", 34, 12, (630, 748, 806)))
+          for x in xs]
+    for k, who in enumerate(CALCULATOR_GUESTS):
+        seat = table_x + 11 + 46 * k
+        e += [entity("Prop", seat - 15, floor - 15, 30, 15, name=f"calc_seat_{k + 1}", kind="port_tavern_stool", draw="Structure"),
+              entity("NpcSpawn", seat - 16, floor - 64, 32, 64, character_id=f"npc_hotel_58008_{who}", brain_override="keeps_to_its_tasks",
+                     prompt="Talk", dialogue_id=f"hotel_58008_{who}")]
+    e += [place(f"calc_{spot}_{n}", x + 44 * (n - 1)) for spot, x in (("trunk", 300), ("window", 430), ("lamp", 990), ("armchair", 1200)) for n in (1, 2)]
     return ROOM_CALCULATOR, room(ROOM_CALCULATOR, e, None, theme=INTERIOR)
 
 
@@ -1634,8 +1647,18 @@ def room_monster():
     return ROOM_MONSTER, room(ROOM_MONSTER, e, None, theme=INTERIOR)
 
 
+def room_curve():
+    """Room 25519: Edward and Montgomery, who share a secret."""
+    e, floor = guest_shell(ROOM_CURVE, "blue")
+    e += [piece("curve_desk", "math_hotel_writing_desk", 250, floor), piece("curve_lamp", "math_hotel_floor_lamp", 350, floor),
+          piece("curve_trunk", "math_hotel_trunk", 700, floor), curtains("curve_window", 1, floor),
+          guest("npc_hotel_edward", "hotel_room_25519", 440, floor, facing="Right"),
+          guest("npc_hotel_montgomery", "hotel_room_25519", 560, floor, facing="Left")]
+    return ROOM_CURVE, room(ROOM_CURVE, e, None, theme=INTERIOR)
+
+
 KNOWN_NUMBER_ROOMS = (room_hitchhiker, room_grotendeck, room_rat, room_books, room_tech_bro, room_prince, room_calculator, room_dead_cow,
-                      room_overflow, room_monster)
+                      room_overflow, room_monster, room_curve)
 
 
 def girdle_apartment():
@@ -1692,32 +1715,41 @@ def courtyard():
     return rid, room(rid, e, None, theme=INTERIOR)
 
 
+#: The cabin's inside (x0, x1): the rest of its room is the shaft's walls. As
+#: `CABIN_X0`, `CABIN_X1` in `math_hotel_props.py`.
+CABIN_X0, CABIN_X1 = 128, 512
+
+
 def hotel_lift():
     """The lift's cabin, a room of its own (Jon, 2026-12-10: "You enter the
     lift (which should just be a room)"). One cabin stops at every floor: its
     doors open on the landing of the floor it stands at
     (`ambition_content::hotel::lift`). Its panel opens the keypad: go to a
-    floor, or find a room."""
+    floor, or find a room. The doors are in the middle, and the panel is to
+    their right (Jon, 2026-12-23)."""
     rid = LIFT
     _, w, h = ROOMS_AT[rid]
     floor = h - INSIDE_FLOOR
+    height = floor - INSIDE_CEILING
+    door_x = (CABIN_X0 + CABIN_X1) // 2 - 44
+    panel_x = 424
     e = [
-        f'( type: "Prop", px: [16, {INSIDE_CEILING}], size: [{w - 32}, {floor - INSIDE_CEILING}], fields: ( name: "lift_cabin", kind: "math_hotel_lift_cabin" ) ),',
+        f'( type: "Prop", px: [{CABIN_X0}, {INSIDE_CEILING}], size: [{CABIN_X1 - CABIN_X0}, {height}], fields: ( name: "lift_cabin", kind: "math_hotel_lift_cabin" ) ),',
         solid("floor", 0, floor, w, INSIDE_FLOOR),
         *floor_tiles(w, floor),
         solid("ceiling", 0, 0, w, INSIDE_CEILING),
-        solid("west_wall", 0, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
-        solid("east_wall", w - WALL, INSIDE_CEILING, WALL, floor - INSIDE_CEILING),
+        solid("west_wall", 0, INSIDE_CEILING, CABIN_X0, height),
+        solid("east_wall", CABIN_X1, INSIDE_CEILING, w - CABIN_X1, height),
         # The live route follows the cabin's stop. The default is floor 0.
-        door(f"{rid}_door", "out of the lift", 48, floor, HOTEL_GROUND_FLOOR, "lift_landing",
+        door(f"{rid}_door", "out of the lift", door_x, floor, HOTEL_GROUND_FLOOR, "lift_landing",
              width=88, height=156, scene_art=True),
-        lift_doors("cabin_lift_doors", 48, floor),
-        f'( type: "PlayerStart", px: [200, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
-        # The panel: a press on the lever under it opens the keypad for the
-        # body that pressed it.
-        piece("lift_panel", "math_hotel_lift_panel", w // 2 - 34, floor - 42),
-        (f'( type: "Switch", px: [{w // 2 - 12}, {floor - 40}], size: [24, 32], fields: ( id: "hotel_lift_panel", '
-         'name: "the lift panel", prompt: "Choose a floor", action: "Activate", target_encounter: "" ) ),'),
+        lift_doors("cabin_lift_doors", door_x, floor),
+        f'( type: "PlayerStart", px: [{CABIN_X0 + 48}, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
+        # The panel is what a body works: it opens the keypad for the body
+        # that pressed it.
+        piece("lift_panel", "math_hotel_lift_panel", panel_x, floor - 42),
+        (f'( type: "Switch", px: [{panel_x}, {floor - 64}], size: [68, 64], fields: ( id: "hotel_lift_panel", '
+         'name: "the lift panel", prompt: "Choose a floor", action: "Activate", target_encounter: "", prop: "lift_panel" ) ),'),
     ]
     return rid, room(rid, e, None, theme=INTERIOR)
 
