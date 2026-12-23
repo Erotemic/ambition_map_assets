@@ -115,6 +115,8 @@ LIFT_IMPULSE = -1600
 STACK_W, STACK_H = 400, 480
 #: Where the Boss stands on its top, right of its middle (the catalog's saddle).
 SADDLE_X = 140
+#: Where the player stands when the fight starts, 520 from the Boss.
+OPENING_X = 900
 #: Clause's drum kit on the east truss, this far east of the stage's middle:
 #: the band's drummer sits at it as the show opens
 #: (`ambition_content_modules::bossofthegame::BAND`; change the two together).
@@ -250,6 +252,9 @@ def stage():
     e = stage_floor_plan(rid, PLACEMENT, way_in=way_in,
                          # He briefs Full Stack before the first chord.
                          wakes_when="world.flag_set boss_vibe_kill_seen") + [
+        # Where the player walks to in the briefing: near the end of the truss,
+        # half a view from the Boss.
+        entity("DebugLabel", OPENING_X, truss - 24, 1, 1, name="boss_stage_opening_mark", text=""),
         # The band when the show is over: at its instruments on the trusses,
         # and willing to talk. The fight's agents leave as these arrive.
         *[entity("NpcSpawn", w // 2 + dx - 16, STAGE_FLOOR - STACK_H - 48, 32, 48, character_id=f"npc_{who}", prompt="Talk",
