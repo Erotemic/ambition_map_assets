@@ -83,6 +83,7 @@ UPPER_RIVER = "hobford_narrows"
 MILL_RACE = "hobford_mill_race"
 LOWER_RIVER = "hobford_clam_banks"
 SALT_RUN = "intro_salt_run"
+IRON_MINE = "hobford_iron_mine"
 MOOR = "intro_moor"
 BARROW = "intro_barrow"
 CAIRNFIELD = "intro_barrow_cairnfield"
@@ -200,6 +201,8 @@ GALLERY_H = 160
 ADIT_W = 960
 ADIT_FLOOR = 192
 MINE_SHAFT = (1248, 1408)
+#: The old iron mine's way down, in the meadow's low road.
+IRON_SHAFT = (2640, 2800)
 SALT_RUN_X = COUNTRY_X
 SALT_RUN_W = 3 * COUNTRY_W - 400 - (COUNTRY_W - 1840)
 
@@ -317,6 +320,8 @@ ROOMS_AT = {
     LOWER_RIVER: ((15200, RIVER_Y), (5440, 512)),
     SALT_ADIT: ((COUNTRY_X - ADIT_W, LOWER_Y + LOW_H), (ADIT_W, LOW_H)),
     SALT_RUN: ((SALT_RUN_X, LOWER_Y + LOW_H), (SALT_RUN_W, LOW_H)),
+    # Under the meadow's low road.
+    IRON_MINE: ((MEADOW_X + 1952, LOWER_Y + LOW_H), (2016, LOW_H)),
     # The town under the gate stack (not level 1).
     MARKET: ((GATE_STACK_WEST - MARKET_W, STREET_WORLD_Y - 608), (MARKET_W, 768)),
     UNDER_TOWN: ((GATE_STACK_WEST - MARKET_W, 896), (1600, 640)),
@@ -949,7 +954,13 @@ def meadow():
     terrace_x, terrace_y = approaches[4]
     e = [
         solid("gate_road_lip", w - WALL, hi, WALL, PRECINCT_H - hi),
-        solid("meadow_road", 0, lo, w, h - lo),
+        solid("meadow_road", 0, lo, IRON_SHAFT[0], h - lo),
+        solid("meadow_road_east", IRON_SHAFT[1], lo, w - IRON_SHAFT[1], h - lo),
+        ledge("iron_mine_grate", IRON_SHAFT[0] - 16, lo, IRON_SHAFT[1] - IRON_SHAFT[0] + 32),
+        object_art("fantasy_cave_granite_wall", IRON_SHAFT[0] - 24, h, IRON_SHAFT[1] - IRON_SHAFT[0] + 48, h - lo, name="iron_mine_cut"),
+        *drop_shaft_steps("meadow_to_iron_mine", IRON_SHAFT, range(lo + 48, h - 16, 48), h),
+        shaft_exit("meadow_to_iron_mine", "Down to the old iron mine", IRON_SHAFT, h - WALL, IRON_MINE, "iron_mine_to_meadow"),
+        *stake_board("iron_mine_sign", IRON_SHAFT[1] + 116, lo, "OLD IRON MINE", "DROP THROUGH"),
         edge("meadow_from_woods", "into the woodland", 0, lo, WOODS, "woods_to_meadow", h=LOW_FLOOR),
         solid("viaduct_east_abutment", 0, hi, WALL, PRECINCT_H - hi),
         open_edge("byway_meadow_to_forest", "the forest road", 0, hi, VIADUCT, "viaduct_to_meadow"),
@@ -2094,6 +2105,63 @@ def salt_run():
     ]
     return build(rid, e, "THE SALT MINE", "vault_in_the_dark", look="cave", bg="#0c0a08", dangerous=True,
                  extra=MINE_LIGHT)
+
+
+#: The iron mine's floors, west to east: (x0, x1, top). Between 1200 and 1488
+#: is the stope's bank (`slope`), which is its own ground.
+IRON_FLOORS = [(0, 560, 448), (560, 1040, 384), (1040, 1200, 448), (1488, 1696, 560), (1696, 2016, 448)]
+#: The boards left over its flooded stope: (x0, x1). Each gap is a run and a
+#: jump (112); a miss is a wade back up the bank.
+IRON_BOARDS = [(1312, 1392), (1504, 1584)]
+
+
+def iron_mine():
+    """The old iron mine under the meadow: worked out and let go. West, a
+    spur the rats have. East, a flooded stope crossed on what is left of its
+    staging, to the last shift's pay box. Optional, and made for one jump."""
+    rid = IRON_MINE
+    _, (w, h) = ROOMS_AT[rid]
+    shaft = tuple(x + ROOMS_AT[MEADOW][0][0] - ROOMS_AT[rid][0][0] for x in IRON_SHAFT)
+    walk = 448
+    check_reach(rid, [("spur", walk), ("landing", 384)])
+    foot = lambda x: min(560, walk + round((x - 1200) * 112 / 288) + 6)
+    gaps = [b - a for a, b in zip([1200, *(x1 for _, x1 in IRON_BOARDS)], [*(x0 for x0, _ in IRON_BOARDS), 1696])]
+    if max(gaps) > 112:
+        raise SystemExit(f"{rid}: a gap over the stope is more than one jump: {gaps}")
+    e = [
+        *[solid(f"floor_{n}", x0, top, x1 - x0, h - top) for n, (x0, x1, top) in enumerate(IRON_FLOORS)],
+        solid("west_end", 0, 0, WALL, walk),
+        solid("east_end", w - WALL, 0, WALL, walk),
+        # The spur is low; the stope goes up to the old stopes' roof.
+        solid("roof_west", 0, 0, 560, 256),
+        solid("roof_landing_west", 560, 0, shaft[0] - 560, ROOF),
+        solid("roof_landing_east", shaft[1], 0, 1040 - shaft[1], ROOF),
+        solid("roof_walk", 1040, 0, 160, 256),
+        solid("roof_stope", 1200, 0, 496, 128),
+        solid("roof_east", 1696, 0, w - 1696, 224),
+        *[object_art("fantasy_cave_granite_wall", x, h, 877, 640, name=f"mine rock {n}") for n, x in enumerate((0, 570, 1139))],
+        shaft_exit("iron_mine_to_meadow", "Up to the meadow", shaft, 0, MEADOW, "meadow_to_iron_mine"),
+        *shaft_steps(rid, "iron_mine_to_meadow", shaft, 384, (320, 256, 192, 128)),
+        water(f"{rid}_stope", 1440, 540, 256, 20),
+        # The near side is a bank: a body that misses walks back out of the water.
+        slope("stope_bank", 1200, walk, 1488, 560),
+        *[part for n, (x0, x1) in enumerate(IRON_BOARDS)
+          for part in (ledge(f"stope_board_{n}", x0, walk, x1 - x0),
+                       *(house_prop("fantasy_joinery_post", x, foot(x), 15, foot(x) - walk, name=f"stope post {n} {x}", structure=True)
+                         for x in (x0 + 4, x1 - 19)))],
+        enemy("iron_mine_rat", "giant_rat", 250, walk, 40, 32),
+        entity("NpcSpawn", 1590, 546, 20, 14, patrol_radius=48, character_id="wild_toad", brain_override="patrol_peaceful"),
+        entity("PickupSpawn", 72, walk - 28, 24, 24, name="a miner's dropped coins", kind="currency:8"),
+        entity("ChestSpawn", 1850, walk - 58, 76, 58, name="the last shift's pay box", reward="currency:30"),
+        object_art("hill_freight_crates", 420, walk, 106, 68, name="ore crates"),
+        *lamp("spur", 330, walk - 150, walk),
+        *lamp("landing", 1016, 384 - 160, 384),
+        *lamp("walk", 1130, walk - 150, walk),
+        *lamp("pay", 1760, walk - 150, walk),
+        *slate("iron_mine_notice", 906, 384 - 84, "SEAM LOST. WATER EAST", 180),
+        start(rid, 900, 384),
+    ]
+    return build(rid, e, "THE OLD IRON MINE", "vault_in_the_dark", look="cave", bg="#0c0a08", dangerous=True, extra=MINE_LIGHT)
 
 
 # -------------------------------------------------------------- the fell
@@ -3672,7 +3740,7 @@ ROOMS = {
     VIADUCT: viaduct, MEADOW: meadow, LOW_MEADOW: lower_meadow, WOODS: woods, VILLAGE: village, GUILD: guild_room,
     MILLSTREAM: millstream, DOWNTOWN: downtown, FALLS: headwaters,
     **{rid: lambda rid=rid: river_reach(rid) for rid in (UPPER_RIVER, MILL_RACE, LOWER_RIVER)},
-    SALT_ADIT: salt_adit, WORKSHOP: workshop, MARKET: market, UNDER_TOWN: culvert, SALT_RUN: salt_run,
+    SALT_ADIT: salt_adit, IRON_MINE: iron_mine, WORKSHOP: workshop, MARKET: market, UNDER_TOWN: culvert, SALT_RUN: salt_run,
 }
 
 
