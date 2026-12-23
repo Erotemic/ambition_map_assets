@@ -21,4 +21,7 @@ BLURB = {
     "neural_echo_chamber": (
         "WHERE: the Echo Chamber, up on the deck of the Weights. WHEN: the same as always.",
         "FACT: every screen says what you said."),
+    "neural_register": (
+        "WHERE: the Register, a sealed memory cell behind the Weights. WHEN: the count is always running.",
+        "FACT: eight cells hold a number up to 255; one more, and it is zero again."),
 }

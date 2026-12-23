@@ -36,6 +36,9 @@ SCENERY = {
     "neural_echo_chamber": [
         ("neural_echo_screens", 16, 32),
     ],
+    "neural_register": [
+        ("neural_register_cells", 288, 44),
+    ],
 }
 
 
