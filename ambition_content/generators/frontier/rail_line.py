@@ -1,0 +1,192 @@
+"""The passenger lines: a track to walk on, the stations, and the trains that
+run between them.
+
+Three lines go round the belt from Halfway Siding to the dunes behind it. They
+meet at Dry Dock and at the Capital, and the parked Number 9 closes what is
+left of the ring. Each line has one train, which goes out and comes back. The
+lines have one period, and at a station that two lines share, one train has
+left before the other arrives.
+
+A train is a set of moving platforms, one for each surface a body can stand
+on. Each has its own copy of the line, moved by its place in the train, and
+each room has its own copies, moved by the room's place. The line is a
+`Shuttle` with waits, so the day clock says where the train is: its cars stop
+together, and all the rooms agree. The art is
+`targets/props/frontier_line_train.py`; the heights and lengths are its.
+"""
+
+from dataclasses import dataclass
+
+from district_kit import WALL, entity, prop, sign, start
+
+WIDTH = 4096
+RAIL = 720
+#: A car's floor is a small hop above a station platform, so a train that
+#: leaves takes only the people who boarded it.
+PLATFORM = 620
+FLOOR = 608
+ROOF = 480
+ROAD = 1408
+STAIR_FALL = 0.4
+#: The opening in the track that the stair goes down through.
+HATCH = 64
+
+#: Each surface of the train: its name, its x from the train's west end, its
+#: top, its width, and the art that is drawn from it.
+SURFACES = (
+    ("coach_1", 0, FLOOR, 608, "frontier_line_coach_1"),
+    ("coach_1_roof", 6, ROOF, 548, "none"),
+    ("coach_2", 608, FLOOR, 608, "frontier_line_coach_2"),
+    ("coach_2_roof", 614, ROOF, 548, "none"),
+    ("flat", 1216, FLOOR, 528, "frontier_line_flat"),
+    ("flat_crates", 1516, 544, 160, "none"),
+    ("box", 1744, ROOF, 480, "frontier_line_box"),
+    ("engine", 2248, 528, 230, "frontier_line_engine"),
+    ("engine_hatch", 2420, 492, 56, "none"),
+    ("engine_cab", 2488, 448, 150, "none"),
+    ("engine_boiler", 2638, 528, 300, "none"),
+)
+
+#: The belt's rooms that a line can use, from west to east. The Number 9 is
+#: parked between the last and the first.
+ROOMS = (
+    "frontier_belt_siding_platform", "frontier_belt_cinder_reach", "frontier_belt_dry_dock_platform",
+    "frontier_belt_sage_basin", "frontier_belt_glass_flats", "frontier_belt_red_mesa",
+    "frontier_capital_rail_cut", "frontier_belt_capital_platform", "frontier_belt_capital_freight",
+    "frontier_belt_east_dunes", "frontier_belt_copper_platform", "frontier_belt_outer_salt",
+    "frontier_belt_west_salt", "frontier_belt_siding_west",
+)
+SIDING, CINDER, DRY_DOCK, _, _, RED_MESA, _, CAPITAL, _, _, COPPER, _, _, SIDING_WEST = ROOMS
+
+#: Each station: the x of its platform in its room and the platform's width,
+#: and the x where a train's west end stands.
+STATIONS = {
+    SIDING: (0, 1380, 150),
+    CINDER: (224, 720, 264),
+    DRY_DOCK: (64, 1380, 214),
+    RED_MESA: (1280, 720, 1320),
+    CAPITAL: (64, 1380, 214),
+    COPPER: (64, 1380, 214),
+    SIDING_WEST: (500, 720, 540),
+}
+
+#: `STOP_ACCELERATION` in `ambition_platformer2d_core::kinematic_path`.
+ACCELERATION = 160
+#: The seconds between two times that a train leaves the same end of its line.
+PERIOD = 128
+
+
+@dataclass(frozen=True)
+class Line:
+    """`stops` are the stations from west to east and their waits. The wait at
+    the west end is `None`: it is what is left of the period."""
+
+    name: str
+    speed: int
+    stops: tuple
+
+    def room_at(self, rid):
+        return ROOMS.index(rid) * WIDTH
+
+    def places(self):
+        """`(x, wait)` of the train's west end at each stop, on the ring."""
+        at = [self.room_at(rid) + STATIONS[rid][2] for rid, _ in self.stops]
+        travel = sum((b - a) / self.speed + self.speed / ACCELERATION for a, b in zip(at, at[1:]))
+        waits = [wait for _, wait in self.stops]
+        first = PERIOD - 2 * travel - 2 * sum(waits[1:-1]) - waits[-1]
+        if first < 6 or any(b - a < self.speed ** 2 / ACCELERATION for a, b in zip(at, at[1:])):
+            raise SystemExit(f"{self.name}: the line does not fit in {PERIOD} s ({first:.1f} s at the west end)")
+        return list(zip(at, [round(first, 3), *waits[1:]]))
+
+    def shows_in(self, rid):
+        """Does the train pass through the room?"""
+        west, east = (ROOMS.index(self.stops[end][0]) for end in (0, -1))
+        return west <= ROOMS.index(rid) <= east
+
+
+LINES = (
+    Line("frontier_siding_line", 420, ((SIDING, None), (CINDER, 8), (DRY_DOCK, 14))),
+    Line("frontier_mesa_line", 600, ((DRY_DOCK, None), (RED_MESA, 8), (CAPITAL, 14))),
+    Line("frontier_salt_line", 600, ((CAPITAL, None), (COPPER, 8), (SIDING_WEST, 6))),
+)
+
+
+def hidden(name, x, y, w, h=12, one_way=True):
+    return entity("MovingPlatform", x, y, w, h, id=name, name=name, visual="none", one_way=one_way, speed=0.0)
+
+
+def trains(rid):
+    """The room's copies of the lines that pass through it, and their trains.
+    A car's id starts with its line, so the state of a rail section
+    (`rail_<line>`) holds all of the train."""
+    made = []
+    for line in LINES:
+        if not line.shows_in(rid):
+            continue
+        places = [(x - line.room_at(rid), wait) for x, wait in line.places()]
+        for name, x, top, w, visual in SURFACES:
+            car = f"{line.name}_{rid}_{name}"
+            points = ";".join(f"{at + x + w // 2},{top + 8},{wait}" for at, wait in places)
+            # The box is where the editor shows the car; in play the clock says.
+            shown = min(STATIONS.get(rid, (0, 0, 400))[2] + x, WIDTH - w)
+            made += [
+                entity("KinematicPath", shown, top, 16, 16, name=f"{line.name} {name} path", id=f"{car}_path",
+                       points=points, speed=line.speed, mode="Shuttle"),
+                entity("MovingPlatform", shown, top, w, 16, id=car, name=f"{line.name} {name}",
+                       path_id=f"{car}_path", one_way=True, visual=visual),
+            ]
+    return made
+
+
+def stair(x):
+    """From a platform's east end at `x` down to the road."""
+    foot = x + 200 + round((ROAD - PLATFORM) / STAIR_FALL)
+    return [
+        prop("platform_stair", "frontier_line_stair", x, PLATFORM - 8, 2178, 796),
+        entity("SurfaceChain", x, PLATFORM, 16, 16, name="station stair to the road",
+               points=f"{x},{PLATFORM}; {x + 200},{PLATFORM}; {foot},{ROAD}",
+               boarding="up", fill=False, visual="none"),
+        sign("stair_foot", foot - 60, ROAD - 128, "↑  STATION STAIR", 300),
+    ]
+
+
+def track(rid, opening=None):
+    """The track's deck, with an opening of `HATCH` at `opening`."""
+    if opening is None:
+        return [hidden(f"{rid}_track", 0, RAIL, WIDTH)]
+    return [hidden(f"{rid}_track_west", 0, RAIL, opening),
+            hidden(f"{rid}_track_east", opening + HATCH, RAIL, WIDTH - opening - HATCH)]
+
+
+def platform(rid):
+    x, w, _ = STATIONS[rid]
+    art = "frontier_line_platform" if w == 1380 else "frontier_line_halt"
+    return [
+        prop("station_platform", art, x, PLATFORM - 8, w, 108),
+        # Solid: a drop through a car's floor stops on the platform.
+        hidden(f"{rid}_platform_deck", x, PLATFORM, w, one_way=False),
+        start(rid, x + 176, PLATFORM),
+    ]
+
+
+def halt_steps(rid):
+    """The crate between the rails and each end of a halt. A walker on the
+    rails goes up over the halt, not under it."""
+    x, w, _ = STATIONS[rid]
+    return [part for side, at in (("west", x - 64), ("east", x + w)) for part in (
+        prop(f"halt_step_{side}", "frontier_loose_crate", at, RAIL - 64, 64, 64),
+        hidden(f"{rid}_halt_step_{side}", at, RAIL - 64, 64, 64, one_way=False),
+    )]
+
+
+def railway(rid):
+    """The room's track, station and trains. A long platform has a stair to the
+    road, which goes down through the track: a body on the stair must not land
+    on the deck. A halt has a crate at each end to step up on."""
+    if rid not in STATIONS:
+        return [*track(rid), start(rid, 176, RAIL), *trains(rid)]
+    x, w, _ = STATIONS[rid]
+    if w == 1380:
+        opening = x + w + 200 + round((RAIL - PLATFORM) / STAIR_FALL)
+        return [*platform(rid), *track(rid, opening), *stair(x + w), *trains(rid)]
+    return [*platform(rid), *track(rid), *halt_steps(rid), *trains(rid)]

@@ -1,5 +1,8 @@
 """Place the two continuous routes under the Frontier towns."""
 
+import cinder_reach
+import rail_line
+import red_mesa
 from district_kit import WALL, entity, prop, room, sign, solid, start
 
 TAIL = "frontier_freight_tail"
@@ -15,6 +18,9 @@ DECK = 608
 ROAD = 1408
 HEIGHT = 1536
 WIDTH = 4096
+#: The stretches that have their own land. A module gives the room's `RID`,
+#: `HEIGHT` and `BIOME`, and `segment`, which places the room's edges on it.
+LANDS = {land.RID: land for land in (cinder_reach, red_mesa)}
 CARS_AT = ((0, 2400), (2400, 2800), (5200, 2400))
 WEST = ("frontier_belt_west_salt", "frontier_belt_siding_west")
 EAST = (
@@ -108,40 +114,41 @@ def viaduct(width):
 
 
 def segment(rid):
-    i = LINE.index(rid)
-    car_starts = (0, 704, 1408, 2112, 2816, WIDTH - 608)
-    scenery = viaduct(WIDTH)
-    cars = []
-    for n, x in enumerate(car_starts):
-        kind = ("frontier_belt_passenger", "frontier_belt_luggage", "frontier_belt_observation")[(i + n) % 3]
-        cars += [prop(f"coach_{n}", kind, x, DECK, 608, 112),
-                 hidden_deck(f"coach_roof_{n}", x, DECK, 608)]
-    connections = [
-        seam(rid, "rail", "west", 0, DECK), seam(rid, "rail", "east", WIDTH - WALL, DECK),
-        start(rid, 176, DECK),
-    ]
-    if rid in STOPS:
-        cars += [
-            prop("station_service_stair", "frontier_belt_service_stair", 240, DECK, 2296, 800),
-            entity("SurfaceChain", 240, DECK, 16, 16, name="station stair to the road",
-                   points="240,608; 440,608; 2440,1408; 2536,1408",
-                   boarding="up", fill=False, visual="none"),
+    """A stretch of the belt: the viaduct, the road and what stands on them.
+    The rails end at the parked Number 9, whose walk is at a car's floor."""
+    west = rail_line.PLATFORM if rid == SIDING else rail_line.RAIL
+    seams = [seam(rid, "rail", "west", 0, west)]
+    if rid == rail_line.SIDING_WEST:
+        x = WIDTH - 608
+        seams += [
+            prop("parked_coach", "frontier_belt_passenger", x, DECK, 608, 112),
+            hidden_deck(f"{rid}_parked_coach_roof", x, DECK, 608),
+            prop("parked_coach_step", "frontier_loose_crate", x - 72, rail_line.RAIL - 64, 64, 64),
+            hidden_deck(f"{rid}_parked_coach_step_top", x - 72, rail_line.RAIL - 64, 64),
+            seam(rid, "rail", "east", WIDTH - WALL, DECK),
         ]
-        for x, zone, target, target_zone, label in STOPS[rid]:
-            connections += stairs(zone, label, x, DECK, target, target_zone)
-        connections.append(sign("desert_approach", 2500, ROAD - 128, "↑  STATION STAIR", 300))
     else:
-        scenery.append(prop("mileboard", "frontier_belt_mileboard", 2992, ROAD - 84, 96, 84))
+        seams.append(seam(rid, "rail", "east", WIDTH - WALL, rail_line.RAIL))
+    for x, zone, target, target_zone, label in STOPS.get(rid, ()):
+        seams += stairs(zone, label, x, rail_line.PLATFORM, target, target_zone)
+    if rid in LANDS:
+        return LANDS[rid].segment([
+            *seams, seam(rid, "road", "west", 0, ROAD), seam(rid, "road", "east", WIDTH - WALL, ROAD),
+        ])
+    extra = []
+    if rid not in STOPS:
+        extra.append(prop("mileboard", "frontier_belt_mileboard", 2992, ROAD - 84, 96, 84))
     if rid == "frontier_belt_capital_freight":
-        connections.append(entity("NpcSpawn", 1616, DECK - 30, 32, 30, character_id="crow",
-                                  brain_override="stand_still"))
-    return [*scenery, *cars, *desert(rid, WIDTH), *connections]
+        extra.append(entity("NpcSpawn", 1616, rail_line.RAIL - 30, 32, 30, character_id="crow",
+                            brain_override="stand_still"))
+    return [*viaduct(WIDTH), *extra, *seams, *rail_line.railway(rid), *desert(rid, WIDTH)]
 
 
 def rooms(generator):
     for rid in (*WEST, *EAST):
         x, w = POSITIONS[rid]
         backdrop = "frontier_rail_belt_city" if rid in (CAPITAL, COPPER, RAIL_CUT, "frontier_belt_capital_freight") else "frontier_rail_belt"
-        yield rid, room(rid, segment(rid), at=(x, 0), size=(w, HEIGHT), biome="frontier",
+        yield rid, room(rid, segment(rid), at=(x, 0), size=(w, LANDS[rid].HEIGHT if rid in LANDS else HEIGHT),
+                        biome=LANDS[rid].BIOME if rid in LANDS else "frontier",
                         music="halfway_siding", bg="#b88a68", title=None, generator=generator, zoom=2.0,
                         extra=f'backdrop: "{backdrop}",')
