@@ -51,7 +51,8 @@ a solid wall with one opening, and a door in the opening.
 
 A room that is in the map already is replaced. A room names doors in rooms
 that are made after it, so the map is whole only after the last room: run
-`--apply` to make all seven, in order. The central hub is not replaced, so
+`--apply` to make all seven, in order. When all seven are in the map, add
+`--rooms=<room>,<room>` to make only those rooms again. The central hub is not replaced, so
 its door stays.
 """
 from __future__ import annotations
@@ -71,11 +72,13 @@ TOOL_SPECS = TOOL_ROOT / "specs"
 SPEC_OUT = Path(tempfile.gettempdir()) / "ambition_noodly_temple_specs"
 SPEC_OUT.mkdir(exist_ok=True)
 TOOLS = TOOL_ROOT
-if str(TOOLS) not in sys.path:
-    sys.path.insert(0, str(TOOLS))
+for tools in (TOOL_SPECS, TOOLS):
+    if str(tools) not in sys.path:
+        sys.path.insert(0, str(tools))
 
 from ambition_ldtk_tools.area.structure import beam, intgrid_ron, post  # noqa: E402
 from ambition_ldtk_tools.ldtk.paths import default_sandbox_ldtk, default_worlds_dir  # noqa: E402
+from district_kit import selected_rooms  # noqa: E402
 
 #: The noodle dimension's world file: the rooms of the temple.
 LDTK = default_worlds_dir() / "noodle.ldtk"
@@ -643,8 +646,16 @@ def hub_door_is_placed():
 
 def main(argv):
     made = []
-    for build in ROOMS:
-        rid, text = build()
+    built = [build() for build in ROOMS]
+    entrance = built[0][0]
+    wanted = selected_rooms(argv)
+    unknown = (wanted or set()) - {rid for rid, _text in built}
+    if unknown:
+        print(f"no such room here: {', '.join(sorted(unknown))}")
+        return 2
+    for rid, text in built:
+        if wanted is not None and rid not in wanted:
+            continue
         path = SPEC_OUT / f"{rid}_area.ron"
         path.write_text(text)
         made.append(path)
@@ -655,7 +666,7 @@ def main(argv):
             return 2
         for path in made:
             spec = path
-            if path == made[0]:
+            if path.name == f"{entrance}_area.ron":
                 # The hub is in another file, and its door is there already:
                 # make the narthex without the link that would place it.
                 spec = Path(tempfile.mkdtemp()) / path.name
@@ -668,7 +679,7 @@ def main(argv):
             # enough that the room was written.
             if done.returncode != 0 and (path == made[-1] or "wrote new level" not in done.stdout + done.stderr):
                 return done.returncode
-        for x, top, bottom in BELFRY_LADDERS:
+        for x, top, bottom in BELFRY_LADDERS if wanted is None or "noodly_belfry" in wanted else ():
             done = subprocess.run([sys.executable, "-m", "ambition_ldtk_tools", "intgrid", "paint",
                                    "--ldtk", str(LDTK), "--level", "noodly_belfry", "--layer", "Climbable",
                                    "--value", "1", "--px", f"{x},{top}", "--size", f"32,{bottom - top}",

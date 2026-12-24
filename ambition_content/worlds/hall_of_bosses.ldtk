@@ -11,7 +11,7 @@
 	"iid": "ambition-hall-of-bosses-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 2109384,
+	"nextUid": 2109409,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -24879,6 +24879,37 @@
 							"defUid": 4002,
 							"px": [0,0],
 							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "hall_royal_vault_view", "__tile": null, "defUid": 4003, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hall_royal_vault_view"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "the king's vault", "__tile": null, "defUid": 4004, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["the king's vault"]
+								}] },
+								{ "__identifier": "mode", "__type": "String", "__value": "Default", "__tile": null, "defUid": 4005, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Default"]
+								}] },
+								{ "__identifier": "priority", "__type": "Int", "__value": 1, "__tile": null, "defUid": 4329, "realEditorValues": [{ "id": "V_Int", "params": [1] }] },
+								{ "__identifier": "target_offset_y", "__type": "Float", "__value": -120.0, "__tile": null, "defUid": 4332, "realEditorValues": [{ "id": "V_Float", "params": [-120.0] }] }
+							]
+						},
+						{
+							"__identifier": "CameraZone",
+							"__grid": [0,0],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#86A8E7",
+							"__worldX": 1792,
+							"__worldY": 0,
+							"iid": "CameraZone-2109408",
+							"width": 1536,
+							"height": 576,
+							"defUid": 4002,
+							"px": [0,0],
+							"fieldInstances": [
 								{ "__identifier": "id", "__type": "String", "__value": "hall_barrow_king_tomb_camera", "__tile": null, "defUid": 4003, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["hall_barrow_king_tomb_camera"]
@@ -24891,6 +24922,84 @@
 									"id": "V_String",
 									"params": ["Default"]
 								}] }
+							]
+						}
+					]
+				},
+				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"iid": "AmbitionLabels-2109071",
+					"layerDefUid": 6802,
+					"intGridCsv": [],
+					"__cWid": 96,
+					"__cHei": 36,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"levelId": 2109029,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"autoLayerTiles": [],
+					"seed": 108725,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [5,17],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 1876,
+							"__worldY": 278,
+							"iid": "DebugLabel-109967",
+							"width": 496,
+							"height": 24,
+							"defUid": 2007,
+							"px": [84,278],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "royal_vigil_inscription", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["royal_vigil_inscription"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "JUMP THE TREMORS. LEAVE THE LAMP'S MARKS.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["JUMP THE TREMORS. LEAVE THE LAMP'S MARKS."]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [19,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 2110,
+							"__worldY": 40,
+							"iid": "DebugLabel-108742",
+							"width": 900,
+							"height": 24,
+							"defUid": 2007,
+							"px": [318,40],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "hall_barrow_king_tomb_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hall_barrow_king_tomb_title"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "THE BARROW KING (PRACTICE)", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["THE BARROW KING (PRACTICE)"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
 							]
 						}
 					]
@@ -25742,84 +25851,6 @@
 					"overrideTilesetUid": null,
 					"gridTiles": [],
 					"entityInstances": []
-				},
-				{
-					"__identifier": "AmbitionLabels",
-					"__type": "Entities",
-					"iid": "AmbitionLabels-2109071",
-					"layerDefUid": 6802,
-					"intGridCsv": [],
-					"__cWid": 96,
-					"__cHei": 36,
-					"__gridSize": 16,
-					"__opacity": 1,
-					"__pxTotalOffsetX": 0,
-					"__pxTotalOffsetY": 0,
-					"__tilesetDefUid": null,
-					"__tilesetRelPath": null,
-					"levelId": 2109029,
-					"pxOffsetX": 0,
-					"pxOffsetY": 0,
-					"visible": true,
-					"optionalRules": [],
-					"autoLayerTiles": [],
-					"seed": 108725,
-					"overrideTilesetUid": null,
-					"gridTiles": [],
-					"entityInstances": [
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [5,17],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 1876,
-							"__worldY": 278,
-							"iid": "DebugLabel-109967",
-							"width": 496,
-							"height": 24,
-							"defUid": 2007,
-							"px": [84,278],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "royal_vigil_inscription", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["royal_vigil_inscription"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "JUMP THE TREMORS. LEAVE THE LAMP'S MARKS.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["JUMP THE TREMORS. LEAVE THE LAMP'S MARKS."]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [19,2],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 2110,
-							"__worldY": 40,
-							"iid": "DebugLabel-108742",
-							"width": 900,
-							"height": 24,
-							"defUid": 2007,
-							"px": [318,40],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "hall_barrow_king_tomb_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["hall_barrow_king_tomb_title"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "THE BARROW KING (PRACTICE)", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["THE BARROW KING (PRACTICE)"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						}
-					]
 				},
 				{
 					"__identifier": "Structure",
