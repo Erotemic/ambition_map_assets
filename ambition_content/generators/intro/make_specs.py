@@ -2965,6 +2965,10 @@ def royal_tomb_floor(placement, ids="royal"):
     g = ROYAL_FLOOR
     e = [
         solid("tomb_floor", 0, g, ROYAL_W, ROYAL_H - g),
+        # The king is most of the height of his vault. A view centred on you shows
+        # the brick under the floor, and his crown and his words are cut off.
+        entity("CameraZone", 0, 0, ROYAL_W, ROYAL_H, id=f"{ids}_vault_view", name="the king's vault", mode="Default",
+               priority=1, target_offset_y=-120),
         ledge("royal_west_plinth", 482, g - 64, 128),
         ledge("royal_east_plinth", 994, g - 64, 128),
         entity("BossSpawn", 796, g - 184, 88, 184, name="The Barrow King",
