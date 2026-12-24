@@ -170,6 +170,10 @@ SHAFT_X = 576
 EDGE_FEET = 68
 
 
+#: Not here while the comet has its guests (`comet/make_specs.py`, `AT_DINNER`).
+NOT_AT_DINNER = "not world.flag_set comet_guests_ready or world.flag_set comet_dinner_over"
+
+
 def build(rid, entities, title, music=TOWN_MUSIC, biome=BIOME, **kw):
     at, size = ROOMS_AT[rid]
     # The room's scenery (`props.py`) is listed first: it draws behind.
@@ -317,7 +321,7 @@ def patent_office():
         ledge("archive_step", 736, floor - 48, 64),
         ledge("file_cabinets", 816, floor - 96, 176),
         ledge("archive_gallery", gallery_left, gallery_top, w - WALL - gallery_left),
-        resident("special_patent_clerk", "eureka_patent_clerk", 640, floor),
+        resident("special_patent_clerk", "eureka_patent_clerk", 640, floor, present_when=NOT_AT_DINNER),
         sign("patent_sign_rules", 520, ceiling + 40, "All applications are processed relative to the applicant.", 520),
     ]
     return build(rid, e, None, music=PATENT_MUSIC)
@@ -396,7 +400,7 @@ def observatory():
         *[ledge(f"stair_{k + 1}", x, floor - 80 * (k + 1), 160) for k, x in enumerate((240, 480, 720, 960, 720, 480, 240))],
         *[ledge(f"viewing_stair_{i + 1}", x0, y, x1 - x0) for i, (x0, x1, y) in enumerate(viewing_stair)],
         ledge("telescope_platform", 320, platform, 480),
-        resident("npc_carl_stargan", "eureka_stargan", 560, platform),
+        resident("npc_carl_stargan", "eureka_stargan", 560, platform, present_when=NOT_AT_DINNER),
         sign("dome_sign_slit", 640, 72, "The station: a pale dot, directly overhead", 440),
     ]
     return build(rid, e, None, music=DOME_MUSIC, extra=ladder)

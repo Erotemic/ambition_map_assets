@@ -285,6 +285,10 @@ def landing_pad():
     return build(rid, e, "PAD THREE", TOWN_MUSIC)
 
 
+#: Not here while the comet has its guests (`comet/make_specs.py`, `AT_DINNER`).
+NOT_AT_DINNER = "not world.flag_set comet_guests_ready or world.flag_set comet_dinner_over"
+
+
 def main_street():
     rid = MAIN
     w, h = ROOMS_AT[rid][1]
@@ -424,7 +428,7 @@ def wet_whistle():
         start(rid, 150, floor),
         # Mae behind the bar; Elias at a table.
         resident("npc_frontier_barkeep", "frontier_barkeep", 884, floor),
-        resident("npc_frontier_prospector", "frontier_prospector", 380, floor),
+        resident("npc_frontier_prospector", "frontier_prospector", 380, floor, present_when=NOT_AT_DINNER),
         # The evening of the date (`cutscenes/west.ron`): where Fia and Galwah
         # stand, and the two at the back table.
         *(entity("DebugLabel", x, floor - 24, 1, 1, name=name, text="") for name, x in (("whistle_galwah", 706), ("whistle_fia", 746))),
