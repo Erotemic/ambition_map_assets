@@ -318,6 +318,14 @@ def ward(rid, spec):
     return (left, top, w, h), entities, paint, doors
 
 
+#: Who lives behind a street door (`npc_lives.ron`): the mark on its floor.
+HOMES = {
+    "frontier_capital_lobby_arcade_grocer": "rima_home_arrival",
+    "frontier_capital_lobby_arcade_lodging": "nell_home_arrival",
+    "frontier_capital_lobby_cliff_block_1_0": "merritt_home_arrival",
+}
+
+
 def lobby(entrance, ward_rid, ward_zone, at):
     rid = lobby_id(entrance)
     w, h, floor = LOBBY_W, LOBBY_H, LOBBY_FLOOR
@@ -328,6 +336,7 @@ def lobby(entrance, ward_rid, ward_zone, at):
         solid("ceiling", 0, 0, w, WALL),
         door(f"{rid}_door", "out to the street", w // 2 - 24, floor, ward_rid, ward_zone),
         start(rid, w // 2 + 120, floor),
+        *([entity("DebugLabel", w // 2 + 200, floor - 24, 1, 1, name=HOMES[rid], text="")] if rid in HOMES else []),
     ], at=at, size=(w, h), biome="frontier_interior", music="halfway_siding", bg="#473830",
         title=None, generator=GENERATOR_NAME, zoom=1.7, extra='backdrop: "frontier_interior",')
 

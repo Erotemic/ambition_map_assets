@@ -1,5 +1,6 @@
 """Place the railway approach and the first blocks of the Western capital."""
 
+import capital_home
 import gates
 import rail_belt
 
@@ -8,7 +9,7 @@ from district_kit import WALL, door, edge, entity, ledge, prop, resident, room, 
 TERMINUS = "frontier_capital_terminus"
 MARKET = "frontier_capital_market"
 SALVAGE = "frontier_capital_salvage"
-WORKSHOP = "frontier_capital_workshop"
+WORKSHOP = capital_home.ROOM
 WATERWORKS = "frontier_capital_waterworks"
 CIVIC = "frontier_capital_civic"
 COPPER_WARD = "frontier_capital_copper_ward"
@@ -27,7 +28,7 @@ ROOMS = {
     CIVIC: ((31776, -1536), (CIVIC_W, 768)),
     COPPER_WARD: ((rail_belt.POSITIONS[rail_belt.COPPER][0], -1536), (COPPER_W, 768)),
     HEIGHTS: ((31776, -2176), (1984, 640)),
-    WORKSHOP: ((25600, -2336), (1280, 640)),
+    WORKSHOP: ((25600, -1696 - capital_home.SIZE[1]), capital_home.SIZE),
 }
 
 
@@ -63,6 +64,11 @@ def fixture(kind, x, floor, w, h, *, name=None):
     return prop(name or kind, f"frontier_capital_{kind}", x, floor - h, w, h)
 
 
+def mark(name, x, floor=FLOOR):
+    """A place on the floor that a routine or a scene names."""
+    return entity("DebugLabel", x, floor - 24, 1, 1, name=name, text="")
+
+
 def threshold(zone, name, center, to_room, to_zone, floor=FLOOR):
     return entity("LoadingZone", center - 38, floor - 104, 76, 104,
                   id=zone, name=name, activation="Door", presentation="SceneArt",
@@ -83,7 +89,8 @@ def terminus():
                                           (752, WALK, TERMINUS_W - 752)], scene_art=True),
         edge(f"{TERMINUS}_gallery_east", "over the market", TERMINUS_W - WALL, WALK,
              MARKET, f"{MARKET}_gallery_west", h=84),
-        resident("npc_capital_dispatcher", "capital_dispatcher", 910, FLOOR, w=36, h=66),
+        resident("npc_capital_dispatcher", "capital_dispatcher", 910, FLOOR, brain="keeps_to_its_tasks", w=36, h=66),
+        mark("terminus_nell", 910),
         sign("capital_train_notice", 1540, FLOOR - 104, "PASSENGERS  →  TERRACE MARKET", 300),
     ]
 
@@ -103,7 +110,9 @@ def market():
         door("capital_market_lower_wards", "down to the Lower Wards", 2560, FLOOR,
              "frontier_capital_lower_wards", "lower_wards_market"),
         sign("capital_market_lower_wards_sign", 2584, FLOOR - 150, "LOWER WARDS  ↓", 240),
-        resident("npc_capital_vendor", "capital_vendor", 632, FLOOR, w=32, h=62),
+        resident("npc_capital_vendor", "capital_vendor", 632, FLOOR, brain="keeps_to_its_tasks", w=32, h=62),
+        mark("market_rima", 632),
+        mark("market_rima_counter", 690),
         resident("npc_galwah", "capital_galwah", 970, WALK, w=32, h=65),
         entity("DebugLabel", 970, WALK - 24, 1, 1, name="market_galwah", text=""),
     ]
@@ -127,7 +136,9 @@ def salvage():
              WATERWORKS, f"{WATERWORKS}_upper_west"),
         threshold("capital_salvage_shop", "into the workshop loading bay", 360, WORKSHOP, "capital_shop_salvage"),
         door("capital_salvage_east_ward", "up to the East Ward", 2120, FLOOR, "frontier_capital_east_ward", "east_ward_salvage"),
-        resident("npc_capital_salvager", "capital_salvager", 1060, FLOOR, w=36, h=68),
+        resident("npc_capital_salvager", "capital_salvager", 1060, FLOOR, brain="keeps_to_its_tasks", w=36, h=68),
+        mark("yard_merritt", 1060),
+        mark("yard_merritt_rack", 1120),
         resident("npc_coal_bear", "frontier_coal_bear", 1848, FLOOR, w=54, h=95,
                  present_when="not world.flag_set west_bear_away"),
         # The warrant (`cutscenes/west.ron`): the sheriff, her two witnesses,
@@ -141,33 +152,6 @@ def salvage():
         entity("DebugLabel", 1690, FLOOR - 24, 1, 1, name="yard_oiler", text=""),
         sign("capital_salvage_bay", 360, FLOOR - 136, "WORKSHOP LOADING BAY", 248),
         sign("capital_coal_supply", 1960, FLOOR - 227, "COAL SUPPLY", 190),
-    ]
-
-
-def workshop():
-    floor, w, h = 560, 1280, 640
-    return [
-        fixture("shop_room", 0, floor, w, 560),
-        solid("floor", 0, floor, w, h - floor),
-        solid("west_wall", 0, 0, WALL, floor),
-        solid("east_wall", w - WALL, 0, WALL, floor),
-        solid("ceiling", 0, 0, w, WALL),
-        start(WORKSHOP, 800, floor),
-        threshold("capital_shop_market", "out to Terrace Market", 108, MARKET, "capital_market_shop", floor),
-        threshold("capital_shop_salvage", "out to the salvage yard", 1172, SALVAGE, "capital_salvage_shop", floor),
-        *steps("shop_gantry", [(468, 496, 144), (604, 432, 168), (762, 368, 352)]),
-        # Until the player gets to the West he is at the Drain Market.
-        resident("npc_oiler", "capital_oiler", 398, floor, w=36, h=69, present_when="world.flag_set intro_siding_arrival_seen"),
-        entity("DebugLabel", 398, floor - 24, 1, 1, name="shop_oiler", text=""),
-        resident("npc_fia", "capital_fia", 888, floor, w=34, h=64),
-        entity("DebugLabel", 888, floor - 24, 1, 1, name="shop_fia", text=""),
-        # The top of the gantry, by the window that Galwah comes in at.
-        entity("DebugLabel", 1010, 368 - 24, 1, 1, name="shop_window", text=""),
-        resident("npc_frontier_sheriff", "capital_sheriff", 660, floor, w=36, h=66,
-                 present_when="world.flag_set west_line_clear and not world.flag_set west_witnesses_agreed"),
-        # Again with the verdict, until he is back in the yard.
-        resident("npc_frontier_sheriff", "capital_sheriff", 660, floor, w=36, h=66,
-                 present_when="world.flag_set west_rode_the_mary and not world.flag_set west_bear_over_the_horizon"),
     ]
 
 
@@ -256,7 +240,7 @@ def rooms(generator):
         (SALVAGE, salvage, "Capital Salvage Yard", "frontier_capital", "clinker_flats", 2.15),
         # Close in (a camera zone's zoom is how much of the room it shows): a
         # small shop where you can see the two who work in it.
-        (WORKSHOP, workshop, "Oiler’s Workshop", "frontier_interior", "halfway_siding", 1.1),
+        (WORKSHOP, lambda: capital_home.workshop(threshold, MARKET, SALVAGE), "Oiler’s Workshop", "frontier_capital", "halfway_siding", 1.1),
         (WATERWORKS, waterworks, "Capital Waterworks", "frontier_capital", "clinker_flats", 2.15),
         (CIVIC, civic, "Civic Concourse", "frontier_capital", "leaden_saddle", 2.22),
         (COPPER_WARD, copper_ward, "Copper Ward", "frontier_capital", "leaden_saddle", 2.12),
