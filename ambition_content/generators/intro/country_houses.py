@@ -178,6 +178,15 @@ def music_loft():
     ]
 
 
+QUILTS = ("red", "blue", "green")
+
+
+def bed(name, x, floor, w=104, *, quilt=0):
+    """A bed that a body can lie in: the art carries its pillow and approach.
+    The box keeps the shape of the art, so the feet stand on the floor."""
+    return prop(f"fantasy_home_bed_{QUILTS[quilt % len(QUILTS)]}", x, floor, w, round(w * 50 / 104), name=name, structure=True)
+
+
 def sleeping_loft(key, beds):
     """The last post and the step leave room for the flue."""
     span = 32 + 112 * len(beds)
@@ -185,8 +194,7 @@ def sleeping_loft(key, beds):
     return [
         *framed_walk(f"{key}_loft", 32, y, span),
         *framed_walk(f"{key}_step", 32 + span, y + 64, 80),
-        *[prop("ranger_station_cot", 52 + 112 * i, y, 103, 33,
-               name=f"{resident}_bed", structure=True) for i, resident in enumerate(beds)],
+        *[bed(f"{resident}_bed", 52 + 112 * i, y, quilt=i + len(key)) for i, resident in enumerate(beds)],
     ]
 
 
@@ -237,7 +245,7 @@ def stock(key):
     if key == "millstream_goose_cottage":
         return [
             paned_window(248, 210), *hearth(key, 532, 145),
-            prop("ranger_station_cot", 164, g, 110, 36, name="goose_bed", structure=True),
+            bed("goose_bed", 164, g, 108, quilt=1),
             furniture("goose_games_table", 337, 114, g - 40),
             prop("hill_guild_tankard", 352, g - 40, 24, 25),
             prop("hill_draughts_board", 375, g - 40, 71, 21),
@@ -253,7 +261,7 @@ def stock(key):
             prop("port_tavern_stool", 286, g, 28, 20),
             prop("ceramic_wide_bowl", 335, g - 38, 28, 12),
             prop("ceramic_lidded_crock", 369, g - 38, 25, 29),
-            prop("ranger_station_cot", 437, g, 105, 33, name="kit_bed", structure=True),
+            bed("kit_bed", 437, g, quilt=1),
             prop("fantasy_wall_textile", 455, 218, 57, 67),
             furnishing("rented_home_urn", "ceramic_storage_urn", 222, 35, 42),
             entity("DebugLabel", 390, g - 1, 1, 1, name="kit_home_arrival", text=""),
@@ -287,9 +295,10 @@ def stock(key):
         ]
     if key == "hobford_forge_home":
         return [
-            *sleeping_loft("household", ("flint", "ruby", "anvil")),
-            prop("ranger_station_cot", 162, g, 87, 33, name="temper_bed", structure=True),
-            prop("ranger_station_cot", 251, g, 87, 33, name="prudence_bed", structure=True),
+            *sleeping_loft("household", ("flint", "ruby", "temper")),
+            # Anvil is old. His bed is by the fire, not up in the loft.
+            bed("anvil_bed", 160, g, 88, quilt=2),
+            bed("prudence_bed", 252, g, 88, quilt=0),
             paned_window(245, 183), *hearth(key, 578, w=142),
             furniture("forge_family_table", 373, 125, g - 43),
             prop("fantasy_trade_tool_rack", 411, 180, 144, 68, name="Temper's spare tools"),
@@ -455,8 +464,8 @@ def stock(key):
             *framed_walk("flour_step", 384, g - 48, 128),
             *framed_walk("flour_loft", 480, loft, 320),
             *framed_walk("mill_sleeping_gallery", 64, loft, 320),
-            prop("ranger_station_cot", 92, loft, 108, 35, name="rusk_bed", structure=True),
-            prop("ranger_station_cot", 218, loft, 86, 30, name="pip_bed", structure=True),
+            bed("rusk_bed", 92, loft, 108, quilt=1),
+            bed("pip_bed", 218, loft, 88, quilt=0),
             furniture("mill_puzzle_table", 178, 114, g - 36),
             prop("history_star_compass", 196, g - 36, 42, 30),
             prop("hill_guild_register", 244, g - 36, 34, 16),
@@ -476,8 +485,7 @@ def stock(key):
             *framed_walk("bothy_loft", 32, loft, 384),
             *framed_walk("bothy_step", 416, g - 64, 80),
             paned_window(174, loft - 3),
-            *[prop("ranger_station_cot", x, loft, 105, 33,
-                   name=f"bothy_bed_{i}", structure=True)
+            *[bed(f"bothy_bed_{i}", x, loft, quilt=i)
               for i, x in enumerate((58, 174, 290))],
             prop("fantasy_textile_rack", 159, g, 103, 75),
             furniture("bothy_table", 296, 100, table),
