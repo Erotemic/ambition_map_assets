@@ -105,6 +105,7 @@ def market():
         sign("capital_market_lower_wards_sign", 2584, FLOOR - 150, "LOWER WARDS  ↓", 240),
         resident("npc_capital_vendor", "capital_vendor", 632, FLOOR, w=32, h=62),
         resident("npc_galwah", "capital_galwah", 970, WALK, w=32, h=65),
+        entity("DebugLabel", 970, WALK - 24, 1, 1, name="market_galwah", text=""),
     ]
 
 
@@ -159,6 +160,8 @@ def workshop():
         entity("DebugLabel", 398, floor - 24, 1, 1, name="shop_oiler", text=""),
         resident("npc_fia", "capital_fia", 888, floor, w=34, h=64),
         entity("DebugLabel", 888, floor - 24, 1, 1, name="shop_fia", text=""),
+        # The top of the gantry, by the window that Galwah comes in at.
+        entity("DebugLabel", 1010, 368 - 24, 1, 1, name="shop_window", text=""),
         resident("npc_frontier_sheriff", "capital_sheriff", 660, floor, w=36, h=66,
                  present_when="world.flag_set west_line_clear and not world.flag_set west_witnesses_agreed"),
         # Again with the verdict, until he is back in the yard.
