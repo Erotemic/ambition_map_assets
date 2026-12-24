@@ -15,9 +15,12 @@ import cinder_reach
 import east_dunes
 import glass_flats
 import mary_ride
+import post_works
 import rail_line
 import red_mesa
 import sage_basin
+import salt_speedway
+import salt_works
 import wreckers_cut
 from district_kit import WALL, entity, prop, room, sign, solid, start
 
@@ -44,7 +47,7 @@ WIDTH = 4096
 #: The stretches that have their own land. A module gives the stretch's `RID`,
 #: `BIOME` and `HEIGHT` (the foot of its view), and `segment`, which places the
 #: stage's edges on it.
-LANDS = {land.RID: land for land in (cinder_reach, sage_basin, glass_flats, red_mesa, wreckers_cut, east_dunes)}
+LANDS = {land.RID: land for land in (cinder_reach, sage_basin, glass_flats, red_mesa, wreckers_cut, east_dunes, post_works, salt_works, salt_speedway)}
 CARS_AT = ((0, 2400), (2400, 2800), (5200, 2400))
 WEST = ("frontier_belt_west_salt", "frontier_belt_siding_west")
 EAST = (
@@ -175,9 +178,6 @@ def segment(rid):
     extra = []
     if rid not in STOPS:
         extra.append(prop("mileboard", "frontier_belt_mileboard", 2992, ROAD - 84, 96, 84))
-    if rid == "frontier_belt_capital_freight":
-        extra.append(entity("NpcSpawn", 1616, rail_line.RAIL - 30, 32, 30, character_id="crow",
-                            brain_override="stand_still"))
     return [*viaduct(WIDTH), *extra, *parts, *rail_line.railway(rid), *mary_ride.things(rid), *desert(rid, WIDTH)]
 
 
