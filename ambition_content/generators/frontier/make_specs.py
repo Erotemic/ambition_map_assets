@@ -137,18 +137,20 @@ ROOMS_AT = {
     LOOKOUT: ((9200, -960), (1600, 640)),
     HALL_CORRAL: ((0, 0), (1600, 640)),
     HALL_BOX_CAR: ((14480, 0), (2400, 768)),
-    SIDING_RAIL_STATION: ((-10400, -1536), (2880, 768)),
-    # The first slice, west of the pad: the siding on the rim, the trestle
-    # down to the gulch floor, the freight under it, Clinker Flats east of
-    # the freight and up to the pad. The tall rooms hold two levels.
-    STATION: ((-18800, -1536), (1600, 768)),
-    SIDING_STREET: ((-17200, -1536), (2400, 768)),
-    INN: ((-17200, -2400), (1280, 576)),
-    TRESTLE: ((-14800, -1536), (2400, 1536)),
-    SPROCKET: ((-12400, -1536), (2000, 768)),
-    TAIL: ((-14800, 0), (2400, rail_belt.HEIGHT)),
-    CARS: ((-12400, 0), (2800, rail_belt.HEIGHT)),
-    HEAD: ((-9600, 0), (2400, rail_belt.HEIGHT)),
+    # The first slice: the siding on the rim, the trestle down to the gulch
+    # floor, the freight under it, Clinker Flats and up to the pad. The tall
+    # rooms hold two levels. The ring opens at the freight's head, so the
+    # siding is at the east end of the map, over the freight, and Clinker Flats
+    # is at the west end (`rail_belt.STAGE`).
+    SIDING_RAIL_STATION: ((rail_belt.FREIGHT_X + 4400, -1536), (2880, 768)),
+    STATION: ((rail_belt.FREIGHT_X - 4000, -1536), (1600, 768)),
+    SIDING_STREET: ((rail_belt.FREIGHT_X - 2400, -1536), (2400, 768)),
+    INN: ((rail_belt.FREIGHT_X - 2400, -2400), (1280, 576)),
+    TRESTLE: ((rail_belt.FREIGHT_X, -1536), (2400, 1536)),
+    SPROCKET: ((rail_belt.FREIGHT_X + 2400, -1536), (2000, 768)),
+    TAIL: ((rail_belt.FREIGHT_X, 0), (2400, rail_belt.HEIGHT)),
+    CARS: ((rail_belt.FREIGHT_X + 2400, 0), (2800, rail_belt.HEIGHT)),
+    HEAD: ((rail_belt.FREIGHT_X + 5200, 0), (2400, rail_belt.HEIGHT)),
     YARD: ((-7200, -1536), (2400, 1536)),
     WORKS: ((-4800, -1536), (2400, 768)),
     ROW: ((-4800, -768), (2400, 768)),
@@ -1223,6 +1225,11 @@ def main(argv):
     # DamageVolume def carries no look field, so add the same optional
     # nullable String the noodle and fantasy worlds have.
     code, out = run("def", "update-entity", "DamageVolume", str(WORLD), "--add-field", "look:String:", "--in-place")
+    if code and "already" not in out and "duplicate" not in out.lower():
+        return code
+    # A stretch of the belt's stage has a view of its own depth.
+    code, out = run("def", "update-entity", "CameraZone", str(WORLD), "--add-field", "view_bounds:Bool:false",
+                    *(part for end in ("min_x", "min_y", "max_x", "max_y") for part in ("--add-field", f"view_bounds_{end}:Float:")), "--in-place")
     if code and "already" not in out and "duplicate" not in out.lower():
         return code
     # What shows the state of the railway (`rail_line.signals`, the coal at Cinder Reach).

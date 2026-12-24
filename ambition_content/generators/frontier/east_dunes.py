@@ -20,6 +20,7 @@ import rail_line
 
 RID = rail_line.EAST_DUNES
 WIDTH = 4096
+#: The foot of the view.
 HEIGHT = 1664
 BIOME = "frontier_dunes"
 ROAD = 1408
@@ -176,10 +177,10 @@ def life():
 
 
 def segment(seams):
-    """The room's entities. `seams` are its edges on the ring."""
+    """The stretch's entities. `seams` are the edges of the stage that it is at."""
     return [
         *(prop(f"rail_span_{x}", "frontier_belt_rail_span", x, 708, 512, 700) for x in range(0, WIDTH, 512)),
-        *hotel(), *cellar(), *landforms.rock("dunes", WIDTH, HEIGHT, SKYLINE, HOLLOWS),
+        *hotel(), *cellar(), *landforms.rock("dunes", WIDTH, rail_line.FOOT, SKYLINE, HOLLOWS),
         dune("the hotel dune", WEST_DUNE), dune("the far dune", EAST_DUNE),
         *landforms.walks(WALKS, "frontier_cinder_walk"), *far_dune(), *seams, *rail_line.railway(RID), *life(),
     ]
