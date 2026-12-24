@@ -1556,36 +1556,90 @@ def river_stair(name, shaft, bank, height, destination, zone, player_label):
     ]
 
 
+#: The falls' gorge. The cliff carries a stair inside it, a hall behind the
+#: water and a flooded grotto; (x0, y0, x1, y1) of each hollow.
+FALLS_TOP, FALLS_HALL_FLOOR, FALLS_CLIFF = 256, 704, 640
+FALLS_STAIR = (80, FALLS_TOP, 240, FALLS_HALL_FLOOR)
+FALLS_HALL = (80, 544, FALLS_CLIFF, FALLS_HALL_FLOOR)
+FALLS_WELL = (384, FALLS_HALL_FLOOR, 544, 928)
+FALLS_GROTTO = (224, 928, FALLS_CLIFF, 1088)
+#: The rock island east of the water: (x0, x1, top) of each step, and the
+#: passage under it from the plunge pool to the bank.
+FALLS_ISLAND = [(896, 960, 768), (960, 1024, 832), (1024, 1088, 896), (1088, 1152, 960)]
+FALLS_PASSAGE = (896, 992, 1152, 1088)
+#: The rock that parts the water.
+FALLS_BOULDER = (736, 816, 752)
+
+
 def headwaters():
-    """Behind the workshop, the cascade cuts through the mountain."""
+    """Behind the workshop, the cascade cuts through the mountain.
+
+    The road crosses the gorge on a natural bridge, goes down a stair in the
+    cliff and comes out through the falls. A rock that parts the water leads to the
+    island, and the island's steps to the river. Under the falls a grotto leads
+    back up into the hall."""
     _, (w, h) = ROOMS_AT[FALLS]
-    shelf = ADIT_FLOOR
-    foot = h - 128
+    shelf, top, hall = ADIT_FLOOR, FALLS_TOP, FALLS_HALL_FLOOR
+    foot, bed = h - 128, h - 64
+    block = w - 320
+    stair = [((160, 240) if n % 2 else (80, 160), hall - 64 * n) for n in range(1, 7)]
+    well = [((464, 544) if n % 2 else (384, 464), foot - 32 - 64 * n) for n in range(5)]
+    road = [("adit shelf", shelf), ("bridge", top), *[(f"stair {n}", y) for n, (_, y) in enumerate(stair[::-1])],
+            ("hall", hall), ("boulder", FALLS_BOULDER[2]), *[(f"island {n}", y) for n, (*_, y) in enumerate(FALLS_ISLAND)],
+            ("bank", foot)]
+    check_reach(FALLS, road[1:])
+    check_reach(FALLS, road[::-1])
+    check_reach(FALLS, [("grotto pool", foot + 8), *[(f"well {n}", y) for n, (_, y) in enumerate(well)], ("hall", hall)])
+    rock = lambda n, x, floor, w, h: object_art("fantasy_cave_deep_wall", x, floor, w, h, name=f"falls rock {n}")
+    glow = lambda name, x, y, radius: entity("LightSource", x, y, 32, 32, name=name, radius=radius, color=HOLLOW_LIGHT, intensity=0.7)
     e = [
-        solid("west_cliff", 0, 0, WALL, h),
-        solid("east_cliff", w - 320, 0, 320, shelf - 160),
-        solid("upper_shelf", w - 320, shelf, 320, foot - 384 - shelf),
+        solid("west_cliff", 0, 0, WALL, top),
+        solid("east_cliff", block, 0, 320, shelf - 160),
+        solid("upper_shelf", block, shelf, 320, foot - 384 - shelf),
         edge("falls_to_adit", "East through the salt workings", w - WALL, shelf, SALT_ADIT, "adit_to_falls", h=160),
         edge("falls_to_river", "Follow the gorge east", w - WALL, foot, UPPER_RIVER, "river_to_falls", h=384),
-        solid("plunge_pool", 0, foot + 64, w, 64),
-        water("falls_pool", 0, foot + 8, w, 56),
-        object_art("fantasy_cave_water_great_cascade", 158, foot + 26, 412, foot + 26),
+        # The rock behind each hollow, and the water before the hall's mouth.
+        *[rock(n, x, floor, 470, 343) for n, (x, floor) in enumerate(
+            ((0, 602), (0, 800), (100, 770), (176, 740), (176, 960), (60, 1110), (176, 1100)))],
+        object_art("fantasy_cave_water_great_cascade", 562, foot + 26, 412, foot + 26, name="the western falls"),
+        *carved([(0, FALLS_CLIFF, top)], h, (FALLS_STAIR, FALLS_HALL, FALLS_WELL, FALLS_GROTTO)),
+        solid("plunge_pool", FALLS_CLIFF, bed, w - FALLS_CLIFF, 64),
+        # The natural bridge, thicker where it meets each side.
+        solid("falls_bridge", FALLS_CLIFF, top, block - FALLS_CLIFF, 64),
+        solid("falls_bridge_west", FALLS_CLIFF, top + 64, 48, 64),
+        solid("falls_bridge_east", block - 144, top + 64, 144, 48),
+        solid("falls_bridge_root", block - 64, top + 112, 64, 80),
+        # The way down.
+        ledge("falls_stair_lip", FALLS_STAIR[0], top, FALLS_STAIR[2] - FALLS_STAIR[0]),
+        *[ledge(f"falls_stair_{n}", x0, y, x1 - x0) for n, ((x0, x1), y) in enumerate(stair)],
+        ledge("falls_well_lip", FALLS_WELL[0], hall, FALLS_WELL[2] - FALLS_WELL[0]),
+        *[ledge(f"falls_well_{n}", x0, y, x1 - x0) for n, ((x0, x1), y) in enumerate(well)],
+        solid("falls_boulder", FALLS_BOULDER[0], FALLS_BOULDER[2], FALLS_BOULDER[1] - FALLS_BOULDER[0], bed - FALLS_BOULDER[2]),
+        *[solid(f"falls_island_{n}", x0, y, x1 - x0, FALLS_PASSAGE[1] - y) for n, (x0, x1, y) in enumerate(FALLS_ISLAND)],
+        solid("falls_bank", FALLS_PASSAGE[2], foot, w - FALLS_PASSAGE[2], 64),
+        water("falls_pool", FALLS_GROTTO[0], foot + 8, FALLS_PASSAGE[2] - FALLS_GROTTO[0], 56),
+        # What the road passes.
         *stake_board("falls_level", w - 172, shelf, "WESTERN FALLS", "LOW WATER PATH"),
+        object_art("fantasy_pines", 296, top, 146, 158, name="pines over the falls"),
+        object_art("fantasy_strata", 480, top, 132, 88, name="a stone at the bridge"),
+        *grass("falls", ((250, top), (452, top), (700, top), (1010, top), (1230, top), (1280, foot), (1500, foot))),
+        object_art("fantasy_cave_root_drape", 960, top + 64 + 57 - 4, 90, 57, name="roots under the bridge"),
+        *[object_art("fantasy_cave_calcite_curtain", x, top + 60 + d, cw, d, name=f"stone under the bridge {x}")
+          for x, cw, d in ((990, 88, 58), (1060, 60, 40), (1140, 74, 49))],
+        object_art("fantasy_cave_root_drape", 1090, top + 64 + 44 - 4, 70, 44, name="roots under the bridge's end"),
+        object_art("fantasy_cave_water_ribbon", block - 30, foot + 14, 34, foot - 640 + 14, name="a thread of water"),
+        object_art("fantasy_cave_quartz_seam", 250, 644, 150, 47, name="quartz behind the falls"),
+        object_art("incidental_cave_crystals", 232, hall, 60, 54, name="crystals behind the falls"),
+        object_art("incidental_cave_mushrooms", 566, hall, 40, 34, name="mushrooms in the spray"),
+        object_art("fantasy_cave_limestone_stalagmite", 330, hall + 2, 34, 62, name="falls stalagmite"),
+        glow("the light behind the falls", 270, hall - 70, 240), glow("the light of the spray", 600, hall - 80, 200),
+        glow("the light of the grotto", 330, foot - 50, 240),
+        *lamp("falls", 1160, shelf - 48, top),
+        *lamp("pool", 1290, foot - 96, foot),
+        entity("ChestSpawn", 240, bed - 58, 76, 58, name="a waterlogged box", reward="currency:25"),
+        enemy("falls_spider", "giant_spider", 320, hall, 58, 45),
+        entity("NpcSpawn", 1240, foot - 14, 20, 14, patrol_radius=24, character_id="wild_toad", brain_override="patrol_peaceful"),
         start(FALLS, w - 96, shelf),
-    ]
-    # Follow the two turns of the path down the face. The overhang
-    # ends above the last five steps.
-    for n, left in enumerate((1144, 1008, 872, 736, 600, 464, 328, 464, 600, 736, 872, 1008), 1):
-        top = shelf + n * 64
-        e += [ledge(f"falls_step_{n}", left, top, 160),
-              object_art("fantasy_flagstone_ledge", left - 16, top + 27, 192, 30, name=f"falls ledge {n}")]
-    e += [
-        solid("falls_bank", 1136, foot, w - 1136, 64),
-        *[object_art("fantasy_flagstone_ledge", x, foot + 27, 192, 30, name=f"pool lip {x}")
-          for x in range(1120, w - 160, 176)],
-        *lamp("falls", 1184, shelf - 112, shelf + 64),
-        *lamp("pool", 1088, foot - 160, foot - 64),
-        entity("ChestSpawn", 88, foot + 64 - 58, 76, 58, name="a waterlogged box", reward="currency:25"),
     ]
     return build(FALLS, e, "THE WESTERN FALLS", COUNTRY_MUSIC, look=RIVER_ROCK, bg="#283d49")
 
