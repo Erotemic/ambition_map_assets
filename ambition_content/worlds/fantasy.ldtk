@@ -6546,6 +6546,43 @@
 					"allowedRefTags": [],
 					"exportToToc": false,
 					"searchable": true
+				},
+				{
+					"identifier": "prop",
+					"doc": null,
+					"__type": "String",
+					"uid": 126892,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
 				}
 			]
 		},
@@ -15146,6 +15183,10 @@
 								{ "__identifier": "on_activate", "__type": "String", "__value": "world.set_flag intro_charger_used true", "__tile": null, "defUid": 104935, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["world.set_flag intro_charger_used true"]
+								}] },
+								{ "__identifier": "prop", "__type": "String", "__value": "Charger rest controls", "__tile": null, "defUid": 126892, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Charger rest controls"]
 								}] }
 							]
 						},
@@ -22086,7 +22127,11 @@
 									"id": "V_String",
 									"params": ["intro_freight_yard_fight"]
 								}] },
-								{ "__identifier": "action", "__type": "String", "__value": "ResetEncounter", "__tile": null, "defUid": 4050, "realEditorValues": [] }
+								{ "__identifier": "action", "__type": "String", "__value": "ResetEncounter", "__tile": null, "defUid": 4050, "realEditorValues": [] },
+								{ "__identifier": "prop", "__type": "String", "__value": "camp signal bell", "__tile": null, "defUid": 126892, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["camp signal bell"]
+								}] }
 							]
 						},
 						{
@@ -56794,6 +56839,37 @@
 							"defUid": 4002,
 							"px": [0,0],
 							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "royal_vault_view", "__tile": null, "defUid": 4003, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["royal_vault_view"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "the king's vault", "__tile": null, "defUid": 4004, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["the king's vault"]
+								}] },
+								{ "__identifier": "mode", "__type": "String", "__value": "Default", "__tile": null, "defUid": 4005, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Default"]
+								}] },
+								{ "__identifier": "priority", "__type": "Int", "__value": 1, "__tile": null, "defUid": 4329, "realEditorValues": [{ "id": "V_Int", "params": [1] }] },
+								{ "__identifier": "target_offset_y", "__type": "Float", "__value": -120.0, "__tile": null, "defUid": 4332, "realEditorValues": [{ "id": "V_Float", "params": [-120.0] }] }
+							]
+						},
+						{
+							"__identifier": "CameraZone",
+							"__grid": [0,0],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#86A8E7",
+							"__worldX": 25552,
+							"__worldY": 4112,
+							"iid": "CameraZone-127174",
+							"width": 1536,
+							"height": 576,
+							"defUid": 4002,
+							"px": [0,0],
+							"fieldInstances": [
 								{ "__identifier": "id", "__type": "String", "__value": "intro_barrow_royal_tomb_camera", "__tile": null, "defUid": 4003, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["intro_barrow_royal_tomb_camera"]
@@ -60254,6 +60330,10 @@
 								{ "__identifier": "on_activate", "__type": "String", "__value": "world.set_flag high_pass_gallery_open true", "__tile": null, "defUid": 104935, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["world.set_flag high_pass_gallery_open true"]
+								}] },
+								{ "__identifier": "prop", "__type": "String", "__value": "winch handle", "__tile": null, "defUid": 126892, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["winch handle"]
 								}] }
 							]
 						},
@@ -68565,6 +68645,10 @@
 								{ "__identifier": "action", "__type": "String", "__value": "ToggleFlag", "__tile": null, "defUid": 4050, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["ToggleFlag"]
+								}] },
+								{ "__identifier": "prop", "__type": "String", "__value": "wheel_crank", "__tile": null, "defUid": 126892, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["wheel_crank"]
 								}] }
 							]
 						},
@@ -68627,6 +68711,10 @@
 								{ "__identifier": "action", "__type": "String", "__value": "ToggleFlag", "__tile": null, "defUid": 4050, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["ToggleFlag"]
+								}] },
+								{ "__identifier": "prop", "__type": "String", "__value": "wheel_sluice", "__tile": null, "defUid": 126892, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["wheel_sluice"]
 								}] }
 							]
 						},

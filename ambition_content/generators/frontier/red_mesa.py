@@ -44,8 +44,8 @@ HOLLOWS = (
     # The shaft to the rail tunnel, and the tunnel.
     (2400, RAIL, 2560, GALLERY - 144),
     (944, TUNNEL_ROOF, 3136, RAIL),
-    # The assay room behind the cracked seam, and the miners' chute.
-    (2736, GALLERY - 112, 3040, GALLERY),
+    # The assay room and the cracked seam that closes it, and the miners' chute.
+    (2688, GALLERY - 112, 3040, GALLERY),
     (2800, TOP, 2880, TUNNEL_ROOF),
 )
 OUTCROPS = (

@@ -37,10 +37,15 @@ HERE = Path(__file__).resolve().parent
 #: The shared generator code and the authoring tool stay in the main repo.
 TOOL_ROOT = HERE.parents[4] / "tools" / "ambition_ldtk_tools"
 TOOL_SPECS = TOOL_ROOT / "specs"
+if str(TOOL_ROOT) not in sys.path:
+    sys.path.insert(0, str(TOOL_ROOT))
+
+from ambition_ldtk_tools.ldtk.paths import default_sandbox_ldtk  # noqa: E402
+
 #: The area specs are made again on each run and not kept: the rooms are the truth.
 SPEC_OUT = Path(tempfile.gettempdir()) / "ambition_hall_of_biomes_specs"
 SPEC_OUT.mkdir(exist_ok=True)
-LDTK = str(HERE.parents[1] / "worlds" / "sandbox.ldtk")
+LDTK = str(default_sandbox_ldtk())
 
 #: (the key of the room, the name on the door, the `biome` of the room, the
 #: key of `ParallaxTheme` or None, the `palette` (the room look) or None).
@@ -236,6 +241,9 @@ def apply(paths: list[Path]) -> None:
 
 
 def main() -> int:
+    if any(arg.startswith("--rooms") for arg in sys.argv[1:]):
+        print("this generator makes the whole hall: it does not take --rooms")
+        return 2
     paths = write_specs()
     print(f"wrote {len(paths)} specs to {SPEC_OUT}")
     if "--apply" in sys.argv[1:]:
