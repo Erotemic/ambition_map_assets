@@ -391,7 +391,21 @@ def mark(name, x, y):
     return entity("DebugLabel", x, y, 1, 1, name=name, text="")
 
 
+def _residents_with_a_day():
+    """The characters that `npc_lives.ron` gives a routine."""
+    text = (HERE.parents[3] / "ambition_content/assets/data/npc_lives.ron").read_text()
+    lives = text[text.index("\n    lives: {"):]
+    return set(re.findall(r'\n        "([a-z_0-9]+)": \(\n            domain', lives))
+
+
+RESIDENTS = _residents_with_a_day()
+#: The mayor waits with Bob until their scene sends him home.
+WAITS_FOR_A_SCENE = {"npc_hobford_widdershins"}
+
+
 def npc(character, dialogue, prompt, x, floor, brain=None, w=32, h=48, present_when=None):
+    if brain == "stand_still" and character in RESIDENTS - WAITS_FOR_A_SCENE:
+        raise SystemExit(f"{character} has a day in npc_lives.ron: a brain that stands still never gets there")
     fields = dict(character_id=character, prompt=prompt, dialogue_id=dialogue)
     if brain:
         fields["brain_override"] = brain
@@ -1908,7 +1922,7 @@ def village():
         # inn with vegetables, the commons with his biggest cabbage.
         mark("gherkin_stall", 420, g - 1),
         npc("npc_hobford_gherkin", "hobford_gherkin", "Talk to Gherkin", 420, g, brain="keeps_to_its_tasks"),
-        npc("npc_hobford_agnes", "hobford_agnes", "Talk to Agnes", 600, g, brain="stand_still"),
+        npc("npc_hobford_agnes", "hobford_agnes", "Talk to Agnes", 600, g, brain="keeps_to_its_tasks"),
         mark("hobford_mayor_commons", 1360, g - 24),
         mark("kit_repair_pickup", 1465, u - 1),
         *[house_prop("fantasy_joinery_post", x, u, 12, 109, name=f"repair post {x}", structure=True)
