@@ -606,7 +606,7 @@ def workshop():
         entity("ShrineSpawn", 124, g - 76, 48, 76, id="workshop_recharge", name="Workshop charger"),
         house_prop("workshop_charge_station", 123, g, 180, 96, name="Charger rest controls", structure=True),
         entity("Switch", 242, g - 68, 36, 50, id="workshop_overnight_rest", name="Overnight rest control",
-               prompt="Rest until night", action="Activate", on_activate="world.set_flag intro_charger_used true"),
+               prompt="Rest until night", action="Activate", prop="Charger rest controls", on_activate="world.set_flag intro_charger_used true"),
         *slate("workshop_sign_charger", 68, g - 95, "CHARGER", 96),
         npc("npc_creator", "creator_intro", "Talk to Garrett", CREATOR_X, bed),
         mark("alice_visit", ALICE_VISIT_X, g - 24),
@@ -1302,7 +1302,8 @@ def siding():
         # The feet stop ten pixels above the base of the 216-pixel frame.
         object_art("bell_with_stand", 1651, g + 4, 90, 94, name="camp signal bell"),
         entity("Switch", 1669, g - 68, 54, 52, id=f"{YARD_FIGHT}_again", name="the platform bell",
-               prompt="Ring the platform bell", target_encounter=YARD_FIGHT, action="ResetEncounter"),
+               prompt="Ring the platform bell", target_encounter=YARD_FIGHT, action="ResetEncounter",
+               prop="camp signal bell"),
         start(rid, 200, g),
     ]
     return build(rid, e, "THE EASTERN CAMP", GOBLIN_MUSIC, dangerous=True, extra=GATESIDE)
@@ -2775,9 +2776,9 @@ def tally_vault():
 def wheelworks_mechanism(floor):
     """Place the moving parts at their pivots in the gantry."""
     x, y = 193, floor - 216
-    def wheel(switch, name, cx, cy):
+    def wheel(switch, name, cx, cy, prop):
         return entity("Switch", cx - 32, cy - 32, 64, 64, id=switch, name=name,
-                      prompt=f"Turn {name}", action="ToggleFlag")
+                      prompt=f"Turn {name}", action="ToggleFlag", prop=prop)
 
     parts = [object_art("barrow_counterweights", x, floor, 186, 216)]
     for name, look, cx, cy, w, h in (
@@ -2792,9 +2793,9 @@ def wheelworks_mechanism(floor):
         parts.append(object_art(f"barrow_mechanism_{look}", x + cx - w // 2, y + cy + h // 2, w, h,
                                 name=name))
     parts.extend([
-        wheel(COUNTERWEIGHT, "the counterweight wheel", x + 93, y + 157),
+        wheel(COUNTERWEIGHT, "the counterweight wheel", x + 93, y + 157, "wheel_crank"),
         object_art("barrow_mechanism_crank", x + 61, y + 189, 64, 64, name="wheel_crank"),
-        wheel(SLUICE, "the sluice wheel", 918, floor - 56),
+        wheel(SLUICE, "the sluice wheel", 918, floor - 56, "wheel_sluice"),
         object_art("barrow_sluice_pipe", 853, floor, 190, 204),
         object_art("barrow_sluice_handwheel", 886, floor - 24, 64, 64, name="wheel_sluice"),
     ])
@@ -3205,7 +3206,7 @@ def mountain_pass():
         object_art("barrow_mechanism_sheave", 654, summit - 75, 28, 28, name="winch pulley"),
         object_art("barrow_mechanism_crank", 636, summit - 8, 64, 64, name="winch handle"),
         entity("Switch", 636, summit - 72, 64, 64, id=PASS_WINCH, name="the gallery winch",
-               prompt="Open the service gallery", action="ToggleFlag", on_activate=f"world.set_flag {PASS_GALLERY_OPEN} true"),
+               prompt="Open the service gallery", action="ToggleFlag", prop="winch handle", on_activate=f"world.set_flag {PASS_GALLERY_OPEN} true"),
         open_edge("pass_to_ascent", "down to the workshop ridge", w - WALL, 560, MOUNTAIN_ASCENT, "ascent_to_pass"),
         open_edge("pass_to_descent", "across the divide", 0, 304, MOUNTAIN_DESCENT, "descent_to_pass"),
         threshold("pass_to_shelter", "Into the storm shelter", 901, summit,
