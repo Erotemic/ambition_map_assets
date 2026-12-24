@@ -113,6 +113,9 @@ LINES = (
     Line("frontier_salt_line", 600, ((CAPITAL, None), (COPPER, 8), (SIDING_WEST, 6))),
 )
 
+#: The Contrary Mary's box car hums (`mary_ride.py`).
+LOOKS = {"frontier_salt_line_box": "frontier_line_humming_box"}
+
 #: Each line's passengers: the character, the place of their seat on the first
 #: coach, and the way they face. They talk to each other
 #: (`assets/data/overheard.ron`), and to a traveler who asks.
@@ -164,7 +167,7 @@ def trains(rid):
                 entity("KinematicPath", shown, top, 16, 16, name=f"{line.name} {name} path", id=f"{car}_path",
                        points=points, speed=line.speed, mode="Shuttle"),
                 entity("MovingPlatform", shown, top, w, 16, id=car, name=f"{line.name} {name}",
-                       path_id=f"{car}_path", one_way=True, visual=visual),
+                       path_id=f"{car}_path", one_way=True, visual=LOOKS.get(car, visual)),
             ]
     return made
 

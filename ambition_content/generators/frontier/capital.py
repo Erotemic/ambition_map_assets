@@ -156,7 +156,8 @@ def workshop():
         threshold("capital_shop_market", "out to Terrace Market", 108, MARKET, "capital_market_shop", floor),
         threshold("capital_shop_salvage", "out to the salvage yard", 1172, SALVAGE, "capital_salvage_shop", floor),
         *steps("shop_gantry", [(468, 496, 144), (604, 432, 168), (762, 368, 352)]),
-        resident("npc_oiler", "capital_oiler", 398, floor, w=36, h=69),
+        # Until the player gets to the West he is at the Drain Market.
+        resident("npc_oiler", "capital_oiler", 398, floor, w=36, h=69, present_when="world.flag_set intro_siding_arrival_seen"),
         entity("DebugLabel", 398, floor - 24, 1, 1, name="shop_oiler", text=""),
         resident("npc_fia", "capital_fia", 888, floor, w=34, h=64),
         entity("DebugLabel", 888, floor - 24, 1, 1, name="shop_fia", text=""),

@@ -14,6 +14,7 @@ the ring to the east on the map, with the town over it.
 import cinder_reach
 import east_dunes
 import glass_flats
+import mary_ride
 import rail_line
 import red_mesa
 import sage_basin
@@ -177,7 +178,7 @@ def segment(rid):
     if rid == "frontier_belt_capital_freight":
         extra.append(entity("NpcSpawn", 1616, rail_line.RAIL - 30, 32, 30, character_id="crow",
                             brain_override="stand_still"))
-    return [*viaduct(WIDTH), *extra, *parts, *rail_line.railway(rid), *desert(rid, WIDTH)]
+    return [*viaduct(WIDTH), *extra, *parts, *rail_line.railway(rid), *mary_ride.things(rid), *desert(rid, WIDTH)]
 
 
 def look(rid):
