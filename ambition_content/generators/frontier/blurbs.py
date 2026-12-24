@@ -31,6 +31,9 @@ BLURB = {
     "frontier_saddle_lookout": (
         "WHERE: the top of the east mesa, over the Leaden Saddle. WHEN: the afternoon after.",
         "FACT: from here the pass, the town and all three pads are in sight."),
+    "frontier_high_country": (
+        "WHERE: the high country between the Leaden Saddle and the Capital. WHEN: the afternoon, with the wind up.",
+        "FACT: a cave with more than one mouth breathes: air goes out by day and in by night. The Capital drinks from a flume that starts up here."),
     # The first slice west of Dry Dock (`docs/planning/game/techno-western-frontier-first-slice.md`).
     "frontier_siding_station": (
         "WHERE: Halfway Siding, the auxiliary gate terminal on the gulch rim. WHEN: a gate arrives mid-morning.",

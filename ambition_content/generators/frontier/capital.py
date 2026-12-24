@@ -2,6 +2,7 @@
 
 import capital_home
 import gates
+import high_country
 import rail_belt
 
 from district_kit import WALL, door, edge, entity, ledge, prop, resident, room, sign, solid, start, supports
@@ -82,7 +83,7 @@ def terminus():
         fixture("signal", 1680, FLOOR, 112, 296),
         prop("station_east_walk", "frontier_belt_walk_span", 2048, WALK, 768, 192),
         fixture("station_awning", 2048, FLOOR, 768, 308),
-        *exterior(TERMINUS, None, ("to Terrace Market", MARKET, f"{MARKET}_west")),
+        *exterior(TERMINUS, ("to the high country", high_country.RID, "high_country_east"), ("to Terrace Market", MARKET, f"{MARKET}_west")),
         *rail_belt.stairs("capital_terminus_stairs", "down to the railway platform", 432, FLOOR,
                            rail_belt.CAPITAL, "frontier_capital_platform_stairs"),
         *steps("station_platform_steps", [(480, 576, 136), (608, 512, 152),

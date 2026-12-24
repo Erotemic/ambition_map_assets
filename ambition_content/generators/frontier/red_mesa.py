@@ -4,7 +4,8 @@ The road climbs to an adit in the mesa's side. A fall of rock closes the adit
 half way, so the way through is up into the old gallery, over the fall and
 down. The gallery's shaft goes on up to the halt, which stands in the rail
 tunnel. Outside, scaffolds at each end of the tunnel go up to the mesa's top,
-and the miners' chute comes down from there in one drop.
+and the miners' chute comes down from there in one drop. Over the cap rock a chimney goes up
+to the high country (`high_country.py`).
 
 The art is `targets/props/frontier_red_mesa.py`; the numbers are its.
 """
@@ -100,6 +101,10 @@ def works():
         prop("adit_hopper", "mine_hopper", 2720, ADIT - 104, 146, 104),
         prop("mesa_headframe", "mine_headframe", 2760, TOP - 160, 160, 160),
         *landforms.walks(WALKS, "frontier_cinder_walk"),
+        # The chimney of the high country opens over the cap rock.
+        ledge("chimney_step", 1648, 128, 96),
+        entity("LoadingZone", 1696, 0, 128, 16, id="red_mesa_chimney", name="up the chimney to the high country",
+               activation="EdgeExit", target_room="frontier_high_country", target_zone="high_country_chimney", bidirectional=True),
         # The chute's grate: a body goes down it, and not up.
         ledge("chute_grate", 2800, TOP, 80),
     ]

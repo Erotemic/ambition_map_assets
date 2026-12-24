@@ -35,6 +35,8 @@ the two buildings (the saloon, the livery) by doors:
   lookout is behind a grille that the Marshal's defeat opens
   (`boss.cleared frontier.marshal_gallus`).
 - `frontier_saddle_lookout`: the mesa path and survey decks lead to the summit.
+- `frontier_high_country` (`high_country.py`): the canyon, the table with the
+  cave under it, and the flume to the Capital.
 - `hall_marshal_gallus_corral`: the practice corral in
   `hall_of_bosses.ldtk` (placement `hall.marshal_gallus`), and
   `hall_rocq_box_car`, the practice Rocq on his box car (`hall.rocq`).
@@ -64,6 +66,7 @@ from district_kit import HALL_OF_BOSSES_LDTK, WALL, WORLDS, add_entities, breaka
 import capital  # noqa: E402
 import capital_wards  # noqa: E402
 import gates  # noqa: E402
+import high_country  # noqa: E402
 import rail_belt  # noqa: E402
 import rail_line  # noqa: E402
 from blurbs import BLURB  # noqa: E402
@@ -135,6 +138,7 @@ ROOMS_AT = {
     REFINERY: ((4800, -960), (2800, 960)),
     CORRAL: ((7600, -960), (1600, 640)),
     LOOKOUT: ((9200, -960), (1600, 640)),
+    high_country.RID: (high_country.AT, (high_country.WIDTH, high_country.HEIGHT)),
     HALL_CORRAL: ((0, 0), (1600, 640)),
     HALL_BOX_CAR: ((14480, 0), (2400, 768)),
     # The first slice: the siding on the rim, the trestle down to the gulch
@@ -596,7 +600,8 @@ def saddle_lookout():
     w, h = ROOMS_AT[rid][1]
     low, top = DOCK, DOCK - 128
     e = [
-        *side_walls(w, h, low, None),
+        *side_walls(w, h, low, top),
+        edge("lookout_east", "on over the canyon", w - WALL, top, high_country.RID, "high_country_west"),
         edge("lookout_from_corral", "down to the corral", 0, low, CORRAL, "corral_to_lookout"),
         start(rid, 120, low),
         solid("mesa_shelf", 0, low, 480, h - low),
@@ -610,6 +615,14 @@ def saddle_lookout():
         sign("lookout_sign", 1100, top - 240, "THE LEADEN SADDLE: THE TOWN, THE PADS, THE PASS", 520),
     ]
     return build(rid, e, "THE MESA TOP", TOWN_MUSIC)
+
+
+def high_road():
+    e = high_country.entities((LOOKOUT, "lookout_east"), (capital.TERMINUS, f"{capital.TERMINUS}_west"))
+    rid = high_country.RID
+    return rid, room(rid, [*e, *blurb(rid, 2800)], at=high_country.AT, size=(high_country.WIDTH, high_country.HEIGHT), biome="frontier",
+                     music="halfway_siding", bg=BG, title="The High Country", generator=GENERATOR, dangerous=True, zoom=2.0,
+                     extra='\n    backdrop: "frontier_rail_belt",')
 
 
 # ---------------------------------------------------------------------------
@@ -1150,7 +1163,7 @@ def clinker_railhead():
 SLICE_ROOMS = (siding_station, siding_street, lie_down_inn, siding_trestle, sprocket_row, freight_tail, freight_cars,
                rustler_head, clinker_works, clinker_yard, clinker_row, clinker_railhead)
 
-ROOMS = (wet_whistle, livery, landing_pad, main_street, refinery, ore_corral, saddle_lookout, hall_corral, hall_box_car) + SLICE_ROOMS
+ROOMS = (wet_whistle, livery, landing_pad, main_street, refinery, ore_corral, saddle_lookout, high_road, hall_corral, hall_box_car) + SLICE_ROOMS
 
 
 def hall_door(zone, name, at, room_id, entry, switch, switch_at, placement):
