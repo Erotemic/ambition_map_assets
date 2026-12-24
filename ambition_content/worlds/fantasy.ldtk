@@ -11,7 +11,7 @@
 	"iid": "ambition-intro-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 128401,
+	"nextUid": 128423,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "GridVania",
@@ -15208,18 +15208,18 @@
 						},
 						{
 							"__identifier": "ShrineSpawn",
-							"__grid": [7,65],
+							"__grid": [3,65],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#7CF2A8",
-							"__worldX": -196,
+							"__worldX": -272,
 							"__worldY": 2644,
-							"iid": "ShrineSpawn-126056",
-							"width": 48,
+							"iid": "ShrineSpawn-128420",
+							"width": 160,
 							"height": 76,
 							"defUid": 104957,
-							"px": [124,1044],
+							"px": [48,1044],
 							"fieldInstances": [
 								{ "__identifier": "id", "__type": "String", "__value": "workshop_recharge", "__tile": null, "defUid": 104955, "realEditorValues": [{
 									"id": "V_String",
@@ -15262,18 +15262,18 @@
 						},
 						{
 							"__identifier": "Switch",
-							"__grid": [15,65],
+							"__grid": [3,65],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FFC857",
-							"__worldX": -78,
-							"__worldY": 2652,
-							"iid": "Switch-126058",
-							"width": 36,
-							"height": 50,
+							"__worldX": -272,
+							"__worldY": 2644,
+							"iid": "Switch-128422",
+							"width": 160,
+							"height": 76,
 							"defUid": 4051,
-							"px": [242,1052],
+							"px": [48,1044],
 							"fieldInstances": [
 								{ "__identifier": "id", "__type": "String", "__value": "workshop_overnight_rest", "__tile": null, "defUid": 4046, "realEditorValues": [{
 									"id": "V_String",
@@ -15283,9 +15283,9 @@
 									"id": "V_String",
 									"params": ["Overnight rest control"]
 								}] },
-								{ "__identifier": "prompt", "__type": "String", "__value": "Rest until night", "__tile": null, "defUid": 4048, "realEditorValues": [{
+								{ "__identifier": "prompt", "__type": "String", "__value": "Charge", "__tile": null, "defUid": 4048, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["Rest until night"]
+									"params": ["Charge"]
 								}] },
 								{ "__identifier": "action", "__type": "String", "__value": "Activate", "__tile": null, "defUid": 4050, "realEditorValues": [{
 									"id": "V_String",
@@ -15298,6 +15298,10 @@
 								{ "__identifier": "prop", "__type": "String", "__value": "Charger rest controls", "__tile": null, "defUid": 126892, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Charger rest controls"]
+								}] },
+								{ "__identifier": "requires", "__type": "String", "__value": "story.now act0.day", "__tile": null, "defUid": 127596, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["story.now act0.day"]
 								}] }
 							]
 						},
@@ -103251,28 +103255,6 @@
 							],
 							"__worldX": 18496,
 							"__worldY": 896
-						},
-						{
-							"__identifier": "CutsceneTrigger",
-							"__grid": [22,15],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#B07AFF",
-							"iid": "CutsceneTrigger-115775",
-							"width": 376,
-							"height": 176,
-							"defUid": 105006,
-							"px": [360,240],
-							"fieldInstances": [
-								{ "__identifier": "cutscene", "__type": "String", "__value": "bob_comes_to_the_bars", "__tile": null, "defUid": 105005, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["bob_comes_to_the_bars"]
-								}] },
-								{ "__identifier": "after_encounter", "__type": "String", "__value": "", "__tile": null, "defUid": 105552, "realEditorValues": [] }
-							],
-							"__worldX": 17880,
-							"__worldY": 752
 						},
 						{
 							"__identifier": "LightSource",

@@ -242,7 +242,7 @@ GAOL_W, GAOL_H, GAOL_FLOOR = 1024, 480, 416
 #: The bars of Bob's cell (west face) and the door in the tally vault.
 GAOL_BARS_X, TALLY_GAOL_DOOR_X = 736, 1816
 #: Bob waits by his cot, and comes to the bars when Scout is past this x.
-GAOL_BOB_COT_X, GAOL_BARS_NEAR_X = 900, 360
+GAOL_BOB_COT_X = 900
 CHOIR_W, CHOIR_H = 1856, VOTIVE_H
 CISTERN_W, CISTERN_H = 1552, 624
 CISTERN_SHAFT = (288, 400)
@@ -582,7 +582,7 @@ def workshop():
     (`mine_gallery`). Garrett's barn outside Hobford: the loft, the test
     plinth, the charging cart, his bench, the barred barn door, and the yard
     outside. In the morning Alice visits about the survey. In the evening
-    Garrett writes at his desk. The raid comes in the night, after Scout
+    Garrett writes at his desk. The raid comes at first light, after Scout
     rests (`intro_raid_ready`, set by the nightfall scene); the room's line
     starts it then. The goblins come up the yard and break the door's bar.
     The yard is open at all times: Scout can go out before the raid."""
@@ -625,10 +625,13 @@ def workshop():
         entity("PickupSpawn", 372, LOFT[2] - 28, 24, 24, name="a can of oil", kind="health:2"),
         breakable_prop("workshop_loft_pot", "ceramic_wide_bowl", 272, LOFT[2], 44, 26,
                        respawn="OnRoomReload"),
-        entity("ShrineSpawn", 124, g - 76, 48, 76, id="workshop_recharge", name="Workshop charger"),
+        # One dock, one press: the charge and the end of the first day answer
+        # the same button over the whole dock.
+        entity("ShrineSpawn", 48, g - 76, 160, 76, id="workshop_recharge", name="Workshop charger"),
         house_prop("workshop_charge_station", 123, g, 180, 96, name="Charger rest controls", structure=True),
-        entity("Switch", 242, g - 68, 36, 50, id="workshop_overnight_rest", name="Overnight rest control",
-               prompt="Rest until night", action="Activate", prop="Charger rest controls", on_activate="world.set_flag intro_charger_used true"),
+        entity("Switch", 48, g - 76, 160, 76, id="workshop_overnight_rest", name="Overnight rest control",
+               prompt="Charge", action="Activate", prop="Charger rest controls",
+               requires="story.now act0.day", on_activate="world.set_flag intro_charger_used true"),
         *slate("workshop_sign_charger", 68, g - 95, "CHARGER", 96),
         npc("npc_creator", "creator_intro", "Talk to Garrett", CREATOR_X, bed),
         mark("alice_visit", ALICE_VISIT_X, g - 24),
@@ -671,7 +674,7 @@ def workshop():
         # the room's line starts it (`while_live`, when the story calls it).
         entity("EncounterTrigger", 64, top, 32, 32, id=RAID, name=f"{RAID}_trigger"),
         object_art("fantasy_workshop_barn_jamb", BARN_DOOR_X - 20, g, 64, 128),
-        # Garrett fits the timber bar at night. A blast breaks the door.
+        # Garrett fits the timber bar for the night. A blast breaks the door.
         entity("BreakablePlatform", BARN_DOOR_X, g - DOOR_H, 24, DOOR_H,
                id="intro_barn_door", name="the barn door", look="fantasy_workshop_barn_door",
                collision="Solid", trigger="OnHit", blast_only=True, max_hp=1.0, material="wood",
@@ -3276,8 +3279,8 @@ def gaol():
 
     The cell is the room's end. Its bars are the one way out, and they open
     when Bob's talk sets `bob_cage_unlocked` (Scout has the key from the
-    king's grave goods). Bob waits by his cot. When Scout comes near the
-    cell (`bob_comes_to_the_bars`), he walks to the bars, so Scout can talk
+    king's grave goods). Bob waits by his cot. When Scout comes in, he walks
+    to the bars (`bob_comes_to_the_bars`), so Scout can talk
     to him through them: a talk reaches 32 past each body's box.
     """
     rid, g = GAOL, GAOL_FLOOR
@@ -3302,7 +3305,6 @@ def gaol():
         mark("bob_cell_cot", GAOL_BOB_COT_X, g),
         # Where Bob stands to talk through the bars: just inside them.
         mark("bob_cell_bars", bars + 16 + 8, g - 35),
-        entity("CutsceneTrigger", GAOL_BARS_NEAR_X, g - 176, bars - GAOL_BARS_NEAR_X, 176, cutscene="bob_comes_to_the_bars"),
         torch("gaol_table_lamp", 250, 250), torch("gaol_cell_lamp", 700, 260, 220),
         start(rid, 140, g),
     ]
