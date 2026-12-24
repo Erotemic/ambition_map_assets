@@ -38,11 +38,6 @@ SCENERY = {
         ("frontier_water_tower_pump_pipe", 1432, 412),
         ("frontier_boardwalk_crate", 1612, 538),
     ],
-    "frontier_wet_whistle": [
-        ("frontier_saloon_room", 16, 32),
-        ("frontier_upright_piano", 1098, 382),
-        ("frontier_saloon_balcony_walk", 128, 318),
-    ],
     "frontier_livery": [("frontier_livery_room", 16, 32)],
     "frontier_refinery": [
         ("frontier_refinery_tanks", 780, 420),

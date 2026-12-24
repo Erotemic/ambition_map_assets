@@ -59,7 +59,7 @@ sys.path.insert(0, str(TOOL_SPECS))
 sys.path.insert(0, str(TOOL_SPECS / "gate_network"))
 sys.path.insert(0, str(HERE))
 
-from district_kit import HALL_OF_BOSSES_LDTK, WALL, WORLDS, add_entities, door, edge, ensure_world, entity, ledge, make_rooms, prop, resident, room, run, sign, solid, start  # noqa: E402
+from district_kit import HALL_OF_BOSSES_LDTK, WALL, WORLDS, add_entities, breakable_prop, door, edge, ensure_world, entity, ledge, make_rooms, prop, resident, room, run, sign, solid, start  # noqa: E402
 
 import capital  # noqa: E402
 import capital_wards  # noqa: E402
@@ -332,28 +332,111 @@ def interior_shell(w, h, floor):
     ]
 
 
+def whistle_trio(y):
+    """The trio of the Wet Whistle on its stage at `y`, and what they play
+    (`npc_lives.ron`, `bands.ron`). They rest on the stage, before noon."""
+    spot = lambda name, x: entity("DebugLabel", x, y - 1, 1, 1, name=name, text="")
+    trio = (("pianist", 1088, 72), ("drummer", 1180, 64), ("bassist", 1236, 72))
+    return [
+        prop("whistle_stage_piano", "saloon_upright_piano", 1016, y - 72, 60, 72, draw="Structure"),
+        prop("whistle_stage_drums", "saloon_drum_kit", 1112, y - 66, 78, 66, draw="Structure"),
+        spot("whistle_stage_bass", 1222),
+        spot("whistle_stage_arrival", 1090),
+        entity("GroundItem", 1198, y - 14, 48, 14, name="Bass guitar", id="whistle_loose_bass", held_item="band_bass"),
+        *[row for role, x, h in trio for row in (
+            spot(f"whistle_{role}_rest", x),
+            resident(f"npc_frontier_{role}", f"frontier_{role}", x, y, brain="keeps_to_its_tasks", h=h))],
+    ]
+
+
+def saloon_dressing(floor, balcony):
+    """The Wet Whistle, furthest back first: each piece is a prop of its own
+    (`targets/props/frontier_saloon_props.py`), so move or repeat it here.
+
+    What a brawl would break, breaks: glass, chairs, tables and the Marshal's
+    picture. They are back when the room loads again."""
+    count = iter(range(1000))
+
+    def put(kind, x, y, w, h, **fields):
+        return prop(f"{kind}_{next(count)}", kind, x, y, w, h, draw="Structure", **fields)
+
+    def loose(kind, x, y, w, h, hp=1, **fields):
+        return breakable_prop(f"whistle_{kind.removeprefix('saloon_')}_{next(count)}", kind, x, y + h, w, h, max_hp=float(hp),
+                              respawn="OnRoomReload", draw="Structure", **fields)
+
+    def light(name, x, y, radius, color="#ffc981", intensity=0.7):
+        return entity("LightSource", x - 16, y - 16, 32, 32, name=name, radius=radius, color=color, intensity=intensity)
+
+    stage = floor - 48
+    return [
+        # The land outside shows in the windows of the gallery.
+        *[put("saloon_wall_window_bay" if i in (1, 2, 3) else "saloon_wall_bay", 16 + 192 * i, 32, 192, 480) for i in range(6)],
+        *[part for x in (266, 458, 650) for part in (loose("saloon_pane", x + 8, 204, 60, 96), put("saloon_window", x, 196, 76, 116))],
+        # The last bay, cut by the east wall.
+        put("saloon_wall_bay", 1072, 32, 192, 480),
+        *[put("saloon_pilaster", x, 32, 26, 480) for x in (227, 751, 989)],
+        put("saloon_price_board", 110, 108, 660, 44),
+        put("saloon_departures", 120, 196, 88, 62),
+        loose("saloon_marshal_portrait", 482, 392, 54, 68),
+        put("saloon_back_bar", 768, 198, 232, 262),
+        loose("saloon_mirror", 838, 266, 92, 128),
+        put("saloon_till", 894, 373, 32, 32),
+        *[loose(f"saloon_bottles_{kind}", x, 198 + shelf - 34, 40, 34) for kind, x, shelf in (
+            ("rye", 781, 121), ("gin", 781, 161), ("port", 781, 201),
+            ("gin", 947, 121), ("rye", 947, 161), ("coolant", 947, 201))],
+        # The gallery, its posts, and the walk from it to the bar.
+        *[put("saloon_rail", 240 + 128 * i, balcony - 34, 128, 34) for i in range(4)],
+        *[put("saloon_post", x, balcony, 16, floor - balcony) for x in (240, 408, 576, 728)],
+        *[put("saloon_knee", x, balcony + 6, 34, 34) for x in (255, 423, 591)],
+        put("saloon_knee", 695, balcony + 6, 34, 34, flip_x=True),
+        put("saloon_post", 684, floor - 80, 16, 80),
+        put("saloon_bar_counter", 776, floor - 80, 216, 80),
+        put("saloon_beer_tap", 806, floor - 110, 28, 30),
+        *[loose("saloon_mug", x, floor - 101, 16, 21) for x in (840, 858)],
+        loose("saloon_egg_jar", 930, floor - 107, 20, 27),
+        *[loose("saloon_card_table", x, floor - 42, 92, 42, hp=2) for x in (296, 540)],
+        *[loose("saloon_chair", x, floor - 46, 30, 46, flip_x=turned) for x, turned in ((272, False), (382, True), (516, False), (626, True))],
+        put("saloon_spittoon", 752, floor - 16, 20, 16),
+        # The stage.
+        put("saloon_drape", 1004, stage - 268, 64, 270),
+        put("saloon_drape", 1200, stage - 268, 64, 270, flip_x=True),
+        put("saloon_valance", 1002, stage - 284, 264, 66),
+        put("saloon_notice", 1008, stage - 192, 248, 30),
+        put("saloon_stage_front", 1002, stage - 1, 264, 50),
+        *[put("saloon_footlight", x, stage - 11, 16, 12) for x in (1098, 1188)],
+        *[put("saloon_wheel_lamp", x, 32, 160, 108) for x in (412, 804)],
+        light("whistle_lamp_gallery", 492, 100, 300),
+        light("whistle_lamp_bar", 884, 100, 300),
+        light("whistle_lamp_stage", 1134, stage - 60, 210, "#ffd9a0"),
+        light("whistle_coolant", 967, 390, 80, "#6fe3da", 0.4),
+    ]
+
+
 def wet_whistle():
     rid = WHISTLE
     w, h = ROOMS_AT[rid][1]
     floor = 512
     balcony = floor - 160
-    e = interior_shell(w, h, floor) + [
+    e = saloon_dressing(floor, balcony) + interior_shell(w, h, floor) + [
         door("whistle_door", "out to Main Street", 64, floor, MAIN, "street_saloon_door"),
         start(rid, 150, floor),
         # Mae behind the bar; Elias at a table.
         resident("npc_frontier_barkeep", "frontier_barkeep", 884, floor),
         resident("npc_frontier_prospector", "frontier_prospector", 380, floor),
-        # The entrance steps and the bar lead up to the balcony.
+        # The entrance steps and the bar lead up to the gallery.
         ledge("whistle_entry_step", 144, 448, 80),
         ledge("whistle_entry_landing", 176, 400, 64),
-        ledge("whistle_stair", 672, floor - 80, 320),
-        ledge("whistle_balcony", 240, balcony, 752),
+        ledge("whistle_stair", 672, floor - 80, 104),
+        ledge("whistle_bar", 776, floor - 80, 216),
+        ledge("whistle_balcony", 240, balcony, 512),
         # The stage at the east end, where the piano is.
         solid("whistle_stage", 1008, floor - 48, w - WALL - 1008, 48),
+        *whistle_trio(floor - 48),
         sign("whistle_sign_drinks", 440, 120, "WATER 2  -  COFFEE 3  -  WHISKEY 5  -  COOLANT (DO NOT DRINK) 1", 640),
-        sign("whistle_sign_piano", 1130, floor - 180, "PLEASE DO NOT SHOOT THE PIANO", 300),
+        sign("whistle_sign_piano", 1132, floor - 235, "PLEASE DO NOT SHOOT THE PIANO", 300),
     ]
-    return build(rid, e, "THE WET WHISTLE", SALOON_MUSIC, biome="frontier_interior")
+    return build(rid, e, "THE WET WHISTLE", SALOON_MUSIC, biome="frontier_interior",
+                 extra='\n    backdrop: "frontier",')
 
 
 def livery():
