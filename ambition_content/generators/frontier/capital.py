@@ -243,6 +243,7 @@ def heights():
         solid("east_wall", width - WALL, 0, WALL, floor),
         start(HEIGHTS, 490, floor),
         *rail_belt.stairs("heights_to_civic", "down to the Civic Concourse", 356, floor, CIVIC, "capital_civic_heights"),
+        door("heights_rail_workers", "down to the railway yard", 1840, floor, "frontier_capital_rail_workers", "rail_workers_heights"),
         *steps("heights_platforms", [(640, 480, 144), (776, 416, 144), (912, 352, 560),
                                      (1464, 416, 144), (1600, 480, 144)]),
     ]

@@ -178,6 +178,12 @@ def segment(rid):
     extra = []
     if rid not in STOPS:
         extra.append(prop("mileboard", "frontier_belt_mileboard", 2992, ROAD - 84, 96, 84))
+    if rid == CAPITAL:
+        # Up the wall that the city stands on, to the arcade of the Lower Wards.
+        extra += [prop("desert_ladder", "frontier_life_ladder_514", 3040, ROAD - 526, 64, 538),
+                  entity("LoadingZone", 3048, ROAD - 96, 48, 96, id="frontier_capital_desert_ladder", name="up to the Lower Wards",
+                         activation="Door", presentation="SceneArt", target_room="frontier_capital_lower_wards",
+                         target_zone="lower_wards_desert", bidirectional=True)]
     return [*viaduct(WIDTH), *extra, *parts, *rail_line.railway(rid), *mary_ride.things(rid), *desert(rid, WIDTH)]
 
 

@@ -12,12 +12,18 @@ plane, so the buildings stand where their doors are.
 
 City coordinates are the composition's: x right, y up, z toward the camera.
 A room keeps the city's x and y: room x = city x - left, room y = top - city y.
+
+The wards are one city from west to east. The city railway crosses all of them
+on its trestle, and two great stairs join their streets, so a side of a ward
+that has a neighbour is open: the body goes on into the next room with no cut.
 """
 
 import json
 from pathlib import Path
 
-from district_kit import WALL, door, entity, ledge, room, sign, solid, start
+import landforms
+from district_kit import WALL, door, entity, prop, room, sign, solid, start
+from rail_line import hidden
 
 REPO = Path(__file__).resolve().parents[5]
 AUTHORING = REPO / "tools/ambition_editor/authoring"
@@ -34,22 +40,56 @@ GROUPS = {g["id"]: g for g in ROUTES["route_groups"]}
 
 LOWER_WARDS = "frontier_capital_lower_wards"
 EAST_WARD = "frontier_capital_east_ward"
+SOUTH_WARD = "frontier_capital_south_ward"
 RAIL_WORKERS = "frontier_capital_rail_workers"
 
-# Each ward: its route groups, its title, its world position (above the
-# capital's street rooms, clear of every other room), and the door that joins
-# it to the capital: (room, zone, city x, ground group) of its end.
+#: The floor of the city railway's trestle, and the top of every ward. The top
+#: puts each street within 6 of a row of the room's grid, where its rock is.
+TRESTLE = -680
+TOP = -267
+#: Where the city is in the world: above the capital's street rooms, clear of
+#: every other room.
+CITY_AT = (25132, -6468)
+
+#: The ward of Scout's house: the composition draws it, and the routes file has
+#: no group for it.
+GROUPS["ward-2"] = {
+    "id": "ward-2", "ground_elevation": -2880.9, "plane_z": 0.0, "ground_path": [4300, 7100],
+    "connected_roofs": ["cliff-block-2-0.roof", "cliff-block-2-2.roof"], "decks": [],
+    "connectors": ["cliff-block-2-0-ladder", "cliff-block-2-2-ladder"],
+}
+
+# Each ward from west to east: its route groups, its title, and its sides.
 WARDS = {
-    LOWER_WARDS: dict(groups=["arcade-commercial-row", "ward-0"], title="Lower Wards", at=(21472, -6208),
+    LOWER_WARDS: dict(groups=["arcade-commercial-row", "ward-0"], title="Lower Wards", sides=(-3660, 260),
                       # The desert ladder leaves the ward under its street;
                       # the hanging walk over the corner house hangs behind it.
                       skip={"arcade-desert-ladder", "suspended-0"}),
-    EAST_WARD: dict(groups=["ward-1"], title="East Ward", at=(26208, -5008), skip=set()),
-    RAIL_WORKERS: dict(groups=["rail-workers-terrace"], title="Rail Workers' Terrace", at=(29712, -4416), skip=set()),
+    EAST_WARD: dict(groups=["ward-1"], title="East Ward", sides=(260, 3076), skip=set()),
+    SOUTH_WARD: dict(groups=["ward-2"], title="South Ward", sides=(3076, 7188), skip=set()),
+    RAIL_WORKERS: dict(groups=["rail-workers-terrace"], title="Rail Workers' Terrace", sides=(7188, 10260), skip=set()),
 }
 
-MARGIN = 160
-HEADROOM = 420
+#: The open sides between two wards: the ways across, as `(name, city y of the
+#: top of the opening, city y of its floor)`. The first is the trestle.
+SEAMS = {
+    (LOWER_WARDS, EAST_WARD): (("trestle", TOP, TRESTLE), ("stair", -1600, -2240)),
+    (EAST_WARD, SOUTH_WARD): (("trestle", TOP, TRESTLE), ("street", -1700, -2331)),
+    (SOUTH_WARD, RAIL_WORKERS): (("trestle", TOP, TRESTLE),),
+}
+
+#: The ladders from a roof up to the trestle: `(city x, city y of the roof)`.
+TRESTLE_LADDERS = {LOWER_WARDS: (-2700, -1117), EAST_WARD: (2250, -1025)}
+
+#: The public lift: the middle of its car, and the street that it goes up from.
+LIFT_X, LIFT_FOOT = 7060, -2881
+
+#: The South Ward's service way, in its room: the landings as `(name, left,
+#: right, top)`, and the ladders as `(middle, foot, head, height of its art)`.
+#: The city's art draws the ladder that has no height here.
+SERVICE_LANDINGS = (("service_landing_high", 2337, 2814, 1323), ("service_landing_low", 2596, 3061, 1813))
+SERVICE_LADDERS = ((3000, 2100, 1813, 282), (2650, 1813, 1323, None), (2420, 1323, 413, 920))
+
 GROUND = 192
 LOBBY_W, LOBBY_H, LOBBY_FLOOR = 1088, 576, 448
 
@@ -65,25 +105,6 @@ def ward_entrances(groups):
             if abs(z - g["plane_z"]) < 1 and lo - 64 <= x <= hi + 64 and any(abs(y - h) < 8 for h in heights):
                 out.append(e)
     return list({e["id"]: e for e in out}.values())
-
-
-def extent(groups, skip):
-    """(left, right, bottom, top) of the groups' ground, surfaces and ladders, in city units."""
-    xs, ys = [], []
-    for g in groups:
-        xs += g["ground_path"]
-        ys.append(g["ground_elevation"])
-        for sid in g["connected_roofs"] + g["decks"]:
-            for p in SURFACES[sid]["segment"]:
-                xs.append(p[0])
-                ys.append(p[1])
-        for cid in g["connectors"]:
-            if cid in skip:
-                continue
-            for p in CONNECTORS[cid]["endpoints"]:
-                xs.append(p[0])
-                ys.append(p[1])
-    return min(xs) - MARGIN, max(xs) + MARGIN, min(ys), max(ys) + HEADROOM
 
 
 def lobby_id(entrance):
@@ -112,9 +133,44 @@ def stair_line(treads):
     return (x0, my + k * (x0 - mx)), (x1, my + k * (x1 - mx))
 
 
+def meet(x, y, to_x, to_y, floors, w):
+    """The end `(x, y)` of a stair to `(to_x, to_y)`, moved along its line to
+    the floor beside it: the first tread is drawn over the street, and the
+    last one stops short of it."""
+    if x <= 0 or x >= w:
+        return x, y
+    near = [top for lo, hi, top in floors if lo - 48 <= x <= hi + 48 and abs(top - y) <= 40]
+    if near:
+        top = min(near, key=lambda top: abs(top - y))
+        x, y = round(x + (top - y) * (to_x - x) / (to_y - y)), top
+    return x, y
+
+
+def side(rid, name, x, h):
+    """A side of a ward: a wall, with an opening for each way into the ward
+    beside it."""
+    ways, other = (), None
+    for (west, east), seam in SEAMS.items():
+        if rid == (east if name == "west" else west):
+            ways, other = seam, west if name == "west" else east
+    opposite = "east" if name == "west" else "west"
+    made, y = [], 0
+    for way, top, floor in ways:
+        top, floor = TOP - top, TOP - floor
+        if top > y:
+            made.append(solid(f"{name}_wall_over_{way}", x, y, WALL, top - y))
+        made.append(entity("LoadingZone", x, top, WALL, floor - top, activation="EdgeExit", id=f"{rid}_{name}_{way}",
+                           name=f"{way} {name}", presentation="Continuous", target_room=other,
+                           target_zone=f"{other}_{opposite}_{way}", bidirectional=True))
+        # The wall is cells of the grid: it starts under the floor of the way.
+        y = -(-floor // 16) * 16
+    return [*made, solid(f"{name}_wall", x, y, WALL, h - y)]
+
+
 def ward(rid, spec):
     groups = [GROUPS[g] for g in spec["groups"]]
-    left, right, bottom, top = extent(groups, spec["skip"])
+    left, right = spec["sides"]
+    bottom, top = min(g["ground_elevation"] for g in groups), TOP
     # Room sizes are whole cells of the 16-unit grid.
     w = -(-round(right - left) // 16) * 16
     h = -(-round(top - bottom + GROUND) // 16) * 16
@@ -122,8 +178,8 @@ def ward(rid, spec):
     ry = lambda y: round(top - y)  # noqa: E731
     floor_y = ry(bottom)
     entities = [
-        solid("west_wall", 0, 0, WALL, h),
-        solid("east_wall", w - WALL, 0, WALL, h),
+        *side(rid, "west", 0, h),
+        *side(rid, "east", w - WALL, h),
         solid("ceiling", 0, 0, w, WALL),
     ]
     paint = []
@@ -132,7 +188,16 @@ def ward(rid, spec):
     inside = lambda x0, x1, y_top, y_bottom: x1 > left and x0 < right and y_top > bottom - GROUND and y_bottom < top  # noqa: E731
     # The rock and the retaining walls: solid where their art is drawn.
     covered = []
-    streets = [(*g["ground_path"], g["ground_elevation"]) for g in groups]
+    # The rock goes on past the ends of its street, and into the next ward.
+    streets = [(lo - 480, hi + 480, g["ground_elevation"]) for g in GROUPS.values() if g["plane_z"] == plane for lo, hi in [g["ground_path"]]]
+    # A stair down from the street at the side: `(card, x, y)` of the place its
+    # line leaves the street. The rock under the stair ends there.
+    lead = None
+    for cid, card in traced["treads"].items():
+        (x0, y0), (x1, y1) = stair_line(card["treads"])
+        for lo, hi, gy in streets:
+            if 0 <= x0 - left < 48 and lo <= x0 <= hi and y0 > y1 and 0 < y0 - gy < 48:
+                lead = cid, x0 + (y0 - gy) * (x1 - x0) / (y0 - y1), gy
     for cid, card in traced["solids"].items():
         for n, (x0, x1, y_top, y_bottom) in enumerate(card["strips"]):
             if not inside(x0, x1, y_top, y_bottom):
@@ -143,6 +208,10 @@ def ward(rid, spec):
                 if x1 > lo and x0 < hi and abs(y_top - gy) < 64:
                     y_top = gy
             x0, x1 = max(x0, left), min(x1, right)
+            if lead and y_top == lead[2]:
+                x1 = min(x1, lead[1] - (lead[1] - left) % 16)
+                if x1 <= x0:
+                    continue
             y_bottom = max(y_bottom, bottom - GROUND)
             entities.append(solid(f"{cid}_{n}", rx(x0), ry(y_top), round(x1 - x0), max(16, ry(y_bottom) - ry(y_top))))
             covered.append((x0, x1, y_top))
@@ -162,7 +231,7 @@ def ward(rid, spec):
         for sid in g["connected_roofs"] + g["decks"]:
             (x0, sy, _), (x1, _, _) = SURFACES[sid]["segment"]
             walks.append((min(x0, x1), max(x0, x1), sy))
-            entities.append(ledge(sid.replace(".", "_"), rx(min(x0, x1)), ry(sy), round(abs(x1 - x0))))
+            entities.append(hidden(sid.replace(".", "_"), rx(min(x0, x1)), ry(sy), round(abs(x1 - x0))))
         for cid in g["connectors"]:
             if cid in spec["skip"]:
                 continue
@@ -179,28 +248,63 @@ def ward(rid, spec):
         # ceiling) is not one.
         if cid in spec["skip"] or not inside(x0, x1, y, y) or ry(y) < WALL + 96:
             continue
-        x0, x1 = max(x0, left + WALL), min(x1, right - WALL)
+        x0, x1 = max(x0, left), min(x1, right)
         walks.append((x0, x1, y))
-        entities.append(ledge(cid, rx(x0), ry(y), round(x1 - x0)))
+        entities.append(hidden(cid, rx(x0), ry(y), round(x1 - x0)))
+    # The floors in the room, as `(left, right, top)`: rock is cells of the grid.
+    rock = [(lo, hi, gy) for lo, hi, gy in streets] + covered
+    floors = [(rx(a), rx(b), ry(y) // 16 * 16) for a, b, y in rock]
+    floors += [(rx(a), rx(b), ry(y)) for a, b, y in walks if (a, b, y) not in streets]
     # Each stair drawn on the plane: a one-way line through its treads.
     for cid, card in traced["treads"].items():
         (x0, y0), (x1, y1) = stair_line(card["treads"])
         if not inside(x0, x1, max(y0, y1), min(y0, y1)) or len(card["treads"]) < 3:
             continue
-        # A stair that goes on out of the room ends at its wall.
+        # A stair that goes on into the next ward ends at the room's side.
         at = lambda x: y0 + (y1 - y0) * (x - x0) / (x1 - x0)  # noqa: E731
-        lo_x, hi_x = max(x0, left + WALL), min(x1, right - WALL)
+        lo_x, hi_x = max(x0, left), min(x1, right)
         (x0, y0), (x1, y1) = (lo_x, at(lo_x)), (hi_x, at(hi_x))
+        on_street = lead is not None and lead[0] == cid
+        if on_street:
+            x0, y0 = lead[1:]
         foot_x, foot_y, rising = (x0, y0, True) if y0 < y1 else (x1, y1, False)
         # A walker on a street that goes on under the stair's foot steps onto
         # it only holding up; elsewhere the stair is the way on.
         under = any(abs(wy - foot_y) < 24 and (wx1 > foot_x + 64 if rising else wx0 < foot_x - 64) and wx0 <= foot_x + 8 and wx1 >= foot_x - 8
                     for wx0, wx1, wy in walks + [(a, b, y) for a, b, y in covered])
-        points = f"{rx(x0)},{ry(y0)}; {rx(x1)},{ry(y1)}"
+        ends = [meet(rx(x0), ry(y0), rx(x1), ry(y1), floors, w), meet(rx(x1), ry(y1), rx(x0), ry(y0), floors, w)]
+        points = (f"0,{ends[0][1]}; " if on_street else "") + "; ".join(f"{x},{y}" for x, y in ends)
         fields = dict(name=cid, points=points, fill=False)
-        if under:
+        if under and not on_street:
             fields["boarding"] = "up"
-        entities.append(entity("SurfaceChain", rx(x0), min(ry(y0), ry(y1)) - 16, 16, 16, **fields))
+        entities.append(entity("SurfaceChain", ends[0][0], min(ends[0][1], ends[1][1]) - 16, 16, 16, **fields))
+    if rid in TRESTLE_LADDERS:
+        x, roof = TRESTLE_LADDERS[rid]
+        tall = TRESTLE - roof
+        paint.append((rx(x) - 16, ry(TRESTLE) - 24, 32, tall + 24))
+        entities.append(prop("trestle_ladder", f"frontier_life_ladder_{tall}", rx(x) - 32, ry(TRESTLE) - 12, 64, tall + 24))
+    if rid == SOUTH_WARD:
+        # The rock of the street stands on the room's grid, and the car with it.
+        street = ry(LIFT_FOOT) // 16 * 16
+        entities += [
+            entity("MovingPlatform", rx(LIFT_X) - 118, street, 236, 16, id="public_lift", name="the public lift",
+                   lift_dy=float(ry(TRESTLE) - street), speed=360.0, one_way=True, visual="frontier_story_lift_car"),
+            sign("public_lift_sign", rx(LIFT_X), ry(LIFT_FOOT) - 150, "PUBLIC LIFT  ↑", 220),
+        ]
+        # The service way beside the lift: from the roof of the east house up
+        # two landings on the rock to the trestle.
+        for name, x0, x1, y in SERVICE_LANDINGS:
+            entities.append(hidden(name, x0, y, x1 - x0))
+        for x, foot, head, art in SERVICE_LADDERS:
+            paint.append((x - 16, head - 24, 32, foot - head + 24))
+            if art:
+                entities.append(prop(f"service_ladder_{x}", f"frontier_life_ladder_{art}", x - 32, foot + 12 - (art + 24), 64, art + 24))
+        entities += [
+            landforms.chest("the window cleaner's savings", "currency:70", 2700, SERVICE_LANDINGS[0][3]),
+            # On the walk that hangs from the trestle.
+            landforms.chest("the track gang's dinner money", "currency:80", 690, 905),
+            landforms.find("a coin on the service landing", "currency:10", 2900, SERVICE_LANDINGS[1][3]),
+        ]
     doors = []
     for e in ward_entrances(groups):
         x, y, _ = e["threshold"]
@@ -249,11 +353,18 @@ LINKS = [
      "capital_waterworks_rail_workers", "down to the waterworks"),
 ]
 
+#: The way to the top of the city: past the engine house, from the railway's
+#: yard up to the Civic Heights.
+TOP_DOOR = (RAIL_WORKERS, "rail_workers_heights", 10060, -686, "frontier_capital_heights", "heights_rail_workers", "up to the Civic Heights")
+#: The ladder from the arcade's street down to the desert road, and its zone
+#: on the belt.
+DESERT_LADDER = (LOWER_WARDS, "lower_wards_desert", -3480, "frontier_belt", "frontier_capital_desert_ladder", "down to the desert road")
+
 
 def rooms(generator, market_door):
     """The ward rooms and their lobbies. `market_door`: (room, zone) of the
     capital door the Lower Wards open on."""
-    lobby_x = 21472
+    street_doors = []
     for rid, spec in WARDS.items():
         (left, top, w, h), entities, paint, doors = ward(rid, spec)
         if rid == LOWER_WARDS:
@@ -275,9 +386,18 @@ def rooms(generator, market_door):
                 x = round(sum(arch[0]["x_interval"]) / 2 - left) - 24 if arch else round(g["ground_path"][0] - left) + 40
                 floor = round(top - g["ground_elevation"])
                 entities.append(door(zone, name, x, floor, to_room, to_zone))
-        yield rid, room(rid, entities, at=spec["at"], size=(w, h), biome="frontier", music="leaden_saddle",
+        if rid == TOP_DOOR[0]:
+            _, zone, x, y, *way = TOP_DOOR
+            entities.append(door(zone, way[2], x - left, round(top - y), way[0], way[1]))
+        if rid == DESERT_LADDER[0]:
+            _, zone, x, to_room, to_zone, name = DESERT_LADDER
+            floor = round(top - GROUPS["arcade-commercial-row"]["ground_elevation"])
+            entities.append(door(zone, name, x - left - 24, floor, to_room, to_zone))
+        yield rid, room(rid, entities, at=(CITY_AT[0] + left, CITY_AT[1] - TOP), size=(w, h), biome="frontier", music="leaden_saddle",
                         bg="#634852", title=spec["title"], generator=generator, zoom=2.1,
                         extra='backdrop: "frontier_capital",' + paint_climbable(paint) if paint else 'backdrop: "frontier_capital",')
-        for e, ward_rid, zone in doors:
-            yield lobby(e, ward_rid, zone, (lobby_x, -7616))
-            lobby_x += LOBBY_W + 64
+        street_doors += doors
+    # The South Ward was the last to come: the others keep their places.
+    street_doors.sort(key=lambda made: made[1] == SOUTH_WARD)
+    for n, (e, ward_rid, zone) in enumerate(street_doors):
+        yield lobby(e, ward_rid, zone, (21472 + n * (LOBBY_W + 64), -7616))
