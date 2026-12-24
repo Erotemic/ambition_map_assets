@@ -360,8 +360,8 @@ def saloon_dressing(floor, balcony):
     def put(kind, x, y, w, h, **fields):
         return prop(f"{kind}_{next(count)}", kind, x, y, w, h, draw="Structure", **fields)
 
-    def loose(kind, x, y, w, h, hp=1, **fields):
-        return breakable_prop(f"whistle_{kind.removeprefix('saloon_')}_{next(count)}", kind, x, y + h, w, h, max_hp=float(hp),
+    def loose(kind, x, y, w, h, hp=1, name=None, **fields):
+        return breakable_prop(name or f"whistle_{kind.removeprefix('saloon_')}_{next(count)}", kind, x, y + h, w, h, max_hp=float(hp),
                               respawn="OnRoomReload", draw="Structure", **fields)
 
     def light(name, x, y, radius, color="#ffc981", intensity=0.7):
@@ -379,7 +379,7 @@ def saloon_dressing(floor, balcony):
         put("saloon_departures", 120, 196, 88, 62),
         loose("saloon_marshal_portrait", 482, 392, 54, 68),
         put("saloon_back_bar", 768, 198, 232, 262),
-        loose("saloon_mirror", 838, 266, 92, 128),
+        loose("saloon_mirror", 838, 266, 92, 128, name="whistle_mirror"),
         put("saloon_till", 894, 373, 32, 32),
         *[loose(f"saloon_bottles_{kind}", x, 198 + shelf - 34, 40, 34) for kind, x, shelf in (
             ("rye", 781, 121), ("gin", 781, 161), ("port", 781, 201),
@@ -423,6 +423,12 @@ def wet_whistle():
         # Mae behind the bar; Elias at a table.
         resident("npc_frontier_barkeep", "frontier_barkeep", 884, floor),
         resident("npc_frontier_prospector", "frontier_prospector", 380, floor),
+        # The evening of the date (`cutscenes/west.ron`): where Fia and Galwah
+        # stand, and the two at the back table.
+        *(entity("DebugLabel", x, floor - 24, 1, 1, name=name, text="") for name, x in (("whistle_fia", 706), ("whistle_galwah", 742))),
+        *(resident(who, says, x, floor, w=w, h=h,
+                   present_when="world.flag_set west_date_agreed and not world.flag_set west_date_over")
+          for who, says, x, w, h in (("card_shark", "whistle_card_shark", 500, 36, 76), ("loan_shark", "whistle_loan_shark", 672, 44, 84))),
         # The entrance steps and the bar lead up to the gallery.
         ledge("whistle_entry_step", 144, 448, 80),
         ledge("whistle_entry_landing", 176, 400, 64),
