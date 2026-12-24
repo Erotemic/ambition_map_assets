@@ -1,6 +1,7 @@
 """Place the two continuous routes under the Frontier towns."""
 
 import cinder_reach
+import east_dunes
 import glass_flats
 import rail_line
 import red_mesa
@@ -23,7 +24,7 @@ HEIGHT = 1536
 WIDTH = 4096
 #: The stretches that have their own land. A module gives the room's `RID`,
 #: `HEIGHT` and `BIOME`, and `segment`, which places the room's edges on it.
-LANDS = {land.RID: land for land in (cinder_reach, sage_basin, glass_flats, red_mesa, wreckers_cut)}
+LANDS = {land.RID: land for land in (cinder_reach, sage_basin, glass_flats, red_mesa, wreckers_cut, east_dunes)}
 CARS_AT = ((0, 2400), (2400, 2800), (5200, 2400))
 WEST = ("frontier_belt_west_salt", "frontier_belt_siding_west")
 EAST = (
@@ -77,9 +78,6 @@ def desert(rid, width):
     for n, x in enumerate(range(848, width - 480, 1192)):
         actor, w, h = BEESTS[(index + n) % len(BEESTS)]
         fauna.append(entity("NpcSpawn", x - w // 2, ROAD - h, w, h, character_id=actor,
-                            brain_override="townsfolk_roam"))
-    if rid == "frontier_belt_east_dunes":
-        fauna.append(entity("NpcSpawn", 1438, ROAD - 26, 36, 26, character_id="jackalope",
                             brain_override="townsfolk_roam"))
     if rid == COPPER:
         fauna.append(entity("NpcSpawn", 2640, ROAD - 100, 128, 100, character_id="camel",
