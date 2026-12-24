@@ -3638,8 +3638,8 @@ def reed_undercroft():
 
 STREET = 608
 BOSS = "first_system_boss"
-#: Oiler's post: he stands at his workshop, and the volume round it starts
-#: his line when a player comes up to him.
+#: Oiler's post: he stands at his workshop, and speaks when a player comes
+#: up to him (the scene `oiler_notices`).
 OILER_X = 1100
 
 
@@ -3670,9 +3670,11 @@ def market():
         ledge(*gantry[:1], gantry[1], gantry[3], gantry[2] - gantry[1]),
         sign("market_sign_soup", 712, g - 40, "SOUP", 100),
         entity("ChestSpawn", 880, awnings[2][3] - 58, 76, 58, name="a purse on the awning", reward="currency:30"),
-        npc("npc_oiler", "oiler_intro", "Talk to Oiler", OILER_X, g, brain="meets_the_player"),
+        # He is in the capital of the West from the day the player gets there
+        # (`capital.workshop`): one person, and one post at a time.
+        npc("npc_oiler", "oiler_intro", "Talk to Oiler", OILER_X, g, brain="meets_the_player",
+            present_when="not world.flag_set intro_siding_arrival_seen"),
         entity("ShrineSpawn", OILER_X + 80, g - 80, 44, 80, id="drain_alley_oiler_bench", name="Oiler's bench"),
-        entity("CutsceneTrigger", OILER_X - 140, g - 176, 288, 176, cutscene="oiler_notices"),
         sign("market_sign_oiler", OILER_X + 40, g - 200, "OILER: REPAIRS. KNEES, PIPES, DOORS. NO SHARKS.", 420),
         entity("LoadingZone", 1300, g - 96, 48, 96, id="drain_from_boss_return", name="the service door", activation="Door",
                target_room=BOSS, target_zone="boss_return_to_drain", bidirectional=True),

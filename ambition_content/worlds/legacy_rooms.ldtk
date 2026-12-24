@@ -15168,6 +15168,10 @@
 									"id": "V_String",
 									"params": ["meets_the_player"]
 								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "not world.flag_set intro_siding_arrival_seen", "__tile": null, "defUid": 106703, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["not world.flag_set intro_siding_arrival_seen"]
+								}] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1590, "y": 2451, "w": 43, "h": 128 }, "__tile": { "tilesetUid": 6803, "x": 1590, "y": 2451, "w": 43, "h": 128 }, "defUid": 6804, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["1590,2451,43,128"]
@@ -15198,25 +15202,6 @@
 									"params": ["Oiler's bench"]
 								}] }
 							]
-						},
-						{
-							"__identifier": "CutsceneTrigger",
-							"__grid": [60,27],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#B07AFF",
-							"__worldX": 4480,
-							"__worldY": 560,
-							"iid": "CutsceneTrigger-105096",
-							"width": 288,
-							"height": 176,
-							"defUid": 105006,
-							"px": [960,432],
-							"fieldInstances": [{ "__identifier": "cutscene", "__type": "String", "__value": "oiler_notices", "__tile": null, "defUid": 105005, "realEditorValues": [{
-								"id": "V_String",
-								"params": ["oiler_notices"]
-							}] }]
 						},
 						{
 							"__identifier": "LoadingZone",
