@@ -747,6 +747,11 @@ LANE_CRATES = (2200, VALLEY_FLOOR - 64)
 LANE_OAK_BOUGHS = [("lane_oak_low_bough", 84, 196, 128), ("lane_oak_high_bough", -12, 160, 192)]
 
 
+def smoke(name, x, top):
+    """Smoke from a chimney whose middle is `x` and whose top is `top`."""
+    return piece("hill_chimney_smoke", x - 14, top - 108, name=f"smoke of {name}")
+
+
 def shelf(name, x, top, width):
     """Set the grass at the contact line. Leave the underside clear."""
     # Props keep their aspect ratio and sit on the bottom of their box.
@@ -983,6 +988,7 @@ def meadow():
         *ridge_road("upper_meadow_road", 2176, hi, w - 2176),
         *grass("cottage_garden", [(terrace_x+2, terrace_y), (terrace_x+190, terrace_y)]),
         piece("hill_meadow_hut", terrace_x, terrace_y - 196),
+        smoke("the bothy", terrace_x + 183, terrace_y - 190),
         front("meadow_bothy", terrace_x + 60, terrace_y),
         npc("npc_companion_dog", "hobford_dog", "Greet the dog", terrace_x + 155, terrace_y,
             brain="companion_dog_roam", w=64, h=64),
@@ -1076,6 +1082,7 @@ def lower_meadow():
         *[part for n, (step, top) in enumerate(zip(shaft_steps(LOW_MEADOW, "west_climb", WEST_HATCH, g, CLIMB_TOPS), CLIMB_TOPS))
           for part in (step, turf(f"west climb {n}", middle + CLIMB_OFFSETS[n], top, 96))],
         # The east climb: the freight hoist's own boards.
+        piece("ga_hoist_load", hoist_x - 52, 0, name="the hoist's load"),
         piece("ga_hoist_frame", hoist_x - 148, 0, name="the freight hoist"),
         shaft_exit("lower_meadow_to_yard", "Up to the freight yard", hoist, 0, FREIGHT_STORE, "yard_to_lower_meadow"),
         *shaft_steps(LOW_MEADOW, "hoist_board", hoist, g, CLIMB_TOPS),
@@ -1106,6 +1113,8 @@ def lower_meadow():
         npc("npc_hobford_widdershins", "hobford_widdershins", "Talk to the mayor", w - 370, g,
             brain="stand_still"),
         *stake_board("lower_meadow_hobford", 180, g, "HOBFORD", "ACROSS THE FORD"),
+        npc("npc_authority_soldier_female", "outpost_road_guard", "Talk to the trooper", 2520, g,
+            brain="stand_still", present_when="world.flag_set intro_creator_dead"),
         *[sheep(x, g) for x in (318, 1552)],
         *[part for x, width, height in steps for part in (
             solid(f"field_wall_{x}", x, g - height, width, height),
@@ -1136,13 +1145,18 @@ def lower_meadow():
 
 # ------------------------------------------------------ the gate clearing
 
-#: The boom across the road beside the guard post: too high to jump, and
-#: lifted by the lever beside it on the road's side.
+#: The boom across the road beside the guard post: too high to jump. The GA
+#: opens it: Bob asks for that when he puts Scout on the survey pass.
 BARRIER_X = 1240
 BARRIER_H = 176
-BARRIER_LEVER = "hobford_barrier_lever"
-#: Set by the lever, and never cleared: the barrier stays up once lifted, so
-#: a second pull cannot shut a body out on either side of it.
+#: The readers by the west barrier: outside, and inside for a traveller who
+#: came by the ring while the outpost was shut. Each is a prop
+#: (`ga_access_panel`) that a Switch is worked through (field `prop`).
+READER, INNER_READER = "hobford_gate_reader", "hobford_gate_reader_inside"
+#: What the outer reader takes. Without it, the gatekeeper answers.
+CREDENTIAL = "inventory.holds gateauthorization"
+#: The outpost is open. Bob, a reader, or a guard who sees the device sets it.
+#: It is never cleared, so nothing shuts a body out on either side.
 BARRIER_LIFTED = "hobford_barrier_lifted"
 #: The camera must frame the dial before the bear enters the room.
 BEAR_FALLING = "world.flag_set intro_bear_drop and not world.flag_set intro_bear_runs_seen"
@@ -1152,9 +1166,9 @@ GATE_ROAD_CAMERA_LIFT = -56
 
 
 #: The old ring's stones on the hilltop (x): a trilithon pair and one apart.
-RING_STONES = (560, 656, 880)
+RING_STONES = (64, 160, 240)
 #: The beam across the trilithon (x0, x1, top): over the stones, a hop up.
-TRILITHON = (544, 720, COUNTRY_FLOOR - 96)
+TRILITHON = (48, 224, COUNTRY_FLOOR - 96)
 #: The Gate Authority's precinct on the hilltop: from the barrier to the top
 #: of the freight track, flat and open (the bear's fight is in it).
 PRECINCT = (BARRIER_X + 24, CLEARING_W)
@@ -1167,6 +1181,44 @@ TOWERS = (("west", 1350), ("east", 1990))
 TOWER_BOARDS_GA = ((10, 90, 64), (90, 170, 128), (10, 90, 192), (10, 170, 256))
 
 
+def access_panel(switch, name, x, floor, prompt, opened, on_press, **verbs):
+    """An authored control: the panel's two looks and the interaction on them.
+
+    `opened` is the world flag that turns the panel green. `verbs` are the
+    Switch fields `requires` and `otherwise`."""
+    w, h = 44, 92
+    return [
+        piece("ga_access_panel", x, floor - h, name=name),
+        piece("ga_access_panel_cleared", x, floor - h, name=f"{name}, cleared", present_when=f"world.flag_set {opened}"),
+        entity("Switch", x, floor - h, w, h, id=switch, name=name, prompt=prompt, action="Activate",
+               target_encounter="", on_activate=on_press, prop=name, **verbs),
+    ]
+
+
+def garrison(floor):
+    """Where the outpost's people live: the barracks, the flag, and the drill
+    ground in front of it."""
+    x0, x1, up = 32, 336, 128
+    house = 560
+    check_reach(CLEARING, [("yard", floor), ("stores", floor - 64), ("gallery", floor - up)])
+    return [
+        piece("ga_flagpole", 468, floor - 236, name="the outpost's flagpole"),
+        piece("ga_flag", 486, floor - 236 + 6, name="the outpost's flag"),
+        piece("ga_barracks", house, floor - 262, name="the barracks"),
+        piece("ga_washing", house + 260, floor - up - 43, name="the garrison's washing"),
+        smoke("the barracks' stove", house + 312, floor - 259),
+        front("clearing_barracks", house + 192, floor, height=84),
+        sign("barracks_sign", house + 192, floor - 110, "BARRACKS", 84),
+        ledge("barracks_gallery", house + x0, floor - up, x1 - x0),
+        *[object_art("hill_oil_crate" if (n + row) % 2 else "hill_battery_crate", 512 + 32 * n, floor - 32 * row, 32, 32,
+                     name=f"garrison stores {row}{n}") for row in range(2) for n in range(2)],
+        ledge("garrison_stores", 512, floor - 64, 64),
+        entity("PickupSpawn", house + 300, floor - up - 28, 24, 24, name="a coin from a wet pocket", kind="currency:5"),
+        npc("npc_authority_sergeant", "outpost_sergeant", "Talk to the sergeant", 640, floor, brain="stand_still"),
+        npc("npc_authority_cadet", "outpost_cadet", "Talk to the cadet", 696, floor, brain="stand_still"),
+    ]
+
+
 def gate_precinct(floor):
     """The outpost's perimeter: its fence, its paved yard, the two towers and
     a checkpoint arch over each barrier. The fence is behind the play."""
@@ -1177,6 +1229,7 @@ def gate_precinct(floor):
         *[piece("ga_paving", x, floor - 1, name=f"the gate yard {n}") for n, x in enumerate(range(x0, x1, 248))],
         *[part for side, x in TOWERS for part in (
             piece("ga_watchtower", x, floor - 392, name=f"the {side} tower"),
+            piece("ga_pennant", x + 88, floor - 392 - 2, name=f"the {side} tower's pennant"),
             *[ledge(f"{side}_tower_{up}", x + a, floor - up, b - a) for a, b, up in TOWER_BOARDS_GA],
             entity("LightSource", x + 72, floor - 344, 32, 32, name=f"{side}_tower_light", radius=300,
                    color="#fff1c8", intensity=0.6),
@@ -1207,10 +1260,10 @@ def clearing():
         solid("road_east", WEST_HATCH[1], hi, w - WEST_HATCH[1], h - hi),
         *hatch("clearing_to_lower_meadow", "Down to the lower meadow", WEST_HATCH, hi, h, LOW_MEADOW,
                "lower_meadow_to_clearing", "fantasy_cave_granite_wall"),
-        *stake_board("gate_meadow_sign", 176, hi, "GA GATE AHEAD", "MEADOW BELOW"),
         entity("CameraZone", 0, 0, w, h, id="intro_clearing_lookout", name="the hilltop",
                mode="Default", target_offset_y=GATE_ROAD_CAMERA_LIFT),
         open_edge("clearing_from_meadow", "back down the hill path", 0, hi, MEADOW, "meadow_to_clearing"),
+        *garrison(hi),
         # The old ring's trilithon: two stones and a beam the gatekeepers
         # laid across them, a hop up from either side; and one stone apart.
         *[solid(f"standing_stone_{n}", x, hi - 48, 48, 48) for n, x in enumerate(RING_STONES, start=1)],
@@ -1250,9 +1303,14 @@ def clearing():
             w=80, h=73, present_when=BEAR_FALLING),
         entity("LockWall", BARRIER_X, hi - BARRIER_H, 24, BARRIER_H, id="hobford_barrier", name="the barrier",
                gated_by=clearance, look="hill_gate_barrier"),
-        object_art("hill_gate_pedestal", BARRIER_X - 66, hi, 44, 84),
-        entity("Switch", BARRIER_X - 58, hi - 74, 28, 40, id=BARRIER_LEVER, name="the barrier lever",
-               prompt="Lift the barrier", action="ToggleFlag", on_activate=f"world.set_flag {BARRIER_LIFTED} true"),
+        *access_panel(READER, "the gate reader", BARRIER_X - 80, hi, "Use the reader", BARRIER_LIFTED,
+                      f"world.set_flag {BARRIER_LIFTED} true", requires=CREDENTIAL,
+                      otherwise="actor.talk_to npc_valley_gatekeeper gate_reader"),
+        *access_panel(INNER_READER, "the inner reader", BARRIER_X + 66, hi, "Open the gates", BARRIER_LIFTED,
+                      f"world.set_flag {BARRIER_LIFTED} true"),
+        # The watch in the east tower. After the raid she is on the public road.
+        npc("npc_authority_soldier_female", "outpost_lookout", "Talk to the lookout", TOWERS[1][1] + 60, hi - 256,
+            brain="stand_still", present_when="not world.flag_set intro_creator_dead"),
         # The ring: a dialed ring of the gate network (`gate_network.ron`,
         # `gate_portals.ron`), the props it is drawn with, and its terminal.
         entity("Prop", ring_x, hi - 288, 288, 288, name="Clearing Gate Ring", kind="triangle_gate_ring"),
@@ -1263,7 +1321,7 @@ def clearing():
         entity("Switch", dial_x - 12, hi - 44, 24, 32, id=GATE_TERMINAL, name=f"{VILLAGE_NAME} gate terminal", prompt="Dial the gate",
                action="GateTerminal"),
 
-        open_edge("clearing_to_siding", "to the freight store", w - WALL, hi,
+        open_edge("byway_clearing_to_yard", "to the freight yard", w - WALL, hi,
              FREIGHT_STORE, "gate_freight_from_gate"),
         start(rid, 120, hi),
     ]
@@ -1282,8 +1340,8 @@ def freight_store():
         solid("town_road", x1, g, w - x1, h - g),
         *hatch("yard_to_lower_meadow", "Down to the lower meadow", YARD_HATCH, g, h, LOW_MEADOW,
                "lower_meadow_to_yard", "fantasy_cave_granite_wall"),
-        open_edge("gate_freight_from_gate", "back to the gate", 0, g, CLEARING, "clearing_to_siding"),
-        open_edge("yard_to_hobford", "down into Hobford", w - WALL, g, VILLAGE, "hobford_from_yard"),
+        open_edge("gate_freight_from_gate", "back to the gate", 0, g, CLEARING, "byway_clearing_to_yard"),
+        open_edge("yard_to_hobford", "down into Hobford", w - WALL, g, VILLAGE, "byway_hobford_to_yard"),
         *[piece("ga_fence", x, g - 124, name=f"the yard fence {n}") for n, x in enumerate((16, 176, 336))],
         *[piece("ga_paving", x, g - 1, name=f"the freight yard {n}") for n, x in enumerate((16, 264))],
         piece("ga_rest_shelter", 40, g - 142, name="the travellers' rest"),
@@ -1296,6 +1354,9 @@ def freight_store():
         piece("ga_hoist_head", middle - 128, g - 196, name="the hoist's winch"),
         *slate("freight_yard_sign", middle, g - 152, "FREIGHT YARD", 120),
         *grass("town_road", [(676, g), (716, g)]),
+        # Where the adventurers meet when the high road is open
+        # (`npc_lives.ron`: `salt_mine_check`, `open_road`).
+        *[mark(f"outpost_party_{n}", 270 + 38 * n, g - 1) for n in range(5)],
         start(FREIGHT_STORE, 120, g),
     ]
     return build(FREIGHT_STORE, e, "GA FREIGHT YARD", COUNTRY_MUSIC, extra=spatial_backdrop(FREIGHT_STORE))
@@ -1611,6 +1672,10 @@ def millstream():
         *river_stair("mill_to_race", MILL_STAIR, g, h, MILL_RACE, "race_to_mill", "Down to the mill race"),
         object_art("fantasy_cave_water_ribbon", 1142, g + 28, 144, 306, name="mill feeder"),
         piece("hill_village_mill", 1500, 220),
+        # The wheel turns: it and its water are apart from the building.
+        piece("hill_mill_wheel", 1880, 340, name="the mill wheel"),
+        piece("hill_mill_wheel_water", 1852, 340, name="the mill wheel's water"),
+        smoke("the mill's chimney", 1640, 256),
         front("millstream_mill", 1710, g, height=80),
         piece("hill_mill_flour_sack", 1758, g - 201, name="mill_loft_flour_sack_west"),
         piece("hill_mill_flour_sack", 1775, g - 201, name="mill_loft_flour_sack_east"),
@@ -1694,7 +1759,7 @@ def village():
         ledge("gate_road", 0, COUNTRY_FLOOR, 432),
         *[turf(f"gate road {n}", 144 * n, COUNTRY_FLOOR, 144) for n in range(3)],
         *[part for n, (x, top) in enumerate(GATE_ROAD_STEPS) for part in shelf(f"gate_road_step_{n}", x, top, 128)],
-        open_edge("hobford_from_yard", "up to the GA gate", 0, COUNTRY_FLOOR, FREIGHT_STORE, "yard_to_hobford"),
+        open_edge("byway_hobford_to_yard", "up to the GA gate", 0, COUNTRY_FLOOR, FREIGHT_STORE, "yard_to_hobford"),
         *stake_board("gate_road_sign", 236, COUNTRY_FLOOR, "HOBFORD BELOW", "GA GATE WEST"),
         *grass("gate_road", ((80, COUNTRY_FLOOR), (380, COUNTRY_FLOOR), (520, 736), (830, 864))),
         solid("street", 0, g, DOWNTOWN_SHAFT[0], h - g),
@@ -1721,6 +1786,10 @@ def village():
         piece("hill_village_upper_cottage", 1220, u - 220),
         piece("hill_village_guild_hall", 1440, u - 460),
         piece("hill_village_watch_tower", 2010, u - 620),
+        piece("hill_tower_pennant", 2138, u - 384 - 160, name="the tower's pennant"),
+        *[smoke(name, x, top + dy) for name, x, top in (
+            ("the cottage", 500, 316), ("the smithy", 920, 330), ("the inn's kitchen", 1530, 310), ("the inn's common room", 1760, 310))],
+        smoke("the upper cottage", 1300, u - 174),
         front("hobford_cottage", 470, g, height=72),
         house_prop("hill_village_upper_cottage", 6, g, 224, 205, name="the rented home"),
         front("hobford_rented_home", 174, g),
