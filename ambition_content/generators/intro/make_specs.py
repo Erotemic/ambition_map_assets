@@ -1182,10 +1182,10 @@ TRILITHON = (48, 224, COUNTRY_FLOOR - 96)
 PRECINCT = (BARRIER_X + 24, CLEARING_W)
 FREIGHT_BARRIER_X = 2256
 #: The gate stands in the middle of the precinct, between the two towers.
-RING_X, DIAL_X = 1616, 1558
+RING_X, DIAL_X = 1616, 1570
 #: The watchtowers' x, and each one's boards (x0 and x1 in the tower, height
 #: over the ground; `gate_outpost_props.TOWER_LANDINGS`).
-TOWERS = (("west", 1350), ("east", 1990))
+TOWERS = (("west", 1334), ("east", 2006))
 TOWER_BOARDS_GA = ((10, 90, 64), (90, 170, 128), (10, 90, 192), (10, 170, 256))
 
 
@@ -1227,10 +1227,17 @@ def garrison(floor):
     ]
 
 
+#: The bear's box over the dial (`npc_bear_mauler`): 80 wide.
+BEAR_W = 80
+
+
 def gate_precinct(floor):
     """The outpost's perimeter: its fence, its paved yard, the two towers and
     a checkpoint arch over each barrier. The fence is behind the play."""
     x0, x1 = PRECINCT[0], FREIGHT_BARRIER_X
+    # The bear comes down on the dial, not on a tower.
+    if TOWERS[0][1] + max(b for _, b, _ in TOWER_BOARDS_GA) + 16 > DIAL_X - BEAR_W // 2:
+        raise SystemExit(f"{CLEARING}: the west tower's boards are under the falling bear")
     check_reach(CLEARING, [("yard", floor)] + [(f"tower {up}", floor - up) for _, _, up in TOWER_BOARDS_GA])
     return [
         *[piece("ga_fence", x, floor - 124, name=f"the perimeter fence {n}") for n, x in enumerate(range(x0 + 16, x1 - 16, 160))],
@@ -1314,7 +1321,7 @@ def clearing():
         *access_panel(READER, "the gate reader", BARRIER_X - 80, hi, "Use the reader", BARRIER_LIFTED,
                       f"world.set_flag {BARRIER_LIFTED} true", requires=CREDENTIAL,
                       otherwise="actor.talk_to npc_valley_gatekeeper gate_reader"),
-        *access_panel(INNER_READER, "the inner reader", BARRIER_X + 66, hi, "Open the gates", BARRIER_LIFTED,
+        *access_panel(INNER_READER, "the inner reader", BARRIER_X + 60, hi, "Open the gates", BARRIER_LIFTED,
                       f"world.set_flag {BARRIER_LIFTED} true"),
         # The watch in the east tower. After the raid she is on the public road.
         npc("npc_authority_soldier_female", "outpost_lookout", "Talk to the lookout", TOWERS[1][1] + 60, hi - 256,
@@ -1713,8 +1720,10 @@ def millstream():
         piece("hill_village_mill", 1500, 220),
         # The wheel turns: it and its water are apart from the building.
         piece("hill_mill_wheel", 1880, 340, name="the mill wheel"),
-        piece("hill_mill_wheel_water", 1852, 340, name="the mill wheel's water"),
+        piece("hill_mill_wheel_water", 1954, 340, name="the mill wheel's water"),
         smoke("the mill's chimney", 1640, 256),
+        # What leaves the wheel goes down the hatch to the mill race.
+        object_art("fantasy_cave_water_ribbon", 1996, h, 60, h - g, name="the wheel's tail water"),
         front("millstream_mill", 1710, g, height=80),
         piece("hill_mill_flour_sack", 1758, g - 201, name="mill_loft_flour_sack_west"),
         piece("hill_mill_flour_sack", 1775, g - 201, name="mill_loft_flour_sack_east"),
@@ -1726,7 +1735,7 @@ def millstream():
         # Frogs on the stepping stones. They do not fight.
         *[entity("NpcSpawn", (STONES[n][0] + STONES[n][1]) // 2 - 10, g - 15, 20, 15, patrol_radius=48,
                  character_id="wild_frog", brain_override="patrol_peaceful") for n in (1, 3)],
-        npc("centaur", "fantasy_millstream_centaur", "Talk to the woodland centaur", 1936, g, w=80, h=84),
+        npc("centaur", "fantasy_millstream_centaur", "Talk to the woodland centaur", 2200, g, w=80, h=84),
         mark("millstream_trail_watch", 2180, g - 1),
         mark("millstream_trail_turn", 2240, g - 1),
         ledge("mill_porch", 1520, g - 48, 160),
@@ -1736,7 +1745,7 @@ def millstream():
         # The mill's prices are a slate on its timber floor, under the loft.
         *slate("millstream_sign_mill", 1752, g - 172, "FLOUR AND FEED. NO CREDIT.", 260),
         edge("millstream_to_downtown", "up to downtown", w - WALL, g, DOWNTOWN, "downtown_from_millstream"),
-        *grass("millstream", ((100, g), (302, g), (1341, g), (1872, g), (2022, g), (2163, g), (2309, g))),
+        *grass("millstream", ((100, g), (302, g), (1341, g), (1862, g), (2130, g), (2309, g))),
         start(rid, 240, g),
     ]
     return build(rid, e, "THE MILLSTREAM", COUNTRY_MUSIC, dangerous=True, extra=spatial_backdrop(rid))
