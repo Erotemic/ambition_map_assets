@@ -1625,9 +1625,7 @@ def river_reach(rid):
         else:
             e.append(ledge(f"bank_{n}", x, y, span))
         e.append(object_art(bank, x, g + 64, span, rise + 64, name=f"river shelf {n}"))
-        if rise:
-            e += [piece("hill_stream_rock", x + 22, g, name=f"river rock {n}")]
-        elif n % 3 == 0 and x > 0:
+        if not rise and n % 3 == 0 and x > 0:
             e += grass(f"{rid}_bank_{n}", [(x + 60, y)])
         x += span + (80 if rise else 112)
         n += 1
@@ -1703,7 +1701,7 @@ def millstream():
         # walks under the bank (the hollow is 80 high; over a rock at the mouth
         # it was 32, and nobody got in).
         solid("rock_west", 560, s_bed - 48, 64, 48),
-        piece("hill_stream_rock", 560, s_bed - 48),
+        object_art("fantasy_cave_rimstone_terrace", 552, s_bed, 80, 48),
         solid("rock_east", s1 - 48, s_bed - 48, 48, 48),
         *[solid(f"stone_{n}", x0, g, x1 - x0, s_bed - g) for n, (x0, x1) in enumerate(STONES)],
         *[piece("hill_stepping_stone" if x1 - x0 == 80 else "hill_stepping_stone_narrow", x0, g, name=f"stepping stone {n}")
@@ -2516,7 +2514,7 @@ def fell():
         water("hobford_gorge_river", 984, river - 8, w - 1968, bed - river + 8),
         solid("gorge_clam_rock", 1072, river - 16, 96, 32),
         *stake_board("gorge_sign", 216, g, "BURIAL HILLS EAST", "CLAM BEDS BELOW"),
-        *[piece("hill_stream_rock", x, 1056, name=f"clam bank rock {n}") for n, x in enumerate((756, 860, 1360))],
+        *[object_art("fantasy_cave_rimstone_terrace", x - 8, 1104, 80, 48, name=f"clam bank rock {n}") for n, x in enumerate((756, 860, 1360))],
         *[object_art("hill_oil_crate", x, 1056, 40, 40) for x in (1408, 1464)],
         *grass("gorge_lip", ((120, g), (228, g), (2008, g), (2112, g))),
         mark("hobford_clam_bank", 920, 1055),
