@@ -1003,6 +1003,8 @@ def meadow():
         # Leave the last step open to the sky so a jump can land on it.
         hillside(760, lo, 944, 530),
         hillside(1650, lo, 1320, 640),
+        # The rock that carries the bothy. The road goes past its foot.
+        object_art("fantasy_forest_crag", terrace_x - 34, lo, 308, lo - terrace_y, name="the bothy's crag"),
         *ridge_road("western_meadow_road", 0, hi, 2064),
         *stake_board("meadow_high_road", 546, hi, "FOREST ROAD", "WORKSHOP WEST"),
         edge("meadow_to_lower_meadow", "follow the road to Hobford", w - WALL, lo,
