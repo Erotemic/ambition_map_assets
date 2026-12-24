@@ -454,6 +454,13 @@ KIT = f'\n    withheld_verbs: "{SMALL_KIT_WITHHELD}",'
 GOBLINS = ("npc_goblin_", "npc_lab_raider", "npc_raid_brute")
 
 
+#: How far over Scout the camera looks in the rooms whose road is their floor.
+#: Without it a third of the picture is the soil under the road. A room with
+#: play under its road (the gorge, the river) keeps the plain camera.
+STREET_LIFT = 56
+STREETS = {VILLAGE, DOWNTOWN, FARM, WOODS, LOW_MEADOW, FREIGHT_STORE, MILLSTREAM, MOOR, CAIRNFIELD, SIDING, EAST_PASS}
+
+
 def build(rid, entities, title, music, *, look=COUNTRY_LOOK, bg=COUNTRY_BG, dangerous=False, extra="", air_jump=False):
     """A room of level 1: it withholds the large kit."""
     goblins = [name for name in GOBLINS if any(name in str(e) for e in entities)]
@@ -462,7 +469,8 @@ def build(rid, entities, title, music, *, look=COUNTRY_LOOK, bg=COUNTRY_BG, dang
     at, size = ROOMS_AT[rid]
     kit = KIT.replace("double_jump ", "") if air_jump else KIT
     return rid, room(rid, entities, at=at, size=size, biome=look, music=music, bg=bg, title=title,
-                     generator=GENERATOR, dangerous=dangerous, extra=kit + extra)
+                     generator=GENERATOR, dangerous=dangerous, extra=kit + extra,
+                     view_lift=STREET_LIFT if rid in STREETS else 0)
 
 
 def undertown(rid, entities, title, *, dangerous=False, extra=""):
@@ -1524,6 +1532,38 @@ def headwaters():
     return build(FALLS, e, "THE WESTERN FALLS", COUNTRY_MUSIC, look=RIVER_ROCK, bg="#283d49")
 
 
+#: What there is to find along each reach: the aground barges, the arches of
+#: the old mill road (x of each), and the still pools where fish leap.
+RIVER_SIGHTS = {
+    UPPER_RIVER: dict(barges=(2400,), bridges=(4608,), pools=(1500, 3500, 5900)),
+    MILL_RACE: dict(barges=(1504,), bridges=(3200, 6400), pools=(700, 2500, 4300, 5900)),
+    LOWER_RIVER: dict(barges=(3008,), bridges=(1200,), pools=(600, 2400, 4000)),
+}
+#: The barge's deck and the bridge's, over the bank's line.
+BARGE_UP, BRIDGE_UP = 16, 96
+
+
+def river_sights(rid, g):
+    """Landmarks on the long reaches, each with something on it."""
+    check_reach(rid, [("bank", g), ("bridge step", g - 48), ("bridge", g - BRIDGE_UP)])
+    sights = RIVER_SIGHTS[rid]
+    e = []
+    for n, x in enumerate(sights["barges"]):
+        e += [piece("river_barge", x, g + 48 - 128, name=f"the flour barge {n}"),
+              ledge(f"barge_deck_{n}", x + 32, g - BARGE_UP, 208),
+              entity("ChestSpawn", x + 118, g - BARGE_UP - 58, 76, 58, name="the bargeman's box", reward="currency:15")]
+    for n, x in enumerate(sights["bridges"]):
+        e += [piece("river_broken_bridge", x, g + 64 - 208, name=f"the old mill road {n}"),
+              ledge(f"old_bridge_{n}", x, g - BRIDGE_UP, 288),
+              object_art("fantasy_cave_rimstone_terrace", x - 96, g + 64, 80, 112, name=f"old bridge step {n}"),
+              ledge(f"old_bridge_step_{n}", x - 96, g - 48, 80),
+              entity("PickupSpawn", x + 140, g - BRIDGE_UP - 28, 24, 24, name="a toll nobody took", kind="currency:8")]
+    for n, x in enumerate(sights["pools"]):
+        e += [piece("farm_fish_leap", x, g + 8 - 66, name=f"a trout {n}"),
+              piece("river_fireflies", x + 180, g - 190, name=f"fireflies {n}")]
+    return e
+
+
 def river_reach(rid):
     """The flood ledges carry a dry path above a shallow channel."""
     (left, _), (w, h) = ROOMS_AT[rid]
@@ -1591,6 +1631,7 @@ def river_reach(rid):
             e += grass(f"{rid}_bank_{n}", [(x + 60, y)])
         x += span + (80 if rise else 112)
         n += 1
+    e += river_sights(rid, g)
     if rid == LOWER_RIVER:
         e += [
             mark("clam_diver_landing", w - 230, g - 1),
@@ -2357,11 +2398,18 @@ def dress(kind, x, ground, n, *, name=None, **fields):
                  name=name or f"fell {kind.removeprefix('hill_fell_')} {n}", **fields)
 
 
+#: The wind pump's boards (`hobford_farm_props.PUMP_BOARDS`): x0 and x1 in its
+#: frame, and the height over the bank.
+PUMP_BOARDS = ((16, 80, 64), (48, 112, 128), (16, 80, 192))
+
+
 def east_farm():
     """Fields on either side of a pond below the farm road."""
     _, (w, h) = ROOMS_AT[FARM]
     g = LOW_FLOOR
     bank = g + 112
+    pump = 1696
+    check_reach(FARM, [("bank", bank), *[(f"pump board {up}", bank - up) for _, _, up in PUMP_BOARDS]])
     e = [
         open_edge("east_farm_from_hobford", "west to Hobford", 0, g, VILLAGE, "hobford_to_east_farm"),
         open_edge("east_farm_to_gorge", "on to the gorge bridge", w - WALL, g, FELL, "gorge_from_farm"),
@@ -2383,8 +2431,20 @@ def east_farm():
                respawn="OnRoomReload"),
         *[hen(FARM, n, x, g) for n, x in enumerate((240, 484, 642))],
         *[breakable_prop(f"farm_rye_{n}", "fantasy_rye_grass", x, g, 46, 54, respawn="OnRoomReload")
-          for n, x in enumerate((110, 160, 220, 554, 600, 716, 2190, 2240))],
+          for n, x in enumerate((174, 220, 554, 2180, 2240))],
         *grass("pond_bank", ((1100, bank), (1216, bank), (1280, bank), (1728, bank), (1800, bank))),
+        # The hay wagon: a hop up from the road, and a hen's way to the roof.
+        piece("farm_hay_wagon", 600, g - 96, name="the hay wagon"),
+        ledge("hay_wagon_top", 608, g - 64, 128),
+        # The wind pump lifts the pond to the fields. Its wheel turns.
+        piece("farm_pump_tower", pump, bank - 268, name="the wind pump"),
+        piece("farm_pump_wheel", pump, bank - 260 - 64, name="the wind pump's wheel"),
+        *[ledge(f"pump_board_{up}", pump + x0, bank - up, x1 - x0) for x0, x1, up in PUMP_BOARDS],
+        entity("PickupSpawn", pump + 36, bank - PUMP_BOARDS[-1][2] - 28, 24, 24, name="a coin the wind left", kind="currency:12"),
+        piece("farm_fish_leap", 1452, bank + 12 - 66, name="a trout"),
+        piece("farm_scarecrow", 2184, g - 118, name="the scarecrow"),
+        npc("cow", "hobford_cow", "Look at the cow", 100, g, brain="stand_still", w=96, h=60),
+        npc("npc_hobford_burdock", "hobford_burdock", "Talk to Burdock", 690, g, brain="stand_still", w=52, h=30),
         house_prop("hill_pond_rod", 1142, bank + 13, 184, 70, name="anvil_pond_rod", structure=True),
         house_prop("hill_pond_rod", 1234, bank + 13, 184, 70, name="goose_pond_rod", structure=True),
         mark("hobford_pond_west", 1120, bank - 1),
