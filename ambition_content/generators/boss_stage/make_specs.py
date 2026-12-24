@@ -255,6 +255,10 @@ def stage():
         solid("west_wall", 0, 32, WALL, truss - 96 - 32),
         solid("west_wall_low", 0, truss, WALL, floor - truss),
         side("boss_stage_entry", "back", 0, truss, LOBBY, "boss_lobby_stage_door"),
+        # The way in shuts while he fights (Q190), in the passage's own column,
+        # so a blow on the west truss cannot carry the player off the stage.
+        entity("LockWall", 0, truss - 96, WALL, 96, id="boss_stage_way_in", name="the stage door",
+               gated_by=f"boss.at_rest {PLACEMENT}", look="temple_gate_iron"),
     ]
     e = stage_floor_plan(rid, PLACEMENT, way_in=way_in,
                          # He briefs Full Stack before the first chord.

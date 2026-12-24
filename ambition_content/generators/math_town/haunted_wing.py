@@ -400,6 +400,11 @@ def builders(kit):
         boss_w, boss_h = REAPER_SIZE
         e = shell(rid)
         e += [join(rid, "west", SERVICE), join(rid, "east", VAULT),
+              # The way in shuts while he fights (Q190), in the passage's own
+              # column: a blow by the west wall carried the player out of the
+              # room, and the fight with it.
+              kit.lock_wall("hylbert_reaper_way_in", "the Reaper's checkout gate", 0, floor - 96, 16, 96,
+                            f"boss.at_rest {BOSS}", "hylbert_treasury_seal"),
               kit.solid("treasury_lintel", 1408, 32, 72, floor - 158),
               # The treasury's grille and its seal, under the lintel: a
               # barrier, not a door, until the reaper falls.

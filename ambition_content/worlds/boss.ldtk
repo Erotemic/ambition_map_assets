@@ -11,7 +11,7 @@
 	"iid": "ambition-boss-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 1408736,
+	"nextUid": 1408741,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -13315,6 +13315,39 @@
 									"params": ["boss_lobby_stage_door"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "LockWall",
+							"__grid": [0,32],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9E9E9E",
+							"__worldX": 1600,
+							"__worldY": 416,
+							"iid": "LockWall-1408740",
+							"width": 16,
+							"height": 96,
+							"defUid": 4084,
+							"px": [0,512],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "boss_stage_way_in", "__tile": null, "defUid": 4082, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["boss_stage_way_in"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "the stage door", "__tile": null, "defUid": 4083, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["the stage door"]
+								}] },
+								{ "__identifier": "gated_by", "__type": "String", "__value": "boss.at_rest boss_stage.bossofthegame", "__tile": null, "defUid": 6860, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["boss.at_rest boss_stage.bossofthegame"]
+								}] },
+								{ "__identifier": "look", "__type": "String", "__value": "temple_gate_iron", "__tile": null, "defUid": 7407, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["temple_gate_iron"]
+								}] }
 							]
 						},
 						{

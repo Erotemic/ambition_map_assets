@@ -3403,6 +3403,10 @@ def royal_tomb():
     e = royal_tomb_floor(KING_ENCOUNTER) + [
         mark("bob_royal_survey", 290, g - 34),
         edge("royal_to_tally", "back to the tally vault", 0, g, TALLY_VAULT, "tally_to_royal"),
+        # The way in shuts while the king fights (Q190), in the passage's own
+        # column, so a blow by the wall cannot carry the player out of his tomb.
+        entity("LockWall", 0, g - 96, WALL, 96, id="royal_way_in", name="the king's door",
+               gated_by=f"boss.at_rest {KING_ENCOUNTER}", look="temple_gate_iron"),
         edge("royal_to_cistern", "Through to the bell cistern", ROYAL_W - WALL, g, CISTERN, "cistern_to_royal"),
         *barrow_gate("royal_treasury_grille", 1216, g, f"boss.cleared {KING_ENCOUNTER}",
                      "temple_gate_iron", "the grave goods grille"),
