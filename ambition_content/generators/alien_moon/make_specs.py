@@ -67,10 +67,15 @@ SHELVES_CAST = (
 )
 
 
+#: Not here while the comet has its guests (`comet/make_specs.py`, `AT_DINNER`).
+NOT_AT_DINNER = "not world.flag_set comet_guests_ready or world.flag_set comet_dinner_over"
+
+
 def alien(character, x, floor, w, h):
     """An alien that keeps its own habits and says its own Hall lines."""
+    fields = {"present_when": NOT_AT_DINNER} if character == "green_alien_mechanic" else {}
     return entity("NpcSpawn", x - w // 2, floor - h, w, h, character_id=character, prompt="Talk",
-                  dialogue_id=f"hall_{character}")
+                  dialogue_id=f"hall_{character}", **fields)
 
 
 def build(rid, west, east, entities, title):
