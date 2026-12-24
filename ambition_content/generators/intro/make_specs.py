@@ -1754,9 +1754,9 @@ HOUSES = [("cottage", 260, 300, 540), ("smithy", 860, 900, 1160), ("inn", 1460, 
 VILLAGE_DY = VALLEY_FLOOR - LOW_FLOOR
 #: The upper street, along the top of the terrace wall behind the lower one.
 UPPER_STREET = VALLEY_FLOOR - 304
-#: The terraces from the gate's road down to the upper street (x, top), each
-#: 128 wide and one hop from the next.
-GATE_ROAD_STEPS = ((464, 736), (624, 800), (784, 864), (960, 928))
+#: The decks of the gate road's viaduct, from the outpost's meadow down to the
+#: upper street (x0, x1, top): `hill_village_props.VIADUCT_DECKS`.
+GATE_ROAD_STEPS = ((432, 592, 736), (592, 752, 800), (752, 912, 864), (912, 1088, 928), (1088, 1168, UPPER_STREET))
 #: The guild hall's boards (`hill_village_guild_hall`): the stair's west
 #: landing, the first-floor gallery, the east landing, the top gallery. A
 #: board's top is on the 16 px grid (one at 56 over the street stood at 64).
@@ -1788,16 +1788,15 @@ def village():
                       ("stair", g - 240), ("upper street", u)])
     check_reach(rid, [("upper street", u), *[(n, u - rise) for n, _, _, rise in GUILD_BOARDS]])
     check_reach(rid, [("upper street", u), *[(n, u - rise) for n, _, _, rise in TOWER_BOARDS]])
-    check_reach(rid, [("upper street", u), *[(f"gate road {top}", top) for _, top in reversed(GATE_ROAD_STEPS)],
+    check_reach(rid, [("upper street", u), *[(f"gate road {top}", top) for _, _, top in reversed(GATE_ROAD_STEPS)],
                       ("gate road", COUNTRY_FLOOR)])
     e = [
-        # The meadow's edge over the west houses: the gate's road comes in at
-        # the top of it and goes down by terraces to the upper street.
-        piece("fantasy_town_bank", 0, COUNTRY_FLOOR - 8, name="the bank over the west houses"),
+        # The gate's road comes in high over the west houses on an open stone
+        # viaduct, and goes down its decks to the upper street.
+        piece("hobford_gate_viaduct", 0, COUNTRY_FLOOR - 8, name="the gate road's viaduct"),
         solid("gate_road_lip", 0, COUNTRY_FLOOR, WALL, PRECINCT_H - COUNTRY_FLOOR),
         ledge("gate_road", 0, COUNTRY_FLOOR, 432),
-        *[turf(f"gate road {n}", 144 * n, COUNTRY_FLOOR, 144) for n in range(3)],
-        *[part for n, (x, top) in enumerate(GATE_ROAD_STEPS) for part in shelf(f"gate_road_step_{n}", x, top, 128)],
+        *[ledge(f"gate_road_step_{n}", x0, top, x1 - x0) for n, (x0, x1, top) in enumerate(GATE_ROAD_STEPS)],
         open_edge("byway_hobford_to_yard", "up to the GA gate", 0, COUNTRY_FLOOR, FREIGHT_STORE, "yard_to_hobford"),
         *stake_board("gate_road_sign", 236, COUNTRY_FLOOR, "HOBFORD BELOW", "GA GATE WEST"),
         *grass("gate_road", ((80, COUNTRY_FLOOR), (380, COUNTRY_FLOOR), (520, 736), (830, 864))),
