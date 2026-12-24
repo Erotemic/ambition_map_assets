@@ -11,7 +11,7 @@
 	"iid": "ambition-frontier-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 1516685,
+	"nextUid": 1516816,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -10856,6 +10856,197 @@
 					"searchable": true
 				}
 			]
+		},
+		{
+			"identifier": "LightSource",
+			"uid": 1516729,
+			"tags": [],
+			"exportToToc": false,
+			"allowOutOfBounds": true,
+			"doc": "A lamp: what a dark room's light map draws (DR2). radius 0 = the box's larger side; color #rrggbb, empty = a warm lamp; intensity 0..1.",
+			"tileOpacity": 1.0,
+			"lineOpacity": 1.0,
+			"fillOpacity": 0.08,
+			"hollow": false,
+			"color": "#FFD27A",
+			"renderMode": "Rectangle",
+			"showName": true,
+			"tilesetId": null,
+			"tileRenderMode": "FitInside",
+			"tileRect": null,
+			"uiTileRect": null,
+			"nineSliceBorders": [],
+			"maxCount": 0,
+			"limitScope": "PerLevel",
+			"limitBehavior": "MoveLastOne",
+			"pivotX": 0,
+			"pivotY": 0,
+			"tileId": null,
+			"width": 32,
+			"height": 32,
+			"resizableX": true,
+			"resizableY": true,
+			"minWidth": null,
+			"maxWidth": null,
+			"minHeight": null,
+			"maxHeight": null,
+			"keepAspectRatio": false,
+			"fieldDefs": [
+				{
+					"identifier": "radius",
+					"doc": null,
+					"__type": "Float",
+					"uid": 1516725,
+					"type": "F_Float",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": { "id": "V_Float", "params": [0.0] },
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
+				},
+				{
+					"identifier": "color",
+					"doc": null,
+					"__type": "String",
+					"uid": 1516726,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": {
+						"id": "V_String",
+						"params": [""]
+					},
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
+				},
+				{
+					"identifier": "intensity",
+					"doc": null,
+					"__type": "Float",
+					"uid": 1516727,
+					"type": "F_Float",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": { "id": "V_Float", "params": [1.0] },
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
+				},
+				{
+					"identifier": "name",
+					"doc": null,
+					"__type": "String",
+					"uid": 1516728,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": {
+						"id": "V_String",
+						"params": [""]
+					},
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
+				}
+			]
 		}
 	], "tilesets": [
 		{
@@ -15675,6 +15866,10 @@
 				{ "__identifier": "parallax_theme", "__type": "String", "__value": "frontier_interior", "__tile": null, "defUid": 4337, "realEditorValues": [{
 					"id": "V_String",
 					"params": ["frontier_interior"]
+				}] },
+				{ "__identifier": "backdrop", "__type": "String", "__value": "frontier", "__tile": null, "defUid": 8264, "realEditorValues": [{
+					"id": "V_String",
+					"params": ["frontier"]
 				}] }
 			],
 			"layerInstances": [
@@ -15735,8 +15930,8 @@
 						1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,2,
-						2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
-						2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -15843,6 +16038,297 @@
 					]
 				},
 				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"iid": "AmbitionLabels-1512123",
+					"layerDefUid": 6802,
+					"intGridCsv": [],
+					"__cWid": 80,
+					"__cHei": 36,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"levelId": 1508533,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"autoLayerTiles": [],
+					"seed": 1508533,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [76,28],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 3622,
+							"__worldY": -1105,
+							"iid": "DebugLabel-1516696",
+							"width": 1,
+							"height": 1,
+							"defUid": 2007,
+							"px": [1222,463],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "whistle_stage_bass", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["whistle_stage_bass"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [""]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [68,28],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 3490,
+							"__worldY": -1105,
+							"iid": "DebugLabel-1516697",
+							"width": 1,
+							"height": 1,
+							"defUid": 2007,
+							"px": [1090,463],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "whistle_stage_arrival", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["whistle_stage_arrival"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [""]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [68,28],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 3488,
+							"__worldY": -1105,
+							"iid": "DebugLabel-1516719",
+							"width": 1,
+							"height": 1,
+							"defUid": 2007,
+							"px": [1088,463],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "whistle_pianist_rest", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["whistle_pianist_rest"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [""]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [73,28],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 3580,
+							"__worldY": -1105,
+							"iid": "DebugLabel-1516721",
+							"width": 1,
+							"height": 1,
+							"defUid": 2007,
+							"px": [1180,463],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "whistle_drummer_rest", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["whistle_drummer_rest"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [""]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [77,28],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 3636,
+							"__worldY": -1105,
+							"iid": "DebugLabel-1516723",
+							"width": 1,
+							"height": 1,
+							"defUid": 2007,
+							"px": [1236,463],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "whistle_bassist_rest", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["whistle_bassist_rest"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [""]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [7,7],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 2520,
+							"__worldY": -1448,
+							"iid": "DebugLabel-1508538",
+							"width": 640,
+							"height": 24,
+							"defUid": 2007,
+							"px": [120,120],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "whistle_sign_drinks", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["whistle_sign_drinks"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "WATER 2  -  COFFEE 3  -  WHISKEY 5  -  COOLANT (DO NOT DRINK) 1", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["WATER 2  -  COFFEE 3  -  WHISKEY 5  -  COOLANT (DO NOT DRINK) 1"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [61,17],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 3382,
+							"__worldY": -1291,
+							"iid": "DebugLabel-1516815",
+							"width": 300,
+							"height": 24,
+							"defUid": 2007,
+							"px": [982,277],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "whistle_sign_piano", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["whistle_sign_piano"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "PLEASE DO NOT SHOOT THE PIANO", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["PLEASE DO NOT SHOOT THE PIANO"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [12,4],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 2596,
+							"__worldY": -1504,
+							"iid": "DebugLabel-1508540",
+							"width": 888,
+							"height": 24,
+							"defUid": 2007,
+							"px": [196,64],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "frontier_wet_whistle_blurb_0", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_wet_whistle_blurb_0"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "WHERE: The Wet Whistle, the saloon on Main Street. WHEN: morning; the night shift drinks coffee.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [
+										"WHERE: The Wet Whistle, the saloon on Main Street. WHEN: morning; the night shift drinks coffee."
+									]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Room"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [14,5],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 2632,
+							"__worldY": -1480,
+							"iid": "DebugLabel-1508541",
+							"width": 816,
+							"height": 24,
+							"defUid": 2007,
+							"px": [232,88],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "frontier_wet_whistle_blurb_1", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_wet_whistle_blurb_1"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "FACT: the saloon sells water by the glass; the coolant on the shelf is not for drinking.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [
+										"FACT: the saloon sells water by the glass; the coolant on the shelf is not for drinking."
+									]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Room"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [11,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 2590,
+							"__worldY": -1528,
+							"iid": "DebugLabel-1508543",
+							"width": 900,
+							"height": 24,
+							"defUid": 2007,
+							"px": [190,40],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "frontier_wet_whistle_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_wet_whistle_title"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "THE WET WHISTLE", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["THE WET WHISTLE"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						}
+					]
+				},
+				{
 					"__identifier": "Ambition",
 					"__type": "Entities",
 					"iid": "Ambition-1508535",
@@ -15876,18 +16362,22 @@
 							"__worldX": 2416,
 							"__worldY": -1536,
 							"iid": "Prop-1508681",
-							"width": 1248,
+							"width": 192,
 							"height": 480,
 							"defUid": 4351,
 							"px": [16,32],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "frontier_saloon_room", "__tile": null, "defUid": 4349, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_wall_bay_0", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_saloon_room"]
+									"params": ["saloon_wall_bay_0"]
 								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "frontier_saloon_room", "__tile": null, "defUid": 4350, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_wall_bay", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_saloon_room"]
+									"params": ["saloon_wall_bay"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
 								}] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 163, "y": 3999, "w": 128, "h": 49 }, "__tile": { "tilesetUid": 6803, "x": 163, "y": 3999, "w": 128, "h": 49 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
@@ -15897,59 +16387,1956 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [68,24],
+							"__grid": [13,2],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 3500,
-							"__worldY": -1184,
-							"iid": "Prop-1509864",
-							"width": 90,
-							"height": 80,
+							"__worldX": 2608,
+							"__worldY": -1536,
+							"iid": "Prop-1516734",
+							"width": 192,
+							"height": 480,
 							"defUid": 4351,
-							"px": [1100,384],
+							"px": [208,32],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "frontier_upright_piano", "__tile": null, "defUid": 4349, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_wall_window_bay_1", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_upright_piano"]
+									"params": ["saloon_wall_window_bay_1"]
 								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "frontier_upright_piano", "__tile": null, "defUid": 4350, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_wall_window_bay", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_upright_piano"]
+									"params": ["saloon_wall_window_bay"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 292, "y": 3999, "w": 128, "h": 114 }, "__tile": { "tilesetUid": 6803, "x": 292, "y": 3999, "w": 128, "h": 114 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["292,3999,128,114"]
+									"params": ["Structure"]
 								}] }
 							]
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [9,21],
+							"__grid": [25,2],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 2544,
-							"__worldY": -1230,
-							"iid": "Prop-1509588",
-							"width": 1120,
-							"height": 174,
+							"__worldX": 2800,
+							"__worldY": -1536,
+							"iid": "Prop-1516735",
+							"width": 192,
+							"height": 480,
 							"defUid": 4351,
-							"px": [144,338],
+							"px": [400,32],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "frontier_saloon_balcony_walk", "__tile": null, "defUid": 4349, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_wall_window_bay_2", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_saloon_balcony_walk"]
+									"params": ["saloon_wall_window_bay_2"]
 								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "frontier_saloon_balcony_walk", "__tile": null, "defUid": 4350, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_wall_window_bay", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_saloon_balcony_walk"]
+									"params": ["saloon_wall_window_bay"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 421, "y": 3999, "w": 128, "h": 20 }, "__tile": { "tilesetUid": 6803, "x": 421, "y": 3999, "w": 128, "h": 20 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["421,3999,128,20"]
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [37,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 2992,
+							"__worldY": -1536,
+							"iid": "Prop-1516736",
+							"width": 192,
+							"height": 480,
+							"defUid": 4351,
+							"px": [592,32],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_wall_window_bay_3", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_wall_window_bay_3"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_wall_window_bay", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_wall_window_bay"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [49,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3184,
+							"__worldY": -1536,
+							"iid": "Prop-1516737",
+							"width": 192,
+							"height": 480,
+							"defUid": 4351,
+							"px": [784,32],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_wall_bay_4", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_wall_bay_4"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_wall_bay", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_wall_bay"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [61,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3376,
+							"__worldY": -1536,
+							"iid": "Prop-1516738",
+							"width": 192,
+							"height": 480,
+							"defUid": 4351,
+							"px": [976,32],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_wall_bay_5", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_wall_bay_5"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_wall_bay", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_wall_bay"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [17,12],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 2674,
+							"__worldY": -1364,
+							"iid": "Prop-1516739",
+							"width": 60,
+							"height": 96,
+							"defUid": 4351,
+							"px": [274,204],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_pane", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_pane"]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "id", "__type": "String", "__value": "whistle_pane_6", "__tile": null, "defUid": 1509867, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["whistle_pane_6"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [1] }] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [16,12],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 2666,
+							"__worldY": -1372,
+							"iid": "Prop-1516740",
+							"width": 76,
+							"height": 116,
+							"defUid": 4351,
+							"px": [266,196],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_window_7", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_window_7"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_window", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_window"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [29,12],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 2866,
+							"__worldY": -1364,
+							"iid": "Prop-1516741",
+							"width": 60,
+							"height": 96,
+							"defUid": 4351,
+							"px": [466,204],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_pane", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_pane"]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "id", "__type": "String", "__value": "whistle_pane_8", "__tile": null, "defUid": 1509867, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["whistle_pane_8"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [1] }] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [28,12],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 2858,
+							"__worldY": -1372,
+							"iid": "Prop-1516742",
+							"width": 76,
+							"height": 116,
+							"defUid": 4351,
+							"px": [458,196],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_window_9", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_window_9"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_window", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_window"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [41,12],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3058,
+							"__worldY": -1364,
+							"iid": "Prop-1516743",
+							"width": 60,
+							"height": 96,
+							"defUid": 4351,
+							"px": [658,204],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_pane", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_pane"]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "id", "__type": "String", "__value": "whistle_pane_10", "__tile": null, "defUid": 1509867, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["whistle_pane_10"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [1] }] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [40,12],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3050,
+							"__worldY": -1372,
+							"iid": "Prop-1516744",
+							"width": 76,
+							"height": 116,
+							"defUid": 4351,
+							"px": [650,196],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_window_11", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_window_11"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_window", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_window"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [67,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3472,
+							"__worldY": -1536,
+							"iid": "Prop-1516745",
+							"width": 192,
+							"height": 480,
+							"defUid": 4351,
+							"px": [1072,32],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_wall_bay_12", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_wall_bay_12"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_wall_bay", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_wall_bay"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [14,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 2627,
+							"__worldY": -1536,
+							"iid": "Prop-1516746",
+							"width": 26,
+							"height": 480,
+							"defUid": 4351,
+							"px": [227,32],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_pilaster_13", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_pilaster_13"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_pilaster", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_pilaster"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [46,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3151,
+							"__worldY": -1536,
+							"iid": "Prop-1516747",
+							"width": 26,
+							"height": 480,
+							"defUid": 4351,
+							"px": [751,32],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_pilaster_14", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_pilaster_14"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_pilaster", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_pilaster"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [61,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3389,
+							"__worldY": -1536,
+							"iid": "Prop-1516748",
+							"width": 26,
+							"height": 480,
+							"defUid": 4351,
+							"px": [989,32],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_pilaster_15", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_pilaster_15"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_pilaster", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_pilaster"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [6,6],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 2510,
+							"__worldY": -1460,
+							"iid": "Prop-1516749",
+							"width": 660,
+							"height": 44,
+							"defUid": 4351,
+							"px": [110,108],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_price_board_16", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_price_board_16"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_price_board", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_price_board"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [7,12],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 2520,
+							"__worldY": -1372,
+							"iid": "Prop-1516750",
+							"width": 88,
+							"height": 62,
+							"defUid": 4351,
+							"px": [120,196],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_departures_17", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_departures_17"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_departures", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_departures"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [30,24],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 2882,
+							"__worldY": -1176,
+							"iid": "Prop-1516751",
+							"width": 54,
+							"height": 68,
+							"defUid": 4351,
+							"px": [482,392],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_marshal_portrait", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_marshal_portrait"]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "id", "__type": "String", "__value": "whistle_marshal_portrait_18", "__tile": null, "defUid": 1509867, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["whistle_marshal_portrait_18"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [1] }] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [48,12],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3168,
+							"__worldY": -1370,
+							"iid": "Prop-1516752",
+							"width": 232,
+							"height": 262,
+							"defUid": 4351,
+							"px": [768,198],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_back_bar_19", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_back_bar_19"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_back_bar", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_back_bar"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [52,16],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3238,
+							"__worldY": -1302,
+							"iid": "Prop-1516753",
+							"width": 92,
+							"height": 128,
+							"defUid": 4351,
+							"px": [838,266],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_mirror", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_mirror"]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "id", "__type": "String", "__value": "whistle_mirror_20", "__tile": null, "defUid": 1509867, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["whistle_mirror_20"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [1] }] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [55,23],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3294,
+							"__worldY": -1195,
+							"iid": "Prop-1516754",
+							"width": 32,
+							"height": 32,
+							"defUid": 4351,
+							"px": [894,373],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_till_21", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_till_21"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_till", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_till"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [48,17],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3181,
+							"__worldY": -1283,
+							"iid": "Prop-1516755",
+							"width": 40,
+							"height": 34,
+							"defUid": 4351,
+							"px": [781,285],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_bottles_rye", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_bottles_rye"]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "id", "__type": "String", "__value": "whistle_bottles_rye_22", "__tile": null, "defUid": 1509867, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["whistle_bottles_rye_22"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [1] }] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [48,20],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3181,
+							"__worldY": -1243,
+							"iid": "Prop-1516756",
+							"width": 40,
+							"height": 34,
+							"defUid": 4351,
+							"px": [781,325],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_bottles_gin", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_bottles_gin"]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "id", "__type": "String", "__value": "whistle_bottles_gin_23", "__tile": null, "defUid": 1509867, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["whistle_bottles_gin_23"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [1] }] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [48,22],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3181,
+							"__worldY": -1203,
+							"iid": "Prop-1516757",
+							"width": 40,
+							"height": 34,
+							"defUid": 4351,
+							"px": [781,365],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_bottles_port", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_bottles_port"]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "id", "__type": "String", "__value": "whistle_bottles_port_24", "__tile": null, "defUid": 1509867, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["whistle_bottles_port_24"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [1] }] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [59,17],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3347,
+							"__worldY": -1283,
+							"iid": "Prop-1516758",
+							"width": 40,
+							"height": 34,
+							"defUid": 4351,
+							"px": [947,285],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_bottles_gin", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_bottles_gin"]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "id", "__type": "String", "__value": "whistle_bottles_gin_25", "__tile": null, "defUid": 1509867, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["whistle_bottles_gin_25"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [1] }] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [59,20],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3347,
+							"__worldY": -1243,
+							"iid": "Prop-1516759",
+							"width": 40,
+							"height": 34,
+							"defUid": 4351,
+							"px": [947,325],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_bottles_rye", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_bottles_rye"]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "id", "__type": "String", "__value": "whistle_bottles_rye_26", "__tile": null, "defUid": 1509867, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["whistle_bottles_rye_26"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [1] }] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [59,22],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3347,
+							"__worldY": -1203,
+							"iid": "Prop-1516760",
+							"width": 40,
+							"height": 34,
+							"defUid": 4351,
+							"px": [947,365],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_bottles_coolant", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_bottles_coolant"]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "id", "__type": "String", "__value": "whistle_bottles_coolant_27", "__tile": null, "defUid": 1509867, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["whistle_bottles_coolant_27"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [1] }] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [15,19],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 2640,
+							"__worldY": -1250,
+							"iid": "Prop-1516761",
+							"width": 128,
+							"height": 34,
+							"defUid": 4351,
+							"px": [240,318],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_rail_28", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_rail_28"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_rail", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_rail"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [23,19],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 2768,
+							"__worldY": -1250,
+							"iid": "Prop-1516762",
+							"width": 128,
+							"height": 34,
+							"defUid": 4351,
+							"px": [368,318],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_rail_29", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_rail_29"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_rail", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_rail"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [31,19],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 2896,
+							"__worldY": -1250,
+							"iid": "Prop-1516763",
+							"width": 128,
+							"height": 34,
+							"defUid": 4351,
+							"px": [496,318],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_rail_30", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_rail_30"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_rail", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_rail"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [39,19],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3024,
+							"__worldY": -1250,
+							"iid": "Prop-1516764",
+							"width": 128,
+							"height": 34,
+							"defUid": 4351,
+							"px": [624,318],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_rail_31", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_rail_31"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_rail", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_rail"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [15,22],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 2640,
+							"__worldY": -1216,
+							"iid": "Prop-1516765",
+							"width": 16,
+							"height": 160,
+							"defUid": 4351,
+							"px": [240,352],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_post_32", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_post_32"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_post", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_post"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [25,22],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 2808,
+							"__worldY": -1216,
+							"iid": "Prop-1516766",
+							"width": 16,
+							"height": 160,
+							"defUid": 4351,
+							"px": [408,352],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_post_33", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_post_33"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_post", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_post"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [36,22],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 2976,
+							"__worldY": -1216,
+							"iid": "Prop-1516767",
+							"width": 16,
+							"height": 160,
+							"defUid": 4351,
+							"px": [576,352],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_post_34", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_post_34"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_post", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_post"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [45,22],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3128,
+							"__worldY": -1216,
+							"iid": "Prop-1516768",
+							"width": 16,
+							"height": 160,
+							"defUid": 4351,
+							"px": [728,352],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_post_35", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_post_35"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_post", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_post"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [15,22],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 2655,
+							"__worldY": -1210,
+							"iid": "Prop-1516769",
+							"width": 34,
+							"height": 34,
+							"defUid": 4351,
+							"px": [255,358],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_knee_36", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_knee_36"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_knee", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_knee"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [26,22],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 2823,
+							"__worldY": -1210,
+							"iid": "Prop-1516770",
+							"width": 34,
+							"height": 34,
+							"defUid": 4351,
+							"px": [423,358],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_knee_37", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_knee_37"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_knee", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_knee"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [36,22],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 2991,
+							"__worldY": -1210,
+							"iid": "Prop-1516771",
+							"width": 34,
+							"height": 34,
+							"defUid": 4351,
+							"px": [591,358],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_knee_38", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_knee_38"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_knee", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_knee"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [43,22],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3095,
+							"__worldY": -1210,
+							"iid": "Prop-1516772",
+							"width": 34,
+							"height": 34,
+							"defUid": 4351,
+							"px": [695,358],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_knee_39", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_knee_39"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_knee", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_knee"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "flip_x", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1513876, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [42,27],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3084,
+							"__worldY": -1136,
+							"iid": "Prop-1516773",
+							"width": 16,
+							"height": 80,
+							"defUid": 4351,
+							"px": [684,432],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_post_40", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_post_40"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_post", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_post"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [48,27],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3176,
+							"__worldY": -1136,
+							"iid": "Prop-1516774",
+							"width": 216,
+							"height": 80,
+							"defUid": 4351,
+							"px": [776,432],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_bar_counter_41", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_bar_counter_41"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_bar_counter", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_bar_counter"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [50,25],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3206,
+							"__worldY": -1166,
+							"iid": "Prop-1516775",
+							"width": 28,
+							"height": 30,
+							"defUid": 4351,
+							"px": [806,402],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_beer_tap_42", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_beer_tap_42"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_beer_tap", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_beer_tap"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [52,25],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3240,
+							"__worldY": -1157,
+							"iid": "Prop-1516776",
+							"width": 16,
+							"height": 21,
+							"defUid": 4351,
+							"px": [840,411],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_mug", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_mug"]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "id", "__type": "String", "__value": "whistle_mug_43", "__tile": null, "defUid": 1509867, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["whistle_mug_43"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [1] }] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [53,25],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3258,
+							"__worldY": -1157,
+							"iid": "Prop-1516777",
+							"width": 16,
+							"height": 21,
+							"defUid": 4351,
+							"px": [858,411],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_mug", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_mug"]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "id", "__type": "String", "__value": "whistle_mug_44", "__tile": null, "defUid": 1509867, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["whistle_mug_44"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [1] }] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [58,25],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3330,
+							"__worldY": -1163,
+							"iid": "Prop-1516778",
+							"width": 20,
+							"height": 27,
+							"defUid": 4351,
+							"px": [930,405],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_egg_jar", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_egg_jar"]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "id", "__type": "String", "__value": "whistle_egg_jar_45", "__tile": null, "defUid": 1509867, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["whistle_egg_jar_45"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [1] }] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [18,29],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 2696,
+							"__worldY": -1098,
+							"iid": "Prop-1516779",
+							"width": 92,
+							"height": 42,
+							"defUid": 4351,
+							"px": [296,470],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_card_table", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_card_table"]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "id", "__type": "String", "__value": "whistle_card_table_46", "__tile": null, "defUid": 1509867, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["whistle_card_table_46"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "max_hp", "__type": "Int", "__value": 2, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [2] }] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [33,29],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 2940,
+							"__worldY": -1098,
+							"iid": "Prop-1516780",
+							"width": 92,
+							"height": 42,
+							"defUid": 4351,
+							"px": [540,470],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_card_table", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_card_table"]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "id", "__type": "String", "__value": "whistle_card_table_47", "__tile": null, "defUid": 1509867, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["whistle_card_table_47"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "max_hp", "__type": "Int", "__value": 2, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [2] }] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [17,29],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 2672,
+							"__worldY": -1102,
+							"iid": "Prop-1516781",
+							"width": 30,
+							"height": 46,
+							"defUid": 4351,
+							"px": [272,466],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_chair", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_chair"]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "id", "__type": "String", "__value": "whistle_chair_48", "__tile": null, "defUid": 1509867, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["whistle_chair_48"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [1] }] },
+								{ "__identifier": "flip_x", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1513876, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [23,29],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 2782,
+							"__worldY": -1102,
+							"iid": "Prop-1516782",
+							"width": 30,
+							"height": 46,
+							"defUid": 4351,
+							"px": [382,466],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_chair", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_chair"]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "id", "__type": "String", "__value": "whistle_chair_49", "__tile": null, "defUid": 1509867, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["whistle_chair_49"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [1] }] },
+								{ "__identifier": "flip_x", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1513876, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [32,29],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 2916,
+							"__worldY": -1102,
+							"iid": "Prop-1516783",
+							"width": 30,
+							"height": 46,
+							"defUid": 4351,
+							"px": [516,466],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_chair", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_chair"]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "id", "__type": "String", "__value": "whistle_chair_50", "__tile": null, "defUid": 1509867, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["whistle_chair_50"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [1] }] },
+								{ "__identifier": "flip_x", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1513876, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [39,29],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3026,
+							"__worldY": -1102,
+							"iid": "Prop-1516784",
+							"width": 30,
+							"height": 46,
+							"defUid": 4351,
+							"px": [626,466],
+							"fieldInstances": [
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_chair", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_chair"]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "id", "__type": "String", "__value": "whistle_chair_51", "__tile": null, "defUid": 1509867, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["whistle_chair_51"]
+								}] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [1] }] },
+								{ "__identifier": "flip_x", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1513876, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [47,31],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3152,
+							"__worldY": -1072,
+							"iid": "Prop-1516785",
+							"width": 20,
+							"height": 16,
+							"defUid": 4351,
+							"px": [752,496],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_spittoon_52", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_spittoon_52"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_spittoon", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_spittoon"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [62,12],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3404,
+							"__worldY": -1372,
+							"iid": "Prop-1516786",
+							"width": 64,
+							"height": 270,
+							"defUid": 4351,
+							"px": [1004,196],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_drape_53", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_drape_53"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_drape", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_drape"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [75,12],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3600,
+							"__worldY": -1372,
+							"iid": "Prop-1516787",
+							"width": 64,
+							"height": 270,
+							"defUid": 4351,
+							"px": [1200,196],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_drape_54", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_drape_54"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_drape", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_drape"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "flip_x", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1513876, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [62,11],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3402,
+							"__worldY": -1388,
+							"iid": "Prop-1516788",
+							"width": 264,
+							"height": 66,
+							"defUid": 4351,
+							"px": [1002,180],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_valance_55", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_valance_55"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_valance", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_valance"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [63,17],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3408,
+							"__worldY": -1296,
+							"iid": "Prop-1516789",
+							"width": 248,
+							"height": 30,
+							"defUid": 4351,
+							"px": [1008,272],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_notice_56", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_notice_56"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_notice", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_notice"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [62,28],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3402,
+							"__worldY": -1105,
+							"iid": "Prop-1516790",
+							"width": 264,
+							"height": 50,
+							"defUid": 4351,
+							"px": [1002,463],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_stage_front_57", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_stage_front_57"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_stage_front", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_stage_front"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [68,28],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3498,
+							"__worldY": -1115,
+							"iid": "Prop-1516791",
+							"width": 16,
+							"height": 12,
+							"defUid": 4351,
+							"px": [1098,453],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_footlight_58", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_footlight_58"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_footlight", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_footlight"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [74,28],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3588,
+							"__worldY": -1115,
+							"iid": "Prop-1516792",
+							"width": 16,
+							"height": 12,
+							"defUid": 4351,
+							"px": [1188,453],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_footlight_59", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_footlight_59"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_footlight", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_footlight"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [25,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 2812,
+							"__worldY": -1536,
+							"iid": "Prop-1516793",
+							"width": 160,
+							"height": 108,
+							"defUid": 4351,
+							"px": [412,32],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_wheel_lamp_60", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_wheel_lamp_60"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_wheel_lamp", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_wheel_lamp"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [50,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3204,
+							"__worldY": -1536,
+							"iid": "Prop-1516794",
+							"width": 160,
+							"height": 108,
+							"defUid": 4351,
+							"px": [804,32],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "saloon_wheel_lamp_61", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_wheel_lamp_61"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_wheel_lamp", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_wheel_lamp"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "LightSource",
+							"__grid": [29,5],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFD27A",
+							"__worldX": 2876,
+							"__worldY": -1484,
+							"iid": "LightSource-1516795",
+							"width": 32,
+							"height": 32,
+							"defUid": 1516729,
+							"px": [476,84],
+							"fieldInstances": [
+								{ "__identifier": "radius", "__type": "Float", "__value": 300.0, "__tile": null, "defUid": 1516725, "realEditorValues": [{ "id": "V_Float", "params": [300.0] }] },
+								{ "__identifier": "color", "__type": "String", "__value": "#ffc981", "__tile": null, "defUid": 1516726, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["#ffc981"]
+								}] },
+								{ "__identifier": "intensity", "__type": "Float", "__value": 0.7, "__tile": null, "defUid": 1516727, "realEditorValues": [{ "id": "V_Float", "params": [0.7] }] },
+								{ "__identifier": "name", "__type": "String", "__value": "whistle_lamp_gallery", "__tile": null, "defUid": 1516728, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["whistle_lamp_gallery"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "LightSource",
+							"__grid": [54,5],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFD27A",
+							"__worldX": 3268,
+							"__worldY": -1484,
+							"iid": "LightSource-1516796",
+							"width": 32,
+							"height": 32,
+							"defUid": 1516729,
+							"px": [868,84],
+							"fieldInstances": [
+								{ "__identifier": "radius", "__type": "Float", "__value": 300.0, "__tile": null, "defUid": 1516725, "realEditorValues": [{ "id": "V_Float", "params": [300.0] }] },
+								{ "__identifier": "color", "__type": "String", "__value": "#ffc981", "__tile": null, "defUid": 1516726, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["#ffc981"]
+								}] },
+								{ "__identifier": "intensity", "__type": "Float", "__value": 0.7, "__tile": null, "defUid": 1516727, "realEditorValues": [{ "id": "V_Float", "params": [0.7] }] },
+								{ "__identifier": "name", "__type": "String", "__value": "whistle_lamp_bar", "__tile": null, "defUid": 1516728, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["whistle_lamp_bar"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "LightSource",
+							"__grid": [69,24],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFD27A",
+							"__worldX": 3518,
+							"__worldY": -1180,
+							"iid": "LightSource-1516797",
+							"width": 32,
+							"height": 32,
+							"defUid": 1516729,
+							"px": [1118,388],
+							"fieldInstances": [
+								{ "__identifier": "radius", "__type": "Float", "__value": 210.0, "__tile": null, "defUid": 1516725, "realEditorValues": [{ "id": "V_Float", "params": [210.0] }] },
+								{ "__identifier": "color", "__type": "String", "__value": "#ffd9a0", "__tile": null, "defUid": 1516726, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["#ffd9a0"]
+								}] },
+								{ "__identifier": "intensity", "__type": "Float", "__value": 0.7, "__tile": null, "defUid": 1516727, "realEditorValues": [{ "id": "V_Float", "params": [0.7] }] },
+								{ "__identifier": "name", "__type": "String", "__value": "whistle_lamp_stage", "__tile": null, "defUid": 1516728, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["whistle_lamp_stage"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "LightSource",
+							"__grid": [59,23],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFD27A",
+							"__worldX": 3351,
+							"__worldY": -1194,
+							"iid": "LightSource-1516798",
+							"width": 32,
+							"height": 32,
+							"defUid": 1516729,
+							"px": [951,374],
+							"fieldInstances": [
+								{ "__identifier": "radius", "__type": "Float", "__value": 80.0, "__tile": null, "defUid": 1516725, "realEditorValues": [{ "id": "V_Float", "params": [80.0] }] },
+								{ "__identifier": "color", "__type": "String", "__value": "#6fe3da", "__tile": null, "defUid": 1516726, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["#6fe3da"]
+								}] },
+								{ "__identifier": "intensity", "__type": "Float", "__value": 0.4, "__tile": null, "defUid": 1516727, "realEditorValues": [{ "id": "V_Float", "params": [0.4] }] },
+								{ "__identifier": "name", "__type": "String", "__value": "whistle_coolant", "__tile": null, "defUid": 1516728, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["whistle_coolant"]
 								}] }
 							]
 						},
@@ -16072,6 +18459,183 @@
 								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 590, "y": 3999, "w": 43, "h": 128 }, "__tile": { "tilesetUid": 6803, "x": 590, "y": 3999, "w": 43, "h": 128 }, "defUid": 6804, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["590,3999,43,128"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [63,24],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3416,
+							"__worldY": -1176,
+							"iid": "Prop-1516694",
+							"width": 60,
+							"height": 72,
+							"defUid": 4351,
+							"px": [1016,392],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "whistle_stage_piano", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["whistle_stage_piano"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_upright_piano", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_upright_piano"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [69,24],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3512,
+							"__worldY": -1170,
+							"iid": "Prop-1516695",
+							"width": 78,
+							"height": 66,
+							"defUid": 4351,
+							"px": [1112,398],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "whistle_stage_drums", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["whistle_stage_drums"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "saloon_drum_kit", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["saloon_drum_kit"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "GroundItem",
+							"__grid": [74,28],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#7FE3C0",
+							"__worldX": 3598,
+							"__worldY": -1118,
+							"iid": "GroundItem-1516698",
+							"width": 48,
+							"height": 14,
+							"defUid": 5943,
+							"px": [1198,450],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "whistle_loose_bass", "__tile": null, "defUid": 5940, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["whistle_loose_bass"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "Bass guitar", "__tile": null, "defUid": 5941, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Bass guitar"]
+								}] },
+								{ "__identifier": "held_item", "__type": "String", "__value": "band_bass", "__tile": null, "defUid": 5942, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["band_bass"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [67,24],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 3472,
+							"__worldY": -1176,
+							"iid": "NpcSpawn-1516720",
+							"width": 32,
+							"height": 72,
+							"defUid": 2006,
+							"px": [1072,392],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_frontier_pianist", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_frontier_pianist"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "frontier_pianist", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_pianist"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "keeps_to_its_tasks", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["keeps_to_its_tasks"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [72,25],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 3564,
+							"__worldY": -1168,
+							"iid": "NpcSpawn-1516722",
+							"width": 32,
+							"height": 64,
+							"defUid": 2006,
+							"px": [1164,400],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_frontier_drummer", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_frontier_drummer"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "frontier_drummer", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_drummer"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "keeps_to_its_tasks", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["keeps_to_its_tasks"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [76,24],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 3620,
+							"__worldY": -1176,
+							"iid": "NpcSpawn-1516724",
+							"width": 32,
+							"height": 72,
+							"defUid": 2006,
+							"px": [1220,392],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_frontier_bassist", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_frontier_bassist"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "frontier_bassist", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_bassist"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "keeps_to_its_tasks", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["keeps_to_its_tasks"]
 								}] }
 							]
 						}
@@ -16294,172 +18858,6 @@
 					"overrideTilesetUid": null,
 					"gridTiles": [],
 					"entityInstances": []
-				},
-				{
-					"__identifier": "AmbitionLabels",
-					"__type": "Entities",
-					"iid": "AmbitionLabels-1512123",
-					"layerDefUid": 6802,
-					"intGridCsv": [],
-					"__cWid": 80,
-					"__cHei": 36,
-					"__gridSize": 16,
-					"__opacity": 1,
-					"__pxTotalOffsetX": 0,
-					"__pxTotalOffsetY": 0,
-					"__tilesetDefUid": null,
-					"__tilesetRelPath": null,
-					"levelId": 1508533,
-					"pxOffsetX": 0,
-					"pxOffsetY": 0,
-					"visible": true,
-					"optionalRules": [],
-					"autoLayerTiles": [],
-					"seed": 1508533,
-					"overrideTilesetUid": null,
-					"gridTiles": [],
-					"entityInstances": [
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [7,7],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 2520,
-							"__worldY": -1448,
-							"iid": "DebugLabel-1508538",
-							"width": 640,
-							"height": 24,
-							"defUid": 2007,
-							"px": [120,120],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "whistle_sign_drinks", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["whistle_sign_drinks"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "WATER 2  -  COFFEE 3  -  WHISKEY 5  -  COOLANT (DO NOT DRINK) 1", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["WATER 2  -  COFFEE 3  -  WHISKEY 5  -  COOLANT (DO NOT DRINK) 1"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [61,20],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 3380,
-							"__worldY": -1236,
-							"iid": "DebugLabel-1508539",
-							"width": 300,
-							"height": 24,
-							"defUid": 2007,
-							"px": [980,332],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "whistle_sign_piano", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["whistle_sign_piano"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "PLEASE DO NOT SHOOT THE PIANO", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["PLEASE DO NOT SHOOT THE PIANO"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [12,4],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 2596,
-							"__worldY": -1504,
-							"iid": "DebugLabel-1508540",
-							"width": 888,
-							"height": 24,
-							"defUid": 2007,
-							"px": [196,64],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "frontier_wet_whistle_blurb_0", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["frontier_wet_whistle_blurb_0"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "WHERE: The Wet Whistle, the saloon on Main Street. WHEN: morning; the night shift drinks coffee.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": [
-										"WHERE: The Wet Whistle, the saloon on Main Street. WHEN: morning; the night shift drinks coffee."
-									]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Room"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [14,5],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 2632,
-							"__worldY": -1480,
-							"iid": "DebugLabel-1508541",
-							"width": 816,
-							"height": 24,
-							"defUid": 2007,
-							"px": [232,88],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "frontier_wet_whistle_blurb_1", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["frontier_wet_whistle_blurb_1"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "FACT: the saloon sells water by the glass; the coolant on the shelf is not for drinking.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": [
-										"FACT: the saloon sells water by the glass; the coolant on the shelf is not for drinking."
-									]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Room"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [11,2],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 2590,
-							"__worldY": -1528,
-							"iid": "DebugLabel-1508543",
-							"width": 900,
-							"height": 24,
-							"defUid": 2007,
-							"px": [190,40],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "frontier_wet_whistle_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["frontier_wet_whistle_title"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "THE WET WHISTLE", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["THE WET WHISTLE"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						}
-					]
 				},
 				{
 					"__identifier": "Structure",

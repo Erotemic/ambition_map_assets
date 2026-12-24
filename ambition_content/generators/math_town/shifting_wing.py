@@ -40,8 +40,8 @@ def builders(kit):
     def door(zone, name, x, floor):
         # The door's art is a prop named after its zone, so the game takes
         # both away from a door the stay does not use.
-        return [prop(f"{zone}_art", "hylbert_room_door", x - 12, floor - 126, 72, 126),
-                kit.pad(zone, name, x, floor - 96, 48, 96, "Door")]
+        return [kit.wing_door(zone, x, floor),
+                kit.pad(zone, name, x, floor - 96, 48, 96, "Door", presentation="SceneArt")]
 
     def side(rid, direction):
         _, w, _ = ROOMS_AT[rid]
@@ -98,8 +98,7 @@ def builders(kit):
         for i, (left, right) in enumerate(spans if spans is not None else [(0, w)]):
             e += [kit.solid(f"floor_{i}", left, floor + 32, right - left, h - floor - 32),
                   *marble(f"{rid}_floor_{i}", left, floor, right - left)]
-        for i, x in enumerate(range(320, w - 120, 320)):
-            e.append(prop(f"{rid}_sconce_{i}", "hylbert_wall_sconce", x, floor - 248, 36, 54))
+        e += kit.wing_sconces(rid, w, floor)
         # The wing's light comes up through the marble, never under a gap's edge.
         for i, (left, right) in enumerate(spans if spans is not None else [(0, w)]):
             for x in range(left + 190, right - 80, 530):
@@ -115,7 +114,7 @@ def builders(kit):
         rid, floor = ENTRY, FLOORS[ENTRY]
         e = shell(rid)
         e += door("shifting_exit", "back to the lobby", 120, floor)
-        e += door("shifting_door_a", "a side room", 760, floor)
+        e += door("shifting_door_a", "a side room", 572, floor)
         e += [sealed(rid, "west"), side(rid, "east"),
               *loaded_cart("shifting_luggage", 420, floor),
               enemy(rid, 1, "eigenghost", 1000, floor - 48, 48, 60),
