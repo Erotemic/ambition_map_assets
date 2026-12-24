@@ -20,6 +20,7 @@ import rail_line
 
 RID = rail_line.GLASS
 WIDTH = 4096
+#: The foot of the view.
 HEIGHT = 2176
 BIOME = "frontier"
 ROAD = 1408
@@ -146,8 +147,8 @@ def life():
 
 
 def segment(seams):
-    """The room's entities. `seams` are its edges on the ring."""
+    """The stretch's entities. `seams` are the edges of the stage that it is at."""
     return [
-        *viaduct(), *cave(), *panes(), *landforms.rock("glass", WIDTH, HEIGHT, SKYLINE, HOLLOWS),
+        *viaduct(), *cave(), *panes(), *landforms.rock("glass", WIDTH, rail_line.FOOT, SKYLINE, HOLLOWS),
         *landforms.walks(WALKS, "frontier_cinder_walk"), *hoist(), *hazards(), *seams, *rail_line.railway(RID), *life(),
     ]

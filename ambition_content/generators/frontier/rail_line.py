@@ -7,11 +7,12 @@ left of the ring. Each line has one train, which goes out and comes back. The
 lines have one period, and at a station that two lines share, one train has
 left before the other arrives.
 
-A train is a set of moving platforms, one for each surface a body can stand
-on. Each has its own copy of the line, moved by its place in the train, and
-each room has its own copies, moved by the room's place. The line is a
-`Shuttle` with waits, so the day clock says where the train is: its cars stop
-together, and all the rooms agree. The art is
+The belt is one room (`rail_belt.STAGE`), and each of its LDtk levels is a
+stretch of it. A train is a set of moving platforms, one for each surface a
+body can stand on. Each has its own copy of the line, moved by its place in the
+train. They are all in the stretch where the line begins, and their paths go on
+through the stretches after it. The line is a `Shuttle` with waits, so the day
+clock says where the train is, and its cars stop together. The art is
 `targets/props/frontier_line_train.py`; the heights and lengths are its.
 """
 
@@ -20,6 +21,8 @@ from dataclasses import dataclass
 from district_kit import WALL, entity, prop, sign, start
 
 WIDTH = 4096
+#: The foot of the belt's stage, under its deepest stretch.
+FOOT = 2368
 RAIL = 720
 #: A car's floor is a small hop above a station platform, so a train that
 #: leaves takes only the people who boarded it.
@@ -48,18 +51,18 @@ SURFACES = (
     ("engine_boiler", 2638, 528, 300, "none"),
 )
 
-#: The belt's rooms that a line can use, from west to east. The Number 9 is
+#: The stretches of the belt's stage, from west to east. The Number 9 is
 #: parked between the last and the first.
-ROOMS = (
+STRETCHES = (
     "frontier_belt_siding_platform", "frontier_belt_cinder_reach", "frontier_belt_dry_dock_platform",
     "frontier_belt_sage_basin", "frontier_belt_glass_flats", "frontier_belt_red_mesa",
     "frontier_capital_rail_cut", "frontier_belt_capital_platform", "frontier_belt_capital_freight",
     "frontier_belt_east_dunes", "frontier_belt_copper_platform", "frontier_belt_outer_salt",
     "frontier_belt_west_salt", "frontier_belt_siding_west",
 )
-SIDING, CINDER, DRY_DOCK, _, _, RED_MESA, _, CAPITAL, _, _, COPPER, _, _, SIDING_WEST = ROOMS
+SIDING, CINDER, DRY_DOCK, _, _, RED_MESA, _, CAPITAL, _, _, COPPER, _, _, SIDING_WEST = STRETCHES
 
-#: Each station: the x of its platform in its room and the platform's width,
+#: Each station: the x of its platform in its stretch and the platform's width,
 #: and the x where a train's west end stands.
 STATIONS = {
     SIDING: (0, 1380, 150),
@@ -86,23 +89,22 @@ class Line:
     speed: int
     stops: tuple
 
-    def room_at(self, rid):
-        return ROOMS.index(rid) * WIDTH
+    @property
+    def begins(self):
+        """The stretch of its west end, which holds its train."""
+        return self.stops[0][0]
 
     def places(self):
-        """`(x, wait)` of the train's west end at each stop, on the ring."""
-        at = [self.room_at(rid) + STATIONS[rid][2] for rid, _ in self.stops]
+        """`(x, wait)` of the train's west end at each stop, from the west end
+        of the stretch where the line begins."""
+        first = STRETCHES.index(self.begins)
+        at = [(STRETCHES.index(rid) - first) * WIDTH + STATIONS[rid][2] for rid, _ in self.stops]
         travel = sum((b - a) / self.speed + self.speed / ACCELERATION for a, b in zip(at, at[1:]))
         waits = [wait for _, wait in self.stops]
         first = PERIOD - 2 * travel - 2 * sum(waits[1:-1]) - waits[-1]
         if first < 6 or any(b - a < self.speed ** 2 / ACCELERATION for a, b in zip(at, at[1:])):
             raise SystemExit(f"{self.name}: the line does not fit in {PERIOD} s ({first:.1f} s at the west end)")
         return list(zip(at, [round(first, 3), *waits[1:]]))
-
-    def shows_in(self, rid):
-        """Does the train pass through the room?"""
-        west, east = (ROOMS.index(self.stops[end][0]) for end in (0, -1))
-        return west <= ROOMS.index(rid) <= east
 
 
 LINES = (
@@ -120,7 +122,7 @@ PASSENGERS = {
     "frontier_salt_line": (("salt_raker", 324, "Right"), ("telegraphist", 377, "Left")),
 }
 
-_, _, _, SAGE, GLASS, _, RAIL_CUT, _, FREIGHT, EAST_DUNES, _, OUTER_SALT, WEST_SALT, _ = ROOMS
+_, _, _, SAGE, GLASS, _, RAIL_CUT, _, FREIGHT, EAST_DUNES, _, OUTER_SALT, WEST_SALT, _ = STRETCHES
 #: What a rider on the roofs meets. `bridges`: a rider crouches under one, or
 #: goes down between the cars. `mail`: a bag that a jump from a roof takes.
 TRACKSIDE = {
@@ -145,19 +147,19 @@ def hidden(name, x, y, w, h=12, one_way=True):
 
 
 def trains(rid):
-    """The room's copies of the lines that pass through it, and their trains.
-    A car's id starts with its line, so the state of a rail section
-    (`rail_<line>`) holds all of the train."""
+    """The trains of the lines that begin in the stretch. A car's id starts
+    with its line, so the state of a rail section (`rail_<line>`) holds all of
+    the train."""
     made = []
     for line in LINES:
-        if not line.shows_in(rid):
+        if line.begins != rid:
             continue
-        places = [(x - line.room_at(rid), wait) for x, wait in line.places()]
+        places = line.places()
         for name, x, top, w, visual in SURFACES:
-            car = f"{line.name}_{rid}_{name}"
+            car = f"{line.name}_{name}"
             points = ";".join(f"{at + x + w // 2},{top + 8},{wait}" for at, wait in places)
             # The box is where the editor shows the car; in play the clock says.
-            shown = min(STATIONS.get(rid, (0, 0, 400))[2] + x, WIDTH - w)
+            shown = places[0][0] + x
             made += [
                 entity("KinematicPath", shown, top, 16, 16, name=f"{line.name} {name} path", id=f"{car}_path",
                        points=points, speed=line.speed, mode="Shuttle"),
@@ -168,15 +170,15 @@ def trains(rid):
 
 
 def passengers(rid):
-    """The people in the first coach of each train that passes through."""
+    """The people in the first coach of each train that begins here."""
     made = []
     for line in LINES:
-        if not line.shows_in(rid):
+        if line.begins != rid:
             continue
-        coach = min(STATIONS.get(rid, (0, 0, 400))[2], WIDTH - 608)
+        coach = line.places()[0][0]
         for who, along, facing in PASSENGERS[line.name]:
             made.append(entity("NpcSpawn", coach + along - 14, FLOOR - 48, 28, 48, character_id=f"npc_frontier_{who}",
-                               dialogue_id=f"frontier_{who}", prompt="Talk", rides=f"{line.name}_{rid}_coach_1",
+                               dialogue_id=f"frontier_{who}", prompt="Talk", rides=f"{line.name}_coach_1",
                                pose="chair_sit_idle", facing=facing))
     return made
 
@@ -247,6 +249,16 @@ def track(rid, opening=None):
             hidden(f"{rid}_track_east", opening + HATCH, RAIL, WIDTH - opening - HATCH)]
 
 
+def arrival(rid, x, floor):
+    """Where a visit to the stretch begins. The stretch's name is the zone, so
+    a scene or a test comes to this part of the stage by it
+    (`world.travel_players frontier_belt frontier_capital_rail_cut`). The first
+    stretch has the stage's own start as well."""
+    zone = entity("LoadingZone", x - 24, floor - 96, 48, 96, id=rid, name=rid.replace("_", " "), activation="Door",
+                  presentation="SceneArt", target_room="", target_zone="", bidirectional=False)
+    return [start(rid, x, floor), zone] if rid == STRETCHES[0] else [zone]
+
+
 def platform(rid):
     x, w, _ = STATIONS[rid]
     art = "frontier_line_platform" if w == 1380 else "frontier_line_halt"
@@ -256,7 +268,7 @@ def platform(rid):
         *([notice(x + 330, PLATFORM)] if rid in (SIDING, DRY_DOCK) else []),
         # Solid: a drop through a car's floor stops on the platform.
         hidden(f"{rid}_platform_deck", x, PLATFORM, w, one_way=False),
-        start(rid, x + 176, PLATFORM),
+        *arrival(rid, x + 176, PLATFORM),
     ]
 
 
@@ -271,17 +283,17 @@ def halt_steps(rid):
 
 
 def railway(rid, begin=None):
-    """What the room has of the railway. `begin` is where a visit starts, as
-    (x, floor), in a room with no station; else it is on the rails."""
+    """What the stretch has of the railway. `begin` is where a visit starts, as
+    (x, floor), in a stretch with no station; else it is on the rails."""
     return [*line_way(rid, begin), *trackside(rid), *trains(rid), *passengers(rid)]
 
 
 def line_way(rid, begin=None):
-    """The room's track and station. A long platform has a stair to the
+    """The stretch's track and station. A long platform has a stair to the
     road, which goes down through the track: a body on the stair must not land
     on the deck. A halt has a crate at each end to step up on."""
     if rid not in STATIONS:
-        return [*track(rid), start(rid, *(begin or (176, RAIL)))]
+        return [*track(rid), *arrival(rid, *(begin or (176, RAIL)))]
     x, w, _ = STATIONS[rid]
     if w == 1380:
         opening = x + w + 200 + round((RAIL - PLATFORM) / STAIR_FALL)

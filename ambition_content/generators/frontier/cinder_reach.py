@@ -17,6 +17,7 @@ import rail_line
 
 RID = "frontier_belt_cinder_reach"
 WIDTH = 4096
+#: The foot of the view.
 HEIGHT = 2176
 #: Clinker, not the red rock of the desert.
 BIOME = "frontier_works"
@@ -151,9 +152,9 @@ def spill():
 
 
 def segment(seams):
-    """The room's entities. `seams` are its edges on the ring."""
+    """The stretch's entities. `seams` are the edges of the stage that it is at."""
     return [
         *viaduct(), *hollows(), *trestle(), *road_over_the_crater(), *landforms.walks(WALKS, "frontier_cinder_walk"),
-        *landforms.rock("cinder", WIDTH, HEIGHT, SKYLINE, HOLLOWS, OUTCROPS),
+        *landforms.rock("cinder", WIDTH, rail_line.FOOT, SKYLINE, HOLLOWS, OUTCROPS),
         *seams, *rail_line.railway(RID), *spill(), *life(),
     ]
