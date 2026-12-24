@@ -1572,17 +1572,19 @@ def room_hitchhiker():
     """Room 42: a man in a dressing gown who has his towel."""
     e, floor = guest_shell(ROOM_HITCHHIKER, "blue")
     e += [*bedside(560, floor, "hitchhiker"), piece("hitchhiker_bed", "math_hotel_bed_single_cream", 620, floor),
-          piece("hitchhiker_luggage", "math_hotel_luggage", 250, floor), curtains("hitchhiker_window", 1, floor),
+          piece("hitchhiker_luggage", "math_hotel_luggage", 250, floor),
           guest("npc_hotel_hitchhiker", "hotel_room_42", 430, floor)]
     return ROOM_HITCHHIKER, room(ROOM_HITCHHIKER, e, None, theme=INTERIOR)
 
 
 def room_grotendeck():
-    """Room 57: a geometer who is sure that the number is prime."""
+    """Room 57: Herman While, who printed that 57 is prime, and Alexander
+    Grotendeck, of whom it is only said (Jon, 2026-12-23)."""
     e, floor = guest_shell(ROOM_GROTENDECK, "claret")
     e += [piece("grotendeck_desk", "math_hotel_writing_desk", 250, floor), piece("grotendeck_chair", "math_hotel_desk_chair", 320, floor),
-          piece("grotendeck_proof", "math_hotel_painting_proof", 284, floor - 172), piece("grotendeck_trunk", "math_hotel_trunk", 600, floor),
-          piece("grotendeck_lamp", "math_hotel_floor_lamp", 720, floor), guest("npc_hotel_grotendeck", "hotel_room_57", 470, floor)]
+          piece("grotendeck_proof", "math_hotel_painting_proof", 284, floor - 172), piece("grotendeck_trunk", "math_hotel_trunk", 640, floor),
+          piece("grotendeck_lamp", "math_hotel_floor_lamp", 720, floor), guest("npc_hotel_grotendeck", "hotel_room_57", 470, floor, facing="Right"),
+          guest("npc_hotel_herman_while", "hotel_room_57_while", 556, floor, facing="Left")]
     return ROOM_GROTENDECK, room(ROOM_GROTENDECK, e, None, theme=INTERIOR)
 
 
@@ -1597,7 +1599,7 @@ def room_books():
     """Room 451: books, on fire. The props' names bind the fire
     (`ignition_looks.ron`, `prop_placements`)."""
     e, floor = guest_shell(ROOM_BOOKS, "claret")
-    e += [entity("Prop", x, floor - h, h // 2, h, name=f"hotel_burning_books_{k}", kind="art_book_tower")
+    e += [entity("Prop", x, floor - h, h // 2, h, id=f"hotel_burning_books_{k}", name=f"hotel_burning_books_{k}", kind="art_book_tower")
           for k, (x, h) in enumerate(((452, 150), (380, 104), (536, 122), (320, 64), (604, 72)))]
     return ROOM_BOOKS, room(ROOM_BOOKS, e, None, theme=INTERIOR)
 
@@ -1630,14 +1632,15 @@ def room_calculator():
     """Room 58008: eight women who typed the number and turned the calculator
     over. They sit at one long table with tea, and walk about the room."""
     e, floor = guest_shell(ROOM_CALCULATOR, "green")
-    table_x, table_w, top = 540, 360, floor - 29
+    table_x, top = 540, floor - 29
     place = lambda name, x: label(name, x, floor - 1, "", 1).replace("size: [1, 24]", "size: [1, 1]")  # noqa: E731
-    e += [piece("calculator_lamp", "math_hotel_floor_lamp", 1060, floor), curtains("calculator_window", 1, floor),
+    e += [piece("calculator_lamp", "math_hotel_floor_lamp", 1060, floor),
           piece("calculator_armchair", "math_hotel_armchair", 1290, floor), piece("calculator_trunk", "math_hotel_trunk", 200, floor)]
-    e += [entity("Prop", table_x + 120 * k, top, 120, 29, name="calc_table" if k == 1 else f"calc_table_{k}", kind="port_tavern_table")
-          for k in range(3)]
+    # Tavern tables end to end, each as wide as its drawing at this height.
+    e += [entity("Prop", table_x + 8 + 68 * k, top, 68, 29, name="calc_table" if k == 2 else f"calc_table_{k}", kind="port_tavern_table")
+          for k in range(5)]
     e += [entity("Prop", x, top - h, w, h, name=f"calculator_{kind.removeprefix('port_tavern_')}_{x}", kind=kind)
-          for kind, w, h, xs in (("port_tavern_mug", 12, 12, (556, 610, 668, 726, 790, 846, 876)), ("port_tavern_meal", 34, 12, (630, 748, 806)))
+          for kind, w, h, xs in (("port_tavern_mug", 12, 12, (556, 610, 668, 726, 790, 846, 868)), ("port_tavern_meal", 34, 12, (630, 748, 806)))
           for x in xs]
     for k, who in enumerate(CALCULATOR_GUESTS):
         seat = table_x + 11 + 46 * k
@@ -1676,7 +1679,7 @@ def room_curve():
     """Room 25519: Edward and Montgomery, who share a secret."""
     e, floor = guest_shell(ROOM_CURVE, "blue")
     e += [piece("curve_desk", "math_hotel_writing_desk", 250, floor), piece("curve_lamp", "math_hotel_floor_lamp", 350, floor),
-          piece("curve_trunk", "math_hotel_trunk", 700, floor), curtains("curve_window", 1, floor),
+          piece("curve_trunk", "math_hotel_trunk", 700, floor),
           guest("npc_hotel_edward", "hotel_room_25519", 440, floor, facing="Right"),
           guest("npc_hotel_montgomery", "hotel_room_25519", 560, floor, facing="Left")]
     return ROOM_CURVE, room(ROOM_CURVE, e, None, theme=INTERIOR)
