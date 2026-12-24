@@ -14,8 +14,8 @@ from the stage. The world file is `boss.ldtk`. The rooms stand edge to edge,
 and the way through is a side exit where their floors meet:
 
     [ the lobby ] -side-> [ the main stage ] -side (shut until his defeat)-> [ the green room ]
-         ^                                                                          |
-         +-------------------------- one way, home ---------------------------------+
+
+The way home is the way in, over the stage: the band is there to talk to.
 
 - `boss_lobby`: the ring and its terminal at the west end, the tour's
   posters, and steps up to a landing that goes on to the stage.
@@ -26,7 +26,7 @@ and the way through is a side exit where their floors meet:
   the fight. The way on to the green room is in an alcove past the east wall,
   behind a grille that his defeat opens.
 - `boss_green_room`: where he takes a break (a `CutsceneTrigger`,
-  `boss_early_access`); a door home to the lobby.
+  `boss_early_access`), a few steps from the way in.
 - `hall_bossofthegame_stage`: the Hall of Bosses' practice copy of the stage
   (placement `hall.bossofthegame`), by a door on the hall's lower floor.
 
@@ -50,7 +50,7 @@ SPEC_OUT.mkdir(exist_ok=True)
 sys.path.insert(0, str(TOOL_SPECS))
 sys.path.insert(0, str(TOOL_SPECS / "gate_network"))
 
-from district_kit import HALL_OF_BOSSES_LDTK, WALL, WORLDS, add_entities, door, ensure_world, entity, ledge, make_rooms, pad, room, run, sign, solid, start  # noqa: E402
+from district_kit import HALL_OF_BOSSES_LDTK, WALL, WORLDS, add_entities, door, ensure_world, entity, ledge, make_rooms, room, run, sign, solid, start  # noqa: E402
 
 import gates  # noqa: E402
 
@@ -87,7 +87,7 @@ GREEN_MUSIC = "a_possible_morning"
 ROOMS_AT = {
     LOBBY: ((0, 0), (1600, 768)),
     STAGE: ((1600, -96), (2560, 1152)),
-    GREEN: ((4160, 416), (1280, 640)),
+    GREEN: ((4160, 416), (800, 640)),
     HALL_STAGE: ((9760, 0), (2560, 1152)),
 }
 
@@ -155,8 +155,6 @@ def lobby():
         *gates.as_ron(gates.ring("Lobby Gate", "boss_lobby_gate", 96, floor, "the gate")),
         *gates.as_ron(gates.terminal("Lobby Gate", "boss_lobby_gate_terminal", 400, floor)),
         sign("lobby_sign_gate", 240, floor - 360, "LEGACY: the last stop on the network", 380),
-        # Home from the green room, one way.
-        pad("boss_lobby_green_arrival", "from the green room", 680, floor),
         sign("lobby_sign_poster", 860, floor - 300, "TONIGHT ONLY: THE BOSSOFTHEGAME, FINAL TOUR", 520),
         sign("lobby_sign_support", 860, floor - 268, "with special guest FULL STACK", 360),
         sign("lobby_sign_rules", 860, floor - 236, "NO REFUNDS. NO RESPAWNS. (THERE ARE RESPAWNS.)", 480),
@@ -305,16 +303,13 @@ def green_room():
         solid("east_wall", w - WALL, 32, WALL, floor - 32),
         side("boss_green_stage_door", "back to the stage", 0, floor, STAGE, "boss_stage_green_door"),
         start(rid, 160, floor),
-        # A low dais at the far end, where he sits down.
-        solid("dais", 760, floor - 48, w - WALL - 760, 48),
-        entity("NpcSpawn", 851, floor - 48 - 48, 32, 48, character_id="npc_bossofthegame", prompt="Talk",
+        # A low dais in the middle, where he stands: in the view of a body that
+        # comes in from the stage.
+        solid("dais", 320, floor - 32, 240, 32),
+        entity("NpcSpawn", 384, floor - 32 - 48, 32, 48, character_id="npc_bossofthegame", prompt="Talk",
                dialogue_id="boss_band_boss", brain_override="stand_still"),
-        sign("green_sign", 640, 120, "GREEN ROOM: PERFORMERS ONLY", 420),
-        entity("CutsceneTrigger", 240, floor - 160, 160, 160, cutscene="boss_early_access"),
-        # Far enough from the wall that its one-way warning, centred over
-        # it, stays in the room.
-        door("boss_green_lobby_door", "home to the lobby", w - 260, floor - 48, LOBBY, "boss_lobby_green_arrival",
-             bidirectional=False),
+        sign("green_sign", w // 2, 300, "GREEN ROOM: PERFORMERS ONLY", 420),
+        entity("CutsceneTrigger", 176, floor - 160, 128, 160, cutscene="boss_early_access"),
     ]
     at = ROOMS_AT[rid][0]
     return rid, room(rid, e, at=at, size=(w, h), biome=BIOME, music=GREEN_MUSIC, bg=BG, title="THE GREEN ROOM",
