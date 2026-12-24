@@ -425,9 +425,9 @@ def slug(rid, n, x, floor):
                   character_id="npc_puppy_slug", disposition="Peaceful", respawn="OnRoomReenter")
 
 
-def hen(rid, n, x, floor, dialogue="hobford_hen"):
+def hen(rid, n, x, floor, dialogue="hobford_hen", present_when=None):
     """A hen of the farm. She walks about and pays the player no mind."""
-    return npc("farm_hen", dialogue, "Look at the hen", x, floor, brain="townsfolk_roam", w=32, h=44)
+    return npc("farm_hen", dialogue, "Look at the hen", x, floor, brain="townsfolk_roam", w=32, h=44, present_when=present_when)
 
 
 def sheep(x, floor):
@@ -826,8 +826,9 @@ def lane():
         # She sets off as Scout wakes, from the top of the lane, and comes in
         # while Garrett and Scout are still talking.
         npc("npc_alice", "alice_plough", "Talk to Alice", 344, hi, brain="stand_still"),
-        hen(rid, 1, 260, hi),
-        hen(rid, 2, 420, hi),
+        # They are out of the yard before the raid comes, and Garrett dies here.
+        hen(rid, 1, 260, hi, present_when="not world.flag_set intro_raid_ready"),
+        hen(rid, 2, 420, hi, present_when="not world.flag_set intro_raid_ready"),
         *ridge_steps(),
         *stake_board("lane_ridge_waymark", 536, hi, "BRACKENFORD", "THE HIGH ROAD"),
         piece("hill_survey_station", 960, 560),
