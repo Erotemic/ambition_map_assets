@@ -53,8 +53,8 @@ def builders(kit):
         return [kit.ledge(name, x, y, w)]
 
     def painted_door(zone, name, x, floor, to_room, to_zone):
-        return [prop(f"{zone}_art", "hylbert_room_door", x - 12, floor - 126, 72, 126),
-                kit.door(zone, name, x, floor, to_room, to_zone)]
+        return [kit.wing_door(zone, x, floor),
+                kit.door(zone, name, x, floor, to_room, to_zone, scene_art=True)]
 
     def enemy(rid, n, character, x, feet, w, h):
         return (f'( type: "EnemySpawn", px: [{x}, {feet - h}], size: [{w}, {h}], '
@@ -88,8 +88,7 @@ def builders(kit):
         for i, (left, right) in enumerate(spans if spans is not None else [(0, w)]):
             e += [kit.solid(f"floor_{i}", left, floor + 32, right - left, h - floor - 32),
                   *marble(f"{rid}_floor_{i}", left, floor, right - left)]
-        for i, x in enumerate(range(320, w - 120, 320)):
-            e.append(prop(f"{rid}_sconce_{i}", "hylbert_wall_sconce", x, floor - 248, 36, 54))
+        e += kit.wing_sconces(rid, w, floor)
         # The wing's light comes up through the marble, never under a gap's edge.
         for i, (left, right) in enumerate(spans if spans is not None else [(0, w)]):
             for x in range(left + 190, right - 80, 530):

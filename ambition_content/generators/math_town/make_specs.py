@@ -1273,8 +1273,33 @@ def recessed_wall(name, kind, width, top, floor, period):
                       WALL_Z, period, skirt=float(bleed), foot=0.99)
 
 
+def wing_section(floor):
+    """The length of the wall's picture: 9/4 of the height it is drawn at."""
+    return round(floor * 9 / 4)
+
+
 def wing_wall(rid, width, floor):
-    return recessed_wall(f"{rid}_wall", "hylbert_wallpaper_panel", width, 0, floor, round(floor * 3 / 4))
+    """The spectral wing's wall: a section of four bays, one window in it."""
+    return recessed_wall(f"{rid}_wall", "hylbert_wallpaper_panel", width, 0, floor, wing_section(floor))
+
+
+def on_wall(name, kind, x, y, w, h):
+    """A prop that belongs to a recessed wall. It stands in the wall, not on
+    the play plane, so the camera moves the two as one."""
+    return (f'( type: "Prop", px: [{x}, {y}], size: [{w}, {h}], '
+            f'fields: ( name: "{name}", kind: "{kind}", scenery_depth: {float(WALL_Z + 1)} ) ),')
+
+
+def wing_door(zone, x, floor):
+    """The painted door for the zone 48 wide at `x`."""
+    return on_wall(f"{zone}_art", "hylbert_room_door", x - 12, floor - 126, 72, 126)
+
+
+def wing_sconces(rid, width, floor):
+    """A sconce on each pilaster: they stand between the bays of the wall."""
+    bay = wing_section(floor) / 4
+    return [on_wall(f"{rid}_sconce_{k}", "hylbert_wall_sconce", round(k * bay) - 18, floor - 200, 36, 54)
+            for k in range(1, int((width - 60) / bay) + 1)]
 
 
 def recessed_floor(rid, name, kind, width, floor):
