@@ -18,7 +18,7 @@ and the way through is a side exit where their floors meet:
 The way home is the way in, over the stage: the band is there to talk to.
 
 - `boss_lobby`: the ring and its terminal at the west end, the tour's
-  posters, and steps up to a landing that goes on to the stage.
+  posters, a toy guitar to take in, and steps up to a landing that goes on to the stage.
 - `boss_main_stage`: the arena. Full Stack, the giant amp-stack robot, stands
   at the centre and the Boss stands on its shoulders. Tiered risers at each
   side (low, middle, high) and a lighting truss over each side reach the
@@ -139,6 +139,12 @@ def side(zone, name, x, floor, to_room, to_zone) -> str:
                   target_room=to_room, target_zone=to_zone, bidirectional=True)
 
 
+def toy_guitar(rid, x, floor) -> str:
+    """The toy guitar on the floor: `Attack` takes it, and `Attack` plays its
+    riff (`MeleeActionSpec::Riff`)."""
+    return entity("GroundItem", x, floor - 19, 48, 19, id=f"{rid}_toy_guitar", name="toy guitar", held_item="toy_guitar")
+
+
 def lobby():
     rid = LOBBY
     w, h = ROOMS_AT[rid][1]
@@ -158,6 +164,9 @@ def lobby():
         sign("lobby_sign_poster", 860, floor - 300, "TONIGHT ONLY: THE BOSSOFTHEGAME, FINAL TOUR", 520),
         sign("lobby_sign_support", 860, floor - 268, "with special guest FULL STACK", 360),
         sign("lobby_sign_rules", 860, floor - 236, "NO REFUNDS. NO RESPAWNS. (THERE ARE RESPAWNS.)", 480),
+        # Something of the merchandise, to take in with you.
+        toy_guitar(rid, 900, floor),
+        sign("lobby_sign_guitar", 924, floor - 96, "A toy guitar. Attack takes it, and Attack plays it.", 440),
         # Three steps up to the landing, which goes on to the stage.
         solid("step_1", 1040, floor - 64, w - WALL - 1040, 64),
         solid("step_2", 1136, floor - 128, w - WALL - 1136, 64),
@@ -286,6 +295,7 @@ def hall_stage():
     ]
     e = stage_floor_plan(rid, HALL_PLACEMENT, way_in=way_in) + [
         solid("east_wall", w - WALL, 32, WALL, STAGE_FLOOR - 32),
+        toy_guitar(rid, 240, STAGE_FLOOR - STACK_H),
     ]
     at = ROOMS_AT[rid][0]
     return rid, room(rid, e, at=at, size=(w, h), biome=BIOME, music=LOBBY_MUSIC, bg=BG, title="THE BOSSOFTHEGAME (PRACTICE)",

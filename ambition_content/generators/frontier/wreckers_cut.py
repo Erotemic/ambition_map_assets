@@ -19,6 +19,7 @@ from rail_line import hidden
 
 RID = "frontier_capital_rail_cut"
 WIDTH = 4096
+#: The foot of the view.
 HEIGHT = 1792
 BIOME = "frontier"
 ROAD = 1408
@@ -132,6 +133,10 @@ def pit():
         # Nothing of the desert grows in the drain or on the carriages' floors.
         entity("LookZone", DRAIN[0] - 16, STACK[2][2] - TALL, PIT[0] - DRAIN[0] + 16, FLOOR - STACK[2][2] + TALL + 32,
                name="yard_stack_look", terrain=BIOME, bare=True),
+        # The yard has its own part of the music. A rider on the rails over it
+        # keeps the line's.
+        entity("LookZone", 0, RAIL + 80, WIDTH, HEIGHT - RAIL - 80, name="yard_music", terrain=BIOME, bare=False,
+               music_track="halfway_siding:sprocket"),
     ]
 
 
@@ -157,9 +162,9 @@ def life():
 
 
 def segment(seams):
-    """The room's entities. `seams` are its edges on the ring."""
+    """The stretch's entities. `seams` are the edges of the stage that it is at."""
     return [
         *viaduct(), *pit(), *crane(), *stack(), *engine(), *bales(),
-        *landforms.rock("yard", WIDTH, HEIGHT, SKYLINE, HOLLOWS),
+        *landforms.rock("yard", WIDTH, rail_line.FOOT, SKYLINE, HOLLOWS),
         *seams, *rail_line.railway(RID, begin=SOFT_GROUND), *life(),
     ]
