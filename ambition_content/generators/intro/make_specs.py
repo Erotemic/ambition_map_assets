@@ -1003,6 +1003,8 @@ def meadow():
         # Leave the last step open to the sky so a jump can land on it.
         hillside(760, lo, 944, 530),
         hillside(1650, lo, 1320, 640),
+        # The rock that carries the bothy. The road goes past its foot.
+        object_art("fantasy_forest_crag", terrace_x - 34, lo, 308, lo - terrace_y, name="the bothy's crag"),
         *ridge_road("western_meadow_road", 0, hi, 2064),
         *stake_board("meadow_high_road", 546, hi, "FOREST ROAD", "WORKSHOP WEST"),
         edge("meadow_to_lower_meadow", "follow the road to Hobford", w - WALL, lo,
@@ -1517,14 +1519,48 @@ def siding():
     return build(rid, e, "THE EASTERN CAMP", GOBLIN_MUSIC, dangerous=True, extra=GATESIDE)
 
 
+#: The crags up to the lookout over the pass: (name, x, top, width).
+PASS_CRAGS = [("the low crag", 400, LOW_FLOOR - 64, 120), ("the second crag", 548, LOW_FLOOR - 128, 112),
+              ("the third crag", 420, LOW_FLOOR - 192, 112), ("the high crag", 556, LOW_FLOOR - 256, 104)]
+PASS_LOOKOUT = LOW_FLOOR - 304
+
+
 def eastern_pass():
-    """The outer trail beyond the rockfall."""
+    """The outer trail, as far as the rockfall that closes it.
+
+    The road is flat to the slide: the expedition stands on it. A rock spur
+    goes out over the road, and the crags beside it go up to a lookout."""
     _, (w, h) = ROOMS_AT[EAST_PASS]
-    g = LOW_FLOOR
+    g, top = LOW_FLOOR, PASS_LOOKOUT
+    check_reach(EAST_PASS, [("road", g), *[(name, y) for name, _, y, _ in PASS_CRAGS], ("lookout", top)])
     e = [
-        solid("east_wall", w - WALL, 0, WALL, g),
+        # The far cliff: a spur over the road, and the face that fell.
         solid("pass_floor", 0, g, w, h - g),
+        solid("pass_spur", 704, top, 224, 64),
+        solid("pass_spur_root", 832, top + 64, 96, 48),
+        solid("pass_cliff", 928, top, w - 928, g - top),
+        solid("pass_peak", 976, 0, w - 976, top),
+        look_zone("the rock of the pass", 700, top + 16, w, g, RIVER_ROCK),
+        look_zone("the rock of the peak", 976, 0, w, top, RIVER_ROCK),
+        hillside(300, g, 500, 500),
+        *[part for name, x, y, width in PASS_CRAGS for part in shelf(name, x, y, width)],
         open_edge("east_pass_from_camp", "back toward Hobford", 0, g, SIDING, "camp_to_east_pass"),
+        # The slide, and the freight that it caught.
+        dress("hill_fell_rocks", 800, g, 11),
+        object_art("fantasy_strata", 832, g, 108, 82, name="a slab of the slide"),
+        object_art("fantasy_strata", 760, g, 72, 54, name="a small slab of the slide"),
+        object_art("fantasy_cave_root_drape", 730, top + 60 + 57, 90, 57, name="roots under the spur"),
+        object_art("fantasy_cave_calcite_curtain", 846, top + 108 + 40, 60, 40, name="stone under the spur"),
+        # The lookout: a fire that somebody keeps, and what they left.
+        object_art("history_campfire", 838, top + 2, 52, 62, name="the lookout's fire"),
+        torch("lookout fire light", 848, top - 52, radius=260),
+        object_art("incidental_bedroll_canvas", 896, top, 36, 17, name="the lookout's bedroll"),
+        entity("ChestSpawn", 730, top - 44, 58, 44, name="the lookout's box", reward="currency:20",
+               look="hill_goblins_crate"),
+        object_art("fantasy_pines", 64, g, 146, 158, name="pines at the pass"),
+        object_art("fantasy_pines", 232, g, 118, 128, name="young pines at the pass"),
+        *grass("east_pass", ((40, g), (222, g), (360, g), (610, g), (712, top))),
+        enemy("east_pass_imp", "imp", 610, PASS_CRAGS[-1][2] - 40, 32, 32),
         mark("hobford_outbound_shipment", 848, g - 12),
         start(EAST_PASS, 120, g),
     ]
@@ -3610,23 +3646,41 @@ PASS_GALLERY_OPEN = "high_pass_gallery_open"
 
 
 def mountain_pass():
+    """The mountain at the divide. The road climbs over it, past the storm
+    shelter in its top. The service gallery is a tunnel through its foot; a
+    chimney in the east face goes down into it."""
     rid, w = MOUNTAIN_PASS, 2048
-    summit, summit_depth = 224, 64
+    summit = 224
     gallery = [(0, 224, 304), (224, 320, 336), (320, 496, 384), (496, 592, 416),
                (592, 688, 448), (688, 800, 480), (800, 912, 512), (912, 1088, 544),
                (1088, w, 560)]
-    shelves = [(384, 464, 256, 64), (544, 1040, summit, summit_depth), (1088, 1232, 272, 48),
-               (1248, 1376, 320, 48), (1408, 1488, 384, 48), (1600, 1744, 432, 64)]
-    shelf_tops = [("west approach", 288), *[(f"shelf {i}", y) for i, (_, _, y, _) in enumerate(shelves)],
+    shelves = [(384, 544, 256), (544, 1088, summit), (1088, 1248, 272),
+               (1248, 1408, 320), (1408, 1488, 384), (1600, 1744, 432)]
+    # The roof of the gallery: (x0, x1, y). Each end is a low mouth.
+    roofs = [(384, 592, 320), (592, 688, 336), (688, 800, 368), (800, 912, 400),
+             (912, 1088, 432), (1088, 1600, 448), (1600, 1744, 496)]
+    over = lambda rows, x: next(y for left, right, y in rows if left <= x < right)
+    cuts = sorted({x for left, right, _ in shelves + roofs for x in (left, right)})
+    mountain = [(x0, x1, over(shelves, x0), over(roofs, x0)) for x0, x1 in zip(cuts, cuts[1:])
+                if any(left <= x0 < right for left, right, _ in shelves)]
+    shelf_tops = [("west approach", 288), *[(f"shelf {i}", y) for i, (_, _, y) in enumerate(shelves)],
                   ("east approach", 496), ("east entrance", 560)]
     check_reach(rid, shelf_tops)
     check_reach(rid, shelf_tops[::-1])
-    gallery_posts = [post(x, summit + summit_depth, next(y for left, right, y in gallery if left <= x < right))
-                     for x in (576, 672, 816, 976)]
+    gallery_posts = [post(x, over(roofs, x), over(gallery, x)) for x in (576, 672, 816, 976, 1152, 1312, 1440)]
     e = [
         *mountain_terraces(rid, gallery),
-        *[solid(f"pass_shelf_{i}", x0, y, x1 - x0, depth)
-          for i, (x0, x1, y, depth) in enumerate(shelves)],
+        # The rock of the mountain at the back of the gallery.
+        # No piece rises over the ground.
+        *[object_art("fantasy_cave_deep_wall", x, floor, rw, round(rw * 343 / 470), name=f"gallery rock {n}")
+          for n, (x, floor, rw) in enumerate(((388, 600, 470), (760, 600, 470), (1090, 600, 320), (1390, 568, 200), (1556, 568, 186)))],
+        *[solid(f"pass_mountain_{i}", x0, y, x1 - x0, roof - y) for i, (x0, x1, y, roof) in enumerate(mountain)],
+        *[look_zone(f"the rock of the pass {i}", x0, y + 16, x1, roof, RIVER_ROCK)
+          for i, (x0, x1, y, roof) in enumerate(mountain)],
+        # The top of the mountain, behind the shelter's door.
+        hillside(697, summit, 404, summit),
+        *[entity("LightSource", x, over(gallery, x) - 72, 32, 32, name=f"gallery lantern {x}", radius=190.,
+                 color="#ffb25b", intensity=.9) for x in (610, 860, 1230, 1540)],
         ledge("pass_west_approach", 240, 288, 112),
         ledge("pass_east_approach", 1776, 496, 144),
         ledge("pass_lookout_perch", 1112, 192, 104),
