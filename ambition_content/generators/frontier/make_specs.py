@@ -425,10 +425,10 @@ def wet_whistle():
         resident("npc_frontier_prospector", "frontier_prospector", 380, floor),
         # The evening of the date (`cutscenes/west.ron`): where Fia and Galwah
         # stand, and the two at the back table.
-        *(entity("DebugLabel", x, floor - 24, 1, 1, name=name, text="") for name, x in (("whistle_fia", 706), ("whistle_galwah", 742))),
+        *(entity("DebugLabel", x, floor - 24, 1, 1, name=name, text="") for name, x in (("whistle_galwah", 706), ("whistle_fia", 746))),
         *(resident(who, says, x, floor, w=w, h=h,
                    present_when="world.flag_set west_date_agreed and not world.flag_set west_date_over")
-          for who, says, x, w, h in (("card_shark", "whistle_card_shark", 500, 36, 76), ("loan_shark", "whistle_loan_shark", 672, 44, 84))),
+          for who, says, x, w, h in (("card_shark", "whistle_card_shark", 496, 36, 76), ("loan_shark", "whistle_loan_shark", 588, 44, 84))),
         # The entrance steps and the bar lead up to the gallery.
         ledge("whistle_entry_step", 144, 448, 80),
         ledge("whistle_entry_landing", 176, 400, 64),
