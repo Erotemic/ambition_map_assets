@@ -11,7 +11,7 @@
 	"iid": "ambition-unfinished-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 1908981,
+	"nextUid": 1909073,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -12461,6 +12461,10 @@
 								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "not world.flag_set calendar.weekday.4 and not world.flag_set calendar.weekday.6", "__tile": null, "defUid": 8265, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["not world.flag_set calendar.weekday.4 and not world.flag_set calendar.weekday.6"]
 								}] }
 							]
 						},
@@ -13878,30 +13882,654 @@
 					"entityInstances": [
 						{
 							"__identifier": "Prop",
-							"__grid": [44,2],
+							"__grid": [48,3],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 3116,
-							"__worldY": 32,
-							"iid": "Prop-1908522",
-							"width": 1430,
-							"height": 731,
+							"__worldX": 3178,
+							"__worldY": 49,
+							"iid": "Prop-1908960",
+							"width": 3,
+							"height": 503,
 							"defUid": 4351,
-							"px": [716,32],
+							"px": [778,49],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "unfinished_cranes", "__tile": null, "defUid": 4349, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "crane_cable_0", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["unfinished_cranes"]
+									"params": ["crane_cable_0"]
 								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "unfinished_cranes", "__tile": null, "defUid": 4350, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "unfinished_crane_cable", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["unfinished_cranes"]
+									"params": ["unfinished_crane_cable"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 319, "y": 12094, "w": 128, "h": 65 }, "__tile": { "tilesetUid": 6803, "x": 319, "y": 12094, "w": 128, "h": 65 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1908758, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["319,12094,128,65"]
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [64,3],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3438,
+							"__worldY": 49,
+							"iid": "Prop-1908961",
+							"width": 3,
+							"height": 439,
+							"defUid": 4351,
+							"px": [1038,49],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "crane_cable_1", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["crane_cable_1"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "unfinished_crane_cable", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["unfinished_crane_cable"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1908758, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [81,3],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3698,
+							"__worldY": 49,
+							"iid": "Prop-1908962",
+							"width": 3,
+							"height": 503,
+							"defUid": 4351,
+							"px": [1298,49],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "crane_cable_2", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["crane_cable_2"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "unfinished_crane_cable", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["unfinished_crane_cable"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1908758, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [113,3],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 4218,
+							"__worldY": 49,
+							"iid": "Prop-1908963",
+							"width": 3,
+							"height": 503,
+							"defUid": 4351,
+							"px": [1818,49],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "crane_cable_3", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["crane_cable_3"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "unfinished_crane_cable", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["unfinished_crane_cable"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1908758, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [129,3],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 4478,
+							"__worldY": 49,
+							"iid": "Prop-1908964",
+							"width": 3,
+							"height": 439,
+							"defUid": 4351,
+							"px": [2078,49],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "crane_cable_4", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["crane_cable_4"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "unfinished_crane_cable", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["unfinished_crane_cable"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1908758, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [91,3],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3868,
+							"__worldY": 49,
+							"iid": "Prop-1908965",
+							"width": 3,
+							"height": 469,
+							"defUid": 4351,
+							"px": [1468,49],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "crane_cable_5", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["crane_cable_5"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "unfinished_crane_cable", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["unfinished_crane_cable"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1908758, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [101,3],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 4028,
+							"__worldY": 49,
+							"iid": "Prop-1908966",
+							"width": 3,
+							"height": 469,
+							"defUid": 4351,
+							"px": [1628,49],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "crane_cable_6", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["crane_cable_6"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "unfinished_crane_cable", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["unfinished_crane_cable"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1908758, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [54,44],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3269,
+							"__worldY": 719,
+							"iid": "Prop-1908967",
+							"width": 82,
+							"height": 26,
+							"defUid": 4351,
+							"px": [869,719],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "platform_outline_0", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["platform_outline_0"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "unfinished_platform_outline", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["unfinished_platform_outline"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [93,46],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3899,
+							"__worldY": 737,
+							"iid": "Prop-1908968",
+							"width": 82,
+							"height": 26,
+							"defUid": 4351,
+							"px": [1499,737],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "platform_outline_1", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["platform_outline_1"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "unfinished_platform_outline", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["unfinished_platform_outline"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [119,43],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 4309,
+							"__worldY": 699,
+							"iid": "Prop-1908969",
+							"width": 82,
+							"height": 26,
+							"defUid": 4351,
+							"px": [1909,699],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "platform_outline_2", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["platform_outline_2"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "unfinished_platform_outline", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["unfinished_platform_outline"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [47,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3158,
+							"__worldY": 32,
+							"iid": "Prop-1908970",
+							"width": 44,
+							"height": 17,
+							"defUid": 4351,
+							"px": [758,32],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "crane_trolley_0", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["crane_trolley_0"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "unfinished_crane_trolley", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["unfinished_crane_trolley"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [63,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3418,
+							"__worldY": 32,
+							"iid": "Prop-1908971",
+							"width": 44,
+							"height": 17,
+							"defUid": 4351,
+							"px": [1018,32],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "crane_trolley_1", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["crane_trolley_1"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "unfinished_crane_trolley", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["unfinished_crane_trolley"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [79,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3678,
+							"__worldY": 32,
+							"iid": "Prop-1908972",
+							"width": 44,
+							"height": 17,
+							"defUid": 4351,
+							"px": [1278,32],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "crane_trolley_2", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["crane_trolley_2"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "unfinished_crane_trolley", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["unfinished_crane_trolley"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [112,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 4198,
+							"__worldY": 32,
+							"iid": "Prop-1908973",
+							"width": 44,
+							"height": 17,
+							"defUid": 4351,
+							"px": [1798,32],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "crane_trolley_3", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["crane_trolley_3"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "unfinished_crane_trolley", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["unfinished_crane_trolley"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [128,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 4458,
+							"__worldY": 32,
+							"iid": "Prop-1908974",
+							"width": 44,
+							"height": 17,
+							"defUid": 4351,
+							"px": [2058,32],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "crane_trolley_4", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["crane_trolley_4"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "unfinished_crane_trolley", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["unfinished_crane_trolley"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [90,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3848,
+							"__worldY": 32,
+							"iid": "Prop-1908975",
+							"width": 44,
+							"height": 17,
+							"defUid": 4351,
+							"px": [1448,32],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "crane_trolley_5", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["crane_trolley_5"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "unfinished_crane_trolley", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["unfinished_crane_trolley"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [100,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 4008,
+							"__worldY": 32,
+							"iid": "Prop-1908976",
+							"width": 44,
+							"height": 17,
+							"defUid": 4351,
+							"px": [1608,32],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "crane_trolley_6", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["crane_trolley_6"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "unfinished_crane_trolley", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["unfinished_crane_trolley"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [44,34],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3114,
+							"__worldY": 552,
+							"iid": "Prop-1908977",
+							"width": 132,
+							"height": 88,
+							"defUid": 4351,
+							"px": [714,552],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "slab_rigging_0", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["slab_rigging_0"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "unfinished_slab_rigging", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["unfinished_slab_rigging"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [60,30],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3374,
+							"__worldY": 488,
+							"iid": "Prop-1908978",
+							"width": 132,
+							"height": 88,
+							"defUid": 4351,
+							"px": [974,488],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "slab_rigging_1", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["slab_rigging_1"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "unfinished_slab_rigging", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["unfinished_slab_rigging"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [77,34],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3634,
+							"__worldY": 552,
+							"iid": "Prop-1908979",
+							"width": 132,
+							"height": 88,
+							"defUid": 4351,
+							"px": [1234,552],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "slab_rigging_2", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["slab_rigging_2"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "unfinished_slab_rigging", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["unfinished_slab_rigging"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [109,34],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 4154,
+							"__worldY": 552,
+							"iid": "Prop-1908980",
+							"width": 132,
+							"height": 88,
+							"defUid": 4351,
+							"px": [1754,552],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "slab_rigging_3", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["slab_rigging_3"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "unfinished_slab_rigging", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["unfinished_slab_rigging"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [125,30],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 4414,
+							"__worldY": 488,
+							"iid": "Prop-1908981",
+							"width": 132,
+							"height": 88,
+							"defUid": 4351,
+							"px": [2014,488],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "slab_rigging_4", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["slab_rigging_4"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "unfinished_slab_rigging", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["unfinished_slab_rigging"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [91,32],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3860,
+							"__worldY": 518,
+							"iid": "Prop-1908982",
+							"width": 180,
+							"height": 68,
+							"defUid": 4351,
+							"px": [1460,518],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "unfinished_painter_cradle", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["unfinished_painter_cradle"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "unfinished_painter_cradle", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["unfinished_painter_cradle"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [93,33],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3890,
+							"__worldY": 536,
+							"iid": "Prop-1908983",
+							"width": 18,
+							"height": 23,
+							"defUid": 4351,
+							"px": [1490,536],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "unfinished_paint_can_blue", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["unfinished_paint_can_blue"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "unfinished_paint_can_blue", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["unfinished_paint_can_blue"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [94,33],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3914,
+							"__worldY": 536,
+							"iid": "Prop-1908984",
+							"width": 18,
+							"height": 23,
+							"defUid": 4351,
+							"px": [1514,536],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "unfinished_paint_can_white", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["unfinished_paint_can_white"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "unfinished_paint_can_white", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["unfinished_paint_can_white"]
 								}] }
 							]
 						},
@@ -17925,6 +18553,108 @@
 									"params": ["stand_still"]
 								}] }
 							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [97,60],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 6364,
+							"__worldY": 576,
+							"iid": "NpcSpawn-1909038",
+							"width": 32,
+							"height": 64,
+							"defUid": 2006,
+							"px": [1564,960],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_clause", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_clause"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "mara_visit_clause", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["mara_visit_clause"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set calendar.weekday.1 or world.flag_set calendar.weekday.6", "__tile": null, "defUid": 8265, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set calendar.weekday.1 or world.flag_set calendar.weekday.6"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [70,60],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 5934,
+							"__worldY": 576,
+							"iid": "NpcSpawn-1909039",
+							"width": 32,
+							"height": 64,
+							"defUid": 2006,
+							"px": [1134,960],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_geppetto", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_geppetto"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "mara_visit_geppetto", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["mara_visit_geppetto"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set calendar.weekday.3 or world.flag_set calendar.weekday.6", "__tile": null, "defUid": 8265, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set calendar.weekday.3 or world.flag_set calendar.weekday.6"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [151,61],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 7216,
+							"__worldY": 600,
+							"iid": "NpcSpawn-1909072",
+							"width": 28,
+							"height": 40,
+							"defUid": 2006,
+							"px": [2416,984],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_unfinished_wren", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_unfinished_wren"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "mara_visit_wren", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["mara_visit_wren"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set calendar.weekday.4 or world.flag_set calendar.weekday.6", "__tile": null, "defUid": 8265, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set calendar.weekday.4 or world.flag_set calendar.weekday.6"]
+								}] }
+							]
 						}
 					]
 				},
@@ -19959,7 +20689,7 @@
 							"__smartColor": "#FF9EEA",
 							"__worldX": 6234,
 							"__worldY": -656,
-							"iid": "NpcSpawn-1908967",
+							"iid": "NpcSpawn-1908995",
 							"width": 32,
 							"height": 64,
 							"defUid": 2006,
@@ -19989,7 +20719,7 @@
 							"__smartColor": "#FF9EEA",
 							"__worldX": 6384,
 							"__worldY": -656,
-							"iid": "NpcSpawn-1908968",
+							"iid": "NpcSpawn-1908996",
 							"width": 32,
 							"height": 64,
 							"defUid": 2006,
@@ -20019,7 +20749,7 @@
 							"__smartColor": "#FF9EEA",
 							"__worldX": 6504,
 							"__worldY": -656,
-							"iid": "NpcSpawn-1908969",
+							"iid": "NpcSpawn-1908997",
 							"width": 32,
 							"height": 64,
 							"defUid": 2006,
@@ -21174,7 +21904,7 @@
 							"__smartColor": "#FF9EEA",
 							"__worldX": 8774,
 							"__worldY": 576,
-							"iid": "NpcSpawn-1908980",
+							"iid": "NpcSpawn-1909008",
 							"width": 32,
 							"height": 64,
 							"defUid": 2006,

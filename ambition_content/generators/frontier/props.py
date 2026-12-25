@@ -10,11 +10,54 @@ piece names the top left of its frame in its room: the numbers are the art's
 """
 from __future__ import annotations
 
-from district_scenery import piece
+from district_scenery import body_box, piece, pixels_per_unit
 from district_kit import supports
 
 #: Room -> [(kind, frame x, frame y[, the sheet's pixels to a world unit])],
 #: furthest back first. The big pieces are drawn at 1 px a unit, the rest at 2.
+#: An entry may end with a dict of the prop's own fields.
+def turned(kind: str, name: str, frame: tuple[float, float], about: float) -> tuple:
+    """The piece whose frame is (left, top) here, turned round the line
+    x = `about`: the east half of what is the same on both sides."""
+    left, top = frame
+    bx, _, bw, _ = body_box(kind)
+    px = pixels_per_unit(kind)
+    return kind, 2 * about - left - (2 * bx + bw) / px, top, px, name, {"flip_x": True}
+
+
+def trestle_bridge() -> list[tuple]:
+    """The road bridge over the gulch, from its repeating pieces."""
+    out = [("frontier_gulch_track", x, 1486, 1.0, f"gulch_track_{n}") for n, x in enumerate((0, 800, 1600))]
+    # Behind the bents: each second bay's braces fall the other way.
+    for n in range(11):
+        x = 126 + 200 * n
+        name = f"trestle_sway_brace_{n}"
+        out.append(("frontier_trestle_sway_brace", x, 852, 1.0, name) if n % 2 == 0
+                   else turned("frontier_trestle_sway_brace", name, (x, 852), x + 74))
+    out += [("frontier_trestle_bent", 16 + 200 * n, 664, 1.0, f"trestle_bent_{n}") for n in range(12)]
+    middle = 1200
+    out += [
+        ("frontier_trestle_deck_end", 0, 592, 1.0, "trestle_deck_west"),
+        ("frontier_trestle_deck_end", 1856, 592, 1.0, "trestle_deck_east"),
+    ]
+    for kind, name, frame in (("frontier_trestle_deck_broken", "trestle_deck_broken", (604, 592)),
+                              ("frontier_trestle_hatch", "trestle_hatch", (536, 610)),
+                              ("frontier_trestle_inspection_walk", "trestle_inspection_walk", (524, 680))):
+        out += [(kind, *frame, 1.0, f"{name}_west"), turned(kind, f"{name}_east", frame, middle)]
+    return out + [("frontier_trestle_stop_signal", 1980, 392)]
+
+
+def corral_yard() -> list[tuple]:
+    """The Marshal's yard: the fence, the lamps, and a loading bay each side."""
+    out = [("frontier_corral_fence_span", x, 468, 1.0, f"corral_fence_{side}") for side, x in (("west", 288), ("east", 788))]
+    out += [("frontier_corral_notice", 868, 476)]
+    out += [("frontier_corral_floodlight", x, 292, 1.0, f"corral_floodlight_{side}") for side, x in (("west", 376), ("east", 1136))]
+    for part, frame in (("ore_hopper", (78, 296)), ("loading_stage", (80, 340)), ("cart_track", (16, 504)), ("ore_cart", (126, 444))):
+        kind = f"frontier_corral_{part}"
+        out += [(kind, *frame, 1.0, f"corral_{part}_west"), turned(kind, f"corral_{part}_east", frame, 800)]
+    return out
+
+
 REFINERY_STEPS = ((936, 640), (1760, 512), (1872, 384))
 
 SCENERY = {
@@ -44,16 +87,8 @@ SCENERY = {
         ("frontier_cracking_tower", 1660, 0),
         *(("frontier_refinery_step", x, y - 24) for x, y in REFINERY_STEPS),
     ],
-    "frontier_ore_corral": [
-        ("frontier_corral_fence", 280, 280),
-        ("frontier_corral_west", 16, 300),
-        ("frontier_corral_east", 1200, 300),
-    ],
-    "hall_marshal_gallus_corral": [
-        ("frontier_corral_fence", 280, 280),
-        ("frontier_corral_west", 16, 300),
-        ("frontier_corral_east", 1200, 300),
-    ],
+    "frontier_ore_corral": corral_yard(),
+    "hall_marshal_gallus_corral": corral_yard(),
     "frontier_saddle_lookout": [("frontier_lookout_summit", 950, 194)],
     # The first slice (`targets/props/frontier_slice_props.py`).
     "frontier_siding_station": [("frontier_siding_station_house", 536, 370)],
@@ -69,7 +104,7 @@ SCENERY = {
         ("frontier_telegraph_boardwalk", 1352, 600),
     ],
     "frontier_lie_down_inn": [("frontier_lie_down_inn_room", 16, 32)],
-    "frontier_siding_trestle": [("frontier_siding_trestle", 0, 380, 1.0)],
+    "frontier_siding_trestle": trestle_bridge(),
     "frontier_sprocket_row": [
         ("frontier_sprocket_arch", 40, 360),
         ("frontier_hettie_garage", 470, 200),
@@ -111,9 +146,19 @@ SCENERY = {
         ("frontier_slag_pots", 670, 530),
     ],
     "frontier_clinker_row": [
-        ("frontier_row_shacks_west", 132, 470),
+        ("frontier_wash_stand", 136, 554, 2.0, "row_wash_stand_west"),
+        ("frontier_shack_brown", 228, 482),
+        ("frontier_shack_board", 316, 470),
+        ("frontier_row_barrel", 294, 612, 2.0, "row_barrel_west"),
+        ("frontier_shack_teal", 588, 498),
+        ("frontier_row_crate", 764, 604, 2.0, "row_crate_west"),
         ("frontier_row_pump", 850, 408),
-        ("frontier_row_shacks_east", 1580, 450),
+        ("frontier_shack_drab", 1588, 482),
+        ("frontier_shack_board_long", 1596, 450),
+        ("frontier_row_barrel", 1654, 612, 2.0, "row_barrel_east"),
+        ("frontier_shack_red", 1948, 498),
+        ("frontier_row_crate", 2164, 604, 2.0, "row_crate_east"),
+        ("frontier_wash_stand", 2256, 554, 2.0, "row_wash_stand_east"),
     ],
     "frontier_clinker_railhead": [
         ("frontier_railhead_notice", 280, 612),
@@ -153,7 +198,10 @@ SUPPORTS = {
 
 def scenery(rid: str) -> list[str]:
     """The `Prop` entities of room `rid`'s scenery, furthest back first."""
-    props = [piece(kind, x, y, *rest) for kind, x, y, *rest in SCENERY.get(rid, ())]
+    props = []
+    for kind, x, y, *rest in SCENERY.get(rid, ()):
+        fields = rest.pop() if rest and isinstance(rest[-1], dict) else {}
+        props.append(piece(kind, x, y, *rest, **fields))
     if rid == "frontier_main_street":
         props.append(piece("frontier_saloon_barrel", 166, 582, id="frontier_saloon_barrel",
                            breakable=True, respawn="OnRoomReload"))

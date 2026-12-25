@@ -78,7 +78,9 @@ for tools in (TOOL_SPECS, TOOLS):
 
 from ambition_ldtk_tools.area.structure import beam, intgrid_ron, post  # noqa: E402
 from ambition_ldtk_tools.ldtk.paths import default_sandbox_ldtk, default_worlds_dir  # noqa: E402
+import district_kit  # noqa: E402
 from district_kit import selected_rooms  # noqa: E402
+from district_scenery import piece  # noqa: E402
 
 #: The noodle dimension's world file: the rooms of the temple.
 LDTK = default_worlds_dir() / "noodle.ldtk"
@@ -141,6 +143,35 @@ def ledge(name, x, y, w):
 def prop(name, kind, x, y, w, h):
     return (f'( type: "Prop", px: [{x}, {y}], size: [{w}, {h}], fields: '
             f'( name: "{name}", kind: "{kind}" ) ),')
+
+
+def pipe_run(name, metal, *points):
+    """A pipe of `metal` through `points`, level or upright from each to the
+    next: a length stretched to each run, clamps along it, and a joint at
+    each point. Move a point, and the pipe follows. A run that is laid later
+    passes in front."""
+    part = f"noodly_pipe_{metal}".format
+    out, clamps = [], []
+    for n, ((x0, y0), (x1, y1)) in enumerate(zip(points, points[1:])):
+        upright = x0 == x1
+        assert upright or y0 == y1, f"{name}: the run from {(x0, y0)} to {(x1, y1)} is not level or upright"
+        x, y, w, h = min(x0, x1), min(y0, y1), abs(x1 - x0), abs(y1 - y0)
+        way = "upright" if upright else "level"
+        box = (x - 7.5, y, 15, h) if upright else (x, y - 7.5, w, 15)
+        out.append(district_kit.prop(f"{name}, length {n + 1}", f"noodly_pipe_{metal}_{way}", *box, draw="Structure"))
+        count = max(0, round((w + h - 40) / 100))
+        for i in range(count):
+            t = (i + 1) / (count + 1)
+            at = (x - 10, y + h * t - 4) if upright else (x + w * t - 4, y - 10)
+            clamps.append(piece(f"noodly_pipe_{metal}_clamp_{way}", *at, name=f"{name}, clamp {len(clamps) + 1}"))
+    joints = [piece(f"noodly_pipe_{metal}_joint", x - 10, y - 10, name=f"{name}, joint {n + 1}")
+              for n, (x, y) in enumerate(points)]
+    return out + clamps + joints
+
+
+def pool_tiles(name, x, y, w):
+    """The tiled wall of a pool, `w` a multiple of 16."""
+    return district_kit.prop(name, "noodly_pool_tiles", x, y, w, 80)
 
 
 def sauce_tray(name, x, y):
@@ -499,8 +530,27 @@ def cistern():
         enemy(rid, 1, "npc_fsm_noodling", east(720, BOX["npc_fsm_noodling"][0]), 190),
         enemy(rid, 2, "npc_fsm_noodling", east(860, BOX["npc_fsm_noodling"][0]), 560),
         enemy(rid, 3, "npc_fsm_noodling", east(1340, BOX["npc_fsm_noodling"][0]), 480),
-        prop("Cistern pipes and valves", "noodly_cistern_plumbing", 143, 125, 1197, 739),
+        # The recess over the shelf of the key.
+        piece("noodly_pesto_niche", east(1460), 160),
+        *[pool_tiles(f"the tiles of pool {n + 1}", east(x1), deck + 16, x1 - x0) for n, (x0, x1) in enumerate(pools)],
     ]
+    # Each wheel's pipe runs to the gates that it moves, and a plate at a gate
+    # says if the wheel opens it (blue) or shuts it (struck out).
+    def run(name, metal, *points):
+        return pipe_run(name, metal, *[(east(x), y) for x, y in points])
+
+    e += run("the pipe of wheel II", "verdigris", (768, 714), (768, 522), (584, 522), (584, 324), (514, 324))
+    e += run("the pipe of wheel III", "iron", (702, 314), (733, 314), (733, 232), (888, 232), (888, 478),
+             (1014, 478), (1014, 734), (1173, 734))
+    e += run("the branch of wheel I to the low gate", "copper", (386, 559), (425, 559), (425, 704), (479, 704))
+    e += run("the branch of wheel I to the lock", "copper", (836, 298), (836, 432), (958, 432), (958, 680), (1039, 680))
+    e += run("the pipe of wheel I", "copper", (282, 714), (300, 714), (300, 559), (386, 559), (386, 134),
+             (836, 134), (836, 298), (910, 298))
+    e += [piece(f"noodly_valve_{n}", east(x) - 23, y - 23) for n, x, y in ((1, 282, 714), (2, 768, 714), (3, 702, 314))]
+    e += [piece(f"noodly_pipe_plate_{look}", east(x) - 14, y - 11, name=f"the plate of {gate_name}")
+          for look, x, y, gate_name in (("2", 520, 324, "the high gate"), ("1", 468, 704, "the low gate"),
+                                        ("1_shut", 898, 298, "the well"), ("1_shut", 1027, 680, "the lock's first gate"),
+                                        ("3", 1176, 734, "the lock's second gate"))]
     return rid, room(rid, e, "The cistern. A wheel that opens one gate shuts another.")
 
 
@@ -541,7 +591,14 @@ def belfry():
         key("parmesan", 1040, 330),
         solid("east_wall_mid", 720, 384, GATE_W, 288),
         solid("east_wall_low", 720, 800, GATE_W, passage_top - 800),
-        prop("Belfry bells and guide rails", "noodly_belfry_fixtures", 101, 216, 1017, 1160),
+        piece("noodly_bell_1", 92, 1108),
+        piece("noodly_bell_2", 1036, 676),
+        piece("noodly_bell_3", 92, 372),
+        *[piece("noodly_saw_rail", x - 20, 652, name=f"the rail of saw {n + 1}") for n, x in enumerate((840, 930, 1010))],
+        *[piece(f"noodly_seal_plaque_{n + 1}", x - 16, 235) for n, x in enumerate((736, 832, 928))],
+        *[piece("noodly_ladder_end", x - 6, y, name=f"the {end} of ladder {n + 1}")
+          for n, (x, high, low) in enumerate(BELFRY_LADDERS) for end, y in (("head", high - 8), ("foot", low - 13))],
+        piece("noodly_gallery_lip", 428, 812),
         # The low bell, behind the cracked wall.
         lever(bells[0], "the low bell", "Ring the low bell", 90, 1216, action="ToggleFlag"),
         enemy(rid, 1, "npc_spaghetti_event", 230, 1216, brain="medium_striker"),
