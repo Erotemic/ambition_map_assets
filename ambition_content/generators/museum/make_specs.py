@@ -54,11 +54,17 @@ def hang(key, x, bottom, scale):
     ])
 
 
+def tour_stop(x, floor):
+    """Give the guide a place to wait at body center height."""
+    return entity("DebugLabel", x, floor - 35, 1, 1, name="tour_stop", text="")
+
+
 def grand_hall(w, floor):
     mid = w // 2
     yield wall_card("museum_vestibule", w, floor)
     yield door("museum_studio_door", "Curator's studio", mid - 24, floor,
                "art_curators_studio", "studio_museum_door")
+    yield tour_stop(mid + 104, floor)
     yield resident("npc_geppetto", "art_museum_geppetto", mid + 104, floor, h=70)
     yield prop("Director's register", "art_lectern", mid + 138, floor - 88, 64, 88)
     yield prop("Museum cornice", "village_dojo_sign_board", mid - 240, 214, 480, 40)
@@ -79,6 +85,7 @@ def grand_hall(w, floor):
 
 
 def storeroom(w, floor):
+    yield tour_stop(w - 416, floor)
     yield from plaque("stores", w // 2, 224, 320, [("title", "OPEN STORES   |   Reserve collection")])
     for i, key in enumerate(k for k in COLLECTION if k != FEATURED):
         x = 320 + i * 480
@@ -104,11 +111,12 @@ def steps(w, floor):
     ])
     yield prop("Take one", "museum_projector", 490, floor - 144, 144, 144)
     yield prop("The whole walk", "museum_goblin", 668, floor - 184, 184, 184)
-    yield resident("npc_geppetto", "art_museum_strip", 936, floor, h=70)
+    yield tour_stop(936, floor)
     yield from plaque("film", 1216, 421, 228, [("note", "8 drawings   /   0.76 seconds")])
 
 
 def matinee(w, floor):
+    yield tour_stop(566, floor)
     yield wall_card("museum_proscenium", w, floor)
     yield from plaque("matinee", w // 2, 204, 264, [
         ("title", "THE MATINEE   |   A new staging"),
@@ -133,7 +141,7 @@ def orrery(w, floor):
         ("title", "THE MISSING MODEL"),
         ("hint", "Please climb the exhibits."),
     ])
-    yield resident("npc_geppetto", "art_museum_orrery", mid, floor, h=70)
+    yield tour_stop(mid, floor)
     for number, x, key, date, credit in [
         (0, 496, "zero", "2026-05-03", "Claude Opus 4.7"),
         (2, w - 496, "two", "2026-05-13", MAY_ATTRIBUTION),
@@ -162,7 +170,7 @@ def orrery(w, floor):
 
 def early_works(w, floor):
     yield from plaque("early", w // 2, 226, 300, [("title", "I. EARLY WORKS")])
-    yield resident("npc_geppetto", "art_museum_early", 184, floor, h=70)
+    yield tour_stop(516, floor)
     # Keep the bottom rail of each picture above the visitors.
     for key, title, x, width, height, date, credit in [
         ("cart", "I. The first cart", 384, 270, 180, "2026-05-16", "Claude Opus 4.7"),
@@ -177,7 +185,7 @@ def early_works(w, floor):
 
 
 def procession(w, floor):
-    entities = [prop("Exhibit title", "village_dojo_sign_board", w // 2 - 148, 184, 296, 36)]
+    entities = [tour_stop(416, floor), prop("Exhibit title", "village_dojo_sign_board", w // 2 - 148, 184, 296, 36)]
     entities.append(sign("pairs_title", w // 2, 190, "THE ASCENT OF SPRITE", 296))
     entities.append(sign("row_a", 110, 266, "A", 32))
     entities.append(sign("row_b", 110, 390, "B", 32))
@@ -208,7 +216,7 @@ def first_morning(w, floor):
         prop("The scout", "museum_wake_scout", 496, floor - 56, 48, 56),
         prop("Genesis vat", "lab_genesis_vat", 560, 234, 128, 128),
         prop("Power core", "lab_power_core", 744, 238, 128, 128),
-        resident("npc_geppetto", "art_museum_morning", 924, floor, h=70),
+        tour_stop(660, floor),
         prop("Exhibit title", "village_dojo_sign_board", 302, 84, 420, 46),
         sign("morning_title", 512, 92, "THE FIRST MORNING   |   2026-05-16   Claude Opus 4.7", 420),
     ]
