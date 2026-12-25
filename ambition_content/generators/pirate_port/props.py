@@ -80,7 +80,7 @@ SCENERY = {
     # The Wreckers' Reef (`targets/props/pirate_reef_props.py`): each piece
     # at its frame.
     "pirate_wreckers_reef": [
-        ("reef_rock", 498, 738),
+        ("reef_rock", 498, 718),
         ("reef_rock", 698, 718, True),
         ("reef_sandbank", 0, 760),
         ("reef_false_light", 256, 512),

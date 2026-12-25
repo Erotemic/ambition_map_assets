@@ -354,7 +354,7 @@ def docks():
 #: the stern (x0, x1, deck), its aft castle, the bow, the mast stump's top,
 #: the east rocks.
 REEF_SHORE = 420
-REEF_ROCKS = ((500, 580, 740), (700, 780, 720))
+REEF_ROCKS = ((500, 580, 720), (700, 780, 720))
 REEF_NET = (800, 880, 680)
 REEF_STERN = (880, 1480, 616)
 REEF_AFT = (1320, 1480, 520)
