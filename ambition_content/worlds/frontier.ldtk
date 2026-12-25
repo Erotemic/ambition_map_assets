@@ -11,7 +11,7 @@
 	"iid": "ambition-frontier-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 1521043,
+	"nextUid": 1521113,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -22736,88 +22736,342 @@
 					"entityInstances": [
 						{
 							"__identifier": "Prop",
-							"__grid": [18,18],
+							"__grid": [18,29],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": 7892,
-							"__worldY": -662,
-							"iid": "Prop-1510034",
-							"width": 1016,
-							"height": 278,
+							"__worldY": -487,
+							"iid": "Prop-1521100",
+							"width": 516,
+							"height": 103,
 							"defUid": 4351,
-							"px": [292,298],
+							"px": [292,473],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "frontier_corral_fence", "__tile": null, "defUid": 4349, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "corral_fence_west", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_corral_fence"]
+									"params": ["corral_fence_west"]
 								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "frontier_corral_fence", "__tile": null, "defUid": 4350, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_corral_fence_span", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_corral_fence"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1308, "y": 3999, "w": 128, "h": 35 }, "__tile": { "tilesetUid": 6803, "x": 1308, "y": 3999, "w": 128, "h": 35 }, "defUid": 6830, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["1308,3999,128,35"]
+									"params": ["frontier_corral_fence_span"]
 								}] }
 							]
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [1,18],
+							"__grid": [49,29],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 7622,
-							"__worldY": -658,
-							"iid": "Prop-1510035",
-							"width": 335,
-							"height": 274,
+							"__worldX": 8392,
+							"__worldY": -487,
+							"iid": "Prop-1521101",
+							"width": 516,
+							"height": 103,
 							"defUid": 4351,
-							"px": [22,302],
+							"px": [792,473],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "frontier_corral_west", "__tile": null, "defUid": 4349, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "corral_fence_east", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_corral_west"]
+									"params": ["corral_fence_east"]
 								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "frontier_corral_west", "__tile": null, "defUid": 4350, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_corral_fence_span", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_corral_west"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1437, "y": 3999, "w": 128, "h": 105 }, "__tile": { "tilesetUid": 6803, "x": 1437, "y": 3999, "w": 128, "h": 105 }, "defUid": 6830, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["1437,3999,128,105"]
+									"params": ["frontier_corral_fence_span"]
 								}] }
 							]
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [77,18],
+							"__grid": [54,30],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 8473,
+							"__worldY": -479,
+							"iid": "Prop-1521102",
+							"width": 65,
+							"height": 65,
+							"defUid": 4351,
+							"px": [873,481],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "frontier_corral_notice", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_corral_notice"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_corral_notice", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_corral_notice"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [23,18],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 7980,
+							"__worldY": -662,
+							"iid": "Prop-1521103",
+							"width": 80,
+							"height": 278,
+							"defUid": 4351,
+							"px": [380,298],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "corral_floodlight_west", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["corral_floodlight_west"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_corral_floodlight", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_corral_floodlight"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [71,18],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 8740,
+							"__worldY": -662,
+							"iid": "Prop-1521104",
+							"width": 80,
+							"height": 278,
+							"defUid": 4351,
+							"px": [1140,298],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "corral_floodlight_east", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["corral_floodlight_east"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_corral_floodlight", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_corral_floodlight"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [5,18],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 7684,
+							"__worldY": -658,
+							"iid": "Prop-1521105",
+							"width": 104,
+							"height": 155,
+							"defUid": 4351,
+							"px": [84,302],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "corral_ore_hopper_west", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["corral_ore_hopper_west"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_corral_ore_hopper", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_corral_ore_hopper"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [88,18],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 9012,
+							"__worldY": -658,
+							"iid": "Prop-1521106",
+							"width": 104,
+							"height": 155,
+							"defUid": 4351,
+							"px": [1412,302],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "corral_ore_hopper_east", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["corral_ore_hopper_east"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_corral_ore_hopper", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_corral_ore_hopper"]
+								}] },
+								{ "__identifier": "flip_x", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1513876, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [5,22],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 7691,
+							"__worldY": -598,
+							"iid": "Prop-1521107",
+							"width": 266,
+							"height": 214,
+							"defUid": 4351,
+							"px": [91,362],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "corral_loading_stage_west", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["corral_loading_stage_west"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_corral_loading_stage", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_corral_loading_stage"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [77,22],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": 8843,
-							"__worldY": -658,
-							"iid": "Prop-1510036",
-							"width": 335,
-							"height": 274,
+							"__worldY": -598,
+							"iid": "Prop-1521108",
+							"width": 266,
+							"height": 214,
 							"defUid": 4351,
-							"px": [1243,302],
+							"px": [1243,362],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "frontier_corral_east", "__tile": null, "defUid": 4349, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "corral_loading_stage_east", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_corral_east"]
+									"params": ["corral_loading_stage_east"]
 								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "frontier_corral_east", "__tile": null, "defUid": 4350, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_corral_loading_stage", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_corral_east"]
+									"params": ["frontier_corral_loading_stage"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1566, "y": 3999, "w": 128, "h": 105 }, "__tile": { "tilesetUid": 6803, "x": 1566, "y": 3999, "w": 128, "h": 105 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "flip_x", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1513876, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [1,31],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 7622,
+							"__worldY": -453,
+							"iid": "Prop-1521109",
+							"width": 212,
+							"height": 5,
+							"defUid": 4351,
+							"px": [22,507],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "corral_cart_track_west", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["1566,3999,128,105"]
+									"params": ["corral_cart_track_west"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_corral_cart_track", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_corral_cart_track"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [85,31],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 8966,
+							"__worldY": -453,
+							"iid": "Prop-1521110",
+							"width": 212,
+							"height": 5,
+							"defUid": 4351,
+							"px": [1366,507],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "corral_cart_track_east", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["corral_cart_track_east"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_corral_cart_track", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_corral_cart_track"]
+								}] },
+								{ "__identifier": "flip_x", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1513876, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [8,28],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 7733,
+							"__worldY": -506,
+							"iid": "Prop-1521111",
+							"width": 76,
+							"height": 56,
+							"defUid": 4351,
+							"px": [133,454],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "corral_ore_cart_west", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["corral_ore_cart_west"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_corral_ore_cart", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_corral_ore_cart"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [86,28],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 8991,
+							"__worldY": -506,
+							"iid": "Prop-1521112",
+							"width": 76,
+							"height": 56,
+							"defUid": 4351,
+							"px": [1391,454],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "corral_ore_cart_east", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["corral_ore_cart_east"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_corral_ore_cart", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_corral_ore_cart"]
+								}] },
+								{ "__identifier": "flip_x", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1513876, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
 								}] }
 							]
 						},
@@ -29643,30 +29897,908 @@
 					"entityInstances": [
 						{
 							"__identifier": "Prop",
-							"__grid": [0,25],
+							"__grid": [0,93],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": 50144,
-							"__worldY": -1136,
-							"iid": "Prop-1509369",
-							"width": 2400,
-							"height": 1136,
+							"__worldY": -46,
+							"iid": "Prop-1521046",
+							"width": 800,
+							"height": 46,
 							"defUid": 4351,
-							"px": [0,400],
+							"px": [0,1490],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "frontier_siding_trestle", "__tile": null, "defUid": 4349, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "gulch_track_0", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_siding_trestle"]
+									"params": ["gulch_track_0"]
 								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "frontier_siding_trestle", "__tile": null, "defUid": 4350, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_gulch_track", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_siding_trestle"]
+									"params": ["frontier_gulch_track"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [50,93],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 50944,
+							"__worldY": -46,
+							"iid": "Prop-1521047",
+							"width": 800,
+							"height": 46,
+							"defUid": 4351,
+							"px": [800,1490],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "gulch_track_1", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["gulch_track_1"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 640, "y": 4128, "w": 128, "h": 61 }, "__tile": { "tilesetUid": 6803, "x": 640, "y": 4128, "w": 128, "h": 61 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_gulch_track", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["640,4128,128,61"]
+									"params": ["frontier_gulch_track"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [100,93],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 51744,
+							"__worldY": -46,
+							"iid": "Prop-1521048",
+							"width": 800,
+							"height": 46,
+							"defUid": 4351,
+							"px": [1600,1490],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "gulch_track_2", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["gulch_track_2"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_gulch_track", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_gulch_track"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [8,53],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 50276,
+							"__worldY": -676,
+							"iid": "Prop-1521049",
+							"width": 138,
+							"height": 624,
+							"defUid": 4351,
+							"px": [132,860],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "trestle_sway_brace_0", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["trestle_sway_brace_0"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_trestle_sway_brace", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_trestle_sway_brace"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [20,53],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 50475,
+							"__worldY": -676,
+							"iid": "Prop-1521050",
+							"width": 138,
+							"height": 624,
+							"defUid": 4351,
+							"px": [331,860],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "trestle_sway_brace_1", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["trestle_sway_brace_1"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_trestle_sway_brace", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_trestle_sway_brace"]
+								}] },
+								{ "__identifier": "flip_x", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1513876, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [33,53],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 50676,
+							"__worldY": -676,
+							"iid": "Prop-1521051",
+							"width": 138,
+							"height": 624,
+							"defUid": 4351,
+							"px": [532,860],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "trestle_sway_brace_2", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["trestle_sway_brace_2"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_trestle_sway_brace", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_trestle_sway_brace"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [45,53],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 50875,
+							"__worldY": -676,
+							"iid": "Prop-1521052",
+							"width": 138,
+							"height": 624,
+							"defUid": 4351,
+							"px": [731,860],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "trestle_sway_brace_3", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["trestle_sway_brace_3"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_trestle_sway_brace", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_trestle_sway_brace"]
+								}] },
+								{ "__identifier": "flip_x", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1513876, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [58,53],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 51076,
+							"__worldY": -676,
+							"iid": "Prop-1521053",
+							"width": 138,
+							"height": 624,
+							"defUid": 4351,
+							"px": [932,860],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "trestle_sway_brace_4", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["trestle_sway_brace_4"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_trestle_sway_brace", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_trestle_sway_brace"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [70,53],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 51275,
+							"__worldY": -676,
+							"iid": "Prop-1521054",
+							"width": 138,
+							"height": 624,
+							"defUid": 4351,
+							"px": [1131,860],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "trestle_sway_brace_5", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["trestle_sway_brace_5"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_trestle_sway_brace", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_trestle_sway_brace"]
+								}] },
+								{ "__identifier": "flip_x", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1513876, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [83,53],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 51476,
+							"__worldY": -676,
+							"iid": "Prop-1521055",
+							"width": 138,
+							"height": 624,
+							"defUid": 4351,
+							"px": [1332,860],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "trestle_sway_brace_6", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["trestle_sway_brace_6"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_trestle_sway_brace", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_trestle_sway_brace"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [95,53],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 51675,
+							"__worldY": -676,
+							"iid": "Prop-1521056",
+							"width": 138,
+							"height": 624,
+							"defUid": 4351,
+							"px": [1531,860],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "trestle_sway_brace_7", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["trestle_sway_brace_7"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_trestle_sway_brace", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_trestle_sway_brace"]
+								}] },
+								{ "__identifier": "flip_x", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1513876, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [108,53],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 51876,
+							"__worldY": -676,
+							"iid": "Prop-1521057",
+							"width": 138,
+							"height": 624,
+							"defUid": 4351,
+							"px": [1732,860],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "trestle_sway_brace_8", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["trestle_sway_brace_8"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_trestle_sway_brace", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_trestle_sway_brace"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [120,53],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 52075,
+							"__worldY": -676,
+							"iid": "Prop-1521058",
+							"width": 138,
+							"height": 624,
+							"defUid": 4351,
+							"px": [1931,860],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "trestle_sway_brace_9", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["trestle_sway_brace_9"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_trestle_sway_brace", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_trestle_sway_brace"]
+								}] },
+								{ "__identifier": "flip_x", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1513876, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [133,53],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 52276,
+							"__worldY": -676,
+							"iid": "Prop-1521059",
+							"width": 138,
+							"height": 624,
+							"defUid": 4351,
+							"px": [2132,860],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "trestle_sway_brace_10", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["trestle_sway_brace_10"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_trestle_sway_brace", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_trestle_sway_brace"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [1,42],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 50165,
+							"__worldY": -864,
+							"iid": "Prop-1521060",
+							"width": 158,
+							"height": 828,
+							"defUid": 4351,
+							"px": [21,672],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "trestle_bent_0", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["trestle_bent_0"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_trestle_bent", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_trestle_bent"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [13,42],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 50365,
+							"__worldY": -864,
+							"iid": "Prop-1521061",
+							"width": 158,
+							"height": 828,
+							"defUid": 4351,
+							"px": [221,672],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "trestle_bent_1", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["trestle_bent_1"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_trestle_bent", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_trestle_bent"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [26,42],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 50565,
+							"__worldY": -864,
+							"iid": "Prop-1521062",
+							"width": 158,
+							"height": 828,
+							"defUid": 4351,
+							"px": [421,672],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "trestle_bent_2", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["trestle_bent_2"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_trestle_bent", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_trestle_bent"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [38,42],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 50765,
+							"__worldY": -864,
+							"iid": "Prop-1521063",
+							"width": 158,
+							"height": 828,
+							"defUid": 4351,
+							"px": [621,672],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "trestle_bent_3", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["trestle_bent_3"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_trestle_bent", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_trestle_bent"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [51,42],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 50965,
+							"__worldY": -864,
+							"iid": "Prop-1521064",
+							"width": 158,
+							"height": 828,
+							"defUid": 4351,
+							"px": [821,672],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "trestle_bent_4", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["trestle_bent_4"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_trestle_bent", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_trestle_bent"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [63,42],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 51165,
+							"__worldY": -864,
+							"iid": "Prop-1521065",
+							"width": 158,
+							"height": 828,
+							"defUid": 4351,
+							"px": [1021,672],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "trestle_bent_5", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["trestle_bent_5"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_trestle_bent", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_trestle_bent"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [76,42],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 51365,
+							"__worldY": -864,
+							"iid": "Prop-1521066",
+							"width": 158,
+							"height": 828,
+							"defUid": 4351,
+							"px": [1221,672],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "trestle_bent_6", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["trestle_bent_6"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_trestle_bent", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_trestle_bent"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [88,42],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 51565,
+							"__worldY": -864,
+							"iid": "Prop-1521067",
+							"width": 158,
+							"height": 828,
+							"defUid": 4351,
+							"px": [1421,672],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "trestle_bent_7", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["trestle_bent_7"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_trestle_bent", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_trestle_bent"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [101,42],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 51765,
+							"__worldY": -864,
+							"iid": "Prop-1521068",
+							"width": 158,
+							"height": 828,
+							"defUid": 4351,
+							"px": [1621,672],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "trestle_bent_8", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["trestle_bent_8"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_trestle_bent", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_trestle_bent"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [113,42],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 51965,
+							"__worldY": -864,
+							"iid": "Prop-1521069",
+							"width": 158,
+							"height": 828,
+							"defUid": 4351,
+							"px": [1821,672],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "trestle_bent_9", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["trestle_bent_9"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_trestle_bent", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_trestle_bent"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [126,42],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 52165,
+							"__worldY": -864,
+							"iid": "Prop-1521070",
+							"width": 158,
+							"height": 828,
+							"defUid": 4351,
+							"px": [2021,672],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "trestle_bent_10", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["trestle_bent_10"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_trestle_bent", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_trestle_bent"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [138,42],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 52365,
+							"__worldY": -864,
+							"iid": "Prop-1521071",
+							"width": 158,
+							"height": 828,
+							"defUid": 4351,
+							"px": [2221,672],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "trestle_bent_11", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["trestle_bent_11"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_trestle_bent", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_trestle_bent"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [0,37],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 50144,
+							"__worldY": -939,
+							"iid": "Prop-1521072",
+							"width": 544,
+							"height": 92,
+							"defUid": 4351,
+							"px": [0,597],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "trestle_deck_west", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["trestle_deck_west"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_trestle_deck_end", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_trestle_deck_end"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [116,37],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 52000,
+							"__worldY": -939,
+							"iid": "Prop-1521073",
+							"width": 544,
+							"height": 92,
+							"defUid": 4351,
+							"px": [1856,597],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "trestle_deck_east", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["trestle_deck_east"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_trestle_deck_end", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_trestle_deck_end"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [38,37],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 50752,
+							"__worldY": -939,
+							"iid": "Prop-1521074",
+							"width": 520,
+							"height": 92,
+							"defUid": 4351,
+							"px": [608,597],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "trestle_deck_broken_west", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["trestle_deck_broken_west"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_trestle_deck_broken", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_trestle_deck_broken"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [79,37],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 51416,
+							"__worldY": -939,
+							"iid": "Prop-1521075",
+							"width": 520,
+							"height": 92,
+							"defUid": 4351,
+							"px": [1272,597],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "trestle_deck_broken_east", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["trestle_deck_broken_east"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_trestle_deck_broken", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_trestle_deck_broken"]
+								}] },
+								{ "__identifier": "flip_x", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1513876, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [33,38],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 50687,
+							"__worldY": -923,
+							"iid": "Prop-1521076",
+							"width": 66,
+							"height": 33,
+							"defUid": 4351,
+							"px": [543,613],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "trestle_hatch_west", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["trestle_hatch_west"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_trestle_hatch", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_trestle_hatch"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [111,38],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 51935,
+							"__worldY": -923,
+							"iid": "Prop-1521077",
+							"width": 66,
+							"height": 33,
+							"defUid": 4351,
+							"px": [1791,613],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "trestle_hatch_east", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["trestle_hatch_east"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_trestle_hatch", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_trestle_hatch"]
+								}] },
+								{ "__identifier": "flip_x", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1513876, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [32,42],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 50671,
+							"__worldY": -852,
+							"iid": "Prop-1521078",
+							"width": 609,
+							"height": 180,
+							"defUid": 4351,
+							"px": [527,684],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "trestle_inspection_walk_west", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["trestle_inspection_walk_west"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_trestle_inspection_walk", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_trestle_inspection_walk"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [79,42],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 51408,
+							"__worldY": -852,
+							"iid": "Prop-1521079",
+							"width": 609,
+							"height": 180,
+							"defUid": 4351,
+							"px": [1264,684],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "trestle_inspection_walk_east", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["trestle_inspection_walk_east"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_trestle_inspection_walk", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_trestle_inspection_walk"]
+								}] },
+								{ "__identifier": "flip_x", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1513876, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [124,25],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 52133,
+							"__worldY": -1136,
+							"iid": "Prop-1521080",
+							"width": 81,
+							"height": 240,
+							"defUid": 4351,
+							"px": [1989,400],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "frontier_trestle_stop_signal", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_trestle_stop_signal"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_trestle_stop_signal", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_trestle_stop_signal"]
 								}] }
 							]
 						},
@@ -45399,30 +46531,151 @@
 					"entityInstances": [
 						{
 							"__identifier": "Prop",
-							"__grid": [9,29],
+							"__grid": [9,35],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": -4656,
-							"__worldY": -293,
-							"iid": "Prop-1509686",
-							"width": 702,
-							"height": 165,
+							"__worldY": -208,
+							"iid": "Prop-1521084",
+							"width": 80,
+							"height": 80,
 							"defUid": 4351,
-							"px": [144,475],
+							"px": [144,560],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "frontier_row_shacks_west", "__tile": null, "defUid": 4349, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "row_wash_stand_west", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_row_shacks_west"]
+									"params": ["row_wash_stand_west"]
 								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "frontier_row_shacks_west", "__tile": null, "defUid": 4350, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_wash_stand", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_row_shacks_west"]
+									"params": ["frontier_wash_stand"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [14,30],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": -4566,
+							"__worldY": -281,
+							"iid": "Prop-1521085",
+							"width": 332,
+							"height": 153,
+							"defUid": 4351,
+							"px": [234,487],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "frontier_shack_brown", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_shack_brown"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1043, "y": 4386, "w": 128, "h": 30 }, "__tile": { "tilesetUid": 6803, "x": 1043, "y": 4386, "w": 128, "h": 30 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_shack_brown", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["1043,4386,128,30"]
+									"params": ["frontier_shack_brown"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [20,29],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": -4478,
+							"__worldY": -293,
+							"iid": "Prop-1521086",
+							"width": 156,
+							"height": 53,
+							"defUid": 4351,
+							"px": [322,475],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "frontier_shack_board", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_shack_board"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_shack_board", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_shack_board"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [18,38],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": -4500,
+							"__worldY": -152,
+							"iid": "Prop-1521087",
+							"width": 13,
+							"height": 24,
+							"defUid": 4351,
+							"px": [300,616],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "row_barrel_west", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["row_barrel_west"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_row_barrel", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_row_barrel"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [37,31],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": -4206,
+							"__worldY": -265,
+							"iid": "Prop-1521088",
+							"width": 252,
+							"height": 137,
+							"defUid": 4351,
+							"px": [594,503],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "frontier_shack_teal", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_shack_teal"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_shack_teal", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_shack_teal"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [48,38],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": -4030,
+							"__worldY": -158,
+							"iid": "Prop-1521089",
+							"width": 42,
+							"height": 30,
+							"defUid": 4351,
+							"px": [770,610],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "row_crate_west", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["row_crate_west"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_row_crate", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_row_crate"]
 								}] }
 							]
 						},
@@ -45457,30 +46710,151 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [99,28],
+							"__grid": [99,33],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": -3206,
-							"__worldY": -313,
-							"iid": "Prop-1509688",
-							"width": 750,
-							"height": 185,
+							"__worldY": -240,
+							"iid": "Prop-1521091",
+							"width": 292,
+							"height": 112,
 							"defUid": 4351,
-							"px": [1594,455],
+							"px": [1594,528],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "frontier_row_shacks_east", "__tile": null, "defUid": 4349, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "frontier_shack_drab", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_row_shacks_east"]
+									"params": ["frontier_shack_drab"]
 								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "frontier_row_shacks_east", "__tile": null, "defUid": 4350, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_shack_drab", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_row_shacks_east"]
+									"params": ["frontier_shack_drab"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [100,28],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": -3197,
+							"__worldY": -313,
+							"iid": "Prop-1521092",
+							"width": 274,
+							"height": 73,
+							"defUid": 4351,
+							"px": [1603,455],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "frontier_shack_board_long", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_shack_board_long"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1301, "y": 4386, "w": 128, "h": 32 }, "__tile": { "tilesetUid": 6803, "x": 1301, "y": 4386, "w": 128, "h": 32 }, "defUid": 6830, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_shack_board_long", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["1301,4386,128,32"]
+									"params": ["frontier_shack_board_long"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [103,38],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": -3140,
+							"__worldY": -152,
+							"iid": "Prop-1521093",
+							"width": 13,
+							"height": 24,
+							"defUid": 4351,
+							"px": [1660,616],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "row_barrel_east", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["row_barrel_east"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_row_barrel", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_row_barrel"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [122,31],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": -2846,
+							"__worldY": -265,
+							"iid": "Prop-1521094",
+							"width": 292,
+							"height": 137,
+							"defUid": 4351,
+							"px": [1954,503],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "frontier_shack_red", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_shack_red"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_shack_red", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_shack_red"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [135,38],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": -2630,
+							"__worldY": -158,
+							"iid": "Prop-1521095",
+							"width": 42,
+							"height": 30,
+							"defUid": 4351,
+							"px": [2170,610],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "row_crate_east", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["row_crate_east"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_row_crate", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_row_crate"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [141,35],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": -2536,
+							"__worldY": -208,
+							"iid": "Prop-1521096",
+							"width": 80,
+							"height": 80,
+							"defUid": 4351,
+							"px": [2264,560],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "row_wash_stand_east", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["row_wash_stand_east"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_wash_stand", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_wash_stand"]
 								}] }
 							]
 						},
