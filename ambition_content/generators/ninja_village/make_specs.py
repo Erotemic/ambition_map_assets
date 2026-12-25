@@ -461,8 +461,9 @@ def bamboo_pass():
                look="puncture_bamboo_head"),
         prop("pass_stake_trap_cassette", "puncture_bamboo_housing", 781, g, 38, 72),
         pass_enemy(2, "npc_ninja_shadow_duelist_blue_scarf", 1520, g, 32, 66),
-        pass_enemy(3, "npc_ninja_shadow_oni_leader", l1 - 60, high, 34, 71),
-        pass_enemy(4, "npc_ninja_shadow_duelist_eye_band", 2060, g, 32, 66),
+        pass_enemy(3, "npc_ninja_shadow_duelist_eye_band", l1 - 60, high, 32, 66),
+        # The leader is last, on open ground: his star needs 230 px each way.
+        pass_enemy(4, "npc_ninja_shadow_oni_leader", 2060, g, 34, 71),
     ]
     return build(rid, e, "THE BAMBOO PASS", music=FOREST_MUSIC)
 
