@@ -460,7 +460,7 @@ def bamboo_pass():
                path_points="800,864;800,808", path_speed=100.0, path_mode="PingPong",
                look="puncture_bamboo_head"),
         prop("pass_stake_trap_cassette", "puncture_bamboo_housing", 781, g, 38, 72),
-        pass_enemy(2, "npc_ninja_shadow_duelist_eye_band", 1520, g, 32, 66),
+        pass_enemy(2, "npc_ninja_shadow_duelist_blue_scarf", 1520, g, 32, 66),
         pass_enemy(3, "npc_ninja_shadow_oni_leader", l1 - 60, high, 34, 71),
         pass_enemy(4, "npc_ninja_shadow_duelist_eye_band", 2060, g, 32, 66),
     ]
@@ -509,7 +509,7 @@ def hidden_way():
                look="puncture_bamboo_head"),
         prop("way_stake_trap_cassette", "puncture_bamboo_housing", 841, g, 38, 64),
         pass_enemy(10, "npc_ninja_shadow_duelist_eye_band", 620, g, 32, 66, rid=WAY),
-        pass_enemy(11, "npc_ninja_shadow_duelist_eye_band", 1180, g, 32, 66, rid=WAY),
+        pass_enemy(11, "npc_ninja_shadow_duelist_blue_scarf", 1180, g, 32, 66, rid=WAY),
     ]
     return build(rid, e, "THE HIDDEN WAY", music=DOJO_MUSIC)
 

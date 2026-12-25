@@ -321,6 +321,10 @@ def mara_tavern():
         *[covered(f"tavern_table_{n}", x - 70, x + 70, g - 64) for n, x in enumerate((300, 560))],
         covered("tavern_bar", 748, 1212, g - 80),
         resident("npc_mara_elara", "mara_elara", 700, g),
+        # The regulars: two more of Mara Voss, and one more of Mara Vance.
+        resident("npc_mara_voss", "mara_voss", 250, g),
+        resident("npc_mara_voss", "mara_voss_other", 400, g),
+        resident("npc_mara_vance", "mara_vance", 520, g),
         sign("tavern_sign_menu", 900, 226, "TODAY: STEW. TOMORROW: STEW (RESILIENT).", 400),
     ]
     return build(rid, e, "THE COPPER COG", "unfinished", parallax_theme="unfinished_office",
@@ -341,6 +345,7 @@ def mara_light():
         covered("light_gallery", x - 104, x + 104, g - LIGHT_GALLERY),
         chest("the oil money", "currency:60", x + 22, g - LIGHT_GALLERY),
         resident("npc_mara_elias", "mara_elias", 470, g),
+        resident("npc_mara_warden", "mara_warden_of_the_light", 390, g),
         sign("light_sign_keeper", 860, g - 124, "THE KEEPER IS IN", 200),
         sign("light_sign_boat", 260, g - 130, "BOATS FOR HIRE. ASK ABOUT THE SEA.", 340),
         entity("HazardBlock", LIGHT_CLIFF, h - 32, w - LIGHT_CLIFF - WALL, 32, name="the void"),
