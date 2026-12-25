@@ -628,7 +628,8 @@ def bridge():
         # The bridge's things (`targets/props/magical_void_props.py`), first.
         piece("bridge_span", x0 - 10, g - 70),
         piece("bridge_tea_table", 1012, g - 70),
-        piece("bridge_switch", 1790, g - 64),
+        # Mary-O's own switch: she knows what one does to a bridge.
+        piece("super_mary_o_switch", 1880, g - 40, 1.2),
         *pit_lava(x0, x1, g + 30, h),
         solid("floor_west", 0, g, x0, h - g),
         solid("floor_east", x1, g, w - x1, h - g),

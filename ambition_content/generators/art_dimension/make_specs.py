@@ -238,8 +238,8 @@ def vertical_edge(zone, name, x0, x1, y, to_room, to_zone):
                   target_zone=to_zone, bidirectional=True)
 
 
-def easel(n, x, floor):
-    return prop(f"easel_{n}", "art_easel", x, floor - 88, 64, 88)
+def easel(n, x, floor, picture=""):
+    return prop(f"easel_{n}", f"art_easel{picture}", x, floor - 88, 64, 88)
 
 
 def crayon(n, x, floor):
@@ -816,8 +816,13 @@ def studio():
     g = INSIDE_FLOOR
     wall = 1120
     extra = [
-        easel(1, 300, g),
-        easel(2, 480, g),
+        # The still-life class: a bowl of fruit, two who paint it, and one from
+        # the Life field, where a still life is four cells.
+        easel(1, 160, g, "_fruit"),
+        easel(2, 232, g, "_fruit_begun"),
+        prop("still_life_sitter", "art_fruit_stand", 308, g - 80, 48, 80),
+        easel(4, 368, g, "_block"),
+        sign("studio_sign_class", 292, g - 150, "STILL LIFE CLASS: paint what you see", 300),
         pots(1, 640, g),
         sign("studio_sign_map", 800, 140, "WEST: STORIES. UP: THE STAGE. EAST: MUSIC. DOWN: THE MAKERS.", 600),
         sign("studio_sign", 800, 90, "THE CURATOR'S STUDIO: work in progress, all of it", 460),
