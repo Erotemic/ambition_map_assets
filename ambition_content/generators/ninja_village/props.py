@@ -4,8 +4,7 @@ they draw behind.
 
 The art is the sprite tools' `targets/props/ninja_village_props.py`, drawn
 in each room's own coordinates over the walk lines `make_specs.py` places
-(the shrine's stair and terrace, the roofs' ridges, the cedars' boughs, the
-dojo's beam). Each piece names the top left of its frame in its room: the
+(the shrine's stair and terrace, the roofs' ridges, the cedars' boughs). Each piece names the top left of its frame in its room: the
 numbers are the art's (its `PIECES` frames); change them with it.
 """
 from __future__ import annotations
@@ -51,13 +50,6 @@ SCENERY = {
         # The charcoal burner's camp (`ninja_forest_props.py`, room coordinates).
         ("forest_kiln_camp", 330, FOREST_FLOOR - 200),
         ("forest_fallen_cedar", 824, 576),
-    ],
-    # Ume's tea house inside (`ninja_tea_room_props.py`, room coordinates).
-    "ninja_village_tea_room": [("tea_room", 16, 32)],
-    "ninja_village_dojo": [
-        ("village_dojo_entry", 16, 32),
-        ("village_dojo_exam", 528, 32),
-        ("village_dojo_exam_markers", 408, 336),
     ],
 }
 

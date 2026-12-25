@@ -99,15 +99,13 @@ DOJO_MUSIC = "nine_rooftops"
 #: yet, so interiors stay at the room's normal light for now.)
 INTERIOR_THEME = "ninja_timber_interior"
 INTERIOR_BG = "#342721"
-#: Enclosed buildings show the Shadow Dojo's forest backdrop as a
-#: placeholder until a dedicated interior backdrop exists. The `backdrop`
-#: level field names the background only; `parallax_theme` still names the
-#: interior dressing skin (floor, walls, ceiling).
-INTERIOR_EXTRA = '\n    backdrop: "forest",'
 #: Furniture sits a little behind the play plane, away from the floor's
 #: front edge. Room units, negative behind the plane (the survey exhibit
 #: uses -230 and -760 for larger setbacks).
 FURNITURE_BACK_Z = -40.0
+#: What hangs on the wall, and the wall.
+HUNG_BACK_Z = -100.0
+WALL_BACK_Z = -120.0
 
 #: The village is 10000 px under the port in the PvN world file (`pirates_and_ninjas.ldtk`):
 #: the two were laid out each in its own file, from the same corner.
@@ -140,6 +138,17 @@ ROOMS_AT = {
     WAY: ((1024, VILLAGE_Y + 832), (1920, 576)),
     PASS: ((4416 + 2816, VILLAGE_Y - 128), (2400, 960)),
 }
+
+
+def at(kind, x, y, w, h, back=FURNITURE_BACK_Z, name=None):
+    """A thing of a room inside: drawn behind the bodies, and `back` px behind
+    the play plane."""
+    return prop(name or kind, kind, x, y, w, h, draw="Structure", scenery_depth=back)
+
+
+def walls(kind, bay, w, top, floor):
+    """The wall of a room inside, one bay after another."""
+    return [at(kind, x, top, bay, floor - top, WALL_BACK_Z, f"{kind}_{x // bay}") for x in range(0, w, bay)]
 
 
 def build(rid, entities, title, music=VILLAGE_MUSIC, bg=BG, **kw):
@@ -292,7 +301,7 @@ def forest():
 
 
 #: The tea room's step chest (x0, x1, tread) and the loft's floor (x0, x1,
-#: y), walked on (`ninja_tea_room_props.py` draws on these).
+#: y), walked on (`ninja_interior_props.py`, `TEA_TREADS`).
 TEA_STEPS = ((432, 464, 416), (464, 496, 384), (496, 528, 352), (528, 560, 320), (560, 592, 288))
 TEA_LOFT = (592, 1008, 256)
 
@@ -306,7 +315,19 @@ def tea_room():
     rid = TEA
     _, (w, h) = ROOMS_AT[rid]
     g = 448
+    lx0, lx1, loft = TEA_LOFT
     e = [
+        *walls("tea_wall_bay", 128, w, 32, g),
+        at("tea_alcove", 136, g - 250, 112, 250, HUNG_BACK_Z),
+        at("tea_menu", 356, 142, 184, 70, HUNG_BACK_Z),
+        at("tea_kitchen_door", 744, g - 156, 104, 156, HUNG_BACK_Z),
+        at("tea_shelf", 604, 280, 132, 76, HUNG_BACK_Z),
+        # The hearth and its kettle are of the kind Morinu has.
+        at("morinu_hearth", 272, g - 24, 96, 24),
+        at("morinu_pot_hook", 296, 78, 48, 292, -50.0),
+        at("tea_table_set", 612, g - 46, 132, 46, name="tea_table_west"),
+        at("tea_table_set", 872, g - 46, 132, 46, name="tea_table_east"),
+        *[at("dojo_paper_lantern", x, y, 30, 86, HUNG_BACK_Z, f"tea_lantern_{x}") for x, y in ((113, 78), (561, 78), (915, 272))],
         solid("floor", 0, g, w, h - g),
         solid("ceiling", 0, 0, w, 32),
         solid("west_wall", 0, 32, WALL, g - 32),
@@ -314,11 +335,16 @@ def tea_room():
         door("tea_door", "out to the street", 40, g, STREET, "street_tea_door"),
         start(rid, 140, g),
         *[ledge(f"step_{i}", x0, top, x1 - x0) for i, (x0, x1, top) in enumerate(TEA_STEPS)],
-        ledge("loft", TEA_LOFT[0], TEA_LOFT[2], TEA_LOFT[1] - TEA_LOFT[0]),
+        at("tea_step_chest", TEA_STEPS[0][0], TEA_STEPS[-1][2], 160, 160),
+        ledge("loft", lx0, loft, lx1 - lx0),
+        supports(lx0, loft, lx1 - lx0, g - loft, rails=False),
+        at("tea_guest_screen", 800, loft - 128, 104, 128, -60.0),
+        at("tea_guest_futon", 682, loft - 34, 132, 34),
+        at("tea_medicine_chest", 926, loft - 78, 72, 78),
         resident("npc_village_tsuru", "ninja_village_tsuru", 868, TEA_LOFT[2]),
         entity("ChestSpawn", 610, TEA_LOFT[2] - 58, 76, 58, name="a thank-you, left on the pillow", reward="currency:20"),
     ]
-    return build(rid, e, "UME'S TEA HOUSE", bg=INTERIOR_BG, parallax_theme=INTERIOR_THEME, extra=INTERIOR_EXTRA)
+    return build(rid, e, "UME'S TEA HOUSE", bg=INTERIOR_BG, parallax_theme=INTERIOR_THEME)
 
 
 #: Morinu's house (`morinu_house_props.py`): under its roof beams, the treads
@@ -345,15 +371,11 @@ def house():
     g, top = 448, HOUSE_CEILING
     lx0, lx1, loft = HOUSE_LOFT
 
-    def at(kind, x, y, w_, h_, back=FURNITURE_BACK_Z, **kw):
-        # Drawn behind the bodies: Morinu and the dogs walk in front of it.
-        return prop(kind if "name" not in kw else kw.pop("name"), kind, x, y, w_, h_, draw="Structure", scenery_depth=back, **kw)
-
     e = [
-        *[at("morinu_wall_bay", x, top, 160, g - top, back=-120.0, name=f"morinu_wall_bay_{x // 160}") for x in range(0, w, 160)],
-        at("morinu_shoji", 336, g - 242, 128, 236, back=-110.0, name="morinu_shoji"),
-        at("morinu_moon_window", 664, 170, 112, 112, back=-110.0),
-        at("morinu_moon_window", 1140, 140, 112, 112, back=-110.0, name="morinu_loft_window"),
+        *walls("morinu_wall_bay", 160, w, top, g),
+        at("morinu_shoji", 336, g - 242, 128, 236, -110.0),
+        at("morinu_moon_window", 664, 170, 112, 112, -110.0),
+        at("morinu_moon_window", 1140, 140, 112, 112, -110.0, name="morinu_loft_window"),
         solid("floor", 0, g, w, h - g),
         solid("ceiling", 0, 0, w, top),
         solid("west_wall", 0, top, WALL, g - top),
@@ -361,13 +383,13 @@ def house():
         door("morinu_house_door", "out to the street", 40, g, STREET, "street_morinu_house_door"),
         start(rid, 128, g),
         at("morinu_bootie_shelf", 190, g - 52, 96, 52),
-        at("morinu_arms_rack", 174, 196, 132, 84, back=-100.0),
+        at("morinu_arms_rack", 174, 196, 132, 84, HUNG_BACK_Z),
         at("morinu_tea_table", 334, g - 48, 132, 48),
         at("morinu_hearth", 512, g - 24, 96, 24),
-        at("morinu_pot_hook", 536, top + 42, 48, 240, back=-50.0),
-        at("morinu_ofuda_line", 636, 300, 168, 52, back=-90.0),
+        at("morinu_pot_hook", 536, top + 42, 48, 240, -50.0),
+        at("morinu_ofuda_line", 636, 300, 168, 52, HUNG_BACK_Z),
         at("morinu_talisman_desk", 658, g - 52, 116, 52),
-        at("morinu_herbs", 812, top + 42, 136, 74, back=-90.0),
+        at("morinu_herbs", 812, top + 42, 136, 74, HUNG_BACK_Z),
         *[ledge(f"step_{i}", x0, y, x1 - x0) for i, (x0, x1, y) in enumerate(HOUSE_STEPS)],
         at("morinu_step_chest", 800, 352, 128, 96),
         ledge("loft", lx0, loft, lx1 - lx0),
@@ -377,7 +399,7 @@ def house():
         at("morinu_robot_dock", 1084, g - 58, 168, 58),
         at("morinu_dog_bed", 950, g - 26, 92, 26, name="morinu_dog_bed_east"),
         at("morinu_dog_bed", 616, g - 26, 92, 26, name="morinu_dog_bed_hearth"),
-        at("morinu_dog_bowls", 1010, g - 20, 104, 20, back=-30.0),
+        at("morinu_dog_bowls", 1010, g - 20, 104, 20, -30.0),
         resident("npc_ninja_morinu", "ninja_village_morinu", 482, g),
         *[entity("NpcSpawn", x - 32, g - 64, 64, 64, character_id=f"npc_{dog}", prompt=prompt, dialogue_id=f"hall_npc_{dog}",
                  patrol_radius=250.0, brain_override="companion_dog_roam") for dog, x, prompt in HOUSE_DOGS],
@@ -394,6 +416,15 @@ def dojo():
     _, (w, h) = ROOMS_AT[rid]
     floor, ceiling = h - 64, 32
     e = [
+        *walls("vdojo_wall_bay", 160, w, ceiling, floor),
+        at("vdojo_alcove", 156, floor - 270, 144, 270, HUNG_BACK_Z),
+        at("dojo_sword_rack", 304, floor - 125, 115, 125),
+        at("vdojo_bell", 416, floor - 104, 72, 104),
+        at("vdojo_notice", 498, 325, 216, 84, HUNG_BACK_Z),
+        at("vdojo_threshold", 628, floor - 60, 88, 60),
+        at("vdojo_rank_board", 812, 212, 296, 124, HUNG_BACK_Z),
+        at("vdojo_drum", 1444, floor - 136, 132, 136),
+        *[at("dojo_paper_lantern", x - 15, ceiling + 120, 30, 86, HUNG_BACK_Z, f"dojo_lantern_{x}") for x in (80, 720, 1200, 1360)],
         solid("floor", 0, floor, w, 64),
         solid("ceiling", 0, 0, w, ceiling),
         solid("west_wall", 0, ceiling, WALL, floor - ceiling),
@@ -411,8 +442,9 @@ def dojo():
         ledge("exam_beam_west_step", 912, floor - 64, 96),
         ledge("exam_beam", 1040, floor - 112, 240),
         ledge("exam_beam_east_step", 1312, floor - 64, 80),
+        supports(912, floor - 112, 480, 112, rails=False),
     ]
-    return build(rid, e, "THE VILLAGE DOJO", music=DOJO_MUSIC, bg=INTERIOR_BG, parallax_theme=INTERIOR_THEME, extra=INTERIOR_EXTRA)
+    return build(rid, e, "THE VILLAGE DOJO", music=DOJO_MUSIC, bg=INTERIOR_BG, parallax_theme=INTERIOR_THEME)
 
 
 #: The Bamboo Pass: its gorge (x), the stream in it and its bed (y), the
