@@ -21,6 +21,7 @@ that has a neighbour is open: the body goes on into the next room with no cut.
 import json
 from pathlib import Path
 
+import capital_lobbies
 import landforms
 from district_kit import WALL, door, entity, prop, room, sign, solid, start
 from rail_line import hidden
@@ -334,11 +335,13 @@ def lobby(entrance, ward_rid, ward_zone, at):
         solid("west_wall", 0, 0, WALL, floor),
         solid("east_wall", w - WALL, 0, WALL, floor),
         solid("ceiling", 0, 0, w, WALL),
-        door(f"{rid}_door", "out to the street", w // 2 - 24, floor, ward_rid, ward_zone),
+        *capital_lobbies.furnish(rid),
+        entity("LoadingZone", w // 2 - 38, floor - 104, 76, 104, id=f"{rid}_door", name="out to the street", activation="Door",
+               presentation="SceneArt", target_room=ward_rid, target_zone=ward_zone, bidirectional=True),
         start(rid, w // 2 + 120, floor),
         *([entity("DebugLabel", w // 2 + 200, floor - 24, 1, 1, name=HOMES[rid], text="")] if rid in HOMES else []),
     ], at=at, size=(w, h), biome="frontier_interior", music="halfway_siding", bg="#473830",
-        title=None, generator=GENERATOR_NAME, zoom=1.7, extra='backdrop: "frontier_interior",')
+        title=None, generator=GENERATOR_NAME, zoom=1.7, extra='backdrop: "frontier_capital",')
 
 
 GENERATOR_NAME = "generators/frontier/make_specs.py"
