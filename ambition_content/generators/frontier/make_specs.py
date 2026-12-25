@@ -714,8 +714,8 @@ def siding_street():
         sign("street_sign_inn", 420, porch - 44, "THE LIE-DOWN INN", 240),
         sign("street_sign_store", 880, porch - 44, "HALFWAY MERCANTILE", 240),
         sign("street_sign_telegraph", 1620, porch - 44, "TELEGRAPH", 160),
-        sign("street_sign_post_1", 2020, 428, "SPROCKET ROW OVER THE TRESTLE", 410),
-        sign("street_sign_post_2", 2020, 456, "RAIL TO DRY DOCK", 346),
+        sign("street_sign_post_1", 2064, 428, "SPROCKET ROW OVER THE TRESTLE", 410),
+        sign("street_sign_post_2", 2064, 458, "RAIL TO DRY DOCK", 346),
     ]
     ladder = "\n    intgrid: (climbable: [(kind: \"Ladder\", px: [1344, 400], size: [32, 240])]),"
     return build(rid, e, "HALFWAY SIDING", SIDING_MUSIC, biome="frontier_siding", extra=ladder)
