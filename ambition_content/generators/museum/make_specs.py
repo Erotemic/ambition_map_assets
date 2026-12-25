@@ -61,9 +61,9 @@ def grand_hall(w, floor):
                "art_curators_studio", "studio_museum_door")
     yield resident("npc_geppetto", "art_museum_geppetto", mid + 104, floor, h=70)
     yield prop("Director's register", "art_lectern", mid + 138, floor - 88, 64, 88)
-    yield prop("Museum cornice", "village_dojo_sign_board", mid - 240, 76, 480, 54)
-    yield sign("museum_title", mid, 90, "THE MUSEUM OF SUPERSEDED THINGS", 480)
-    yield from hang(FEATURED, mid, 370, 1.5)
+    yield prop("Museum cornice", "village_dojo_sign_board", mid - 240, 214, 480, 40)
+    yield sign("museum_title", mid, 222, "THE MUSEUM OF SUPERSEDED THINGS", 480)
+    yield from hang(FEATURED, mid, 416, 1.0)
     west = [gallery.title for gallery in reversed(WEST)]
     east = [gallery.title for gallery in EAST]
     for side, direction, lines in [
@@ -79,15 +79,15 @@ def grand_hall(w, floor):
 
 
 def storeroom(w, floor):
-    yield from plaque("stores", w // 2, 95, 320, [("title", "OPEN STORES   |   Reserve collection")])
+    yield from plaque("stores", w // 2, 224, 320, [("title", "OPEN STORES   |   Reserve collection")])
     for i, key in enumerate(k for k in COLLECTION if k != FEATURED):
         x = 320 + i * 480
         if x != w // 2:
-            yield prop(f"lamp {i}", "art_palace_catwalk_lamp_amber", x - 40, 32, 80, 100)
-        yield from hang(key, x, floor - 212, 1.25)
+            yield prop(f"lamp {i}", "art_palace_catwalk_lamp_amber", x - 40, 140, 80, 100)
+        yield from hang(key, x, floor - 160, 1.1)
         yield prop(f"packing case {i}", "unfinished_shipping_crate", x - 74, floor - 72, 88, 72)
         yield prop(f"sea chest {i}", "unfinished_small_crate", x + 14, floor - 48, 60, 48)
-        yield prop(f"small case {i}", "unfinished_small_crate", x - 60, floor - 120, 60, 48)
+        yield prop(f"small case {i}", "unfinished_small_crate", x - 150, floor - 48, 60, 48)
     yield prop("Packing bench", "art_easel", 42, floor - 126, 96, 126)
     yield prop("Shipping papers", "art_lectern", w - 158, floor - 88, 64, 88)
 
@@ -98,7 +98,7 @@ def wall_card(kind, width, floor):
 
 def steps(w, floor):
     yield wall_card("museum_light_table", w, floor)
-    yield from plaque("strip", w // 2, 84, 280, [
+    yield from plaque("strip", 284, 423, 280, [
         ("title", "EIGHT STEPS"),
         ("credit", "Goblin   2026-05-03   Claude Opus 4.7"),
     ])
@@ -110,16 +110,16 @@ def steps(w, floor):
 
 def matinee(w, floor):
     yield wall_card("museum_proscenium", w, floor)
-    yield from plaque("matinee", w // 2, 66, 264, [
+    yield from plaque("matinee", w // 2, 204, 264, [
         ("title", "THE MATINEE   |   A new staging"),
         ("credit", "The Goblin and the Last Boss"),
     ])
     yield prop("The challenger", "museum_goblin", 263, 230, 272, 272)
-    yield prop("The last boss", "museum_zeta", 595, 121, 408, 408)
-    yield from plaque("challenger", 322, 173, 232, [
+    yield prop("The last boss", "museum_zeta", 630, 224, 272, 272)
+    yield from plaque("challenger", 322, 204, 232, [
         ("label", "Goblin"), ("credit", "2026-05-03   Claude Opus 4.7"),
     ])
-    yield from plaque("phantom", 1020, 173, 208, [
+    yield from plaque("phantom", 1020, 204, 208, [
         ("label", "AI Slop Zeta"), ("credit", f"2026-05-03   {MAY_ATTRIBUTION}"),
     ])
     yield ledge("Footlights", 176, 496, 928)
@@ -161,14 +161,14 @@ def orrery(w, floor):
 
 
 def early_works(w, floor):
-    yield from plaque("early", w // 2, 96, 300, [("title", "I. EARLY WORKS")])
+    yield from plaque("early", w // 2, 226, 300, [("title", "I. EARLY WORKS")])
     yield resident("npc_geppetto", "art_museum_early", 184, floor, h=70)
     # Keep the bottom rail of each picture above the visitors.
     for key, title, x, width, height, date, credit in [
         ("cart", "I. The first cart", 384, 270, 180, "2026-05-16", "Claude Opus 4.7"),
         ("creator", "II. The Creator", 664, 144, 192, "2026-05-16", "Claude Opus 4.7"),
         ("puppy_slug", "III. Puppy slug", 940, 228, 120, "2026-05-23", "Claude Opus 4.7"),
-        ("gnu_ton", "IV. GNU-ton", 1356, 402, 306, "2026-05-18", "Claude Sonnet 4.6"),
+        ("gnu_ton", "IV. GNU-ton", 1356, 288, 219, "2026-05-18", "Claude Sonnet 4.6"),
     ]:
         yield prop(title, f"museum_{key}", x - width // 2, floor - 136 - height, width, height)
         yield from plaque(key, x, floor - 126, 224, [
@@ -177,10 +177,10 @@ def early_works(w, floor):
 
 
 def procession(w, floor):
-    entities = [prop("Exhibit title", "village_dojo_sign_board", 524, 124, 296, 36)]
-    entities.append(sign("pairs_title", 672, 130, "THE ASCENT OF SPRITE", 296))
-    entities.append(sign("row_a", 190, 175, "A", 32))
-    entities.append(sign("row_b", 190, 291, "B", 32))
+    entities = [prop("Exhibit title", "village_dojo_sign_board", w // 2 - 148, 184, 296, 36)]
+    entities.append(sign("pairs_title", w // 2, 190, "THE ASCENT OF SPRITE", 296))
+    entities.append(sign("row_a", 110, 266, "A", 32))
+    entities.append(sign("row_b", 110, 390, "B", 32))
     # Use the date of the design. Each credit follows its row in the picture.
     puppet = "2026-05-21  Opus 4.7"
     for index, (key, title, alice, bob) in enumerate([
@@ -190,9 +190,9 @@ def procession(w, floor):
         ("ivory", "IV. White coat and wrench", "2026-09-05  GPT-6 Astra", "2026-10-05  Opus 5.5"),
         ("stride", "V. In step", "2026-10-25  Opus 5.5", "2026-12-19  GPT-6"),
     ]):
-        x = 172 + index * 200
-        entities.append(prop(title, f"museum_{key}", x - 1, floor - 406, 202, 248))
-        entities.extend(plaque(key, x + 100, floor - 154, 200, [
+        x = 160 + index * 256
+        entities.append(prop(title, f"museum_{key}", x - 1, floor - 352, 258, 248))
+        entities.extend(plaque(key, x + 128, floor - 96, 222, [
             ("label", title), ("alice", f"A   {alice}"), ("bob", f"B   {bob}"),
         ]))
     return entities
@@ -209,8 +209,8 @@ def first_morning(w, floor):
         prop("Genesis vat", "lab_genesis_vat", 560, 234, 128, 128),
         prop("Power core", "lab_power_core", 744, 238, 128, 128),
         resident("npc_geppetto", "art_museum_morning", 924, floor, h=70),
-        prop("Exhibit title", "village_dojo_sign_board", 302, 48, 420, 46),
-        sign("morning_title", 512, 54, "THE FIRST MORNING   |   2026-05-16   Claude Opus 4.7", 420),
+        prop("Exhibit title", "village_dojo_sign_board", 302, 84, 420, 46),
+        sign("morning_title", 512, 92, "THE FIRST MORNING   |   2026-05-16   Claude Opus 4.7", 420),
     ]
 
 
@@ -223,7 +223,8 @@ class Gallery:
     scene: str = "interior_vaulted_hall"
     height: int = 640
     floor: int = 576
-    zoom: float = 2.0
+    zoom: float = 1.3
+    view_lift: int = 130
     biome: str = "art"
     music: str = "artists_guild_chiaroscuro"
     trim: int = WALL
@@ -237,16 +238,16 @@ STORES = Gallery(STORE, "Open Stores", 160 + 480 * (len(COLLECTION) - 1), storer
                  scene="interior_vaulted_library")
 WEST = [
     Gallery("museum_orrery", "The Missing Model", 1536, orrery, scene="", height=1024,
-            floor=960, spawn=1352, zoom=1.6),
-    Gallery("museum_matinee", "The Matinee", 1280, matinee, scene=""),
-    Gallery("museum_steps", "Eight Steps", 1536, steps, scene=""),
+            floor=960, spawn=1352, zoom=1.1, view_lift=88),
+    Gallery("museum_matinee", "The Matinee", 1280, matinee, scene="", zoom=1.35, view_lift=140),
+    Gallery("museum_steps", "Eight Steps", 1536, steps, scene="", zoom=1.4, view_lift=150),
     STORES,
 ]
 EAST = [
     Gallery(EARLY, "Early Works", 1728, early_works, scene="interior_lancet_gallery"),
-    Gallery(PAIRS, "The Ascent of Sprite", 1344, procession, zoom=1.85),
+    Gallery(PAIRS, "The Ascent of Sprite", 1600, procession, zoom=1.4, view_lift=150),
     Gallery(MORNING, "The First Morning", 1024, first_morning, scene="", height=384, floor=352,
-            zoom=1.85, biome="lab", music="tech_bros_disruption", trim=32, theme=MORNING,
+            zoom=1.0, view_lift=84, biome="lab", music="tech_bros_disruption", trim=32, theme=MORNING,
             colour="#081E2C", spawn=72),
 ]
 
@@ -279,7 +280,7 @@ def galleries():
         entities.extend(gallery.contents(w, floor))
         yield rid, room(rid, entities, at=(left, 576 - floor), size=(w, h),
                         biome=gallery.biome, bg=gallery.colour, music=gallery.music,
-                        zoom=gallery.zoom, generator=GENERATOR, parallax_theme=gallery.theme,
+                        zoom=gallery.zoom, view_lift=gallery.view_lift, generator=GENERATOR, parallax_theme=gallery.theme,
                         extra=f'\n    backdrop: "{gallery.scene}",' if gallery.scene else "")
         left += w
 
