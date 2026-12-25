@@ -18,7 +18,8 @@ The design is in `README.md` here. In short:
   whose roofs are a road of their own. The dojo's door.
 - `ninja_village_dojo`: the village dojo and its rank exam (an encounter).
 - `ninja_village_morinu_house`: Morinu's house. Scout may enter. Morinu and
-  her dogs (Honey, Roadie, Bezoar) live here.
+  her dogs (Honey, Roadie, Bezoar, and the robots Bolt, Fetch and Trek)
+  live here.
 - `ninja_village_forest`: the cedar forest. Its branches step down from the
   west to the floor; at its east end, the door to the Shadow Dojo (the
   `ninja_dojo`, the clan of the Shadow Oni).
@@ -48,7 +49,7 @@ sys.path.insert(0, str(TOOL_SPECS))
 sys.path.insert(0, str(HERE))
 
 from district_kit import (  # noqa: E402
-    HUB_ROOM, SANDBOX_LDTK, WALL, WORLDS, add_entities, door, edge, ensure_world, entity, ledge, make_rooms, paint, prop, resident, room, run, sign, solid, start,
+    HUB_ROOM, SANDBOX_LDTK, WALL, WORLDS, add_entities, door, edge, ensure_world, entity, ledge, make_rooms, paint, prop, resident, room, run, sign, solid, start, supports,
 )
 
 import props  # noqa: E402  (this directory's scenery)
@@ -135,7 +136,7 @@ ROOMS_AT = {
     # Buildings: under the hidden way, out of its way.
     DOJO: ((1856, VILLAGE_Y + 1600), (1600, 576)),
     TEA: ((768, VILLAGE_Y + 1600), (1024, 512)),
-    HOUSE: ((3584, VILLAGE_Y + 1600), (1024, 512)),
+    HOUSE: ((3584, VILLAGE_Y + 1600), (1280, 512)),
     WAY: ((1024, VILLAGE_Y + 832), (1920, 576)),
     PASS: ((4416 + 2816, VILLAGE_Y - 128), (2400, 960)),
 }
@@ -320,46 +321,68 @@ def tea_room():
     return build(rid, e, "UME'S TEA HOUSE", bg=INTERIOR_BG, parallax_theme=INTERIOR_THEME, extra=INTERIOR_EXTRA)
 
 
+#: Morinu's house (`morinu_house_props.py`): under its roof beams, the treads
+#: of the step chest (x0, x1, top) and the loft she sleeps on (x0, x1, y).
+HOUSE_CEILING = 96
+HOUSE_STEPS = ((800, 864, 400), (864, 928, 352))
+HOUSE_LOFT = (928, 1264, 304)
+#: Her dogs (Jon, 2026-12-17 and 2026-12-25: "there should be a bunch of
+#: dogs", the robot dogs with them): (character, x, prompt). Each roams the
+#: floor with the companion's brain.
+HOUSE_DOGS = (("dog_honey", 300, "Greet the dog"), ("robot_fetch", 630, "Greet the robot dog"), ("dog_roadie", 740, "Greet the dog"),
+              ("robot_bolt", 960, "Greet the robot dog"), ("dog_bezoar", 1060, "Greet the dog"), ("robot_trek", 1150, "Greet the robot dog"))
+
+
 def house():
-    """Morinu's house inside. Floor 448. The door, Morinu by her dogs,
-    and the dogs' beds. Honey, Roadie and Bezoar roam here with their
-    companion brain; Morinu stands and talks (Jon, 2026-12-17: Scout may
-    enter; the exact location in the village is open)."""
+    """Morinu's house inside (Jon, 2026-12-17: Scout may enter). Floor 448,
+    under a low roof. By the door, the shelf of sandals and booties; the
+    hearth and her tea; the desk where she writes her talismans, and the
+    talismans drying over it; her arms on the wall. The step chest goes up to
+    the loft she sleeps on, and under the loft the robot dogs charge. The
+    rest of the floor is the dogs'."""
     rid = HOUSE
     _, (w, h) = ROOMS_AT[rid]
-    g = 448
+    g, top = 448, HOUSE_CEILING
+    lx0, lx1, loft = HOUSE_LOFT
+
+    def at(kind, x, y, w_, h_, back=FURNITURE_BACK_Z, **kw):
+        # Drawn behind the bodies: Morinu and the dogs walk in front of it.
+        return prop(kind if "name" not in kw else kw.pop("name"), kind, x, y, w_, h_, draw="Structure", scenery_depth=back, **kw)
+
     e = [
+        *[at("morinu_wall_bay", x, top, 160, g - top, back=-120.0, name=f"morinu_wall_bay_{x // 160}") for x in range(0, w, 160)],
+        at("morinu_shoji", 336, g - 242, 128, 236, back=-110.0, name="morinu_shoji"),
+        at("morinu_moon_window", 664, 170, 112, 112, back=-110.0),
+        at("morinu_moon_window", 1140, 140, 112, 112, back=-110.0, name="morinu_loft_window"),
         solid("floor", 0, g, w, h - g),
-        solid("ceiling", 0, 0, w, 32),
-        solid("west_wall", 0, 32, WALL, g - 32),
-        solid("east_wall", w - WALL, 32, WALL, g - 32),
+        solid("ceiling", 0, 0, w, top),
+        solid("west_wall", 0, top, WALL, g - top),
+        solid("east_wall", w - WALL, top, WALL, g - top),
         door("morinu_house_door", "out to the street", 40, g, STREET, "street_morinu_house_door"),
-        start(rid, 140, g),
-        resident("npc_ninja_morinu", "ninja_village_morinu", 360, g),
-        # The dogs, as the sandbox places them: the greet node, the
-        # companion roam brain from their catalog rows, and a patrol that
-        # keeps them in the room.
-        entity("NpcSpawn", 540, g - 64, 64, 64, character_id="npc_dog_honey", prompt="Greet the dog",
-               dialogue_id="hall_npc_dog_honey", patrol_radius=250.0),
-        entity("NpcSpawn", 680, g - 64, 64, 64, character_id="npc_dog_roadie", prompt="Greet the dog",
-               dialogue_id="hall_npc_dog_roadie", patrol_radius=250.0),
-        entity("NpcSpawn", 820, g - 64, 64, 64, character_id="npc_dog_bezoar", prompt="Greet the dog",
-               dialogue_id="hall_npc_dog_bezoar", patrol_radius=250.0),
-        sign("morinu_house_hearth", 500, 200, "The hearth is warm. The dogs claim the rest of the room.", 420),
-        # Furniture on the floor (y = g - h). PropDraw::Structure draws it
-        # behind the bodies, so Morinu and the dogs walk in front of it.
-        # A small negative scenery_depth sets each piece back from the
-        # floor's front edge.
-        prop("morinu_wood_crate", "breakable_wood_crate", 160, g - 62, 62, 62,
-             draw="Structure", scenery_depth=FURNITURE_BACK_Z),
-        prop("morinu_tea_table", "bridge_tea_table", 250, g - 69, 88, 69,
-             draw="Structure", scenery_depth=FURNITURE_BACK_Z),
-        prop("morinu_bench", "authority_bench", 420, g - 72, 100, 72,
-             draw="Structure", scenery_depth=FURNITURE_BACK_Z),
-        prop("morinu_bookcase", "eureka_observatory_bookcase", 884, g - 200, 121, 200,
-             draw="Structure", scenery_depth=FURNITURE_BACK_Z),
+        start(rid, 128, g),
+        at("morinu_bootie_shelf", 190, g - 52, 96, 52),
+        at("morinu_arms_rack", 174, 196, 132, 84, back=-100.0),
+        at("morinu_tea_table", 334, g - 48, 132, 48),
+        at("morinu_hearth", 512, g - 24, 96, 24),
+        at("morinu_pot_hook", 536, top + 42, 48, 240, back=-50.0),
+        at("morinu_ofuda_line", 636, 300, 168, 52, back=-90.0),
+        at("morinu_talisman_desk", 658, g - 52, 116, 52),
+        at("morinu_herbs", 812, top + 42, 136, 74, back=-90.0),
+        *[ledge(f"step_{i}", x0, y, x1 - x0) for i, (x0, x1, y) in enumerate(HOUSE_STEPS)],
+        at("morinu_step_chest", 800, 352, 128, 96),
+        ledge("loft", lx0, loft, lx1 - lx0),
+        supports(lx0, loft, lx1 - lx0, g - loft, rails=False),
+        at("morinu_futon", 1108, loft - 28, 148, 28),
+        at("morinu_oak_pot", 984, loft - 104, 72, 104),
+        at("morinu_robot_dock", 1084, g - 58, 168, 58),
+        at("morinu_dog_bed", 950, g - 26, 92, 26, name="morinu_dog_bed_east"),
+        at("morinu_dog_bed", 616, g - 26, 92, 26, name="morinu_dog_bed_hearth"),
+        at("morinu_dog_bowls", 1010, g - 20, 104, 20, back=-30.0),
+        resident("npc_ninja_morinu", "ninja_village_morinu", 482, g),
+        *[entity("NpcSpawn", x - 32, g - 64, 64, 64, character_id=f"npc_{dog}", prompt=prompt, dialogue_id=f"hall_npc_{dog}",
+                 patrol_radius=250.0, brain_override="companion_dog_roam") for dog, x, prompt in HOUSE_DOGS],
     ]
-    return build(rid, e, "MORINU'S HOUSE", bg=INTERIOR_BG, parallax_theme=INTERIOR_THEME, extra=INTERIOR_EXTRA)
+    return build(rid, e, "MORINU'S HOUSE", bg=INTERIOR_BG, parallax_theme=INTERIOR_THEME)
 
 
 def dojo():
