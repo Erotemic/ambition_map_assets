@@ -334,7 +334,11 @@ def hamlet():
     e = [
         *[piece(kind, x, y, name=kind) for kind, x, y in HAMLET_PIECES],
         solid("ground", 0, FLOOR, w, H - FLOOR),
-        solid("west_wall", 0, 0, WALL, FLOOR),
+        solid("west_wall", 0, 0, WALL, FLOOR - 112),
+        # The capital (`springtime/make_specs.py`).
+        edge("hamlet_west", "west, to the capital", 0, FLOOR, "evil_springtime_avenue", "avenue_east"),
+        sign("hamlet_sign_capital", 104, 470, "SPRINGTIME, 1", 150),
+        sign("hamlet_sign_capital_low", 104, 494, "Wipe first.", 150),
         solid("east_wall", w - WALL, 0, WALL, FLOOR - 112),
         edge("hamlet_east", "to the allotments", w - WALL, FLOOR, ALLOT, "allot_west"),
         start(HAMLET, w - 200, FLOOR),
