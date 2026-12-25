@@ -121,6 +121,10 @@ LIGHT_GALLERY = 832
 LIGHT_CLIMB = ((640, 1296), (520, 1184), (640, 1072), (520, 960), (640, 848), (520, 736), (640, 656))
 
 
+#: The days that Wren (Fixer) is in Mara Town and not at the building site.
+WREN_VISITS = (4, 6)
+
+
 def blurb(rid, x):
     """The room's blurb (`blurbs.py`): two lines under its title."""
     out = []
@@ -175,7 +179,7 @@ def staging():
         sign("staging_sign_office", 740, 420, "SITE OFFICE", 200),
         # The survey post.
         resident("npc_unfinished_subclause_surveyor", "unfinished_surveyor", 1050, FLOOR, w=28, h=40),
-        resident("npc_unfinished_wren", "unfinished_wren", 1250, FLOOR, w=28, h=40),
+        resident("npc_unfinished_wren", "unfinished_wren", 1250, FLOOR, w=28, h=40, present_when=not_on_days(*WREN_VISITS)),
         sign("staging_sign_dust", 1440, 260, "PARDON OUR DUST: A WORLD IS UNDER CONSTRUCTION", 460),
         # The scaffold.
         resident("npc_unfinished_geppetto_builder", "unfinished_geppetto_builder", 1900, DECKS[0], w=28, h=40),
@@ -259,6 +263,15 @@ def site_office():
                  extra='\n    backdrop: "unfinished",')
 
 
+def not_on_days(*weekdays):
+    return " and ".join(f"not world.flag_set calendar.weekday.{day}" for day in weekdays)
+
+
+def on_days(*weekdays):
+    """Present on these days of the week (0 to 6; day 1 is weekday 1)."""
+    return " or ".join(f"world.flag_set calendar.weekday.{day}" for day in weekdays)
+
+
 def mara_town():
     rid = TOWN
     w, h = ROOMS_AT[rid][1]
@@ -294,6 +307,10 @@ def mara_town():
         resident("npc_mara_vance", "mara_vance", HOUSES[1] + 60, g),
         resident("npc_mara_subclause", "mara_subclause", clock + 70, g, w=28, h=40),
         resident("npc_mara_voss", "mara_voss_other", HOUSES[3] + 60, g),
+        # The three agents visit, each on a day of their own and all on the sixth.
+        resident("npc_clause", "mara_visit_clause", clock + 160, g, present_when=on_days(1, 6)),
+        resident("npc_geppetto", "mara_visit_geppetto", HOUSES[1] + 150, g, present_when=on_days(3, 6)),
+        resident("npc_unfinished_wren", "mara_visit_wren", HOUSES[3] + 150, g, w=28, h=40, present_when=on_days(*WREN_VISITS)),
         sign("mara_sign_gate", 200, g - 264, "MARA TOWN", 160),
         sign("mara_sign_population", 200, g - 211, "POP.: MARA", 150),
         sign("mara_sign_0", HOUSES[0], g - 154, "VOSS & VANCE. CLOCKS AND GEARS.", 340),
