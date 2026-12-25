@@ -75,9 +75,9 @@ sys.path.insert(0, str(TOOL_SPECS))
 sys.path.insert(0, str(TOOL_SPECS / "gate_network"))
 
 from district_kit import (  # noqa: E402
-    WALL, WORLDS, breakable_prop, door, edge, entity, ledge, make_rooms, paint, resident, room, run, sign, solid, start, supports,
+    WALL, WORLDS, breakable_prop, door, edge, entity, ledge, make_rooms, paint, prop, resident, room, run, sign, solid, start, supports,
 )
-from district_scenery import piece  # noqa: E402
+from district_scenery import body_box, piece, pixels_per_unit  # noqa: E402
 from ambition_ldtk_tools.area.structure import intgrid_ron, post  # noqa: E402
 import gates  # noqa: E402
 
@@ -382,7 +382,13 @@ def terraces():
         entity("MovingPlatform", TERRACES_LIFT_LEFT, TERRACES_LIFT_BOTTOM, 96, 16,
                id=f"{rid}_grain_lift", name="the grain lift", visual="noodle_terraces_grain_car",
                lift_dy=float(TERRACES_LIFT_TOP - TERRACES_LIFT_BOTTOM), speed=145.0, one_way=True),
-        piece("noodle_terraces_fixtures", 16, 132, px=1.0),
+        piece("noodle_grain_lift_gantry", 840, 544),
+        piece("noodle_grain_lift_sign", 832, 1003),
+        piece("noodle_threshing_shed", 1712, 130),
+        *[piece("noodle_semolina_jar", x, 222, name=f"a jar of semolina {n + 1}") for n, x in enumerate((1756, 1778))],
+        *[piece("noodle_paddy_post", x, TERRACES_LOW[n][2] + 6, name=f"paddy_{n}_post_{side}")
+          for n in PADDY_FIELDS
+          for side, x in (("west", TERRACES_LOW[n][0] + 79), ("east", TERRACES_LOW[n][1] - 96))],
         *[breakable_prop(f"terraces_wheat_{x}", "noodle_durum_wheat_patch", x, floor, 48, 46,
                          respawn="OnRoomReload")
           for x, floor in ((176, 960), (224, 960), (272, 960), (404, 1024), (701, 1024),
@@ -506,6 +512,28 @@ SLOPE_LANDINGS = [(768, 912, 704), (912, 1040, 640)]
 SLOPE_STEPS = ((752, 1024), (800, 960), (752, 896), (800, 832), (752, 768))
 
 
+#: The shelves of rock candy that are 160 wide.
+CANDY_ROCKS = "abc"
+
+
+def candy_rocks(name, places, width=160):
+    """The rock under each walk (x, y) of `places`. Neighbours are different
+    rocks, and a rock that comes again is turned round."""
+    looks = [f"noodle_candy_rock_160_{look}" for look in CANDY_ROCKS] if width == 160 else [f"noodle_candy_rock_{width}"]
+    out = []
+    for n, (x, y) in enumerate(places):
+        turned = {"flip_x": True} if n // len(looks) % 2 else {}
+        out.append(piece(looks[n % len(looks)], x, y, name=f"{name}_{n}", **turned))
+    return out
+
+
+def soda_fizz(name, x0, x1, surface):
+    """The fizz over soda from x0 to x1: one length of art that repeats."""
+    _, by, _, bh = body_box("noodle_soda_fizz")
+    px = pixels_per_unit("noodle_soda_fizz")
+    return prop(name, "noodle_soda_fizz", x0, surface - 29 + by / px, x1 - x0, bh / px)
+
+
 def slopes():
     """THE SLOPES OF FIZZUVIUS. The flank of the volcano: shelves of rock
     candy, and the soda that runs down between them in channels. The low
@@ -526,7 +554,17 @@ def slopes():
         edge("slopes_east_tube", "into the soda tube", w - WALL, TUBE, CALDERA, "caldera_west_tube"),
         edge("slopes_east_rim", "over the rim", w - WALL, RIM, CALDERA, "caldera_west_rim"),
         start(rid, 120, SLOPE_SHELVES[0][2]),
-        piece("noodle_fizzuvius_slopes_fixtures", 336, 208, px=1.25),
+        *candy_rocks("outcrop_rock", SLOPE_OUTCROPS),
+        piece("noodle_candy_rock_144", 768, 704),
+        piece("noodle_candy_rock_128", 912, 640),
+        *[line for n, (x0, x1, surface, _) in enumerate(SLOPE_CHANNELS)
+          for line in (soda_fizz(f"channel_{n}_fizz", x0, x1, surface),
+                       piece("noodle_soda_bank", x0 - 14, surface - 16, name=f"channel_{n}_bank_low"),
+                       piece("noodle_soda_bank", x1, surface - 80, name=f"channel_{n}_bank_high"))],
+        piece("noodle_slopes_trail_sign", 336, 1056),
+        piece("noodle_slopes_ledge_sign", 838, 440),
+        piece("noodle_rim_arch", 1836, RIM - 100),
+        piece("noodle_tube_arch", 1836, TUBE - 100),
         *[ledge(f"slope_step_{i}", x, y, 96) for i, (x, y) in enumerate(SLOPE_STEPS)],
         *[piece("noodle_fizzuvius_slope_step", x, y, px=1.25) for x, y in SLOPE_STEPS],
         sign("slopes_sign_danger", 452, 1064, "DANGER: CARBONATED", 224),
@@ -576,7 +614,20 @@ def caldera():
         edge("caldera_west_rim", "back over the rim", 0, RIM, SLOPES, "slopes_east_rim"),
         edge("caldera_west_tube", "back through the soda tube", 0, TUBE, SLOPES, "slopes_east_tube"),
         start(rid, 160, TUBE),
-        piece("noodle_fizzuvius_caldera_fixtures", 16, 160, px=1.25),
+        *candy_rocks("crust_rock", CRUST),
+        *candy_rocks("cork_stop_rock", [(left, top) for left, _, top in CORK_STOPS], width=64),
+        piece("noodle_candy_rock_224", EAST_RIM_X0, RIM),
+        soda_fizz("lake_fizz", x0, x1, surface),
+        piece("noodle_soda_bank", x0 - 14, TUBE, name="lake_bank_west"),
+        piece("noodle_soda_bank", x1, TUBE, name="lake_bank_east", flip_x=True),
+        piece("noodle_bubble_lift_shaft", 1550, 252),
+        piece("noodle_caldera_lake_sign", 100, 722),
+        piece("noodle_caldera_lift_sign", 1510, 704),
+        piece("noodle_caldera_mint_sign", 1624, 179),
+        piece("noodle_mint_vent", 1722, 232),
+        # The far ends of the slopes' two arches.
+        piece("noodle_rim_arch", 12, RIM - 100, flip_x=True),
+        piece("noodle_tube_arch", 12, TUBE - 100, flip_x=True),
         raft(rid, 1, 440, surface - 24, 96, 200, 60),
         raft(rid, 2, 760, surface - 24, 96, 240, 75),
         raft(rid, 3, 1120, surface - 24, 96, 240, 90),
