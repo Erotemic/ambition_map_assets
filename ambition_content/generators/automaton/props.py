@@ -32,6 +32,8 @@ SCENERY = {
     "automaton_life": [
         ("automaton_sierpinski_panel", 2060, 120),
         ("automaton_still_life", 1170, 760),
+        # Neighbour Moore paints it. It has never moved.
+        ("art_easel_block", 1010, 808),
     ],
     "automaton_tape_room": [
         ("automaton_state_table", 1050, 100),

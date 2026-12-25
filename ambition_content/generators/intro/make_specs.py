@@ -2673,7 +2673,7 @@ def fell():
         house_prop("fantasy_cave_slate_tile", w - 304, 992, 288, 160, name="gorge_salvage_recess", structure=True),
         object_art("fantasy_cave_granite_fissure", w - 118, 992, 102, 160, name="gorge_salvage_fissure"),
         object_art("fantasy_junk_heap", 1948, 992, 160, 100, name="gorge_junk_heap"),
-        object_art("household_vacuum_left", 1890, 992, 52, 75),
+        object_art("household_vacuum", 1890, 992, 52, 75, flip_x=True),
         object_art("household_toaster", 1844, 992, 38, 30),
         object_art("barrow_salvage_cog", 2112, 992, 40, 44),
         mark("hobford_salvage", 1812, 991),

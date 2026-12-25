@@ -178,7 +178,7 @@ def camera(rid, w, h, zoom=None):
 #: Sheet pixels per world unit, where it is not 2.
 PROP_PX = {"gallery_chandelier_hung": 4, "candle_flame": 4}
 #: The height of a frame that is placed upside down: its box turns over in it.
-FLIPPED_H = {"gallery_chandelier_hung": 100, "candle_flame": 28}
+FLIPPED_H = {"orchard_rising_tree": 624, "gallery_chandelier_hung": 100, "candle_flame": 28}
 #: A flame on each wick of the two chandeliers (`CANDLE_WICKS` in
 #: `targets/props/gnu_ton_works_props.py`); the flame's root is 12, 26 in its
 #: frame. On the chandelier that stands on the floor they burn downward.
@@ -189,7 +189,7 @@ CANDLES = (*(("candle_flame", 480 + u - 12, 160 + v - 26) for u, v in WICKS),
 #: sprite tools), drawn on these rooms' numbers: each prop's frame's top left
 #: in its room.
 PROPS = {
-    ORCHARD: (("orchard_rising_tree", 352, 80), ("orchard_hanging_tree", 956, 80),
+    ORCHARD: (("orchard_rising_tree", 352, 80), ("orchard_rising_tree", 1112, 80, {"flip_y": True}),
               ("orchard_swing_rail", 1808, 80), ("orchard_crates", 1594, 624)),
     # `targets/props/gnu_ton_works_props.py`: a thing in each hall that says
     # what the hall is about.
@@ -236,8 +236,8 @@ ENEMIES = (
 
 
 #: The apples of the orchard's trees: things of the world, each an `apple`
-#: held item grown in a crown (`orchard_rising_tree`, `orchard_hanging_tree`:
-#: their crowns' centres are (472, 442) and (1232, 316)). Each hangs there a
+#: held item grown in a crown (`orchard_rising_tree`, upright and
+#: hung: the crowns' centres are (472, 442) and (1232, 336)). Each hangs there a
 #: while, ripening, and drops; the crowns stand in the up fields, so it drops
 #: UP, to the vault, where a body walking the ceiling can pick it up. Each
 #: grows again a while after it fell, and no more while two of its own lie
