@@ -34,6 +34,9 @@ BLURB = {
     "frontier_high_country": (
         "WHERE: the high country between the Leaden Saddle and the Capital. WHEN: the afternoon, with the wind up.",
         "FACT: a cave with more than one mouth breathes: air goes out by day and in by night. The Capital drinks from a flume that starts up here."),
+    "frontier_brine_mills": (
+        "WHERE: the lagoon between the Capital and Halfway Siding. WHEN: a dry afternoon with a good wind.",
+        "FACT: brine mills do not grind: they turn screws that lift the brine to the pans, and the sun does the rest."),
     # The first slice west of Dry Dock (`docs/planning/game/techno-western-frontier-first-slice.md`).
     "frontier_siding_station": (
         "WHERE: Halfway Siding, the auxiliary gate terminal on the gulch rim. WHEN: a gate arrives mid-morning.",

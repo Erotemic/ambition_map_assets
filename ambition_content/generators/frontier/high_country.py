@@ -16,6 +16,7 @@ The art is `targets/props/frontier_high_country.py`; the numbers are its.
 
 from district_kit import WALL, breakable_wall, edge, entity, ledge, prop, sign, start
 
+import field_site
 import landforms
 
 RID = "frontier_high_country"
@@ -179,7 +180,7 @@ def entities(lookout, terminus):
         *landforms.walks(WALKS, "frontier_cinder_walk"),
         # The lids of the chimney: down through each, and up.
         ledge("chimney_lid", CHIMNEY[0], CHIMNEY[1], 128), ledge("hole_lid", HOLE[0], HOLE[1], 128),
-        *vents(), *place(),
+        *vents(), *place(), *field_site.camp(LOW),
         start(RID, 120, WEST),
         edge("high_country_west", "to the Leaden Saddle", 0, WEST, *lookout),
         edge("high_country_east", "to the Capital", WIDTH - WALL, EAST, *terminus),

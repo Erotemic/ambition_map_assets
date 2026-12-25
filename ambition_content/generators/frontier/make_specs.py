@@ -67,6 +67,7 @@ import capital  # noqa: E402
 import capital_wards  # noqa: E402
 import gates  # noqa: E402
 import high_country  # noqa: E402
+import brine_mills  # noqa: E402
 import rail_belt  # noqa: E402
 import rail_line  # noqa: E402
 from blurbs import BLURB  # noqa: E402
@@ -139,6 +140,7 @@ ROOMS_AT = {
     CORRAL: ((7600, -960), (1600, 640)),
     LOOKOUT: ((9200, -960), (1600, 640)),
     high_country.RID: (high_country.AT, (high_country.WIDTH, high_country.HEIGHT)),
+    brine_mills.RID: (brine_mills.AT, (brine_mills.WIDTH, brine_mills.HEIGHT)),
     HALL_CORRAL: ((0, 0), (1600, 640)),
     HALL_BOX_CAR: ((14480, 0), (2400, 768)),
     # The first slice: the siding on the rim, the trestle down to the gulch
@@ -625,6 +627,14 @@ def high_road():
                      extra='\n    backdrop: "frontier_rail_belt",')
 
 
+def mill_road():
+    e = brine_mills.entities((capital.COPPER_WARD, f"{capital.COPPER_WARD}_east"), (STATION, "station_west"))
+    rid = brine_mills.RID
+    return rid, room(rid, [*e, *blurb(rid, 1300)], at=brine_mills.AT, size=(brine_mills.WIDTH, brine_mills.HEIGHT), biome=brine_mills.BIOME,
+                     music="halfway_siding", bg=BG, title="The Brine Mills", generator=GENERATOR, dangerous=True, zoom=2.0,
+                     extra='\n    backdrop: "frontier_rail_belt",')
+
+
 # ---------------------------------------------------------------------------
 # The first slice: Halfway Siding, the Number 9 freight, Clinker Flats
 # ---------------------------------------------------------------------------
@@ -644,7 +654,7 @@ def siding_station():
     platform = floor - 32
     e = [
         solid("apron", 0, floor, w, h - floor),
-        solid("west_wall", 0, 0, WALL, h),
+        edge("station_west", "to the brine mills", 0, floor, brine_mills.RID, "brine_mills_east"),
         *gates.as_ron(gates.ring("Halfway Siding Gate", "frontier_siding_gate", 96, floor, "the gate")),
         *gates.as_ron(gates.terminal("Halfway Siding Gate", "frontier_siding_terminal", 420, floor)),
         start(rid, 520, floor),
@@ -1163,7 +1173,7 @@ def clinker_railhead():
 SLICE_ROOMS = (siding_station, siding_street, lie_down_inn, siding_trestle, sprocket_row, freight_tail, freight_cars,
                rustler_head, clinker_works, clinker_yard, clinker_row, clinker_railhead)
 
-ROOMS = (wet_whistle, livery, landing_pad, main_street, refinery, ore_corral, saddle_lookout, high_road, hall_corral, hall_box_car) + SLICE_ROOMS
+ROOMS = (wet_whistle, livery, landing_pad, main_street, refinery, ore_corral, saddle_lookout, high_road, mill_road, hall_corral, hall_box_car) + SLICE_ROOMS
 
 
 def hall_door(zone, name, at, room_id, entry, switch, switch_at, placement):
@@ -1247,6 +1257,10 @@ def main(argv):
     # A stretch of the belt's stage has a view of its own depth.
     code, out = run("def", "update-entity", "CameraZone", str(WORLD), "--add-field", "view_bounds:Bool:false",
                     *(part for end in ("min_x", "min_y", "max_x", "max_y") for part in ("--add-field", f"view_bounds_{end}:Float:")), "--in-place")
+    if code and "already" not in out and "duplicate" not in out.lower():
+        return code
+    # Casks that do not go up and down in step (`brine_mills.lagoon`).
+    code, out = run("def", "update-entity", "KinematicPath", str(WORLD), "--add-field", "start_offset_seconds:Float:", "--in-place")
     if code and "already" not in out and "duplicate" not in out.lower():
         return code
     # What shows the state of the railway (`rail_line.signals`, the coal at Cinder Reach).

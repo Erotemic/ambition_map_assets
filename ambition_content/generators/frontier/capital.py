@@ -1,5 +1,6 @@
 """Place the railway approach and the first blocks of the Western capital."""
 
+import brine_mills
 import capital_home
 import gates
 import high_country
@@ -210,7 +211,7 @@ def copper_ward():
         fixture("yard_shed", 1344, FLOOR, 624, 328, name="tram_barn"),
         fixture("market_block", 2112, FLOOR, 1184, 460, name="copper_ward_east"),
         fixture("pumpworks", 2790, FLOOR, 1280, 480, name="water_towers"),
-        *exterior(COPPER_WARD, ("to the Civic Concourse", CIVIC, f"{CIVIC}_east")),
+        *exterior(COPPER_WARD, ("to the Civic Concourse", CIVIC, f"{CIVIC}_east"), ("to the brine mills", brine_mills.RID, "brine_mills_west")),
         *promenade(COPPER_WARD, COPPER_W, CIVIC),
         *rail_belt.stairs("capital_copper_stairs", "down to the railway platform", 432, FLOOR,
                            rail_belt.COPPER, "frontier_copper_platform_stairs"),
