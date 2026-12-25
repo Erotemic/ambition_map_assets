@@ -1346,6 +1346,11 @@ def main(argv):
                     *(part for end in ("min_x", "min_y", "max_x", "max_y") for part in ("--add-field", f"view_bounds_{end}:Float:")), "--in-place")
     if code and "already" not in out and "duplicate" not in out.lower():
         return code
+    # The yard bell and the blasting box light their picture, and act once.
+    for field in ("prop", "requires", "otherwise"):
+        code, out = run("def", "update-entity", "Switch", str(WORLD), "--add-field", f"{field}:String:", "--in-place")
+        if code and "already" not in out and "duplicate" not in out.lower():
+            return code
     # Casks that do not go up and down in step (`brine_mills.lagoon`).
     code, out = run("def", "update-entity", "KinematicPath", str(WORLD), "--add-field", "start_offset_seconds:Float:", "--in-place")
     if code and "already" not in out and "duplicate" not in out.lower():

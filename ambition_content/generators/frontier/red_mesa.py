@@ -2,7 +2,8 @@
 
 The road climbs to an adit in the mesa's side. A fall of rock closes the adit
 half way, so the way through is up into the old gallery, over the fall and
-down. The gallery's shaft goes on up to the halt, which stands in the rail
+down. The crew that came to clear it left its blasting box on the east side:
+who gets there can push the plunger, and the road goes straight through after. The gallery's shaft goes on up to the halt, which stands in the rail
 tunnel. Outside, scaffolds at each end of the tunnel go up to the mesa's top,
 and the miners' chute comes down from there in one drop. Over the cap rock a chimney goes up
 to the high country (`high_country.py`).
@@ -39,8 +40,8 @@ SKYLINE = (
     (0, ROAD), (944, 720), (1104, TOP), (1488, CAP + 32), (1632, CAP), (1888, CAP + 32), (2032, TOP), (2976, 720), (3136, ROAD),
 )
 HOLLOWS = (
-    # The adit on each side of the fall, the gallery over it, and its two holes.
-    (944, ADIT - 160, 1760, ADIT), (2080, ADIT - 160, 3136, ADIT),
+    # The adit, which the fall closes, the gallery over it, and its two holes.
+    (944, ADIT - 160, 3136, ADIT),
     (1376, GALLERY - 144, 2688, GALLERY),
     (1504, GALLERY, 1760, ADIT - 160), (2080, GALLERY, 2336, ADIT - 160),
     # The shaft to the rail tunnel, and the tunnel.
@@ -50,12 +51,11 @@ HOLLOWS = (
     (2688, GALLERY - 112, 3040, GALLERY),
     (2800, TOP, 2880, TUNNEL_ROOF),
 )
-OUTCROPS = (
-    # The fall's loose rock is the step up to each hole.
-    (1632, 1184, 1760, ADIT), (1696, 1120, 1760, 1184),
-    (2080, 1184, 2208, ADIT), (2080, 1120, 2144, 1184),
-)
+#: The rock that came down between the holes.
+FALL = (1760, 2080)
 WALKS = (
+    # The steps up to each hole.
+    (1504, 1184, 96), (1616, 1120, 96), (2240, 1184, 96), (2128, 1120, 96),
     (1504, 1056, 96), (1664, 1056, 96), (2080, 1056, 96), (2240, 1056, 96),
     (2400, 960, 80), (2480, 896, 80), (2400, 832, 80), (2480, 768, 80),
     # The west scaffold, from the rails to the top.
@@ -88,9 +88,27 @@ def viaduct():
     ]
 
 
+def blast():
+    """The fall, and the box that clears it. It is on the side that a traveler
+    from Halfway Siding comes down to."""
+    x0, x1 = FALL
+    box = x1 + 336
+    done = "world.flag_set red_mesa_road_open"
+    return [
+        prop("adit_rubble", "frontier_red_mesa_rubble", x0, ADIT - 48, x1 - x0, 48),
+        entity("LockWall", x0, ADIT - 160, x1 - x0, 160, id="red_mesa_fall", name="the fall in the adit", gated_by=done,
+               look="frontier_red_mesa_fall"),
+        prop("blasting_wire", "frontier_red_mesa_fuse", x1, ADIT - 160, 337, 126),
+        prop("blasting_box", "frontier_red_mesa_blasting_box", box - 24, ADIT - 56, 48, 56),
+        entity("Switch", box - 28, ADIT - 64, 56, 64, id="red_mesa_blasting_box", name="the blasting box",
+               prompt="Push the plunger", action="Activate", target_encounter="", prop="blasting_box",
+               requires=f"not {done}", on_activate="world.set_flag red_mesa_blast true"),
+    ]
+
+
 def works():
     """What the miners left."""
-    sets = [(1000, ADIT), (1240, ADIT), (2380, ADIT), (2640, ADIT), (2900, ADIT)]
+    sets = [(1000, ADIT), (1240, ADIT), (2470, ADIT), (2640, ADIT), (2900, ADIT)]
     return [
         *(prop(f"mine_set_{x}", "mine_brace", x, floor - 160, 111, 160) for x, floor in sets),
         *(prop(f"adit_lamp_{x}", "mine_lamp", x, ADIT - 160, 28, 54) for x in (1180, 1440, 2580, 2840)),
@@ -118,7 +136,7 @@ def life():
         landforms.enemy("gallery_earth", "earth_elemental", 1960, GALLERY, 56, 84),
         landforms.enemy("adit_mite", "npc_exploding_mite", 2820, ADIT, 38, 66),
         entity("NpcSpawn", 3700, ROAD - 100, 128, 100, character_id="camel", brain_override="townsfolk_roam"),
-        landforms.find("a coin on the fall", "currency:10", 1728, 1120),
+        landforms.find("a coin by the fall", "currency:10", 1664, 1120),
         landforms.find("a coin in the shaft", "currency:10", 2520, 768),
         landforms.find("a flask on the scaffold", "health:2", 960, 336),
         landforms.find("a coin on the cap rock", "currency:25", 1760, CAP),
@@ -135,6 +153,6 @@ def life():
 def segment(seams):
     """The stretch's entities. `seams` are the edges of the stage that it is at."""
     return [
-        *viaduct(), *works(), *landforms.rock("mesa", WIDTH, rail_line.FOOT, SKYLINE, HOLLOWS, OUTCROPS), *talus(),
+        *viaduct(), *works(), *blast(), *landforms.rock("mesa", WIDTH, rail_line.FOOT, SKYLINE, HOLLOWS), *talus(),
         *seams, *rail_line.railway(RID), *life(),
     ]

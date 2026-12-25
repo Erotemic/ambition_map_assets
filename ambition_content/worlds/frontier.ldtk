@@ -11,7 +11,7 @@
 	"iid": "ambition-frontier-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 1522635,
+	"nextUid": 1522899,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -6540,6 +6540,117 @@
 					"allowedRefsEntityUid": null,
 					"allowedRefTags": [],
 					"tilesetUid": null
+				},
+				{
+					"identifier": "prop",
+					"doc": null,
+					"__type": "String",
+					"uid": 1522635,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
+				},
+				{
+					"identifier": "requires",
+					"doc": null,
+					"__type": "String",
+					"uid": 1522636,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
+				},
+				{
+					"identifier": "otherwise",
+					"doc": null,
+					"__type": "String",
+					"uid": 1522637,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
 				}
 			]
 		},
@@ -84502,13 +84613,10 @@
 			"__smartColor": "#FFFFFF",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [
-				{ "__identifier": "activeArea", "__type": "String", "__value": "frontier_belt", "__tile": null, "defUid": 4000, "realEditorValues": [{
-					"id": "V_String",
-					"params": ["frontier_belt"]
-				}] },
-				{ "__identifier": "backdrop", "__type": "String", "__value": null, "__tile": null, "defUid": 8264, "realEditorValues": [] }
-			],
+			"fieldInstances": [{ "__identifier": "activeArea", "__type": "String", "__value": "frontier_belt", "__tile": null, "defUid": 4000, "realEditorValues": [{
+				"id": "V_String",
+				"params": ["frontier_belt"]
+			}] }],
 			"layerInstances": [
 				{
 					"__identifier": "Collision",
@@ -85688,6 +85796,109 @@
 					]
 				},
 				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"iid": "AmbitionLabels-1522799",
+					"layerDefUid": 6802,
+					"intGridCsv": [],
+					"__cWid": 256,
+					"__cHei": 148,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"levelId": 1510839,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"autoLayerTiles": [],
+					"seed": 1522729,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [11,80],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 46233,
+							"__worldY": 1284,
+							"iid": "DebugLabel-1522818",
+							"width": 330,
+							"height": 24,
+							"defUid": 2007,
+							"px": [185,1284],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "brake_yard_sign", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_yard_sign"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "BRAKEMEN'S YARD. RING, THEN RUN.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["BRAKEMEN'S YARD. RING, THEN RUN."]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [164,80],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 48673,
+							"__worldY": 1284,
+							"iid": "DebugLabel-1522867",
+							"width": 330,
+							"height": 24,
+							"defUid": 2007,
+							"px": [2625,1284],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "brake_yard_rule", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_yard_rule"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "A BRAKEMAN WHO FALLS IS A PASSENGER.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["A BRAKEMAN WHO FALLS IS A PASSENGER."]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [197,55],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 49204,
+							"__worldY": 888,
+							"iid": "DebugLabel-1522770",
+							"width": 1,
+							"height": 1,
+							"defUid": 2007,
+							"px": [3156,888],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "brakemen_finish", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brakemen_finish"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [""]
+								}] }
+							]
+						}
+					]
+				},
+				{
 					"__identifier": "Ambition",
 					"__type": "Entities",
 					"iid": "Ambition-1510841",
@@ -85940,6 +86151,1279 @@
 								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1327, "y": 4128, "w": 94, "h": 128 }, "__tile": { "tilesetUid": 6803, "x": 1327, "y": 4128, "w": 94, "h": 128 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["1327,4128,94,128"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [38,73],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 46668,
+							"__worldY": 1168,
+							"iid": "Prop-1522740",
+							"width": 72,
+							"height": 240,
+							"defUid": 4351,
+							"px": [620,1168],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "brakemen_clock_0", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brakemen_clock_0"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_brakemen_clock", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_brakemen_clock"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [38,73],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 46668,
+							"__worldY": 1168,
+							"iid": "Prop-1522741",
+							"width": 72,
+							"height": 72,
+							"defUid": 4351,
+							"px": [620,1168],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "brakemen_hand", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brakemen_hand"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_brakemen_clock_hand", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_brakemen_clock_hand"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [137,73],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 48244,
+							"__worldY": 1168,
+							"iid": "Prop-1522742",
+							"width": 72,
+							"height": 240,
+							"defUid": 4351,
+							"px": [2196,1168],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "brakemen_clock_1", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brakemen_clock_1"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_brakemen_clock", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_brakemen_clock"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [137,73],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 48244,
+							"__worldY": 1168,
+							"iid": "Prop-1522743",
+							"width": 72,
+							"height": 72,
+							"defUid": 4351,
+							"px": [2196,1168],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "brakemen_hand", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brakemen_hand"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_brakemen_clock_hand", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_brakemen_clock_hand"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [189,73],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 49072,
+							"__worldY": 1168,
+							"iid": "Prop-1522744",
+							"width": 72,
+							"height": 240,
+							"defUid": 4351,
+							"px": [3024,1168],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "brakemen_clock_2", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brakemen_clock_2"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_brakemen_clock", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_brakemen_clock"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [189,73],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 49072,
+							"__worldY": 1168,
+							"iid": "Prop-1522745",
+							"width": 72,
+							"height": 72,
+							"defUid": 4351,
+							"px": [3024,1168],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "brakemen_hand", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brakemen_hand"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_brakemen_clock_hand", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_brakemen_clock_hand"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [11,79],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 46226,
+							"__worldY": 1276,
+							"iid": "Prop-1522817",
+							"width": 344,
+							"height": 132,
+							"defUid": 4351,
+							"px": [178,1276],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "brake_yard_sign_board", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_yard_sign_board"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_yard_board", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_yard_board"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [163,79],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 48666,
+							"__worldY": 1276,
+							"iid": "Prop-1522866",
+							"width": 344,
+							"height": 132,
+							"defUid": 4351,
+							"px": [2618,1276],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "brake_yard_rule_board", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_yard_rule_board"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_yard_board", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_yard_board"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [34,80],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 46604,
+							"__worldY": 1280,
+							"iid": "Prop-1522748",
+							"width": 64,
+							"height": 128,
+							"defUid": 4351,
+							"px": [556,1280],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "brakemen_bell", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brakemen_bell"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_brakemen_bell", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_brakemen_bell"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Switch",
+							"__grid": [35,83],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFC857",
+							"__worldX": 46620,
+							"__worldY": 1336,
+							"iid": "Switch-1522749",
+							"width": 40,
+							"height": 72,
+							"defUid": 4051,
+							"px": [572,1336],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "brakemen_bell", "__tile": null, "defUid": 4046, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brakemen_bell"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "the yard bell", "__tile": null, "defUid": 4047, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["the yard bell"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Ring the bell", "__tile": null, "defUid": 4048, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Ring the bell"]
+								}] },
+								{ "__identifier": "target_encounter", "__type": "String", "__value": "", "__tile": null, "defUid": 4049, "realEditorValues": [] },
+								{ "__identifier": "action", "__type": "String", "__value": "Activate", "__tile": null, "defUid": 4050, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Activate"]
+								}] },
+								{ "__identifier": "on_activate", "__type": "String", "__value": "world.set_flag brakemen_run true", "__tile": null, "defUid": 6861, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.set_flag brakemen_run true"]
+								}] },
+								{ "__identifier": "prop", "__type": "String", "__value": "brakemen_bell", "__tile": null, "defUid": 1522635, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brakemen_bell"]
+								}] },
+								{ "__identifier": "requires", "__type": "String", "__value": "not world.flag_set brakemen_run", "__tile": null, "defUid": 1522636, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["not world.flag_set brakemen_run"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [44,84],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 46756,
+							"__worldY": 1344,
+							"iid": "Prop-1522750",
+							"width": 64,
+							"height": 64,
+							"defUid": 4351,
+							"px": [708,1344],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "brake_crate_0_1344", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_crate_0_1344"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_loose_crate", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_loose_crate"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [44,84],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": 46756,
+							"__worldY": 1344,
+							"iid": "MovingPlatform-1522824",
+							"width": 64,
+							"height": 12,
+							"defUid": 4251,
+							"px": [708,1344],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "brake_crates_0", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_crates_0"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "brake_crates_0", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_crates_0"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [0.0] }] },
+								{ "__identifier": "visual", "__type": "String", "__value": "none", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["none"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [48,80],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 46820,
+							"__worldY": 1280,
+							"iid": "Prop-1522751",
+							"width": 64,
+							"height": 64,
+							"defUid": 4351,
+							"px": [772,1280],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "brake_crate_1_1280", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_crate_1_1280"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_loose_crate", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_loose_crate"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [48,84],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 46820,
+							"__worldY": 1344,
+							"iid": "Prop-1522752",
+							"width": 64,
+							"height": 64,
+							"defUid": 4351,
+							"px": [772,1344],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "brake_crate_1_1344", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_crate_1_1344"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_loose_crate", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_loose_crate"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [48,80],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": 46820,
+							"__worldY": 1280,
+							"iid": "MovingPlatform-1522827",
+							"width": 64,
+							"height": 12,
+							"defUid": 4251,
+							"px": [772,1280],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "brake_crates_1", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_crates_1"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "brake_crates_1", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_crates_1"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [0.0] }] },
+								{ "__identifier": "visual", "__type": "String", "__value": "none", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["none"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [52,76],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 46884,
+							"__worldY": 1216,
+							"iid": "Prop-1522753",
+							"width": 64,
+							"height": 64,
+							"defUid": 4351,
+							"px": [836,1216],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "brake_crate_2_1216", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_crate_2_1216"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_loose_crate", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_loose_crate"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [52,80],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 46884,
+							"__worldY": 1280,
+							"iid": "Prop-1522754",
+							"width": 64,
+							"height": 64,
+							"defUid": 4351,
+							"px": [836,1280],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "brake_crate_2_1280", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_crate_2_1280"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_loose_crate", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_loose_crate"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [52,84],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 46884,
+							"__worldY": 1344,
+							"iid": "Prop-1522755",
+							"width": 64,
+							"height": 64,
+							"defUid": 4351,
+							"px": [836,1344],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "brake_crate_2_1344", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_crate_2_1344"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_loose_crate", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_loose_crate"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [52,76],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": 46884,
+							"__worldY": 1216,
+							"iid": "MovingPlatform-1522831",
+							"width": 64,
+							"height": 12,
+							"defUid": 4251,
+							"px": [836,1216],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "brake_crates_2", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_crates_2"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "brake_crates_2", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_crates_2"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [0.0] }] },
+								{ "__identifier": "visual", "__type": "String", "__value": "none", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["none"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [55,72],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 46934,
+							"__worldY": 1158,
+							"iid": "Prop-1522756",
+							"width": 508,
+							"height": 250,
+							"defUid": 4351,
+							"px": [886,1158],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "brake_car_0", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_car_0"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_box_car_4", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_box_car_4"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [56,73],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": 46948,
+							"__worldY": 1168,
+							"iid": "MovingPlatform-1522833",
+							"width": 480,
+							"height": 12,
+							"defUid": 4251,
+							"px": [900,1168],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "brake_car_0_roof", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_car_0_roof"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "brake_car_0_roof", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_car_0_roof"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [0.0] }] },
+								{ "__identifier": "visual", "__type": "String", "__value": "none", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["none"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [91,72],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 47514,
+							"__worldY": 1158,
+							"iid": "Prop-1522757",
+							"width": 508,
+							"height": 250,
+							"defUid": 4351,
+							"px": [1466,1158],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "brake_car_1", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_car_1"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_box_car_5", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_box_car_5"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [92,73],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": 47528,
+							"__worldY": 1168,
+							"iid": "MovingPlatform-1522835",
+							"width": 480,
+							"height": 12,
+							"defUid": 4251,
+							"px": [1480,1168],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "brake_car_1_roof", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_car_1_roof"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "brake_car_1_roof", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_car_1_roof"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [0.0] }] },
+								{ "__identifier": "visual", "__type": "String", "__value": "none", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["none"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [125,54],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 48052,
+							"__worldY": 872,
+							"iid": "Prop-1522758",
+							"width": 176,
+							"height": 536,
+							"defUid": 4351,
+							"px": [2004,872],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "signal_ladder", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["signal_ladder"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_signal_ladder", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_signal_ladder"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [125,69],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": 48058,
+							"__worldY": 1104,
+							"iid": "MovingPlatform-1522837",
+							"width": 72,
+							"height": 12,
+							"defUid": 4251,
+							"px": [2010,1104],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "signal_arm_0", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["signal_arm_0"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "signal_arm_0", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["signal_arm_0"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [0.0] }] },
+								{ "__identifier": "visual", "__type": "String", "__value": "none", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["none"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [131,65],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": 48148,
+							"__worldY": 1040,
+							"iid": "MovingPlatform-1522838",
+							"width": 72,
+							"height": 12,
+							"defUid": 4251,
+							"px": [2100,1040],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "signal_arm_1", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["signal_arm_1"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "signal_arm_1", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["signal_arm_1"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [0.0] }] },
+								{ "__identifier": "visual", "__type": "String", "__value": "none", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["none"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [125,61],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": 48058,
+							"__worldY": 976,
+							"iid": "MovingPlatform-1522839",
+							"width": 72,
+							"height": 12,
+							"defUid": 4251,
+							"px": [2010,976],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "signal_arm_2", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["signal_arm_2"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "signal_arm_2", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["signal_arm_2"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [0.0] }] },
+								{ "__identifier": "visual", "__type": "String", "__value": "none", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["none"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [131,57],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": 48148,
+							"__worldY": 912,
+							"iid": "MovingPlatform-1522840",
+							"width": 72,
+							"height": 12,
+							"defUid": 4251,
+							"px": [2100,912],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "signal_arm_3", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["signal_arm_3"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "signal_arm_3", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["signal_arm_3"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [0.0] }] },
+								{ "__identifier": "visual", "__type": "String", "__value": "none", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["none"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [141,58],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 48318,
+							"__worldY": 928,
+							"iid": "Prop-1522759",
+							"width": 48,
+							"height": 480,
+							"defUid": 4351,
+							"px": [2270,928],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "brakeman_pole_0", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brakeman_pole_0"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_brakeman_pole", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_brakeman_pole"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [141,58],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": 48318,
+							"__worldY": 928,
+							"iid": "MovingPlatform-1522842",
+							"width": 48,
+							"height": 12,
+							"defUid": 4251,
+							"px": [2270,928],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "brakeman_pole_0_top", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brakeman_pole_0_top"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "brakeman_pole_0_top", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brakeman_pole_0_top"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [0.0] }] },
+								{ "__identifier": "visual", "__type": "String", "__value": "none", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["none"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [150,57],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 48448,
+							"__worldY": 912,
+							"iid": "Prop-1522760",
+							"width": 48,
+							"height": 496,
+							"defUid": 4351,
+							"px": [2400,912],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "brakeman_pole_1", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brakeman_pole_1"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_brakeman_pole", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_brakeman_pole"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [150,57],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": 48448,
+							"__worldY": 912,
+							"iid": "MovingPlatform-1522844",
+							"width": 48,
+							"height": 12,
+							"defUid": 4251,
+							"px": [2400,912],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "brakeman_pole_1_top", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brakeman_pole_1_top"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "brakeman_pole_1_top", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brakeman_pole_1_top"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [0.0] }] },
+								{ "__identifier": "visual", "__type": "String", "__value": "none", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["none"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [158,59],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 48578,
+							"__worldY": 944,
+							"iid": "Prop-1522761",
+							"width": 48,
+							"height": 464,
+							"defUid": 4351,
+							"px": [2530,944],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "brakeman_pole_2", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brakeman_pole_2"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_brakeman_pole", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_brakeman_pole"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [158,59],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": 48578,
+							"__worldY": 944,
+							"iid": "MovingPlatform-1522846",
+							"width": 48,
+							"height": 12,
+							"defUid": 4251,
+							"px": [2530,944],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "brakeman_pole_2_top", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brakeman_pole_2_top"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "brakeman_pole_2_top", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brakeman_pole_2_top"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [0.0] }] },
+								{ "__identifier": "visual", "__type": "String", "__value": "none", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["none"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [162,46],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 48650,
+							"__worldY": 740,
+							"iid": "Prop-1522762",
+							"width": 500,
+							"height": 48,
+							"defUid": 4351,
+							"px": [2602,740],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "brake_crane_beam", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_crane_beam"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_yard_crane_beam", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_yard_crane_beam"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [163,59],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": 48670,
+							"__worldY": 944,
+							"iid": "MovingPlatform-1522763",
+							"width": 152,
+							"height": 16,
+							"defUid": 4251,
+							"px": [2622,944],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "brake_yard_magnet", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_yard_magnet"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "the crane's magnet", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["the crane's magnet"]
+								}] },
+								{ "__identifier": "sweep_dx", "__type": "Float", "__value": 300.0, "__tile": null, "defUid": 4249, "realEditorValues": [{ "id": "V_Float", "params": [300.0] }] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 120.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [120.0] }] },
+								{ "__identifier": "visual", "__type": "String", "__value": "frontier_yard_magnet", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_yard_magnet"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [194,48],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 49160,
+							"__worldY": 768,
+							"iid": "Prop-1522764",
+							"width": 264,
+							"height": 640,
+							"defUid": 4351,
+							"px": [3112,768],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "brakemen_box", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brakemen_box"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_brakemen_box", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_brakemen_box"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [194,57],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": 49160,
+							"__worldY": 912,
+							"iid": "MovingPlatform-1522765",
+							"width": 264,
+							"height": 16,
+							"defUid": 4251,
+							"px": [3112,912],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "brakemen_box_floor", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brakemen_box_floor"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "brakemen_box_floor", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brakemen_box_floor"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [0.0] }] },
+								{ "__identifier": "visual", "__type": "String", "__value": "none", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["none"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": false, "__tile": null, "defUid": 6999, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [199,48],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": 49242,
+							"__worldY": 768,
+							"iid": "MovingPlatform-1522898",
+							"width": 182,
+							"height": 32,
+							"defUid": 4251,
+							"px": [3194,768],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "brakemen_box_roof", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brakemen_box_roof"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "brakemen_box_roof", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brakemen_box_roof"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [0.0] }] },
+								{ "__identifier": "visual", "__type": "String", "__value": "none", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["none"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": false, "__tile": null, "defUid": 6999, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [210,50],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": 49408,
+							"__worldY": 800,
+							"iid": "MovingPlatform-1522767",
+							"width": 16,
+							"height": 112,
+							"defUid": 4251,
+							"px": [3360,800],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "brakemen_box_wall", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brakemen_box_wall"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "brakemen_box_wall", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brakemen_box_wall"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [0.0] }] },
+								{ "__identifier": "visual", "__type": "String", "__value": "none", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["none"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": false, "__tile": null, "defUid": 6999, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "LockWall",
+							"__grid": [200,50],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9E9E9E",
+							"__worldX": 49248,
+							"__worldY": 800,
+							"iid": "LockWall-1522768",
+							"width": 32,
+							"height": 112,
+							"defUid": 4084,
+							"px": [3200,800],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "brakemen_strongroom", "__tile": null, "defUid": 4082, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brakemen_strongroom"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "the strongroom's screen", "__tile": null, "defUid": 4083, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["the strongroom's screen"]
+								}] },
+								{ "__identifier": "gated_by", "__type": "String", "__value": "world.flag_set brakemen_run or world.flag_set brakemen_won", "__tile": null, "defUid": 6860, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set brakemen_run or world.flag_set brakemen_won"]
+								}] },
+								{ "__identifier": "look", "__type": "String", "__value": "mine_lock_screen", "__tile": null, "defUid": 7407, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["mine_lock_screen"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "ChestSpawn",
+							"__grid": [203,53],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#F6C85F",
+							"__worldX": 49306,
+							"__worldY": 854,
+							"iid": "ChestSpawn-1522769",
+							"width": 76,
+							"height": 58,
+							"defUid": 2016,
+							"px": [3258,854],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "the brakemen's purse", "__tile": null, "defUid": 3041, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["the brakemen's purse"]
+								}] },
+								{ "__identifier": "reward", "__type": "String", "__value": "currency:150", "__tile": null, "defUid": 3042, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["currency:150"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "PickupSpawn",
+							"__grid": [106,71],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#8AFF80",
+							"__worldX": 47756,
+							"__worldY": 1140,
+							"iid": "PickupSpawn-1522771",
+							"width": 24,
+							"height": 24,
+							"defUid": 2015,
+							"px": [1708,1140],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "a coin on the second car", "__tile": null, "defUid": 3039, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["a coin on the second car"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "currency:10", "__tile": null, "defUid": 3040, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["currency:10"]
+								}] },
+								{ "__identifier": "respawn", "__type": "String", "__value": "Never", "__tile": null, "defUid": 6899, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Never"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "PickupSpawn",
+							"__grid": [150,55],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#8AFF80",
+							"__worldX": 48460,
+							"__worldY": 884,
+							"iid": "PickupSpawn-1522772",
+							"width": 24,
+							"height": 24,
+							"defUid": 2015,
+							"px": [2412,884],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "a coin on the second pole", "__tile": null, "defUid": 3039, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["a coin on the second pole"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "currency:25", "__tile": null, "defUid": 3040, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["currency:25"]
+								}] },
+								{ "__identifier": "respawn", "__type": "String", "__value": "Never", "__tile": null, "defUid": 6899, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Never"]
 								}] }
 							]
 						},
@@ -125705,74 +127189,74 @@
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,
+						2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,
+						2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -126947,22 +128431,22 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [148,68],
+							"__grid": [154,68],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 15660,
+							"__worldX": 15750,
 							"__worldY": 1088,
-							"iid": "Prop-1513305",
+							"iid": "Prop-1522658",
 							"width": 111,
 							"height": 160,
 							"defUid": 4351,
-							"px": [2380,1088],
+							"px": [2470,1088],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "mine_set_2380", "__tile": null, "defUid": 4349, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "mine_set_2470", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["mine_set_2380"]
+									"params": ["mine_set_2470"]
 								}] },
 								{ "__identifier": "kind", "__type": "String", "__value": "mine_brace", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
@@ -127417,6 +128901,106 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "mine_headframe", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["mine_headframe"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [94,73],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 14784,
+							"__worldY": 1180,
+							"iid": "Prop-1522677",
+							"width": 96,
+							"height": 52,
+							"defUid": 4351,
+							"px": [1504,1180],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "walk_1504_1184", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["walk_1504_1184"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_cinder_walk_96", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_cinder_walk_96"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [101,69],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 14896,
+							"__worldY": 1116,
+							"iid": "Prop-1522678",
+							"width": 96,
+							"height": 52,
+							"defUid": 4351,
+							"px": [1616,1116],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "walk_1616_1120", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["walk_1616_1120"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_cinder_walk_96", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_cinder_walk_96"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [140,73],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 15520,
+							"__worldY": 1180,
+							"iid": "Prop-1522679",
+							"width": 96,
+							"height": 52,
+							"defUid": 4351,
+							"px": [2240,1180],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "walk_2240_1184", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["walk_2240_1184"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_cinder_walk_96", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_cinder_walk_96"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [133,69],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 15408,
+							"__worldY": 1116,
+							"iid": "Prop-1522680",
+							"width": 96,
+							"height": 52,
+							"defUid": 4351,
+							"px": [2128,1116],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "walk_2128_1120", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["walk_2128_1120"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_cinder_walk_96", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_cinder_walk_96"]
 								}] }
 							]
 						},
@@ -128009,6 +129593,160 @@
 							]
 						},
 						{
+							"__identifier": "Prop",
+							"__grid": [110,75],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 15040,
+							"__worldY": 1200,
+							"iid": "Prop-1522704",
+							"width": 320,
+							"height": 48,
+							"defUid": 4351,
+							"px": [1760,1200],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "adit_rubble", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["adit_rubble"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_red_mesa_rubble", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_red_mesa_rubble"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "LockWall",
+							"__grid": [110,68],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9E9E9E",
+							"__worldX": 15040,
+							"__worldY": 1088,
+							"iid": "LockWall-1522705",
+							"width": 320,
+							"height": 160,
+							"defUid": 4084,
+							"px": [1760,1088],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "red_mesa_fall", "__tile": null, "defUid": 4082, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["red_mesa_fall"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "the fall in the adit", "__tile": null, "defUid": 4083, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["the fall in the adit"]
+								}] },
+								{ "__identifier": "gated_by", "__type": "String", "__value": "world.flag_set red_mesa_road_open", "__tile": null, "defUid": 6860, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set red_mesa_road_open"]
+								}] },
+								{ "__identifier": "look", "__type": "String", "__value": "frontier_red_mesa_fall", "__tile": null, "defUid": 7407, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_red_mesa_fall"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [130,68],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 15360,
+							"__worldY": 1088,
+							"iid": "Prop-1522706",
+							"width": 337,
+							"height": 126,
+							"defUid": 4351,
+							"px": [2080,1088],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "blasting_wire", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["blasting_wire"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_red_mesa_fuse", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_red_mesa_fuse"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [149,74],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 15672,
+							"__worldY": 1192,
+							"iid": "Prop-1522707",
+							"width": 48,
+							"height": 56,
+							"defUid": 4351,
+							"px": [2392,1192],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "blasting_box", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["blasting_box"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_red_mesa_blasting_box", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_red_mesa_blasting_box"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Switch",
+							"__grid": [149,74],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFC857",
+							"__worldX": 15668,
+							"__worldY": 1184,
+							"iid": "Switch-1522708",
+							"width": 56,
+							"height": 64,
+							"defUid": 4051,
+							"px": [2388,1184],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "red_mesa_blasting_box", "__tile": null, "defUid": 4046, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["red_mesa_blasting_box"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "the blasting box", "__tile": null, "defUid": 4047, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["the blasting box"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Push the plunger", "__tile": null, "defUid": 4048, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Push the plunger"]
+								}] },
+								{ "__identifier": "target_encounter", "__type": "String", "__value": "", "__tile": null, "defUid": 4049, "realEditorValues": [] },
+								{ "__identifier": "action", "__type": "String", "__value": "Activate", "__tile": null, "defUid": 4050, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Activate"]
+								}] },
+								{ "__identifier": "on_activate", "__type": "String", "__value": "world.set_flag red_mesa_blast true", "__tile": null, "defUid": 6861, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.set_flag red_mesa_blast true"]
+								}] },
+								{ "__identifier": "prop", "__type": "String", "__value": "blasting_box", "__tile": null, "defUid": 1522635, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["blasting_box"]
+								}] },
+								{ "__identifier": "requires", "__type": "String", "__value": "not world.flag_set red_mesa_road_open", "__tile": null, "defUid": 1522636, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["not world.flag_set red_mesa_road_open"]
+								}] }
+							]
+						},
+						{
 							"__identifier": "SurfaceChain",
 							"__grid": [34,77],
 							"__pivot": [0,0],
@@ -128582,22 +130320,22 @@
 						},
 						{
 							"__identifier": "PickupSpawn",
-							"__grid": [107,68],
+							"__grid": [103,68],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#8AFF80",
-							"__worldX": 14996,
+							"__worldX": 14932,
 							"__worldY": 1092,
-							"iid": "PickupSpawn-1513386",
+							"iid": "PickupSpawn-1522728",
 							"width": 24,
 							"height": 24,
 							"defUid": 2015,
-							"px": [1716,1092],
+							"px": [1652,1092],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "a coin on the fall", "__tile": null, "defUid": 3039, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "a coin by the fall", "__tile": null, "defUid": 3039, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["a coin on the fall"]
+									"params": ["a coin by the fall"]
 								}] },
 								{ "__identifier": "kind", "__type": "String", "__value": "currency:10", "__tile": null, "defUid": 3040, "realEditorValues": [{
 									"id": "V_String",
