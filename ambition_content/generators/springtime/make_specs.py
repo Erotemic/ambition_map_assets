@@ -90,7 +90,7 @@ CORNICE, ROOF, FRONT = 304, 480, 320
 FRAMES = {
     "ministry": (-344, -492), "academy": (-344, -492), "gallery": (-344, -692), "city_gate": (-272, -396),
     "checkpoint": (-80, -152), "house": (-184, -424), "tree": (-128, -264), "flag": (-56, -304), "lamp": (-52, -192),
-    "notice_s": (-64, -20), "notice_m": (-104, -20), "notice_l": (-138, -20),
+    "notice_s": (-64, -20), "notice_m": (-104, -20), "notice_l": (-138, -20), "notice_xl": (-176, -20),
     "statue": (-132, -376), "fountain": (-168, -184), "hedge_low": (-96, -68), "hedge_high": (-64, -132),
     "topiary": (-76, -180), "pavilion": (-148, -196), "bed": (-120, -60), "weed": (-34, -84), "bench": (-68, -38),
     "rope": (-76, -60), "belt": (-232, -104), "robot": (-60, -160), "robot_astray": (-60, -160),
@@ -108,10 +108,16 @@ def art(kind, x, y, n=""):
     return piece(f"springtime_{kind}", x + dx, y + dy, name=f"springtime_{kind}{n and f'_{n}'}")
 
 
+#: Half of what each board has room for.
+BOARDS = {"s": 60, "m": 100, "l": 134, "xl": 172}
+
+
 def notice(name, x, y, text):
-    """A line of writing on a board of its size, its middle at `x`, `y`."""
-    kind = "s" if len(text) <= 14 else "m" if len(text) <= 26 else "l"
-    return [art(f"notice_{kind}", x, y, name), sign(name, x, y - 12, text, {"s": 118, "m": 198, "l": 266}[kind])]
+    """A line of writing on the smallest board that holds it, its middle at
+    `x`, `y`."""
+    wide = 1.06 * sum(4.5 if c in " .,:'()" else 8.6 if c.isupper() or c.isdigit() else 6.6 for c in text)
+    kind = next((k for k, half in BOARDS.items() if 2 * half - 14 >= wide), "xl")
+    return [art(f"notice_{kind}", x, y, name), sign(name, x, y - 12, text, 2 * BOARDS[kind] - 2)]
 
 
 def apprentice(kind, x, floor, n=""):
@@ -125,7 +131,12 @@ def apprentice(kind, x, floor, n=""):
 def covered(name, x0, x1, y):
     """A walk on the art: on the 16 grid, and no wider than what it stands on."""
     x0, x1 = -(-x0 // 16) * 16, x1 // 16 * 16
-    return ledge(name, x0, y, x1 - x0)
+    return unseen(ledge(name, x0, y, x1 - x0))
+
+
+def unseen(line):
+    """A block that a piece of the art draws: it draws nothing itself."""
+    return line.replace("fields: ( ", 'fields: ( color: "#00000000", ', 1)
 
 
 def chest(name, reward, x, floor):
@@ -166,13 +177,13 @@ def avenue():
         covered("hedge_top", X_HOUSE + 52, X_HOUSE + 236, G - 64),
         covered("booth_roof", X_BOOTH - 70, X_BOOTH + 70, G - 144),
         covered("house_band", X_HOUSE - 160, X_HOUSE + 160, G - 176),
-        ledge("house_balcony", X_HOUSE - 166, G - 256, 96),
+        unseen(ledge("house_balcony", X_HOUSE - 166, G - 256, 96)),
         covered("house_eave", X_HOUSE - 168, X_HOUSE + 168, G - 336),
         *[covered(f"{kind}_cornice", x - FRONT - 16, x + FRONT + 16, G - CORNICE) for kind, x in fronts],
         *[covered(f"{kind}_sign", x - 210, x + 210, G - 368) for kind, x in fronts[1:]],
         ledge("gallery_shelf", X_GALLERY + 208, G - 384, 96),
         *[covered(f"{kind}_roof", x - FRONT + 6, x + FRONT - 6, G - ROOF) for kind, x in fronts],
-        ledge("statue_scaffold", X_STATUE - 58, G - 320, 112),
+        unseen(ledge("statue_scaffold", X_STATUE - 58, G - 320, 112)),
         chest("the weather fund", "currency:60", X_MINISTRY, G - ROOF),
         chest("a gilded finial", "currency:80", X_GALLERY + 246, G - ROOF),
         resident("npc_springtime_kerchief", "springtime_kerchief", X_BOOTH - 112, G),
@@ -181,15 +192,15 @@ def avenue():
         sign("sign_gate", X_GATE, G - 314, "SPRINGTIME", 230),
         sign("sign_gate_low", X_GATE, G - 294, "It is always.", 230),
         *notice("sign_check", X_BOOTH - 6, G - 166, "PLEASE BE DRY"),
-        sign("sign_ministry", X_MINISTRY, G - 366, "MINISTRY OF SEASONS", 400),
-        sign("sign_ministry_low", X_MINISTRY, G - 346, "Autumn was tried, and found guilty.", 400),
+        sign("sign_ministry", X_MINISTRY, G - 361, "MINISTRY OF SEASONS", 400),
+        sign("sign_ministry_low", X_MINISTRY, G - 343, "Autumn was tried, and found guilty.", 400),
         *notice("sign_ministry_door", X_MINISTRY, G - 146, "Staff only. Closed for spring."),
         sign("sign_statue", X_STATUE, G - 82, "THE LEADER", 124),
         *notice("sign_statue_low", X_STATUE, G - 12, "The likeness is being improved."),
-        sign("sign_academy", X_ACADEMY, G - 366, "THE ACADEMY", 400),
-        sign("sign_academy_low", X_ACADEMY, G - 346, "Founded before us. Improved since.", 400),
-        sign("sign_gallery", X_GALLERY, G - 256, "THE STATE GALLERY", 360),
-        sign("sign_gallery_low", X_GALLERY, G - 236, "Silence is included.", 360),
+        sign("sign_academy", X_ACADEMY, G - 361, "THE ACADEMY", 400),
+        sign("sign_academy_low", X_ACADEMY, G - 343, "Founded before us. Improved since.", 400),
+        sign("sign_gallery", X_GALLERY, G - 251, "THE STATE GALLERY", 360),
+        sign("sign_gallery_low", X_GALLERY, G - 233, "Silence is included.", 360),
         *notice("sign_election", 990, G - 112, "ELECTION TODAY. RESULTS YESTERDAY."),
     ]
     return build(rid, e, (AVENUE_X, TOP), (w, H), "SPRINGTIME", **WIDE)
@@ -223,7 +234,7 @@ def gardens():
         *[covered(f"hedge_{n}", x - (92 if kind == "low" else 60), x + (92 if kind == "low" else 60), G - (64 if kind == "low" else 128))
           for n, (x, kind) in enumerate(HEDGES[1:])],
         # The last hedge is solid: it is meant to end the walk.
-        solid("last_hedge", HEDGES[0][0] - 56, G - 128, 112, 128),
+        unseen(solid("last_hedge", HEDGES[0][0] - 56, G - 128, 112, 128)),
         covered("pavilion_step", 1400 - 128, 1400 + 128, G - 16),
         covered("pavilion_roof", 1400 - 140, 1400 + 140, G - 160),
         covered("fountain_rim", 2200 - 160, 2200 + 160, G - 48),
@@ -299,7 +310,7 @@ def ministry():
         solid("ceiling", 0, 0, w, 32),
         solid("west_wall", 0, 32, WALL, g - 32),
         solid("east_wall", w - WALL, 32, WALL, g - 32),
-        *[solid(f"cabinet_{n}", x - 32, g - 96, 64, 96) for n, x in enumerate(CABINETS)],
+        *[unseen(solid(f"cabinet_{n}", x - 32, g - 96, 64, 96)) for n, x in enumerate(CABINETS)],
         *[solid(f"walkway_{n}", x0, g - 224, x1 - x0, 16) for n, (x0, x1) in enumerate(WALKWAY)],
         door("ministry_door", "out to the Avenue", 72, g, AVENUE, "avenue_ministry_door"),
         door("ministry_window", "to the roof", 2300, g, AVENUE, "avenue_ministry_window", bidirectional=False),
