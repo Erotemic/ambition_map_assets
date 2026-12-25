@@ -18,4 +18,13 @@ BLURB = {
     "unfinished_site_office": (
         "WHERE: the Site Office, in the cabin on the Staging Area. WHEN: stand-up.",
         "FACT: three gauges set the dimension's gravity, weather and layers."),
+    "mara_town": (
+        "WHERE: Mara Town, on the finished corner past the Draft. WHEN: a quiet, competent evening.",
+        "FACT: there is one house here, five times; and one name, more often than that."),
+    "mara_tavern": (
+        "WHERE: the Copper Cog, in the third house of Mara Town. WHEN: after a long shift of engineering.",
+        "FACT: the pipe on the wall comes out of itself and goes back in."),
+    "mara_light": (
+        "WHERE: the Light, east of Mara Town, over the void. WHEN: the light is lit all day.",
+        "FACT: there is no sea."),
 }

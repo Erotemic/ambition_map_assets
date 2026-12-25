@@ -11,10 +11,10 @@ The world file is `unfinished.ldtk`. The gate (address INSTALLING) stands
 in the Staging Area. The Staging Area and the Draft join by an edge; the
 Site Office is the cabin's inside, so its way in is a door:
 
-      door
- [the Site Office]
-        |
- [ the Staging Area ] ==== [ the Draft ]
+      door                                       door
+ [the Site Office]                            [the Copper Cog]
+        |                                          |
+ [ the Staging Area ] ==== [ the Draft ] ==== [ Mara Town ] ==== [ the Light ]
                              (the void under it)
 
 - `unfinished_staging`: the gate and terminal; the site cabin and its door;
@@ -25,6 +25,11 @@ Site Office is the cabin's inside, so its way in is a door:
   4(c); the outlines between are drawings and hold nothing; a built corner
   at the east end with a chest. Bugs on the ground. The void is a hazard.
 - `unfinished_site_office`: the gauges, the backlog, the Placeholder.
+- `mara_town`: the town at the finished corner. One house, built five times,
+  with a walk over the balconies and the roofs; the clock tower; the Works,
+  a train of gears that drives nothing. Each resident is Mara.
+- `mara_tavern`: the inside of the third house.
+- `mara_light`: the lighthouse over the void, with a scaffold up to its lamp.
 
 The robot's numbers (`district_kit`): a jump rises 83, a jump and a double
 jump 139; a step of 64 is one jump, 128 a double jump.
@@ -50,7 +55,7 @@ from district_kit import WALL, WORLDS, door, edge, ensure_world, entity, ledge, 
 
 import gates  # noqa: E402
 from blurbs import BLURB  # noqa: E402
-from props import scenery  # noqa: E402
+from props import CLOCK_X, HOUSES, LIGHT_FLOOR, LIGHT_X, TOWN_FLOOR, WORKS, scenery  # noqa: E402
 
 WORLD = WORLDS / "unfinished.ldtk"
 GENERATOR = "game/ambition_map_assets/ambition_content/generators/unfinished/make_specs.py"
@@ -59,6 +64,9 @@ UID_OFFSET = 1900000
 STAGING = "unfinished_staging"
 DRAFT = "unfinished_draft"
 OFFICE = "unfinished_site_office"
+TOWN = "mara_town"
+TAVERN = "mara_tavern"
+LIGHT = "mara_light"
 
 BG = "#C8CED8"
 MUSIC = "something_worth_building"
@@ -70,6 +78,9 @@ ROOMS_AT = {
     STAGING: ((0, 0), (2400, 768)),
     DRAFT: ((2400, 0), (2400, 1152)),
     OFFICE: ((608, -640), (1280, 576)),
+    TOWN: ((4800, -384), (3600, 1152)),
+    TAVERN: ((6000, -1104), (1280, 576)),
+    LIGHT: ((8400, -768), (1600, 1536)),
 }
 
 #: The Staging Area (`targets/props/unfinished_props.py` draws to these).
@@ -98,6 +109,16 @@ VOID_TOP = 1120
 #: The Site Office.
 OFFICE_FLOOR = 512
 OFFICE_WORKTOP = 432
+#: Mara Town (`targets/props/mara_town_props.py` draws to these). A walk is
+#: so far over the ground.
+BALCONY, BRACKET, ROOF = 128, 224, 288
+CLOCK_WALKS = (128, 256, 384)
+CLOCK_EAVE = 560
+TAVERN_HOUSE = 2
+#: The Light.
+LIGHT_CLIFF = 1200
+LIGHT_GALLERY = 832
+LIGHT_CLIMB = ((640, 1296), (520, 1184), (640, 1072), (520, 960), (640, 848), (520, 736), (640, 656))
 
 
 def blurb(rid, x):
@@ -107,6 +128,13 @@ def blurb(rid, x):
         w = len(text) * 9 + 24
         out.append(entity("DebugLabel", x - w // 2, 64 + n * 24, w, 24, name=f"{rid}_blurb_{n}", text=text, category="Room"))
     return out
+
+
+def covered(name, x0, x1, y):
+    """A walk that the art at `x0` to `x1` covers. The game draws a deck on the
+    cells of a walk, so the walk is on the cells that are all behind the art."""
+    left, right = -(-x0 // 16) * 16, x1 // 16 * 16
+    return ledge(name, left, y, right - left)
 
 
 def chest(name, reward, x, floor):
@@ -177,9 +205,10 @@ def draft():
         sign("draft_sign_idea", 1800, 820, "NOT YET BUILT. PLEASE DO NOT STAND ON THE IDEA.", 460),
         # The built corner at the east end.
         solid("built_corner", CORNER, FLOOR, w - CORNER, h - FLOOR),
-        solid("east_wall", w - WALL, 0, WALL, FLOOR),
+        solid("east_wall", w - WALL, 0, WALL, FLOOR - 96),
+        edge("draft_to_mara_town", "east, to Mara Town", w - WALL, FLOOR, TOWN, "mara_town_to_draft"),
         chest("a finished corner", "currency:40", 2280, FLOOR),
-        sign("draft_sign_edge", 2300, 450, "EDGE OF THE DRAFT", 160),
+        sign("draft_sign_edge", 2300, 450, "MARA TOWN, 1", 160),
         # The void.
         entity("HazardBlock", GROUND_END, VOID_TOP, CORNER - GROUND_END, h - VOID_TOP, name="the void"),
         sign("draft_sign_void", 1400, 1060, "THE VOID (RESERVED)", 300),
@@ -230,7 +259,97 @@ def site_office():
                  extra='\n    backdrop: "unfinished",')
 
 
-ROOMS = (staging, draft, site_office)
+def mara_town():
+    rid = TOWN
+    w, h = ROOMS_AT[rid][1]
+    g = TOWN_FLOOR
+    clock = CLOCK_X
+    x0, x1 = WORKS
+    e = [
+        solid("ground", 0, g, w, h - g),
+        solid("west_wall", 0, 0, WALL, g - 96),
+        solid("east_wall", w - WALL, 0, WALL, g - 96),
+        edge("mara_town_to_draft", "west, to the Draft", 0, g, DRAFT, "draft_to_mara_town"),
+        edge("mara_town_to_light", "east, to the Light", w - WALL, g, LIGHT, "mara_light_to_town"),
+        start(rid, 90, g),
+        # The upper way: a balcony and a roof edge on each house, and a
+        # bracket between two houses to get from one to the other.
+        *[covered(f"balcony_{n}", x - 184, x + 184, g - BALCONY) for n, x in enumerate(HOUSES)],
+        *[covered(f"roof_edge_{n}", x - 190, x + 190, g - ROOF) for n, x in enumerate(HOUSES)],
+        *[ledge(f"bracket_{n}", (a + b) // 2 - 36, g - BRACKET, 72)
+          for n, (a, b) in enumerate(zip(HOUSES, HOUSES[1:])) if b - a < 500],
+        # The clock tower's bands, its service steps and its eave.
+        *[covered(f"clock_band_{n}", clock - 98, clock + 98, g - up) for n, up in enumerate(CLOCK_WALKS)],
+        ledge("clock_step_west", clock - 168, g - 464, 64),
+        ledge("clock_step_east", clock + 104, g - 464, 64),
+        covered("clock_eave", clock - 104, clock + 104, g - CLOCK_EAVE),
+        chest("a spare gear", "currency:40", clock - 38, g - CLOCK_EAVE),
+        # The Works.
+        ledge("works_step", x0 - 96, g - 112, 80),
+        ledge("works_deck", x0, g - 224, x1 - x0),
+        door("mara_town_tavern_door", "into the Copper Cog", HOUSES[TAVERN_HOUSE] - 116, g, TAVERN, "mara_tavern_door"),
+        # Everyone who lives here.
+        resident("npc_mara_warden", "mara_warden", 320, g),
+        resident("npc_mara_voss", "mara_voss", HOUSES[0] + 60, g),
+        resident("npc_mara_vance", "mara_vance", HOUSES[1] + 60, g),
+        resident("npc_mara_subclause", "mara_subclause", clock + 70, g, w=28, h=40),
+        resident("npc_mara_voss", "mara_voss_other", HOUSES[3] + 60, g),
+        sign("mara_sign_gate", 200, g - 264, "MARA TOWN", 160),
+        sign("mara_sign_population", 200, g - 211, "POP.: MARA", 150),
+        sign("mara_sign_0", HOUSES[0], g - 154, "VOSS & VANCE. CLOCKS AND GEARS.", 340),
+        sign("mara_sign_1", HOUSES[1], g - 154, "VANCE & VOSS. LIBRARY AND GEARS.", 340),
+        sign("mara_sign_2", HOUSES[2], g - 154, "THE COPPER COG. ALE AND GEARS.", 340),
+        sign("mara_sign_3", HOUSES[3], g - 154, "VOSS & VOSS. GEARS AND GEARS.", 340),
+        sign("mara_sign_4", HOUSES[4], g - 154, "TO LET. WOULD SUIT A MARA.", 340),
+        sign("mara_sign_works", (x0 + x1) // 2, g - 298, "THE WORKS. DO NOT STOP IT.", 400),
+        sign("mara_sign_works_why", (x0 + x1) // 2, g - 272, "WE DO NOT KNOW WHAT IT DOES.", 400),
+    ]
+    return build(rid, e, "MARA TOWN", "unfinished")
+
+
+def mara_tavern():
+    rid = TAVERN
+    w, h = ROOMS_AT[rid][1]
+    g = OFFICE_FLOOR
+    e = [
+        solid("floor", 0, g, w, h - g),
+        solid("ceiling", 0, 0, w, 32),
+        solid("west_wall", 0, 32, WALL, g - 32),
+        solid("east_wall", w - WALL, 32, WALL, g - 32),
+        door("mara_tavern_door", "out to Mara Town", 64, g, TOWN, "mara_town_tavern_door"),
+        start(rid, 150, g),
+        *[covered(f"tavern_table_{n}", x - 70, x + 70, g - 64) for n, x in enumerate((300, 560))],
+        covered("tavern_bar", 748, 1212, g - 80),
+        resident("npc_mara_elara", "mara_elara", 700, g),
+        sign("tavern_sign_menu", 900, 226, "TODAY: STEW. TOMORROW: STEW (RESILIENT).", 400),
+    ]
+    return build(rid, e, "THE COPPER COG", "unfinished", parallax_theme="unfinished_office",
+                 extra='\n    backdrop: "unfinished",')
+
+
+def mara_light():
+    rid = LIGHT
+    w, h = ROOMS_AT[rid][1]
+    g, x = LIGHT_FLOOR, LIGHT_X
+    e = [
+        solid("cliff", 0, g, LIGHT_CLIFF, h - g),
+        solid("west_wall", 0, 0, WALL, g - 96),
+        solid("east_wall", w - WALL, 0, WALL, h),
+        edge("mara_light_to_town", "west, to Mara Town", 0, g, TOWN, "mara_town_to_light"),
+        start(rid, 90, g),
+        *[ledge(f"light_climb_{n}", left, top, 100) for n, (left, top) in enumerate(LIGHT_CLIMB)],
+        covered("light_gallery", x - 104, x + 104, g - LIGHT_GALLERY),
+        chest("the oil money", "currency:60", x + 22, g - LIGHT_GALLERY),
+        resident("npc_mara_elias", "mara_elias", 470, g),
+        sign("light_sign_keeper", 860, g - 124, "THE KEEPER IS IN", 200),
+        sign("light_sign_boat", 260, g - 130, "BOATS FOR HIRE. ASK ABOUT THE SEA.", 340),
+        entity("HazardBlock", LIGHT_CLIFF, h - 32, w - LIGHT_CLIFF - WALL, 32, name="the void"),
+        sign("light_sign_void", 1400, h - 80, "THE VOID (RESERVED)", 300),
+    ]
+    return build(rid, e, "THE LIGHT", "unfinished_void")
+
+
+ROOMS = (staging, draft, site_office, mara_town, mara_tavern, mara_light)
 
 
 def main(argv):
