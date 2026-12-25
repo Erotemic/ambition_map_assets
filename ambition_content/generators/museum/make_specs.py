@@ -30,9 +30,10 @@ MAY_ATTRIBUTION = "Likely GPT-5.5"
 # Select the work for this release. The other works go to the open stores.
 FEATURED = "shark"
 COLLECTION = {
-    "shark": ("Burning Flying Shark", "2026-05-16", MAY_ATTRIBUTION, 216),
-    "watch": ("Lookout and Navigator", "2026-05-21", "Claude Opus 4.7", 280),
-    "command": ("Admiral and Quartermaster", "2026-05-21", "Claude Opus 4.7", 280),
+    "shark": ("Burning Flying Shark", "2026-05-16", MAY_ATTRIBUTION, (216, 152)),
+    "watch": ("Lookout and Navigator", "2026-05-21", "Claude Opus 4.7", (280, 152)),
+    "command": ("Admiral and Quartermaster", "2026-05-21", "Claude Opus 4.7", (280, 152)),
+    "galwah": ("Galwah at the Lectern", "2026-05-23", "Artist unknown", (96, 120)),
 }
 
 
@@ -45,8 +46,8 @@ def plaque(key, x, y, width, lines):
 
 
 def hang(key, x, bottom, scale):
-    title, date, credit, width = COLLECTION[key]
-    w, h = round(width * scale), round(152 * scale)
+    title, date, credit, (width, height) = COLLECTION[key]
+    w, h = round(width * scale), round(height * scale)
     yield prop(title, f"museum_{key}", x - w // 2, bottom - h, w, h)
     yield from plaque(key, x, bottom + 16, 272, [
         ("label", title), ("credit", f"{date}  {credit}"),
@@ -81,7 +82,8 @@ def storeroom(w, floor):
     yield from plaque("stores", w // 2, 95, 320, [("title", "OPEN STORES   |   Reserve collection")])
     for i, key in enumerate(k for k in COLLECTION if k != FEATURED):
         x = 320 + i * 480
-        yield prop(f"lamp {i}", "art_palace_catwalk_lamp_amber", x - 40, 32, 80, 100)
+        if x != w // 2:
+            yield prop(f"lamp {i}", "art_palace_catwalk_lamp_amber", x - 40, 32, 80, 100)
         yield from hang(key, x, floor - 212, 1.25)
         yield prop(f"packing case {i}", "unfinished_shipping_crate", x - 74, floor - 72, 88, 72)
         yield prop(f"sea chest {i}", "unfinished_small_crate", x + 14, floor - 48, 60, 48)
@@ -291,9 +293,10 @@ def main():
         print(spec)
     if "--apply" not in sys.argv:
         return 0
-    # Move the east rooms first to clear space for a new gallery.
+    # Move the outer rooms first so that each wing can grow.
+    order = paths[:len(WEST)] + paths[len(WEST):][::-1]
     return (ensure_world(WORLD, 2100000)
-            or make_rooms(WORLD, paths[::-1])
+            or make_rooms(WORLD, order)
             or run("validate", str(WORLD))[0])
 
 
