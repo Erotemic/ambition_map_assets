@@ -354,14 +354,15 @@ HOUSE_STEPS = ((800, 864, 400), (864, 928, 352))
 HOUSE_LOFT = (928, 1264, 304)
 #: Her dogs (Jon, 2026-12-17 and 2026-12-25: "there should be a bunch of
 #: dogs", the robot dogs with them): (character, x, prompt). Each roams the
-#: floor with the companion's brain.
+#: floor with the companion's brain. Their own talk (`ninja_village.yarn`)
+#: offers no booties: those are Castle Godwin's (Jon, 2026-12-25).
 HOUSE_DOGS = (("dog_honey", 300, "Greet the dog"), ("robot_fetch", 630, "Greet the robot dog"), ("dog_roadie", 740, "Greet the dog"),
               ("robot_bolt", 960, "Greet the robot dog"), ("dog_bezoar", 1060, "Greet the dog"), ("robot_trek", 1150, "Greet the robot dog"))
 
 
 def house():
     """Morinu's house inside (Jon, 2026-12-17: Scout may enter). Floor 448,
-    under a low roof. By the door, the shelf of sandals and booties; the
+    under a low roof. By the door, the shelf of sandals and toys; the
     hearth and her tea; the desk where she writes her talismans, and the
     talismans drying over it; her arms on the wall. The step chest goes up to
     the loft she sleeps on, and under the loft the robot dogs charge. The
@@ -382,7 +383,7 @@ def house():
         solid("east_wall", w - WALL, top, WALL, g - top),
         door("morinu_house_door", "out to the street", 40, g, STREET, "street_morinu_house_door"),
         start(rid, 128, g),
-        at("morinu_bootie_shelf", 190, g - 52, 96, 52),
+        at("morinu_door_shelf", 190, g - 52, 96, 52),
         at("morinu_arms_rack", 174, 196, 132, 84, HUNG_BACK_Z),
         at("morinu_tea_table", 334, g - 48, 132, 48),
         at("morinu_hearth", 512, g - 24, 96, 24),
@@ -401,7 +402,7 @@ def house():
         at("morinu_dog_bed", 616, g - 26, 92, 26, name="morinu_dog_bed_hearth"),
         at("morinu_dog_bowls", 1010, g - 20, 104, 20, -30.0),
         resident("npc_ninja_morinu", "ninja_village_morinu", 482, g),
-        *[entity("NpcSpawn", x - 32, g - 64, 64, 64, character_id=f"npc_{dog}", prompt=prompt, dialogue_id=f"hall_npc_{dog}",
+        *[entity("NpcSpawn", x - 32, g - 64, 64, 64, character_id=f"npc_{dog}", prompt=prompt, dialogue_id=f"ninja_village_{dog}",
                  patrol_radius=250.0, brain_override="companion_dog_roam") for dog, x, prompt in HOUSE_DOGS],
     ]
     return build(rid, e, "MORINU'S HOUSE", bg=INTERIOR_BG, parallax_theme=INTERIOR_THEME)
