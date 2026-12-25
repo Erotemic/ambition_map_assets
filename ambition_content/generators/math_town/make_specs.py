@@ -495,7 +495,10 @@ def gate_hall():
     e = [
         # The arrivals hall's furniture (`targets/props/math_hall_props.py`,
         # drawn on this room's numbers): first, so it draws behind the gate.
-        framed("hall_lamps", "math_hall_lamps", 0, 48),
+        # East of the arch only the short lamp: the departures board is under it.
+        *[framed(f"hall_lamp_{n}", f"math_{solid_kind}_lamp", x - 64, 48)
+          for n, (solid_kind, x) in enumerate((("cube", 200), ("octahedron", 480), ("icosahedron", 930), ("cube", 1235)))],
+        *[framed(f"hall_banner_{glyph}", f"math_{glyph}_banner", x - 46, 48) for glyph, x in (("pi", 340), ("infinity", 800), ("sigma", 1070))],
         framed("hall_west", "math_hall_west", 16, 300),
         framed("hall_east", "math_hall_east", 1150, 300),
         solid("floor_west", 0, floor, HANOI_SHAFT[0], 64),
