@@ -404,7 +404,7 @@ WAITS_FOR_A_SCENE = {"npc_hobford_widdershins"}
 
 
 def npc(character, dialogue, prompt, x, floor, brain=None, w=32, h=48, present_when=None):
-    if brain == "stand_still" and character in RESIDENTS - WAITS_FOR_A_SCENE:
+    if brain in ("stand_still", "turn_to_visitors") and character in RESIDENTS - WAITS_FOR_A_SCENE:
         raise SystemExit(f"{character} has a day in npc_lives.ron: a brain that stands still never gets there")
     fields = dict(character_id=character, prompt=prompt, dialogue_id=dialogue)
     if brain:
@@ -1142,7 +1142,7 @@ def lower_meadow():
             brain="stand_still"),
         *stake_board("lower_meadow_hobford", 180, g, "HOBFORD", "ACROSS THE FORD"),
         npc("npc_authority_soldier_female", "outpost_road_guard", "Talk to the trooper", 2520, g,
-            brain="stand_still", present_when="world.flag_set intro_creator_dead"),
+            brain="turn_to_visitors", present_when="world.flag_set intro_creator_dead"),
         *[sheep(x, g) for x in (318, 1552)],
         *[part for x, width, height in steps for part in (
             solid(f"field_wall_{x}", x, g - height, width, height),
@@ -1242,8 +1242,8 @@ def garrison(floor):
                      name=f"garrison stores {row}{n}") for row in range(2) for n in range(2)],
         ledge("garrison_stores", 512, floor - 64, 64),
         entity("PickupSpawn", house + 300, floor - up - 28, 24, 24, name="a coin from a wet pocket", kind="currency:5"),
-        npc("npc_authority_sergeant", "outpost_sergeant", "Talk to the sergeant", 640, floor, brain="stand_still"),
-        npc("npc_authority_cadet", "outpost_cadet", "Talk to the cadet", 696, floor, brain="stand_still"),
+        npc("npc_authority_sergeant", "outpost_sergeant", "Talk to the sergeant", 640, floor, brain="turn_to_visitors"),
+        npc("npc_authority_cadet", "outpost_cadet", "Talk to the cadet", 696, floor, brain="turn_to_visitors"),
     ]
 
 
@@ -1835,7 +1835,7 @@ def millstream():
         front("millstream_goose_cottage", 231, g),
         object_art("hill_pond_rod", 284, g + 8, 103, 40, name="Goose's spare rod"),
         npc("faerie_neutral", "fantasy_stream_faerie", "Talk to the stream faerie", 362, g - 22,
-            brain="stand_still", w=24, h=32),
+            brain="turn_to_visitors", w=24, h=32),
         solid("hollow_roof", 420, g, s0 - 420, 16),
         solid("hollow_floor", 420, s_bed, s0 - 420, h - s_bed),
         entity("BreakablePlatform", s0 - 16, g + 16, 16, s_bed - g - 16, id="millstream_cracked_wall",
@@ -2252,7 +2252,7 @@ def woods():
                  brain_override="patrol_peaceful") for n, x in enumerate((820, 980), start=1)],
         slug(rid, 1, gx1 + 120, g),
         npc("faerie", "fantasy_woodland_faerie", "Talk to the woodland faerie", 1290, g - 22,
-            brain="stand_still", w=24, h=32),
+            brain="turn_to_visitors", w=24, h=32),
         *[part for n, (x, y) in enumerate(HOLLOW) for part in shelf(f"hollow_oak_{n}", x, y, 96)],
         piece("hill_woods_hollow_oak", 1440, 20),
         entity("PickupSpawn", 1740, HOLLOW[-1][1] - 28, 24, 24, name="a can of oil", kind="health:2"),
@@ -2623,7 +2623,7 @@ def east_farm():
         piece("farm_fish_leap", 1452, bank + 12 - 66, name="a trout"),
         piece("farm_scarecrow", 2184, g - 118, name="the scarecrow"),
         npc("cow", "hobford_cow", "Look at the cow", 100, g, brain="stand_still", w=96, h=60),
-        npc("npc_hobford_burdock", "hobford_burdock", "Talk to Burdock", 690, g, brain="stand_still", w=52, h=30),
+        npc("npc_hobford_burdock", "hobford_burdock", "Talk to Burdock", 690, g, brain="turn_to_visitors", w=52, h=30),
         house_prop("hill_pond_rod", 1142, bank + 13, 184, 70, name="anvil_pond_rod", structure=True),
         house_prop("hill_pond_rod", 1234, bank + 13, 184, 70, name="goose_pond_rod", structure=True),
         mark("hobford_pond_west", 1120, bank - 1),
@@ -2781,7 +2781,7 @@ def moor():
         enemy("moor_cut_rat", "giant_rat", 824, g, 44, 30),
         # Eli, a barrow boy with his barrow at the Barrows' door: candles,
         # string and chalk for the people who go in.
-        npc("npc_moor_eli", "moor_eli", "Talk to Eli", ELI_X, g, brain="stand_still"),
+        npc("npc_moor_eli", "moor_eli", "Talk to Eli", ELI_X, g, brain="turn_to_visitors"),
         # The stone row: old stones before the mound, up a knoll in hops.
         solid("row_knoll", ROW_KNOLL[0], ROW_KNOLL[2], ROW_KNOLL[1] - ROW_KNOLL[0], h - ROW_KNOLL[2]),
         *[solid(f"stone_row_{n}", x, y - 48, 48, 48) for n, (x, y) in enumerate(STONE_ROW)],
@@ -3740,7 +3740,7 @@ def mountain_shelter():
         torch("shelter_door_lamp", 170, 260),
         npc("npc_fantasy_wayfarer", "fantasy_wayfarer", "Talk to Anwen", 327, g),
         npc("faerie_trail", "fantasy_shelter_faerie", "Talk to the trail faerie", 710, g + 12,
-            brain="stand_still", w=24, h=32),
+            brain="turn_to_visitors", w=24, h=32),
         object_art("fantasy_strata", 590, g + 32, 144, 112),
         sign("shelter_mark", 365, 235, "KEEP A LOG DRY FOR THE NEXT TRAVELER.", 360),
         torch("shelter_fire", 225, 283), torch("shelter_far_lamp", 843, 260),
@@ -3808,7 +3808,7 @@ def brackenford():
         solid("brackenford_well_curb", 1120, g - 48, 64, 48),
         entity("PickupSpawn", 1680, g - 112 - 28, 24, 24, name="a coin from the gutter", kind="currency:3"),
         npc("faerie_trail", "fantasy_alder_faerie", "Talk to the roof faerie", 1780, g - 140,
-            brain="stand_still", w=24, h=32),
+            brain="turn_to_visitors", w=24, h=32),
         npc("dwarf_wayfarer", "fantasy_alder_farrier", "Talk to the farrier", 1981, g, w=37, h=53),
         npc("minotaur", "fantasy_brackenford_minotaur", "Talk to the minotaur", 672, g, w=48, h=88),
         # The mouth of the dragon's cave, in the hill between the cottage and

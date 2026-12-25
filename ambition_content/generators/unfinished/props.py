@@ -32,6 +32,42 @@ def cables() -> list[str]:
     return [prop(f"crane_cable_{n}", "unfinished_crane_cable", x - 1.5, top, 3, foot - top, draw="Structure") for n, (x, foot) in enumerate(CABLES)]
 
 
+#: Mara Town: the ground, the middle of each house and of the clock tower, and
+#: the sides of the Works.
+TOWN_FLOOR = 1024
+HOUSES = (560, 1000, 1840, 2280, 2720)
+CLOCK_X = 1420
+WORKS = (3070, 3480)
+#: The Light.
+LIGHT_FLOOR, LIGHT_X = 1408, 860
+
+#: The top left of a frame that `targets/props/mara_town_props.py` draws from
+#: its middle and its ground.
+MARA_FRAMES = {
+    "mara_house": (-204, -444), "mara_clock_tower": (-120, -720), "mara_clock_hands": (-48, -48),
+    "mara_gatehouse": (-136, -312), "mara_gear_large": (-82, -82), "mara_gear_small": (-42, -42),
+    "mara_lighthouse": (-128, -1032), "mara_light_beam": (-700, -92), "mara_rowboat": (-116, -106),
+    "mara_tavern_table": (-76, -88), "mara_works_board": (-208, -80),
+}
+#: How far apart the middles of a large and a small gear in mesh are.
+MESH = 111
+
+
+def mara(kind, x, y):
+    left, top = MARA_FRAMES[f"mara_{kind}"]
+    return f"mara_{kind}", x + left, y + top
+
+
+def gears(x, y, *steps):
+    """A large gear at (x, y), then a gear in mesh with the last one for each
+    step: a direction, `(1, 0)` or `(0, -1)`. The sizes alternate."""
+    out = [mara("gear_large", x, y)]
+    for n, (dx, dy) in enumerate(steps):
+        x, y = x + dx * MESH, y + dy * MESH
+        out.append(mara("gear_large" if n % 2 else "gear_small", x, y))
+    return out
+
+
 #: Room -> [(kind, frame x, frame y)], furthest back first.
 SCENERY = {
     "unfinished_staging": [
@@ -55,6 +91,27 @@ SCENERY = {
         ("unfinished_gauges", 180, 32),
         ("unfinished_backlog", 920, 160),
     ],
+    "mara_town": [
+        mara("gatehouse", 200, TOWN_FLOOR),
+        *gears(1248, TOWN_FLOOR - 86, (0, -1)),
+        *gears(1592, TOWN_FLOOR - 86, (0, -1)),
+        mara("clock_tower", CLOCK_X, TOWN_FLOOR),
+        mara("clock_hands", CLOCK_X, TOWN_FLOOR - 468),
+        *[mara("house", x, TOWN_FLOOR) for x in HOUSES],
+        *gears(WORKS[0] + 90, TOWN_FLOOR - 112, (1, 0), (1, 0)),
+        mara("works_board", sum(WORKS) // 2, TOWN_FLOOR - 224),
+    ],
+    "mara_tavern": [
+        ("mara_tavern_wall", 0, 0),
+        mara("tavern_table", 300, 512),
+        mara("tavern_table", 560, 512),
+        ("mara_tavern_bar", 744, 276),
+    ],
+    "mara_light": [
+        mara("light_beam", LIGHT_X, LIGHT_FLOOR - 886),
+        mara("lighthouse", LIGHT_X, LIGHT_FLOOR),
+        mara("rowboat", 260, LIGHT_FLOOR),
+    ],
 }
 
 
@@ -64,6 +121,12 @@ SCENERY = {
 SUPPORTS = {
     "unfinished_staging": [
         (1648, 340, 672, 300),  # unfinished_scaffold
+    ],
+    "mara_town": [
+        (WORKS[0] - 96, TOWN_FLOOR - 224, WORKS[1] - WORKS[0] + 96, 224),
+    ],
+    "mara_light": [
+        (520, 640, 220, LIGHT_FLOOR - 640),
     ],
 }
 
