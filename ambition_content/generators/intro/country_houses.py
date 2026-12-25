@@ -70,7 +70,7 @@ def resident(character, dialogue, name, x, floor=FLOOR, *, w=32, h=52, roam=Fals
     fields = {"present_when": present_when} if present_when else {}
     return entity("NpcSpawn", x - w // 2, floor - h, w, h, character_id=character,
                   dialogue_id=dialogue, prompt=name,
-                  brain_override=brain or ("townsfolk_roam" if roam else "stand_still"),
+                  brain_override=brain or ("townsfolk_roam" if roam else "turn_to_visitors"),
                   **fields)
 
 
