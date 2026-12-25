@@ -822,7 +822,7 @@ def studio():
         easel(2, 232, g, "_fruit_begun"),
         prop("still_life_sitter", "art_fruit_stand", 308, g - 80, 48, 80),
         easel(4, 368, g, "_block"),
-        sign("studio_sign_class", 292, g - 150, "STILL LIFE CLASS: paint what you see", 300),
+        sign("studio_sign_class", 405, g - 124, "STILL LIFE CLASS: paint what you see", 300),
         pots(1, 640, g),
         sign("studio_sign_map", 800, 140, "WEST: STORIES. UP: THE STAGE. EAST: MUSIC. DOWN: THE MAKERS.", 600),
         sign("studio_sign", 800, 90, "THE CURATOR'S STUDIO: work in progress, all of it", 460),
