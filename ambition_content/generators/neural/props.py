@@ -30,7 +30,8 @@ SCENERY = {
         ("neural_training_bypass", 866, 934),
         ("neural_red_herring_board", 1540, 580),
         ("neural_weights_racks", 1950, 600),
-        ("neural_logic_gates", 1040, 830),
+        ("neural_and_gate", 1040, 920),
+        ("neural_or_gate", 1200, 840),
         ("neural_weights_circuit_walk", 1392, 675),
     ],
     "neural_echo_chamber": [
