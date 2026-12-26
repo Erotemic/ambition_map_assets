@@ -58,8 +58,8 @@ def walk(style, name, x, y, w):
 
 
 def painted(line):
-    """The art of the building has this door in it."""
-    return line.replace('activation: "Door"', 'activation: "Door", presentation: "SceneLabel"')
+    """The art of the building has this door in it, so the room draws none."""
+    return line.replace('activation: "Door"', 'activation: "Door", presentation: "SceneArt"')
 
 
 def way_out(*args):
