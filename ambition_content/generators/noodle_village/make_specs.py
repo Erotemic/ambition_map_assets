@@ -307,7 +307,7 @@ def market():
         # Chairman Quison's arena is behind the red arch, under the racks.
         piece("noodle_arena_entrance", ARENA_DOOR_X - 56, g - 224),
         door("market_arena_door", "into the Kitchen Arena", ARENA_DOOR_X, g, ARENA, "arena_door"),
-        sign("market_sign_quison", ARENA_DOOR_X + 24, g - 262, "KITCHEN ARENA: CHAIRMAN QUISON PRESIDES", 420),
+        sign("market_sign_quison", ARENA_DOOR_X + 24, g - 296, "KITCHEN ARENA: CHAIRMAN QUISON PRESIDES", 420),
     ]
     return build(rid, e + [blurb(rid, "The market of Brothlehem, where the noodles hang to dry. Climbing on the "
                                  "racks is not allowed. The racks are the only way to the roofs.", w // 2, 72)],
