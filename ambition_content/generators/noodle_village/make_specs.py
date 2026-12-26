@@ -111,6 +111,7 @@ BIOME = "noodly"
 BG = "#15131F"
 VILLAGE_MUSIC = "pastafarian"
 WAY_MUSIC = "ai_dente"
+ARENA_MUSIC = "allez_quison"
 VOLCANO_MUSIC = "pasta_la_vista"
 CRATER_MUSIC = "spaghetti_western"
 
@@ -400,7 +401,7 @@ def kitchen_arena():
         sign("arena_sign", 788, 44, "THE KITCHEN ARENA. TODAY'S SECRET INGREDIENT: NOODLES.", 560),
     ]
     # The whole of the contest is in one view.
-    return build(rid, e, "THE KITCHEN ARENA", VILLAGE_MUSIC, zoom=2.0)
+    return build(rid, e, "THE KITCHEN ARENA", ARENA_MUSIC, zoom=2.0)
 
 
 # ------------------------------------------------------- the Pilgrims' Way
