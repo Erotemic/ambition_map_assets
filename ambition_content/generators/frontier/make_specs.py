@@ -68,6 +68,7 @@ import capital_wards  # noqa: E402
 import gates  # noqa: E402
 import high_country  # noqa: E402
 import brine_mills  # noqa: E402
+import night_mail  # noqa: E402
 import rail_belt  # noqa: E402
 import rail_line  # noqa: E402
 from blurbs import BLURB  # noqa: E402
@@ -141,6 +142,7 @@ ROOMS_AT = {
     LOOKOUT: ((9200, -960), (1600, 640)),
     high_country.RID: (high_country.AT, (high_country.WIDTH, high_country.HEIGHT)),
     brine_mills.RID: (brine_mills.AT, (brine_mills.WIDTH, brine_mills.HEIGHT)),
+    night_mail.RID: (night_mail.AT, (night_mail.WIDTH, night_mail.HEIGHT)),
     HALL_CORRAL: ((0, 0), (1600, 640)),
     HALL_BOX_CAR: ((14480, 0), (2400, 768)),
     # The first slice: the siding on the rim, the trestle down to the gulch
@@ -674,6 +676,13 @@ def high_road():
     rid = high_country.RID
     return rid, room(rid, [*e, *blurb(rid, 2800)], at=high_country.AT, size=(high_country.WIDTH, high_country.HEIGHT), biome="frontier",
                      music="halfway_siding", bg=BG, title="The High Country", generator=GENERATOR, dangerous=True, zoom=2.0,
+                     extra='\n    backdrop: "frontier_rail_belt",')
+
+
+def night_mail_train():
+    rid = night_mail.RID
+    return rid, room(rid, night_mail.entities(), at=night_mail.AT, size=(night_mail.WIDTH, night_mail.HEIGHT), biome="frontier",
+                     music="the_rustler", bg=BG, title="The Night Mail", generator=GENERATOR, dangerous=True, zoom=1.9,
                      extra='\n    backdrop: "frontier_rail_belt",')
 
 
@@ -1260,7 +1269,7 @@ def clinker_railhead():
 SLICE_ROOMS = (siding_station, siding_street, lie_down_inn, siding_trestle, sprocket_row, freight_tail, freight_cars,
                rustler_head, clinker_works, clinker_yard, clinker_row, clinker_railhead)
 
-ROOMS = (wet_whistle, livery, landing_pad, main_street, refinery, ore_corral, saddle_lookout, high_road, mill_road, hall_corral, hall_box_car) + SLICE_ROOMS
+ROOMS = (wet_whistle, livery, landing_pad, main_street, refinery, ore_corral, saddle_lookout, high_road, mill_road, night_mail_train, hall_corral, hall_box_car) + SLICE_ROOMS
 
 
 def hall_door(zone, name, at, room_id, entry, switch, switch_at, placement):
