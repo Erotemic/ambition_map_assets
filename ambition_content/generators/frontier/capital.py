@@ -165,8 +165,9 @@ def promenade(rid, width, west, east=None):
     result = [
         prop("promenade_west_span", "frontier_belt_walk_span", 0, WALK, 768, 192),
         *steps("promenade", [(0, WALK, width if east else width - 512)], scene_art=True),
-        edge(f"{rid}_upper_west", "west along the promenade", 0, WALK, west, f"{west}_upper_east"),
     ]
+    if west:
+        result.append(edge(f"{rid}_upper_west", "west along the promenade", 0, WALK, west, f"{west}_upper_east"))
     if east:
         result.append(edge(f"{rid}_upper_east", "east along the promenade", width - WALL, WALK,
                            east, f"{east}_upper_west"))
@@ -193,10 +194,9 @@ def waterworks():
     ]
 
 
-def checkpoint():
-    """The Authority's checkpoint, east of the gate. Its three guards are
-    friends (`friend_groups` in `npc_lives.ron`): who strikes one fights all."""
-    put = lambda kind, x, y, w, h: prop(f"checkpoint_{kind}_{x}", f"frontier_ga_{kind}", x, y, w, h, draw="Structure")
+def checkpoint_pieces(**when):
+    """What the Authority bolted down: by day and on the night of the operation."""
+    put = lambda kind, x, y, w, h: prop(f"checkpoint_{kind}_{x}", f"frontier_ga_{kind}", x, y, w, h, draw="Structure", **when)
     deck, step = FLOOR - 96, FLOOR - 48
     return [
         put("banner", 1452, 470, 56, 134), put("banner", 860, 470, 56, 134),
@@ -207,11 +207,29 @@ def checkpoint():
         put("watch_post", 1776, deck - 40, 160, 136),
         *steps("checkpoint", [(1712, step, 64), (1776, deck, 160)], scene_art=True),
         sign("checkpoint_sign", 1644, 489, "GATE DECLARATIONS", 220),
-        resident("npc_authority_soldier", "capital_gate_trooper", 1510, FLOOR),
+    ]
+
+
+def checkpoint():
+    """The Authority's checkpoint, east of the gate. Its three guards are
+    friends (`friend_groups` in `npc_lives.ron`): who strikes one fights all."""
+    deck = FLOOR - 96
+    theirs = "not world.flag_set west_independent"
+    return [
+        *(piece for piece in checkpoint_pieces() if "banner" not in piece and "barrier" not in piece),
+        *(prop(f"checkpoint_{kind}_{x}", f"frontier_ga_{kind}", x, y, w, h, draw="Structure", present_when=theirs)
+          for kind, x, y, w, h in (("banner", 1452, 470, 56, 134), ("banner", 860, 470, 56, 134), ("barrier", 1412, FLOOR - 180, 72, 180))),
+        # What the nine towns put up in their place.
+        *(prop(f"west_banner_{x}", "frontier_west_banner", x, 470, 56, 134, draw="Structure", present_when="world.flag_set west_independent")
+          for x in (860, 1452)),
+        prop("west_declaration", "frontier_declaration", 1524, 502, 64, 52, present_when="world.flag_set west_independent"),
+        prop("gate_sovereign", "workshop_sovereign", 1347, FLOOR - 86, 42, 34, present_when="world.flag_set west_independent"),
+        resident("npc_frontier_sheriff", "acting_sheriff", 1500, FLOOR, w=36, h=66, present_when="world.flag_set west_independent"),
+        resident("npc_authority_soldier", "capital_gate_trooper", 1510, FLOOR, present_when=theirs),
         # Two of them are at the inquiry after the shooting (`cutscenes/west.ron`).
-        resident("npc_authority_patrol", "capital_gate_officer", 1644, FLOOR, present_when="not world.flag_set west_gate_inquiry"),
+        resident("npc_authority_patrol", "capital_gate_officer", 1644, FLOOR, present_when="not world.flag_set west_gate_inquiry and not world.flag_set west_independent"),
         resident("npc_authority_soldier_female", "capital_gate_lookout", 1806, deck, present_when="not world.flag_set west_galwah_shot"),
-        resident("npc_authority_registrar", "gate_registrar", 1644, FLOOR, present_when="world.flag_set west_gate_inquiry"),
+        resident("npc_authority_registrar", "gate_registrar", 1644, FLOOR, present_when="world.flag_set west_gate_inquiry or world.flag_set west_independent"),
         prop("doctor_case", "workshop_doctor_case", 1666, FLOOR - 62, 36, 26,
              present_when="world.flag_set west_errand_began and not world.flag_set west_errand_case"),
         prop("declaration", "frontier_declaration", 1524, 502, 64, 52, present_when="world.flag_set west_declaration_on_the_board"),

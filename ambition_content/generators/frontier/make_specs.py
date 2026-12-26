@@ -68,6 +68,7 @@ import capital_wards  # noqa: E402
 import gates  # noqa: E402
 import high_country  # noqa: E402
 import brine_mills  # noqa: E402
+import gate_night  # noqa: E402
 import night_mail  # noqa: E402
 import rail_belt  # noqa: E402
 import rail_line  # noqa: E402
@@ -143,6 +144,7 @@ ROOMS_AT = {
     high_country.RID: (high_country.AT, (high_country.WIDTH, high_country.HEIGHT)),
     brine_mills.RID: (brine_mills.AT, (brine_mills.WIDTH, brine_mills.HEIGHT)),
     night_mail.RID: (night_mail.AT, (night_mail.WIDTH, night_mail.HEIGHT)),
+    gate_night.RID: (gate_night.AT, (gate_night.WIDTH, gate_night.HEIGHT)),
     HALL_CORRAL: ((0, 0), (1600, 640)),
     HALL_BOX_CAR: ((14480, 0), (2400, 768)),
     # The first slice: the siding on the rim, the trestle down to the gulch
@@ -686,6 +688,13 @@ def night_mail_train():
                      extra='\n    backdrop: "frontier_rail_belt",')
 
 
+def gate_by_night():
+    rid = gate_night.RID
+    return rid, room(rid, gate_night.entities(), at=gate_night.AT, size=(gate_night.WIDTH, gate_night.HEIGHT), biome="frontier",
+                     music="leaden_saddle", bg="#634852", title="The Iron Road Gate, by Night", generator=GENERATOR, dangerous=True, zoom=1.9,
+                     extra='\n    backdrop: "frontier_capital",')
+
+
 def mill_road():
     e = brine_mills.entities((capital.COPPER_WARD, f"{capital.COPPER_WARD}_east"), (STATION, "station_west"))
     rid = brine_mills.RID
@@ -733,6 +742,14 @@ def siding_station():
         sign("station_sign_times", 1360, 405, "NO. 9 ORE FREIGHT TO THE GULCH   9:40", 396),
         # Augusta Pell, the agent, at the ticket window.
         resident("npc_frontier_station_agent", "frontier_station_agent", 900, platform),
+        # The night of the operation, and what it leaves.
+        *(resident(who, "siding_waits", x, y, w=36, h=h, present_when="world.flag_set west_at_the_siding and not world.flag_set west_independent")
+          for who, x, y, h in (("npc_oiler", 350, floor, 69), ("npc_fia_touched", 500, floor, 64), ("npc_frontier_sheriff", 556, floor - 4, 66),
+                               ("npc_frontier_engine_driver", 740, platform, 66), ("npc_authority_soldier", 800, platform, 70))),
+        rail_line.hidden("siding_stand", 340, floor, 160),
+        prop("siding_stream", "frontier_high_stream", 430, floor - 100, 66, 48, present_when="world.flag_set west_void_stream", flip_x=True),
+        prop("siding_sovereign", "workshop_sovereign", 431, floor - 86, 42, 34, present_when="world.flag_set west_independent"),
+        prop("siding_banner", "frontier_west_banner", 700, platform - 176, 56, 134, present_when="world.flag_set west_independent"),
         entity("DebugLabel", 360, floor - 24, 1, 1, name="alice_station_rest", text=""),
         entity("DebugLabel", 440, floor - 24, 1, 1, name="bob_station_rest", text=""),
         edge("station_to_street", "into town", w - WALL, floor, SIDING_STREET, "street_from_station", h=floor),
@@ -1269,7 +1286,7 @@ def clinker_railhead():
 SLICE_ROOMS = (siding_station, siding_street, lie_down_inn, siding_trestle, sprocket_row, freight_tail, freight_cars,
                rustler_head, clinker_works, clinker_yard, clinker_row, clinker_railhead)
 
-ROOMS = (wet_whistle, livery, landing_pad, main_street, refinery, ore_corral, saddle_lookout, high_road, mill_road, night_mail_train, hall_corral, hall_box_car) + SLICE_ROOMS
+ROOMS = (wet_whistle, livery, landing_pad, main_street, refinery, ore_corral, saddle_lookout, high_road, mill_road, night_mail_train, gate_by_night, hall_corral, hall_box_car) + SLICE_ROOMS
 
 
 def hall_door(zone, name, at, room_id, entry, switch, switch_at, placement):
