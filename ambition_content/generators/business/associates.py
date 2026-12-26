@@ -27,6 +27,8 @@ from __future__ import annotations
 from district_kit import WALL, breakable_wall, door, edge, entity, ledge, resident, solid, start
 from district_scenery import piece
 
+from _put import painted
+
 LANE = "business_arms_length_lane"
 LOBBY = "business_associates_lobby"
 OFFICES = "business_associates_offices"
@@ -65,7 +67,9 @@ def on(kind, x, floor, h, **fields):
     return art(f"associates_{kind}", x, floor - h, name=f"associates_{kind}_{x}_{floor}", **fields)
 
 
-#: A thing that stands in front of whoever is at it.
+#: A thing that stands in front of everyone, the player also: a rope, a ring.
+#: A counter or a desk hides its clerk and not the player: its row in
+#: `prop_sheets/business.ron` has `over: Actors`, and it needs no `FRONT`.
 FRONT = {"draw": "Enclosure"}
 
 
@@ -111,7 +115,8 @@ def lane(plaza, plaza_zone, row, row_zone):
         edge("lane_to_supply", "to Supply Row", 0, g, row, row_zone),
         edge("lane_to_plaza", "to Founders' Plaza", w - WALL, g, plaza, plaza_zone),
         start(LANE, 1780, g),
-        # The brokerage, shut: a jump and a double jump to its awning.
+        painted(door("lane_loop_door", "into the Loop", 337, g, "business_the_loop", "loop_door")),
+        # The brokerage: a jump and a double jump to its awning.
         ledge("broker_awning", 120, 1216, 440),
         ledge("broker_sill", 116, 1136, 200),
         ledge("broker_balcony", 368, 1056, 212),
@@ -150,7 +155,7 @@ def lobby():
         staff("business_sybil_client", 330, g, who="client"),
         staff("business_sybil_reception", 700, g, facing="Left", who="reception"),
         staff("business_sybil_stair", 948, g, facing="Left", who="guard"),
-        on("reception", 592, g, 76, **FRONT),
+        on("reception", 592, g, 76),
     ]
 
 
@@ -196,7 +201,7 @@ def offices():
         # the files. Third: Sunday dinner. Fourth: the owner.
         art("associates_risers", 944, 960), on("spotlight", 440, f1, 104), on("coat_rack", 100, f1, 92), on("plant", 546, f1, 96),
         art("associates_cabinets", 16, 640), on("counter_window", 1392, f2, 132), on("plant", 540, f2, 96),
-        on("home_flat", 150, f3, 176), on("dinner", 186, f3, 58, **FRONT), on("plant", 546, f3, 96), art("associates_set_flats", 960, 320),
+        on("home_flat", 150, f3, 176), on("dinner", 186, f3, 58), on("plant", 546, f3, 96), art("associates_set_flats", 960, 320),
         on("microphone", 130, f4, 74), on("water_cooler", 960, f4, 84), on("sofa", 1060, f4, 44), on("plant", 1240, f4, 96),
         # The floors: solid at the way in, with a pit for the cars to turn in;
         # the others are one-way.
@@ -227,7 +232,7 @@ def offices():
         *[staff("business_sybil_queue", x, f2, who=who) for x, who in ((1040, "green"), (1130, "red"), (1220, "blue"), (1310, "rose"))],
         *[on("rope", x, f2, 42, **FRONT) for x in (980, 1060, 1140, 1220, 1300)],
         staff("business_sybil_mother", 172, f3, who="mother"), staff("business_sybil_brother", 396, f3, facing="Left", who="brother"),
-        staff("business_sybil_owner", 520, f4), on("desk", 316, f4, 72, **FRONT),
+        staff("business_sybil_owner", 520, f4), on("desk", 316, f4, 72),
         chest("petty cash", "currency:30", 40, 656),
     ]
 
@@ -244,8 +249,8 @@ def private():
         # The one tank, sealed: walls and a lid that nobody goes through, and in
         # it a small step under the main Sybil. The cables go into her hair.
         on("tank_back", TANK_X - 34, g, 352), on("tank_feed", TANK_X + 50, g - 216, 136), on("tank_wires", TANK_X + 50, g - 46, 138),
-        on("tank_bubbles", TANK_X + 50, g - 48, 136, **FRONT), on("tank_front", TANK_X + 38, g, 226, **FRONT),
-        on("tank_lamps", TANK_X + 54, g - 32, 16, **FRONT), on("tank_slot", TANK_X + 92, g - 211, 6, **FRONT),
+        on("tank_bubbles", TANK_X + 50, g - 48, 136), on("tank_front", TANK_X + 38, g, 226),
+        on("tank_lamps", TANK_X + 54, g - 32, 16), on("tank_slot", TANK_X + 92, g - 211, 6),
         on("readout", TANK_X + 216, g, 126),
         solid("tank_west", TANK_X + 42, g - 224, 8, 224), solid("tank_east", TANK_X + 170, g - 224, 8, 224),
         solid("tank_lid", TANK_X + 50, g - 224, 120, 16), ledge("tank_step", TANK_X + 94, g - 64, 32),

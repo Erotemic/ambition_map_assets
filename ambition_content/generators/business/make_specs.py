@@ -58,8 +58,10 @@ sys.path.insert(0, str(HERE))
 
 from district_kit import WALL, WORLDS, door, edge, ensure_world, entity, ledge, make_rooms, prop, resident, room, run, sign, solid, start  # noqa: E402
 
+import _put as put  # noqa: E402
 import associates  # noqa: E402
 import exchange  # noqa: E402
+import floors  # noqa: E402
 import gates  # noqa: E402
 import slop  # noqa: E402
 import supplies  # noqa: E402
@@ -85,7 +87,7 @@ ROOMS_AT = {
     PLAZA: ((0, 0), (2560, 768)),
     RECORDS: ((2560, -320), (2560, 1088)),
     COLLEGE: ((1504, -1008), (1600, 640)),
-    **associates.ROOMS_AT, **supplies.ROOMS_AT, **slop.ROOMS_AT, **exchange.ROOMS_AT, **write_off.ROOMS_AT,
+    **associates.ROOMS_AT, **supplies.ROOMS_AT, **slop.ROOMS_AT, **exchange.ROOMS_AT, **write_off.ROOMS_AT, **floors.ROOMS_AT,
 }
 
 #: Founders' Plaza (`targets/props/business_props.py` draws to these).
@@ -138,15 +140,19 @@ def founders_plaza():
     rid = PLAZA
     w, h = ROOMS_AT[rid][1]
     floor = PLAZA_FLOOR
+    s0, s1 = write_off.PLAZA_STAIR
     e = [
-        solid("paving", 0, floor, w, h - floor),
+        # The stair to the Paper Trail goes down through the paving. Its lid
+        # holds whoever walks over it: Down and Jump is the way through.
+        solid("paving_west", 0, floor, s0, h - floor), solid("paving_east", s1, floor, w - s1, h - floor),
+        ledge("trail_stair_lid", s0, floor, s1 - s0), put.on("stair_rail", s0 - 11, floor, 60),
+        put.floor_way("plaza_to_trail", "down to the Paper Trail", s0, h - 16, s1 - s0, write_off.TRAIL, "trail_to_plaza"),
         *side_walls(w, h, floor, floor),
         edge("plaza_to_lane", "to Arm's Length Lane", 0, floor, associates.LANE, "lane_to_plaza"),
         # The gate (DEALINGS) and its terminal: the way in and the way home.
         *gates.as_ron(gates.ring("Founders' Plaza Gate", "business_plaza_gate", 96, floor, "the gate")),
         *gates.as_ron(gates.terminal("Founders' Plaza Gate", "business_gate_terminal", 400, floor)),
         start(rid, 540, floor),
-        door("plaza_trail_door", "down to the Paper Trail", 480, floor, write_off.TRAIL, "trail_door"),
         sign("plaza_sign_gate", 300, floor - 360, "DEALINGS: FOUNDERS' PLAZA, CAPITAL", 400),
         sign("plaza_sign_licence", 340, floor - 330, "DIRECTIONS IN CAPITAL ARE LICENSED. THIS SIGN HAS BILLED YOU.", 620),
         # The delivery bench and the fountain give access to the balcony.
@@ -297,7 +303,7 @@ def the_write_off():
 
 
 def paper_trail():
-    return build(write_off.TRAIL, write_off.trail(PLAZA, "plaza_trail_door"), "THE PAPER TRAIL", biome="business_office")
+    return build(write_off.TRAIL, write_off.trail(PLAZA, "plaza_to_trail"), "THE PAPER TRAIL", biome="business_office")
 
 
 def firm(rid, entities, title, biome):
@@ -305,7 +311,7 @@ def firm(rid, entities, title, biome):
 
 
 ROOMS = (founders_plaza, records_processing, college_lecture_hall, arms_length_lane, supply_row, slop_campus, exchange_street, the_write_off, paper_trail,
-         *(firm(*row) for district in (associates, supplies, slop, exchange, write_off) for row in district.INSIDE))
+         *(firm(*row) for district in (associates, supplies, slop, exchange, write_off, floors) for row in district.INSIDE))
 
 
 def main(argv):

@@ -20,7 +20,7 @@ TRAIL = "business_paper_trail"
 ROOMS_AT = {
     QUARTER: ((5120, 768), (2560, 1152)),
     PAWN: ((5680, 1984), (1152, 640)),
-    TRAIL: ((2560, 1280), (2560, 640)),
+    TRAIL: ((2304, 768), (2816, 1152)),
 }
 
 G = 1024
@@ -46,7 +46,10 @@ def quarter(street, street_zone):
         *[part for n, y in enumerate((912, 800, 688, 576, 480)) for part in walk("iron", f"east_escape_{n}", 1632, y, 64)], ledge("east_roof", 1692, 384, 576),
         ledge("shack_roof", 2300, 896, 210), chest("someone else's savings", "currency:50", 2130, 384),
         painted(door("write_off_pawn_door", "into the pawn shop", 932, G, PAWN, "pawn_door")),
+        resident("npc_business_ward_count", "business_ward_count", 2262, G),
         foe(QUARTER, 0, "loan_shark", 420, G, 48, 84), foe(QUARTER, 1, "loan_shark", 1960, G, 48, 84), foe(QUARTER, 2, "vulture", 1900, 300, 60, 66),
+        # Ward warns of it: something bad is afoot.
+        foe(QUARTER, 3, "something_bad", 700, G, 60, 87),
     ]
 
 
@@ -58,23 +61,32 @@ def pawn():
         solid("floor", 0, g, w, h - g), solid("ceiling", 0, 0, w, g - 496), solid("west_wall", 0, 80, WALL, g - 80), solid("east_wall", w - WALL, 80, WALL, g - 80),
         way_out("pawn_door", "out to the Write-Off", 72, g, QUARTER, "write_off_pawn_door"),
         start(PAWN, 150, g),
-        *behind("npc_iomal_underfoot", "business_iomal", 690, g, up=36, face="Left"), on("pawn_counter", 560, g, 80, **FRONT),
+        *behind("npc_iomal_underfoot", "business_iomal", 690, g, up=32, face="Left"), on("pawn_counter", 560, g, 80),
         left(resident("npc_business_vig", "business_vig", 990, g, w=36, h=76)),
     ]
 
 
+#: The stair of the Paper Trail: its x in the trail, and in Founders' Plaza.
+SHAFT = (96, 224)
+PLAZA_STAIR = tuple(ROOMS_AT[TRAIL][0][0] + x for x in SHAFT)
+
+
 def trail(plaza, plaza_zone):
+    """The tunnel under Records: down the stair from the plaza, and east."""
     w, h = ROOMS_AT[TRAIL][1]
-    g = 512
+    g, top, x0 = 1024, 608, 256
     return [
-        *bays("trail_wall", 0, 96, 320, 8), *bays("trail_tubes", 0, 166, 640, 4), art("trail_shreds", 1260, 112), on("trail_heap", 1210, g, 104), on("trail_cart", 520, g, 72), on("trail_cart", 1980, g, 72),
-        solid("floor", 0, g, w, h - g), solid("ceiling", 0, 0, w, 96), solid("west_wall", 0, 96, WALL, g - 96), solid("east_wall", w - WALL, 96, WALL, g - 96 - 96),
-        way_out("trail_door", "up to Founders' Plaza", 80, g, plaza, plaza_zone),
+        *bays("trail_wall", 0, 32, 320, 1), *bays("trail_wall", 0, 320, 320, 1), *bays("trail_wall", 0, top, 320, 8), art("trail_wall", w - 320, top),
+        *bays("trail_tubes", x0, 678, 640, 4), art("trail_shreds", x0 + 1260, 624), on("trail_heap", x0 + 1210, g, 104), on("trail_cart", x0 + 520, g, 72), on("trail_cart", x0 + 1980, g, 72),
+        solid("floor", 0, g, w, h - g), solid("west_wall", 0, 0, WALL, g), solid("rock", 320, 0, w - 320, top), solid("east_wall", w - WALL, top, WALL, g - 96 - top),
+        solid("lip_west", WALL, 0, SHAFT[0] - WALL, 32), solid("lip_east", SHAFT[1], 0, 320 - SHAFT[1], 32),
+        floor_way("trail_to_plaza", "up to Founders' Plaza", SHAFT[0], 0, SHAFT[1] - SHAFT[0], plaza, plaza_zone),
         edge("trail_to_write_off", "to the Write-Off", w - WALL, g, QUARTER, "write_off_to_trail"),
-        start(TRAIL, 150, g),
-        ledge("heap", 1286, 432, 148), *walk("iron", "tube_walk", 1470, 320, 420), ledge("cart_1", 536, 454, 130), ledge("cart_2", 1996, 454, 130),
-        chest("a bearer bond, in strips", "currency:40", 1760, 320),
-        foe(TRAIL, 0, "paper_tiger", 900, g, 64, 64), foe(TRAIL, 1, "paper_tiger", 2280, g, 64, 64),
+        start(TRAIL, 200, g),
+        *[part for n, y in enumerate(range(944, 40, -80)) for part in walk("iron", f"stair_{n}", 160 if n % 2 else 32, y, 128)],
+        ledge("heap", x0 + 1286, 944, 148), *walk("iron", "tube_walk", x0 + 1470, 832, 420), ledge("cart_1", x0 + 536, 966, 130), ledge("cart_2", x0 + 1996, 966, 130),
+        chest("a bearer bond, in strips", "currency:40", x0 + 1760, 832),
+        foe(TRAIL, 0, "paper_tiger", x0 + 900, g, 64, 64), foe(TRAIL, 1, "paper_tiger", x0 + 2280, g, 64, 64), foe(TRAIL, 2, "something_bad", x0 + 1700, g, 60, 87),
     ]
 
 
