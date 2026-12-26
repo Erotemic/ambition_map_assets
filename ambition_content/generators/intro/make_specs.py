@@ -1235,7 +1235,7 @@ def garrison(floor):
         piece("ga_barracks", house, floor - 262, name="the barracks"),
         piece("ga_washing", house + 260, floor - up - 43, name="the garrison's washing"),
         smoke("the barracks' stove", house + 312, floor - 259),
-        front("clearing_barracks", house + 192, floor, height=84),
+        front("clearing_barracks", house + 192, floor),
         sign("barracks_sign", house + 192, floor - 110, "BARRACKS", 84),
         ledge("barracks_gallery", house + x0, floor - up, x1 - x0),
         *[object_art("hill_oil_crate" if (n + row) % 2 else "hill_battery_crate", 512 + 32 * n, floor - 32 * row, 32, 32,
@@ -1307,7 +1307,7 @@ def clearing():
         entity("PickupSpawn", (TRILITHON[0] + TRILITHON[1]) // 2 - 12, TRILITHON[2] - 28, 24, 24,
                name="a coin left on the beam", kind="currency:10"),
         piece("hill_gate_office", 956, 460),
-        front("clearing_gate_office", 1100, hi, height=84),
+        front("clearing_gate_office", 1100, hi),
         # On the office's front, between the eaves and the window: a line
         # does not wrap, so two short ones over the office's middle.
         entity("DebugLabel", 996, hi - 178, 120, 16, name="clearing_sign_post", text="GATE OFFICE", category="Custom"),
@@ -1865,7 +1865,7 @@ def millstream():
         smoke("the mill's chimney", 1640, 256),
         # What leaves the wheel goes down the hatch to the mill race.
         object_art("fantasy_cave_water_ribbon", 1996, h, 60, h - g, name="the wheel's tail water"),
-        front("millstream_mill", 1710, g, height=80),
+        front("millstream_mill", 1710, g),
         piece("hill_mill_flour_sack", 1758, g - 201, name="mill_loft_flour_sack_west"),
         piece("hill_mill_flour_sack", 1775, g - 201, name="mill_loft_flour_sack_east"),
         # The miller, on the bank by his door.
@@ -1978,18 +1978,18 @@ def village():
         *[smoke(name, x, top + dy) for name, x, top in (
             ("the cottage", 500, 316), ("the smithy", 920, 330), ("the inn's kitchen", 1530, 310), ("the inn's common room", 1760, 310))],
         smoke("the upper cottage", 1300, u - 174),
-        front("hobford_cottage", 470, g, height=72),
+        front("hobford_cottage", 470, g),
         house_prop("hill_village_upper_cottage", 6, g, 224, 205, name="the rented home"),
         front("hobford_rented_home", 174, g),
         piece("hill_village_upper_cottage", 568, g - 220, name="the mayor's house"),
-        front("hobford_mayor_home", 747, g, height=75),
-        front("hobford_gate_goods", 974, g, height=80),
-        front("hobford_plough", 1570, g, height=76),
-        front("hobford_weather_house", 1399, u, height=72),
-        front("hobford_guild_reception", 1680, u, height=88),
-        front("hobford_watch_house", 2140, u, height=76),
+        front("hobford_mayor_home", 747, g),
+        front("hobford_gate_goods", 974, g),
+        front("hobford_plough", 1570, g),
+        front("hobford_weather_house", 1399, u),
+        front("hobford_guild_reception", 1680, u),
+        front("hobford_watch_house", 2140, u),
         house_prop("fantasy_interior_bay_sage", 2144, g, 154, 109, name="Hobford town office", structure=True),
-        front("hobford_town_office", 2220, g, height=76),
+        front("hobford_town_office", 2220, g),
         *slate("hobford_town_office_sign", 2220, g - 108, "TOWN OFFICE", 120),
         *slate("village_stairs", 1990, g - 106, "DOWNTOWN BELOW", 180),
         piece("hill_roof_satellite_dish", 1373, u - 198, id="hobford_roof_dish",
@@ -2029,7 +2029,7 @@ def village():
         *[ledge(n, x0, u - rise, x1 - x0) for n, x0, x1, rise in GUILD_BOARDS],
         *[ledge(n, x0, u - rise, x1 - x0) for n, x0, x1, rise in TOWER_BOARDS],
         threshold("hobford_to_guild", "Into the trophy room", 1600, u - 224,
-                  GUILD, "guild_to_hobford", "hobford_iron", 74),
+                  GUILD, "guild_to_hobford", "hobford_iron"),
         # From the tower's lookout the camera draws back over the valley.
         entity("CameraZone", 1980, 0, w - WALL - 1980, u - 384, id="hobford_tower_lookout", name="the watch tower",
                mode="Default", zoom=1.4),
@@ -2184,7 +2184,7 @@ def guild_room():
         piece("hill_guild_cloud_jar", 915, f - 140, id="hobford_guild_cloud_jar",
               breakable=True, respawn="OnRoomReload"),
         threshold("guild_to_hobford", "Out onto the gallery", 88, f,
-                  VILLAGE, "hobford_to_guild", "hobford_iron", 84),
+                  VILLAGE, "hobford_to_guild", "hobford_iron"),
         entity("GravityZone", PLATE_X, ceil, w - GUILD_SIDE - PLATE_X, f - ceil, id="guild_upside_down_plate",
                name="the plate fitted upside down", dir="up", oscillate_amplitude=0.0, oscillate_freq=1.0),
         # What the guild keeps up there, for whoever walks on its ceiling.
@@ -2924,7 +2924,7 @@ def mound_front(zone, title, center, floor, room_id, return_id, *, w=328, h=158)
     """Set a stone entrance into the earth at the foot of a mound."""
     return [
         object_art("fantasy_burial_entry", center - w // 2, floor, w, h),
-        threshold(zone, title, center, floor, room_id, return_id, "barrow_vault", 94),
+        threshold(zone, title, center, floor, room_id, return_id, "barrow_vault"),
     ]
 
 
@@ -2932,7 +2932,7 @@ def grave_exit(zone, title, center, floor, room_id, return_id):
     """Place the leaf in the center of an indoor stone surround."""
     return [
         object_art("barrow_arch", center - 63, floor, 126, 134),
-        threshold(zone, title, center, floor, room_id, return_id, "barrow_vault", 94),
+        threshold(zone, title, center, floor, room_id, return_id, "barrow_vault"),
         torch(f"{zone}_torch", center + 42, floor - 98, 200),
     ]
 
@@ -3709,7 +3709,7 @@ def mountain_pass():
         open_edge("pass_to_ascent", "down to the workshop ridge", w - WALL, 560, MOUNTAIN_ASCENT, "ascent_to_pass"),
         open_edge("pass_to_descent", "across the divide", 0, 304, MOUNTAIN_DESCENT, "descent_to_pass"),
         threshold("pass_to_shelter", "Into the storm shelter", 901, summit,
-                  MOUNTAIN_SHELTER, "shelter_to_pass", "hobford_iron", 86),
+                  MOUNTAIN_SHELTER, "shelter_to_pass", "hobford_iron"),
         object_art("fantasy_shelter_face", 783, summit, 232, 132),
         terrace_rock(shelves, 1258, 108, 82),
         terrace_rock(shelves, 1408, 80, 60),
@@ -3736,7 +3736,7 @@ def mountain_shelter():
         solid("shelter_east", 800, g, w - 800, h - g),
         object_art("fantasy_shelter_face", 15, g, 188, 144),
         threshold("shelter_to_pass", "Out to the pass", 111, g, MOUNTAIN_PASS,
-                  "pass_to_shelter", "hobford_iron", 86),
+                  "pass_to_shelter", "hobford_iron"),
         torch("shelter_door_lamp", 170, 260),
         npc("npc_fantasy_wayfarer", "fantasy_wayfarer", "Talk to Anwen", 327, g),
         npc("faerie_trail", "fantasy_shelter_faerie", "Talk to the trail faerie", 710, g + 12,
@@ -3787,11 +3787,11 @@ def brackenford():
         piece("hill_village_well", 1108, g - 142),
         object_art("fantasy_cooper_facade", 2048, g, 316, 204),
         object_art("fantasy_loft_dormer", 1623, g - 112, 88, 86),
-        front("brackenford_cottage", 620, g, height=74),
-        front("brackenford_inn", 1580, g, height=78),
-        front("brackenford_cooperage", 2240, g, height=80),
+        front("brackenford_cottage", 620, g),
+        front("brackenford_inn", 1580, g),
+        front("brackenford_cooperage", 2240, g),
         threshold("brackenford_inn_balcony", "Into the Alder Arms loft", 1667, g - 112,
-                  "brackenford_inn", "brackenford_inn_balcony_out", "hobford_red", 70),
+                  "brackenford_inn", "brackenford_inn_balcony_out", "hobford_red"),
         ledge("cooperage_loading_step", 2042, g - 48, 120),
         ledge("cooperage_roof", 2085, g - 112, 242),
         ledge("inn_wood_rack", 1432, g - 48, 94),
@@ -3815,7 +3815,7 @@ def brackenford():
         # the well. The chamber itself is under the village's west half.
         object_art("fantasy_shelter_face", 784, g, 144, 110),
         threshold("brackenford_to_cave", "Down to the dragon's cave", 856, g, DRAGON_CAVE,
-                  "cave_to_brackenford", "hobford_iron", 86),
+                  "cave_to_brackenford", "hobford_iron"),
         entity("PickupSpawn", 2152, g - 28, 24, 24, name="oil for the pass", kind="health:2"),
         hen(rid, 1, 957, g), hen(rid, 2, 1255, g),
         *stake_board("brackenford_road_board", 2305, g, "BRACKENFORD", "BREAD AT THE INN"),
@@ -3871,7 +3871,7 @@ def dragon_cave():
         solid("dragon_bed", CAVE_BED_X, bed, w - CAVE_BED_X - WALL, g - bed),
         object_art("fantasy_shelter_face", 24, g, 176, 132),
         threshold("cave_to_brackenford", "Back up to Brackenford", 118, g, BRACKENFORD,
-                  "brackenford_to_cave", "hobford_iron", 86),
+                  "brackenford_to_cave", "hobford_iron"),
         start(rid, 240, g),
         torch("cave_mouth_lamp", 208, g - 128),
         object_art("fantasy_strata", 384, g, 160, 128),
@@ -3941,7 +3941,7 @@ def slatewater():
         entity("ShrineSpawn", 520, g - 80, 44, 80, id="slatewater_bench", name="The quarry bench"),
         object_art("fantasy_shelter_face", 1520, g, 192, 144),
         threshold("slatewater_to_adit", "Enter the quarry adit", 1622, g, ADIT,
-                  "adit_to_slatewater", "hobford_iron", 86),
+                  "adit_to_slatewater", "hobford_iron"),
         *stake_board("slatewater_waymark", 1780, g, "SLATEWATER", "SPILLWAY WEST"),
     ]
     return mountain_outdoors(rid, e, "SLATEWATER QUARRY", alpine=False)
@@ -3962,7 +3962,7 @@ def slatewater_spillway():
         enemy("slatewater_spillway_ram", "fantasy_bellback", 1060, 400, 66, 54),
         object_art("fantasy_shelter_face", 218, 448, 192, 144),
         threshold("spillway_to_reservoir", "Down to the reservoir", 314, 448, RESERVOIR,
-                  "reservoir_to_spillway", "hobford_iron", 86),
+                  "reservoir_to_spillway", "hobford_iron"),
         *stake_board("spillway_waymark", 1550, g, "THE SPILLWAY", "RESERVOIR BELOW"),
     ]
     return mountain_outdoors(rid, e, "SLATEWATER SPILLWAY", dangerous=True, alpine=False)
@@ -3977,7 +3977,7 @@ def slatewater_adit():
         edge("adit_to_reservoir", "follow the drain", 0, g, RESERVOIR, "reservoir_to_adit"),
         object_art("fantasy_shelter_face", 1380, g, 192, 144),
         threshold("adit_to_slatewater", "Up to the quarry", 1478, g, SLATEWATER,
-                  "slatewater_to_adit", "hobford_iron", 86),
+                  "slatewater_to_adit", "hobford_iron"),
         start(rid, 1370, g),
         entity("PickupSpawn", 1320, g - 28, 24, 24, name="a quarry lantern", kind="ability:lantern",
                respawn="Persistent"),
@@ -4005,7 +4005,7 @@ def slatewater_reservoir():
         water("slatewater_basin", 528, g - 10, 432, 42),
         edge("reservoir_to_adit", "toward the quarry adit", w - WALL, g, ADIT, "adit_to_reservoir"),
         threshold("reservoir_to_spillway", "Up to the spillway", 150, g, SPILLWAY,
-                  "spillway_to_reservoir", "hobford_iron", 86),
+                  "spillway_to_reservoir", "hobford_iron"),
         object_art("fantasy_shelter_face", 56, g, 192, 144),
         start(rid, 1330, g),
         ledge("west_sluice_step", 435, g - 48, 134),
@@ -4065,10 +4065,10 @@ def reed_ferry():
         object_art("history_country_boat", 454, g, 176, 62),
         object_art("fantasy_burial_entry", 1308, g, 204, 160),
         threshold("ferry_to_chapel", "Descend to the chapel", 1410, g, REED_CHAPEL,
-                  "chapel_to_ferry", "hobford_iron", 86),
+                  "chapel_to_ferry", "hobford_iron"),
         object_art("fantasy_shelter_face", 170, g, 200, 140),
         threshold("ferry_to_undercroft", "Go down the ferry stairs", 270, g, REED_UNDERCROFT,
-                  "undercroft_to_ferry", "hobford_iron", 86),
+                  "undercroft_to_ferry", "hobford_iron"),
         npc("centaur_ranger", "fantasy_reed_ferry_keeper", "Talk to the ferryman", 1080, g, w=84, h=84),
         npc("kobold_merchant", "fantasy_reed_ferry_trader", "Talk to the boatwright", 906, g, w=35, h=42),
         entity("ShrineSpawn", 644, g - 80, 44, 80, id="reed_ferry_bench", name="The ferry bench"),
@@ -4090,7 +4090,7 @@ def reed_chapel():
              "undercroft_to_chapel"),
         object_art("fantasy_burial_entry", 1248, g, 144, 134),
         threshold("chapel_to_ferry", "Up to the ferry landing", 1320, g, REED_FERRY, "ferry_to_chapel",
-                  "hobford_iron", 86),
+                  "hobford_iron"),
         start(rid, 1312, g),
         object_art("barrow_arch", 528, g + 96, 280, 237),
         object_art("barrow_arch", 826, g + 96, 210, 207),
@@ -4115,7 +4115,7 @@ def reed_undercroft():
         edge("undercroft_to_chapel", "toward the choir arch", w - WALL, g, REED_CHAPEL, "chapel_to_undercroft"),
         object_art("fantasy_burial_entry", 68, g, 182, 154),
         threshold("undercroft_to_ferry", "Up the ferry stairs", 158, g, REED_FERRY, "ferry_to_undercroft",
-                  "hobford_iron", 86),
+                  "hobford_iron"),
         start(rid, 1280, g),
         solid("crypt_west_step", 376, g - 24, 48, 24),
         solid("crypt_shelf", 424, g - 48, 344, 48),

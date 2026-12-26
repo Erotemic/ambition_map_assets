@@ -335,8 +335,8 @@ def mara_tavern():
         solid("east_wall", w - WALL, 32, WALL, g - 32),
         door("mara_tavern_door", "out to Mara Town", 64, g, TOWN, "mara_town_tavern_door"),
         start(rid, 150, g),
-        *[covered(f"tavern_table_{n}", x - 70, x + 70, g - 64) for n, x in enumerate((300, 560))],
-        covered("tavern_bar", 748, 1212, g - 80),
+        *[covered(f"tavern_table_{n}", x - 70, x + 70, g - 48) for n, x in enumerate((300, 560))],
+        covered("tavern_bar", 748, 1212, g - 48),
         resident("npc_mara_elara", "mara_elara", 700, g),
         # The regulars: two more of Mara Voss, and one more of Mara Vance.
         resident("npc_mara_voss", "mara_voss", 250, g),
