@@ -829,7 +829,7 @@ def lie_down_inn():
         prop("inn_charger_slate", "workshop_slate_96", 1144, 400, 96, 32),
         sign("inn_charger_sign", 1192, 404, "CHARGER", 80),
         sign("inn_sign_rates", 560, 120, "ROOMS BY THE HOUR. A BUCKET WITH EVERY COT.", 520),
-        sign("inn_sign_quiet", 736, 308, "QUIET PLEASE: GUESTS ARE GATE-SICK", 320),
+        sign("inn_sign_quiet", 776, 312, "QUIET PLEASE: GUESTS ARE GATE-SICK", 320),
     ]
     return build(rid, e, "THE LIE-DOWN INN", SIDING_MUSIC, biome="frontier_interior")
 
