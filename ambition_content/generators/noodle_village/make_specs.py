@@ -356,6 +356,45 @@ ARENA_SEATS = [("npc_noodle_fe_lafel", "noodle_fe_lafel", 560, 73), ("npc_noodle
                ("npc_noodle_au_gratin", "noodle_au_gratin", 776, 66), ("npc_noodle_ti_ramisu", "noodle_ti_ramisu", 884, 68)]
 
 
+#: The places of the rounds, as `rhai/kitchen_arena.rhai` has them: the pans,
+#: the noodle posts, the middle of the cake, and where a free piece waits.
+ARENA_PANS, ARENA_POSTS, ARENA_CAKE, ARENA_HOME = (480, 1010, 1130), (470, 1000), 1040, (700, 330)
+ARENA_LAYERS = ("sponge", "cream", "cocoa")
+ARENA_CARDS = ("carrot", "daikon", "eggplant", "leek", "red_onion", "bell_pepper", "cucumber", "napa_cabbage")
+
+
+def arena_rounds(g):
+    """What only one round of a contest shows. The story hides it all at first."""
+    def free(kind, name):
+        """A piece that the story puts where it wants, from ARENA_HOME."""
+        _, _, w, h = body_box(f"noodle_arena_{kind}")
+        return piece(f"noodle_arena_{kind}", ARENA_HOME[0] - w // 2, ARENA_HOME[1] - h // 2, name=name)
+
+    def card(k, food):
+        kind = f"noodle_ingredient_{food}"
+        _, _, w, h = body_box(kind)
+        scale = 54 / max(w, h)
+        w, h = round(w * scale), round(h * scale)
+        return prop(f"arena_card_{k}", kind, 664 - w // 2, 382 - h // 2, w, h)
+
+    return [
+        *[piece(f"noodle_arena_fritter_{look}", x - 34, g - 104, name=f"arena_fry_{n}_{look}")
+          for n, x in enumerate(ARENA_PANS, 1) for look in ("raw", "gold", "burnt")],
+        *[piece("noodle_arena_post", x - 22, g - 180, name=f"arena_post_{n}") for n, x in enumerate(ARENA_POSTS, 1)],
+        *[piece(f"noodle_arena_strands_{n}", ARENA_POSTS[0], g - 126, name=f"arena_strands_{n}") for n in range(1, 7)],
+        free("skein", "arena_skein"),
+        free("bowl", "arena_bowl_held"),
+        *[free("cheese_wheel", f"arena_wheel_{n}") for n in (1, 2)],
+        *[free("gold_leaf", f"arena_leaf_{n}") for n in range(1, 9)],
+        *[free("soot", f"arena_soot_{n}") for n in range(1, 4)],
+        piece("noodle_arena_cake_stand", ARENA_CAKE - 70, g - 30, name="arena_stand"),
+        piece("noodle_arena_rail", ARENA_CAKE - 190, 350, name="arena_rail"),
+        *[piece(f"noodle_arena_layer_{ARENA_LAYERS[n % 3]}", ARENA_CAKE - 58, 364, name=f"arena_layer_{n + 1}") for n in range(8)],
+        piece("noodle_arena_order_board", 620, 324, name="arena_order"),
+        *[card(k, food) for k, food in enumerate(ARENA_CARDS)],
+    ]
+
+
 def kitchen_arena():
     """THE KITCHEN ARENA. Chairman Quison on his dais, the four metal cooks on
     the gallery, and the floor where a contest is cooked. The parts with a
@@ -383,7 +422,7 @@ def kitchen_arena():
         piece("noodle_arena_hall", 16, 32, name="arena_hall"),
         furniture("noodle_restaurant_menu_board", 1190, 330, 116),
         furniture("noodle_restaurant_refrigerator", 1254, g, 124),
-        furniture("noodle_restaurant_produce_crate_full", 960, g, 40),
+        furniture("noodle_restaurant_produce_crate_full", 1196, g, 40),
         piece("noodle_arena_timer", 320, 72, name="arena_timer"),
         piece("noodle_arena_timer_box", 300, 40, name="arena_timer_box"),
         piece("noodle_arena_stove", 700, g - 156, name="arena_stove"),
@@ -398,6 +437,7 @@ def kitchen_arena():
         mark("arena_counter", 988, deck - 16),
         resident("npc_quison", "noodle_quison", 208, g - 48, h=98),
         *[resident(who, talk, x, deck, h=tall) for who, talk, x, tall in ARENA_SEATS],
+        *arena_rounds(g),
         sign("arena_sign", 788, 44, "THE KITCHEN ARENA. TODAY'S SECRET INGREDIENT: NOODLES.", 560),
     ]
     # The whole of the contest is in one view.
