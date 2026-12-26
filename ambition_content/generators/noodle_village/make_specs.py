@@ -18,7 +18,7 @@ in the floor of the valley, and it is the hub of the dimension: the gate ring
            |  (low)
     [village square]==[village market]--[fizzy flats]--[Fizzuvius slopes]==[Fizzuvius caldera]
                          | door                         (the rim and the soda tube)
-                     [curry house]
+                     [curry house], [kitchen arena]
 
 - `noodle_village_square`: the gate ring and its terminal, a shrine, the
   notice board. Richard Duckling studies the pilgrims.
@@ -26,6 +26,8 @@ in the floor of the valley, and it is the hub of the dimension: the gate ring
   dry; their rails are the high road. Marie Curry's curry house is a door.
 - `noodle_village_curry_house`: Marie Curry cooks curry udon, and she knows
   what the soda is.
+- `noodle_village_kitchen_arena`: Chairman Quison's cooking contests. The
+  room story (`rhai/kitchen_arena.rhai`) runs the rounds.
 - `noodle_durum_terraces`: fields of durum wheat (the wheat of pasta) on
   terraces, with paddies of broth. The low field climbs west, the high field
   climbs back east.
@@ -88,6 +90,7 @@ GENERATOR = "game/ambition_map_assets/ambition_content/generators/noodle_village
 SQUARE = "noodle_village_square"
 MARKET = "noodle_village_market"
 CURRY = "noodle_village_curry_house"
+ARENA = "noodle_village_kitchen_arena"
 TERRACES = "noodle_durum_terraces"
 STAIR = "noodle_temple_stair"
 FLATS = "noodle_fizzy_flats"
@@ -123,6 +126,7 @@ ROOMS_AT = {
     SQUARE: ((65920, 2048), (1920, 640)),
     MARKET: ((67840, 2048), (1920, 640)),
     CURRY: ((67840, 2880), (1024, 512)),
+    ARENA: ((67840, 3520), (1360, 672)),
     FLATS: ((69760, 2112), (1920, 640)),
     SLOPES: ((71680, 1408), (1920, 1280)),
     CALDERA: ((73600, 1408), (1920, 1024)),
@@ -134,10 +138,10 @@ def local(rid, world_y):
     return world_y - ROOMS_AT[rid][0][1]
 
 
-def build(rid, entities, title, music, dangerous=False, extra=""):
+def build(rid, entities, title, music, dangerous=False, extra="", zoom=None):
     at, size = ROOMS_AT[rid]
     return rid, room(rid, entities, at=at, size=size, biome=BIOME, music=music, bg=BG, title=title,
-                     generator=GENERATOR, dangerous=dangerous, extra=extra)
+                     generator=GENERATOR, dangerous=dangerous, extra=extra, zoom=zoom)
 
 
 def blurb(rid, text, x, y, w=620):
@@ -269,6 +273,8 @@ HANKS = [("spaghetti", VILLAGE_HIGH, (44, 112, 216, 280)), ("spaghetti", 384, (5
          ("linguine", 320, (908, 974, 1062, 1128)), ("lasagne", 256, (1308, 1372, 1464, 1528)),
          ("linguine", 320, (1724, 1812))]
 CURRY_DOOR_X = 1360
+#: Between two posts of the linguine rack.
+ARENA_DOOR_X = 928
 
 
 def market():
@@ -298,10 +304,10 @@ def market():
         sign("market_sign_racks", 640, g - 120, "FRESH NOODLES. DRYING NOODLES. NOODLES OF UNCERTAIN AGE.", 520),
         sign("market_sign_out", 1760, g - 150, "TO THE SPRINGS. Bring a towel.", 260),
         chest("the racks' best", "currency:60", 1400, 256),
-        # Chairman Quison holds his kitchen contests under the racks. The
-        # secret ingredient is always noodles.
-        resident("npc_quison", "noodle_quison", 1000, g, h=98),
-        sign("market_sign_quison", 1000, g - 190, "KITCHEN ARENA: CHAIRMAN QUISON PRESIDES", 420),
+        # Chairman Quison's arena is behind the red arch, under the racks.
+        piece("noodle_arena_entrance", ARENA_DOOR_X - 56, g - 224),
+        door("market_arena_door", "into the Kitchen Arena", ARENA_DOOR_X, g, ARENA, "arena_door"),
+        sign("market_sign_quison", ARENA_DOOR_X + 24, g - 262, "KITCHEN ARENA: CHAIRMAN QUISON PRESIDES", 420),
     ]
     return build(rid, e + [blurb(rid, "The market of Brothlehem, where the noodles hang to dry. Climbing on the "
                                  "racks is not allowed. The racks are the only way to the roofs.", w // 2, 72)],
@@ -339,6 +345,62 @@ def curry_house():
                respawn="Never", sprite="noodle_curry_udon_pickup"),
     ]
     return build(rid, e, "THE CURRY HOUSE", VILLAGE_MUSIC)
+
+
+#: The arena's walks, as its hall is drawn
+#: (`targets/props/noodle_kitchen_arena_props.py`).
+ARENA_STEPS = [("step_west_1", 312, 392, 520), ("step_west_2", 368, 448, 448), ("step_west_3", 416, 496, 376),
+               ("step_east_1", 1184, 1264, 520), ("step_east_2", 1128, 1208, 448), ("step_east_3", 1080, 1160, 376)]
+ARENA_SEATS = [("npc_noodle_fe_lafel", "noodle_fe_lafel", 560, 73), ("npc_noodle_al_dente", "noodle_al_dente", 668, 70),
+               ("npc_noodle_au_gratin", "noodle_au_gratin", 776, 66), ("npc_noodle_ti_ramisu", "noodle_ti_ramisu", 884, 68)]
+
+
+def kitchen_arena():
+    """THE KITCHEN ARENA. Chairman Quison on his dais, the four metal cooks on
+    the gallery, and the floor where a contest is cooked. The parts with a
+    `name` move as the contest goes (`rhai/kitchen_arena.rhai`)."""
+    rid = ARENA
+    _, (w, h) = ROOMS_AT[rid]
+    g, deck = 592, 304
+    mark = lambda name, x, y: entity("DebugLabel", x - 16, y, 32, 16, name=name, text="", category="Custom")
+
+    def furniture(kind, x, foot, tall):
+        """A thing of the pantry set, `tall` high, with its foot at `foot`."""
+        _, _, bw, bh = body_box(kind)
+        return prop(f"arena_{kind}", kind, x, foot - tall, round(bw * tall / bh), tall)
+
+    e = [
+        ground("floor", 0, w, g, h),
+        solid("ceiling", 0, 0, w, 32),
+        solid("west_wall", 0, 32, WALL, g - 32),
+        solid("east_wall", w - WALL, 32, WALL, g - 32),
+        door("arena_door", "out to the market", 40, g, MARKET, "market_arena_door"),
+        start(rid, 300, g),
+        ledge("gallery", 496, deck, 584),
+        *[ledge(name, x0, y, x1 - x0) for name, x0, x1, y in ARENA_STEPS],
+        solid("dais", 128, g - 48, 160, 48),
+        piece("noodle_arena_hall", 16, 32, name="arena_hall"),
+        furniture("noodle_restaurant_menu_board", 1190, 330, 116),
+        furniture("noodle_restaurant_refrigerator", 1254, g, 124),
+        furniture("noodle_restaurant_produce_crate_full", 960, g, 40),
+        piece("noodle_arena_timer", 320, 72, name="arena_timer"),
+        piece("noodle_arena_timer_box", 300, 40, name="arena_timer_box"),
+        piece("noodle_arena_stove", 700, g - 156, name="arena_stove"),
+        piece("noodle_arena_dial", 860, g - 158, name="arena_dial"),
+        piece("noodle_arena_needle", 868, g - 150, name="arena_needle"),
+        piece("noodle_arena_marker_cook", 356, 334, name="arena_marker_cook"),
+        piece("noodle_arena_marker_rival", 430, 334, name="arena_marker_rival"),
+        piece("noodle_arena_bowl", 764, g - 196, name="arena_bowl_ready"),
+        *[piece("noodle_arena_lamp", x + 26, 204, name=f"arena_lamp_{n}") for n, (_, _, x, _) in enumerate(ARENA_SEATS, 1)],
+        *[piece("noodle_arena_bowl", x + 20, deck - 42, name=f"arena_bowl_{n}") for n, (_, _, x, _) in enumerate(ARENA_SEATS, 1)],
+        *[mark(f"arena_seat_{n}", x, deck - 16) for n, (_, _, x, _) in enumerate(ARENA_SEATS, 1)],
+        mark("arena_counter", 988, deck - 16),
+        resident("npc_quison", "noodle_quison", 208, g - 48, h=98),
+        *[resident(who, talk, x, deck, h=tall) for who, talk, x, tall in ARENA_SEATS],
+        sign("arena_sign", 788, 44, "THE KITCHEN ARENA. TODAY'S SECRET INGREDIENT: NOODLES.", 560),
+    ]
+    # The whole of the contest is in one view.
+    return build(rid, e, "THE KITCHEN ARENA", VILLAGE_MUSIC, zoom=2.0)
 
 
 # ------------------------------------------------------- the Pilgrims' Way
@@ -648,7 +710,7 @@ def caldera():
                  "MOUNT FIZZUVIUS: THE CALDERA", CRATER_MUSIC, dangerous=True)
 
 
-ROOMS = (square, market, curry_house, terraces, stair, flats, slopes, caldera)
+ROOMS = (square, market, curry_house, kitchen_arena, terraces, stair, flats, slopes, caldera)
 
 
 def main(argv):
