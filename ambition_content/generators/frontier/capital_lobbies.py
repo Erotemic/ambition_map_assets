@@ -5,7 +5,7 @@ pieces at the size of the people (`targets/props/frontier_furniture_props.py`),
 furthest back first. What a careless traveler would break, breaks.
 """
 
-from district_kit import WALL, breakable_prop, entity, prop, sign
+from district_kit import WALL, breakable_prop, entity, prop, resident, sign
 from rail_line import hidden
 
 W, H, FLOOR, TOP = 1088, 576, 448, 16
@@ -119,7 +119,7 @@ def shop(skin, name, says, things, loose=(), light="#ffd49a"):
 # floor, width, height[, "breaks"]).
 POST = ("letter_boxes", 330, 58, 88, 60)
 LOBBIES = {
-    "arcade_grocer": shop("public", "TALLOW & DAUGHTER, GROCERS", "BACK AT NOON. WEIGH IT YOURSELF.", (
+    "arcade_grocer": shop("public", "TARE & DAUGHTER, GROCERS", "BACK AT NOON. WEIGH IT YOURSELF.", (
         ("tins", 40, 0, 96, 100), ("tins", 140, 0, 96, 100), ("hams", 344, 108, 88, 52), ("counter", 300, 0, 144, 44),
         ("scales", 330, 44, 32, 32), ("saloon_till", 400, 44, 32, 32), ("tins", 960, 0, 96, 100), ("sacks", 880, 0, 62, 36),
         ("pram", 620, 0, 54, 44),
@@ -172,13 +172,28 @@ LOBBIES = {
         ("laundry", 36, 96, 176, 74), ("laundry", 212, 96, 176, 74), ("wash_tub", 70, 0, 52, 40), ("wash_tub", 250, 0, 52, 40), ("hand_pump", 160, 0, 36, 66),
         ("bench", 640, 0, 96, 36), ("palm", 756, 0, 44, 84), ("bicycle", 830, 0, 70, 44), ("trough", 930, 0, 84, 28),
     ), (("bucket", 206, 0, 18, 22), ("bucket", 316, 0, 18, 22))),
-    "rail_workers_artisan": shop("public", "POTS BY WREN", "YOU BREAK IT, I MAKE ANOTHER.", (
+    "rail_workers_artisan": shop("public", "POTS BY CLAY FINCH", "YOU BREAK IT, I MAKE ANOTHER.", (
         ("pots", 40, 0, 96, 100), ("wheel", 170, 0, 50, 46), ("wash_tub", 236, 0, 52, 40), ("counter", 310, 0, 144, 44), ("work_bench", 650, 0, 112, 44),
-        ("pots", 860, 0, 96, 100), ("pots", 960, 0, 96, 100), ("sacks", 780, 0, 62, 36))),
+        ("sacks", 780, 0, 62, 36),
+    ), (("pots", 860, 0, 96, 100), ("pots", 960, 0, 96, 100))),
+}
+
+# Who keeps a room, and where they stand. The breakable pieces have an owner
+# (`property` in `npc_lives.ron`).
+KEEPERS = {
+    "arcade_grocer": ("grocer", 372), "arcade_clothier": ("clothier", 372), "arcade_metal_shop": ("tinsmith", 356),
+    "arcade_corner_store": ("shopkeeper", 302), "arcade_lodging": ("landlady", 140), "ward_1_upper_shop": ("bookseller", 362),
+    "rail_workers_artisan": ("potter", 382),
 }
 
 def furnish(rid):
     hall = Hall(rid)
-    LOBBIES[rid.removeprefix("frontier_capital_lobby_")](hall)
+    key = rid.removeprefix("frontier_capital_lobby_")
+    LOBBIES[key](hall)
     hall.put("workshop_street_door", W // 2 - 38, FLOOR, 76, 104)
+    if key in KEEPERS:
+        who, x = KEEPERS[key]
+        brain = {"brain": "keeps_to_its_tasks"} if who == "grocer" else {}
+        hall.rows += [resident(f"npc_capital_{who}", f"capital_{who}", x, FLOOR, **brain),
+                      entity("DebugLabel", x, FLOOR - 24, 1, 1, name=f"capital_{who}_place", text="")]
     return hall.rows
