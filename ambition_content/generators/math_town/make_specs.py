@@ -591,9 +591,9 @@ HOUSE_WALKS = {
 
 #: Door centre and height within each facade frame.
 HOUSE_DOORS = {
-    "math_house_gable": (24 + 170 - 42, 64),
-    "math_house_arcade": (24 + 2.5 * 210 / 4, 72),
-    "math_observatory": (24 + 190 / 2, 56),
+    "math_house_gable": (24 + 170 - 42, 96),
+    "math_house_arcade": (24 + 2.5 * 210 / 4, 96),
+    "math_observatory": (24 + 190 / 2, 92),
 }
 
 #: The width to the height of the door the game draws (`DOOR_SPRITE_ASPECT`).

@@ -269,6 +269,7 @@ def baggage_equipment():
             luggage("lost_baggage_case_a", 1330, 904, style="valise"),
             luggage("lost_baggage_case_b", 1390, 904, style="roller"),
             freight("lost_baggage_crate", 1450, 904, size="small"),
-            piece("authority_baggage_counter", 1282, 946, name="lost_baggage_counter"),
-            piece("authority_baggage_bell", 1340 - 17, 950 - 20, name="lost_baggage_bell")]
+            # The counter is 103 cm high, and the bell stands on it.
+            prop("lost_baggage_counter", "authority_baggage_counter", 1286, 974, 308, 50),
+            piece("authority_baggage_bell", 1340 - 17, 974 - 20, name="lost_baggage_bell")]
     return out

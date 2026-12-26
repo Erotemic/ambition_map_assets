@@ -44,17 +44,22 @@ GA_WALLS = {"clearing_barracks", "clearing_gate_office"}
 SAGE_WALLS = {"hobford_weather_house", "hobford_watch_house", "brackenford_cottage", "brackenford_inn"}
 
 
-def threshold(zone, name, center, floor, target, arrival, skin, height=80):
+#: A door with its stone arch: 198 cm high.
+DOOR = (50, 96)
+
+
+def threshold(zone, name, center, floor, target, arrival, skin):
     """Place the passage and its hinged leaf in the same opening."""
-    return entity("LoadingZone", center - 22, floor - height, 44, height,
+    width, height = DOOR
+    return entity("LoadingZone", center - width // 2, floor - height, width, height,
                   id=zone, name=name, activation="Door", target_room=target,
                   target_zone=arrival, bidirectional=True, presentation="SceneLabel", door_skin=skin)
 
 
-def front(key, center, floor, *, height=80):
+def front(key, center, floor):
     _, title, skin, _ = HOUSES[key]
     return threshold(f"{key}_entry", f"Into {title}", center, floor, key,
-                     f"{key}_return", skin, height)
+                     f"{key}_return", skin)
 
 
 def prop(look, x, bottom, w, h, *, name=None, structure=False, **fields):
@@ -345,7 +350,7 @@ def stock(key):
             entity("DebugLabel", 654, g - 1, 1, 1, name="temper_trade_counter", text=""),
             resident("dwarf_smith", "fantasy_goods_smith", "Talk to Temper", 716, w=39, h=53,
                      brain="keeps_to_its_tasks"),
-            front("hobford_forge_home", 883, g, height=78),
+            front("hobford_forge_home", 883, g),
             *wall_slate("forge_home_notice", 881, 215, "PRIVATE", width=96),
             lamp("smith_fire", 826, 301),
         ]
@@ -420,10 +425,10 @@ def stock(key):
             furniture("alder_washstand", 895, 107, INN_LOFT - 46, floor=INN_LOFT),
             furnishing("alder_upstairs_pitcher", "ceramic_water_pitcher", 920, 28, 38, INN_LOFT - 46),
             threshold("brackenford_inn_balcony_out", "Out onto the inn balcony", 795, INN_LOFT,
-                      "fantasy_brackenford", "brackenford_inn_balcony", "hobford_red", 72),
+                      "fantasy_brackenford", "brackenford_inn_balcony", "hobford_red"),
         ]
     if key == "hobford_weather_house":
-        desk = g - 57
+        desk = g - 44
         return [
             paned_window(340, 230), furniture("weather_observation_desk", 456, 242, desk),
             prop("eureka_patent_lamp", 471, desk, 34, 63),
@@ -435,7 +440,7 @@ def stock(key):
             lamp("weather_desk_lamp", 485, 247),
         ]
     if key == "hobford_guild_reception":
-        desk = g - 59
+        desk = g - 48
         return [
             prop("hill_guild_banner_blue", 278, 243, 41, 112, flip_y=True),
             prop("hill_guild_banner_red", 795, 243, 41, 112, flip_y=True),
@@ -518,7 +523,7 @@ def stock(key):
             lamp("barracks_stove_light", 928, 300), lamp("barracks_bunk_light", 360, 180), lamp("barracks_radio_light", 1050, 250),
         ]
     if key == "clearing_gate_office":
-        desk = g - 57
+        desk = g - 48
         return [
             paned_window(316, 223), furniture("gate_office_counter", 420, 222, desk, counter=True),
             prop("hill_guild_register", 483, desk, 61, 28),
@@ -529,7 +534,7 @@ def stock(key):
             resident("dwarf_guard", "fantasy_customs_clerk", "Talk to the freight clerk", 674, w=38, h=55),
         ]
     if key == "brackenford_cottage":
-        counter = g - 57
+        counter = g - 48
         return [
             paned_window(237, 223), prop("fantasy_textile_rack", 351, g, 177, 116),
             furniture("nell_sales_counter", 608, 203, counter, counter=True),
@@ -538,7 +543,7 @@ def stock(key):
             resident("gnome_forager", "fantasy_forager_gnome", "Talk to the forager", 542, w=28, h=38),
         ]
     if key == "brackenford_cooperage":
-        bench = g - 64
+        bench = g - 48
         return [
             paned_window(287, 220), prop("fantasy_cooper_tool_rack", 671, 225, 144, 68),
             ledge("cooperage_hoop_shelf", 480, bench, 160),
