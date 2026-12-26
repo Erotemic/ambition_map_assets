@@ -28,6 +28,8 @@ G = 1344
 #: The hole of the stair to the Write-Off: the same x in both rooms.
 STAIR = (1360, 1488)
 FLOOR = 1024
+#: The Patent Clerk is at his window but for the dinner on the comet.
+NOT_AT_DINNER = "not world.flag_set comet_guests_ready or world.flag_set comet_dinner_over"
 #: The fight of the court: a lawyer reads a summons, and it comes.
 SUMMONS = "business_patents.summons"
 
@@ -76,7 +78,8 @@ def patents():
         *[part for n, (x, y) in enumerate(((180, 904), (340, 792), (180, 680), (340, 568), (500, 456), (680, 344))) for part in walk("wood", f"files_{n}", x, y, 130)],
         *walk("wood", "files_top", 860, 344, 172), *walk("wood", "gallery", 1048, 512, 700), *walk("wood", "gallery_step", 1800, 640, 130), *walk("wood", "gallery_low", 1920, 768, 140), *walk("wood", "gallery_foot", 1944, 896, 116),
         chest("a prior claim", "currency:55", 1640, 512),
-        *behind("npc_business_art_pryor", "business_art_pryor", 740, g, up=16), on("patent_window", 640, g, 130),
+        # He is a guest at the dinner on the comet (`generators/comet`).
+        *behind("special_patent_clerk", "business_patent_clerk", 740, g, up=16, present_when=NOT_AT_DINNER), on("patent_window", 640, g, 130),
         sign("patents_sign_court", 1430, 700, "TRIAL BY COMBAT. NO JURY.", 300),
         # The ring: who comes here is served with a literal summons.
         on("patent_ring", 1240, g, 48, **FRONT),
