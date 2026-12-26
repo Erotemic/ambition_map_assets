@@ -147,7 +147,8 @@ def flume():
 def place():
     return [
         prop("table_arch", "frontier_high_arch", 3264, TABLE - 384, 640, 384),
-        prop("still_outcrop", "frontier_high_outcrop", 5264, LOW - 168, 176, 168),
+        prop("still_outcrop", "frontier_high_outcrop", 5264, LOW - 168, 176, 168, present_when="not world.flag_set west_fia_touched"),
+        prop("empty_outcrop", "frontier_high_outcrop_empty", 5264, LOW - 168, 176, 168, present_when="world.flag_set west_fia_touched"),
         entity("WaterVolume", 4432, 1432, 192, 24, id="high_spring", name="the spring"),
         entity("WaterVolume", 8304, 984, 400, 24, id="high_tinaja", name="a pool that the rain left"),
         entity("LightSource", 4224, 1248, 32, 32, name="daylight down the chimney", radius=280, color="#ffe2b0", intensity=0.55),

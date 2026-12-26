@@ -11,7 +11,7 @@
 	"iid": "ambition-frontier-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 1523394,
+	"nextUid": 1523992,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -64029,6 +64029,127 @@
 									"params": ["1406,4515,36,128"]
 								}] }
 							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [142,35],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 26570,
+							"__worldY": -961,
+							"iid": "NpcSpawn-1523413",
+							"width": 36,
+							"height": 65,
+							"defUid": 2006,
+							"px": [2282,575],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_capital_doctor", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_capital_doctor"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "capital_doctor", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["capital_doctor"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "not world.flag_set west_doctor_out", "__tile": null, "defUid": 8265, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["not world.flag_set west_doctor_out"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [28,32],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 24740,
+							"__worldY": -1014,
+							"iid": "Prop-1523414",
+							"width": 64,
+							"height": 52,
+							"defUid": 4351,
+							"px": [452,522],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "declaration_452", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["declaration_452"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_declaration", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_declaration"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set west_galwah_shot", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set west_galwah_shot"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [77,32],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 25524,
+							"__worldY": -1020,
+							"iid": "Prop-1523415",
+							"width": 64,
+							"height": 52,
+							"defUid": 4351,
+							"px": [1236,516],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "declaration_1236", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["declaration_1236"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_declaration", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_declaration"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set west_galwah_shot", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set west_galwah_shot"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [126,32],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 26308,
+							"__worldY": -1014,
+							"iid": "Prop-1523416",
+							"width": 64,
+							"height": 52,
+							"defUid": 4351,
+							"px": [2020,522],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "declaration_2020", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["declaration_2020"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_declaration", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_declaration"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set west_galwah_shot", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set west_galwah_shot"]
+								}] }
+							]
 						}
 					]
 				},
@@ -69396,6 +69517,39 @@
 						},
 						{
 							"__identifier": "Prop",
+							"__grid": [9,22],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 25748,
+							"__worldY": -2493,
+							"iid": "Prop-1523489",
+							"width": 24,
+							"height": 26,
+							"defUid": 4351,
+							"px": [148,355],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "keep_declaration_69", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["keep_declaration_69"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "workshop_keep_declaration", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["workshop_keep_declaration"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set west_galwah_died", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set west_galwah_died"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
 							"__grid": [27,21],
 							"__pivot": [0,0],
 							"__tags": [],
@@ -69409,9 +69563,9 @@
 							"defUid": 4351,
 							"px": [440,344],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "chalk_ring_69", "__tile": null, "defUid": 4349, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "chalk_ring_70", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["chalk_ring_69"]
+									"params": ["chalk_ring_70"]
 								}] },
 								{ "__identifier": "kind", "__type": "String", "__value": "workshop_chalk_ring", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
@@ -69438,9 +69592,9 @@
 							"defUid": 4351,
 							"px": [635,16],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "pendant_lamp_70", "__tile": null, "defUid": 4349, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "pendant_lamp_71", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["pendant_lamp_70"]
+									"params": ["pendant_lamp_71"]
 								}] },
 								{ "__identifier": "kind", "__type": "String", "__value": "workshop_pendant_lamp", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
@@ -69507,6 +69661,76 @@
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "not world.flag_set west_doctor_out", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["not world.flag_set west_doctor_out"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [12,27],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 25796,
+							"__worldY": -2410,
+							"iid": "Prop-1523494",
+							"width": 108,
+							"height": 74,
+							"defUid": 4351,
+							"px": [196,438],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "galwah_bed", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["galwah_bed"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "workshop_bed_galwah", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["workshop_bed_galwah"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set west_doctor_out", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set west_doctor_out"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [22,30],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 25956,
+							"__worldY": -2362,
+							"iid": "Prop-1523802",
+							"width": 36,
+							"height": 26,
+							"defUid": 4351,
+							"px": [356,486],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "doctor_case", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["doctor_case"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "workshop_doctor_case", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["workshop_doctor_case"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set west_doctor_out and world.flag_set west_errand_case", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set west_doctor_out and world.flag_set west_errand_case"]
 								}] }
 							]
 						},
@@ -69554,9 +69778,9 @@
 							"defUid": 4351,
 							"px": [592,505],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "rug_71", "__tile": null, "defUid": 4349, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "rug_72", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["rug_71"]
+									"params": ["rug_72"]
 								}] },
 								{ "__identifier": "kind", "__type": "String", "__value": "workshop_rug", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
@@ -69583,9 +69807,9 @@
 							"defUid": 4351,
 							"px": [609,482],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "supper_table_72", "__tile": null, "defUid": 4349, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "supper_table_73", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["supper_table_72"]
+									"params": ["supper_table_73"]
 								}] },
 								{ "__identifier": "kind", "__type": "String", "__value": "workshop_supper_table", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
@@ -69612,9 +69836,9 @@
 							"defUid": 4351,
 							"px": [620,468],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "supper_73", "__tile": null, "defUid": 4349, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "supper_74", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["supper_73"]
+									"params": ["supper_74"]
 								}] },
 								{ "__identifier": "kind", "__type": "String", "__value": "workshop_supper", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
@@ -69646,9 +69870,9 @@
 									"params": ["saloon_chair"]
 								}] },
 								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
-								{ "__identifier": "id", "__type": "String", "__value": "shop_chair_74", "__tile": null, "defUid": 1509867, "realEditorValues": [{
+								{ "__identifier": "id", "__type": "String", "__value": "shop_chair_75", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["shop_chair_74"]
+									"params": ["shop_chair_75"]
 								}] },
 								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
@@ -69673,9 +69897,9 @@
 							"defUid": 4351,
 							"px": [776,16],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "range_75", "__tile": null, "defUid": 4349, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "range_76", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["range_75"]
+									"params": ["range_76"]
 								}] },
 								{ "__identifier": "kind", "__type": "String", "__value": "workshop_range", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
@@ -69702,9 +69926,9 @@
 							"defUid": 4351,
 							"px": [852,417],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "dresser_76", "__tile": null, "defUid": 4349, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "dresser_77", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["dresser_76"]
+									"params": ["dresser_77"]
 								}] },
 								{ "__identifier": "kind", "__type": "String", "__value": "workshop_dresser", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
@@ -69736,9 +69960,9 @@
 									"params": ["workshop_plates"]
 								}] },
 								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
-								{ "__identifier": "id", "__type": "String", "__value": "shop_plates_77", "__tile": null, "defUid": 1509867, "realEditorValues": [{
+								{ "__identifier": "id", "__type": "String", "__value": "shop_plates_78", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["shop_plates_77"]
+									"params": ["shop_plates_78"]
 								}] },
 								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
@@ -69768,9 +69992,9 @@
 									"params": ["workshop_mugs"]
 								}] },
 								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
-								{ "__identifier": "id", "__type": "String", "__value": "shop_mugs_78", "__tile": null, "defUid": 1509867, "realEditorValues": [{
+								{ "__identifier": "id", "__type": "String", "__value": "shop_mugs_79", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["shop_mugs_78"]
+									"params": ["shop_mugs_79"]
 								}] },
 								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
@@ -69795,9 +70019,9 @@
 							"defUid": 4351,
 							"px": [976,468],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "stair_79", "__tile": null, "defUid": 4349, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "stair_80", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["stair_79"]
+									"params": ["stair_80"]
 								}] },
 								{ "__identifier": "kind", "__type": "String", "__value": "workshop_stair", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
@@ -70294,6 +70518,74 @@
 								{ "__identifier": "brain_override", "__type": "String", "__value": "keeps_to_its_tasks", "__tile": null, "defUid": 6842, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["keeps_to_its_tasks"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [42,28],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 26283,
+							"__worldY": -2400,
+							"iid": "NpcSpawn-1523530",
+							"width": 34,
+							"height": 64,
+							"defUid": 2006,
+							"px": [683,448],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_fia_touched", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_fia_touched"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "capital_fia_touched", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["capital_fia_touched"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "keeps_to_its_tasks", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["keeps_to_its_tasks"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set west_fia_home", "__tile": null, "defUid": 8265, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set west_fia_home"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [19,27],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 25918,
+							"__worldY": -2401,
+							"iid": "NpcSpawn-1523531",
+							"width": 36,
+							"height": 65,
+							"defUid": 2006,
+							"px": [318,447],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_capital_doctor", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_capital_doctor"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "errand_waiting", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["errand_waiting"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set west_doctor_out", "__tile": null, "defUid": 8265, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set west_doctor_out"]
 								}] }
 							]
 						},
@@ -72898,6 +73190,56 @@
 						},
 						{
 							"__identifier": "DebugLabel",
+							"__grid": [98,38],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 33352,
+							"__worldY": -920,
+							"iid": "DebugLabel-1523569",
+							"width": 1,
+							"height": 1,
+							"defUid": 2007,
+							"px": [1576,616],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "gate_galwah", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["gate_galwah"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [""]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [101,38],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 33392,
+							"__worldY": -920,
+							"iid": "DebugLabel-1523570",
+							"width": 1,
+							"height": 1,
+							"defUid": 2007,
+							"px": [1616,616],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "gate_officer", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["gate_officer"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [""]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
 							"__grid": [63,25],
 							"__pivot": [0,0],
 							"__tags": [],
@@ -73876,6 +74218,10 @@
 								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "not world.flag_set west_gate_inquiry", "__tile": null, "defUid": 8265, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["not world.flag_set west_gate_inquiry"]
 								}] }
 							]
 						},
@@ -73906,6 +74252,102 @@
 								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "not world.flag_set west_galwah_shot", "__tile": null, "defUid": 8265, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["not world.flag_set west_galwah_shot"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [101,36],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 33404,
+							"__worldY": -960,
+							"iid": "NpcSpawn-1523566",
+							"width": 32,
+							"height": 64,
+							"defUid": 2006,
+							"px": [1628,576],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_authority_registrar", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_authority_registrar"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "gate_registrar", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["gate_registrar"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set west_gate_inquiry", "__tile": null, "defUid": 8265, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set west_gate_inquiry"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [104,36],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 33442,
+							"__worldY": -958,
+							"iid": "Prop-1523838",
+							"width": 36,
+							"height": 26,
+							"defUid": 4351,
+							"px": [1666,578],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "doctor_case", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["doctor_case"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "workshop_doctor_case", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["workshop_doctor_case"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set west_errand_began and not world.flag_set west_errand_case", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set west_errand_began and not world.flag_set west_errand_case"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [95,31],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 33300,
+							"__worldY": -1034,
+							"iid": "Prop-1523839",
+							"width": 64,
+							"height": 52,
+							"defUid": 4351,
+							"px": [1524,502],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "declaration", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["declaration"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_declaration", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_declaration"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set west_declaration_on_the_board", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set west_declaration_on_the_board"]
 								}] }
 							]
 						}
@@ -226873,6 +227315,131 @@
 						},
 						{
 							"__identifier": "DebugLabel",
+							"__grid": [324,87],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 15996,
+							"__worldY": -136,
+							"iid": "DebugLabel-1523717",
+							"width": 1,
+							"height": 1,
+							"defUid": 2007,
+							"px": [5196,1400],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "field_reach", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["field_reach"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [""]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [318,87],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 15892,
+							"__worldY": -136,
+							"iid": "DebugLabel-1523718",
+							"width": 1,
+							"height": 1,
+							"defUid": 2007,
+							"px": [5092,1400],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "field_scout", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["field_scout"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [""]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [320,87],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 15930,
+							"__worldY": -136,
+							"iid": "DebugLabel-1523719",
+							"width": 1,
+							"height": 1,
+							"defUid": 2007,
+							"px": [5130,1400],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "field_oiler", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["field_oiler"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [""]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [328,87],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 16062,
+							"__worldY": -136,
+							"iid": "DebugLabel-1523720",
+							"width": 1,
+							"height": 1,
+							"defUid": 2007,
+							"px": [5262,1400],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "field_emmy", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["field_emmy"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [""]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [322,87],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 15960,
+							"__worldY": -136,
+							"iid": "DebugLabel-1523721",
+							"width": 1,
+							"height": 1,
+							"defUid": 2007,
+							"px": [5160,1400],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "field_step", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["field_step"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [""]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
 							"__grid": [144,4],
 							"__pivot": [0,0],
 							"__tags": [],
@@ -229659,6 +230226,39 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "frontier_high_outcrop", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_high_outcrop"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "not world.flag_set west_fia_touched", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["not world.flag_set west_fia_touched"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [329,78],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 16064,
+							"__worldY": -280,
+							"iid": "Prop-1523679",
+							"width": 176,
+							"height": 168,
+							"defUid": 4351,
+							"px": [5264,1256],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "empty_outcrop", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["empty_outcrop"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_high_outcrop_empty", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_high_outcrop_empty"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set west_fia_touched", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set west_fia_touched"]
 								}] }
 							]
 						},
@@ -230488,6 +231088,69 @@
 									"params": ["rock_hammer"]
 								}] },
 								{ "__identifier": "regrow_seconds", "__type": "Float", "__value": 6.0, "__tile": null, "defUid": 8250, "realEditorValues": [{ "id": "V_Float", "params": [6.0] }] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [324,80],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 15990,
+							"__worldY": -254,
+							"iid": "Prop-1523991",
+							"width": 176,
+							"height": 128,
+							"defUid": 4351,
+							"px": [5190,1282],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "field_stream", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["field_stream"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_high_stream", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_high_stream"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set west_void_stream", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set west_void_stream"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [323,85],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 15979,
+							"__worldY": -176,
+							"iid": "NpcSpawn-1523723",
+							"width": 34,
+							"height": 64,
+							"defUid": 2006,
+							"px": [5179,1360],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_fia_touched", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_fia_touched"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "fia_waits", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["fia_waits"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set west_fia_touched and not world.flag_set west_fia_home", "__tile": null, "defUid": 8265, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set west_fia_touched and not world.flag_set west_fia_home"]
+								}] }
 							]
 						},
 						{

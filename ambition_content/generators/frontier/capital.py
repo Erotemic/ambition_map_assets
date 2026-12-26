@@ -117,6 +117,10 @@ def market():
         mark("market_rima_counter", 690),
         resident("npc_galwah", "capital_galwah", 970, WALK, w=32, h=65),
         entity("DebugLabel", 970, WALK - 24, 1, 1, name="market_galwah", text=""),
+        resident("npc_capital_doctor", "capital_doctor", 2300, FLOOR, w=36, h=65, present_when="not world.flag_set west_doctor_out"),
+        # Everybody copies the declaration.
+        *(prop(f"declaration_{x}", "frontier_declaration", x, y, 64, 52, present_when="world.flag_set west_galwah_shot")
+          for x, y in ((452, FLOOR - 118), (1236, FLOOR - 124), (2020, FLOOR - 118))),
     ]
 
 
@@ -204,8 +208,14 @@ def checkpoint():
         *steps("checkpoint", [(1712, step, 64), (1776, deck, 160)], scene_art=True),
         sign("checkpoint_sign", 1644, 489, "GATE DECLARATIONS", 220),
         resident("npc_authority_soldier", "capital_gate_trooper", 1510, FLOOR),
-        resident("npc_authority_patrol", "capital_gate_officer", 1644, FLOOR),
-        resident("npc_authority_soldier_female", "capital_gate_lookout", 1806, deck),
+        # Two of them are at the inquiry after the shooting (`cutscenes/west.ron`).
+        resident("npc_authority_patrol", "capital_gate_officer", 1644, FLOOR, present_when="not world.flag_set west_gate_inquiry"),
+        resident("npc_authority_soldier_female", "capital_gate_lookout", 1806, deck, present_when="not world.flag_set west_galwah_shot"),
+        resident("npc_authority_registrar", "gate_registrar", 1644, FLOOR, present_when="world.flag_set west_gate_inquiry"),
+        prop("doctor_case", "workshop_doctor_case", 1666, FLOOR - 62, 36, 26,
+             present_when="world.flag_set west_errand_began and not world.flag_set west_errand_case"),
+        prop("declaration", "frontier_declaration", 1524, 502, 64, 52, present_when="world.flag_set west_declaration_on_the_board"),
+        mark("gate_galwah", 1576), mark("gate_officer", 1616),
     ]
 
 
