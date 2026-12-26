@@ -97,6 +97,7 @@ SCENERY = {
     "pirate_port_docks": [
         ("port_warehouse", 828, 440),
         ("port_brig", 1496, 196),
+        ("port_sky_ship", 860, 30),
         ("port_dock_clutter", 250, 728),
         ("port_lamp_post", 2636, 664),
         ("port_cove_entrance", 2664, 568),

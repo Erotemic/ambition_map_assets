@@ -96,6 +96,14 @@ ARRIVAL = "pirate_port_gate_arrival"
 #: Until GATE's ring and return terminal stand, the arrival zone is a
 #: one-way door home for testing: GATE makes it the ring's arrival pad.
 
+#: The Voyage of the Beagle (`docs/planning/game/voyage-of-the-beagle.md`):
+#: Charlie and Cam hire a flying ship, which lies over the warehouse roof.
+#: Her rooms are in `voyage.ldtk` (generator `voyage`). `door_locks.ron` bars
+#: her gangway until the player signs on.
+VOYAGE_SHIP = "pvn_voyage_ship"
+#: The two are on the pier before the voyage and after it.
+ON_THE_PIER = "not world.flag_set beagle_signed_on or world.flag_set beagle_wrapped"
+
 #: The pirate cove (in this dimension's world file since 2026-10-29), and its door to the docks.
 COVE = "pirate_cove"
 COVE_DOOR = "pirate_cove_port_door"
@@ -128,6 +136,21 @@ ROOMS_AT = {
 
 #: The flag of the page in the crow's nest.
 PAGE_FLAG = "pirate_port_manifest_found"
+
+
+#: The view of a street and of open country: wide enough for the people (a tall
+#: one is 90 high), the roofs over them and the sky that the ships fly in.
+OUTDOORS = {"zoom": 1.7, "view_lift": 140}
+
+
+def shark_line(rid, y, count, speed, phase=0):
+    """The burning sharks that fly over the port all day. Nobody looks up; a
+    body can ride one. `y` is where a rider stands."""
+    _, (w, _h) = ROOMS_AT[rid]
+    lane = w + 320
+    return [entity("MovingPlatform", (phase + lane * i // count) % w, y, 120, 22, id=f"{rid}_shark_{i}", name=f"a passing shark {i}",
+                   speed=float(speed), loop_dx=float(lane), loop_min_x=-160.0, bob=7.0, visual="burning_flying_shark", one_way=True)
+            for i in range(count)]
 
 
 def build(rid, entities, title, music=TOWN_MUSIC, **kw):
@@ -223,11 +246,12 @@ def waterfront():
         edge("waterfront_east_low", "to the docks", w - WALL, street, DOCKS, "docks_west_low"),
         edge("waterfront_east_high", "along the roofs to the gantry", w - WALL, roof_b, DOCKS, "docks_west_high"),
     ]
-    return build(rid, e, "THE WATERFRONT")
+    return build(rid, e, "THE WATERFRONT", **OUTDOORS)
 
 
 TAVERN_GALLERY = (192, 624, 224)
 TAVERN_KEG_STEP = (624, 720, 288)
+TAVERN_TV_X = 930
 
 
 def tavern():
@@ -248,6 +272,9 @@ def tavern():
         ledge("chart_gallery", TAVERN_GALLERY[0], TAVERN_GALLERY[2], TAVERN_GALLERY[1] - TAVERN_GALLERY[0]),
         resident("npc_port_wren", "pirate_port_wren", 680, floor),
         resident("npc_pirate_heavy_broadside_bess", "pirate_port_bess", 400, floor, w=64, h=96),
+        # The television on the end of the counter shows Charlie's film.
+        entity("NpcSpawn", TAVERN_TV_X - 22, floor - 40 - 36, 44, 36, character_id="npc_tavern_television",
+               prompt="Watch the television", dialogue_id="voyage_film", brain_override="stand_still"),
         sign("tavern_sign_rules", 520, ceiling + 40, "No duels. No gate talk before noon.", 360),
     ]
     return build(rid, e, None)
@@ -299,6 +326,12 @@ YARDS = [  # (name, x0, x1, y)
     ("crows_nest", 2216, 2296, 304),
 ]
 WAREHOUSE_ROOF, GANTRY = 448, 384
+#: The flying ship's gangway (`port_sky_ship` in the sprite tools is drawn on
+#: these): the sill of her entry port, and the plank down to the roof.
+GANGWAY = ((1318, 384), (1350, 384), (1390, 384), (1494, 448))
+ENTRY_PORT_X = 1330
+#: The crane's sling: from the pier up to the warehouse roof.
+SLING_X, SLING_LOW = 832, DECK - 16
 
 
 def docks():
@@ -339,6 +372,19 @@ def docks():
         ledge("signal_rope", 1504, SIGNAL_ROPE, 2176 - 1504),
         ledge("warehouse_roof", 864, WAREHOUSE_ROOF, 1504 - 864),
         ledge("gantry", WALL, GANTRY, 864 - WALL),
+        # The flying ship over the roof, and the crane's sling up to her.
+        entity("SurfaceChain", GANGWAY[0][0], GANGWAY[0][1], 16, 16, name="the ship's gangway",
+               points="; ".join(f"{x},{y}" for x, y in GANGWAY), visual="none"),
+        entity("LoadingZone", ENTRY_PORT_X, GANGWAY[0][1] - 88, 48, 88, id="docks_voyage_gangway",
+               name="up the gangway to the Thrasher", activation="Door", target_room=VOYAGE_SHIP,
+               target_zone="voyage_ship_gangway", bidirectional=True, presentation="SceneArt"),
+        entity("MovingPlatform", SLING_X, SLING_LOW, 96, 16, id="docks_crane_sling", name="the crane's sling",
+               speed=130.0, lift_dy=float(WAREHOUSE_ROOF - DECK), visual="port_plaza_cargo_sling", one_way=True),
+        sign("docks_sign_sling", 1004, DECK - 150, "THE THRASHER: ride the sling up", 300),
+        resident("npc_charley_beagle_svg", "voyage_charlie_docks", 1040, DECK, h=80, present_when=ON_THE_PIER),
+        resident("npc_carmen_canary", "voyage_cam_docks", 1130, DECK, h=72, present_when=ON_THE_PIER),
+        *shark_line(rid, 336, 2, 70),
+        sign("docks_sign_sharks", 420, GANTRY - 130, "SHARK LINE: hop on. No smoking.", 300),
         # The people of the pier.
         resident("npc_port_jory", "pirate_port_jory", 420, DECK),
         resident("npc_port_bram", "pirate_port_bram", 2640, DECK),
@@ -346,7 +392,7 @@ def docks():
         sign("docks_sign_brig", 2160, SHIP_DECK - 420, "THE BRIG PERSISTENCE: do not climb the rigging", 380),
         sign("docks_sign_warehouse", 1180, WAREHOUSE_ROOF + 120, "BONDED WAREHOUSE: ring freight awaiting a clerk", 420),
     ]
-    return build(rid, e, "THE DOCKS", music=DOCK_MUSIC)
+    return build(rid, e, "THE DOCKS", music=DOCK_MUSIC, **OUTDOORS)
 
 
 #: The reef (the art, `targets/props/pirate_reef_props.py`, is drawn on
@@ -413,7 +459,8 @@ def reef():
         reef_enemy(3, "npc_pirate_cutlass_viper", 1880, bd, 32, 68),
         reef_enemy(4, "npc_pirate_lookout", 1990, top, 32, 65),
     ]
-    return build(rid, e, "THE WRECKERS' REEF", music=DOCK_MUSIC, dangerous=True)
+    return build(rid, e, "THE WRECKERS' REEF", music=DOCK_MUSIC, dangerous=True, parallax_theme="cove",
+                 extra='\n    backdrop: "pirate_headland",', **OUTDOORS)
 
 
 #: The lighthouse (`pirate_lighthouse_props.py` draws on these): the point's
@@ -459,7 +506,7 @@ def point():
         point_enemy(1, "npc_pirate_cutlass_viper", 1320, g, 32, 68),
         point_enemy(2, "npc_pirate_lookout", 1460, POINT_WATCH_DECK[2], 32, 65),
     ]
-    return build(rid, e, "THE LIGHTHOUSE POINT", music=DOCK_MUSIC, extra='\n    backdrop: "pirate_headland",')
+    return build(rid, e, "THE LIGHTHOUSE POINT", music=DOCK_MUSIC, parallax_theme="cove", **OUTDOORS, extra='\n    backdrop: "pirate_headland",')
 
 
 #: The cellars (`pirate_cellars_props.py` draws on these): the floor, the
