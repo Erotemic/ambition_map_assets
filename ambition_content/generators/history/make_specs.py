@@ -633,6 +633,13 @@ def prop_at(name, kind, x, floor, w, h):
     return prop(name, kind, x - w // 2, floor - h, w, h)
 
 
+def home_at(name, kind, x, floor):
+    """A home that a player can go into, with its middle at `x`. Its picture has
+    a floor 6 units above its foot (`history_homes_props`)."""
+    w, h = {"history_mammoth_bone_hut": (320, 256), "history_longhouse": (384, 256), "history_mud_hut": (256, 192)}[kind]
+    return prop_at(name, kind, x, floor + (4 if kind == "history_mud_hut" else 6), w, h)
+
+
 def chest(name, x, floor, reward):
     return entity("ChestSpawn", x - 38, floor - 58, 76, 58, name=name, reward=reward)
 
@@ -1480,7 +1487,7 @@ def ice_age_europe():
     e = [
         start(rid, 200, FLOOR),
         sign("ice_sign_down", down + HOLE // 2, FLOOR - 260, "DOWN: the Levant (warmer)", 300),
-        prop_at("hut", "history_mammoth_bone_hut", 900, FLOOR, 160, 128),
+        home_at("hut", "history_mammoth_bone_hut", 820, FLOOR),
         door("ice_cave_door", "into the painted cave", 1040, FLOOR, CAVE, f"{CAVE}_door"),
         sign("ice_sign_cave", 1064, FLOOR - 150, "THE PAINTED CAVE (bring a lamp)", 320),
         enemy(rid, 1, "cave_bear", 1300, FLOOR),
@@ -1490,7 +1497,7 @@ def ice_age_europe():
         sign("ice_sign", 1400, 140, "THE ICE AGE: mammoths, caves and the first paintings, 40,000 years ago", 640),
         sign("ice_sign_up", up + HOLE // 2, FLOOR - 260, "UP: India, by the atlas's road (the real one went by the Levant)", 600),
         enemy(rid, 1, "cave_lion", 2400, FLOOR),
-        prop_at("hut_2", "history_mammoth_bone_hut", 2600, FLOOR, 160, 128),
+        home_at("hut_2", "history_mammoth_bone_hut", 2600, FLOOR),
     ]
     return grid_room(rid, "THE ICE AGE", e)
 
@@ -1518,8 +1525,8 @@ def first_farmers_of_europe():
     e = [
         start(rid, 160, FLOOR),
         sign("farmers_sign_down", down + HOLE // 2, FLOOR - 260, "DOWN: where the wheat came from", 340),
-        prop_at("longhouse", "history_longhouse", 760, FLOOR, 192, 128),
-        npc("history_otzi_nice_man", 960, FLOOR, 62),
+        home_at("longhouse", "history_longhouse", 760, FLOOR),
+        npc("history_otzi_nice_man", 832, FLOOR, 62),
         enemy(rid, 1, "aurochs", 1300, FLOOR),
         ledge("hill_a", 1480, FLOOR - 80, 192),
         ledge("hill_b", 1700, FLOOR - 160, 192),
@@ -1527,7 +1534,7 @@ def first_farmers_of_europe():
         sign("farmers_sign", 1400, 140, "THE FIRST FARMERS OF EUROPE: the wheat walked here from the east", 600),
         prop_at("stone", "history_standing_stone", 2100, FLOOR, 48, 128),
         enemy(rid, 2, "steppe_wolf", 2300, FLOOR),
-        prop_at("longhouse_2", "history_longhouse", 2560, FLOOR, 192, 128),
+        home_at("longhouse_2", "history_longhouse", 2560, FLOOR),
     ]
     return grid_room(rid, "THE FIRST FARMERS OF EUROPE", e)
 
@@ -1604,7 +1611,7 @@ def viking_north():
         start(rid, 160, FLOOR),
         prop_at("rune_1", "history_rune_stone", 340, FLOOR, 48, 96),
         npc("history_leif_errandson", 520, FLOOR, 72),
-        prop_at("longhouse", "history_longhouse", 760, FLOOR, 192, 128),
+        home_at("longhouse", "history_longhouse", 760, FLOOR),
         enemy(rid, 1, "viking_raider", 980, FLOOR),
         sign("viking_sign", 1400, 140, "THE VIKING NORTH: raiders, traders, settlers, poets", 500),
         enemy(rid, 2, "viking_raider", 2040, FLOOR),
@@ -2301,7 +2308,7 @@ def southern_route():
         sign("route_sign", 1400, 140, "THE SOUTHERN ROUTE: along the coast, one beach at a time", 520),
         sign("route_sign_down", down + HOLE // 2, FLOOR - 260, "DOWN: Europe, by the atlas's road", 321),
         enemy(rid, 2, "coral_crab", 2160, FLOOR),
-        prop_at("hut", "history_mud_hut", 2690, FLOOR, 128, 96),
+        home_at("hut", "history_mud_hut", 2640, FLOOR),
     ]
     return grid_room(rid, "THE SOUTHERN ROUTE", e)
 
@@ -2311,16 +2318,16 @@ def mehrgarh():
     rid = "history_mehrgarh"
     e = [
         start(rid, 160, FLOOR),
-        prop_at("hut_1", "history_mud_hut", 400, FLOOR, 128, 96),
-        npc("history_dentist_of_mehrgarh", 600, FLOOR, 65),
-        prop_at("rice", "history_rice_sheaf", 740, FLOOR, 48, 64),
+        home_at("hut_1", "history_mud_hut", 600, FLOOR),
+        npc("history_dentist_of_mehrgarh", 552, FLOOR, 65),
+        prop_at("rice", "history_rice_sheaf", 790, FLOOR, 48, 64),
         enemy(rid, 1, "locust_swarm", 1000, FLOOR - 154),
         ledge("terrace_a", 1100, FLOOR - 80, 224),
         ledge("terrace_b", 1360, FLOOR - 160, 224),
         enemy(rid, 1, "tiger", 1500, FLOOR),
         sign("mehrgarh_sign", 1400, 140, "MEHRGARH: barley, cotton and the first dentist, 7,000 BCE", 560),
-        sign("mehrgarh_sign_teeth", 600, FLOOR - 200, "DRILLED TEETH: 9,000 years old. Open wide.", 420),
-        prop_at("hut_2", "history_mud_hut", 2000, FLOOR, 128, 96),
+        sign("mehrgarh_sign_teeth", 600, FLOOR - 250, "DRILLED TEETH: 9,000 years old. Open wide.", 420),
+        home_at("hut_2", "history_mud_hut", 2000, FLOOR),
         enemy(rid, 2, "tiger", 2300, FLOOR),
         prop_at("rice_2", "history_rice_sheaf", 2560, FLOOR, 48, 64),
     ]
@@ -2350,7 +2357,7 @@ def indus_cities():
         sign("indus_sign", 1400, 140, "THE INDUS CITIES: the best drains of the ancient world", 520),
         enemy(rid, 2, "indus_unicorn", 1900, FLOOR),
         enemy(rid, 1, "tiger", 2200, FLOOR),
-        prop_at("hut", "history_mud_hut", 2560, FLOOR, 128, 96),
+        home_at("hut", "history_mud_hut", 2560, FLOOR),
     ]
     return grid_room(rid, "THE INDUS CITIES", e)
 
@@ -2948,8 +2955,8 @@ def mammoth_steppe():
         ledge("bluff_bridge", gap0, FLOOR, gap1 - gap0),
         *[ledge(f"bluff_{n}", 1600 if n % 2 else 1780, g - 72 * (n + 1), 176) for n in range(8)],
         sign("mammoth_sign_up", up + HOLE // 2, FLOOR - 260, "UP: Beringia, the land bridge", 340),
-        npc("history_denny_denisovan", 900, FLOOR, 65),
-        prop_at("hut", "history_mammoth_bone_hut", 1080, FLOOR, 160, 128),
+        npc("history_denny_denisovan", 1036, FLOOR, 65),
+        home_at("hut", "history_mammoth_bone_hut", 1080, FLOOR),
         enemy(rid, 1, "woolly_mammoth", 1400, FLOOR),
         sign("mammoth_sign", 1400, 140, "THE MAMMOTH STEPPE: grass and ice from Spain to Alaska", 540),
         sign("mammoth_sign_bluff", 1780, FLOOR - 200, "DOWN THE BLUFF: Hokkaido, when it was Siberia", 460),
@@ -2984,7 +2991,7 @@ def yellow_river():
         prop_at("rice_1", "history_rice_sheaf", 340, FLOOR, 48, 64),
         npc("history_leizu", 560, FLOOR, 62),
         enemy(rid, 1, "silk_moth", 800, FLOOR - 145),
-        prop_at("hut", "history_mud_hut", 940, FLOOR, 128, 96),
+        home_at("hut", "history_mud_hut", 940, FLOOR),
         sign("river_sign_river", 1450, FLOOR - 240, "THE YELLOW RIVER: China's sorrow, and its cradle", 480),
         sign("river_sign", 1400, 140, "THE YELLOW RIVER: millet, rice and silk", 420),
         enemy(rid, 1, "coral_crab", 1960, FLOOR),
