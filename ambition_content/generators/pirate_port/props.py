@@ -16,7 +16,7 @@ from district_kit import supports
 
 #: Sheet pixels per world unit of the pieces published finer than the 2 that
 #: `piece` takes: `prop_density` of each one's frame.
-PX = {"port_tavern_meal": 4, "pirate_hoard_candle": 4, "reef_sandbank": 3, "reef_rock": 4, "reef_false_light": 4,
+PX = {"cove_cave_moon_path": 3, "port_tavern_meal": 4, "pirate_hoard_candle": 4, "reef_sandbank": 3, "reef_rock": 4, "reef_false_light": 4,
       **{f"cove_{name}": 4 for name in ("stair_passage", "docks_tunnel", "arena_mouth", "longboat", "treasure", "perch")},
       **{f"cargo_{name}": 4 for name in ("barrel", "crate", "crate_skull", "rope_coil", "net_heap", "lantern")}}
 
@@ -95,7 +95,7 @@ SCENERY = {
         ("reef_wreck", 860, 280),
     ],
     # The Lighthouse Point (`targets/props/pirate_lighthouse_props.py`).
-    "pirate_lighthouse_point": [("point_cottage", 290, 760), ("point_lighthouse", 420, 200)],
+    "pirate_lighthouse_point": [("point_cottage", 290, 760), ("point_lighthouse", 420, 200), ("point_cottage_smoke", 680, 686)],
     "pirate_port_docks": [
         ("port_warehouse", 828, 440),
         ("port_brig", 1496, 196),
@@ -130,6 +130,7 @@ COVE_SCENERY = [
     ("cargo_rope_coil", 188, 592),
     ("cargo_crate_skull", 246, 569),
     ("cargo_crate", 287, 573),
+    ("cove_cave_moon_path", 556, 364),
 ]
 
 

@@ -94,6 +94,8 @@ def dressing():
         put("supper", 620, LOFT - 44, 70, 15),
         loose("chair", 582, LOFT - 37, 24, 37, look="saloon_chair"),
         put("range", 776, 16, 60, 496),
+        # The kettle on the range steams.
+        prop("range_steam", "workshop_range_steam", 782, 408, 26, 46, draw="Structure"),
         put("dresser", 852, LOFT - 95, 60, 95),
         loose("plates", 858, LOFT - 95 + 22 - 16, 48, 16),
         loose("mugs", 858, LOFT - 95 + 38 - 14, 48, 14),

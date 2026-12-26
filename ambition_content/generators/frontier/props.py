@@ -155,6 +155,7 @@ SCENERY = {
         ("frontier_shack_teal", 588, 498),
         ("frontier_row_crate", 764, 604, 2.0, "row_crate_west"),
         ("frontier_row_pump", 850, 408),
+        ("frontier_row_washing", 1056, 430),
         ("frontier_shack_drab", 1588, 482),
         ("frontier_shack_board_long", 1596, 450),
         ("frontier_row_barrel", 1654, 612, 2.0, "row_barrel_east"),

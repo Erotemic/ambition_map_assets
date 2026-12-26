@@ -176,6 +176,7 @@ def workshop():
         piece("castle_workshop_toaster", 268, 435, id="castle_workshop_toaster",
               breakable=True, respawn="OnRoomReload"),
         piece("castle_workshop_boiler", 425, 32),
+        piece("castle_workshop_boiler_steam", 582, 240),
         piece("castle_workshop_blueprints", 677, 167),
         piece("castle_workshop_kettle", 1007, 400),
         piece("castle_workshop_control", 1204, 449),
