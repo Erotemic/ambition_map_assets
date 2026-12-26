@@ -14,7 +14,7 @@ names the top left of its frame in its room: the numbers are the art's (its
 from __future__ import annotations
 
 from district_scenery import piece
-from district_kit import entity, ledge, solid, supports
+from district_kit import entity, ledge, prop, solid, supports
 
 #: Room -> [(kind, frame x, frame y)], furthest back first.
 SCENERY = {
@@ -127,10 +127,10 @@ def lamp(name, x, floor, *, bannered=False):
 # Office furniture anchors are frame-local, matching authority_props.py.
 # Individual chair visuals share the existing continuous row collider until
 # the game supports sitting/occupancy. Other rooms can place one chair alone.
-OFFICE_CHAIR_LEFT = 4
 OFFICE_CHAIR_WIDTH = 50
-OFFICE_CHAIR_SEAT_Y = 48
-OFFICE_CHAIR_FOOT_Y = 84
+#: A chair is 113 cm high, and its seat is at 52.
+OFFICE_CHAIR_SIZE = (34, 55)
+OFFICE_CHAIR_SEAT = 25
 OFFICE_COUNTER_LEFT = 4
 OFFICE_COUNTER_TOP = 124
 OFFICE_COUNTER_WIDTH = 336
@@ -142,15 +142,15 @@ OFFICE_TRAY_TOP = 4
 
 
 def office_chair(name, x, floor):
-    """One chair, placed by the left edge of its seat and floor."""
-    return piece("authority_office_chair", x - OFFICE_CHAIR_LEFT,
-                 floor - OFFICE_CHAIR_FOOT_Y, name=name)
+    """One chair, in the middle of its place in a row that begins at `x`."""
+    width, height = OFFICE_CHAIR_SIZE
+    return prop(name, "authority_office_chair", x + (OFFICE_CHAIR_WIDTH - width) // 2, floor - height, width, height)
 
 
 def office_chair_row(name, x, end, seat, floor):
     """Separate chair instances; a continuous seat line avoids seams."""
     count, remainder = divmod(end - x, OFFICE_CHAIR_WIDTH)
-    if remainder or floor - OFFICE_CHAIR_FOOT_Y + OFFICE_CHAIR_SEAT_Y != seat:
+    if remainder or floor - OFFICE_CHAIR_SEAT != seat:
         raise ValueError("chair row must match the authored seat line")
     return [office_chair(f"{name}_{i + 1}", x + i * OFFICE_CHAIR_WIDTH, floor)
             for i in range(count)] + [ledge(name, x, seat, end - x)]

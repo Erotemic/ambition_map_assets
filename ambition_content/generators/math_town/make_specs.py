@@ -70,6 +70,7 @@ import haunted_wing  # noqa: E402
 import shifting_wing  # noqa: E402
 from district_kit import HALL_OF_BOSSES_LDTK, breakable_prop, entity, make_rooms, paint_text, run, supports  # noqa: E402
 from district_kit import prop as district_prop  # noqa: E402
+from district_scenery import HEIGHT_CM, UNITS_PER_CM, units  # noqa: E402
 
 MATH_LDTK = default_worlds_dir() / "math.ldtk"
 
@@ -325,8 +326,17 @@ COARSE_HOTEL = ("math_hotel_lobby_room", "math_hotel_corridor_room", "math_hotel
 FINE_TOWN = ("math_cafe_table", "math_cafe_chair", "math_cafe_lamp", "math_olive")
 
 
+#: What stands on a piece stands at its top. The writing desk's top is under
+#: its letter rack.
+DESK_TOP, NIGHTSTAND_TOP, KITCHEN_TABLE_TOP = units(78), units(64), units(74)
+#: The bottom of a picture over the panels of a room of the hotel.
+PICTURE = 120
+
+
 def prop_px(kind):
     """Pixels of `kind`'s published frame to one world unit."""
+    if kind in HEIGHT_CM:
+        return body_box(kind)[3] / (HEIGHT_CM[kind] * UNITS_PER_CM)
     fine = kind in FINE_TOWN or (kind.startswith("math_hotel_") and kind not in COARSE_HOTEL)
     return FURNITURE_PX if fine else PROP_PX
 
@@ -1099,7 +1109,7 @@ def hotel_lobby():
         door(f"{rid}_ballroom", "to the ballroom", 280, floor, BALLROOM, f"{BALLROOM}_door", width=88, height=120),
         f'( type: "PlayerStart", px: [120, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
         still("hotel_desk_top", 520, floor - 48, 240, 4),
-        framed("hotel_lobby_chair", "math_hotel_chair", 394, floor - 82),
+        piece("hotel_lobby_chair", "math_hotel_chair", 400, floor),
         wanderer("hotel_hylbert", "npc_davy_hylbert", 640, floor, dialogue="davy_hylbert"),
         (f'( type: "NpcSpawn", px: [224, {floor - 64}], size: [32, 64], fields: ( character_id: "npc_hotel_bellhop", '
          'prompt: "Talk", dialogue_id: "hotel_bellhop" ) ),'),
@@ -1392,10 +1402,10 @@ def guest_pool(x, floor):
 
 def bedside(x, floor, name):
     """A nightstand at `x` with its lamp and an apple on it."""
-    top = floor - 50
+    top = floor - NIGHTSTAND_TOP
     return [piece(f"{name}_nightstand", "math_hotel_nightstand", x, floor),
-            piece(f"{name}_lamp", "math_hotel_table_lamp", x + 2, top),
-            apple(f"{name}_apple", x + 30, top)]
+            piece(f"{name}_lamp", "math_hotel_table_lamp", x + 1, top),
+            apple(f"{name}_apple", x + 15, top)]
 
 
 def west_and_art(floor):
@@ -1404,9 +1414,9 @@ def west_and_art(floor):
     return [
         pick("west", "wardrobe", "math_hotel_wardrobe", 112, floor),
         pick("west", "washstand", "math_hotel_washstand", 118, floor),
-        pick("art", "harbour", "math_hotel_painting_harbour", 262, floor - 172),
-        pick("art", "hylbert", "math_hotel_painting_hylbert", 272, floor - 172),
-        pick("art", "proof", "math_hotel_painting_proof", 268, floor - 172),
+        pick("art", "harbour", "math_hotel_painting_harbour", 262, floor - PICTURE),
+        pick("art", "hylbert", "math_hotel_painting_hylbert", 272, floor - PICTURE),
+        pick("art", "proof", "math_hotel_painting_proof", 268, floor - PICTURE),
     ]
 
 
@@ -1415,10 +1425,10 @@ def seat(x, floor):
     or an armchair and a standard lamp."""
     return [
         pick("seat", "desk", "math_hotel_writing_desk", x, floor),
-        pick("seat", "desk", "math_hotel_telephone", x + 95, floor - 50, k=2),
-        pick("seat", "desk", "math_hotel_desk_chair", x + 70, floor, k=1),
+        pick("seat", "desk", "math_hotel_telephone", x + 70, floor - DESK_TOP, k=2),
+        pick("seat", "desk", "math_hotel_desk_chair", x + 40, floor, k=1),
         pick("seat", "armchair", "math_hotel_armchair", x + 10, floor),
-        pick("seat", "armchair", "math_hotel_floor_lamp", x + 96, floor, k=1),
+        pick("seat", "armchair", "math_hotel_floor_lamp", x + 68, floor, k=1),
     ]
 
 
@@ -1431,10 +1441,10 @@ def guest_room():
     e, floor = guest_shell(rid)
     e += [
         *west_and_art(floor),
-        *seat(236, floor),
-        *bedside(420, floor, "guest"),
-        pick("bed", "claret", "math_hotel_bed_double_claret", 470, floor),
-        pick("bed", "green", "math_hotel_bed_double_green", 470, floor),
+        *seat(250, floor),
+        *bedside(436, floor, "guest"),
+        pick("bed", "claret", "math_hotel_bed_double_claret", 472, floor),
+        pick("bed", "green", "math_hotel_bed_double_green", 472, floor),
         curtains("guest_window", 2, floor),
         piece("guest_radiator", "math_hotel_radiator", 761, floor),
         *occupant(850, floor),
@@ -1452,14 +1462,14 @@ def guest_room_twin():
     e += [
         pick("west", "wardrobe", "math_hotel_wardrobe", 112, floor),
         pick("west", "washstand", "math_hotel_washstand", 118, floor),
-        pick("bed", "blue", "math_hotel_bed_single_blue", 230, floor),
-        pick("bed", "blue", "math_hotel_bed_single_blue", 452, floor, k=1),
-        pick("bed", "cream", "math_hotel_bed_single_cream", 230, floor),
-        pick("bed", "cream", "math_hotel_bed_single_cream", 452, floor, k=1),
-        *bedside(402, floor, "twin"),
-        pick("art", "harbour", "math_hotel_painting_harbour", 284, floor - 172),
-        pick("art", "hylbert", "math_hotel_painting_hylbert", 294, floor - 172),
-        pick("art", "proof", "math_hotel_painting_proof", 290, floor - 172),
+        pick("bed", "blue", "math_hotel_bed_single_blue", 278, floor),
+        pick("bed", "blue", "math_hotel_bed_single_blue", 446, floor, k=1),
+        pick("bed", "cream", "math_hotel_bed_single_cream", 278, floor),
+        pick("bed", "cream", "math_hotel_bed_single_cream", 446, floor, k=1),
+        *bedside(400, floor, "twin"),
+        pick("art", "harbour", "math_hotel_painting_harbour", 284, floor - PICTURE),
+        pick("art", "hylbert", "math_hotel_painting_hylbert", 294, floor - PICTURE),
+        pick("art", "proof", "math_hotel_painting_proof", 290, floor - PICTURE),
         *seat(660, floor),
         *occupant(850, floor),
         *guest_pool(560, floor),
@@ -1478,19 +1488,19 @@ def guest_suite():
         curtains("suite_window", 0, floor),
         piece("suite_radiator", "math_hotel_radiator", 121, floor),
         piece("suite_armchair", "math_hotel_armchair", 320, floor),
-        piece("suite_lamp", "math_hotel_floor_lamp", 408, floor),
+        piece("suite_lamp", "math_hotel_floor_lamp", 382, floor),
         piece("suite_desk", "math_hotel_writing_desk", 480, floor),
-        piece("suite_telephone", "math_hotel_telephone", 575, floor - 50),
-        piece("suite_chair", "math_hotel_desk_chair", 550, floor),
-        piece("suite_portrait", "math_hotel_painting_hylbert", 614, floor - 172),
+        piece("suite_telephone", "math_hotel_telephone", 550, floor - DESK_TOP),
+        piece("suite_chair", "math_hotel_desk_chair", 520, floor),
+        piece("suite_portrait", "math_hotel_painting_hylbert", 506, floor - PICTURE),
         piece("suite_wardrobe", "math_hotel_wardrobe", 700, floor),
-        piece("suite_washstand", "math_hotel_washstand", 820, floor),
+        piece("suite_washstand", "math_hotel_washstand", 790, floor),
         *bedside(940, floor, "suite"),
-        pick("bed", "claret", "math_hotel_bed_double_claret", 990, floor),
-        pick("bed", "green", "math_hotel_bed_double_green", 990, floor),
-        piece("suite_bedside_east", "math_hotel_nightstand", 1216, floor),
-        piece("suite_bedside_east_lamp", "math_hotel_table_lamp", 1218, floor - 50),
-        piece("suite_painting", "math_hotel_painting_harbour", 924, floor - 172),
+        pick("bed", "claret", "math_hotel_bed_double_claret", 976, floor),
+        pick("bed", "green", "math_hotel_bed_double_green", 976, floor),
+        piece("suite_bedside_east", "math_hotel_nightstand", 1120, floor),
+        piece("suite_bedside_east_lamp", "math_hotel_table_lamp", 1121, floor - NIGHTSTAND_TOP),
+        piece("suite_painting", "math_hotel_painting_harbour", 1010, floor - PICTURE),
         piece("suite_trunk", "math_hotel_trunk", 1300, floor),
         label("suite_sign", 222, 80, "A SQUARE SUITE: n = k × k", 196),
     ]
@@ -1523,17 +1533,17 @@ def room_furrier():
     the waves."""
     return resident_room(ROOM_FURRIER, "npc_joseph_furrier", "hotel_joseph_furrier", "green",
                          [("furrier_wardrobe", "math_hotel_wardrobe", 180), ("furrier_trunk", "math_hotel_trunk", 300),
-                          ("furrier_nightstand", "math_hotel_nightstand", 590), ("furrier_lamp", "math_hotel_table_lamp", 592, 50),
-                          ("furrier_bed", "math_hotel_bed_double_claret", 640),
-                          ("furrier_painting", "math_hotel_painting_harbour", 604, 172)])
+                          ("furrier_nightstand", "math_hotel_nightstand", 590), ("furrier_lamp", "math_hotel_table_lamp", 591, NIGHTSTAND_TOP),
+                          ("furrier_bed", "math_hotel_bed_double_claret", 626),
+                          ("furrier_painting", "math_hotel_painting_harbour", 660, PICTURE)])
 
 
 def room_goras():
     """Room 6: Python Goras: his writing desk and its proofs, a window over
     the radiator."""
     return resident_room(ROOM_GORAS, "npc_python_goras", "hotel_python_goras", "blue",
-                         [("goras_desk", "math_hotel_writing_desk", 250), ("goras_chair", "math_hotel_desk_chair", 320),
-                          ("goras_proof", "math_hotel_painting_proof", 284, 172), ("goras_lamp", "math_hotel_floor_lamp", 640),
+                         [("goras_desk", "math_hotel_writing_desk", 250), ("goras_chair", "math_hotel_desk_chair", 292),
+                          ("goras_proof", "math_hotel_painting_proof", 276, PICTURE), ("goras_lamp", "math_hotel_floor_lamp", 640),
                           ("goras_window", "math_hotel_window", 732, 178), ("goras_radiator", "math_hotel_radiator", 761)])
 
 
@@ -1546,7 +1556,7 @@ def room_twin_primes():
     mark = lambda name, x: entity("DebugLabel", x, floor - 1, 1, 1, name=name, text="")
     e += [
         piece("twin_desk", "math_hotel_writing_desk", 150, floor),
-        piece("twin_telephone", "math_hotel_telephone", 245, floor - 50),
+        piece("twin_telephone", "math_hotel_telephone", 220, floor - DESK_TOP),
         label("twin_wall_note", 292, floor - 176, "For a good prime, call 8675309", 210),
         piece("twin_lamp_west", "math_hotel_floor_lamp", 350, floor),
         entity("Prop", 530, floor - 64, 76, 64, name="twin_stage_drums", kind="twin_primes_drum_kit", draw="Structure"),
@@ -1557,7 +1567,7 @@ def room_twin_primes():
         entity("GroundItem", 648, floor - 14, 40, 14, name="Perry's guitar", id="twin_loose_guitar", held_item="twin_guitar"),
         piece("twin_lamp_east", "math_hotel_floor_lamp", 724, floor),
         piece("twin_bed", "math_hotel_bed_single_blue", 772, floor),
-        apple(f"{rid}_apple", 210, floor - 50),
+        apple(f"{rid}_apple", 200, floor - DESK_TOP),
     ]
     for who, x in (("connie_composite", 560), ("terry_prime", 496), ("perry_prime", 668)):
         e += [mark(f"twin_{who}_rest", x),
@@ -1575,7 +1585,7 @@ def guest(character, dialogue, x, floor, **fields):
 def room_hitchhiker():
     """Room 42: a man in a dressing gown who has his towel."""
     e, floor = guest_shell(ROOM_HITCHHIKER, "blue")
-    e += [*bedside(560, floor, "hitchhiker"), piece("hitchhiker_bed", "math_hotel_bed_single_cream", 620, floor),
+    e += [*bedside(560, floor, "hitchhiker"), piece("hitchhiker_bed", "math_hotel_bed_single_cream", 598, floor),
           piece("hitchhiker_luggage", "math_hotel_luggage", 250, floor),
           guest("npc_hotel_hitchhiker", "hotel_room_42", 430, floor)]
     return ROOM_HITCHHIKER, room(ROOM_HITCHHIKER, e, None, theme=INTERIOR)
@@ -1585,8 +1595,8 @@ def room_grotendeck():
     """Room 57: Herman While, who printed that 57 is prime, and Alexander
     Grotendeck, of whom it is only said (Jon, 2026-12-23)."""
     e, floor = guest_shell(ROOM_GROTENDECK, "claret")
-    e += [piece("grotendeck_desk", "math_hotel_writing_desk", 250, floor), piece("grotendeck_chair", "math_hotel_desk_chair", 320, floor),
-          piece("grotendeck_proof", "math_hotel_painting_proof", 284, floor - 172), piece("grotendeck_trunk", "math_hotel_trunk", 640, floor),
+    e += [piece("grotendeck_desk", "math_hotel_writing_desk", 250, floor), piece("grotendeck_chair", "math_hotel_desk_chair", 292, floor),
+          piece("grotendeck_proof", "math_hotel_painting_proof", 276, floor - PICTURE), piece("grotendeck_trunk", "math_hotel_trunk", 640, floor),
           piece("grotendeck_lamp", "math_hotel_floor_lamp", 720, floor), guest("npc_hotel_grotendeck", "hotel_room_57", 470, floor, facing="Right"),
           guest("npc_hotel_herman_while", "hotel_room_57_while", 556, floor, facing="Left")]
     return ROOM_GROTENDECK, room(ROOM_GROTENDECK, e, None, theme=INTERIOR)
@@ -1611,8 +1621,8 @@ def room_books():
 def room_tech_bro():
     """Room 1337: a founder who is here for the number."""
     e, floor = guest_shell(ROOM_TECH_BRO, "blue")
-    e += [piece("tech_bro_desk", "math_hotel_writing_desk", 260, floor), piece("tech_bro_chair", "math_hotel_desk_chair", 330, floor),
-          piece("tech_bro_armchair", "math_hotel_armchair", 640, floor), piece("tech_bro_lamp", "math_hotel_floor_lamp", 730, floor),
+    e += [piece("tech_bro_desk", "math_hotel_writing_desk", 260, floor), piece("tech_bro_chair", "math_hotel_desk_chair", 302, floor),
+          piece("tech_bro_armchair", "math_hotel_armchair", 640, floor), piece("tech_bro_lamp", "math_hotel_floor_lamp", 702, floor),
           guest("npc_tech_bro_disruptor", "hotel_room_1337", 500, floor)]
     return ROOM_TECH_BRO, room(ROOM_TECH_BRO, e, None, theme=INTERIOR)
 
@@ -1636,19 +1646,19 @@ def room_calculator():
     """Room 58008: eight women who typed the number and turned the calculator
     over. They sit at one long table with tea, and walk about the room."""
     e, floor = guest_shell(ROOM_CALCULATOR, "green")
-    table_x, top = 540, floor - 29
+    table_x, top = 520, floor - 36
     place = lambda name, x: label(name, x, floor - 1, "", 1).replace("size: [1, 24]", "size: [1, 1]")  # noqa: E731
     e += [piece("calculator_lamp", "math_hotel_floor_lamp", 1060, floor),
           piece("calculator_armchair", "math_hotel_armchair", 1290, floor), piece("calculator_trunk", "math_hotel_trunk", 200, floor)]
     # Tavern tables end to end, each as wide as its drawing at this height.
-    e += [entity("Prop", table_x + 8 + 68 * k, top, 68, 29, name="calc_table" if k == 2 else f"calc_table_{k}", kind="port_tavern_table")
+    e += [entity("Prop", table_x + 8 + 84 * k, top, 84, 36, name="calc_table" if k == 2 else f"calc_table_{k}", kind="port_tavern_table")
           for k in range(5)]
     e += [entity("Prop", x, top - h, w, h, name=f"calculator_{kind.removeprefix('port_tavern_')}_{x}", kind=kind)
-          for kind, w, h, xs in (("port_tavern_mug", 12, 12, (556, 610, 668, 726, 790, 846, 868)), ("port_tavern_meal", 34, 12, (630, 748, 806)))
+          for kind, w, h, xs in (("port_tavern_mug", 12, 12, (540, 606, 678, 750, 828, 896, 922)), ("port_tavern_meal", 34, 12, (630, 776, 848)))
           for x in xs]
     for k, who in enumerate(CALCULATOR_GUESTS):
-        seat = table_x + 11 + 46 * k
-        e += [entity("Prop", seat - 15, floor - 15, 30, 15, name=f"calc_seat_{k + 1}", kind="port_tavern_stool", draw="Structure"),
+        seat = table_x + 20 + 56 * k
+        e += [entity("Prop", seat - 15, floor - 22, 30, 22, name=f"calc_seat_{k + 1}", kind="port_tavern_stool", draw="Structure"),
               entity("NpcSpawn", seat - 16, floor - 64, 32, 64, character_id=f"npc_hotel_58008_{who}", brain_override="keeps_to_its_tasks",
                      prompt="Talk", dialogue_id=f"hotel_58008_{who}")]
     e += [place(f"calc_{spot}_{n}", x + 44 * (n - 1)) for spot, x in (("trunk", 300), ("window", 430), ("lamp", 990), ("armchair", 1200)) for n in (1, 2)]
@@ -1674,7 +1684,7 @@ def room_overflow():
 def room_monster():
     """The room of the order of the monster group: Monster."""
     e, floor = guest_shell(ROOM_MONSTER, "claret")
-    e += [piece("monster_armchair", "math_hotel_armchair", 260, floor), piece("monster_lamp", "math_hotel_floor_lamp", 360, floor),
+    e += [piece("monster_armchair", "math_hotel_armchair", 260, floor), piece("monster_lamp", "math_hotel_floor_lamp", 324, floor),
           piece("monster_bed", "math_hotel_bed_double_claret", 800, floor), guest("npc_monster", "hotel_monster", 600, floor)]
     return ROOM_MONSTER, room(ROOM_MONSTER, e, None, theme=INTERIOR)
 
@@ -1703,9 +1713,9 @@ def girdle_apartment():
     e += [
         piece("girdle_dresser", "math_hotel_dresser", 150, floor),
         piece("girdle_stove", "math_hotel_stove", 290, floor),
-        piece("girdle_table", "math_hotel_kitchen_table", 430, floor),
-        piece("girdle_chair", "math_hotel_desk_chair", 528, floor),
-        apple("girdle_orange", 470, floor - 44),
+        piece("girdle_table", "math_hotel_kitchen_table", 420, floor),
+        piece("girdle_chair", "math_hotel_desk_chair", 502, floor),
+        apple("girdle_orange", 482, floor - KITCHEN_TABLE_TOP),
         piece("girdle_lamp", "math_hotel_floor_lamp", 660, floor),
         piece("girdle_desk", "math_office_drafting", 720, floor),
         piece("girdle_bed", "math_hotel_bed_single_cream", 930, floor),
@@ -2200,8 +2210,8 @@ def hotel_square():
                                   (portico_x + 318, HOTEL_THRESHOLD_Y), (portico_x + 356, STREET_Y)]),
         door(f"{LOBBY}_street", "into Hylbert’s Hotel", HOTEL_DOOR_X - 53, HOTEL_THRESHOLD_Y,
              LOBBY, f"{LOBBY}_door", width=106, height=121, scene_art=True),
-        framed("hotel_planter_west", "math_hotel_planter", HOTEL_DOOR_X - 178, STREET_Y - 50),
-        framed("hotel_planter_east", "math_hotel_planter", HOTEL_DOOR_X + 155, STREET_Y - 50),
+        piece("hotel_planter_west", "math_hotel_planter", HOTEL_DOOR_X - 170, STREET_Y),
+        piece("hotel_planter_east", "math_hotel_planter", HOTEL_DOOR_X + 160, STREET_Y),
         light("hotel_entry_west_lantern", HOTEL_DOOR_X - 91, STREET_Y - 74, 129, "#ffce8e", 0.9),
         light("hotel_entry_east_lantern", HOTEL_DOOR_X + 91, STREET_Y - 74, 129, "#ffce8e", 0.9),
         *[light(f"hotel_facade_lamp_{i}", HOTEL_DOOR_X + dx, STREET_Y - dy, 146, "#f9c691", 0.76)

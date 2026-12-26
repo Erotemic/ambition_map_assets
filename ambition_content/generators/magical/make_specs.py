@@ -368,9 +368,10 @@ def pond_cottage():
         piece("pond_cottage_rug", 366, f - 4, px=4),
         piece("pond_cottage_log_seat", 462, f - 36, px=4, name="seat_fred"),
         piece("pond_cottage_log_seat", 594, f - 36, px=4, name="seat_theo"),
-        piece("pond_cottage_table", 486, f - 100, px=4),
-        piece("pond_cottage_cookies", 578, f - 79, px=4),
-        piece("pond_cottage_armchair", 640, f - 112, px=4),
+        # The table is 138 cm high with the tea on it, and the armchair 157.
+        prop("pond_cottage_table", "pond_cottage_table", 507, f - 67, 105, 67),
+        prop("pond_cottage_cookies", "pond_cottage_cookies", 572, f - 57, 24, 12),
+        prop("pond_cottage_armchair", "pond_cottage_armchair", 656, f - 76, 83, 76),
         piece("pond_cottage_loft", x0, loft_y - 92, px=4),
         piece("pond_cottage_shelf", 876, f - 160, px=4),
         solid("floor", 0, f, w, h - f),

@@ -210,9 +210,9 @@ def stock(key):
             prop("eureka_observatory_bookcase", 176, g, 90, 110),
             *wall_slate("school_lesson", 598, 142, "TIDES AND THE MOON", width=260),
             prop("fantasy_wall_chart", 528, 266, 140, 86),
-            prop("hill_guild_cloud_jar", 717, 268, 44, 64),
-            furniture("thimble_desk", 703, 112, 268),
-            prop("hill_guild_register", 764, 268, 46, 20),
+            prop("hill_guild_cloud_jar", 717, g - 56, 44, 64),
+            furniture("thimble_desk", 703, 112, g - 56),
+            prop("hill_guild_register", 764, g - 56, 46, 20),
             *[part for i, x in enumerate((388, 542)) for part in (
                 furniture(f"school_table_{i}", x, 97, g - 34),
                 prop("port_tavern_stool", x - 32, g, 29, 20, name=f"school_seat_{i}"),
