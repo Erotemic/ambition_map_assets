@@ -96,7 +96,7 @@ def chest(name, reward, x, floor):
     return entity("ChestSpawn", x, floor - 58, 76, 58, name=name, reward=reward)
 
 
-def lane(plaza, plaza_zone):
+def lane(plaza, plaza_zone, row, row_zone):
     w, h = ROOMS_AT[LANE][1]
     g = LANE_FLOOR
     return [
@@ -106,8 +106,9 @@ def lane(plaza, plaza_zone):
         art("associates_roof_hut", 784, 356),
         art("associates_billboard", 936, 136),
         solid("paving", 0, g, w, h - g),
-        solid("west_wall", 0, 0, WALL, g),
+        solid("west_wall", 0, 0, WALL, g - 96),
         solid("east_wall", w - WALL, 0, WALL, g - 96),
+        edge("lane_to_supply", "to Supply Row", 0, g, row, row_zone),
         edge("lane_to_plaza", "to Founders' Plaza", w - WALL, g, plaza, plaza_zone),
         start(LANE, 1780, g),
         # The brokerage, shut: a jump and a double jump to its awning.
