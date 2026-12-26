@@ -912,6 +912,7 @@ def cafe():
         still("cafe_counter_top", counter_x, floor - COUNTER_H, 220, 4),
         wanderer("cafe_erdish", "npc_erdish", 300, floor, dialogue="erdish"),
         wanderer("cafe_noether", "npc_emmy_noether", counter_x + 240, floor, dialogue="emmy_noether_cafe"),
+        entity("DebugLabel", counter_x + 240, floor - 24, 1, 1, name="cafe_emmy", text=""),
     ]
     return rid, room(rid, e, "The Convergent Series: the cafe of the first terrace.", theme=INTERIOR)
 

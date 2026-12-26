@@ -81,7 +81,6 @@ SCENERY = {
         ("frontier_water_tower_pump_pipe", 1432, 412),
         ("frontier_boardwalk_crate", 1612, 538),
     ],
-    "frontier_livery": [("frontier_livery_room", 16, 32)],
     "frontier_refinery": [
         ("frontier_refinery_tanks", 780, 420),
         ("frontier_cracking_tower", 1660, 0),
@@ -103,7 +102,6 @@ SCENERY = {
         ("frontier_telegraph_wire_reel", 1400, 548),
         ("frontier_telegraph_boardwalk", 1352, 600),
     ],
-    "frontier_lie_down_inn": [("frontier_lie_down_inn_room", 16, 32)],
     "frontier_siding_trestle": trestle_bridge(),
     "frontier_sprocket_row": [
         ("frontier_sprocket_arch", 40, 360),

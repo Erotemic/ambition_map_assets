@@ -10,8 +10,8 @@ Run it from the repository root. Change the script, not the rooms.
 The city is west of Lower Godwin, on the same floor (world y 656), in the
 same world file (`evil.ldtk`). The rooms are a loop:
 
-                              door [the Academy]
-                                 |
+                door [the Academy]   door [the Ministry of Seasons]
+                                 |   |
  [ the Gardens ] ======== [ the Avenue ] ==== [ Lower Godwin ]
        | ladder                  |
        |                  door [the State Gallery]
@@ -22,6 +22,10 @@ same world file (`evil.ldtk`). The rooms are a loop:
   the fronts. Their cornices and roofs are a second street over the first.
 - `evil_springtime_gardens`: the hedges, the fountain, the pavilion. At the
   west end, behind the last hedge, Nettie Thorne's weed and the hatch.
+- `evil_springtime_ministry`: the restricted zone. Guards with eyes
+  (`watching_guard`) walk between the cabinets, and the song follows their
+  alert. The way over them is the walkway; a window leads out to the roof.
+  The city itself is not a place of combat.
 - `evil_springtime_academy`: the studio of the robot apprentices.
 - `evil_springtime_gallery`: the Leader's own pictures.
 - `evil_springtime_cellar`: the pictures that are not allowed, and the crowd.
@@ -46,7 +50,7 @@ SPEC_OUT = Path(tempfile.gettempdir()) / "ambition_springtime_specs"
 SPEC_OUT.mkdir(exist_ok=True)
 sys.path.insert(0, str(TOOL_ROOT / "specs"))
 
-from district_kit import WALL, WORLDS, door, edge, entity, ledge, make_rooms, paint, prop, resident, room, run, sign, solid, start  # noqa: E402
+from district_kit import WALL, WORLDS, door, pad, edge, entity, ledge, make_rooms, paint, prop, resident, room, run, sign, solid, start  # noqa: E402
 from district_scenery import body_box, piece, pixels_per_unit  # noqa: E402
 
 WORLD = WORLDS / "evil.ldtk"
@@ -55,6 +59,7 @@ HAMLET, HAMLET_X, HAMLET_FLOOR = "evil_lower_godwin", -6800, 656
 AVENUE, GARDENS = "evil_springtime_avenue", "evil_springtime_gardens"
 ACADEMY, GALLERY = "evil_springtime_academy", "evil_springtime_gallery"
 CELLAR, WORKS = "evil_springtime_cellar", "evil_springtime_works"
+MINISTRY = "evil_springtime_ministry"
 
 #: The street: its height, and its floor (Lower Godwin's, world y 656).
 H, G = 1136, 1008
@@ -85,13 +90,14 @@ CORNICE, ROOF, FRONT = 304, 480, 320
 FRAMES = {
     "ministry": (-344, -492), "academy": (-344, -492), "gallery": (-344, -692), "city_gate": (-272, -396),
     "checkpoint": (-80, -152), "house": (-184, -424), "tree": (-128, -264), "flag": (-56, -304), "lamp": (-52, -192),
-    "notice_s": (-64, -20), "notice_m": (-104, -20), "notice_l": (-138, -20),
+    "notice_s": (-64, -20), "notice_m": (-104, -20), "notice_l": (-138, -20), "notice_xl": (-176, -20),
     "statue": (-132, -376), "fountain": (-168, -184), "hedge_low": (-96, -68), "hedge_high": (-64, -132),
     "topiary": (-76, -180), "pavilion": (-148, -196), "bed": (-120, -60), "weed": (-34, -84), "bench": (-68, -38),
     "rope": (-76, -60), "belt": (-232, -104), "robot": (-60, -160), "robot_astray": (-60, -160),
     "pic_valley": (-142, -87), "pic_procession": (-122, -72), "pic_leader_house": (-58, -46),
     "pic_leader_hound": (-58, -46), "pic_leader_boat": (-58, -46), "pic_faces": (-87, -67), "pic_storm": (-97, -72),
     "pic_sweat": (-67, -82), "pic_desk": (-92, -67), "empty_nail": (-56, -44),
+    "ministry_wall": (0, 0), "cabinet": (-36, -100), "dial": (-106, -106), "leaf": (-42, -114),
     "studio_wall": (0, 0), "gallery_wall": (0, 0), "cellar_wall": (0, 0), "works_wall": (0, 0),
 }
 
@@ -102,10 +108,16 @@ def art(kind, x, y, n=""):
     return piece(f"springtime_{kind}", x + dx, y + dy, name=f"springtime_{kind}{n and f'_{n}'}")
 
 
+#: Half of what each board has room for.
+BOARDS = {"s": 60, "m": 100, "l": 134, "xl": 172}
+
+
 def notice(name, x, y, text):
-    """A line of writing on a board of its size, its middle at `x`, `y`."""
-    kind = "s" if len(text) <= 14 else "m" if len(text) <= 26 else "l"
-    return [art(f"notice_{kind}", x, y, name), sign(name, x, y - 12, text, {"s": 118, "m": 198, "l": 266}[kind])]
+    """A line of writing on the smallest board that holds it, its middle at
+    `x`, `y`."""
+    wide = 1.06 * sum(4.5 if c in " .,:'()" else 8.6 if c.isupper() or c.isdigit() else 6.6 for c in text)
+    kind = next((k for k, half in BOARDS.items() if 2 * half - 14 >= wide), "xl")
+    return [art(f"notice_{kind}", x, y, name), sign(name, x, y - 12, text, 2 * BOARDS[kind] - 2)]
 
 
 def apprentice(kind, x, floor, n=""):
@@ -119,7 +131,12 @@ def apprentice(kind, x, floor, n=""):
 def covered(name, x0, x1, y):
     """A walk on the art: on the 16 grid, and no wider than what it stands on."""
     x0, x1 = -(-x0 // 16) * 16, x1 // 16 * 16
-    return ledge(name, x0, y, x1 - x0)
+    return unseen(ledge(name, x0, y, x1 - x0))
+
+
+def unseen(line):
+    """A block that a piece of the art draws: it draws nothing itself."""
+    return line.replace("fields: ( ", 'fields: ( color: "#00000000", ', 1)
 
 
 def chest(name, reward, x, floor):
@@ -160,31 +177,30 @@ def avenue():
         covered("hedge_top", X_HOUSE + 52, X_HOUSE + 236, G - 64),
         covered("booth_roof", X_BOOTH - 70, X_BOOTH + 70, G - 144),
         covered("house_band", X_HOUSE - 160, X_HOUSE + 160, G - 176),
-        ledge("house_balcony", X_HOUSE - 166, G - 256, 96),
+        unseen(ledge("house_balcony", X_HOUSE - 166, G - 256, 96)),
         covered("house_eave", X_HOUSE - 168, X_HOUSE + 168, G - 336),
         *[covered(f"{kind}_cornice", x - FRONT - 16, x + FRONT + 16, G - CORNICE) for kind, x in fronts],
         *[covered(f"{kind}_sign", x - 210, x + 210, G - 368) for kind, x in fronts[1:]],
         ledge("gallery_shelf", X_GALLERY + 208, G - 384, 96),
         *[covered(f"{kind}_roof", x - FRONT + 6, x + FRONT - 6, G - ROOF) for kind, x in fronts],
-        ledge("statue_scaffold", X_STATUE - 58, G - 320, 112),
+        unseen(ledge("statue_scaffold", X_STATUE - 58, G - 320, 112)),
         chest("the weather fund", "currency:60", X_MINISTRY, G - ROOF),
         chest("a gilded finial", "currency:80", X_GALLERY + 246, G - ROOF),
         resident("npc_springtime_kerchief", "springtime_kerchief", X_BOOTH - 112, G),
-        enemy(rid, 1, "npc_searchlight_crawler", X_MINISTRY - 180, G - ROOF, 48, 34),
-        enemy(rid, 2, "npc_searchlight_crawler", X_ACADEMY - 160, G - ROOF, 48, 34),
-        enemy(rid, 3, "npc_fascist_clubman", X_GALLERY - 260, G - ROOF),
+        door("avenue_ministry_door", "into the Ministry (staff only)", X_MINISTRY - 24, G, MINISTRY, "ministry_door"),
+        pad("avenue_ministry_window", "from the Ministry's window", X_MINISTRY + 170, G - ROOF),
         sign("sign_gate", X_GATE, G - 314, "SPRINGTIME", 230),
         sign("sign_gate_low", X_GATE, G - 294, "It is always.", 230),
         *notice("sign_check", X_BOOTH - 6, G - 166, "PLEASE BE DRY"),
-        sign("sign_ministry", X_MINISTRY, G - 366, "MINISTRY OF SEASONS", 400),
-        sign("sign_ministry_low", X_MINISTRY, G - 346, "Autumn was tried, and found guilty.", 400),
-        *notice("sign_ministry_door", X_MINISTRY, G - 146, "Closed for spring."),
+        sign("sign_ministry", X_MINISTRY, G - 361, "MINISTRY OF SEASONS", 400),
+        sign("sign_ministry_low", X_MINISTRY, G - 343, "Autumn was tried, and found guilty.", 400),
+        *notice("sign_ministry_door", X_MINISTRY, G - 146, "Staff only. Closed for spring."),
         sign("sign_statue", X_STATUE, G - 82, "THE LEADER", 124),
         *notice("sign_statue_low", X_STATUE, G - 12, "The likeness is being improved."),
-        sign("sign_academy", X_ACADEMY, G - 366, "THE ACADEMY", 400),
-        sign("sign_academy_low", X_ACADEMY, G - 346, "Founded before us. Improved since.", 400),
-        sign("sign_gallery", X_GALLERY, G - 256, "THE STATE GALLERY", 360),
-        sign("sign_gallery_low", X_GALLERY, G - 236, "Silence is included.", 360),
+        sign("sign_academy", X_ACADEMY, G - 361, "THE ACADEMY", 400),
+        sign("sign_academy_low", X_ACADEMY, G - 343, "Founded before us. Improved since.", 400),
+        sign("sign_gallery", X_GALLERY, G - 251, "THE STATE GALLERY", 360),
+        sign("sign_gallery_low", X_GALLERY, G - 233, "Silence is included.", 360),
         *notice("sign_election", 990, G - 112, "ELECTION TODAY. RESULTS YESTERDAY."),
     ]
     return build(rid, e, (AVENUE_X, TOP), (w, H), "SPRINGTIME", **WIDE)
@@ -217,16 +233,14 @@ def gardens():
         start(rid, w - 120, G),
         *[covered(f"hedge_{n}", x - (92 if kind == "low" else 60), x + (92 if kind == "low" else 60), G - (64 if kind == "low" else 128))
           for n, (x, kind) in enumerate(HEDGES[1:])],
-        # The last hedge is solid: the hounds do not get round it.
-        solid("last_hedge", HEDGES[0][0] - 56, G - 128, 112, 128),
+        # The last hedge is solid: it is meant to end the walk.
+        unseen(solid("last_hedge", HEDGES[0][0] - 56, G - 128, 112, 128)),
         covered("pavilion_step", 1400 - 128, 1400 + 128, G - 16),
         covered("pavilion_roof", 1400 - 140, 1400 + 140, G - 160),
         covered("fountain_rim", 2200 - 160, 2200 + 160, G - 48),
         covered("fountain_bowl", 2200 - 58, 2200 + 58, G - 128),
         chest("the bandstand money", "currency:40", 1400, G - 160),
         resident("npc_springtime_thorne", "springtime_thorne", 420, G),
-        enemy(rid, 1, "npc_evil_attack_hound", 1160, G, 52, 50),
-        enemy(rid, 2, "npc_evil_attack_hound", 1700, G, 52, 50),
         *notice("sign_gardens", 2600, G - 90, "KEEP OFF THE SPRING"),
         *notice("sign_fountain", 2200, G - 18, "Do not dab with the water."),
         *notice("sign_topiary", 1620, G - 200, "GOOD DOG (APPROVED)"),
@@ -265,6 +279,52 @@ def academy():
         *notice("sign_astray", 1376, 370, "APPRENTICE 7. TO BE CORRECTED."),
     ]
     return build(rid, e, (-9200, -2400), (IN_W, IN_H), "THE ACADEMY", bg="#D6C4B8")
+
+
+#: The Ministry: its floor, the cabinets (their middles), the guards' walks and
+#: the walkway over them. The walkway is solid, so a guard under it does not
+#: see who is on it, and it has gaps where one can.
+MIN_W, MIN_H, MIN_G = 2400, 704, 640
+CABINETS = (448, 1056, 1664)
+BEATS = ((548, 976), (1156, 1584), (1764, 2140))
+WALKWAY = ((512, 896), (1024, 1456), (1584, 2000))
+
+
+def guard(n, x0, x1, floor):
+    """A guard who walks from `x0` to `x1` and back, and sees only ahead."""
+    path = (f'( type: "KinematicPath", ref: "beat_{n}", px: [{x0}, {floor - 72}], size: [16, 16], fields: ( id: "ministry_beat_{n}", '
+            f'name: "guard {n} beat", points: "{x0},{floor - 36};{x1},{floor - 36}", speed: 70.0, mode: "PingPong" ) ),')
+    body = (f'( type: "EnemySpawn", px: [{x0 if n % 2 else x1 - 32}, {floor - 72}], size: [32, 72], fields: ( name: "ministry_guard_{n}", '
+            f'character_id: "npc_fascist_enforcer", brain_profile: "watching_guard", path_ref: "beat_{n}", respawn: "OnRoomReenter" ) ),')
+    return [path, body]
+
+
+def ministry():
+    rid, g, w = MINISTRY, MIN_G, MIN_W
+    e = [
+        *[art("ministry_wall", n * 800, 0, n) for n in range(3)],
+        art("dial", 1256, 250),
+        *[art("cabinet", x, g, n) for n, x in enumerate(CABINETS)],
+        art("leaf", 2226, g),
+        solid("floor", 0, g, w, MIN_H - g),
+        solid("ceiling", 0, 0, w, 32),
+        solid("west_wall", 0, 32, WALL, g - 32),
+        solid("east_wall", w - WALL, 32, WALL, g - 32),
+        *[unseen(solid(f"cabinet_{n}", x - 32, g - 96, 64, 96)) for n, x in enumerate(CABINETS)],
+        *[solid(f"walkway_{n}", x0, g - 224, x1 - x0, 16) for n, (x0, x1) in enumerate(WALKWAY)],
+        door("ministry_door", "out to the Avenue", 72, g, AVENUE, "avenue_ministry_door"),
+        door("ministry_window", "to the roof", 2300, g, AVENUE, "avenue_ministry_window", bidirectional=False),
+        start(rid, 170, g),
+        chest("the autumn file", "currency:120", 2070, g),
+        *[line for n, (x0, x1) in enumerate(BEATS) for line in guard(n, x0, x1, g)],
+        *notice("sign_staff_only", 262, 380, "STAFF ONLY. NO WEATHER."),
+        *notice("sign_autumn", 560, 480, "DEPT. OF AUTUMN (TRIED)"),
+        *notice("sign_rain", 1050, 480, "DEPT. OF RAIN (SORRY)"),
+        *notice("sign_frost", 1850, 480, "DEPT. OF FROST (AWAY)"),
+        *notice("sign_dial", 1256, 384, "TODAY: SPRING"),
+        *notice("sign_leaf", 2226, 480, "EXHIBIT A: ONE LEAF"),
+    ]
+    return build(rid, e, (-7400, -2400), (w, MIN_H), "THE MINISTRY OF SEASONS", bg="#9AA898", dangerous=True)
 
 
 def gallery():
@@ -343,7 +403,7 @@ def works():
     return build(rid, e, (GARDENS_X, UNDER), (w, IN_H), "THE FLOWER WORKS", music=WORKS_MUSIC, bg="#2A1E26", dangerous=True)
 
 
-ROOMS = (avenue, gardens, academy, gallery, cellar, works)
+ROOMS = (avenue, gardens, ministry, academy, gallery, cellar, works)
 
 def main(argv):
     paths = []

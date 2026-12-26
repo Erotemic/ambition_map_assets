@@ -6,7 +6,7 @@ back. What the outcrop does with them is `item_wells.ron`. The art is
 `targets/props/frontier_field_site_props.py`; the numbers are its.
 """
 
-from district_kit import breakable_prop, entity, prop
+from district_kit import breakable_prop, entity, prop, resident
 
 #: Each sample: `(held item, middle, size)`. A hand that reaches for one must
 #: not find the next, or the part by the rope.
@@ -27,4 +27,8 @@ def camp(floor):
         *(entity("GroundItem", x - w // 2, floor - h, w, h, id=f"field_{kind}", name=kind.replace("_", " "), held_item=kind, regrow_seconds=6.0)
           for kind, x, (w, h) in SAMPLES),
         mark("field_fia", 5186), mark("field_galwah", 5490), mark("field_line", 5210), mark("field_tray", 5236),
+        mark("field_reach", 5196), mark("field_scout", 5092), mark("field_oiler", 5130), mark("field_emmy", 5262), mark("field_step", 5160),
+        # What was in the rock, on its way to a hand.
+        prop("field_stream", "frontier_high_stream", 5190, floor - 142, 176, 128, present_when="world.flag_set west_void_stream"),
+        resident("npc_fia_touched", "fia_waits", 5196, floor, w=34, h=64, present_when="world.flag_set west_fia_touched and not world.flag_set west_fia_home"),
     ]
