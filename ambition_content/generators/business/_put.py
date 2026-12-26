@@ -5,7 +5,9 @@ from __future__ import annotations
 from district_kit import door, entity, ledge, resident
 from district_scenery import piece
 
-#: A thing that stands in front of whoever is at it.
+#: A thing that stands in front of everyone, the player also: a rope, a ring.
+#: A counter or a desk hides its clerk and not the player: its row in
+#: `prop_sheets/business.ron` has `over: Actors`, and it needs no `FRONT`.
 FRONT = {"draw": "Enclosure"}
 
 

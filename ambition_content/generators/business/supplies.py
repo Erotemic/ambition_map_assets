@@ -14,20 +14,27 @@
 - The HELP WANTED sign is on the pavement only while the vacancy is open
   (`VACANCY`). The vacancy opens with the ninja village's rank, and stays open
   until someone has the post (`business_vacancy_filled`).
+- Inside, the rooms join by their sides (Jon: a door goes into a building, not
+  from room to room): the closet is west of the office, the dock is east of the
+  warehouse.
+- The loading dock opens when Zorlack has the post. Its fight is the last box
+  of his rubric but one: then Slop Solutions writes to him.
 """
 from __future__ import annotations
 
 from _put import FRONT, art, bays, behind, chest, foe, lift, on, painted, walk, way_out
-from district_kit import WALL, door, edge, ledge, resident, sign, solid, start
+from district_kit import WALL, door, edge, entity, ledge, resident, sign, solid, start
 
 ROW = "business_supply_row"
 SHOP = "business_surprise_supplies"
 CLOSET = "business_surprise_closet"
+DOCK = "business_loading_dock"
 
 ROOMS_AT = {
     ROW: ((-4224, -448), (2304, 1216)),
-    SHOP: ((-4000, -1664), (2048, 1152)),
-    CLOSET: ((-4000, -2176), (640, 448)),
+    SHOP: ((-4000, -4208), (2048, 1152)),
+    CLOSET: ((-4640, -3952), (640, 448)),
+    DOCK: ((-1952, -3760), (1792, 768)),
 }
 
 VACANCY = "world.flag_set ninja_village_rank_awarded and not world.flag_set business_vacancy_filled"
@@ -39,6 +46,8 @@ ROOF, SHOP_ROOF = 576, 704
 #: The office over the shop, and the walk to the roof stair.
 OFFICE, TOP = 656, 320
 RACKS = ((960, G), (1400, G), (1744, G), (1400, 704))
+#: The fight for the dock: its waves are in `data/encounters/goblin_encounter.ron`.
+TAKEOVER = "business_supplies.takeover"
 
 
 def row(lane, lane_zone, campus, campus_zone):
@@ -60,7 +69,7 @@ def row(lane, lane_zone, campus, campus_zone):
         ledge("awning", 1418, 960, 524), ledge("sign_rail", 1416, 882, 528), ledge("sign_top", 1416, 798, 528), ledge("shop_roof", 1400, SHOP_ROOF, 568),
         ledge("carton", 1572, 590, 236), chest("a free sample", "currency:35", 1652, 590),
         resident("help_wanted_sign", "business_help_wanted", 1670, G, w=44, h=60, present_when=VACANCY),
-        foe(ROW, 0, "paper_tiger", 1080, G, 64, 64),
+        foe(ROW, 0, "paper_tiger", 1120, G, 64, 64), foe(ROW, 1, "hostile_takeover", 860, G, 56, 64),
     ]
 
 
@@ -73,8 +82,8 @@ def shop():
         *bays("supply_shop_wall", 16, 668, 256, 3), *bays("supply_shop_wall", 16, 236, 256, 3),
         *racks,
         on("supply_shelves", 130, G, 176), on("supply_shelves", 528, G, 176),
-        art("supply_bunting", 210, 290), art("supply_rota", 600, 440), on("associates_plant", 40, OFFICE, 96), on("associates_water_cooler", 720, OFFICE, 84), on("associates_coat_rack", 540, OFFICE, 92),
-        solid("floor", 0, G, w, h - G), solid("ceiling", 0, 0, w, 32), solid("west_wall", 0, 32, WALL, G - 32), solid("east_wall", w - WALL, 32, WALL, G - 32),
+        art("supply_bunting", 210, 290), art("supply_rota", 600, 440), on("associates_plant", 110, OFFICE, 96), on("associates_water_cooler", 720, OFFICE, 84), on("associates_coat_rack", 540, OFFICE, 92),
+        solid("floor", 0, G, w, h - G), solid("ceiling", 0, 0, w, 32), solid("west_wall_high", 0, 32, WALL, OFFICE - 96 - 32), solid("west_wall", 0, OFFICE, WALL, G - OFFICE), solid("east_wall", w - WALL, 32, WALL, G - 96 - 32),
         solid("over_the_office", WALL, 32, 784, 204), solid("office_floor", WALL, OFFICE, 784, 16),
         solid("shop_partition", 784, OFFICE + 16, 16, G - 128 - OFFICE - 16), solid("office_partition", 784, 236, 16, OFFICE - 128 - 236),
         way_out("shop_door", "out to Supply Row", 72, G, ROW, "supply_shop_door"),
@@ -84,11 +93,13 @@ def shop():
         *lift("rack_lift", "business_supply_lift", ((1324, G - 8), (1324, TOP + 16)), 136),
         *walk("supply", "roof_walk", 816, TOP, 420),
         way_out("shop_roof_door", "up to the roof", 890, TOP, ROW, "supply_roof_door"),
-        door("shop_closet_door", "the surprise closet", 880, G, CLOSET, "closet_door"),
-        sign("shop_sign_closet", 880, G - 150, "SURPRISE CLOSET", 200),
-        *behind("npc_business_rhea_ream", "business_rhea", 430, G, up=32), on("supply_counter", 330, G, 78, **FRONT),
+        edge("shop_to_closet", "the surprise closet", 0, OFFICE, CLOSET, "closet_to_shop"),
+        # A shutter stands in the way to the dock until Zorlack has the post.
+        entity("LockWall", w - 48, G - 96, 32, 96, id="shop_dock_shutter", name="the dock's shutter", gated_by="world.flag_set business_vacancy_filled"),
+        edge("shop_to_dock", "the loading dock", w - WALL, G, DOCK, "dock_to_shop"),
+        *behind("npc_business_rhea_ream", "business_rhea", 430, G, up=32), on("supply_counter", 330, G, 78),
         resident("npc_ninja_shadow_oni_leader", "business_zorlack_supplies", 1716, G, w=34, h=71, present_when=HIRED),
-        resident("npc_business_janet", "business_janet", 330, OFFICE), on("supply_janet_desk", 350, OFFICE, 74, **FRONT),
+        resident("npc_business_janet", "business_janet", 330, OFFICE), on("supply_janet_desk", 350, OFFICE, 74),
         chest("a carton that nobody ordered", "currency:60", 1510, 704 - 384),
     ]
 
@@ -98,12 +109,33 @@ def closet():
     g = 400
     return [
         art("supply_closet_wall", 16, 32),
-        solid("floor", 0, g, w, h - g), solid("ceiling", 0, 0, w, 32), solid("west_wall", 0, 32, WALL, g - 32), solid("east_wall", w - WALL, 32, WALL, g - 32),
-        way_out("closet_door", "back to the warehouse", 80, g, SHOP, "shop_closet_door"),
-        start(CLOSET, 130, g),
-        foe(CLOSET, 0, "surprise_elemental", 400, 260, 48, 48), foe(CLOSET, 1, "surprise_elemental", 520, 330, 48, 48),
-        chest("the last box on the shelf", "currency:25", 540, g),
+        solid("floor", 0, g, w, h - g), solid("ceiling", 0, 0, w, 32), solid("west_wall", 0, 32, WALL, g - 32), solid("east_wall", w - WALL, 32, WALL, g - 96 - 32),
+        edge("closet_to_shop", "back to the office", w - WALL, g, SHOP, "shop_to_closet"),
+        start(CLOSET, 560, g),
+        foe(CLOSET, 0, "surprise_elemental", 240, 260, 48, 48), foe(CLOSET, 1, "surprise_elemental", 130, 330, 48, 48),
+        chest("the last box on the shelf", "currency:25", 40, g),
     ]
 
 
-INSIDE = ((SHOP, shop, "SURPRISE SUPPLIES", "business_office"), (CLOSET, closet, None, "business_office"))
+def dock():
+    """The loading dock, and the one fight of the firm: hostile takeovers want
+    the nine o'clock pallets. The roller doors are shut; they came in anyway.
+    The wall shuts the way back while the fight is on, and the bell sets it
+    again."""
+    w, h = ROOMS_AT[DOCK][1]
+    g = 640
+    return [
+        *bays("supply_ware_wall", 0, 112, 256, 7),
+        *[on("supply_dock_door", x, g, 264) for x in (600, 980, 1360)],
+        on("supply_forklift", 118, g, 80),
+        solid("floor", 0, g, w, h - g), solid("ceiling", 0, 0, w, 112), solid("west_wall", 0, 112, WALL, g - 96 - 112), solid("east_wall", w - WALL, 112, WALL, g - 112),
+        edge("dock_to_shop", "back to the warehouse", 0, g, SHOP, "shop_to_dock"),
+        start(DOCK, 110, g),
+        entity("Switch", 300, g - 32, 24, 32, id="dock_bell", name="the nine o'clock bell", prompt="Ring for the next delivery", action="ResetEncounter", target_encounter=TAKEOVER),
+        entity("LockWall", 380, 112, 32, g - 112, id="dock_shutter", name="the dock's shutter"),
+        entity("EncounterTrigger", 480, 112, 64, g - 112, id=TAKEOVER, name="the hostile takeover", camera_zoom=1.15, reward="currency:120"),
+        *walk("supply", "dock_walk_west", 640, g - 112, 192), *walk("supply", "dock_walk_high", 928, g - 208, 256), *walk("supply", "dock_walk_east", 1280, g - 112, 192),
+    ]
+
+
+INSIDE = ((DOCK, dock, "THE LOADING DOCK", "business_office"), (SHOP, shop, "SURPRISE SUPPLIES", "business_office"), (CLOSET, closet, None, "business_office"))
