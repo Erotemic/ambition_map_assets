@@ -71,7 +71,7 @@ def works():
         solid("office_floor", WALL, OFFICE, 608, 20),
         sign("works_sign_office", 240, OFFICE - 214, "ASSISTANT REGIONAL MANAGER", 340),
         resident("npc_ninja_shadow_oni_leader", "business_zorlack_slop", 340, OFFICE, w=34, h=71, present_when=PROMOTED),
-        *behind("npc_business_moira_volume", "business_moira", 370, FLOOR, up=26), on("slop_reception", 250, FLOOR, 84, **FRONT),
+        *behind("npc_business_moira_volume", "business_moira", 370, FLOOR, up=32), on("slop_reception", 250, FLOOR, 84, **FRONT),
         *lift("works_skip", "business_slop_skip", ((698, FLOOR - 8), (698, WALK + 8)), 144),
         # Between the vats, up to their lids; and the grate over the pit.
         *[part for x in (*VATS[1:], VATS[2] + 420) for n, y in enumerate((1264, 1176)) for part in walk("slop", f"vat_step_{x}_{n}", x - 112, y, 100)],

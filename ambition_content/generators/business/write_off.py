@@ -58,7 +58,7 @@ def pawn():
         solid("floor", 0, g, w, h - g), solid("ceiling", 0, 0, w, g - 496), solid("west_wall", 0, 80, WALL, g - 80), solid("east_wall", w - WALL, 80, WALL, g - 80),
         way_out("pawn_door", "out to the Write-Off", 72, g, QUARTER, "write_off_pawn_door"),
         start(PAWN, 150, g),
-        *behind("npc_iomal_underfoot", "business_iomal", 690, g, up=36, face="Left"), on("pawn_counter", 560, g, 80, **FRONT),
+        *behind("npc_iomal_underfoot", "business_iomal", 690, g, up=32, face="Left"), on("pawn_counter", 560, g, 80, **FRONT),
         left(resident("npc_business_vig", "business_vig", 990, g, w=36, h=76)),
     ]
 

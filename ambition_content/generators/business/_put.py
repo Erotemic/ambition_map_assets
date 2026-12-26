@@ -41,9 +41,10 @@ def foe(room, n, who, x, floor, w, h):
     return entity("EnemySpawn", x - w // 2, floor - h, w, h, name=f"{room}_{who}_{n}", brain="combatant", character_id=who, respawn="OnRoomReenter")
 
 
-def behind(character, dialogue, x, floor, up=44, face="Right"):
+def behind(character, dialogue, x, floor, up=32, face="Right"):
     """Someone who works behind a counter. A board that the counter hides
-    holds them up, so that a visitor sees more than a hat."""
+    holds them up, so that a visitor sees more than a hat. `up` is a multiple
+    of the 16 of the cells."""
     who = resident(character, dialogue, x, floor - up)
     return [ledge(f"{character}_board", x - 32, floor - up, 64), who if face == "Right" else left(who)]
 

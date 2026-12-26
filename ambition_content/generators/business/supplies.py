@@ -86,7 +86,7 @@ def shop():
         way_out("shop_roof_door", "up to the roof", 890, TOP, ROW, "supply_roof_door"),
         door("shop_closet_door", "the surprise closet", 880, G, CLOSET, "closet_door"),
         sign("shop_sign_closet", 880, G - 150, "SURPRISE CLOSET", 200),
-        *behind("npc_business_rhea_ream", "business_rhea", 430, G, up=22), on("supply_counter", 330, G, 78, **FRONT),
+        *behind("npc_business_rhea_ream", "business_rhea", 430, G, up=32), on("supply_counter", 330, G, 78, **FRONT),
         resident("npc_ninja_shadow_oni_leader", "business_zorlack_supplies", 1716, G, w=34, h=71, present_when=HIRED),
         resident("npc_business_janet", "business_janet", 330, OFFICE), on("supply_janet_desk", 350, OFFICE, 74, **FRONT),
         chest("a carton that nobody ordered", "currency:60", 1510, 704 - 384),

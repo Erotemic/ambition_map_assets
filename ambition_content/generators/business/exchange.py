@@ -44,7 +44,7 @@ def street(records, records_zone, write_off, write_off_zone):
         # The Exchange: from the kiosk's counter and roof to the beam and the peak.
         ledge("exchange_steps", 300, 1280, 740),
         ledge("kiosk_counter", 1136, 1252, 192), ledge("kiosk_roof", 1144, 1168, 176), *walk("iron", "exchange_bracket", 1112, 1056, 96), ledge("exchange_beam", 236, 928, 868), ledge("exchange_peak", 612, 832, 116),
-        *behind("npc_business_justin_case", "business_justin", 1232, G, up=26), on("insurance_kiosk", 1140, G, 176, **FRONT),
+        *behind("npc_business_justin_case", "business_justin", 1232, G, up=32), on("insurance_kiosk", 1140, G, 176, **FRONT),
         # The Patent Office.
         *walk("iron", "patent_sill", 1590, 1232, 90), ledge("patent_name", 1660, 1112, 500), *walk("iron", "patent_drawer_1", 1664, 1000, 130), *walk("iron", "patent_drawer_2", 1800, 888, 130), ledge("patent_roof", 1630, 768, 560),
         painted(door("exchange_patent_door", "into the Patent Office", 1887, G, PATENTS, "patents_door")),
@@ -69,9 +69,9 @@ def patents():
         start(PATENTS, 150, g),
         # The ladders of the files: up the drawers, over the wall and down to the court.
         *[part for n, (x, y) in enumerate(((180, 904), (340, 792), (180, 680), (340, 568), (500, 456), (680, 344))) for part in walk("wood", f"files_{n}", x, y, 130)],
-        *walk("wood", "files_top", 860, 344, 172), *walk("wood", "gallery", 1048, 512, 700), *walk("wood", "gallery_step", 1800, 640, 130), *walk("wood", "gallery_low", 1920, 768, 140), *walk("wood", "gallery_foot", 1790, 896, 130),
+        *walk("wood", "files_top", 860, 344, 172), *walk("wood", "gallery", 1048, 512, 700), *walk("wood", "gallery_step", 1800, 640, 130), *walk("wood", "gallery_low", 1920, 768, 140), *walk("wood", "gallery_foot", 1944, 896, 116),
         chest("a prior claim", "currency:55", 1640, 512),
-        *behind("npc_business_art_pryor", "business_art_pryor", 740, g, up=8), on("patent_window", 640, g, 130, **FRONT),
+        *behind("npc_business_art_pryor", "business_art_pryor", 740, g, up=16), on("patent_window", 640, g, 130, **FRONT),
         sign("patents_sign_court", 1430, 700, "TRIAL BY COMBAT. NO JURY.", 300),
         # The ring: who comes here is served with a literal summons.
         on("patent_ring", 1240, g, 48, **FRONT),
