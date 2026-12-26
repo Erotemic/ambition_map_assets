@@ -157,6 +157,8 @@ def founders_plaza():
         solid("founder_pedestal", 1384, PEDESTAL, 112, RIM - PEDESTAL),
         sign("plaza_sign_founder", 1440, 250, "THE FOUNDER. SELF-MADE.*", 300),
         sign("plaza_sign_small_print", 1440, 276, "*FROM A SMALL LOAN OF ONE MILLION", 340),
+        # The small print of the statue, in person.
+        resident("the_footnote", "business_the_footnote", 1656, floor, w=60, h=87),
         # The picket line of Local 17.
         resident("npc_business_solly_darity", "business_solly", 1860, floor),
         sign("plaza_sign_picket", 1860, floor - 196, "LOCAL 17 ON STRIKE", 240),
