@@ -189,6 +189,26 @@ def waterworks():
     ]
 
 
+def checkpoint():
+    """The Authority's checkpoint, east of the gate. Its three guards are
+    friends (`friend_groups` in `npc_lives.ron`): who strikes one fights all."""
+    put = lambda kind, x, y, w, h: prop(f"checkpoint_{kind}_{x}", f"frontier_ga_{kind}", x, y, w, h, draw="Structure")
+    deck, step = FLOOR - 96, FLOOR - 48
+    return [
+        put("banner", 1452, 470, 56, 134), put("banner", 860, 470, 56, 134),
+        put("barrier", 1412, FLOOR - 180, 72, 180),
+        put("board", 1520, 482, 248, 34),
+        put("desk", 1580, FLOOR - 64, 128, 64),
+        put("step", 1712, step, 64, 48),
+        put("watch_post", 1776, deck - 40, 160, 136),
+        *steps("checkpoint", [(1712, step, 64), (1776, deck, 160)], scene_art=True),
+        sign("checkpoint_sign", 1644, 489, "GATE DECLARATIONS", 220),
+        resident("npc_authority_soldier", "capital_gate_trooper", 1510, FLOOR),
+        resident("npc_authority_patrol", "capital_gate_officer", 1644, FLOOR),
+        resident("npc_authority_soldier_female", "capital_gate_lookout", 1806, deck),
+    ]
+
+
 def civic():
     return [
         fixture("civic_hall", 144, FLOOR, 1536, 528),
@@ -201,6 +221,7 @@ def civic():
         *steps("civic_steps", [(464, 576, 144), (600, 512, 144)]),
         resident("npc_frontier_sheriff", "civic_sheriff", 1560, FLOOR, w=36, h=66,
                  present_when="world.flag_set west_bear_in_custody and not world.flag_set west_rode_the_mary"),
+        *checkpoint(),
         sign("iron_road_address", 1170, FLOOR - 235, "GATE ADDRESS: SIDELINE", 300),
     ]
 
