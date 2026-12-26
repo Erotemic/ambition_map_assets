@@ -300,7 +300,7 @@ def market():
         chest("the racks' best", "currency:60", 1400, 256),
         # Chairman Quison holds his kitchen contests under the racks. The
         # secret ingredient is always noodles.
-        resident("npc_quison", "noodle_quison", 1000, g, h=66),
+        resident("npc_quison", "noodle_quison", 1000, g, h=98),
         sign("market_sign_quison", 1000, g - 190, "KITCHEN ARENA: CHAIRMAN QUISON PRESIDES", 420),
     ]
     return build(rid, e + [blurb(rid, "The market of Brothlehem, where the noodles hang to dry. Climbing on the "
