@@ -100,8 +100,14 @@ def shop():
         *behind("npc_business_rhea_ream", "business_rhea", 430, G, up=32), on("supply_counter", 330, G, 78),
         resident("npc_ninja_shadow_oni_leader", "business_zorlack_supplies", 1716, G, w=34, h=71, present_when=HIRED),
         resident("npc_business_janet", "business_janet", 330, OFFICE), on("supply_janet_desk", 350, OFFICE, 74),
+        # Loose over the racks, before the player finds the closet.
+        foe(SHOP, 0, "surprise_elemental", 1290, 560, 44, 48),
         chest("a carton that nobody ordered", "currency:60", 1510, 704 - 384),
     ]
+
+
+#: The top of the lower shelves of the closet (`closet_wall`).
+SHELF = 212
 
 
 def closet():
@@ -112,7 +118,8 @@ def closet():
         solid("floor", 0, g, w, h - g), solid("ceiling", 0, 0, w, 32), solid("west_wall", 0, 32, WALL, g - 32), solid("east_wall", w - WALL, 32, WALL, g - 96 - 32),
         edge("closet_to_shop", "back to the office", w - WALL, g, SHOP, "shop_to_closet"),
         start(CLOSET, 560, g),
-        foe(CLOSET, 0, "surprise_elemental", 240, 260, 48, 48), foe(CLOSET, 1, "surprise_elemental", 130, 330, 48, 48),
+        # You met it loose in the warehouse. This one of the boxes is not a box.
+        foe(CLOSET, 0, "surprise_elemental_box", 236, SHELF, 44, 48),
         chest("the last box on the shelf", "currency:25", 40, g),
     ]
 
