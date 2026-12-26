@@ -17,5 +17,8 @@ BLURB = {
         "FACT: every form in Capital comes through here, is stamped, and goes back out to be filled in again."),
     "business_college_lecture_hall": (
         "WHERE: Lecture Hall 101, Capital Business College. WHEN: the afternoon lecture.",
-        "FACT: the college teaches Synergy; the best attendance in the class is Zorlack 65536's."),
+        "FACT: the college teaches Synergy, one lecture, again and louder."),
+    "business_arms_length_lane": (
+        "WHERE: Arm's Length Lane, west of the plaza. WHEN: the same evening, the offices still lit.",
+        "FACT: Sybil & Associates has the tallest building on the lane and one sign."),
 }

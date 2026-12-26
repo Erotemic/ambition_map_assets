@@ -18,7 +18,7 @@ SCENERY = {
     "business_founders_plaza": [
         ("business_cafe_front", 528, 290),
         ("business_college_front", 2060, 140),
-        ("business_founder_statue", 1260, 300),
+        ("business_founder_statue", 1260, 300, 4.0),  # its sheet does not state its 4 pixels a unit
         ("business_picket_line", 1690, 480),
     ],
     "business_records_processing": [

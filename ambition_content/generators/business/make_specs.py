@@ -12,10 +12,13 @@ west end of Founders' Plaza. The plaza and Records & Processing are one
 connected place, so they join by an edge; the Business College is a
 building, so its way in is a door:
 
-               door
-    [the Business College]
-              |
-    [ Founders' Plaza ] ==== [ Records & Processing ]
+                                       door
+                            [the Business College]
+                                      |
+    [ Arm's Length Lane ] ==== [ Founders' Plaza ] ==== [ Records & Processing ]
+
+- `associates.py` has the lane west of the plaza and the rooms of Sybil &
+  Associates, whose door is on it.
 
 - `business_founders_plaza` has the gate, terminal, and The Bottom Line café.
   Two routes lead to the café balcony, one from the delivery bench and one
@@ -27,8 +30,7 @@ building, so its way in is a door:
   that runs across to the west, up to the senior clerk's desk and the top of
   the archive.
 - `business_college_lecture_hall`: Lecture Hall 101. Professor Gail Margin
-  at her lectern on the stage; tiers of desks up to the back row, where
-  Zorlack 65536 sits.
+  at her lectern on the stage; tiers of desks up to the back row.
 
 The robot's numbers (`district_kit`): a jump rises 83, a jump and a double
 jump 139; a step of 64 is one jump, 128 a double jump.
@@ -52,6 +54,7 @@ sys.path.insert(0, str(HERE))
 
 from district_kit import WALL, WORLDS, door, edge, ensure_world, entity, ledge, make_rooms, prop, resident, room, run, sign, solid, start  # noqa: E402
 
+import associates  # noqa: E402
 import gates  # noqa: E402
 from blurbs import BLURB  # noqa: E402
 from props import scenery  # noqa: E402
@@ -74,6 +77,7 @@ ROOMS_AT = {
     PLAZA: ((0, 0), (2560, 768)),
     RECORDS: ((2560, -320), (2560, 1088)),
     COLLEGE: ((1504, -1008), (1600, 640)),
+    **associates.ROOMS_AT,
 }
 
 #: Founders' Plaza (`targets/props/business_props.py` draws to these).
@@ -116,7 +120,8 @@ def chest(name, reward, x, floor):
 
 def build(rid, e, title, biome="business", extra=""):
     at, size = ROOMS_AT[rid]
-    text = room(rid, scenery(rid) + e + blurb(rid, size[0] // 2), at=at, size=size, biome=biome, music=MUSIC, bg=BG, title=title,
+    words = blurb(rid, size[0] // 2) if rid in BLURB else []
+    text = room(rid, scenery(rid) + e + words, at=at, size=size, biome=biome, music=MUSIC, bg=BG, title=title,
                 generator=GENERATOR, extra=extra)
     return rid, text
 
@@ -127,7 +132,8 @@ def founders_plaza():
     floor = PLAZA_FLOOR
     e = [
         solid("paving", 0, floor, w, h - floor),
-        *side_walls(w, h, None, floor),
+        *side_walls(w, h, floor, floor),
+        edge("plaza_to_lane", "to Arm's Length Lane", 0, floor, associates.LANE, "lane_to_plaza"),
         # The gate (DEALINGS) and its terminal: the way in and the way home.
         *gates.as_ron(gates.ring("Founders' Plaza Gate", "business_plaza_gate", 96, floor, "the gate")),
         *gates.as_ron(gates.terminal("Founders' Plaza Gate", "business_gate_terminal", 400, floor)),
@@ -236,8 +242,7 @@ def college_lecture_hall():
     rid = COLLEGE
     w, h = ROOMS_AT[rid][1]
     floor = HALL_FLOOR
-    back_row = TIERS[-1][2]
-    ladder_top = back_row - 16
+    ladder_top = TIERS[-1][2] - 16
     ladder = f"""
     intgrid: (climbable: [
         (kind: "Ladder", px: [1520, {ladder_top}], size: [32, {floor - ladder_top}]),
@@ -253,15 +258,21 @@ def college_lecture_hall():
         solid("stage", 176, STAGE, 400, floor - STAGE),
         *[ledge(f"tier_{n}", x0, top, x1 - x0) for n, (x0, x1, top) in enumerate(TIERS)],
         resident("npc_business_professor", "business_professor", 370, STAGE),
-        # Zorlack 65536 in the back row.
-        resident("npc_ninja_shadow_oni_leader", "business_zorlack", 1420, back_row, h=72),
         sign("hall_sign_board", 460, 342, "SYNERGY: 1 + 1 = 3  (RESULTS NOT TYPICAL)", 440),
         sign("hall_sign_careers", 1112, 320, "CAREERS FAIR FRIDAY. DRESS CODE: BRING YOUR WHOLE SELF (IN A NAVY SUIT).", 680),
     ]
     return build(rid, e, "CAPITAL BUSINESS COLLEGE: LECTURE HALL 101", biome="business_office", extra=ladder)
 
 
-ROOMS = (founders_plaza, records_processing, college_lecture_hall)
+def arms_length_lane():
+    return build(associates.LANE, associates.lane(PLAZA, "plaza_to_lane"), "ARM'S LENGTH LANE")
+
+
+def firm(rid, entities, title, biome):
+    return lambda: build(rid, entities(), title, biome=biome)
+
+
+ROOMS = (founders_plaza, records_processing, college_lecture_hall, arms_length_lane, *(firm(*row) for row in associates.INSIDE))
 
 
 def main(argv):
@@ -291,6 +302,11 @@ def main(argv):
     code, out = run("def", "update-entity", "DamageVolume", str(WORLD), "--add-field", "look:String:", "--in-place")
     if code and "already" not in out and "duplicate" not in out.lower():
         return code
+    # Which way each of the firm's staff looks, and the skin of its doors.
+    for etype, field in (("NpcSpawn", "facing"), ("LoadingZone", "door_skin")):
+        code, out = run("def", "update-entity", etype, str(WORLD), "--add-field", f"{field}:String:", "--in-place")
+        if code and "already" not in out and "duplicate" not in out.lower():
+            return code
     if code := make_rooms(WORLD, paths, keep_position="--relayout" not in argv):
         return code
     code, _ = run("validate", str(WORLD))
