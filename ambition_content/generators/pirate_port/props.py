@@ -32,9 +32,10 @@ SCENERY = {
         ("port_lamp_post", 940, 600),
         # The old well (`targets/props/pirate_cellars_props.py`).
         ("plaza_well", 16, 596),
+        ("port_harbour_bunting", 1238, 406),
     ],
     # The cellars under customs, down the well.
-    "pirate_customs_cellars": [("cellars_vault", 16, 16)],
+    "pirate_customs_cellars": [("cellars_vault", 16, 16), ("cellars_still_fire", 1216, 520)],
     # The smugglers' tunnel east of them, and the hoard behind its planks
     # (`targets/props/pirate_tunnel_props.py`).
     "pirate_smugglers_tunnel": [
@@ -61,6 +62,7 @@ SCENERY = {
         # The drain's hole in the street (seen when its grate is open).
         ("port_drain_shaft", 1682, 762),
         ("port_net_alley_nets", 1956, 466),
+        ("port_waterfront_laundry", 44, 442),
     ],
     "pirate_port_tavern": [
         ("port_tavern_room", 16, 32),
@@ -104,6 +106,8 @@ SCENERY = {
         ("port_swim_landing", 1616, 732),
         ("port_swim_landing", 2624, 732),
         ("port_gantry_crane", 784, 224),
+        ("port_brig_pennants", 1518, 416),
+        ("port_brig_flag", 2257, 198),
     ],
 }
 

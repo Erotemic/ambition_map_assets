@@ -38,8 +38,11 @@ SCENERY = {
         ("quad_fountain", 1250, 600),
         # The manhole down to the steam plant (`eureka_plant_props.py`).
         ("quad_manhole", 870, 728),
+        ("quad_lab_arcs", 2558, 272),
     ],
-    "eureka_steam_plant": [("plant_west", 16, 16), ("plant_east", 1200, 16)],
+    "eureka_steam_plant": [("plant_west", 16, 16), ("plant_east", 1200, 16),
+                           # The fires of the two boilers.
+                           ("eureka_boiler_fire", 1142, 854), ("eureka_boiler_fire", 1822, 854)],
     "eureka_first_lab": [
         ("first_lab_room", 16, 16),
         ("first_lab_bulb", 308, 48),
@@ -102,6 +105,8 @@ SCENERY = {
         ("qed_floor_tape", 1506, 636),
         ("qed_van_de_graaff", 1512, 444),
         ("qed_production", 1600, 32),
+        ("qed_monitor_rack", 1652, 212),
+        ("qed_booth_screens", 1060, 220),
     ],
     "eureka_coil_lab": [
         ("eureka_lab_room", 16, 32),

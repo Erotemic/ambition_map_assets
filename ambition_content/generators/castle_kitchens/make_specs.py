@@ -103,6 +103,9 @@ def kitchens():
     s0, s1 = STAIR
     e = [
         piece("castle_kitchens_room", 16, CEILING, name="kitchens_room"),
+        # What moves on the hearth, at the frames of the art.
+        piece("castle_kitchens_fire", 572, 440),
+        piece("castle_kitchens_steam", 636, 380),
         piece("castle_kitchen_pantry", 297, 365),
         piece("castle_kitchen_sacks", 278, FLOOR - 47),
         piece("castle_kitchen_porter_desk", 146, FLOOR - 54),
@@ -253,6 +256,8 @@ def guild():
     `guild_*`)."""
     e = [
         piece("castle_guild_room", 16, CEILING, name="guild_room"),
+        # The flames of the candles: the root of one is at (12, 26) in its frame.
+        *(piece("candle_flame", x - 12, 206 - 26, name=f"guild_candle_{n}") for n, x in enumerate((120, 420, 720), 1)),
         solid("floor", 0, FLOOR, GW, H - FLOOR),
         solid("ceiling", 0, 0, GW, CEILING),
         solid("west_wall", 0, CEILING, WALL, FLOOR - CEILING),

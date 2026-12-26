@@ -124,6 +124,7 @@ def cavern():
 def life():
     return [
         prop("timekeeper", "frontier_salt_tower", TOWER - 16, 744, 208, ROAD - 744),
+        prop("timekeeper_flag", "frontier_salt_flag", TOWER + 122, 737, 58, 48),
         prop("grandstand", "frontier_salt_stand", 896, ROAD - 128, 320, 128),
         *(ledge(f"grandstand_{n}", 896 + 80 * n, ROAD - 32 * (n + 1), 320 - 80 * n) for n in range(3)),
         prop("hermitage", "frontier_salt_hermitage", 3008, ROAD - 112, 192, 112),

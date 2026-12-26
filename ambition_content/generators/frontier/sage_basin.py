@@ -106,6 +106,9 @@ def hollow():
     return [
         prop("hollow_back", "frontier_sage_hollow", x, y, east - x, floor - y),
         prop("outlaw_camp", "frontier_sage_camp", x + 70, floor - 120, 320, 120),
+        # The camp is drawn 1.08 times its art; so are its fire and washing.
+        prop("outlaw_campfire", "frontier_sage_campfire", x + 205, floor - 43, 52, 39),
+        prop("outlaw_washing", "frontier_sage_washing", x + 125, floor - 97, 214, 69),
         breakable_wall("sage_brush_wall", CLIFF, floor - 112, 64, 112, look="frontier_sage_brush_wall", hp=1, name="cut brush"),
         landforms.chest("the gang's savings", "currency:90", x + 396, floor),
         # Its owners, while the sheriff wants a word (`cutscenes/west.ron`).
