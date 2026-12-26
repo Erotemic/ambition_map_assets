@@ -14,7 +14,7 @@ it, or go by the dry bed of the stream under it.
 The art is `targets/props/frontier_high_country.py`; the numbers are its.
 """
 
-from district_kit import WALL, breakable_wall, edge, entity, ledge, prop, sign, start
+from district_kit import WALL, breakable_wall, edge, entity, ledge, prop, resident, sign, start
 
 import field_site
 import landforms
@@ -167,6 +167,8 @@ def place():
         landforms.enemy("bed_scorpion", "scorpion_man", 6400, LOW, 56, 76),
         landforms.enemy("bed_bandit", "desert_bandit", 8100, 976, 44, 68),
         entity("NpcSpawn", 7200, 1232 - 100, 128, 100, character_id="strandbeest", brain_override="townsfolk_roam"),
+        # In the dry bed, between the road and the railway, where no one looks.
+        resident("sasquatch", "frontier_sasquatch", 6900, 1296, w=66, h=116),
         sign("high_sign_canyon", 330, WEST - 190, "HIGH ROAD TO THE CAPITAL. HOLD YOUR HAT.", 400),
         sign("high_sign_table", 4240, 448 - 190, "CHIMNEY. RED MESA IS AT THE BOTTOM OF IT.", 400),
         sign("high_sign_flume", 5560, TABLE - 280, "CITY WATER. WALK ON THE BOARDS, NOT IN IT.", 420),
