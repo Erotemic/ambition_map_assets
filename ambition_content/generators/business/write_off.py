@@ -48,6 +48,8 @@ def quarter(street, street_zone):
         painted(door("write_off_pawn_door", "into the pawn shop", 932, G, PAWN, "pawn_door")),
         resident("npc_business_ward_count", "business_ward_count", 2262, G),
         foe(QUARTER, 0, "loan_shark", 420, G, 48, 84), foe(QUARTER, 1, "loan_shark", 1960, G, 48, 84), foe(QUARTER, 2, "vulture", 1900, 300, 60, 66),
+        # Ward warns of it: something bad is afoot.
+        foe(QUARTER, 3, "something_bad", 700, G, 60, 87),
     ]
 
 
@@ -84,7 +86,7 @@ def trail(plaza, plaza_zone):
         *[part for n, y in enumerate(range(944, 40, -80)) for part in walk("iron", f"stair_{n}", 160 if n % 2 else 32, y, 128)],
         ledge("heap", x0 + 1286, 944, 148), *walk("iron", "tube_walk", x0 + 1470, 832, 420), ledge("cart_1", x0 + 536, 966, 130), ledge("cart_2", x0 + 1996, 966, 130),
         chest("a bearer bond, in strips", "currency:40", x0 + 1760, 832),
-        foe(TRAIL, 0, "paper_tiger", x0 + 900, g, 64, 64), foe(TRAIL, 1, "paper_tiger", x0 + 2280, g, 64, 64),
+        foe(TRAIL, 0, "paper_tiger", x0 + 900, g, 64, 64), foe(TRAIL, 1, "paper_tiger", x0 + 2280, g, 64, 64), foe(TRAIL, 2, "something_bad", x0 + 1700, g, 60, 87),
     ]
 
 
