@@ -29,7 +29,9 @@ SCENERY = {
         ("business_records_pneumatic", 803, 329),
         ("business_stamp_press", 580, 600),
         ("business_records_conveyor", 160, 900),
-        ("business_shredder", 1250, 800),
+        ("business_records_forms", 170, 904),
+        ("business_stamp_ram", 654, 740),
+        ("business_shredder", 1250, 800, 4.0),  # nor does this one
         ("business_carrier_track", 1512, 524),
     ],
     "business_college_lecture_hall": [("business_lecture_room", 16, 32)],

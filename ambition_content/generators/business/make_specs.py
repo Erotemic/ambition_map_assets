@@ -19,6 +19,10 @@ building, so its way in is a door:
 
 - `associates.py` has the lane west of the plaza and the rooms of Sybil &
   Associates, whose door is on it.
+- `supplies.py` (Supply Row, Surprise Supplies) and `slop.py` (Slop Solutions)
+  go on to the west. `exchange.py` (Exchange Street, the Patent Office, the
+  summit) is east of Records. `write_off.py` is the low quarter under it, and
+  the tunnel from there back to the plaza.
 
 - `business_founders_plaza` has the gate, terminal, and The Bottom Line café.
   Two routes lead to the café balcony, one from the delivery bench and one
@@ -55,7 +59,11 @@ sys.path.insert(0, str(HERE))
 from district_kit import WALL, WORLDS, door, edge, ensure_world, entity, ledge, make_rooms, prop, resident, room, run, sign, solid, start  # noqa: E402
 
 import associates  # noqa: E402
+import exchange  # noqa: E402
 import gates  # noqa: E402
+import slop  # noqa: E402
+import supplies  # noqa: E402
+import write_off  # noqa: E402
 from blurbs import BLURB  # noqa: E402
 from props import scenery  # noqa: E402
 
@@ -77,7 +85,7 @@ ROOMS_AT = {
     PLAZA: ((0, 0), (2560, 768)),
     RECORDS: ((2560, -320), (2560, 1088)),
     COLLEGE: ((1504, -1008), (1600, 640)),
-    **associates.ROOMS_AT,
+    **associates.ROOMS_AT, **supplies.ROOMS_AT, **slop.ROOMS_AT, **exchange.ROOMS_AT, **write_off.ROOMS_AT,
 }
 
 #: Founders' Plaza (`targets/props/business_props.py` draws to these).
@@ -138,6 +146,7 @@ def founders_plaza():
         *gates.as_ron(gates.ring("Founders' Plaza Gate", "business_plaza_gate", 96, floor, "the gate")),
         *gates.as_ron(gates.terminal("Founders' Plaza Gate", "business_gate_terminal", 400, floor)),
         start(rid, 540, floor),
+        door("plaza_trail_door", "down to the Paper Trail", 480, floor, write_off.TRAIL, "trail_door"),
         sign("plaza_sign_gate", 300, floor - 360, "DEALINGS: FOUNDERS' PLAZA, CAPITAL", 400),
         sign("plaza_sign_licence", 340, floor - 330, "DIRECTIONS IN CAPITAL ARE LICENSED. THIS SIGN HAS BILLED YOU.", 620),
         # The delivery bench and the fountain give access to the balcony.
@@ -185,7 +194,8 @@ def records_processing():
         # The shredder's cutters at the foot of its pit.
         entity("HazardBlock", p0, h - 16, p1 - p0, 16, name="the shredder"),
         solid("ceiling", 0, 0, w, 32),
-        *side_walls(w, h, floor, None),
+        *side_walls(w, h, floor, floor),
+        edge("records_to_exchange", "to Exchange Street", w - WALL, floor, exchange.STREET, "exchange_to_records"),
         edge("records_from_plaza", "to Founders' Plaza", 0, floor, PLAZA, "plaza_to_records"),
         start(rid, 120, floor),
         # What the floor is waiting on, on the west wall.
@@ -267,14 +277,35 @@ def college_lecture_hall():
 
 
 def arms_length_lane():
-    return build(associates.LANE, associates.lane(PLAZA, "plaza_to_lane"), "ARM'S LENGTH LANE")
+    return build(associates.LANE, associates.lane(PLAZA, "plaza_to_lane", supplies.ROW, "supply_to_lane"), "ARM'S LENGTH LANE")
+
+
+def supply_row():
+    return build(supplies.ROW, supplies.row(associates.LANE, "lane_to_supply", slop.CAMPUS, "campus_to_supply"), "SUPPLY ROW")
+
+
+def slop_campus():
+    return build(slop.CAMPUS, slop.campus(supplies.ROW, "supply_to_campus"), "SLOP SOLUTIONS", extra=slop.CAMPUS_LADDERS)
+
+
+def exchange_street():
+    return build(exchange.STREET, exchange.street(RECORDS, "records_to_exchange", write_off.QUARTER, "write_off_to_exchange"), "EXCHANGE STREET")
+
+
+def the_write_off():
+    return build(write_off.QUARTER, write_off.quarter(exchange.STREET, "exchange_to_write_off"), "THE WRITE-OFF")
+
+
+def paper_trail():
+    return build(write_off.TRAIL, write_off.trail(PLAZA, "plaza_trail_door"), "THE PAPER TRAIL", biome="business_office")
 
 
 def firm(rid, entities, title, biome):
     return lambda: build(rid, entities(), title, biome=biome)
 
 
-ROOMS = (founders_plaza, records_processing, college_lecture_hall, arms_length_lane, *(firm(*row) for row in associates.INSIDE))
+ROOMS = (founders_plaza, records_processing, college_lecture_hall, arms_length_lane, supply_row, slop_campus, exchange_street, the_write_off, paper_trail,
+         *(firm(*row) for district in (associates, supplies, slop, exchange, write_off) for row in district.INSIDE))
 
 
 def main(argv):
