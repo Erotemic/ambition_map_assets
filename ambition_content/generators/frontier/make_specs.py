@@ -68,6 +68,8 @@ import capital_wards  # noqa: E402
 import gates  # noqa: E402
 import high_country  # noqa: E402
 import brine_mills  # noqa: E402
+import gate_night  # noqa: E402
+import night_mail  # noqa: E402
 import rail_belt  # noqa: E402
 import rail_line  # noqa: E402
 from blurbs import BLURB  # noqa: E402
@@ -141,6 +143,8 @@ ROOMS_AT = {
     LOOKOUT: ((9200, -960), (1600, 640)),
     high_country.RID: (high_country.AT, (high_country.WIDTH, high_country.HEIGHT)),
     brine_mills.RID: (brine_mills.AT, (brine_mills.WIDTH, brine_mills.HEIGHT)),
+    night_mail.RID: (night_mail.AT, (night_mail.WIDTH, night_mail.HEIGHT)),
+    gate_night.RID: (gate_night.AT, (gate_night.WIDTH, gate_night.HEIGHT)),
     HALL_CORRAL: ((0, 0), (1600, 640)),
     HALL_BOX_CAR: ((14480, 0), (2400, 768)),
     # The first slice: the siding on the rim, the trestle down to the gulch
@@ -390,10 +394,11 @@ def saloon_dressing(floor, balcony):
         put("saloon_price_board", 110, 108, 660, 44),
         put("saloon_departures", 120, 196, 88, 62),
         loose("saloon_marshal_portrait", 482, 392, 54, 68),
-        put("saloon_back_bar", 768, 198, 232, 262),
-        loose("saloon_mirror", 838, 266, 92, 128, name="whistle_mirror"),
-        put("saloon_till", 894, 373, 32, 32),
-        *[loose(f"saloon_bottles_{kind}", x, 198 + shelf - 34, 40, 34) for kind, x, shelf in (
+        # Its foot is behind the bar.
+        put("saloon_back_bar", 768, 204, 232, 262),
+        loose("saloon_mirror", 838, 272, 92, 128, name="whistle_mirror"),
+        put("saloon_till", 894, 379, 32, 32),
+        *[loose(f"saloon_bottles_{kind}", x, 204 + shelf - 34, 40, 34) for kind, x, shelf in (
             ("rye", 781, 121), ("gin", 781, 161), ("port", 781, 201),
             ("gin", 947, 121), ("rye", 947, 161), ("coolant", 947, 201))],
         # The gallery, its posts, and the walk from it to the bar.
@@ -402,12 +407,12 @@ def saloon_dressing(floor, balcony):
         *[put("saloon_knee", x, balcony + 6, 34, 34) for x in (255, 423, 591)],
         put("saloon_knee", 695, balcony + 6, 34, 34, flip_x=True),
         put("saloon_post", 684, floor - 80, 16, 80),
-        put("saloon_bar_counter", 776, floor - 80, 216, 80),
-        put("saloon_beer_tap", 806, floor - 110, 28, 30),
-        *[loose("saloon_mug", x, floor - 101, 16, 21) for x in (840, 858)],
-        loose("saloon_egg_jar", 930, floor - 107, 20, 27),
-        *[loose("saloon_card_table", x, floor - 42, 92, 42, hp=2) for x in (296, 540)],
-        *[loose("saloon_chair", x, floor - 46, 30, 46, flip_x=turned) for x, turned in ((272, False), (382, True), (516, False), (626, True))],
+        put("saloon_bar_counter", 776, floor - 48, 216, 48),
+        put("saloon_beer_tap", 806, floor - 78, 28, 30),
+        *[loose("saloon_mug", x, floor - 62, 11, 14) for x in (842, 857)],
+        loose("saloon_egg_jar", 932, floor - 71, 17, 23),
+        *[loose("saloon_card_table", x, floor - 32, 84, 32, hp=2) for x in (300, 544)],
+        *[loose("saloon_chair", x, floor - 38, 25, 38, flip_x=turned) for x, turned in ((282, False), (377, True), (526, False), (621, True))],
         put("saloon_spittoon", 752, floor - 16, 20, 16),
         # The stage.
         put("saloon_drape", 1004, stage - 268, 64, 270),
@@ -420,7 +425,7 @@ def saloon_dressing(floor, balcony):
         light("whistle_lamp_gallery", 492, 100, 300),
         light("whistle_lamp_bar", 884, 100, 300),
         light("whistle_lamp_stage", 1134, stage - 60, 210, "#ffd9a0"),
-        light("whistle_coolant", 967, 390, 80, "#6fe3da", 0.4),
+        light("whistle_coolant", 967, 396, 80, "#6fe3da", 0.4),
     ]
 
 
@@ -445,7 +450,7 @@ def wet_whistle():
         ledge("whistle_entry_step", 144, 448, 80),
         ledge("whistle_entry_landing", 176, 400, 64),
         ledge("whistle_stair", 672, floor - 80, 104),
-        ledge("whistle_bar", 776, floor - 80, 216),
+        ledge("whistle_bar", 776, floor - 48, 216),
         ledge("whistle_balcony", 240, balcony, 512),
         # The stage at the east end, where the piano is.
         solid("whistle_stage", 1008, floor - 48, w - WALL - 1008, 48),
@@ -457,13 +462,62 @@ def wet_whistle():
                  extra='\n    backdrop: "frontier",')
 
 
+def furnisher(rid, floor):
+    """`put` a piece of `targets/props/frontier_furniture_props.py` in a room,
+    its foot `up` over the floor; `loose` one that breaks; hang a `lamp`."""
+    count = iter(range(1000))
+    look = lambda kind: kind if kind.startswith("workshop_") else f"western_{kind}"
+
+    def put(kind, x, up, pw, ph, **fields):
+        return prop(f"{rid}_{kind}_{next(count)}", look(kind), x, floor - up - ph, pw, ph, draw="Structure", **fields)
+
+    def loose(kind, x, up, pw, ph, hp=1):
+        return breakable_prop(f"{rid}_{kind}_{next(count)}", look(kind), x, floor - up, pw, ph, max_hp=float(hp),
+                              respawn="OnRoomReload", draw="Structure")
+
+    def lamp(x, up, radius, intensity=0.6):
+        return entity("LightSource", x - 16, floor - up - 16, 32, 32, name=f"{rid}_lamp_{next(count)}", radius=radius,
+                      color="#ffc981", intensity=intensity)
+
+    return put, loose, lamp
+
+
+def livery_dressing(floor, loft):
+    """Bell's Livery: two mules look out of three stalls, the hay is on the
+    loft, and the tack is under it."""
+    put, loose, lamp = furnisher(LIVERY, floor)
+    up = floor - loft
+    return [
+        *[put("barn_wall", 16 + 136 * i, 0, 136, 480) for i in range(8)],
+        put("board", 34, floor - 146, 532, 32),
+        put("workshop_bay_door", 30, 0, 116, 140),
+        put("mule_brown", 174, 48, 54, 66),
+        put("mule_grey", 392, 48, 54, 66, flip_x=True),
+        *[put("stall", x, 0, 104, 92) for x in (148, 252, 356)],
+        put("harness", 584, 30, 60, 66),
+        put("saddle", 660, 0, 52, 44),
+        put("trough", 770, 0, 84, 28),
+        *[put("post", x, 0, 14, up - 26) for x in (566, 742, 906, 1022)],
+        put("gallery", 560, up - 30, 160, 30), put("gallery", 720, up - 30, 160, 30), put("gallery", 880, up - 30, 160, 30),
+        *[put("bale", x, up + y, 48, 32) for x, y in ((596, 0), (646, 0), (880, 0), (930, 0), (980, 0), (904, 32), (954, 32), (928, 64))],
+        put("tack_box", 464, 0, 48, 64),
+        *[put("bale", x, y, 48, 32) for y in (0, 32) for x in (1008, 1056)],
+        *[put("hay", x, 0, 72, 14) for x in (232, 560, 850, 930)],
+        put("hay", 700, up, 72, 14),
+        loose("bucket", 722, 0, 18, 22), loose("bucket", 866, 0, 18, 22),
+        loose("lantern", 640, up - 70, 20, 40), loose("lantern", 830, up - 70, 20, 40),
+        put("lantern", 300, 180, 20, 40),
+        lamp(650, up - 58, 230), lamp(840, up - 58, 230), lamp(310, 192, 320),
+    ]
+
+
 def livery():
     rid = LIVERY
     w, h = ROOMS_AT[rid][1]
     floor = 512
     loft = floor - 128
-    e = interior_shell(w, h, floor) + [
-        door("livery_door", "out to Main Street", 64, floor, MAIN, "street_livery_door"),
+    e = livery_dressing(floor, loft) + interior_shell(w, h, floor) + [
+        capital.threshold("livery_door", "out to Main Street", 88, MAIN, "street_livery_door", floor),
         start(rid, 150, floor),
         ledge("livery_west_step", 464, floor - 64, 48),
         # Gus Bell, by the stalls.
@@ -627,6 +681,20 @@ def high_road():
                      extra='\n    backdrop: "frontier_rail_belt",')
 
 
+def night_mail_train():
+    rid = night_mail.RID
+    return rid, room(rid, night_mail.entities(), at=night_mail.AT, size=(night_mail.WIDTH, night_mail.HEIGHT), biome="frontier",
+                     music="the_rustler", bg=BG, title="The Night Mail", generator=GENERATOR, dangerous=True, zoom=1.9,
+                     extra='\n    backdrop: "frontier_rail_belt",')
+
+
+def gate_by_night():
+    rid = gate_night.RID
+    return rid, room(rid, gate_night.entities(), at=gate_night.AT, size=(gate_night.WIDTH, gate_night.HEIGHT), biome="frontier",
+                     music="leaden_saddle", bg="#634852", title="The Iron Road Gate, by Night", generator=GENERATOR, dangerous=True, zoom=1.9,
+                     extra='\n    backdrop: "frontier_capital",')
+
+
 def mill_road():
     e = brine_mills.entities((capital.COPPER_WARD, f"{capital.COPPER_WARD}_east"), (STATION, "station_west"))
     rid = brine_mills.RID
@@ -674,6 +742,14 @@ def siding_station():
         sign("station_sign_times", 1360, 405, "NO. 9 ORE FREIGHT TO THE GULCH   9:40", 396),
         # Augusta Pell, the agent, at the ticket window.
         resident("npc_frontier_station_agent", "frontier_station_agent", 900, platform),
+        # The night of the operation, and what it leaves.
+        *(resident(who, "siding_waits", x, y, w=36, h=h, present_when="world.flag_set west_at_the_siding and not world.flag_set west_independent")
+          for who, x, y, h in (("npc_oiler", 350, floor, 69), ("npc_fia_touched", 500, floor, 64), ("npc_frontier_sheriff", 556, floor - 4, 66),
+                               ("npc_frontier_engine_driver", 740, platform, 66), ("npc_authority_soldier", 800, platform, 70))),
+        rail_line.hidden("siding_stand", 340, floor, 160),
+        prop("siding_stream", "frontier_high_stream", 430, floor - 100, 66, 48, present_when="world.flag_set west_void_stream", flip_x=True),
+        prop("siding_sovereign", "workshop_sovereign", 431, floor - 86, 42, 34, present_when="world.flag_set west_independent"),
+        prop("siding_banner", "frontier_west_banner", 700, platform - 176, 56, 134, present_when="world.flag_set west_independent"),
         entity("DebugLabel", 360, floor - 24, 1, 1, name="alice_station_rest", text=""),
         entity("DebugLabel", 440, floor - 24, 1, 1, name="bob_station_rest", text=""),
         edge("station_to_street", "into town", w - WALL, floor, SIDING_STREET, "street_from_station", h=floor),
@@ -721,14 +797,51 @@ def siding_street():
     return build(rid, e, "HALFWAY SIDING", SIDING_MUSIC, biome="frontier_siding", extra=ladder)
 
 
+def inn_dressing(floor):
+    """The Lie-Down Inn: Pearl's desk, the cots with their buckets, and the
+    gallery of the rooms upstairs."""
+    put, loose, lamp = furnisher(INN, floor)
+    window = lambda x: (put("workshop_home_pane", x + 66, 140, 76, 116), put("workshop_home_window", x + 58, 132, 92, 132),
+                        put("workshop_curtain", x + 42, 130, 36, 142), put("workshop_curtain", x + 130, 130, 36, 142, flip_x=True))
+    bays = [16 + 208 * i for i in range(6)]
+    return [
+        *[put("inn_window_wall" if i == 0 else "inn_wall", x, 0, 208, 480) for i, x in enumerate(bays)],
+        *window(bays[0]),
+        put("board", 296, 366, 528, 32),
+        put("workshop_street_door", 50, 0, 76, 104),
+        put("umbrellas", 142, 0, 24, 46),
+        put("tall_clock", 178, 0, 28, 92),
+        put("keys", 262, 112, 72, 54),
+        put("desk", 232, 0, 128, 44),
+        put("desk_things", 290, 44, 52, 26),
+        put("linen_chest", 368, 0, 80, 64),
+        # The gallery, and the doors on it.
+        *[put(f"flat_door_{color}", x, 128, 64, 104) for color, x in (("blue", 1008), ("green", 1100), ("red", 1190))],
+        *[put("post", x, 0, 14, 98) for x in (466, 756, 1060, 1248)],
+        *[put("gallery", 464 + 200 * i, 98, 200, 30) for i in range(4)],
+        *[put("rail", 464 + 100 * i, 128, 100, 34) for i in range(5)],
+        *[put("rail", 1096 + 84 * i, 128, 84, 34) for i in range(2)],
+        put("towels", 800, 128, 84, 34),
+        put("board", 566, 172, 420, 32),
+        # The ward.
+        *[put(f"cot_{color}", x, 0, 108, 54) for color, x in (("blue", 526), ("green", 646), ("clay", 766))],
+        *[put("screen", x, 10, 40, 88) for x in (622, 742)],
+        *[loose("bucket", x, 0, 18, 22) for x in (508, 636, 756, 878)],
+        put("palm", 916, 0, 44, 84),
+        put("linen_chest", 976, 0, 112, 64),
+        *[put("sconce", x, 60, 24, 34) for x in (904, 1104)],
+        lamp(300, 60, 220), lamp(916, 80, 200), lamp(1116, 80, 200), lamp(640, 260, 260, 0.4),
+    ]
+
+
 def lie_down_inn():
     """The recovery inn: the desk, a row of cots for the gate-sick (Alice and
     Bob on two of them), the stair to the rooms upstairs."""
     rid = INN
     w, h = ROOMS_AT[rid][1]
     floor = 512
-    e = interior_shell(w, h, floor) + [
-        door("inn_door", "out to the street", 64, floor, SIDING_STREET, "street_inn_door"),
+    e = inn_dressing(floor) + interior_shell(w, h, floor) + [
+        capital.threshold("inn_door", "out to the street", 88, SIDING_STREET, "street_inn_door", floor),
         start(rid, 150, floor),
         # Pearl Featherstone at her desk; where Alice and Bob rest when they
         # have walked here from the station.
@@ -742,7 +855,7 @@ def lie_down_inn():
         prop("inn_charger_slate", "workshop_slate_96", 1144, 400, 96, 32),
         sign("inn_charger_sign", 1192, 404, "CHARGER", 80),
         sign("inn_sign_rates", 560, 120, "ROOMS BY THE HOUR. A BUCKET WITH EVERY COT.", 520),
-        sign("inn_sign_quiet", 736, 308, "QUIET PLEASE: GUESTS ARE GATE-SICK", 320),
+        sign("inn_sign_quiet", 776, 312, "QUIET PLEASE: GUESTS ARE GATE-SICK", 320),
     ]
     return build(rid, e, "THE LIE-DOWN INN", SIDING_MUSIC, biome="frontier_interior")
 
@@ -1173,7 +1286,7 @@ def clinker_railhead():
 SLICE_ROOMS = (siding_station, siding_street, lie_down_inn, siding_trestle, sprocket_row, freight_tail, freight_cars,
                rustler_head, clinker_works, clinker_yard, clinker_row, clinker_railhead)
 
-ROOMS = (wet_whistle, livery, landing_pad, main_street, refinery, ore_corral, saddle_lookout, high_road, mill_road, hall_corral, hall_box_car) + SLICE_ROOMS
+ROOMS = (wet_whistle, livery, landing_pad, main_street, refinery, ore_corral, saddle_lookout, high_road, mill_road, night_mail_train, gate_by_night, hall_corral, hall_box_car) + SLICE_ROOMS
 
 
 def hall_door(zone, name, at, room_id, entry, switch, switch_at, placement):
@@ -1259,6 +1372,11 @@ def main(argv):
                     *(part for end in ("min_x", "min_y", "max_x", "max_y") for part in ("--add-field", f"view_bounds_{end}:Float:")), "--in-place")
     if code and "already" not in out and "duplicate" not in out.lower():
         return code
+    # The yard bell and the blasting box light their picture, and act once.
+    for field in ("prop", "requires", "otherwise"):
+        code, out = run("def", "update-entity", "Switch", str(WORLD), "--add-field", f"{field}:String:", "--in-place")
+        if code and "already" not in out and "duplicate" not in out.lower():
+            return code
     # Casks that do not go up and down in step (`brine_mills.lagoon`).
     code, out = run("def", "update-entity", "KinematicPath", str(WORLD), "--add-field", "start_offset_seconds:Float:", "--in-place")
     if code and "already" not in out and "duplicate" not in out.lower():

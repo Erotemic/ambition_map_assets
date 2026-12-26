@@ -1010,7 +1010,7 @@ def meadow():
         edge("meadow_to_lower_meadow", "follow the road to Hobford", w - WALL, lo,
              LOW_MEADOW, "lower_meadow_from_meadow", h=LOW_FLOOR),
         open_edge("meadow_to_clearing", "on to the GA gate", w - WALL, hi, CLEARING, "clearing_from_meadow"),
-        *stake_board("meadow_sign_fork", 278, lo, "HOBFORD EAST", "GA GATE ABOVE"),
+        *stake_board("meadow_sign_fork", 214, lo, "HOBFORD EAST", "GA GATE ABOVE"),
         *[part for n, (x, y) in enumerate(approaches)
           for part in shelf(f"meadow_approach_{n}", x, y, 240)],
         *ridge_road("upper_meadow_road", 2176, hi, w - 2176),

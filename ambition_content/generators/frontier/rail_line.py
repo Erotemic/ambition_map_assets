@@ -34,9 +34,15 @@ STAIR_FALL = 0.4
 #: The opening in the track that the stair goes down through.
 HATCH = 64
 
-#: Each surface of the train: its name, its x from the train's west end, its
+#: Each surface of the train: its name, its x from the west end of the first coach, its
 #: top, its width, and the art that is drawn from it.
+#: The first coach is at 0, and an engine is at each end: the one in front
+#: works, whichever way the train goes.
 SURFACES = (
+    ("engine_west", -254, 528, 230, "frontier_line_engine_west"),
+    ("engine_west_hatch", -252, 492, 56, "none"),
+    ("engine_west_cab", -414, 448, 150, "none"),
+    ("engine_west_boiler", -714, 528, 300, "none"),
     ("coach_1", 0, FLOOR, 608, "frontier_line_coach_1"),
     ("coach_1_roof", 6, ROOF, 548, "none"),
     ("coach_2", 608, FLOOR, 608, "frontier_line_coach_2"),
@@ -63,9 +69,10 @@ STRETCHES = (
 SIDING, CINDER, DRY_DOCK, _, _, RED_MESA, _, CAPITAL, _, _, COPPER, _, _, SIDING_WEST = STRETCHES
 
 #: Each station: the x of its platform in its stretch and the platform's width,
-#: and the x where a train's west end stands.
+#: and the x where the west end of a train's first coach stands. At the west
+#: edge of the stage the engine in front of it needs room too.
 STATIONS = {
-    SIDING: (0, 1380, 150),
+    SIDING: (0, 1380, 790),
     CINDER: (224, 720, 264),
     DRY_DOCK: (64, 1380, 214),
     RED_MESA: (1280, 720, 1320),
@@ -95,7 +102,7 @@ class Line:
         return self.stops[0][0]
 
     def places(self):
-        """`(x, wait)` of the train's west end at each stop, from the west end
+        """`(x, wait)` of the first coach's west end at each stop, from the west end
         of the stretch where the line begins."""
         first = STRETCHES.index(self.begins)
         at = [(STRETCHES.index(rid) - first) * WIDTH + STATIONS[rid][2] for rid, _ in self.stops]
@@ -162,7 +169,7 @@ def trains(rid):
             car = f"{line.name}_{name}"
             points = ";".join(f"{at + x + w // 2},{top + 8},{wait}" for at, wait in places)
             # The box is where the editor shows the car; in play the clock says.
-            shown = places[0][0] + x
+            shown = max(0, places[0][0] + x)
             made += [
                 entity("KinematicPath", shown, top, 16, 16, name=f"{line.name} {name} path", id=f"{car}_path",
                        points=points, speed=line.speed, mode="Shuttle"),
