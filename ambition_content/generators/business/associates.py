@@ -19,10 +19,8 @@ tallest building: Sybil & Associates
 - The bookcase on the west wall of the top floor breaks. Behind it is a room
   that the firm does not mention, and neither does any sign or line.
 
-All the staff are Sybil. No text says so. They are `npc_sybil` until each
-has a look of its own.
-
-The art is the sprite tools' `targets/props/business_associates_props.py`.
+All the staff are Sybil, each in the clothes of its job (`npc_sybil_*`). No
+text says so.
 """
 from __future__ import annotations
 
@@ -82,9 +80,16 @@ def street_door(*args):
     return door(*args).replace('activation: "Door"', 'activation: "Door", presentation: "SceneLabel", door_skin: "business"')
 
 
-def staff(dialogue, x, floor, facing="Right"):
-    line = resident("npc_sybil", dialogue, x, floor)
+def staff(dialogue, x, floor, facing="Right", who=None):
+    """One of her bodies. Each job has clothes of its own (`npc_sybil_*`)."""
+    line = resident(f"npc_sybil_{who}" if who else "npc_sybil", dialogue, x, floor)
     return line if facing == "Right" else line.replace("brain_override:", f'facing: "{facing}", brain_override:')
+
+
+def asleep(x, floor):
+    """The main one, in the tank. Nobody can reach her to talk; she talks in
+    her sleep (her barks)."""
+    return entity("NpcSpawn", x - 16, floor - 64, 32, 64, character_id="npc_sybil_tank", brain_override="stand_still")
 
 
 def chest(name, reward, x, floor):
@@ -141,9 +146,9 @@ def lobby():
         # The stair, one jump to each landing.
         ledge("stair_1", 972, 512, 132), ledge("stair_2", 1100, 448, 132), ledge("stair_3", 1228, 384, 132), ledge("stair_4", 1356, LANDING, 164),
         edge("lobby_to_offices", "up to the offices", w - WALL, LANDING, OFFICES, "offices_from_lobby"),
-        staff("business_sybil_client", 330, g),
-        staff("business_sybil_reception", 700, g, facing="Left"),
-        staff("business_sybil_stair", 948, g, facing="Left"),
+        staff("business_sybil_client", 330, g, who="client"),
+        staff("business_sybil_reception", 700, g, facing="Left", who="reception"),
+        staff("business_sybil_stair", 948, g, facing="Left", who="guard"),
         on("reception", 592, g, 76, **FRONT),
     ]
 
@@ -216,14 +221,18 @@ def offices():
         ledge("files_1", 360, 848, 120), ledge("files_2", 240, 784, 120), ledge("files_3", 120, 720, 120), ledge("files_4", WALL, 656, 104),
         # The back of the set.
         ledge("set_1", 972, 528, 136), ledge("set_2", 1104, 464, 112), ledge("set_3", 1224, 400, 112), ledge("set_4", 1344, 336, 144),
-        staff("business_sybil_director", 330, f1),
-        *[staff("business_sybil_audience", x, y, facing="Left") for x, y in ((1040, 1168), (1200, 1104), (1340, 1040), (1450, 1040))],
-        *[staff("business_sybil_queue", x, f2) for x in (1040, 1130, 1220, 1310)],
+        staff("business_sybil_director", 330, f1, who="director"),
+        *[staff("business_sybil_audience", x, y, facing="Left", who=who) for x, y, who in ((1040, 1168, "blue"), (1200, 1104, "rose"), (1340, 1040, "green"), (1450, 1040, "red"))],
+        *[staff("business_sybil_queue", x, f2, who=who) for x, who in ((1040, "green"), (1130, "red"), (1220, "blue"), (1310, "rose"))],
         *[on("rope", x, f2, 42, **FRONT) for x in (980, 1060, 1140, 1220, 1300)],
-        staff("business_sybil_mother", 172, f3), staff("business_sybil_brother", 396, f3, facing="Left"),
+        staff("business_sybil_mother", 172, f3, who="mother"), staff("business_sybil_brother", 396, f3, facing="Left", who="brother"),
         staff("business_sybil_owner", 520, f4), on("desk", 316, f4, 72, **FRONT),
         chest("petty cash", "currency:30", 40, 656),
     ]
+
+
+#: The west side of the tank, in the private room.
+TANK_X = 66
 
 
 def private():
@@ -231,13 +240,22 @@ def private():
     g = PRIVATE_FLOOR
     return [
         art("associates_private_wall", 16, 32),
+        # The one tank, sealed: walls and a lid that nobody goes through, and in
+        # it a small step under the main Sybil. The cables go into her hair.
+        on("tank_back", TANK_X - 34, g, 352), on("tank_feed", TANK_X + 50, g - 216, 136), on("tank_wires", TANK_X + 50, g - 46, 138),
+        on("tank_bubbles", TANK_X + 50, g - 48, 136, **FRONT), on("tank_front", TANK_X + 38, g, 226, **FRONT),
+        on("tank_lamps", TANK_X + 54, g - 32, 16, **FRONT), on("tank_slot", TANK_X + 92, g - 211, 6, **FRONT),
+        on("readout", TANK_X + 216, g, 126),
+        solid("tank_west", TANK_X + 42, g - 224, 8, 224), solid("tank_east", TANK_X + 170, g - 224, 8, 224),
+        solid("tank_lid", TANK_X + 50, g - 224, 120, 16), ledge("tank_step", TANK_X + 94, g - 64, 32),
+        asleep(TANK_X + 110, g - 64),
         solid("floor", 0, g, w, h - g),
         solid("ceiling", 0, 0, w, 32),
         solid("west_wall", 0, 32, WALL, g - 32),
         solid("east_wall", w - WALL, 32, WALL, g - 96 - 32),
         hidden_edge("private_from_offices", w - WALL, g, OFFICES, "offices_to_private"),
         start(PRIVATE, 560, g),
-        chest("a sealed envelope", "currency:80", 48, g),
+        chest("a sealed envelope", "currency:80", 440, g),
     ]
 
 
