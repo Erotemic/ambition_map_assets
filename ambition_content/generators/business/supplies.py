@@ -41,6 +41,9 @@ VACANCY = "world.flag_set ninja_village_rank_awarded and not world.flag_set busi
 #: Zorlack has the post here until Slop Solutions asks for him (`slop.PROMOTED`).
 HIRED = "world.flag_set business_vacancy_filled and not world.flag_set business_zorlack_promoted"
 
+#: Zorlack has bought the firm, and Janet has a desk at Slop Solutions.
+MERGED = "world.flag_set business_merged"
+
 G = 1088
 ROOF, SHOP_ROOF = 576, 704
 #: The office over the shop, and the walk to the roof stair.
@@ -99,7 +102,7 @@ def shop():
         edge("shop_to_dock", "the loading dock", w - WALL, G, DOCK, "dock_to_shop"),
         *behind("npc_business_rhea_ream", "business_rhea", 430, G, up=32), on("supply_counter", 330, G, 78),
         resident("npc_ninja_shadow_oni_leader", "business_zorlack_supplies", 1716, G, w=34, h=71, present_when=HIRED),
-        resident("npc_business_janet", "business_janet", 330, OFFICE), on("supply_janet_desk", 350, OFFICE, 74),
+        resident("npc_business_janet", "business_janet", 330, OFFICE, present_when=f"not {MERGED}"), on("supply_janet_desk", 350, OFFICE, 74),
         # Loose over the racks, before the player finds the closet.
         foe(SHOP, 0, "surprise_elemental", 1290, 560, 44, 48),
         chest("a carton that nobody ordered", "currency:60", 1510, 704 - 384),

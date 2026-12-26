@@ -12,7 +12,7 @@ There are two bulls and one bear: the market is up.
 from __future__ import annotations
 
 from _put import FRONT, art, bays, behind, chest, floor_way, foe, left, lift, on, painted, walk, way_out
-from district_kit import WALL, door, edge, ledge, resident, sign, solid, start
+from district_kit import WALL, door, edge, entity, ledge, resident, sign, solid, start
 
 STREET = "business_exchange_street"
 PATENTS = "business_patent_office"
@@ -28,6 +28,8 @@ G = 1344
 #: The hole of the stair to the Write-Off: the same x in both rooms.
 STAIR = (1360, 1488)
 FLOOR = 1024
+#: The fight of the court: a lawyer reads a summons, and it comes.
+SUMMONS = "business_patents.summons"
 
 
 def street(records, records_zone, write_off, write_off_zone):
@@ -78,7 +80,12 @@ def patents():
         sign("patents_sign_court", 1430, 700, "TRIAL BY COMBAT. NO JURY.", 300),
         # The ring: who comes here is served with a literal summons.
         on("patent_ring", 1240, g, 48, **FRONT),
-        foe(PATENTS, 0, "bismuth_elemental", 1360, g, 48, 56), foe(PATENTS, 1, "serious_bismuth", 1560, g, 48, 72),
+        # Its waves are in `data/encounters/goblin_encounter.ron`. The wall shuts
+        # the way out of the court, and the bell sets the case again.
+        resident("npc_business_sue_poena", "business_sue_poena", 1190, g),
+        entity("Switch", 1100, g - 32, 24, 32, id="patent_bell", name="the bell of the court", prompt="Appeal", action="ResetEncounter", target_encounter=SUMMONS),
+        entity("LockWall", 1032, g - 128, 16, 128, id="patent_court_doors", name="the doors of the court"),
+        entity("EncounterTrigger", 1300, 560, 48, g - 560, id=SUMMONS, name="the summons", camera_zoom=1.15, reward="currency:90"),
     ]
 
 
