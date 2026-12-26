@@ -79,7 +79,7 @@ def lawn():
         # Its plug goes nowhere.
         stood("lamp", "household_floor_lamp", 930, 54, 112),
         resident("npc_weird_hermit", "comet_hermit", 1040, FLOOR),
-        stood("table", "castle_mess_table", 1120, 400, 76),
+        stood("table", "castle_mess_table", 1120, 400, 48),
         *[resident(who, node, x, FLOOR, present_when=AT_DINNER) for who, node, x in GUESTS],
         stood("tree", "fantasy_hobford_apple_tree", 1590, 250, 250),
         stood("sunflowers", "math_biome_flowers_a", 1850, 170, 93),

@@ -856,7 +856,7 @@ def picture_palace():
         prop_at("clapper", "art_clapperboard", 870, g, 64, 80),
         sign("palace_sign_war", 600, 150, "STAGE 1: THE FUTURE WAR (part 1 of many)", 420),
         # The positronic set.
-        prop_at("chair", "art_directors_chair", 1000, g, 64, 80),
+        prop_at("chair", "art_directors_chair", 1000, g, 48, 60),
         resident("npc_art_isaac_azimuth", "art_isaac_azimuth", 1110, g, h=67),
         resident("npc_art_ndr115", "art_ndr115", 1250, g, h=69),
         prop_at("light_2", "art_studio_light", 1370, g, 64, 128),

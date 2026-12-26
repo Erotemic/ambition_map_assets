@@ -62,7 +62,7 @@ SPEC_OUT.mkdir(exist_ok=True)
 sys.path.insert(0, str(TOOL_SPECS))
 
 from district_kit import WALL, WORLDS, add_entities, breakable_wall, door, edge, entity, ledge, make_rooms, paint, prop, resident, room, run, sign, solid, start  # noqa: E402
-from district_scenery import body_box, piece  # noqa: E402
+from district_scenery import HEIGHT_CM, body_box, furniture_size, piece  # noqa: E402
 
 WORLD = WORLDS / "evil.ldtk"
 GENERATOR = "game/ambition_map_assets/ambition_content/generators/evil_moor/make_specs.py"
@@ -303,9 +303,12 @@ def cottage(rid):
 
     def furnish(item, x, bottom=g):
         kind = "math_hotel_" + item
-        _, _, width, height = body_box(kind)
-        # The hotel's furniture is published at four pixels to the unit.
-        e.append(prop(item, kind, x, bottom - round(height/4), round(width/4), round(height/4)))
+        if kind in HEIGHT_CM:
+            width, height = furniture_size(kind)
+        else:
+            # The hotel's pieces are published at four pixels to the unit.
+            width, height = (round(side / 4) for side in body_box(kind)[2:])
+        e.append(prop(item, kind, x, bottom - height, width, height))
 
     # Curtains on an arch of the wall (one each 320, its middle at 160).
     furnish("window", 92 if crier else 412, 190)
@@ -313,9 +316,9 @@ def cottage(rid):
     furnish("bed_single_blue" if crier else "bed_single_cream", 758)
     if crier:
         furnish("writing_desk", 146)
-        furnish("chair", 274)
+        furnish("chair", 250)
         furnish("trunk", 550)
-        furnish("painting_harbour", 604, 180)
+        furnish("painting_harbour", 604, g - 120)
     else:
         furnish("stove", 145)
         furnish("kitchen_table", 394)
@@ -428,10 +431,10 @@ def inn():
         solid("east_wall", w - WALL, 32, WALL, g - 32),
         door("inn_door", "out onto the moor", 40, g, MOOR, "moor_inn_door"),
         start(INN, 140, g),
-        ledge("inn_firewood_box", 144, 384, 80),
+        ledge("inn_firewood_box", 144, 400, 80),
         ledge("inn_map_gallery", 128, 320, 144),
         ledge("inn_mantel", 272, 320, 128),
-        ledge("inn_tasting_table", 448, 384, 80),
+        ledge("inn_tasting_table", 448, 400, 80),
         ledge("inn_counter", 560, 400, 288),
         resident("npc_evil_tobias", "evil_tobias", 430, g),
         resident("npc_evil_gudrun", "evil_gudrun", 700, g),
