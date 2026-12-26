@@ -11,7 +11,7 @@
 	"iid": "ambition-voyage-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 2511074,
+	"nextUid": 2511405,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -12045,6 +12045,10 @@
 					"id": "V_String",
 					"params": ["pirate_port"]
 				}] },
+				{ "__identifier": "backdrop", "__type": "String", "__value": "pirate_high_sea", "__tile": null, "defUid": 8264, "realEditorValues": [{
+					"id": "V_String",
+					"params": ["pirate_high_sea"]
+				}] },
 				{ "__identifier": "sky_scroll", "__type": "Int", "__value": -90, "__tile": null, "defUid": 6949, "realEditorValues": [{ "id": "V_Int", "params": [-90] }] },
 				{ "__identifier": "fall_rescue", "__type": "String", "__value": "burning_flying_shark", "__tile": null, "defUid": 6950, "realEditorValues": [{
 					"id": "V_String",
@@ -12151,7 +12155,7 @@
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -12532,6 +12536,572 @@
 					"gridTiles": [],
 					"entityInstances": [
 						{
+							"__identifier": "Prop",
+							"__grid": [35,10],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 570,
+							"__worldY": 168,
+							"iid": "Prop-2511077",
+							"width": 452,
+							"height": 664,
+							"defUid": 4351,
+							"px": [570,168],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_ship_wing_far_0", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_wing_far_0"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_ship_wing_far", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_wing_far"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [4,11],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 67,
+							"__worldY": 183,
+							"iid": "Prop-2511078",
+							"width": 1712,
+							"height": 640,
+							"defUid": 4351,
+							"px": [67,183],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_ship_stays_back_1", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_stays_back_1"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_ship_stays_back", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_stays_back"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [66,4],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1066,
+							"__worldY": 66,
+							"iid": "Prop-2511079",
+							"width": 139,
+							"height": 108,
+							"defUid": 4351,
+							"px": [1066,66],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_ship_flag_2", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_flag_2"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_ship_flag", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_flag"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [111,21],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1790,
+							"__worldY": 348,
+							"iid": "Prop-2511080",
+							"width": 818,
+							"height": 414,
+							"defUid": 4351,
+							"px": [1790,348],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_ship_jibs_3", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_jibs_3"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_ship_jibs", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_jibs"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [3,14],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 59,
+							"__worldY": 234,
+							"iid": "Prop-2511081",
+							"width": 477,
+							"height": 454,
+							"defUid": 4351,
+							"px": [59,234],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_ship_rig_mizzen_4", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_rig_mizzen_4"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_ship_rig_mizzen", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_rig_mizzen"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [64,9],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1032,
+							"__worldY": 154,
+							"iid": "Prop-2511082",
+							"width": 358,
+							"height": 678,
+							"defUid": 4351,
+							"px": [1032,154],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_ship_rig_main_5", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_rig_main_5"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_ship_rig_main", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_rig_main"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [101,19],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1624,
+							"__worldY": 314,
+							"iid": "Prop-2511083",
+							"width": 322,
+							"height": 518,
+							"defUid": 4351,
+							"px": [1624,314],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_ship_rig_fore_6", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_rig_fore_6"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_ship_rig_fore", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_rig_fore"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [32,27],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 522,
+							"__worldY": 446,
+							"iid": "Prop-2511084",
+							"width": 1155,
+							"height": 219,
+							"defUid": 4351,
+							"px": [522,446],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_ship_stays_7", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_stays_7"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_ship_stays", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_stays"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [0,42],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 0,
+							"__worldY": 686,
+							"iid": "Prop-2511085",
+							"width": 710,
+							"height": 146,
+							"defUid": 4351,
+							"px": [0,686],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_ship_cabin_8", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_cabin_8"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_ship_cabin", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_cabin"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [1,35],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 22,
+							"__worldY": 564,
+							"iid": "Prop-2511086",
+							"width": 677,
+							"height": 126,
+							"defUid": 4351,
+							"px": [22,564],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_ship_quarterdeck_9", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_quarterdeck_9"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_ship_quarterdeck", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_quarterdeck"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [0,45],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 0,
+							"__worldY": 730,
+							"iid": "Prop-2511087",
+							"width": 760,
+							"height": 341,
+							"defUid": 4351,
+							"px": [0,730],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_ship_hull_aft_10", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_hull_aft_10"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_ship_hull_aft", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_hull_aft"]
+								}] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 8610, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [47,51],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 760,
+							"__worldY": 826,
+							"iid": "Prop-2511205",
+							"width": 760,
+							"height": 254,
+							"defUid": 4351,
+							"px": [760,826],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_ship_hull_mid_11", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_hull_mid_11"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_ship_hull_mid", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_hull_mid"]
+								}] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 8610, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [95,41],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1520,
+							"__worldY": 660,
+							"iid": "Prop-2511206",
+							"width": 904,
+							"height": 420,
+							"defUid": 4351,
+							"px": [1520,660],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_ship_hull_bow_12", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_hull_bow_12"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_ship_hull_bow", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_hull_bow"]
+								}] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 8610, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [42,42],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 682,
+							"__worldY": 686,
+							"iid": "Prop-2511090",
+							"width": 1591,
+							"height": 157,
+							"defUid": 4351,
+							"px": [682,686],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_ship_deck_13", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_deck_13"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_ship_deck", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_deck"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [70,49],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1120,
+							"__worldY": 792,
+							"iid": "Prop-2511091",
+							"width": 61,
+							"height": 41,
+							"defUid": 4351,
+							"px": [1120,792],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_ship_shot_rack_14", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_shot_rack_14"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_ship_shot_rack", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_shot_rack"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [77,49],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1241,
+							"__worldY": 786,
+							"iid": "Prop-2511092",
+							"width": 92,
+							"height": 47,
+							"defUid": 4351,
+							"px": [1241,786],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_ship_cannon_15", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_cannon_15"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_ship_cannon", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_cannon"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [91,47],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1466,
+							"__worldY": 758,
+							"iid": "Prop-2511093",
+							"width": 121,
+							"height": 77,
+							"defUid": 4351,
+							"px": [1466,758],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_ship_oil_buckets_16", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_oil_buckets_16"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_ship_oil_buckets", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_oil_buckets"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [105,49],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1691,
+							"__worldY": 786,
+							"iid": "Prop-2511094",
+							"width": 92,
+							"height": 47,
+							"defUid": 4351,
+							"px": [1691,786],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_ship_cannon_17", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_cannon_17"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_ship_cannon", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_cannon"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [112,49],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1802,
+							"__worldY": 792,
+							"iid": "Prop-2511095",
+							"width": 61,
+							"height": 41,
+							"defUid": 4351,
+							"px": [1802,792],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_ship_shot_rack_18", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_shot_rack_18"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_ship_shot_rack", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_shot_rack"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [123,42],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1970,
+							"__worldY": 676,
+							"iid": "Prop-2511096",
+							"width": 92,
+							"height": 62,
+							"defUid": 4351,
+							"px": [1970,676],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_ship_capstan_19", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_capstan_19"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_ship_capstan", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_capstan"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [34,59],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 546,
+							"__worldY": 952,
+							"iid": "Prop-2511097",
+							"width": 774,
+							"height": 260,
+							"defUid": 4351,
+							"px": [546,952],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_ship_wing_near_20", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_wing_near_20"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_ship_wing_near", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_wing_near"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [0,47],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 0,
+							"__worldY": 765,
+							"iid": "Prop-2511098",
+							"width": 156,
+							"height": 84,
+							"defUid": 4351,
+							"px": [0,765],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_rival_grapple_21", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_grapple_21"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_rival_grapple", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_grapple"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set beagle_filmed_all", "__tile": null, "defUid": 2511047, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set beagle_filmed_all"]
+								}] }
+							]
+						},
+						{
 							"__identifier": "Solid",
 							"__grid": [0,52],
 							"__pivot": [0,0],
@@ -12818,18 +13388,18 @@
 						},
 						{
 							"__identifier": "LoadingZone",
-							"__grid": [141,69],
+							"__grid": [139,69],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FFD166",
-							"__worldX": 2256,
+							"__worldX": 2224,
 							"__worldY": 1104,
-							"iid": "LoadingZone-2511001",
-							"width": 64,
+							"iid": "LoadingZone-2511226",
+							"width": 128,
 							"height": 112,
 							"defUid": 2002,
-							"px": [2256,1104],
+							"px": [2224,1104],
 							"fieldInstances": [
 								{ "__identifier": "id", "__type": "String", "__value": "voyage_ship_ladder", "__tile": null, "defUid": 3002, "realEditorValues": [{
 									"id": "V_String",
@@ -12851,7 +13421,42 @@
 									"id": "V_String",
 									"params": ["voyage_isle_landing"]
 								}] },
-								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
+								{ "__identifier": "bidirectional", "__type": "Bool", "__value": false, "__tile": null, "defUid": 3007, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ false ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "LoadingZone",
+							"__grid": [136,40],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFD166",
+							"__worldX": 2184,
+							"__worldY": 640,
+							"iid": "LoadingZone-2511320",
+							"width": 48,
+							"height": 96,
+							"defUid": 2002,
+							"px": [2184,640],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "voyage_ship_rail", "__tile": null, "defUid": 3002, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_ship_rail"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "over the rail", "__tile": null, "defUid": 3003, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["over the rail"]
+								}] },
+								{ "__identifier": "activation", "__type": "String", "__value": "Door", "__tile": null, "defUid": 3004, "realEditorValues": [] },
+								{ "__identifier": "target_room", "__type": "String", "__value": "", "__tile": null, "defUid": 3005, "realEditorValues": [] },
+								{ "__identifier": "target_zone", "__type": "String", "__value": "", "__tile": null, "defUid": 3006, "realEditorValues": [] },
+								{ "__identifier": "bidirectional", "__type": "Bool", "__value": false, "__tile": null, "defUid": 3007, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ false ]
+								}] }
 							]
 						},
 						{
@@ -13100,6 +13705,105 @@
 								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set beagle_signed_on", "__tile": null, "defUid": 8265, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["world.flag_set beagle_signed_on"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "ChestSpawn",
+							"__grid": [72,14],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#F6C85F",
+							"__worldX": 1160,
+							"__worldY": 236,
+							"iid": "ChestSpawn-2511329",
+							"width": 76,
+							"height": 58,
+							"defUid": 2016,
+							"px": [1160,236],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "the lookout's lunch money", "__tile": null, "defUid": 3041, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["the lookout's lunch money"]
+								}] },
+								{ "__identifier": "reward", "__type": "String", "__value": "currency:40", "__tile": null, "defUid": 3042, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["currency:40"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [131,12],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": 2100,
+							"__worldY": 200,
+							"iid": "MovingPlatform-2511119",
+							"width": 120,
+							"height": 22,
+							"defUid": 4251,
+							"px": [2100,200],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "voyage_shark_0", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_shark_0"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "a burning shark on its way home", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["a burning shark on its way home"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 75.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [75.0] }] },
+								{ "__identifier": "loop_dx", "__type": "Float", "__value": -3000.0, "__tile": null, "defUid": 6952, "realEditorValues": [{ "id": "V_Float", "params": [-3000.0] }] },
+								{ "__identifier": "loop_min_x", "__type": "Float", "__value": -140.0, "__tile": null, "defUid": 6953, "realEditorValues": [{ "id": "V_Float", "params": [-140.0] }] },
+								{ "__identifier": "bob", "__type": "Float", "__value": 7.0, "__tile": null, "defUid": 6954, "realEditorValues": [{ "id": "V_Float", "params": [7.0] }] },
+								{ "__identifier": "visual", "__type": "String", "__value": "burning_flying_shark", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["burning_flying_shark"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [56,8],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": 900,
+							"__worldY": 128,
+							"iid": "MovingPlatform-2511120",
+							"width": 120,
+							"height": 22,
+							"defUid": 4251,
+							"px": [900,128],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "voyage_shark_1", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_shark_1"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "a burning shark on its way home", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["a burning shark on its way home"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 92.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [92.0] }] },
+								{ "__identifier": "loop_dx", "__type": "Float", "__value": -3000.0, "__tile": null, "defUid": 6952, "realEditorValues": [{ "id": "V_Float", "params": [-3000.0] }] },
+								{ "__identifier": "loop_min_x", "__type": "Float", "__value": -140.0, "__tile": null, "defUid": 6953, "realEditorValues": [{ "id": "V_Float", "params": [-140.0] }] },
+								{ "__identifier": "bob", "__type": "Float", "__value": 7.0, "__tile": null, "defUid": 6954, "realEditorValues": [{ "id": "V_Float", "params": [7.0] }] },
+								{ "__identifier": "visual", "__type": "String", "__value": "burning_flying_shark", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["burning_flying_shark"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
 								}] }
 							]
 						},
@@ -13965,6 +14669,10 @@
 				{ "__identifier": "parallax_theme", "__type": "String", "__value": "pirate_port", "__tile": null, "defUid": 4337, "realEditorValues": [{
 					"id": "V_String",
 					"params": ["pirate_port"]
+				}] },
+				{ "__identifier": "backdrop", "__type": "String", "__value": "pirate_parrot_isle", "__tile": null, "defUid": 8264, "realEditorValues": [{
+					"id": "V_String",
+					"params": ["pirate_parrot_isle"]
 				}] }
 			],
 			"layerInstances": [
@@ -14143,226 +14851,226 @@
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,
 						2,2,2,2,2,2,2,2,2,0,0,0,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,
 						2,0,0,0,2,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,
 						2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,2,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,2,2,2,2,2,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,2,2,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,2,2,
 						2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,0,0,0,0,0,2,2,2,2,2,
-						0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 					],
 					"__cWid": 170,
 					"__cHei": 80,
@@ -14463,6 +15171,822 @@
 					"gridTiles": [],
 					"entityInstances": [
 						{
+							"__identifier": "Prop",
+							"__grid": [83,42],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1330,
+							"__worldY": 1897,
+							"iid": "Prop-2511124",
+							"width": 520,
+							"height": 283,
+							"defUid": 4351,
+							"px": [1330,681],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_isle_grove_a_0", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_grove_a_0"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_isle_grove_a", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_grove_a"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [112,42],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1800,
+							"__worldY": 1896,
+							"iid": "Prop-2511125",
+							"width": 520,
+							"height": 284,
+							"defUid": 4351,
+							"px": [1800,680],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_isle_grove_b_1", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_grove_b_1"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_isle_grove_b", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_grove_b"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [92,36],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1478,
+							"__worldY": 1794,
+							"iid": "Prop-2511126",
+							"width": 343,
+							"height": 388,
+							"defUid": 4351,
+							"px": [1478,578],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_isle_mirror_arch_2", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_mirror_arch_2"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_isle_mirror_arch", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_mirror_arch"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [50,1],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 802,
+							"__worldY": 1238,
+							"iid": "Prop-2511127",
+							"width": 742,
+							"height": 502,
+							"defUid": 4351,
+							"px": [802,22],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_isle_tree_crown_3", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_tree_crown_3"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_isle_tree_crown", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_tree_crown"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [51,17],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 829,
+							"__worldY": 1496,
+							"iid": "Prop-2511128",
+							"width": 542,
+							"height": 558,
+							"defUid": 4351,
+							"px": [829,280],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_isle_tree_4", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_tree_4"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_isle_tree", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_tree"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [121,39],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1946,
+							"__worldY": 1849,
+							"iid": "Prop-2511129",
+							"width": 155,
+							"height": 399,
+							"defUid": 4351,
+							"px": [1946,633],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_isle_palm_5", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_palm_5"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_isle_palm", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_palm"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [109,37],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1754,
+							"__worldY": 1817,
+							"iid": "Prop-2511130",
+							"width": 155,
+							"height": 399,
+							"defUid": 4351,
+							"px": [1754,601],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_isle_palm_6", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_palm_6"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_isle_palm", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_palm"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [85,34],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1362,
+							"__worldY": 1769,
+							"iid": "Prop-2511131",
+							"width": 155,
+							"height": 399,
+							"defUid": 4351,
+							"px": [1362,553],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_isle_palm_7", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_palm_7"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_isle_palm", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_palm"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [5,37],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 81,
+							"__worldY": 1814,
+							"iid": "Prop-2511132",
+							"width": 729,
+							"height": 541,
+							"defUid": 4351,
+							"px": [81,598],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_isle_wreck_8", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_wreck_8"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_isle_wreck", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_wreck"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [37,39],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 602,
+							"__worldY": 1854,
+							"iid": "Prop-2511133",
+							"width": 285,
+							"height": 139,
+							"defUid": 4351,
+							"px": [602,638],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_isle_wreck_vine_9", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_wreck_vine_9"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_isle_wreck_vine", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_wreck_vine"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [0,50],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 0,
+							"__worldY": 2016,
+							"iid": "Prop-2511240",
+							"width": 960,
+							"height": 480,
+							"defUid": 4351,
+							"px": [0,800],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_isle_ground_0_10", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_ground_0_10"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_isle_ground_0", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_ground_0"]
+								}] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 8610, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [60,50],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 960,
+							"__worldY": 2016,
+							"iid": "Prop-2511241",
+							"width": 576,
+							"height": 480,
+							"defUid": 4351,
+							"px": [960,800],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_isle_ground_1_11", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_ground_1_11"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_isle_ground_1", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_ground_1"]
+								}] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 8610, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [96,46],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1536,
+							"__worldY": 1956,
+							"iid": "Prop-2511136",
+							"width": 592,
+							"height": 540,
+							"defUid": 4351,
+							"px": [1536,740],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_isle_ground_2_12", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_ground_2_12"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_isle_ground_2", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_ground_2"]
+								}] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 8610, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [133,32],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 2128,
+							"__worldY": 1736,
+							"iid": "Prop-2511243",
+							"width": 592,
+							"height": 760,
+							"defUid": 4351,
+							"px": [2128,520],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_isle_ground_3_13", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_ground_3_13"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_isle_ground_3", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_ground_3"]
+								}] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 8610, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [95,58],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1528,
+							"__worldY": 2158,
+							"iid": "Prop-2511138",
+							"width": 236,
+							"height": 33,
+							"defUid": 4351,
+							"px": [1528,942],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_isle_lilies_14", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_lilies_14"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_isle_lilies", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_lilies"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [149,39],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 2389,
+							"__worldY": 1847,
+							"iid": "Prop-2511139",
+							"width": 118,
+							"height": 75,
+							"defUid": 4351,
+							"px": [2389,631],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_isle_fern_15", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_fern_15"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_isle_fern", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_fern"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [136,39],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 2184,
+							"__worldY": 1850,
+							"iid": "Prop-2511140",
+							"width": 84,
+							"height": 78,
+							"defUid": 4351,
+							"px": [2184,634],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_isle_blooms_16", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_blooms_16"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_isle_blooms", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_blooms"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [84,55],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1351,
+							"__worldY": 2103,
+							"iid": "Prop-2511247",
+							"width": 118,
+							"height": 75,
+							"defUid": 4351,
+							"px": [1351,887],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_isle_fern_17", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_fern_17"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_isle_fern", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_fern"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [117,55],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1884,
+							"__worldY": 2106,
+							"iid": "Prop-2511142",
+							"width": 84,
+							"height": 78,
+							"defUid": 4351,
+							"px": [1884,890],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_isle_blooms_18", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_blooms_18"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_isle_blooms", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_blooms"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [61,47],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 981,
+							"__worldY": 1975,
+							"iid": "Prop-2511143",
+							"width": 118,
+							"height": 75,
+							"defUid": 4351,
+							"px": [981,759],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_isle_fern_19", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_fern_19"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_isle_fern", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_fern"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [80,47],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 1290,
+							"__worldY": 1978,
+							"iid": "Prop-2511144",
+							"width": 84,
+							"height": 78,
+							"defUid": 4351,
+							"px": [1290,762],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_isle_blooms_20", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_blooms_20"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_isle_blooms", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_blooms"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [161,29],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 2585,
+							"__worldY": 1687,
+							"iid": "Prop-2511145",
+							"width": 118,
+							"height": 75,
+							"defUid": 4351,
+							"px": [2585,471],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_isle_fern_21", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_fern_21"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_isle_fern", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_fern"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [4,65],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 65,
+							"__worldY": 2263,
+							"iid": "Prop-2511146",
+							"width": 118,
+							"height": 75,
+							"defUid": 4351,
+							"px": [65,1047],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_isle_fern_22", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_fern_22"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_isle_fern", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_isle_fern"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Solid",
+							"__grid": [0,70],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#6B7280",
+							"__worldX": 0,
+							"__worldY": 2336,
+							"iid": "Solid-2511147",
+							"width": 1216,
+							"height": 160,
+							"defUid": 2001,
+							"px": [0,1120],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "beach", "__tile": null, "defUid": 3001, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["beach"]
+								}] },
+								{ "__identifier": "color", "__type": "String", "__value": "#00000000", "__tile": null, "defUid": 6896, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["#00000000"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Solid",
+							"__grid": [60,52],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#6B7280",
+							"__worldX": 960,
+							"__worldY": 2048,
+							"iid": "Solid-2511148",
+							"width": 384,
+							"height": 144,
+							"defUid": 2001,
+							"px": [960,832],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "cliff", "__tile": null, "defUid": 3001, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["cliff"]
+								}] },
+								{ "__identifier": "color", "__type": "String", "__value": "#00000000", "__tile": null, "defUid": 6896, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["#00000000"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Solid",
+							"__grid": [76,61],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#6B7280",
+							"__worldX": 1216,
+							"__worldY": 2192,
+							"iid": "Solid-2511149",
+							"width": 128,
+							"height": 304,
+							"defUid": 2001,
+							"px": [1216,976],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "cliff_foot", "__tile": null, "defUid": 3001, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["cliff_foot"]
+								}] },
+								{ "__identifier": "color", "__type": "String", "__value": "#00000000", "__tile": null, "defUid": 6896, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["#00000000"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Solid",
+							"__grid": [84,60],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#6B7280",
+							"__worldX": 1344,
+							"__worldY": 2176,
+							"iid": "Solid-2511150",
+							"width": 176,
+							"height": 320,
+							"defUid": 2001,
+							"px": [1344,960],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "meadow_west", "__tile": null, "defUid": 3001, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["meadow_west"]
+								}] },
+								{ "__identifier": "color", "__type": "String", "__value": "#00000000", "__tile": null, "defUid": 6896, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["#00000000"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Solid",
+							"__grid": [95,66],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#6B7280",
+							"__worldX": 1520,
+							"__worldY": 2272,
+							"iid": "Solid-2511151",
+							"width": 256,
+							"height": 224,
+							"defUid": 2001,
+							"px": [1520,1056],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "pool_bed", "__tile": null, "defUid": 3001, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["pool_bed"]
+								}] },
+								{ "__identifier": "color", "__type": "String", "__value": "#00000000", "__tile": null, "defUid": 6896, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["#00000000"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Solid",
+							"__grid": [111,60],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#6B7280",
+							"__worldX": 1776,
+							"__worldY": 2176,
+							"iid": "Solid-2511152",
+							"width": 368,
+							"height": 320,
+							"defUid": 2001,
+							"px": [1776,960],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "meadow_east", "__tile": null, "defUid": 3001, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["meadow_east"]
+								}] },
+								{ "__identifier": "color", "__type": "String", "__value": "#00000000", "__tile": null, "defUid": 6896, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["#00000000"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Solid",
+							"__grid": [134,44],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#6B7280",
+							"__worldX": 2144,
+							"__worldY": 1920,
+							"iid": "Solid-2511153",
+							"width": 352,
+							"height": 576,
+							"defUid": 2001,
+							"px": [2144,704],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "lookout", "__tile": null, "defUid": 3001, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["lookout"]
+								}] },
+								{ "__identifier": "color", "__type": "String", "__value": "#00000000", "__tile": null, "defUid": 6896, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["#00000000"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Solid",
+							"__grid": [156,34],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#6B7280",
+							"__worldX": 2496,
+							"__worldY": 1760,
+							"iid": "Solid-2511154",
+							"width": 224,
+							"height": 736,
+							"defUid": 2001,
+							"px": [2496,544],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "headland", "__tile": null, "defUid": 3001, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["headland"]
+								}] },
+								{ "__identifier": "color", "__type": "String", "__value": "#00000000", "__tile": null, "defUid": 6896, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["#00000000"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Solid",
+							"__grid": [0,56],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#6B7280",
+							"__worldX": 0,
+							"__worldY": 2112,
+							"iid": "Solid-2511155",
+							"width": 48,
+							"height": 224,
+							"defUid": 2001,
+							"px": [0,896],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "sea_rock", "__tile": null, "defUid": 3001, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["sea_rock"]
+								}] },
+								{ "__identifier": "color", "__type": "String", "__value": "#00000000", "__tile": null, "defUid": 6896, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["#00000000"]
+								}] }
+							]
+						},
+						{
 							"__identifier": "Solid",
 							"__grid": [0,0],
 							"__pivot": [0,0],
@@ -14514,18 +16038,18 @@
 						},
 						{
 							"__identifier": "WaterVolume",
-							"__grid": [96,60],
+							"__grid": [95,60],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#3DB8E0",
-							"__worldX": 1536,
+							"__worldX": 1520,
 							"__worldY": 2184,
-							"iid": "WaterVolume-2511018",
-							"width": 320,
+							"iid": "WaterVolume-2511158",
+							"width": 256,
 							"height": 88,
 							"defUid": 4130,
-							"px": [1536,968],
+							"px": [1520,968],
 							"fieldInstances": [
 								{ "__identifier": "id", "__type": "String", "__value": "mirror_pool", "__tile": null, "defUid": 4124, "realEditorValues": [{
 									"id": "V_String",
@@ -14568,11 +16092,14 @@
 									"id": "V_String",
 									"params": ["pvn_voyage_ship"]
 								}] },
-								{ "__identifier": "target_zone", "__type": "String", "__value": "voyage_ship_ladder", "__tile": null, "defUid": 3006, "realEditorValues": [{
+								{ "__identifier": "target_zone", "__type": "String", "__value": "voyage_ship_rail", "__tile": null, "defUid": 3006, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["voyage_ship_ladder"]
+									"params": ["voyage_ship_rail"]
 								}] },
-								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
+								{ "__identifier": "bidirectional", "__type": "Bool", "__value": false, "__tile": null, "defUid": 3007, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ false ]
+								}] }
 							]
 						},
 						{
@@ -14633,14 +16160,14 @@
 							"__worldX": 960,
 							"__worldY": 2192,
 							"iid": "BreakablePlatform-2511022",
-							"width": 256,
+							"width": 64,
 							"height": 144,
 							"defUid": 5000,
 							"px": [960,976],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "voyage isle store face", "__tile": null, "defUid": 5010, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "a cracked rock", "__tile": null, "defUid": 5010, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["voyage isle store face"]
+									"params": ["a cracked rock"]
 								}] },
 								{ "__identifier": "max_hp", "__type": "Float", "__value": 3.0, "__tile": null, "defUid": 5011, "realEditorValues": [] },
 								{ "__identifier": "respawn", "__type": "String", "__value": "Persistent", "__tile": null, "defUid": 5012, "realEditorValues": [{
@@ -14653,9 +16180,154 @@
 									"id": "V_String",
 									"params": ["voyage_isle_store_face"]
 								}] },
-								{ "__identifier": "look", "__type": "String", "__value": "", "__tile": null, "defUid": 8122, "realEditorValues": [{
+								{ "__identifier": "look", "__type": "String", "__value": "voyage_isle_store_face", "__tile": null, "defUid": 8122, "realEditorValues": [{
 									"id": "V_String",
-									"params": [""]
+									"params": ["voyage_isle_store_face"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "ChestSpawn",
+							"__grid": [68,66],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#F6C85F",
+							"__worldX": 1088,
+							"__worldY": 2284,
+							"iid": "ChestSpawn-2511372",
+							"width": 76,
+							"height": 58,
+							"defUid": 2016,
+							"px": [1088,1068],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "the birds' store", "__tile": null, "defUid": 3041, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["the birds' store"]
+								}] },
+								{ "__identifier": "reward", "__type": "String", "__value": "currency:120", "__tile": null, "defUid": 3042, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["currency:120"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [117,30],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 1876,
+							"__worldY": 1696,
+							"iid": "NpcSpawn-2511164",
+							"width": 48,
+							"height": 40,
+							"defUid": 2006,
+							"px": [1876,480],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "stochastic_parrot", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stochastic_parrot"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "parrot_cove", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["parrot_cove"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "patrol_peaceful", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["patrol_peaceful"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [146,35],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 2336,
+							"__worldY": 1776,
+							"iid": "NpcSpawn-2511165",
+							"width": 48,
+							"height": 40,
+							"defUid": 2006,
+							"px": [2336,560],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "african_grey_parrot", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["african_grey_parrot"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "hall_african_grey_parrot", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hall_african_grey_parrot"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "patrol_peaceful", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["patrol_peaceful"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [46,36],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 736,
+							"__worldY": 1796,
+							"iid": "NpcSpawn-2511166",
+							"width": 48,
+							"height": 40,
+							"defUid": 2006,
+							"px": [736,580],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "stochastic_parrot", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stochastic_parrot"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "parrot_cove", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["parrot_cove"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "patrol_peaceful", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["patrol_peaceful"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [87,23],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 1396,
+							"__worldY": 1596,
+							"iid": "NpcSpawn-2511167",
+							"width": 48,
+							"height": 40,
+							"defUid": 2006,
+							"px": [1396,380],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "stochastic_parrot", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stochastic_parrot"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "parrot_cove", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["parrot_cove"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "patrol_peaceful", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["patrol_peaceful"]
 								}] }
 							]
 						},
@@ -15620,6 +17292,10 @@
 					"id": "V_String",
 					"params": ["pirate_port"]
 				}] },
+				{ "__identifier": "backdrop", "__type": "String", "__value": "pirate_high_sea", "__tile": null, "defUid": 8264, "realEditorValues": [{
+					"id": "V_String",
+					"params": ["pirate_high_sea"]
+				}] },
 				{ "__identifier": "sky_scroll", "__type": "Int", "__value": -90, "__tile": null, "defUid": 6949, "realEditorValues": [{ "id": "V_Int", "params": [-90] }] },
 				{ "__identifier": "fall_rescue", "__type": "String", "__value": "burning_flying_shark", "__tile": null, "defUid": 6950, "realEditorValues": [{
 					"id": "V_String",
@@ -16017,6 +17693,418 @@
 					"gridTiles": [],
 					"entityInstances": [
 						{
+							"__identifier": "Prop",
+							"__grid": [3,4],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": -2253,
+							"__worldY": 202,
+							"iid": "Prop-2511273",
+							"width": 278,
+							"height": 526,
+							"defUid": 4351,
+							"px": [51,74],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_rival_tail_0", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_tail_0"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_rival_tail", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_tail"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [93,24],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": -816,
+							"__worldY": 524,
+							"iid": "Prop-2511172",
+							"width": 272,
+							"height": 240,
+							"defUid": 4351,
+							"px": [1488,396],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_rival_pot_1", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_pot_1"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_rival_pot", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_pot"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [43,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": -1606,
+							"__worldY": 162,
+							"iid": "Prop-2511173",
+							"width": 865,
+							"height": 592,
+							"defUid": 4351,
+							"px": [698,34],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_rival_rig_2", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_rig_2"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_rival_rig", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_rig"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [20,56],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": -1971,
+							"__worldY": 1028,
+							"iid": "Prop-2511174",
+							"width": 1394,
+							"height": 158,
+							"defUid": 4351,
+							"px": [333,900],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_rival_legs_3", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_legs_3"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_rival_legs", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_legs"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [26,36],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": -1875,
+							"__worldY": 708,
+							"iid": "Prop-2511175",
+							"width": 226,
+							"height": 46,
+							"defUid": 4351,
+							"px": [429,580],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_rival_rail_4", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_rail_4"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_rival_rail", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_rail"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [40,36],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": -1663,
+							"__worldY": 708,
+							"iid": "Prop-2511176",
+							"width": 226,
+							"height": 46,
+							"defUid": 4351,
+							"px": [641,580],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_rival_rail_5", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_rail_5"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_rival_rail", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_rail"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [56,36],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": -1403,
+							"__worldY": 708,
+							"iid": "Prop-2511177",
+							"width": 226,
+							"height": 46,
+							"defUid": 4351,
+							"px": [901,580],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_rival_rail_6", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_rail_6"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_rival_rail", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_rail"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [71,36],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": -1157,
+							"__worldY": 708,
+							"iid": "Prop-2511178",
+							"width": 226,
+							"height": 46,
+							"defUid": 4351,
+							"px": [1147,580],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_rival_rail_7", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_rail_7"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_rival_rail", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_rail"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [0,32],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": -2304,
+							"__worldY": 640,
+							"iid": "Prop-2511281",
+							"width": 640,
+							"height": 448,
+							"defUid": 4351,
+							"px": [0,512],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_rival_hull_aft_8", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_hull_aft_8"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_rival_hull_aft", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_hull_aft"]
+								}] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 8610, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [40,38],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": -1664,
+							"__worldY": 738,
+							"iid": "Prop-2511282",
+							"width": 720,
+							"height": 350,
+							"defUid": 4351,
+							"px": [640,610],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_rival_hull_mid_9", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_hull_mid_9"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_rival_hull_mid", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_hull_mid"]
+								}] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 8610, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [85,14],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": -944,
+							"__worldY": 358,
+							"iid": "Prop-2511283",
+							"width": 850,
+							"height": 730,
+							"defUid": 4351,
+							"px": [1360,230],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_rival_hull_bow_10", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_hull_bow_10"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_rival_hull_bow", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_hull_bow"]
+								}] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 8610, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [120,34],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": -370,
+							"__worldY": 684,
+							"iid": "Prop-2511182",
+							"width": 370,
+							"height": 180,
+							"defUid": 4351,
+							"px": [1934,556],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_rival_claws_11", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_claws_11"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_rival_claws", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_claws"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [27,32],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": -1862,
+							"__worldY": 654,
+							"iid": "Prop-2511183",
+							"width": 151,
+							"height": 97,
+							"defUid": 4351,
+							"px": [442,526],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_rival_creels_12", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_creels_12"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_rival_creels", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_creels"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [49,29],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": -1508,
+							"__worldY": 606,
+							"iid": "Prop-2511184",
+							"width": 208,
+							"height": 160,
+							"defUid": 4351,
+							"px": [796,478],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_rival_ladle_13", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_ladle_13"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_rival_ladle", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_ladle"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [62,35],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": -1302,
+							"__worldY": 694,
+							"iid": "Prop-2511185",
+							"width": 75,
+							"height": 65,
+							"defUid": 4351,
+							"px": [1002,566],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_rival_lemons_14", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_lemons_14"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_rival_lemons", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_lemons"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [78,35],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": -1051,
+							"__worldY": 694,
+							"iid": "Prop-2511186",
+							"width": 56,
+							"height": 65,
+							"defUid": 4351,
+							"px": [1253,566],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "voyage_rival_butter_15", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_butter_15"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_rival_butter", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_butter"]
+								}] }
+							]
+						},
+						{
 							"__identifier": "Solid",
 							"__grid": [0,39],
 							"__pivot": [0,0],
@@ -16332,12 +18420,12 @@
 							"__tile": null,
 							"__smartColor": "#F6C85F",
 							"__worldX": -1584,
-							"__worldY": 886,
-							"iid": "ChestSpawn-2511042",
+							"__worldY": 892,
+							"iid": "ChestSpawn-2511404",
 							"width": 76,
 							"height": 58,
 							"defUid": 2016,
-							"px": [720,758],
+							"px": [720,764],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "the booty", "__tile": null, "defUid": 3041, "realEditorValues": [{
 									"id": "V_String",

@@ -28,7 +28,8 @@ Gates, by loading zone:
 
 - `voyage_ship_gangway` (a door) <-> `docks_voyage_gangway` in
   `pirate_port_docks`.
-- `voyage_ship_ladder` <-> `voyage_isle_landing`.
+- `voyage_ship_ladder` -> `voyage_isle_landing`, which leads back to the
+  arrival `voyage_ship_rail` on the forecastle.
 - `voyage_ship_plank` <-> `voyage_rival_plank`. `door_locks.ron` bars the
   ship's side until `encounter.cleared beagle.boarders`.
 
@@ -61,8 +62,9 @@ SPEC_OUT.mkdir(exist_ok=True)
 sys.path.insert(0, str(TOOL_SPECS))
 sys.path.insert(0, str(HERE))
 
+import props  # noqa: E402  (this directory's scenery)
 from district_kit import (  # noqa: E402
-    WALL, WORLDS, breakable_wall, door, edge, ensure_world, entity, ledge, make_rooms, resident, room, run, solid, start, water,
+    WALL, WORLDS, breakable_wall, door, edge, ensure_world, entity, ledge, make_rooms, pad, resident, room, run, start, water,
 )
 
 WORLD = WORLDS / "voyage.ldtk"
@@ -80,6 +82,8 @@ ROOMS_AT = {
 BIOME = "pirate_port"
 BG = "#8fc0dc"
 SHARK = "burning_flying_shark"
+#: The sky goes by, and a shark catches who falls.
+FLYING = f'\n    backdrop: "pirate_high_sea",\n    sky_scroll: -90,\n    fall_rescue: "{SHARK}",'
 SIGNED_ON = "world.flag_set beagle_signed_on"
 
 DOCKS = "pirate_port_docks"
@@ -102,7 +106,7 @@ def rope(name, points):
 
 def down(zone, name, x, y, w, h, to_room, to_zone):
     return entity("LoadingZone", x, y, w, h, id=zone, name=name, activation="EdgeExit", target_room=to_room,
-                  target_zone=to_zone, bidirectional=True)
+                  target_zone=to_zone, bidirectional=False)
 
 
 def ladder(x, top, bottom):
@@ -111,6 +115,8 @@ def ladder(x, top, bottom):
 
 def build(rid, entities, title, music, *, extra="", **kw):
     at, size = ROOMS_AT[rid]
+    # The room's scenery (`props.py`) is listed first: it draws behind.
+    entities = [*props.scenery(rid), *entities]
     return rid, room(rid, entities, at=at, size=size, biome=BIOME, music=music, bg=BG, title=title,
                      generator=GENERATOR, extra=extra, **kw)
 
@@ -127,7 +133,7 @@ YARDS = (
     ("mizzen_yard", 272, 528, 544),
     ("main_lower_yard", 1040, 1360, 640),
     ("main_upper_yard", 1072, 1328, 464),
-    ("crows_nest", 1144, 1256, 288),
+    ("crows_nest", 1152, 1248, 288),
     ("fore_lower_yard", 1632, 1920, 608),
     ("fore_upper_yard", 1672, 1880, 448),
 )
@@ -156,8 +162,12 @@ def ship():
         *[rope(name, points) for name, points in STAYS],
         edge("voyage_ship_plank", "over the plank", 0, QUARTERDECK, RIVAL, "voyage_rival_plank", h=128),
         door("voyage_ship_gangway", "down the gangway to the docks", 880, DECK, DOCKS, "docks_voyage_gangway"),
-        # Tall, so that a body on the ladder leaves before the shark comes.
-        down("voyage_ship_ladder", "down the ladder to the island", OVERSIDE - 16, h - 112, 64, 112, ISLE, "voyage_isle_landing"),
+        # Tall, so that a body on the ladder leaves before the shark comes, and
+        # wider than tall, so that it is an exit down.
+        down("voyage_ship_ladder", "down the ladder to the island", OVERSIDE - 48, h - 112, 128, 112, ISLE, "voyage_isle_landing"),
+        # Who climbs up from the island comes over the rail. An arrival at the
+        # foot of the ladder falls back out of the room.
+        pad("voyage_ship_rail", "over the rail", BOW - 72, FORECASTLE),
         start(rid, 980, DECK),
         entity("EncounterTrigger", w - 64, 32, 32, 32, id=BOARDERS, name="the boarders", camera_zoom=1.15),
         resident("npc_pirate_admiral", "voyage_roo_ship", 280, QUARTERDECK, h=88, **here),
@@ -166,26 +176,30 @@ def ship():
         resident("npc_pirate_heavy_broadside_bess", "voyage_bess", 1060, DECK, w=64, h=100, **here),
         resident("npc_pirate_heavy_iron_mary", "voyage_mary", 1500, DECK, w=64, h=100, **here),
         resident("npc_pirate_heavy_salt_annet", "voyage_annet", 2100, FORECASTLE, w=64, h=100, **here),
+        entity("ChestSpawn", 1160, YARDS[3][3] - 52, 76, 58, name="the lookout's lunch money", reward="currency:40"),
+        *[entity("MovingPlatform", x, y, 120, 22, id=f"voyage_shark_{n}", name="a burning shark on its way home", speed=speed,
+                 loop_dx=-(w + 280), loop_min_x=-140, bob=7.0, visual=SHARK, one_way=True)
+          for n, (x, y, speed) in enumerate(((2100, 200, 75.0), (900, 128, 92.0)))],
         resident("stochastic_parrot", "voyage_parrot_ship", 180, QUARTERDECK - 60, w=48, h=40),
     ]
     return build(rid, e, None, "pirates_guild_black_flag_jig", dangerous=True, paint=(
         ladder(MIZZEN - 16, 528, QUARTERDECK), ladder(MAINMAST - 16, 272, DECK), ladder(FOREMAST - 16, 432, DECK),
         ladder(OVERSIDE, FORECASTLE - 16, h)),
-        extra=f'\n    sky_scroll: -90,\n    fall_rescue: "{SHARK}",')
+        extra=FLYING)
 
 
 # --- the parrots' island ----------------------------------------------------
 
 BEACH, MEADOW, CLIFF, LOOKOUT = 1120, 960, 832, 704
-POOL = (1536, 1856, 1056)
+POOL = (1520, 1776, 1056)
 STORE = (960, 1216, 976)
-#: The great tree's boughs, and the palms and the ropes that lead to them.
+#: The great tree's boughs, and the high road over the palms and the arch.
 BOUGHS = (
     ("bough_1", 1056, 1200, 768), ("bough_2", 1184, 1328, 704), ("bough_3", 1024, 1168, 640),
     ("bough_4", 1168, 1344, 576), ("bough_5", 1008, 1152, 512), ("bough_6", 1168, 1312, 448),
     ("bough_7", 1024, 1152, 384), ("roost", 1056, 1312, 320),
 )
-PALMS = (("palm_1", 1968, 2080, 656), ("palm_2", 1776, 1888, 624), ("palm_3", 1568, 1696, 592), ("palm_4", 1392, 1488, 576))
+CROWNS = (("palm_1", 1968, 2080, 656), ("palm_2", 1776, 1888, 624), ("mirror_arch", 1568, 1696, 592), ("palm_4", 1392, 1488, 576))
 LOW_STEPS = (("rock_step_1", 2064, 2144, 768), ("rock_step_2", 1984, 2064, 832), ("rock_step_3", 1920, 2000, 896))
 BEACH_STEPS = (("beach_step_1", 880, 960, 896), ("beach_step_2", 800, 880, 960), ("beach_step_3", 880, 960, 1040))
 WRECK_DECK, WRECK_CASTLE = 960, 848
@@ -198,33 +212,38 @@ def isle():
     p0, p1, bed = POOL
     s0, s1, roof = STORE
     e = [
-        solid("beach", 0, BEACH, s1, h - BEACH),
-        solid("cliff", s0, CLIFF, 1344 - s0, roof - CLIFF),
-        solid("cliff_foot", s1, roof, 1344 - s1, h - roof),
-        solid("meadow_west", 1344, MEADOW, p0 - 1344, h - MEADOW),
-        solid("pool_bed", p0, bed, p1 - p0, h - bed),
-        solid("meadow_east", p1, MEADOW, 2144 - p1, h - MEADOW),
-        solid("lookout", 2144, LOOKOUT, 2496 - 2144, h - LOOKOUT),
-        solid("headland", 2496, 544, w - 2496, h - 544),
-        solid("sea_rock", 0, 896, 48, BEACH - 896),
+        hull("beach", 0, BEACH, s1, h - BEACH),
+        hull("cliff", s0, CLIFF, 1344 - s0, roof - CLIFF),
+        hull("cliff_foot", s1, roof, 1344 - s1, h - roof),
+        hull("meadow_west", 1344, MEADOW, p0 - 1344, h - MEADOW),
+        hull("pool_bed", p0, bed, p1 - p0, h - bed),
+        hull("meadow_east", p1, MEADOW, 2144 - p1, h - MEADOW),
+        hull("lookout", 2144, LOOKOUT, 2496 - 2144, h - LOOKOUT),
+        hull("headland", 2496, 544, w - 2496, h - 544),
+        hull("sea_rock", 0, 896, 48, BEACH - 896),
         hull("sky_west", 0, 0, WALL, 896),
         hull("sky_east", w - WALL, 0, WALL, 544),
         water("mirror_pool", p0, MEADOW + 8, p1 - p0, bed - MEADOW - 8),
-        down("voyage_isle_landing", "up the ladder to the ship", OVERSIDE - 16, 0, 64, 16, SHIP, "voyage_ship_ladder"),
+        down("voyage_isle_landing", "up the ladder to the ship", OVERSIDE - 16, 0, 64, 16, SHIP, "voyage_ship_rail"),
         start(rid, 2368, LOOKOUT),
-        *[ledge(name, x0, y, x1 - x0) for name, x0, x1, y in (*BOUGHS, *PALMS, *LOW_STEPS, *BEACH_STEPS)],
+        *[ledge(name, x0, y, x1 - x0) for name, x0, x1, y in (*BOUGHS, *CROWNS, *LOW_STEPS, *BEACH_STEPS)],
         ledge("vine_bough", 848, 640, 128),
         rope("wreck vine", ((848, 640), (880, 640), (640, 736), (608, 736))[::-1]),
         ledge("wreck_top", 512, 736, 128),
         ledge("wreck_deck", 480, WRECK_DECK, 240),
         ledge("wreck_castle", 144, WRECK_CASTLE, 272),
         *[ledge(name, x0, y, x1 - x0) for name, x0, x1, y in WRECK_STEPS],
-        breakable_wall("voyage_isle_store_face", s0, roof, s1 - s0, BEACH - roof),
+        breakable_wall("voyage_isle_store_face", s0, roof, 64, BEACH - roof, look="voyage_isle_store_face", name="a cracked rock"),
+        entity("ChestSpawn", 1088, BEACH - 52, 76, 58, name="the birds' store", reward="currency:120"),
+        *[resident(who, node, x, y, brain="patrol_peaceful", w=48, h=40) for who, node, x, y in (
+            ("stochastic_parrot", "parrot_cove", 1900, 520), ("african_grey_parrot", "hall_african_grey_parrot", 2360, 600),
+            ("stochastic_parrot", "parrot_cove", 760, 620), ("stochastic_parrot", "parrot_cove", 1420, 420))],
         resident("stochastic_parrot", "voyage_film_roost", 1190, 280, w=48, h=40),
         resident("african_grey_parrot", "voyage_film_pool", 1440, MEADOW - 48, w=48, h=40),
         resident("stochastic_parrot", "voyage_film_wreck", 260, WRECK_CASTLE - 40, w=48, h=40),
     ]
-    return build(rid, e, None, "doves_of_the_commons", paint=(ladder(OVERSIDE, 0, LOOKOUT),))
+    return build(rid, e, None, "doves_of_the_commons", paint=(ladder(OVERSIDE, 0, LOOKOUT),),
+                 extra='\n    backdrop: "pirate_parrot_isle",')
 
 
 # --- the rival --------------------------------------------------------------
@@ -258,11 +277,11 @@ def rival():
         edge("voyage_rival_plank", "back over the plank", w - WALL, R_PLANK, SHIP, "voyage_ship_plank", h=128),
         start(rid, 1900, R_DECK),
         entity("EncounterTrigger", 1560, WALL, 64, R_DECK - WALL, id=CAPTAIN, name="the rival captain", camera_zoom=1.15),
-        entity("ChestSpawn", 720, HOLD - 58, 76, 58, name="the booty", reward="flag:beagle_took_booty"),
+        entity("ChestSpawn", 720, HOLD - 52, 76, 58, name="the booty", reward="flag:beagle_took_booty"),
     ]
     return build(rid, e, None, "ten_fathoms_and_a_grudge", dangerous=True, paint=(
         ladder((a + b) // 2 - 16, R_DECK - 16, HOLD), ladder(1104, 416, R_DECK)),
-        extra=f'\n    sky_scroll: -90,\n    fall_rescue: "{SHARK}",')
+        extra=FLYING)
 
 
 def main(argv):
