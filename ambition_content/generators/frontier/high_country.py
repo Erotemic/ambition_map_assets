@@ -14,7 +14,7 @@ it, or go by the dry bed of the stream under it.
 The art is `targets/props/frontier_high_country.py`; the numbers are its.
 """
 
-from district_kit import WALL, breakable_wall, edge, entity, ledge, prop, sign, start
+from district_kit import WALL, breakable_wall, edge, entity, ledge, prop, resident, sign, start
 
 import field_site
 import landforms
@@ -147,7 +147,8 @@ def flume():
 def place():
     return [
         prop("table_arch", "frontier_high_arch", 3264, TABLE - 384, 640, 384),
-        prop("still_outcrop", "frontier_high_outcrop", 5264, LOW - 168, 176, 168),
+        prop("still_outcrop", "frontier_high_outcrop", 5264, LOW - 168, 176, 168, present_when="not world.flag_set west_fia_touched"),
+        prop("empty_outcrop", "frontier_high_outcrop_empty", 5264, LOW - 168, 176, 168, present_when="world.flag_set west_fia_touched"),
         entity("WaterVolume", 4432, 1432, 192, 24, id="high_spring", name="the spring"),
         entity("WaterVolume", 8304, 984, 400, 24, id="high_tinaja", name="a pool that the rain left"),
         entity("LightSource", 4224, 1248, 32, 32, name="daylight down the chimney", radius=280, color="#ffe2b0", intensity=0.55),
@@ -166,6 +167,8 @@ def place():
         landforms.enemy("bed_scorpion", "scorpion_man", 6400, LOW, 56, 76),
         landforms.enemy("bed_bandit", "desert_bandit", 8100, 976, 44, 68),
         entity("NpcSpawn", 7200, 1232 - 100, 128, 100, character_id="strandbeest", brain_override="townsfolk_roam"),
+        # In the dry bed, between the road and the railway, where no one looks.
+        resident("sasquatch", "frontier_sasquatch", 6900, 1296, w=66, h=116),
         sign("high_sign_canyon", 330, WEST - 190, "HIGH ROAD TO THE CAPITAL. HOLD YOUR HAT.", 400),
         sign("high_sign_table", 4240, 448 - 190, "CHIMNEY. RED MESA IS AT THE BOTTOM OF IT.", 400),
         sign("high_sign_flume", 5560, TABLE - 280, "CITY WATER. WALK ON THE BOARDS, NOT IN IT.", 420),

@@ -8,7 +8,7 @@ where two bandits wait for it, and the damper of the box car is mended there.
 import rail_line
 from district_kit import breakable_prop, entity, prop, resident
 
-#: The train's west end at its stop, and the damper by the east truck of the
+#: The west end of the train's first coach at its stop, and the damper by the east truck of the
 #: box car.
 BOX = next(x for name, x, *_ in rail_line.SURFACES if name == "box")
 DAMPER = rail_line.STATIONS[rail_line.COPPER][2] + BOX + 480 - 70 - 27

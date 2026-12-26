@@ -11,6 +11,7 @@ fight. No train goes there, so the ring opens there: the freight is a turn of
 the ring to the east on the map, with the town over it.
 """
 
+import brake_yard
 import cinder_reach
 import east_dunes
 import glass_flats
@@ -176,6 +177,8 @@ def segment(rid):
     if rid in LANDS:
         return LANDS[rid].segment(parts)
     extra = []
+    if rid == rail_line.SIDING_WEST:
+        extra += brake_yard.things()
     if rid not in STOPS:
         extra.append(prop("mileboard", "frontier_belt_mileboard", 2992, ROAD - 84, 96, 84))
     if rid == CAPITAL:

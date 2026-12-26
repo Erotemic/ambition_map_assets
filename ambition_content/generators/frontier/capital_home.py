@@ -24,6 +24,7 @@ KEEPSAKES = (
     ("workshop_keep_star", (20, 22), "west_bear_in_custody"),
     ("workshop_keep_card", (20, 24), "west_date_over"),
     ("workshop_keep_damper", (24, 20), "west_wagon_mended"),
+    ("workshop_keep_declaration", (24, 26), "west_galwah_died"),
 )
 
 
@@ -64,6 +65,10 @@ def dressing():
         put("stove", 308, under, 40, 526),
         put("tools_oiler", 424, FLOOR - 124, 70, 45),
         put("hoist_pump", 610, under, 96, 286),
+        put("sandbag", 700, FLOOR - 128, 44, 104, present_when="world.flag_set west_fia_practices and not world.flag_set west_sandbag_split"),
+        put("sandbag_split", 700, FLOOR - 128, 44, 104, present_when="world.flag_set west_sandbag_split"),
+        prop("bench_sovereign", "workshop_sovereign", 440, FLOOR - 101, 42, 34, draw="Structure",
+             present_when="world.flag_set west_fia_home and not world.flag_set west_sovereign_on"),
         put("oiler_bench", 390, FLOOR - 69, 126, 69),
         put("tools_fia", 912, FLOOR - 128, 70, 45),
         put("fia_bench", 872, FLOOR - 72, 132, 72),
@@ -79,7 +84,10 @@ def dressing():
         put("chalk_ring", 440, 344, 94, 74),
         put("pendant_lamp", 635, 16, 40, 171),
         prop("scout_cot", "workshop_scout_cot", 36, LOFT - 74, 108, 74, draw="Structure"),
-        prop("fia_bed", "workshop_bed_fia", 196, LOFT - 54, 108, 54, draw="Structure"),
+        prop("fia_bed", "workshop_bed_fia", 196, LOFT - 54, 108, 54, draw="Structure", present_when="not world.flag_set west_doctor_out"),
+        prop("galwah_bed", "workshop_bed_galwah", 196, LOFT - 74, 108, 74, draw="Structure", present_when="world.flag_set west_doctor_out"),
+        prop("doctor_case", "workshop_doctor_case", 356, LOFT - 26, 36, 26, draw="Structure",
+             present_when="world.flag_set west_doctor_out and world.flag_set west_errand_case"),
         prop("oiler_bed", "workshop_bed_oiler", 436, LOFT - 54, 108, 54, draw="Structure"),
         put("rug", 592, LOFT - 7, 126, 8),
         put("supper_table", 609, LOFT - 30, 92, 30),
@@ -112,6 +120,7 @@ def workshop(threshold, market, salvage):
         start(ROOM, 800, FLOOR),
         threshold("capital_shop_market", "out to Terrace Market", 108, market, "capital_market_shop", FLOOR),
         threshold("capital_shop_salvage", "out to the salvage yard", 1348, salvage, "capital_salvage_shop", FLOOR),
+        hidden("shop_practice", 500, FLOOR, 260),
         hidden("shop_loft", WALL, LOFT, LOFT_END - WALL),
         hidden("shop_gantry_1", 588, FLOOR - 64, 160),
         hidden("shop_gantry_2", 610, GANTRY + 64, 160),
@@ -131,6 +140,9 @@ def workshop(threshold, market, salvage):
         label("home_fia", 700, LOFT),
         label("home_galwah", 480, LOFT),
         label("home_scout", 610, LOFT),
+        # Fia as she comes home from the outcrop (`cutscenes/west.ron`).
+        resident("npc_fia_touched", "capital_fia_touched", 700, LOFT, brain="keeps_to_its_tasks", w=34, h=64, present_when="world.flag_set west_fia_home"),
+        resident("npc_capital_doctor", "errand_waiting", 336, LOFT, w=36, h=65, present_when="world.flag_set west_doctor_out"),
         resident("npc_frontier_sheriff", "capital_sheriff", 690, FLOOR, w=36, h=66,
                  present_when="world.flag_set west_line_clear and not world.flag_set west_witnesses_agreed"),
         # Again with the verdict, until he is back in the yard.
