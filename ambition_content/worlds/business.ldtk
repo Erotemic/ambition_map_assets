@@ -49022,18 +49022,22 @@
 							"defUid": 2006,
 							"px": [724,944],
 							"fieldInstances": [
-								{ "__identifier": "character_id", "__type": "String", "__value": "npc_business_art_pryor", "__tile": null, "defUid": 3012, "realEditorValues": [{
+								{ "__identifier": "character_id", "__type": "String", "__value": "special_patent_clerk", "__tile": null, "defUid": 3012, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["npc_business_art_pryor"]
+									"params": ["special_patent_clerk"]
 								}] },
 								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
-								{ "__identifier": "dialogue_id", "__type": "String", "__value": "business_art_pryor", "__tile": null, "defUid": 3014, "realEditorValues": [{
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "business_patent_clerk", "__tile": null, "defUid": 3014, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["business_art_pryor"]
+									"params": ["business_patent_clerk"]
 								}] },
 								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "not world.flag_set comet_guests_ready or world.flag_set comet_dinner_over", "__tile": null, "defUid": 8265, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["not world.flag_set comet_guests_ready or world.flag_set comet_dinner_over"]
 								}] }
 							]
 						},

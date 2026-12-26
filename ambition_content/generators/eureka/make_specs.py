@@ -20,7 +20,7 @@ arrives in its gate court.
   west end).
 - `eureka_quad`: the campus street, with the lecture hall's terrace over it.
   Doors to the patent office, the coil laboratory and the observatory.
-- `eureka_patent_office`: the Patent Clerk's office.
+- `eureka_patent_office`: a branch of the Patent Office, with Art Pryor.
 - `eureka_coil_lab`: Tesseract Laboratories, Nikobolt Tesseract's coil hall.
 - `eureka_observatory`: Carl Stargan's dome; ledges up to the telescope.
 - `eureka_qed_studios`: QED-TV, the station on the lecture hall's terrace:
@@ -304,7 +304,7 @@ def quad():
 
 
 def patent_office():
-    """The clerk works below the archive. The cabinets lead to the gallery."""
+    """The examiner works below the archive. The cabinets lead to the gallery."""
     rid = PATENT
     _, (w, h) = ROOMS_AT[rid]
     floor, ceiling = h - 64, 32
@@ -321,7 +321,7 @@ def patent_office():
         ledge("archive_step", 736, floor - 48, 64),
         ledge("file_cabinets", 816, floor - 96, 176),
         ledge("archive_gallery", gallery_left, gallery_top, w - WALL - gallery_left),
-        resident("special_patent_clerk", "eureka_patent_clerk", 640, floor, present_when=NOT_AT_DINNER),
+        resident("npc_business_art_pryor", "eureka_art_pryor", 640, floor),
         sign("patent_sign_rules", 520, ceiling + 40, "All applications are processed relative to the applicant.", 520),
     ]
     return build(rid, e, None, music=PATENT_MUSIC)
