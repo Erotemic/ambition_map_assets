@@ -11,7 +11,7 @@
 	"iid": "ambition-business-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 1611849,
+	"nextUid": 1611979,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -40626,6 +40626,10 @@
 								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "not world.flag_set business_merged", "__tile": null, "defUid": 8265, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["not world.flag_set business_merged"]
 								}] }
 							]
 						},
@@ -44126,6 +44130,40 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "business_slop_reception", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["business_slop_reception"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [36,82],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": -6520,
+							"__worldY": -928,
+							"iid": "NpcSpawn-1611905",
+							"width": 32,
+							"height": 64,
+							"defUid": 2006,
+							"px": [580,1312],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_business_janet", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_business_janet"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "business_janet_slop", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["business_janet_slop"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set business_merged", "__tile": null, "defUid": 8265, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set business_merged"]
 								}] }
 							]
 						},
@@ -49054,68 +49092,121 @@
 							]
 						},
 						{
-							"__identifier": "EnemySpawn",
-							"__grid": [83,60],
+							"__identifier": "NpcSpawn",
+							"__grid": [73,60],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
-							"__smartColor": "#FF6B6B",
-							"__worldX": 6632,
-							"__worldY": -888,
-							"iid": "EnemySpawn-1609850",
-							"width": 48,
-							"height": 56,
-							"defUid": 2008,
-							"px": [1336,968],
+							"__smartColor": "#FF9EEA",
+							"__worldX": 6470,
+							"__worldY": -896,
+							"iid": "NpcSpawn-1611975",
+							"width": 32,
+							"height": 64,
+							"defUid": 2006,
+							"px": [1174,960],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "business_patent_office_bismuth_elemental_0", "__tile": null, "defUid": 3018, "realEditorValues": [{
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_business_sue_poena", "__tile": null, "defUid": 3012, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["business_patent_office_bismuth_elemental_0"]
+									"params": ["npc_business_sue_poena"]
 								}] },
-								{ "__identifier": "brain", "__type": "String", "__value": "combatant", "__tile": null, "defUid": 3019, "realEditorValues": [{
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "business_sue_poena", "__tile": null, "defUid": 3014, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["combatant"]
+									"params": ["business_sue_poena"]
 								}] },
-								{ "__identifier": "character_id", "__type": "String", "__value": "bismuth_elemental", "__tile": null, "defUid": 6854, "realEditorValues": [{
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["bismuth_elemental"]
-								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 8092, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["OnRoomReenter"]
+									"params": ["stand_still"]
 								}] }
 							]
 						},
 						{
-							"__identifier": "EnemySpawn",
-							"__grid": [96,59],
+							"__identifier": "Switch",
+							"__grid": [68,62],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
-							"__smartColor": "#FF6B6B",
-							"__worldX": 6832,
-							"__worldY": -904,
-							"iid": "EnemySpawn-1609851",
-							"width": 48,
-							"height": 72,
-							"defUid": 2008,
-							"px": [1536,952],
+							"__smartColor": "#FFC857",
+							"__worldX": 6396,
+							"__worldY": -864,
+							"iid": "Switch-1611976",
+							"width": 24,
+							"height": 32,
+							"defUid": 4051,
+							"px": [1100,992],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "business_patent_office_serious_bismuth_1", "__tile": null, "defUid": 3018, "realEditorValues": [{
+								{ "__identifier": "id", "__type": "String", "__value": "patent_bell", "__tile": null, "defUid": 4046, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["business_patent_office_serious_bismuth_1"]
+									"params": ["patent_bell"]
 								}] },
-								{ "__identifier": "brain", "__type": "String", "__value": "combatant", "__tile": null, "defUid": 3019, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "the bell of the court", "__tile": null, "defUid": 4047, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["combatant"]
+									"params": ["the bell of the court"]
 								}] },
-								{ "__identifier": "character_id", "__type": "String", "__value": "serious_bismuth", "__tile": null, "defUid": 6854, "realEditorValues": [{
+								{ "__identifier": "prompt", "__type": "String", "__value": "Appeal", "__tile": null, "defUid": 4048, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["serious_bismuth"]
+									"params": ["Appeal"]
 								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 8092, "realEditorValues": [{
+								{ "__identifier": "target_encounter", "__type": "String", "__value": "business_patents.summons", "__tile": null, "defUid": 4049, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["OnRoomReenter"]
+									"params": ["business_patents.summons"]
+								}] },
+								{ "__identifier": "action", "__type": "String", "__value": "ResetEncounter", "__tile": null, "defUid": 4050, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "LockWall",
+							"__grid": [64,56],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9E9E9E",
+							"__worldX": 6328,
+							"__worldY": -960,
+							"iid": "LockWall-1611977",
+							"width": 16,
+							"height": 128,
+							"defUid": 4084,
+							"px": [1032,896],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "patent_court_doors", "__tile": null, "defUid": 4082, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["patent_court_doors"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "the doors of the court", "__tile": null, "defUid": 4083, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["the doors of the court"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "EncounterTrigger",
+							"__grid": [81,35],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF7AB6",
+							"__worldX": 6596,
+							"__worldY": -1296,
+							"iid": "EncounterTrigger-1611978",
+							"width": 48,
+							"height": 464,
+							"defUid": 4045,
+							"px": [1300,560],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "business_patents.summons", "__tile": null, "defUid": 4042, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["business_patents.summons"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "the summons", "__tile": null, "defUid": 4043, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["the summons"]
+								}] },
+								{ "__identifier": "camera_zoom", "__type": "Float", "__value": 1.15, "__tile": null, "defUid": 4044, "realEditorValues": [{ "id": "V_Float", "params": [1.15] }] },
+								{ "__identifier": "reward", "__type": "String", "__value": "currency:90", "__tile": null, "defUid": 1611349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["currency:90"]
 								}] }
 							]
 						}
