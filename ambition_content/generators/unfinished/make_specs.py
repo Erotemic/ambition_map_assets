@@ -307,6 +307,11 @@ def mara_town():
         resident("npc_mara_vance", "mara_vance", HOUSES[1] + 60, g),
         resident("npc_mara_subclause", "mara_subclause", clock + 70, g, w=28, h=40),
         resident("npc_mara_voss", "mara_voss_other", HOUSES[3] + 60, g),
+        resident("npc_mara_voss", "mara_voss_pencils", HOUSES[4] + 60, g),
+        *mayor("gate", 320, g, 372),
+        *mayor("clocks", HOUSES[0] + 60, g, HOUSES[0] + 8),
+        *mayor("library", HOUSES[1] + 60, g, HOUSES[1] + 8),
+        *mayor("gears", HOUSES[3] + 60, g, HOUSES[3] + 8),
         # The three agents visit, each on a day of their own and all on the sixth.
         resident("npc_clause", "mara_visit_clause", clock + 160, g, present_when=on_days(1, 6)),
         resident("npc_geppetto", "mara_visit_geppetto", HOUSES[1] + 150, g, present_when=on_days(3, 6)),
@@ -317,11 +322,18 @@ def mara_town():
         sign("mara_sign_1", HOUSES[1], g - 154, "VANCE & VOSS. LIBRARY AND GEARS.", 340),
         sign("mara_sign_2", HOUSES[2], g - 154, "THE COPPER COG. ALE AND GEARS.", 340),
         sign("mara_sign_3", HOUSES[3], g - 154, "VOSS & VOSS. GEARS AND GEARS.", 340),
-        sign("mara_sign_4", HOUSES[4], g - 154, "TO LET. WOULD SUIT A MARA.", 340),
+        sign("mara_sign_4", HOUSES[4], g - 154, "MARA & MARA PENCILS. 1 MADE SO FAR.", 340),
         sign("mara_sign_works", (x0 + x1) // 2, g - 298, "THE WORKS. DO NOT STOP IT.", 400),
         sign("mara_sign_works_why", (x0 + x1) // 2, g - 272, "WE DO NOT KNOW WHAT IT DOES.", 400),
     ]
     return build(rid, e, "MARA TOWN", "unfinished")
+
+
+def mayor(seat, x, floor, guest):
+    """The places of the mayor's office (``offices`` in ``npc_lives.ron``): where
+    its resident stands, and where the one who brings the hat stands."""
+    return [entity("DebugLabel", at, floor - 1, 1, 1, name=f"mayor_{which}_{seat}", text="")
+            for which, at in (("seat", x), ("guest", guest))]
 
 
 def mara_tavern():
@@ -338,6 +350,7 @@ def mara_tavern():
         *[covered(f"tavern_table_{n}", x - 70, x + 70, g - 48) for n, x in enumerate((300, 560))],
         covered("tavern_bar", 748, 1212, g - 48),
         resident("npc_mara_elara", "mara_elara", 700, g),
+        *mayor("tavern", 700, g, 648),
         # The regulars: two more of Mara Voss, and one more of Mara Vance.
         resident("npc_mara_voss", "mara_voss", 250, g),
         resident("npc_mara_voss", "mara_voss_other", 400, g),
@@ -362,6 +375,7 @@ def mara_light():
         covered("light_gallery", x - 104, x + 104, g - LIGHT_GALLERY),
         chest("the oil money", "currency:60", x + 22, g - LIGHT_GALLERY),
         resident("npc_mara_elias", "mara_elias", 470, g),
+        *mayor("light", 470, g, 522),
         resident("npc_mara_warden", "mara_warden_of_the_light", 390, g),
         sign("light_sign_keeper", 860, g - 124, "THE KEEPER IS IN", 200),
         sign("light_sign_boat", 260, g - 130, "BOATS FOR HIRE. ASK ABOUT THE SEA.", 340),
