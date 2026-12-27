@@ -659,7 +659,9 @@ SPAN_W = 160
 #: landing, and where flight 2 leaves the landing. The numbers are the art's:
 #: change them with it.
 STAIR_X = CLIFF1 - 320
-LANDING_W, F2_X0 = 64, 320 - 32 * 9
+# Flight 2 starts half a tread in: a body as wide as a person can stand on the
+# landing beside the parapet and not on flight 2, and go on down flight 1.
+LANDING_W, F2_X0 = 64, 320 - 32 * 9 + 16
 #: The ladders: (name, x, top, bottom). Painted on the `Climbable` layer.
 LADDERS = [
     ("terrace_2", CLIFF2 - 48, T2 - 16, T1),
