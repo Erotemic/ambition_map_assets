@@ -114,13 +114,13 @@ def kitchen():
     return inside(KITCHEN, KW, KITCHEN_ART, STEPS, WEST, [
         start(KITCHEN, 170, FLOOR),
         scene_art(door("jeans_house_door", "out to the garden", 42, FLOOR, GARDEN, "jeans_garden_door")),
-        mark("jean_kitchen_spot", 850), mark("jean_table_spot", 1010),
+        mark("jean_kitchen_spot", 850), mark("jean_table_spot", 1010), mark("jean_range_spot", 1330),
         resident("npc_jean", "primeval_jean", 850, FLOOR, brain="keeps_to_its_tasks", w=238, h=370),
     ], east=("jeans_kitchen_east", "to the parlour", PARLOUR, "jeans_parlour_west"))
 
 
 def parlour():
-    return inside(PARLOUR, RW, PARLOUR_ART, MACHINES, WEST + KW, [start(PARLOUR, 120, FLOOR), mark("jean_window_spot", 800)],
+    return inside(PARLOUR, RW, PARLOUR_ART, MACHINES, WEST + KW, [start(PARLOUR, 120, FLOOR), mark("jean_window_spot", 800), mark("jean_sofa_spot", 1100)],
                   west=("jeans_parlour_west", "to the kitchen", KITCHEN, "jeans_kitchen_east"),
                   east=("jeans_parlour_east", "to the bedroom", BEDROOM, "jeans_bedroom_west"))
 

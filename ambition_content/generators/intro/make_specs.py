@@ -1043,7 +1043,7 @@ def meadow():
         *[sheep(x, lo) for x in (630, 1584, 2040)],
         # Mutton keeps a day (npc_lives.ron shepherd_day): his flock here,
         # Purl's stall, the inn door, his bothy.
-        npc("npc_valley_shepherd", "valley_shepherd", "Talk to Mutton", 1720, lo, brain="keeps_to_its_tasks"),
+        npc("npc_valley_shepherd", "valley_shepherd", "Talk to Mutton", 1720, lo, brain="walks_to_town"),
         entity("DebugLabel", 1690, lo - 1, 1, 1, name="meadow_flock", text=""),
         *grass("meadow_ground", ((242, lo), (570, lo), (920, lo), (1510, lo), (2000, lo), (2720, lo))),
         start(rid, 120, lo),
@@ -1889,7 +1889,8 @@ def millstream():
         piece("hill_mill_flour_sack", 1775, g - 201, name="mill_loft_flour_sack_east"),
         # The miller, on the bank by his door.
         mark("rusk_mill_door", 1440, g - 1),
-        npc("npc_valley_miller", "valley_miller", "Talk to Rusk", 1440, g, brain="keeps_to_its_tasks"),
+        mark("rusk_mill_wall", 1600, g - 1),
+        npc("npc_valley_miller", "valley_miller", "Talk to Rusk", 1440, g, brain="walks_to_town"),
         mark("goose_fishing_bank", 1340, g - 1),
         npc("npc_hobford_goose", "hobford_goose", "Talk to Goose", 1340, g, brain="goes_on_its_way", w=37, h=53),
         # Frogs on the stepping stones. They do not fight.
@@ -2057,7 +2058,8 @@ def village():
         # The smith who sells gate goods, at his door; the innkeeper at the
         # Plough's, where the board sends people about lost things.
         mark("tuppence_counter", 1000, g - 1),
-        npc("npc_valley_trader", "valley_trader", "Talk to Tuppence", 1000, g, brain="keeps_to_its_tasks"),
+        mark("tuppence_crates", 900, g - 1),
+        npc("npc_valley_trader", "valley_trader", "Talk to Tuppence", 1000, g, brain="walks_to_town"),
         mark("anvil_forge_home", 1120, g - 1),
         npc("npc_hobford_anvil", "hobford_anvil", "Talk to Anvil", 1120, g,
             brain="goes_on_its_way", w=34, h=51),
@@ -2067,8 +2069,9 @@ def village():
         # Gherkin keeps a day (`npc_lives.ron`, grocer_day): his stall, the
         # inn with vegetables, the commons with his biggest cabbage.
         mark("gherkin_stall", 420, g - 1),
-        npc("npc_hobford_gherkin", "hobford_gherkin", "Talk to Gherkin", 420, g, brain="keeps_to_its_tasks"),
-        npc("npc_hobford_agnes", "hobford_agnes", "Talk to Agnes", 600, g, brain="keeps_to_its_tasks"),
+        mark("gherkin_open_sky", 320, g - 1),
+        npc("npc_hobford_gherkin", "hobford_gherkin", "Talk to Gherkin", 420, g, brain="walks_to_town"),
+        npc("npc_hobford_agnes", "hobford_agnes", "Talk to Agnes", 600, g, brain="walks_to_town"),
         mark("hobford_mayor_commons", 1360, g - 24),
         mark("kit_repair_pickup", 1465, u - 1),
         *[house_prop("fantasy_joinery_post", x, u, 12, 109, name=f"repair post {x}", structure=True)
@@ -2076,7 +2079,7 @@ def village():
         house_prop("fantasy_joinery_walk", 1428, u - 104, 184, 9, name="shop awning", structure=True),
         *slate("kit_shop_sign", 1516, u - 103, "KIT'S REPAIRS", 120),
         house_prop("hill_receiver_repair_bench", 1505, u, 86, 48, name="kit_repair_bench", structure=True),
-        npc("npc_hobford_kit", "hobford_kit", "Talk to Kit", 1465, u, brain="keeps_to_its_tasks", w=28, h=42),
+        npc("npc_hobford_kit", "hobford_kit", "Talk to Kit", 1465, u, brain="walks_to_town", w=28, h=42),
         npc("minotaur_ash", "fantasy_hobford_minotaur", "Talk to the ash minotaur", 1760, g, w=48, h=88),
         # The valley's adventurers, in fantasy kit with the gate's imports: the
         # knight with her laser sword reads the board for work; the hedge
@@ -2157,8 +2160,10 @@ def downtown():
                        respawn="Persistent", reward="Currency", reward_amount=6),
         *[torch(f"downtown_lamp_{n}", x, g - 100, radius=430)
           for n, x in enumerate((320, 760, 1200, 1670, 2200))],
-        npc("npc_hobford_purl", "hobford_purl", "Talk to Purl", 1088, g, brain="keeps_to_its_tasks", w=48, h=40),
+        npc("npc_hobford_purl", "hobford_purl", "Talk to Purl", 1088, g, brain="walks_to_town", w=48, h=40),
         mark("hobford_tailor_workshop", 1056, g - 1),
+        mark("purl_machine", 1163, g - 1),
+        mark("purl_bolts", 985, g - 1),
         start(DOWNTOWN, 1900, g),
     ]
     # Laid limestone in lamplight: a street that people built, not a cave.

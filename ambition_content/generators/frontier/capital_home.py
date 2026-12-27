@@ -130,11 +130,13 @@ def workshop(threshold, market, salvage):
         entity("SurfaceChain", LOFT_END, LOFT - 16, 16, 16, name="shop_stair",
                points=f"{LOFT_END},{LOFT}; {FOOT},{FLOOR}", fill=False),
         # Until the player gets to the West he is at the Drain Market.
-        resident("npc_oiler", "capital_oiler", 398, FLOOR, brain="keeps_to_its_tasks", w=36, h=69, present_when="world.flag_set intro_siding_arrival_seen"),
+        resident("npc_oiler", "capital_oiler", 398, FLOOR, brain="walks_to_town", w=36, h=69, present_when="world.flag_set intro_siding_arrival_seen"),
         label("shop_oiler", 398, FLOOR),
         label("shop_counter", 300, FLOOR),
-        resident("npc_fia", "capital_fia", 888, FLOOR, brain="keeps_to_its_tasks", w=34, h=64),
+        resident("npc_fia", "capital_fia", 888, FLOOR, brain="walks_to_town", w=34, h=64),
         label("shop_fia", 888, FLOOR),
+        label("shop_parts", 1160, FLOOR),
+        label("shop_brackets", 690, FLOOR),
         # The end of the gantry, by the window that Galwah comes in at.
         label("shop_window", 1072, GANTRY),
         # Supper: at the range, at the table and by the window.
@@ -143,7 +145,7 @@ def workshop(threshold, market, salvage):
         label("home_galwah", 480, LOFT),
         label("home_scout", 610, LOFT),
         # Fia as she comes home from the outcrop (`cutscenes/west.ron`).
-        resident("npc_fia_touched", "capital_fia_touched", 700, LOFT, brain="keeps_to_its_tasks", w=34, h=64, present_when="world.flag_set west_fia_home"),
+        resident("npc_fia_touched", "capital_fia_touched", 700, LOFT, brain="walks_to_town", w=34, h=64, present_when="world.flag_set west_fia_home"),
         resident("npc_capital_doctor", "errand_waiting", 336, LOFT, w=36, h=65, present_when="world.flag_set west_doctor_out"),
         resident("npc_frontier_sheriff", "capital_sheriff", 690, FLOOR, w=36, h=66,
                  present_when="world.flag_set west_line_clear and not world.flag_set west_witnesses_agreed"),

@@ -178,12 +178,14 @@ LOBBIES = {
     ), (("pots", 860, 0, 96, 100), ("pots", 960, 0, 96, 100))),
 }
 
-# Who keeps a room, and where they stand. The breakable pieces have an owner
-# (`property` in `npc_lives.ron`).
+# Who keeps a room, where they stand, and the two places that they go to in a
+# round of the shop: the shelf that they fill, and the other side of the room.
+# The breakable pieces have an owner (`property` in `npc_lives.ron`).
 KEEPERS = {
-    "arcade_grocer": ("grocer", 372), "arcade_clothier": ("clothier", 372), "arcade_metal_shop": ("tinsmith", 356),
-    "arcade_corner_store": ("shopkeeper", 302), "arcade_lodging": ("landlady", 140), "ward_1_upper_shop": ("bookseller", 362),
-    "rail_workers_artisan": ("potter", 382),
+    "arcade_grocer": ("grocer", 372, 190, 900), "arcade_clothier": ("clothier", 372, 740, 962),
+    "arcade_metal_shop": ("tinsmith", 356, 200, 688), "arcade_corner_store": ("shopkeeper", 302, 100, 460),
+    "arcade_lodging": ("landlady", 140, 246, 400), "ward_1_upper_shop": ("bookseller", 362, 116, 890),
+    "rail_workers_artisan": ("potter", 382, 196, 706),
 }
 
 def furnish(rid):
@@ -192,8 +194,9 @@ def furnish(rid):
     LOBBIES[key](hall)
     hall.put("workshop_street_door", W // 2 - 38, FLOOR, 76, 104)
     if key in KEEPERS:
-        who, x = KEEPERS[key]
-        brain = {"brain": "keeps_to_its_tasks"} if who == "grocer" else {}
+        who, x, shelf, across = KEEPERS[key]
+        brain = {"brain": "walks_to_town"}
         hall.rows += [resident(f"npc_capital_{who}", f"capital_{who}", x, FLOOR, **brain),
-                      entity("DebugLabel", x, FLOOR - 24, 1, 1, name=f"capital_{who}_place", text="")]
+                      *(entity("DebugLabel", at, FLOOR - 24, 1, 1, name=f"capital_{who}_{place}", text="")
+                        for place, at in (("place", x), ("shelf", shelf), ("across", across)))]
     return hall.rows
