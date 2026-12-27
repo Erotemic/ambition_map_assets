@@ -502,7 +502,7 @@ def terminus():
         sign("terminus_sign_bay", 127, 789, "← DOCKING BAY", 192),
         resident("npc_station_dobbs", "station_dobbs", 390, floor),
     ]
-    return build(rid, e, "THE TETHER TERMINUS", music=STATION_MUSIC, biome=STATION_THEME)
+    return build(rid, e, "THE TETHER TERMINUS", music=STATION_MUSIC, biome=STATION_THEME, backdrop="window_orbit")
 
 
 def range_enemy(n, character, x, feet, w, h, brain="combatant"):
