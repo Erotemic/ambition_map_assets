@@ -3,6 +3,7 @@
 import brine_mills
 import capital_home
 import gates
+import high_belt
 import high_country
 import rail_belt
 
@@ -279,6 +280,7 @@ def heights():
         solid("west_wall", 0, 0, WALL, floor),
         solid("east_wall", width - WALL, 0, WALL, floor),
         start(HEIGHTS, 490, floor),
+        *high_belt.foot(HEIGHTS, 130, floor),
         *rail_belt.stairs("heights_to_civic", "down to the Civic Concourse", 356, floor, CIVIC, "capital_civic_heights"),
         door("heights_rail_workers", "down to the railway yard", 1840, floor, "frontier_capital_rail_workers", "rail_workers_heights"),
         *steps("heights_platforms", [(640, 480, 144), (776, 416, 144), (912, 352, 560),

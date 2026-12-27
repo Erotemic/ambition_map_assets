@@ -1,8 +1,7 @@
 """Where each train of the belt is, at each second of the timetable.
 
-There is one track, and a second one behind it at each place of `LOOPS`, where a
-train goes aside while another passes. `check` refuses a timetable that puts two
-trains on one piece of track. The makers of the rooms call it, so a change of a
+There is one track. `check` refuses a timetable that puts two trains on one
+piece of it. The makers of the rooms call it, so a change of a
 stop, a speed or a length cannot make two trains meet.
 
     python3 rail_line.py    print when each train is at each stop
@@ -19,30 +18,14 @@ STEP = 0.25
 
 
 @dataclass(frozen=True)
-class Loop:
-    """A second track behind the first. A switch goes from `x` to
-    `x + SWITCH`: `west` is None where the track ends at a buffer stop."""
-
-    west: float | None
-    east: float
-
-
-SWITCH = 480
-#: Longer than a track that ends at a buffer stop.
-FURTHEST = 5000
-
-
-@dataclass(frozen=True)
 class Run:
     """One cycle of a train: `legs` are `(x, wait)` in order, and it goes back
-    to the first one after the last. `body` is what it covers, from that x.
-    `aside`: it stands and passes on the second track where there is one."""
+    to the first one after the last. `body` is what it covers, from that x."""
 
     name: str
     speed: float
     legs: tuple
     body: tuple
-    aside: bool = False
     #: The second of its cycle at which the timetable begins.
     start: float = 0.0
 
@@ -80,40 +63,27 @@ class Run:
         return at, cycle
 
 
-def on_the_main_track(run, x, loops):
-    """The parts of the train that cover the first track, as spans."""
-    spans = [(x + run.body[0], x + run.body[1])]
-    if not run.aside:
-        return spans
-    for loop in loops:
-        # A car on a switch covers both tracks.
-        a = loop.west + SWITCH if loop.west is not None else loop.east - FURTHEST
-        b = loop.east
-        spans = [part for p, q in spans for part in ((p, min(q, a)), (max(p, b), q)) if part[1] > part[0]]
-    return spans
-
-
-def meets(runs, loops, cycle):
+def meets(runs, cycle):
     """Each time that two trains are nearer than `CLEAR` on one track."""
     places = [(run, run.track()[0]) for run in runs]
     found, time = [], 0.0
     while time < cycle:
-        here = [(run.name, on_the_main_track(run, at(time), loops)) for run, at in places]
-        for i, (a, spans) in enumerate(here):
-            for b, others in here[i + 1:]:
-                if any(p < s + CLEAR and r < q + CLEAR for p, q in spans for r, s in others):
+        here = [(run.name, at(time) + run.body[0], at(time) + run.body[1]) for run, at in places]
+        for i, (a, p, q) in enumerate(here):
+            for b, r, s in here[i + 1:]:
+                if p < s + CLEAR and r < q + CLEAR:
                     found.append((time, a, b))
         time += STEP
     return found
 
 
-def check(runs, loops):
+def check(runs):
     cycle = max(run.times()[1] for run in runs)
     for run in runs:
         times = cycle / run.times()[1]
         if abs(times - round(times)) > 1e-3:
             raise SystemExit(f"{run.name}: a cycle of {run.times()[1]:.3f} s does not fit in {cycle:.3f} s")
-    found = meets(runs, loops, cycle)
+    found = meets(runs, cycle)
     if found:
         time, a, b = found[0]
         raise SystemExit(f"{a} and {b} are on one track at {time:.2f} s, and at {len(found) - 1} other times")

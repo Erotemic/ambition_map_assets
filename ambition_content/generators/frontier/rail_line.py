@@ -18,10 +18,8 @@ clock says where the train is, and its cars stop together. The art is
 
 from dataclasses import dataclass
 
-import math
-
 import rail_timetable as timetable
-from district_kit import WALL, entity, prop, sign, start
+from district_kit import entity, prop, sign, start
 
 WIDTH = 4096
 #: The foot of the belt's stage, under its deepest stretch.
@@ -70,15 +68,18 @@ LOCO_RIDERS = "wait"
 STANDS_FROM = 9.5
 
 #: Anthony Thracite's cars, from the west end of the first, and his own place.
+#: His train goes round the High Belt (`high_belt.py`).
 FREIGHT_CARS = (
-    ("logs", 0, FLOOR, 528, "frontier_line_logs"),
-    ("logs_top", 44, 544, 396, "none"),
-    ("hopper", 528, 512, 480, "frontier_line_hopper"),
-    ("tank", 1056, 512, 480, "frontier_line_tank"),
-    ("tank_dome", 1256, 480, 80, "none"),
+    ("coach_1", 0, FLOOR, 608, "frontier_line_coach_1"),
+    ("coach_1_roof", 6, ROOF, 548, "none"),
+    ("logs", 608, FLOOR, 528, "frontier_line_logs"),
+    ("logs_top", 652, 544, 396, "none"),
+    ("hopper", 1136, 512, 480, "frontier_line_hopper"),
+    ("tank", 1664, 512, 480, "frontier_line_tank"),
+    ("tank_dome", 1864, 480, 80, "none"),
 )
 #: How much shorter the freight is than a passenger train.
-SHORTER = 688
+SHORTER = 80
 
 
 def surfaces(line):
@@ -88,10 +89,9 @@ def surfaces(line):
 
 
 def freight_surfaces():
-    west = [(name, x, top, w, "frontier_freight_engine_west" if visual != "none" else visual)
-            for name, x, top, w, visual in SURFACES if name.startswith("engine_west")]
+    west = [surface for surface in SURFACES if surface[0].startswith("engine_west")]
     his = [(name, x - SHORTER, top, w, "frontier_loco_anthony_thracite" if visual == "loco" else visual)
-            for name, x, top, w, visual in LOCO]
+           for name, x, top, w, visual in LOCO]
     return (*west, *FREIGHT_CARS, *his)
 
 
@@ -162,6 +162,14 @@ LINES = (
 #: The Contrary Mary's box car hums (`mary_ride.py`).
 LOOKS = {"frontier_salt_line_box": "frontier_line_humming_box"}
 
+#: Each line's conductor, on their feet in the second coach. They are named
+#: after people who told the stories of another railway.
+CONDUCTORS = {
+    "frontier_siding_line": "gorge_carline",
+    "frontier_mesa_line": "alec_boltwin",
+    "frontier_salt_line": "pierce_brassman",
+}
+
 #: Each line's passengers: the character, the place of their seat on the first
 #: coach, and the way they face. They talk to each other
 #: (`assets/data/overheard.ron`), and to a traveler who asks.
@@ -196,63 +204,34 @@ def hidden(name, x, y, w, h=12, one_way=True):
     return entity("MovingPlatform", x, y, w, h, id=name, name=name, visual="none", one_way=one_way, speed=0.0)
 
 
-def trains(rid):
-    """The trains of the lines that begin in the stretch. A car's id starts
-    with its line, so the state of a rail section (`rail_<line>`) holds all of
-    the train."""
+def train(name, parts, places, speed, down=0):
+    """A train: its cars and their paths. `places` are the `(x, wait)` of the
+    west end of its first car, and `down` is how far its rail is under `RAIL`.
+    A car's id starts with the line, so the state of a rail section
+    (`rail_<line>`) holds all of the train."""
     made = []
-    for line in LINES:
-        if line.begins != rid:
-            continue
-        places = line.places()
-        for name, x, top, w, visual in surfaces(line):
-            car = f"{line.name}_{name}"
-            act = stands_up(line.name) if name.startswith("loco") else {}
-            points = ";".join(f"{at + x + w // 2},{top + 8},{wait}" for at, wait in places)
-            # The box is where the editor shows the car; in play the clock says.
-            shown = max(0, places[0][0] + x)
-            made += [
-                entity("KinematicPath", shown, top, 16, 16, name=f"{line.name} {name} path", id=f"{car}_path",
-                       points=points, speed=line.speed, mode="Shuttle"),
-                entity("MovingPlatform", shown, top, w, 16, id=car, name=f"{line.name} {name}",
-                       path_id=f"{car}_path", one_way=True, visual=LOOKS.get(car, visual), **act),
-            ]
+    for part, x, top, w, visual in parts:
+        car, y = f"{name}_{part}", top + down
+        points = ";".join(f"{at + x + w // 2},{y + 8},{wait}" for at, wait in places)
+        # The box is where the editor shows the car; in play the clock says.
+        shown = max(0, places[0][0] + x)
+        made += [
+            entity("KinematicPath", shown, y, 16, 16, name=f"{name} {part} path", id=f"{car}_path",
+                   points=points, speed=speed, mode="Shuttle"),
+            entity("MovingPlatform", shown, y, w, 16, id=car, name=f"{name} {part}", path_id=f"{car}_path",
+                   one_way=True, visual=LOOKS.get(car, visual), **(stands_up(name) if part.startswith("loco") else {})),
+        ]
     return made
+
+
+def trains(rid):
+    """The trains of the lines that begin in the stretch."""
+    return [part for line in LINES if line.begins == rid
+            for part in train(line.name, surfaces(line), line.places(), line.speed)]
 
 
 def stands_up(line):
     return {"stands_up": f"{line}_loco transform robot_idle revert 3.2 {LOCO_RIDERS}"}
-
-
-#: The second tracks, behind the first, in the x of the stage. A train on one
-#: is `RISE` over the track that it lets the others use.
-RISE = 88
-#: How far a car's floor is from its art, so that no floor of a train that
-#: stands on a second track is level with one that goes by in front: such a
-#: floor takes the riders off it.
-SHIFTS = {FLOOR: -2, 544: 1, 528: -1}
-#: More than `ONE_WAY_CROSSING_SLOP` in `ambition_platformer2d_core`.
-LEVEL = 9
-LOOPS = {
-    DRY_DOCK: timetable.Loop(None, STRETCHES.index(DRY_DOCK) * WIDTH + 3300),
-    CAPITAL: timetable.Loop(STRETCHES.index(CAPITAL) * WIDTH - 1240, STRETCHES.index(CAPITAL) * WIDTH + 2688),
-}
-FREIGHT = "frontier_freight_line"
-FREIGHT_SPEED = 540
-#: Where the west end of its first car stands, in the two stretches.
-FREIGHT_AT = {DRY_DOCK: 800, CAPITAL: 300}
-#: The seconds it waits at the capital, and the second of the timetable at
-#: which it leaves Dry Dock, behind the passenger train.
-CAPITAL_WAIT, LEAVES_DRY_DOCK = 23.5, 37.0
-
-
-def freight_places():
-    """`(x at Dry Dock, x at the capital, wait at Dry Dock)`."""
-    a, b = (STRETCHES.index(rid) * WIDTH + x for rid, x in FREIGHT_AT.items())
-    # A switch goes up as well as along.
-    way = b - a + 2 * (math.hypot(timetable.SWITCH, RISE) - timetable.SWITCH)
-    travel = way / FREIGHT_SPEED + FREIGHT_SPEED / ACCELERATION
-    return a, b, PERIOD - 2 * travel - CAPITAL_WAIT
 
 
 def runs():
@@ -262,65 +241,13 @@ def runs():
         first = STRETCHES.index(line.begins) * WIDTH
         there = [(first + x, wait) for x, wait in line.places()]
         made.append(timetable.Run(line.name, line.speed, (*there, *there[-2:0:-1]), (-714, 2828)))
-    a, b, wait = freight_places()
-    return [*made, timetable.Run(FREIGHT, FREIGHT_SPEED, ((a, wait), (b, CAPITAL_WAIT)), (-714, 2828 - SHORTER),
-                                 aside=True, start=wait - LEAVES_DRY_DOCK)]
-
-
-timetable.check(runs(), tuple(LOOPS.values()))
-for _, _, aside, _, _ in freight_surfaces():
-    for name, _, top, _, _ in surfaces(LINES[0]):
-        if abs(aside + SHIFTS.get(aside, 0) - RISE - top) < LEVEL:
-            raise SystemExit(f"the freight's floor at {aside} is level with {name} when it stands aside")
-
-
-def freight(rid):
-    """Anthony Thracite's train, on the second track at Dry Dock."""
-    if rid != DRY_DOCK:
-        return []
-    begin = STRETCHES.index(rid) * WIDTH
-    a, b, wait = freight_places()
-    down, up = LOOPS[DRY_DOCK].east - begin, LOOPS[CAPITAL].west - begin
-    made = []
-    for name, x, top, w, visual in freight_surfaces():
-        car, middle, low = f"{FREIGHT}_{name}", x + w / 2, top + 8 + SHIFTS.get(top, 0)
-        high = low - RISE
-        out = [(down, high), (down + timetable.SWITCH, low), (up, low), (up + timetable.SWITCH, high)]
-        points = [(a - begin + middle, high, f"{wait:.6f}"), *out, (b - begin + middle, high, CAPITAL_WAIT), *out[::-1]]
-        shown = max(0, a - begin + x)
-        made += [
-            entity("KinematicPath", shown, top, 16, 16, name=f"{FREIGHT} {name} path", id=f"{car}_path",
-                   points=";".join(",".join(str(part) for part in point) for point in points),
-                   speed=FREIGHT_SPEED, mode="Timetable", start_offset_seconds=round((wait - LEAVES_DRY_DOCK) % PERIOD, 6)),
-            entity("MovingPlatform", shown, top, w, 16, id=car, name=f"{FREIGHT} {name}", path_id=f"{car}_path",
-                   one_way=True, visual=visual, **(stands_up(FREIGHT) if name.startswith("loco") else {})),
-        ]
     return made
 
 
-def second_track(rid):
-    """What the stretch has of a second track: its bed, its switch, and the
-    buffer stop at its end."""
-    begin, made = STRETCHES.index(rid) * WIDTH, []
-
-    def bed(x0, x1):
-        for x in (*range(x0, x1 - 512, 512), x1 - 512):
-            made.append(prop(f"second_track_{x}", "frontier_line_second_track", x, RAIL - RISE - 8, 512, RISE + 8))
-
-    if rid == DRY_DOCK:
-        end = LOOPS[rid].east - begin
-        bed(0, end)
-        made += [prop("second_track_switch", "frontier_line_switch", end, 612, timetable.SWITCH, 108),
-                 prop("second_track_end", "frontier_line_buffer_stop", 8, RAIL - RISE - 60, 72, 68)]
-    if rid == CAPITAL:
-        end = LOOPS[rid].east - begin
-        bed(0, end)
-        made.append(prop("second_track_end", "frontier_line_buffer_stop", end - 80, RAIL - RISE - 60, 72, 68, flip_x=True))
-    if rid == RAIL_CUT:
-        switch = LOOPS[CAPITAL].west - begin
-        made.append(prop("second_track_switch", "frontier_line_switch", switch, 612, timetable.SWITCH, 108, flip_x=True))
-        bed(switch + timetable.SWITCH, WIDTH)
-    return made
+# There is one track, and no train waits beside it: a train behind a train, or
+# a second bed behind the first, is only noise in the picture. More traffic
+# gets a line of its own at another height, as the High Belt is.
+timetable.check(runs())
 
 
 def names(engine):
@@ -339,52 +266,62 @@ def board(rid):
             ways["WEST"].append(names(line.engine))
         if rid in stops[:-1]:
             ways["EAST"].append(names(line.engine))
-    if rid in LOOPS:
-        ways["EAST" if rid == DRY_DOCK else "WEST"].append("ANTHONY THRACITE")
-    text = "   ".join(f"{way}: {', '.join(who)}" for way, who in ways.items() if who)
+    text = "   ".join([*(f"{way}: {', '.join(who)}" for way, who in ways.items() if who), "THE HIGH BELT: ANTHONY THRACITE"])
     return [prop("train_board", "frontier_line_timetable", x + 640, PLATFORM - 168, 280, 168),
             sign("train_board_text", x + 780, PLATFORM - 204, text, 620)]
 
 
-def loco_views(rid):
-    """Where a locomotive has time to stand up, the view looks up: it is 600
+def loco_view(name, x, rail):
+    """Where the locomotive at `x` stands up, the view looks up: it is 600
     high on its feet."""
+    return entity("CameraZone", x - 160, 0, 860, rail, id=f"{name}_loco_view", name="the locomotive on its feet",
+                  mode="Default", priority=1, easing_hz=1.4, zoom=2.35, target_offset_y=-225.0)
+
+
+def loco_views(rid):
     first = STRETCHES.index(rid) * WIDTH
     long_stops = [line for line in LINES for x, wait in line.places()
                   if wait >= STANDS_FROM and STRETCHES.index(line.begins) * WIDTH + x == first + STATIONS.get(rid, (0, 0, -1))[2]]
-    if not long_stops:
-        return []
-    x = STATIONS[rid][2] + LOCO[0][1]
-    west = min(x, FREIGHT_AT[rid] + LOCO[0][1] - SHORTER) if rid in FREIGHT_AT else x
-    return [entity("CameraZone", west - 160, 0, x - west + 860, RAIL, id=f"{rid}_loco_view", name="the locomotive on its feet",
-                   mode="Default", priority=1, easing_hz=1.4, zoom=2.35, target_offset_y=-225.0)]
+    return [loco_view(rid, STATIONS[rid][2] + LOCO[0][1], RAIL)] if long_stops else []
+
+
+def person(who, car, x, floor, facing, **fields):
+    """Someone on a train: they ride on `car`."""
+    return entity("NpcSpawn", x - 14, floor - 48, 28, 48, character_id=f"npc_frontier_{who}", dialogue_id=f"frontier_{who}",
+                  prompt="Talk", rides=car, facing=facing, **fields)
 
 
 def passengers(rid):
-    """The people in the first coach of each train that begins here."""
+    """The people in the first coach of each train that begins here, and its
+    conductor in the second."""
     made = []
     for line in LINES:
         if line.begins != rid:
             continue
         coach = line.places()[0][0]
         for who, along, facing in PASSENGERS[line.name]:
-            made.append(entity("NpcSpawn", coach + along - 14, FLOOR - 48, 28, 48, character_id=f"npc_frontier_{who}",
-                               dialogue_id=f"frontier_{who}", prompt="Talk", rides=f"{line.name}_coach_1",
-                               pose="chair_sit_idle", facing=facing))
+            made.append(person(who, f"{line.name}_coach_1", coach + along, FLOOR, facing, pose="chair_sit_idle"))
+        made.append(person(CONDUCTORS[line.name], f"{line.name}_coach_2", coach + 608 + 110, FLOOR, "Left"))
     return made
+
+
+def low_bridge(name, x, down=0):
+    """A low bridge, and the ropes that warn of it on each side."""
+    return [prop(f"low_bridge_{x}", "frontier_line_low_bridge", x - 80, 340 + down, 160, 380),
+            hidden(f"{name}_low_bridge_{x}", x - 66, BRIDGE_TOP + down, 132, BRIDGE_FOOT - BRIDGE_TOP, one_way=False),
+            *(prop(f"telltale_{at}", "frontier_line_telltale", at - 84, 348 + down, 148, 372) for at in (x - WARNING, x + WARNING))]
+
+
+def mail_crane(x, kind, down=0):
+    return [prop(f"mail_crane_{x}", "frontier_line_mail_crane", x - 41, 336 + down, 92, 384),
+            entity("PickupSpawn", x - 12, 392 + down, 24, 24, name="a bag on the mail crane", kind=kind, respawn="Never")]
 
 
 def trackside(rid):
     """The low bridges with their warning ropes, and the mail cranes."""
-    here, made = TRACKSIDE.get(rid, {}), []
-    for x in here.get("bridges", ()):
-        made += [prop(f"low_bridge_{x}", "frontier_line_low_bridge", x - 80, 340, 160, 380),
-                 hidden(f"{rid}_low_bridge_{x}", x - 66, BRIDGE_TOP, 132, BRIDGE_FOOT - BRIDGE_TOP, one_way=False)]
-        made += [prop(f"telltale_{at}", "frontier_line_telltale", at - 84, 348, 148, 372) for at in (x - WARNING, x + WARNING)]
-    for x, kind in here.get("mail", ()):
-        made += [prop(f"mail_crane_{x}", "frontier_line_mail_crane", x - 41, 336, 92, 384),
-                 entity("PickupSpawn", x - 12, 392, 24, 24, name="a bag on the mail crane", kind=kind, respawn="Never")]
-    return made
+    here = TRACKSIDE.get(rid, {})
+    return [part for x in here.get("bridges", ()) for part in low_bridge(rid, x)] + \
+           [part for x, kind in here.get("mail", ()) for part in mail_crane(x, kind)]
 
 
 def closed(line):
@@ -464,20 +401,22 @@ def platform(rid):
     ]
 
 
-def halt_steps(rid):
-    """The crate between the rails and each end of a halt. A walker on the
+def step(name, at, down=0):
+    """The crate between the rails and the end of a halt. A walker on the
     rails goes up over the halt, not under it."""
+    return [prop(f"{name}_step", "frontier_loose_crate", at, RAIL + down - 64, 64, 64),
+            hidden(f"{name}_step_top", at, RAIL + down - 64, 64, 64, one_way=False)]
+
+
+def halt_steps(rid):
     x, w, _ = STATIONS[rid]
-    return [part for side, at in (("west", x - 64), ("east", x + w)) for part in (
-        prop(f"halt_step_{side}", "frontier_loose_crate", at, RAIL - 64, 64, 64),
-        hidden(f"{rid}_halt_step_{side}", at, RAIL - 64, 64, 64, one_way=False),
-    )]
+    return [*step(f"{rid}_west", x - 64), *step(f"{rid}_east", x + w)]
 
 
 def railway(rid, begin=None):
     """What the stretch has of the railway. `begin` is where a visit starts, as
     (x, floor), in a stretch with no station; else it is on the rails."""
-    return [*line_way(rid, begin), *trackside(rid), *second_track(rid), *trains(rid), *freight(rid), *loco_views(rid),
+    return [*line_way(rid, begin), *trackside(rid), *trains(rid), *loco_views(rid),
             *passengers(rid)]
 
 
