@@ -57,6 +57,25 @@ SURFACES = (
     ("engine_boiler", 2638, 528, 300, "none"),
 )
 
+#: The locomotive at the east end of the Siding line is the Train Robber's kin:
+#: a robot that stands up at each long stop (`frontier_line_robber.py`). It
+#: waits until nobody is on it: `drop` or `crush` here changes that.
+ROBBER = (
+    ("robber_tender", 2291, 502, 113, "none"),
+    ("robber", 2391, 448, 142, "frontier_line_robber"),
+    ("robber_boiler", 2533, 544, 194, "none"),
+    ("robber_head", 2727, 527, 101, "none"),
+)
+ROBBER_RIDERS = "wait"
+
+
+def surfaces(line):
+    """The surfaces of the line's train: which engine is at its east end."""
+    if line.name != "frontier_siding_line":
+        return SURFACES
+    return tuple(one for one in SURFACES if one[0] not in ("engine", "engine_hatch", "engine_cab", "engine_boiler")) + ROBBER
+
+
 #: The stretches of the belt's stage, from west to east. The Number 9 is
 #: parked between the last and the first.
 STRETCHES = (
@@ -165,8 +184,11 @@ def trains(rid):
         if line.begins != rid:
             continue
         places = line.places()
-        for name, x, top, w, visual in SURFACES:
+        for name, x, top, w, visual in surfaces(line):
             car = f"{line.name}_{name}"
+            act = {}
+            if name.startswith("robber"):
+                act = {"stands_up": f"{line.name}_robber transform robot_idle revert 3.2 {ROBBER_RIDERS}"}
             points = ";".join(f"{at + x + w // 2},{top + 8},{wait}" for at, wait in places)
             # The box is where the editor shows the car; in play the clock says.
             shown = max(0, places[0][0] + x)
@@ -174,9 +196,20 @@ def trains(rid):
                 entity("KinematicPath", shown, top, 16, 16, name=f"{line.name} {name} path", id=f"{car}_path",
                        points=points, speed=line.speed, mode="Shuttle"),
                 entity("MovingPlatform", shown, top, w, 16, id=car, name=f"{line.name} {name}",
-                       path_id=f"{car}_path", one_way=True, visual=LOOKS.get(car, visual)),
+                       path_id=f"{car}_path", one_way=True, visual=LOOKS.get(car, visual), **act),
             ]
     return made
+
+
+def robber_views(rid):
+    """Where the Siding line's locomotive has time to stand up, the view looks
+    up: it is 600 high on its feet."""
+    line = LINES[0]
+    if rid not in (line.stops[0][0], line.stops[-1][0]):
+        return []
+    x = STATIONS[rid][2] + ROBBER[0][1]
+    return [entity("CameraZone", x - 160, 0, 860, RAIL, id=f"{rid}_robber_view", name="the locomotive on its feet",
+                   mode="Default", priority=1, easing_hz=1.4, zoom=2.35, target_offset_y=-225.0)]
 
 
 def passengers(rid):
@@ -295,7 +328,7 @@ def halt_steps(rid):
 def railway(rid, begin=None):
     """What the stretch has of the railway. `begin` is where a visit starts, as
     (x, floor), in a stretch with no station; else it is on the rails."""
-    return [*line_way(rid, begin), *trackside(rid), *trains(rid), *passengers(rid)]
+    return [*line_way(rid, begin), *trackside(rid), *trains(rid), *robber_views(rid), *passengers(rid)]
 
 
 def line_way(rid, begin=None):
