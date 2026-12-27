@@ -1,0 +1,344 @@
+{
+  "schema": "ambition.room_overrides.v1",
+  "rooms": {
+    "math_cafe": [
+      {
+        "op": "add",
+        "iid": "DebugLabel-218694",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            262,
+            383
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "cafe_peggy",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-218695",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            332,
+            383
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "cafe_victor",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-218696",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            430,
+            383
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "cafe_olivia",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-218697",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            452,
+            383
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "cafe_lovelace",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-218698",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            590,
+            383
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "cafe_leib",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-218699",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            440,
+            383
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "cafe_hypatia",
+            "text": ""
+          }
+        }
+      }
+    ],
+    "math_hotel_lobby": [
+      {
+        "op": "add",
+        "entity": {
+          "type": "Prop",
+          "px": [
+            112,
+            452
+          ],
+          "size": [
+            105,
+            60
+          ],
+          "fields": {
+            "name": "peggy_bed",
+            "kind": "math_hotel_bed_single_cream",
+            "draw": "Structure",
+            "breakable": false
+          }
+        },
+        "iid": "Prop-218711"
+      },
+      {
+        "op": "add",
+        "entity": {
+          "type": "Prop",
+          "px": [
+            770,
+            452
+          ],
+          "size": [
+            105,
+            60
+          ],
+          "fields": {
+            "name": "victor_bed",
+            "kind": "math_hotel_bed_single_blue",
+            "draw": "Structure",
+            "breakable": false
+          }
+        },
+        "iid": "Prop-218712"
+      }
+    ],
+    "math_observatory": [
+      {
+        "op": "add",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            400,
+            639
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "hypatia_telescope",
+            "text": ""
+          }
+        },
+        "iid": "DebugLabel-218710"
+      }
+    ],
+    "math_surveyors_office": [
+      {
+        "op": "add",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            1000,
+            383
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "lovelace_night",
+            "text": ""
+          }
+        },
+        "iid": "DebugLabel-218706"
+      },
+      {
+        "op": "add",
+        "entity": {
+          "type": "Prop",
+          "px": [
+            740,
+            324
+          ],
+          "size": [
+            105,
+            60
+          ],
+          "fields": {
+            "name": "olivia_bed",
+            "kind": "math_hotel_bed_single_cream",
+            "draw": "Structure",
+            "breakable": false
+          }
+        },
+        "iid": "Prop-218707"
+      },
+      {
+        "op": "add",
+        "entity": {
+          "type": "Prop",
+          "px": [
+            848,
+            324
+          ],
+          "size": [
+            105,
+            60
+          ],
+          "fields": {
+            "name": "leib_bed",
+            "kind": "math_hotel_bed_single_blue",
+            "draw": "Structure",
+            "breakable": false
+          }
+        },
+        "iid": "Prop-218708"
+      },
+      {
+        "op": "add",
+        "entity": {
+          "type": "Prop",
+          "px": [
+            956,
+            324
+          ],
+          "size": [
+            105,
+            60
+          ],
+          "fields": {
+            "name": "lovelace_bed",
+            "kind": "math_hotel_bed_single_cream",
+            "draw": "Structure",
+            "breakable": false
+          }
+        },
+        "iid": "Prop-218709"
+      }
+    ],
+    "math_town_street": [
+      {
+        "op": "set",
+        "iid": "NpcSpawn-214877",
+        "kind": "NpcSpawn",
+        "at": [
+          680,
+          1216
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-214878",
+        "kind": "NpcSpawn",
+        "at": [
+          1040,
+          1216
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-214879",
+        "kind": "NpcSpawn",
+        "at": [
+          1420,
+          1216
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-208039",
+        "kind": "NpcSpawn",
+        "at": [
+          1820,
+          960
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-208040",
+        "kind": "NpcSpawn",
+        "at": [
+          2520,
+          720
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-208041",
+        "kind": "NpcSpawn",
+        "at": [
+          2940,
+          496
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ]
+  }
+}

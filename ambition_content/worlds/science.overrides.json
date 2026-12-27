@@ -1,4 +1,75 @@
 {
   "schema": "ambition.room_overrides.v1",
-  "rooms": {}
+  "rooms": {
+    "eureka_coil_lab": [
+      {
+        "op": "set",
+        "iid": "NpcSpawn-410910",
+        "kind": "NpcSpawn",
+        "at": [
+          734,
+          436
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-410911",
+        "kind": "NpcSpawn",
+        "at": [
+          824,
+          444
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ],
+    "eureka_observatory": [
+      {
+        "op": "add",
+        "entity": {
+          "type": "Prop",
+          "px": [
+            368,
+            918
+          ],
+          "size": [
+            104,
+            42
+          ],
+          "fields": {
+            "name": "nikobolt_cot",
+            "kind": "lodging_cot_rust",
+            "draw": "Structure",
+            "breakable": false
+          }
+        },
+        "iid": "Prop-412912"
+      },
+      {
+        "op": "add",
+        "entity": {
+          "type": "Prop",
+          "px": [
+            548,
+            918
+          ],
+          "size": [
+            104,
+            42
+          ],
+          "fields": {
+            "name": "coulomba_cot",
+            "kind": "lodging_cot_slate",
+            "draw": "Structure",
+            "breakable": false
+          }
+        },
+        "iid": "Prop-412913"
+      }
+    ]
+  }
 }

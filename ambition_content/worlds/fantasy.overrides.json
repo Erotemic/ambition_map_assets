@@ -1,6 +1,528 @@
 {
   "schema": "ambition.room_overrides.v1",
   "rooms": {
+    "brackenford_cooperage": [
+      {
+        "op": "add",
+        "iid": "DebugLabel-129393",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            653,
+            351
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "fantasy_cooper_post",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-129394",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            760,
+            351
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "fantasy_cooper_round",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-129395",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            653,
+            351
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "fantasy_cooper_night",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-129396",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            388,
+            351
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "gnome_tinker_post",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-129397",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            280,
+            351
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "gnome_tinker_round",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-129398",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            388,
+            351
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "gnome_tinker_night",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-111545",
+        "kind": "NpcSpawn",
+        "at": [
+          637,
+          300
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-111546",
+        "kind": "NpcSpawn",
+        "at": [
+          372,
+          310
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      },
+      {
+        "op": "add",
+        "entity": {
+          "type": "Prop",
+          "px": [
+            164,
+            302
+          ],
+          "size": [
+            104,
+            50
+          ],
+          "fields": {
+            "name": "cooper_bed",
+            "kind": "fantasy_home_bed_blue",
+            "draw": "Structure",
+            "breakable": false
+          }
+        },
+        "iid": "Prop-129401"
+      },
+      {
+        "op": "add",
+        "entity": {
+          "type": "Prop",
+          "px": [
+            330,
+            302
+          ],
+          "size": [
+            104,
+            50
+          ],
+          "fields": {
+            "name": "tinker_bed",
+            "kind": "fantasy_home_bed_red",
+            "draw": "Structure",
+            "breakable": false
+          }
+        },
+        "iid": "Prop-129402"
+      }
+    ],
+    "brackenford_cottage": [
+      {
+        "op": "add",
+        "iid": "DebugLabel-129385",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            760,
+            351
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "fantasy_broker_night",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-129386",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            544,
+            351
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "gnome_forager_night",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-111490",
+        "kind": "NpcSpawn",
+        "at": [
+          744,
+          300
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-111491",
+        "kind": "NpcSpawn",
+        "at": [
+          528,
+          314
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      },
+      {
+        "op": "add",
+        "entity": {
+          "type": "Prop",
+          "px": [
+            142,
+            302
+          ],
+          "size": [
+            104,
+            50
+          ],
+          "fields": {
+            "name": "broker_bed",
+            "kind": "fantasy_home_bed_green",
+            "draw": "Structure",
+            "breakable": false
+          }
+        },
+        "iid": "Prop-129399"
+      },
+      {
+        "op": "add",
+        "entity": {
+          "type": "Prop",
+          "px": [
+            250,
+            302
+          ],
+          "size": [
+            104,
+            50
+          ],
+          "fields": {
+            "name": "forager_bed",
+            "kind": "fantasy_home_bed_red",
+            "draw": "Structure",
+            "breakable": false
+          }
+        },
+        "iid": "Prop-129400"
+      }
+    ],
+    "brackenford_inn": [
+      {
+        "op": "add",
+        "iid": "DebugLabel-129387",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            400,
+            351
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "fantasy_cooper_evening",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-129388",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            470,
+            351
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "gnome_tinker_evening",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-129389",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            540,
+            351
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "fantasy_broker_evening",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-129390",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            610,
+            351
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "gnome_forager_evening",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-129391",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            910,
+            351
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "dwarf_innkeeper_post",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-129392",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            1000,
+            351
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "dwarf_innkeeper_round",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-112128",
+        "kind": "NpcSpawn",
+        "at": [
+          894,
+          301
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ],
+    "fantasy_brackenford": [
+      {
+        "op": "add",
+        "iid": "DebugLabel-129381",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            1400,
+            415
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "fantasy_broker_post",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-129382",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            1300,
+            415
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "fantasy_broker_round",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-129383",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            420,
+            415
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "gnome_forager_post",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-129384",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            320,
+            415
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "gnome_forager_round",
+            "text": ""
+          }
+        }
+      }
+    ],
+    "hobford_downtown": [
+      {
+        "op": "set",
+        "iid": "NpcSpawn-116678",
+        "kind": "NpcSpawn",
+        "at": [
+          1064,
+          472
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ],
+    "hobford_gate_goods": [
+      {
+        "op": "set",
+        "iid": "NpcSpawn-111302",
+        "kind": "NpcSpawn",
+        "at": [
+          697,
+          299
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ],
     "intro_barrow_bone_choir": [
       {
         "op": "field",
@@ -34,6 +556,20 @@
         "op": "field",
         "name": "darkness",
         "value": 28
+      }
+    ],
+    "intro_high_meadow": [
+      {
+        "op": "set",
+        "iid": "NpcSpawn-116544",
+        "kind": "NpcSpawn",
+        "at": [
+          1704,
+          1232
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
       }
     ],
     "intro_hobford": [
@@ -75,6 +611,56 @@
           190,
           1242
         ]
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-107593",
+        "kind": "NpcSpawn",
+        "at": [
+          984,
+          1232
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-114268",
+        "kind": "NpcSpawn",
+        "at": [
+          584,
+          1232
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-114271",
+        "kind": "NpcSpawn",
+        "at": [
+          1451,
+          934
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ],
+    "intro_millstream": [
+      {
+        "op": "set",
+        "iid": "NpcSpawn-106154",
+        "kind": "NpcSpawn",
+        "at": [
+          1424,
+          464
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
       }
     ]
   }

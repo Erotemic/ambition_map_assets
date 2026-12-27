@@ -1,10 +1,558 @@
 {
   "schema": "ambition.room_overrides.v1",
   "rooms": {
+    "frontier_capital_lobby_arcade_clothier": [
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525475",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            740,
+            424
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "capital_clothier_shelf",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525476",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            962,
+            424
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "capital_clothier_across",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1522981",
+        "kind": "NpcSpawn",
+        "at": [
+          356,
+          384
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ],
+    "frontier_capital_lobby_arcade_corner_store": [
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525481",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            100,
+            424
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "capital_shopkeeper_shelf",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525482",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            460,
+            424
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "capital_shopkeeper_across",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1523108",
+        "kind": "NpcSpawn",
+        "at": [
+          286,
+          384
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ],
+    "frontier_capital_lobby_arcade_grocer": [
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525473",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            190,
+            424
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "capital_grocer_shelf",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525474",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            900,
+            424
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "capital_grocer_across",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1522941",
+        "kind": "NpcSpawn",
+        "at": [
+          356,
+          384
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ],
+    "frontier_capital_lobby_arcade_lodging": [
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525477",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            246,
+            424
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "capital_landlady_shelf",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525478",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            400,
+            424
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "capital_landlady_across",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1523026",
+        "kind": "NpcSpawn",
+        "at": [
+          124,
+          384
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ],
+    "frontier_capital_lobby_arcade_metal_shop": [
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525479",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            200,
+            424
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "capital_tinsmith_shelf",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525480",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            688,
+            424
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "capital_tinsmith_across",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1523066",
+        "kind": "NpcSpawn",
+        "at": [
+          340,
+          384
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ],
+    "frontier_capital_lobby_rail_workers_artisan": [
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525485",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            196,
+            424
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "capital_potter_shelf",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525486",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            706,
+            424
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "capital_potter_across",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1523189",
+        "kind": "NpcSpawn",
+        "at": [
+          366,
+          384
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ],
+    "frontier_capital_lobby_ward_1_upper_shop": [
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525483",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            116,
+            424
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "capital_bookseller_shelf",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525484",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            890,
+            424
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "capital_bookseller_across",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1523151",
+        "kind": "NpcSpawn",
+        "at": [
+          346,
+          384
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ],
+    "frontier_capital_market": [
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1510419",
+        "kind": "NpcSpawn",
+        "at": [
+          616,
+          578
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ],
+    "frontier_capital_salvage": [
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1510436",
+        "kind": "NpcSpawn",
+        "at": [
+          1042,
+          572
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ],
+    "frontier_capital_terminus": [
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1510401",
+        "kind": "NpcSpawn",
+        "at": [
+          892,
+          574
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ],
+    "frontier_capital_workshop": [
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1519425",
+        "kind": "NpcSpawn",
+        "at": [
+          380,
+          1003
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1519428",
+        "kind": "NpcSpawn",
+        "at": [
+          871,
+          1008
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1523530",
+        "kind": "NpcSpawn",
+        "at": [
+          683,
+          448
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ],
+    "frontier_clinker_row": [
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525522",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            1200,
+            575
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "west_laundress_post",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525523",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            1120,
+            575
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "west_laundress_round",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1509100",
+        "kind": "NpcSpawn",
+        "at": [
+          1184,
+          512
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ],
+    "frontier_clinker_works": [
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525520",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            1700,
+            639
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "west_crane_driver_post",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525521",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            1600,
+            639
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "west_crane_driver_round",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1509082",
+        "kind": "NpcSpawn",
+        "at": [
+          1684,
+          576
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ],
     "frontier_clinker_yard": [
       {
         "op": "add",
-        "iid": "DebugLabel-1526580",
+        "iid": "DebugLabel-1525518",
         "entity": {
           "type": "DebugLabel",
           "px": [
@@ -17,14 +565,13 @@
           ],
           "fields": {
             "name": "west_yardmaster_post",
-            "category": "Custom",
             "text": ""
           }
         }
       },
       {
         "op": "add",
-        "iid": "DebugLabel-1526581",
+        "iid": "DebugLabel-1525519",
         "entity": {
           "type": "DebugLabel",
           "px": [
@@ -37,7 +584,6 @@
           ],
           "fields": {
             "name": "west_yardmaster_round",
-            "category": "Custom",
             "text": ""
           }
         }
@@ -53,6 +599,703 @@
         "fields": {
           "brain_override": "walks_to_town"
         }
+      }
+    ],
+    "frontier_landing_pad": [
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525493",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            700,
+            639
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "west_clerk_post",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525494",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            800,
+            639
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "west_clerk_round",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1508796",
+        "kind": "NpcSpawn",
+        "at": [
+          684,
+          576
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ],
+    "frontier_lie_down_inn": [
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525512",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            420,
+            511
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "west_station_agent_evening",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525513",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            520,
+            511
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "west_mechanic_evening",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525514",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            300,
+            511
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "west_innkeeper_post",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525515",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            220,
+            511
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "west_innkeeper_round",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1508970",
+        "kind": "NpcSpawn",
+        "at": [
+          284,
+          448
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ],
+    "frontier_livery": [
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525502",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            400,
+            511
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "west_clerk_night",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525503",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            470,
+            511
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "west_foreman_night",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525504",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            540,
+            511
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "west_crane_driver_night",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525505",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            610,
+            511
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "west_yardmaster_night",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525506",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            300,
+            511
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "west_liveryman_post",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525507",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            200,
+            511
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "west_liveryman_round",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1508829",
+        "kind": "NpcSpawn",
+        "at": [
+          284,
+          448
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      },
+      {
+        "op": "add",
+        "entity": {
+          "type": "Prop",
+          "px": [
+            244,
+            470
+          ],
+          "size": [
+            104,
+            42
+          ],
+          "fields": {
+            "name": "clerk_cot",
+            "kind": "lodging_cot_slate",
+            "draw": "Structure",
+            "breakable": false
+          }
+        },
+        "iid": "Prop-1526582"
+      },
+      {
+        "op": "add",
+        "entity": {
+          "type": "Prop",
+          "px": [
+            352,
+            470
+          ],
+          "size": [
+            104,
+            42
+          ],
+          "fields": {
+            "name": "yardmaster_cot",
+            "kind": "lodging_cot_rust",
+            "draw": "Structure",
+            "breakable": false
+          }
+        },
+        "iid": "Prop-1526583"
+      },
+      {
+        "op": "add",
+        "entity": {
+          "type": "Prop",
+          "px": [
+            570,
+            470
+          ],
+          "size": [
+            104,
+            42
+          ],
+          "fields": {
+            "name": "foreman_cot",
+            "kind": "lodging_cot_canvas",
+            "draw": "Structure",
+            "breakable": false
+          }
+        },
+        "iid": "Prop-1526584"
+      },
+      {
+        "op": "add",
+        "entity": {
+          "type": "Prop",
+          "px": [
+            872,
+            470
+          ],
+          "size": [
+            104,
+            42
+          ],
+          "fields": {
+            "name": "crane_driver_cot",
+            "kind": "lodging_cot_moss",
+            "draw": "Structure",
+            "breakable": false
+          }
+        },
+        "iid": "Prop-1526585"
+      }
+    ],
+    "frontier_refinery": [
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525508",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            290,
+            831
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "west_foreman_post",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525509",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            390,
+            831
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "west_foreman_round",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1508846",
+        "kind": "NpcSpawn",
+        "at": [
+          274,
+          768
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ],
+    "frontier_siding_station": [
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525510",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            900,
+            607
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "west_station_agent_post",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525511",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            980,
+            607
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "west_station_agent_round",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1508936",
+        "kind": "NpcSpawn",
+        "at": [
+          884,
+          544
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ],
+    "frontier_sprocket_row": [
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525516",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            760,
+            639
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "west_mechanic_post",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525517",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            860,
+            639
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "west_mechanic_round",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1509005",
+        "kind": "NpcSpawn",
+        "at": [
+          744,
+          576
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ],
+    "frontier_wet_whistle": [
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525495",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            420,
+            511
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "west_clerk_evening",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525496",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            520,
+            511
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "west_foreman_evening",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525497",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            640,
+            511
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "west_laundress_evening",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525498",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            250,
+            511
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "west_crane_driver_evening",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525499",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            310,
+            511
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "west_yardmaster_evening",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525500",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            884,
+            511
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "west_barkeep_post",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1525501",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            820,
+            511
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "west_barkeep_round",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1508812",
+        "kind": "NpcSpawn",
+        "at": [
+          868,
+          448
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      },
+      {
+        "op": "add",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            456,
+            511
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "west_laundress_night",
+            "text": ""
+          }
+        },
+        "iid": "DebugLabel-1526580"
+      },
+      {
+        "op": "add",
+        "entity": {
+          "type": "Prop",
+          "px": [
+            404,
+            470
+          ],
+          "size": [
+            104,
+            42
+          ],
+          "fields": {
+            "name": "laundress_cot",
+            "kind": "lodging_cot_plum",
+            "draw": "Structure",
+            "breakable": false
+          }
+        },
+        "iid": "Prop-1526581"
       }
     ]
   }
