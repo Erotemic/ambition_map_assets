@@ -2200,6 +2200,7 @@ def hotel_square():
         framed("hotel_east_orangery", "math_grand_hotel_orangery", 1240, STREET_Y - 166),
         framed("hotel_front", "math_grand_hotel_front", HOTEL_DOOR_X - 628, STREET_Y - 472),
         framed("hotel_portico", "math_grand_hotel_portico", portico_x, STREET_Y - 224),
+        framed("hotel_doors", "math_grand_hotel_doors", portico_x + 147, STREET_Y - 100),
         line("hotel_entry_steps", [(portico_x + 64, STREET_Y), (portico_x + 102, HOTEL_THRESHOLD_Y),
                                   (portico_x + 318, HOTEL_THRESHOLD_Y), (portico_x + 356, STREET_Y)]),
         door(f"{LOBBY}_street", "into Hylbert’s Hotel", HOTEL_DOOR_X - 53, HOTEL_THRESHOLD_Y,

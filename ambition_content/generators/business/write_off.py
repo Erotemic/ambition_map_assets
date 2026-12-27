@@ -31,7 +31,7 @@ def quarter(street, street_zone):
     w, h = ROOMS_AT[QUARTER][1]
     return [
         *bays("slum_back", 0, 32, 640, 4),
-        art("slum_west", 108, 362), art("slum_east", 1688, 326), art("pawn_front", 548, 636), art("pawn_sign", 1086, 786),
+        art("slum_west", 108, 362), art("slum_east", 1688, 326), art("pawn_front", 548, 636), art("pawn_door", 913, 885), art("pawn_sign", 1086, 786),
         art("slum_linen", 462, 470), art("slum_drip", 1190, 828), art("slum_drip", 2330, 640), on("slum_shack", 2292, G), on("slum_rubbish", 1110, G),
         *[on("street_lamp", x, G) for x in (52, 1620)],
         solid("ground", 0, G, w, h - G), solid("west_wall", 0, 32, WALL, G - 96 - 32), solid("east_wall", w - WALL, 32, WALL, G - 32),
