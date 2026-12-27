@@ -66,6 +66,7 @@ from district_kit import HALL_OF_BOSSES_LDTK, WALL, WORLDS, add_entities, breaka
 import capital  # noqa: E402
 import capital_wards  # noqa: E402
 import gates  # noqa: E402
+import high_belt  # noqa: E402
 import high_country  # noqa: E402
 import brine_mills  # noqa: E402
 import gate_night  # noqa: E402
@@ -143,6 +144,7 @@ ROOMS_AT = {
     LOOKOUT: ((9200, -960), (1600, 640)),
     high_country.RID: (high_country.AT, (high_country.WIDTH, high_country.HEIGHT)),
     brine_mills.RID: (brine_mills.AT, (brine_mills.WIDTH, brine_mills.HEIGHT)),
+    high_belt.RID: (high_belt.AT, (high_belt.WIDTH, high_belt.HEIGHT)),
     night_mail.RID: (night_mail.AT, (night_mail.WIDTH, night_mail.HEIGHT)),
     gate_night.RID: (gate_night.AT, (gate_night.WIDTH, gate_night.HEIGHT)),
     HALL_CORRAL: ((0, 0), (1600, 640)),
@@ -660,6 +662,7 @@ def saddle_lookout():
         edge("lookout_east", "on over the canyon", w - WALL, top, high_country.RID, "high_country_west"),
         edge("lookout_from_corral", "down to the corral", 0, low, CORRAL, "corral_to_lookout"),
         start(rid, 120, low),
+        *high_belt.foot(rid, 162, low),
         solid("mesa_shelf", 0, low, 480, h - low),
         slope("summit_path", 480, low, 800, top),
         solid("summit", 800, top, w - 800, h - top),
@@ -679,6 +682,13 @@ def high_road():
     return rid, room(rid, [*e, *blurb(rid, 2800)], at=high_country.AT, size=(high_country.WIDTH, high_country.HEIGHT), biome="frontier",
                      music="halfway_siding", bg=BG, title="The High Country", generator=GENERATOR, dangerous=True, zoom=2.0,
                      extra='\n    backdrop: "frontier_rail_belt",')
+
+
+def high_line():
+    rid = high_belt.RID
+    return rid, room(rid, [*high_belt.entities(), *blurb(rid, 3700)], at=high_belt.AT, size=(high_belt.WIDTH, high_belt.HEIGHT),
+                     biome=high_belt.BIOME, music="halfway_siding", bg="#1e1446", title="The High Belt", generator=GENERATOR, dangerous=True, zoom=2.0,
+                     extra='\n    backdrop: "frontier_orbit",')
 
 
 def night_mail_train():
@@ -1286,7 +1296,7 @@ def clinker_railhead():
 SLICE_ROOMS = (siding_station, siding_street, lie_down_inn, siding_trestle, sprocket_row, freight_tail, freight_cars,
                rustler_head, clinker_works, clinker_yard, clinker_row, clinker_railhead)
 
-ROOMS = (wet_whistle, livery, landing_pad, main_street, refinery, ore_corral, saddle_lookout, high_road, mill_road, night_mail_train, gate_by_night, hall_corral, hall_box_car) + SLICE_ROOMS
+ROOMS = (wet_whistle, livery, landing_pad, main_street, refinery, ore_corral, saddle_lookout, high_road, mill_road, high_line, night_mail_train, gate_by_night, hall_corral, hall_box_car) + SLICE_ROOMS
 
 
 def hall_door(zone, name, at, room_id, entry, switch, switch_at, placement):

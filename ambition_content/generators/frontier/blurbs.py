@@ -31,6 +31,9 @@ BLURB = {
     "frontier_saddle_lookout": (
         "WHERE: the top of the east mesa, over the Leaden Saddle. WHEN: the afternoon after.",
         "FACT: from here the pass, the town and all three pads are in sight."),
+    "frontier_high_belt": (
+        "WHERE: the railway round the planet, above the air. WHEN: any hour; it is always night up here.",
+        "FACT: the belt does not fall because it goes all the way round. The lifts are what hold it steady."),
     "frontier_high_country": (
         "WHERE: the high country between the Leaden Saddle and the Capital. WHEN: the afternoon, with the wind up.",
         "FACT: a cave with more than one mouth breathes: air goes out by day and in by night. The Capital drinks from a flume that starts up here."),
