@@ -56,7 +56,7 @@ KW, RW, RH, FLOOR, ARCH = 2112, 1600, 576, 512, 112
 WEST, TOP = 44000, 1392
 STEPS = (("stool", 256, 448, 80), ("chest of drawers", 336, 384, 80), ("Garrett's shelf", 400, 320, 240), ("table", 1072, 416, 304))
 KITCHEN_ART = (
-    ("jean_kitchen_room", 0, 32), ("jean_kitchen_stool", 256, 442), ("jean_kitchen_drawers", 320, 374),
+    ("jean_kitchen_room", 0, 32), ("jean_finch_door", 24, 392), ("jean_kitchen_stool", 256, 442), ("jean_kitchen_drawers", 320, 374),
     ("jean_kitchen_shelf", 384, 248), ("jean_kitchen_pictures", 1058, 60), ("jean_kitchen_range", 1382, 58),
     ("jean_kitchen_table", 1056, 334), ("jean_kitchen_dresser", 1724, 148),
 )

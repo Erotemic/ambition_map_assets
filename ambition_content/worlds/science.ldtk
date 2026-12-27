@@ -11,7 +11,7 @@
 	"iid": "ambition-gnu-ton-handle-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 412710,
+	"nextUid": 412712,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -11790,7 +11790,7 @@
 			"identifier": "backdrop",
 			"doc": null,
 			"__type": "String",
-			"uid": 412677,
+			"uid": 412679,
 			"type": "F_String",
 			"isArray": false,
 			"canBeNull": true,
@@ -11862,7 +11862,7 @@
 					"id": "V_String",
 					"params": ["eureka"]
 				}] },
-				{ "__identifier": "backdrop", "__type": "String", "__value": "window_eureka", "__tile": null, "defUid": 412677, "realEditorValues": [{
+				{ "__identifier": "backdrop", "__type": "String", "__value": "window_eureka", "__tile": null, "defUid": 412679, "realEditorValues": [{
 					"id": "V_String",
 					"params": ["window_eureka"]
 				}] }
@@ -12506,7 +12506,7 @@
 							"__smartColor": "#9966CC",
 							"__worldX": 1960,
 							"__worldY": 9472,
-							"iid": "Prop-412695",
+							"iid": "Prop-412697",
 							"width": 60,
 							"height": 130,
 							"defUid": 4351,
@@ -12980,7 +12980,7 @@
 					"id": "V_String",
 					"params": ["eureka"]
 				}] },
-				{ "__identifier": "backdrop", "__type": "String", "__value": "window_eureka", "__tile": null, "defUid": 412677, "realEditorValues": [{
+				{ "__identifier": "backdrop", "__type": "String", "__value": "window_eureka", "__tile": null, "defUid": 412679, "realEditorValues": [{
 					"id": "V_String",
 					"params": ["window_eureka"]
 				}] }
@@ -13655,7 +13655,7 @@
 							"__smartColor": "#9966CC",
 							"__worldX": 4194,
 							"__worldY": 9451,
-							"iid": "Prop-412709",
+							"iid": "Prop-412711",
 							"width": 35,
 							"height": 37,
 							"defUid": 4351,
@@ -20670,7 +20670,11 @@
 									"id": "V_String",
 									"params": ["qed_door"]
 								}] },
-								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
+								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "SceneArt", "__tile": null, "defUid": 411026, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["SceneArt"]
+								}] }
 							]
 						},
 						{
@@ -20809,7 +20813,11 @@
 									"id": "V_String",
 									"params": ["lab_door"]
 								}] },
-								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
+								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "SceneArt", "__tile": null, "defUid": 411026, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["SceneArt"]
+								}] }
 							]
 						},
 						{
@@ -20907,6 +20915,96 @@
 									"id": "V_String",
 									"params": ["quad_lab_arcs"]
 								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [102,29],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 3498,
+							"__worldY": 7280,
+							"iid": "Prop-412677",
+							"width": 84,
+							"height": 112,
+							"defUid": 4351,
+							"px": [1642,464],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "quad_qed_glass_doors", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["quad_qed_glass_doors"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "quad_qed_glass_doors", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["quad_qed_glass_doors"]
+								}] },
+								{ "__identifier": "material", "__type": "String", "__value": null, "__tile": null, "defUid": 412099, "realEditorValues": [] },
+								{ "__identifier": "reward_amount", "__type": "Int", "__value": null, "__tile": null, "defUid": 412100, "realEditorValues": [] },
+								{ "__identifier": "reward_item", "__type": "String", "__value": null, "__tile": null, "defUid": 412101, "realEditorValues": [] },
+								{ "__identifier": "break_banner", "__type": "Bool", "__value": false, "__tile": null, "defUid": 412102, "realEditorValues": [] },
+								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 412103, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": false, "__tile": null, "defUid": 412104, "realEditorValues": [] },
+								{ "__identifier": "flip_y", "__type": "Bool", "__value": false, "__tile": null, "defUid": 412105, "realEditorValues": [] },
+								{ "__identifier": "max_hp", "__type": "Int", "__value": null, "__tile": null, "defUid": 412106, "realEditorValues": [] },
+								{ "__identifier": "respawn_seconds", "__type": "Float", "__value": null, "__tile": null, "defUid": 412107, "realEditorValues": [] },
+								{ "__identifier": "fracture_progress", "__type": "LocalEnum.FractureProgress", "__value": null, "__tile": null, "defUid": 412108, "realEditorValues": [] },
+								{ "__identifier": "reward", "__type": "LocalEnum.BreakableReward", "__value": null, "__tile": null, "defUid": 412109, "realEditorValues": [] },
+								{ "__identifier": "reward_trigger", "__type": "LocalEnum.BreakRewardTrigger", "__value": null, "__tile": null, "defUid": 412110, "realEditorValues": [] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 412112, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": null, "__tile": null, "defUid": 412114, "realEditorValues": [] },
+								{ "__identifier": "fracture_style", "__type": "LocalEnum.FractureStyle", "__value": null, "__tile": null, "defUid": 412136, "realEditorValues": [] },
+								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
+								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 412439, "realEditorValues": [] },
+								{ "__identifier": "support_base", "__type": "String", "__value": null, "__tile": null, "defUid": 412440, "realEditorValues": [] },
+								{ "__identifier": "blast_only", "__type": "Bool", "__value": false, "__tile": null, "defUid": 412441, "realEditorValues": [] },
+								{ "__identifier": "flip_x", "__type": "Bool", "__value": false, "__tile": null, "defUid": 412443, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [152,41],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 4288,
+							"__worldY": 7472,
+							"iid": "Prop-412678",
+							"width": 64,
+							"height": 112,
+							"defUid": 4351,
+							"px": [2432,656],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "quad_lab_doors", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["quad_lab_doors"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "quad_lab_doors", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["quad_lab_doors"]
+								}] },
+								{ "__identifier": "material", "__type": "String", "__value": null, "__tile": null, "defUid": 412099, "realEditorValues": [] },
+								{ "__identifier": "reward_amount", "__type": "Int", "__value": null, "__tile": null, "defUid": 412100, "realEditorValues": [] },
+								{ "__identifier": "reward_item", "__type": "String", "__value": null, "__tile": null, "defUid": 412101, "realEditorValues": [] },
+								{ "__identifier": "break_banner", "__type": "Bool", "__value": false, "__tile": null, "defUid": 412102, "realEditorValues": [] },
+								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 412103, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": false, "__tile": null, "defUid": 412104, "realEditorValues": [] },
+								{ "__identifier": "flip_y", "__type": "Bool", "__value": false, "__tile": null, "defUid": 412105, "realEditorValues": [] },
+								{ "__identifier": "max_hp", "__type": "Int", "__value": null, "__tile": null, "defUid": 412106, "realEditorValues": [] },
+								{ "__identifier": "respawn_seconds", "__type": "Float", "__value": null, "__tile": null, "defUid": 412107, "realEditorValues": [] },
+								{ "__identifier": "fracture_progress", "__type": "LocalEnum.FractureProgress", "__value": null, "__tile": null, "defUid": 412108, "realEditorValues": [] },
+								{ "__identifier": "reward", "__type": "LocalEnum.BreakableReward", "__value": null, "__tile": null, "defUid": 412109, "realEditorValues": [] },
+								{ "__identifier": "reward_trigger", "__type": "LocalEnum.BreakRewardTrigger", "__value": null, "__tile": null, "defUid": 412110, "realEditorValues": [] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 412112, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": null, "__tile": null, "defUid": 412114, "realEditorValues": [] },
+								{ "__identifier": "fracture_style", "__type": "LocalEnum.FractureStyle", "__value": null, "__tile": null, "defUid": 412136, "realEditorValues": [] },
+								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
+								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 412439, "realEditorValues": [] },
+								{ "__identifier": "support_base", "__type": "String", "__value": null, "__tile": null, "defUid": 412440, "realEditorValues": [] },
+								{ "__identifier": "blast_only", "__type": "Bool", "__value": false, "__tile": null, "defUid": 412441, "realEditorValues": [] },
+								{ "__identifier": "flip_x", "__type": "Bool", "__value": false, "__tile": null, "defUid": 412443, "realEditorValues": [] }
 							]
 						}
 					]
