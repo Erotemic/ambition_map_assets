@@ -37,7 +37,7 @@ SUMMONS = "business_patents.summons"
 def street(records, records_zone, write_off, write_off_zone):
     w, h = ROOMS_AT[STREET][1]
     return [
-        art("exchange_front", 220, 828), art("exchange_ticker", 250, 940), art("patent_front", 1626, 620), art("hotel_front", 2316, 444),
+        art("exchange_front", 220, 828), art("exchange_doors", 590.8, 1032), art("exchange_ticker", 250, 940), art("patent_front", 1626, 620), art("patent_door", 1848, 1166), art("hotel_front", 2316, 444), art("hotel_doors", 2570, 1130),
         *[on("street_lamp", x, G) for x in (120, 1560, 2234)],
         solid("paving_west", 0, G, STAIR[0], h - G), solid("paving_east", STAIR[1], G, w - STAIR[1], h - G),
         solid("west_wall", 0, 0, WALL, G - 96), solid("east_wall", w - WALL, 0, WALL, G),

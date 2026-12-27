@@ -29,11 +29,14 @@ SCENERY = {
         # The quad between them (`targets/props/eureka_quad_props.py`).
         ("quad_raised_walk", 16, 536),
         ("quad_lecture_hall", 1430, 536),
+        ("quad_collider_doors", 1820, 664),
         ("quad_lab_front", 2330, 300),
+        ("quad_lab_doors", 2432, 656),
         ("eureka_patent_front", 662, 272),
         ("eureka_observatory_front", 2052, 208),
         # QED-TV on the terrace (`targets/props/eureka_qed_props.py`).
         ("quad_qed_front", 1600, 10),
+        ("quad_qed_glass_doors", 1642, 464),
         ("quad_cafe", 990, 480),
         ("quad_fountain", 1250, 600),
         # The manhole down to the steam plant (`eureka_plant_props.py`).

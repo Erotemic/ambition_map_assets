@@ -1046,8 +1046,11 @@ def freight_lift(floor, *, upper):
     low, high = "meadow_lift_up", "precinct_lift_down"
     return [
         piece("ga_lift_head" if upper else "ga_lift_shaft", x - 74, floor - (208 if upper else 512), name="freight lift"),
+        # The doors are a prop, which slides open.
+        object_art("ga_lift_doors", x - 34, floor, 68, 104),
         threshold(high if upper else low, "Lift to the meadow" if upper else "Lift to the freight gate",
-                  x, floor, LOW_MEADOW if upper else CLEARING, low if upper else high, "hobford_iron"),
+                  x, floor, LOW_MEADOW if upper else CLEARING, low if upper else high, "hobford_iron").replace(
+            'presentation: "SceneLabel"', 'presentation: "SceneArt"'),
         *slate("lift_destination", x, floor - 116, "MEADOW" if upper else "GA LIFT", 120),
     ]
 
@@ -3818,7 +3821,7 @@ def brackenford():
                   "cave_to_brackenford", "hobford_iron"),
         entity("PickupSpawn", 2152, g - 28, 24, 24, name="oil for the pass", kind="health:2"),
         hen(rid, 1, 957, g), hen(rid, 2, 1255, g),
-        *stake_board("brackenford_road_board", 2305, g, "BRACKENFORD", "BREAD AT THE INN"),
+        *stake_board("brackenford_road_board", 2480, g, "BRACKENFORD", "BREAD AT THE INN"),
         *stake_board("brackenford_west_board", 220, g, "THE OLD WATCH", "KEEP OUT OF THE PEN"),
         start(rid, 2400, g),
     ]
@@ -4063,7 +4066,8 @@ def reed_ferry():
         object_art("fantasy_market_canopy", 960, g, 198, 106),
         piece("hill_village_cottage", 680, g - 212),
         object_art("history_country_boat", 454, g, 176, 62),
-        object_art("fantasy_burial_entry", 1308, g, 204, 160),
+        # The arch of the mound is as wide as the door in it.
+        object_art("fantasy_burial_entry", 1232, g, 356, 172),
         threshold("ferry_to_chapel", "Descend to the chapel", 1410, g, REED_CHAPEL,
                   "chapel_to_ferry", "hobford_iron"),
         object_art("fantasy_shelter_face", 170, g, 200, 140),
