@@ -139,6 +139,16 @@ def unseen(line):
     return line.replace("fields: ( ", 'fields: ( color: "#00000000", ', 1)
 
 
+#: The speed of the belt that `springtime_belt` draws, px/s to the right. One
+#: loop of the picture (8 frames of 70 ms) takes the buds 56 px along.
+BELT_SPEED = 100.0
+
+
+def belt(name, x0, x1, y):
+    """A walk on a belt of the art: it takes what stands on it along."""
+    return covered(name, x0, x1, y).replace("fields: ( ", f"fields: ( belt_speed: {BELT_SPEED}, ", 1)
+
+
 def chest(name, reward, x, floor):
     return entity("ChestSpawn", x - 38, floor - 58, 76, 58, name=name, reward=reward)
 
@@ -384,7 +394,7 @@ def works():
         entity("LoadingZone", s0, 0, s1 - s0, 16, id="works_hatch", name="up the gardeners' hatch",
                activation="EdgeExit", target_room=GARDENS, target_zone="gardens_hatch", bidirectional=True),
         start(rid, 340, g),
-        *[covered(f"belt_{n}", x - 224, x + 224, g - 64) for n, x in enumerate((840, 1360, 1980))],
+        *[belt(f"belt_{n}", x - 224, x + 224, g - 64) for n, x in enumerate((840, 1360, 1980))],
         *[ledge(f"catwalk_{n}", x0, y, x1 - x0) for n, (x0, x1, y) in enumerate(CATWALK)],
         chest("the petal bonus", "currency:70", 1920, 320),
         enemy(rid, 1, "npc_fascist_enforcer", 760, g),
@@ -415,6 +425,10 @@ def main(argv):
         paths.append(path)
     if "--apply" not in argv:
         return 0
+    code, out = run("def", "update-entity", "OneWayPlatform", str(WORLD), "--add-field", "belt_speed:Float:", "--in-place")
+    if code and "already" not in out:
+        print(out)
+        return code
     if code := make_rooms(WORLD, paths, keep_position="--relayout" not in argv):
         return code
     for args in ((GARDENS, "Climbable", 1, SHAFT[0] + 16, G - 64, 32, H - G + 64),
