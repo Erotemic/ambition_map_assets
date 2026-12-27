@@ -11,7 +11,7 @@
 	"iid": "ambition-intro-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 129399,
+	"nextUid": 129401,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "GridVania",
@@ -3273,6 +3273,43 @@
 					"doc": null,
 					"__type": "String",
 					"uid": 119321,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
+				},
+				{
+					"identifier": "respawn",
+					"doc": null,
+					"__type": "String",
+					"uid": 129399,
 					"type": "F_String",
 					"isArray": false,
 					"canBeNull": true,
@@ -44312,35 +44349,6 @@
 							]
 						},
 						{
-							"__identifier": "EnemySpawn",
-							"__grid": [268,21],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FF6B6B",
-							"__worldX": 5890,
-							"__worldY": 3792,
-							"iid": "EnemySpawn-118334",
-							"width": 144,
-							"height": 64,
-							"defUid": 2008,
-							"px": [4290,336],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "salt_run_great_slug", "__tile": null, "defUid": 3018, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["salt_run_great_slug"]
-								}] },
-								{ "__identifier": "character_id", "__type": "String", "__value": "great_puppy_slug", "__tile": null, "defUid": 104930, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["great_puppy_slug"]
-								}] },
-								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReenter", "__tile": null, "defUid": 118250, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["OnRoomReenter"]
-								}] }
-							]
-						},
-						{
 							"__identifier": "BreakablePogoOrb",
 							"__grid": [260,21],
 							"__pivot": [0,0],
@@ -44702,6 +44710,44 @@
 								"id": "V_String",
 								"params": ["intro_salt_run_spawn"]
 							}] }]
+						},
+						{
+							"__identifier": "BossSpawn",
+							"__grid": [270,21],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#C77DFF",
+							"__worldX": 5928,
+							"__worldY": 3792,
+							"iid": "BossSpawn-129400",
+							"width": 244,
+							"height": 64,
+							"defUid": 2013,
+							"px": [4328,336],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "Great Puppy Slug", "__tile": null, "defUid": 3033, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Great Puppy Slug"]
+								}] },
+								{ "__identifier": "brain", "__type": "String", "__value": "PhaseScript:great_puppy_slug", "__tile": null, "defUid": 3034, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["PhaseScript:great_puppy_slug"]
+								}] },
+								{ "__identifier": "encounter_id", "__type": "String", "__value": "intro_salt_run_great_slug", "__tile": null, "defUid": 104967, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["intro_salt_run_great_slug"]
+								}] },
+								{ "__identifier": "respawn", "__type": "String", "__value": "OnRest", "__tile": null, "defUid": 129399, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRest"]
+								}] },
+								{ "__identifier": "fights_beside", "__type": "EntityRef", "__value": null, "__tile": null, "defUid": 113332, "realEditorValues": [] },
+								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6829, "realEditorValues": [] },
+								{ "__identifier": "present_when", "__type": "String", "__value": null, "__tile": null, "defUid": 119319, "realEditorValues": [] },
+								{ "__identifier": "wakes_when", "__type": "String", "__value": null, "__tile": null, "defUid": 119320, "realEditorValues": [] },
+								{ "__identifier": "arrives_in", "__type": "String", "__value": null, "__tile": null, "defUid": 119321, "realEditorValues": [] }
+							]
 						}
 					]
 				},
