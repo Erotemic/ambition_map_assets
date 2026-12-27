@@ -38,11 +38,11 @@ def street(records, records_zone, write_off, write_off_zone):
     w, h = ROOMS_AT[STREET][1]
     return [
         art("exchange_front", 220, 828), art("exchange_ticker", 250, 940), art("patent_front", 1626, 620), art("hotel_front", 2316, 444),
-        *[on("street_lamp", x, G, 136) for x in (120, 1560, 2234)],
+        *[on("street_lamp", x, G) for x in (120, 1560, 2234)],
         solid("paving_west", 0, G, STAIR[0], h - G), solid("paving_east", STAIR[1], G, w - STAIR[1], h - G),
         solid("west_wall", 0, 0, WALL, G - 96), solid("east_wall", w - WALL, 0, WALL, G),
         edge("exchange_to_records", "to Records & Processing", 0, G, records, records_zone),
-        ledge("stair_lid", STAIR[0], G, STAIR[1] - STAIR[0]), on("stair_rail", 1349, G, 60),
+        ledge("stair_lid", STAIR[0], G, STAIR[1] - STAIR[0]), on("stair_rail", 1349, G),
         floor_way("exchange_to_write_off", "down to the Write-Off", STAIR[0], h - 16, STAIR[1] - STAIR[0], write_off, write_off_zone),
         start(STREET, 160, G),
         # The Exchange: from the kiosk's counter and roof to the beam and the peak.
@@ -51,7 +51,7 @@ def street(records, records_zone, write_off, write_off_zone):
         # He has a claim, and few words for it.
         resident("npc_paul_diracula", "business_diracula", 1118, G, w=36, h=88),
         ledge("kiosk_counter", 1136, 1292, 192), ledge("kiosk_roof", 1144, 1168, 176), *walk("iron", "exchange_bracket", 1112, 1056, 96), ledge("exchange_beam", 236, 928, 868), ledge("exchange_peak", 612, 832, 116),
-        behind("npc_business_justin_case", "business_justin", 1196, G), on("insurance_kiosk", 1140, G, 176),
+        behind("npc_business_justin_case", "business_justin", 1196, G), on("insurance_kiosk", 1140, G),
         # The Patent Office.
         *walk("iron", "patent_sill", 1590, 1232, 90), ledge("patent_name", 1660, 1112, 500), *walk("iron", "patent_drawer_1", 1664, 1000, 130), *walk("iron", "patent_drawer_2", 1800, 888, 130), ledge("patent_roof", 1630, 768, 560),
         painted(door("exchange_patent_door", "into the Patent Office", 1887, G, PATENTS, "patents_door")),
@@ -69,7 +69,7 @@ def patents():
     g = FLOOR
     return [
         *bays("patent_drawers", 16, 0, 256, 4), *bays("patent_drawers", 16, 512, 256, 4), *bays("patent_court_wall", 1040, 0, 256, 4), *bays("patent_court_wall", 1040, 512, 256, 4),
-        art("patent_queue", 700, 800), art("patent_scales", 1330, 520), on("patent_bench", 1700, g, 148),
+        art("patent_queue", 700, 800), art("patent_scales", 1330, 520), on("patent_bench", 1700, g),
         solid("floor", 0, g, w, h - g), solid("ceiling", 0, 0, w, 32), solid("west_wall", 0, 32, WALL, g - 32), solid("east_wall", w - WALL, 32, WALL, g - 32),
         solid("court_wall", 1032, 512, 16, g - 128 - 512),
         way_out("patents_door", "out to Exchange Street", 72, g, STREET, "exchange_patent_door"),
@@ -79,10 +79,10 @@ def patents():
         *walk("wood", "files_top", 860, 344, 172), *walk("wood", "gallery", 1048, 512, 700), *walk("wood", "gallery_step", 1800, 640, 130), *walk("wood", "gallery_low", 1920, 768, 140), *walk("wood", "gallery_foot", 1944, 896, 116),
         chest("a prior claim", "currency:55", 1640, 512),
         # He is a guest at the dinner on the comet (`generators/comet`).
-        behind("special_patent_clerk", "business_patent_clerk", 740, g, present_when=NOT_AT_DINNER), on("patent_window", 640, g, 116),
+        behind("special_patent_clerk", "business_patent_clerk", 740, g, present_when=NOT_AT_DINNER), on("patent_window", 640, g),
         sign("patents_sign_court", 1430, 700, "TRIAL BY COMBAT. NO JURY.", 300),
         # The ring: who comes here is served with a literal summons.
-        on("patent_ring", 1240, g, 48, **FRONT),
+        on("patent_ring", 1240, g, **FRONT),
         # Its waves are in `data/encounters/goblin_encounter.ron`. The wall shuts
         # the way out of the court, and the bell sets the case again.
         resident("npc_business_sue_poena", "business_sue_poena", 1190, g),
@@ -99,14 +99,14 @@ def summit():
     return [
         *bays("summit_wall", 0, 0, 288, 8), *bays("summit_wall", 0, 512, 288, 8),
         *[art("summit_chandelier", x, 32) for x in (420, 1000, 1580)],
-        on("summit_stage", stage, g, 256), art("summit_slide", stage + 162, g - 244),
+        on("summit_stage", stage, g), art("summit_slide", stage + 162, g - 244),
         solid("floor", 0, g, w, h - g), solid("ceiling", 0, 0, w, 32), solid("west_wall", 0, 32, WALL, g - 32), solid("east_wall", w - WALL, 32, WALL, g - 32),
         solid("stage", stage, g - 52, 640, 52),
         way_out("summit_door", "out to Exchange Street", 72, g, STREET, "exchange_summit_door"),
         start(SUMMIT, 150, g),
-        behind("npc_business_kay_note", "business_kay", 2112, g - 52, face="Left"), on("summit_lectern", 2076, g - 52, 58),
+        behind("npc_business_kay_note", "business_kay", 2112, g - 52, face="Left"), on("summit_lectern", 2076, g - 52),
         resident("npc_business_annette_works", "business_annette", 830, g),
-        on("summit_badges", 200, g, 72), *[on("summit_table", x, g, 66) for x in (560, 900, 1200)],
+        on("summit_badges", 200, g), *[on("summit_table", x, g) for x in (560, 900, 1200)],
         # The mezzanine and the gallery over it, by the glass lift.
         *walk("gilt", "mezzanine_west", WALL, 512, 1008), *walk("gilt", "mezzanine_east", 1152, 512, 1136), *lift("summit_lift", "business_summit_lift", ((1088, g - 8), (1088, 280)), 112),
         *walk("gilt", "gallery_west", 420, 272, 604), *walk("gilt", "gallery_east", 1152, 272, 700), *walk("gilt", "mezzanine_step", 290, 392, 120),

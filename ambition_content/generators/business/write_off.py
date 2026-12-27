@@ -32,8 +32,8 @@ def quarter(street, street_zone):
     return [
         *bays("slum_back", 0, 32, 640, 4),
         art("slum_west", 108, 362), art("slum_east", 1688, 326), art("pawn_front", 548, 636), art("pawn_sign", 1086, 786),
-        art("slum_linen", 462, 470), art("slum_drip", 1190, 828), art("slum_drip", 2330, 640), on("slum_shack", 2292, G, 160), on("slum_rubbish", 1110, G, 60),
-        *[on("street_lamp", x, G, 136) for x in (52, 1620)],
+        art("slum_linen", 462, 470), art("slum_drip", 1190, 828), art("slum_drip", 2330, 640), on("slum_shack", 2292, G), on("slum_rubbish", 1110, G),
+        *[on("street_lamp", x, G) for x in (52, 1620)],
         solid("ground", 0, G, w, h - G), solid("west_wall", 0, 32, WALL, G - 96 - 32), solid("east_wall", w - WALL, 32, WALL, G - 32),
         # The city above is the ceiling, but for the stair.
         solid("ceiling_west", 0, 0, STAIR[0], 32), solid("ceiling_east", STAIR[1], 0, w - STAIR[1], 32),
@@ -61,7 +61,7 @@ def pawn():
         solid("floor", 0, g, w, h - g), solid("ceiling", 0, 0, w, g - 496), solid("west_wall", 0, 80, WALL, g - 80), solid("east_wall", w - WALL, 80, WALL, g - 80),
         way_out("pawn_door", "out to the Write-Off", 72, g, QUARTER, "write_off_pawn_door"),
         start(PAWN, 150, g),
-        behind("npc_iomal_underfoot", "business_iomal", 690, g, face="Left"), on("pawn_counter", 560, g, 80),
+        behind("npc_iomal_underfoot", "business_iomal", 690, g, face="Left"), on("pawn_counter", 560, g),
         left(resident("npc_business_vig", "business_vig", 990, g, w=36, h=76)),
     ]
 
@@ -77,7 +77,7 @@ def trail(plaza, plaza_zone):
     g, top, x0 = 1024, 608, 256
     return [
         *bays("trail_wall", 0, 32, 320, 1), *bays("trail_wall", 0, 320, 320, 1), *bays("trail_wall", 0, top, 320, 8), art("trail_wall", w - 320, top),
-        *bays("trail_tubes", x0, 678, 640, 4), art("trail_shreds", x0 + 1260, 624), on("trail_heap", x0 + 1210, g, 104), on("trail_cart", x0 + 520, g, 72), on("trail_cart", x0 + 1980, g, 72),
+        *bays("trail_tubes", x0, 678, 640, 4), art("trail_shreds", x0 + 1260, 624), on("trail_heap", x0 + 1210, g), on("trail_cart", x0 + 520, g), on("trail_cart", x0 + 1980, g),
         solid("floor", 0, g, w, h - g), solid("west_wall", 0, 0, WALL, g), solid("rock", 320, 0, w - 320, top), solid("east_wall", w - WALL, top, WALL, g - 96 - top),
         solid("lip_west", WALL, 0, SHAFT[0] - WALL, 32), solid("lip_east", SHAFT[1], 0, 320 - SHAFT[1], 32),
         floor_way("trail_to_plaza", "up to Founders' Plaza", SHAFT[0], 0, SHAFT[1] - SHAFT[0], plaza, plaza_zone),

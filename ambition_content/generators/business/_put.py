@@ -3,7 +3,7 @@ thing on a floor, a wall of bays, a lift, an enemy, and the way out."""
 from __future__ import annotations
 
 from district_kit import door, entity, ledge, resident
-from district_scenery import piece
+from district_scenery import foot, piece
 
 #: A thing that stands in front of everyone, the player also: a rope, a ring.
 #: A counter or a desk hides its clerk and not the player: its row in
@@ -16,9 +16,9 @@ def art(kind, x, y, **fields):
     return piece(f"business_{kind}", x, y, **fields)
 
 
-def on(kind, x, floor, h, **fields):
-    """The thing `kind`, `h` high, its left at `x`, on `floor`."""
-    return art(kind, x, floor - h, **fields)
+def on(kind, x, floor, **fields):
+    """The thing `kind`, its left at `x`, on `floor`."""
+    return art(kind, x, round(floor - foot(f"business_{kind}")), **fields)
 
 
 def bays(kind, x0, y, width, count):
