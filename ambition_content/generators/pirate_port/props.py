@@ -27,6 +27,7 @@ TAVERN_STEPS = ((152, 320), (212, 272))
 SCENERY = {
     "pirate_port_gate_plaza": [
         ("port_harbour_house", 990, 120),
+        ("port_plaza_gantry", 796, 420),
         ("port_freight_booth", 520, 560),
         # Moved east of the freight booth for the well in the west corner.
         ("port_lamp_post", 940, 600),
@@ -97,7 +98,8 @@ SCENERY = {
     "pirate_port_docks": [
         ("port_warehouse", 828, 440),
         ("port_brig", 1496, 196),
-        ("port_sky_ship", 860, 30),
+        ("port_sky_ship", 872, 40),
+        ("port_sky_ship_near", 890, 304),
         ("port_dock_clutter", 250, 728),
         ("port_lamp_post", 2636, 664),
         ("port_cove_entrance", 2664, 568),

@@ -357,7 +357,7 @@ def docks():
         solid("east_wall", w - WALL, 0, WALL, DECK - 112),
         solid("west_water_wall", 0, DECK + 32, WALL, SEA_FLOOR - DECK - 32),
         solid("east_water_wall", w - WALL, DECK + 32, WALL, SEA_FLOOR - DECK - 32),
-        edge("docks_east", "along the shore to the reef", w - WALL, DECK, REEF, "reef_west"),
+        edge("docks_east", "the reef", w - WALL, DECK, REEF, "reef_west"),
         edge("docks_west_low", "to the waterfront", 0, DECK, WATERFRONT, "waterfront_east_low"),
         edge("docks_west_high", "along the roofs to the waterfront", 0, GANTRY, WATERFRONT, "waterfront_east_high"),
         start(rid, 120, DECK),
@@ -392,7 +392,7 @@ def docks():
         # The people of the pier.
         resident("npc_port_jory", "pirate_port_jory", 420, DECK),
         resident("npc_port_bram", "pirate_port_bram", 2640, DECK),
-        door("docks_cove_door", "to the pirate cove", 2720, DECK, COVE, COVE_DOOR),
+        door("docks_cove_door", "to the cove", 2720, DECK, COVE, COVE_DOOR),
         sign("docks_sign_brig", 2160, SHIP_DECK - 420, "THE BRIG PERSISTENCE: do not climb the rigging", 380),
         sign("docks_sign_warehouse", 1180, WAREHOUSE_ROOF + 120, "BONDED WAREHOUSE: ring freight awaiting a clerk", 420),
     ]
