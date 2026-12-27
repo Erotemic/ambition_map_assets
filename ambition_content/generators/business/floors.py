@@ -37,13 +37,13 @@ def trading_floor():
         pits += [ledge(f"pit_{x}_{n}", x + 60 * (2 - n), G - 48 * (n + 1), 560 - 120 * (2 - n)) for n in range(3)]
     return [
         *bays("floor_hall", 0, 32, 320, 7), *bays("floor_hall", 0, 576, 320, 7),
-        art("floor_board", 760, 110), *[on("floor_pit", x, G, 144) for x in PITS], on("floor_bell", 1070, G, 130),
+        art("floor_board", 760, 110), *[on("floor_pit", x, G) for x in PITS], on("floor_bell", 1070, G),
         solid("floor", 0, G, w, h - G), solid("ceiling", 0, 0, w, 32), solid("west_wall", 0, 32, WALL, G - 32), solid("east_wall", w - WALL, 32, WALL, G - 32),
         way_out("floor_door", "out to Exchange Street", 72, G, STREET, "exchange_floor_door"),
         start(FLOOR, 150, G), *pits,
         *[part for n, (x, y) in enumerate(((1000, 864), (1130, 752), (1000, 656))) for part in walk("gilt", f"step_{n}", x, y, 116)],
         *walk("gilt", "gallery_west", WALL, GALLERY, 900), *walk("gilt", "gallery_east", 1190, GALLERY, 1034),
-        *[on("floor_slips", x, G, 22, **FRONT) for x in (190, 900, 1880)],
+        *[on("floor_slips", x, G, **FRONT) for x in (190, 900, 1880)],
         chest("the closing price", "currency:85", 2100, GALLERY),
         foe(FLOOR, 0, "hostile_takeover", 660, G, 56, 64), foe(FLOOR, 1, "hostile_takeover", 1240, G, 56, 64), foe(FLOOR, 2, "hostile_takeover", 1700, GALLERY, 56, 64), foe(FLOOR, 3, "market_bull", 2020, G, 110, 72),
     ]
@@ -71,7 +71,7 @@ def trays():
 
 def the_loop():
     w, h = ROOMS_AT[LOOP][1]
-    firm = lambda k, who, x, floor, face: [*behind(f"npc_business_{who}", f"business_{who}", x, floor, face=face), on(f"loop_desk_{k}", x - 75, floor, 76)]
+    firm = lambda k, who, x, floor, face: [behind(f"npc_business_{who}", f"business_{who}", x, floor, face=face), on(f"loop_desk_{k}", x - 75, floor)]
     return [
         *[part for y in (32, 416, 800) for part in bays("loop_wall", 0, y, 256, 6)],
         art("loop_ring", 618, 610),
@@ -82,7 +82,7 @@ def the_loop():
         *trays(),
         # Each one looks at the next.
         *firm(1, "connie_sultan", 330, LG, "Right"), *firm(2, "reed_commend", 250, L2, "Right"), *firm(3, "phil_d_back", 1290, L2, "Left"), *firm(4, "cy_kull", 1210, LG, "Left"),
-        on("associates_plant", 440, LG, 96), on("associates_plant", 1400, LG, 96), on("associates_water_cooler", 1080, L2, 84),
+        on("associates_plant", 440, LG), on("associates_plant", 1400, LG), on("associates_water_cooler", 1080, L2),
         chest("a finding, unread", "currency:55", 120, L3), chest("an invoice to nobody", "currency:55", 1400, L3),
     ]
 

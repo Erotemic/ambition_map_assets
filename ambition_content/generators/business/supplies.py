@@ -58,7 +58,7 @@ def row(lane, lane_zone, campus, campus_zone):
     return [
         art("supply_crane", 116, 664), art("supply_crates", 190, 890), art("supply_front", 808, 464),
         art("supply_sign_goods", 1520, 454), art("supply_sign_box", 1520, 476),
-        on("supply_forklift", 652, G, 80), *[on("street_lamp", x, G, 136) for x in (60, 1990, 2190)],
+        on("supply_forklift", 652, G), *[on("street_lamp", x, G) for x in (60, 1990, 2190)],
         solid("paving", 0, G, w, h - G),
         solid("west_wall", 0, 0, WALL, G - 96), solid("east_wall", w - WALL, 0, WALL, G - 96),
         edge("supply_to_campus", "to Slop Solutions", 0, G, campus, campus_zone),
@@ -78,14 +78,14 @@ def row(lane, lane_zone, campus, campus_zone):
 
 def shop():
     w, h = ROOMS_AT[SHOP][1]
-    racks = [on("supply_rack", x, foot, 384) for x, foot in RACKS]
+    racks = [on("supply_rack", x, foot) for x, foot in RACKS]
     beams = [ledge(f"rack_{x}_{foot}_{n}", x, foot - 384 + 128 * n, 288) for x, foot in RACKS for n in range(3)]
     return [
         *bays("supply_ware_high", 768, 32, 256, 5), *bays("supply_ware_wall", 768, 560, 256, 5),
         *bays("supply_shop_wall", 16, 668, 256, 3), *bays("supply_shop_wall", 16, 236, 256, 3),
         *racks,
-        on("supply_shelves", 130, G, 176), on("supply_shelves", 528, G, 176),
-        art("supply_bunting", 210, 290), art("supply_rota", 600, 440), on("associates_plant", 110, OFFICE, 96), on("associates_water_cooler", 720, OFFICE, 84), on("associates_coat_rack", 540, OFFICE, 92),
+        on("supply_shelves", 130, G), on("supply_shelves", 528, G),
+        art("supply_bunting", 210, 290), art("supply_rota", 600, 440), on("associates_plant", 110, OFFICE), on("associates_water_cooler", 720, OFFICE), on("associates_coat_rack", 540, OFFICE),
         solid("floor", 0, G, w, h - G), solid("ceiling", 0, 0, w, 32), solid("west_wall_high", 0, 32, WALL, OFFICE - 96 - 32), solid("west_wall", 0, OFFICE, WALL, G - OFFICE), solid("east_wall", w - WALL, 32, WALL, G - 96 - 32),
         solid("over_the_office", WALL, 32, 784, 204), solid("office_floor", WALL, OFFICE, 784, 16),
         solid("shop_partition", 784, OFFICE + 16, 16, G - 128 - OFFICE - 16), solid("office_partition", 784, 236, 16, OFFICE - 128 - 236),
@@ -100,9 +100,9 @@ def shop():
         # A shutter stands in the way to the dock until Zorlack has the post.
         entity("LockWall", w - 48, G - 96, 32, 96, id="shop_dock_shutter", name="the dock's shutter", gated_by="world.flag_set business_vacancy_filled"),
         edge("shop_to_dock", "the loading dock", w - WALL, G, DOCK, "dock_to_shop"),
-        *behind("npc_business_rhea_ream", "business_rhea", 430, G, up=32), on("supply_counter", 330, G, 78),
+        behind("npc_business_rhea_ream", "business_rhea", 430, G), on("supply_counter", 330, G),
         resident("npc_ninja_shadow_oni_leader", "business_zorlack_supplies", 1716, G, w=34, h=71, present_when=HIRED),
-        resident("npc_business_janet", "business_janet", 330, OFFICE, present_when=f"not {MERGED}"), on("supply_janet_desk", 350, OFFICE, 74),
+        resident("npc_business_janet", "business_janet", 330, OFFICE, present_when=f"not {MERGED}"), on("supply_janet_desk", 350, OFFICE),
         # Loose over the racks, before the player finds the closet.
         foe(SHOP, 0, "surprise_elemental", 1290, 560, 44, 48),
         chest("a carton that nobody ordered", "currency:60", 1510, 704 - 384),
@@ -136,8 +136,8 @@ def dock():
     g = 640
     return [
         *bays("supply_ware_wall", 0, 112, 256, 7),
-        *[on("supply_dock_door", x, g, 264) for x in (600, 980, 1360)],
-        on("supply_forklift", 118, g, 80),
+        *[on("supply_dock_door", x, g) for x in (600, 980, 1360)],
+        on("supply_forklift", 118, g),
         solid("floor", 0, g, w, h - g), solid("ceiling", 0, 0, w, 112), solid("west_wall", 0, 112, WALL, g - 96 - 112), solid("east_wall", w - WALL, 112, WALL, g - 112),
         edge("dock_to_shop", "back to the warehouse", 0, g, SHOP, "shop_to_dock"),
         start(DOCK, 110, g),
