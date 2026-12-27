@@ -1,0 +1,988 @@
+{
+  "schema": "ambition.room_overrides.v1",
+  "rooms": {
+    "business_associates_lobby": [
+      {
+        "op": "add",
+        "iid": "DebugLabel-1613410",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            330,
+            575
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "associates_chairs",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1613411",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            700,
+            575
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "associates_desk",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1613412",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            590,
+            575
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "associates_files",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1613413",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            948,
+            575
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "associates_stair",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1613414",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            210,
+            575
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "associates_door",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1609112",
+        "kind": "NpcSpawn",
+        "at": [
+          314,
+          512
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1609113",
+        "kind": "NpcSpawn",
+        "at": [
+          684,
+          512
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1609114",
+        "kind": "NpcSpawn",
+        "at": [
+          932,
+          512
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ],
+    "business_college_lecture_hall": [
+      {
+        "op": "add",
+        "iid": "DebugLabel-1613423",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            760,
+            575
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "biz_barista_evening",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1613424",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            830,
+            575
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "biz_dirk_quarterly_evening",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1613425",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            900,
+            575
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "biz_solly_darity_evening",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1613426",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            970,
+            575
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "biz_records_clerk_evening",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1613427",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            370,
+            543
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "biz_professor_post",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1613428",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            460,
+            543
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "biz_professor_round",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1608557",
+        "kind": "NpcSpawn",
+        "at": [
+          354,
+          480
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      },
+      {
+        "op": "add",
+        "entity": {
+          "type": "Prop",
+          "px": [
+            600,
+            534
+          ],
+          "size": [
+            104,
+            42
+          ],
+          "fields": {
+            "name": "barista_cot",
+            "kind": "lodging_cot_rust",
+            "draw": "Structure",
+            "breakable": false
+          }
+        },
+        "iid": "Prop-1613443"
+      },
+      {
+        "op": "add",
+        "entity": {
+          "type": "Prop",
+          "px": [
+            900,
+            534
+          ],
+          "size": [
+            104,
+            42
+          ],
+          "fields": {
+            "name": "dirk_cot",
+            "kind": "lodging_cot_slate",
+            "draw": "Structure",
+            "breakable": false
+          }
+        },
+        "iid": "Prop-1613444"
+      },
+      {
+        "op": "add",
+        "entity": {
+          "type": "Prop",
+          "px": [
+            1012,
+            534
+          ],
+          "size": [
+            104,
+            42
+          ],
+          "fields": {
+            "name": "solly_cot",
+            "kind": "lodging_cot_moss",
+            "draw": "Structure",
+            "breakable": false
+          }
+        },
+        "iid": "Prop-1613445"
+      },
+      {
+        "op": "add",
+        "entity": {
+          "type": "Prop",
+          "px": [
+            1124,
+            534
+          ],
+          "size": [
+            104,
+            42
+          ],
+          "fields": {
+            "name": "records_cot",
+            "kind": "lodging_cot_canvas",
+            "draw": "Structure",
+            "breakable": false
+          }
+        },
+        "iid": "Prop-1613446"
+      },
+      {
+        "op": "add",
+        "entity": {
+          "type": "Prop",
+          "px": [
+            1236,
+            534
+          ],
+          "size": [
+            104,
+            42
+          ],
+          "fields": {
+            "name": "reception_cot",
+            "kind": "lodging_cot_plum",
+            "draw": "Structure",
+            "breakable": false
+          }
+        },
+        "iid": "Prop-1613447"
+      },
+      {
+        "op": "add",
+        "entity": {
+          "type": "Prop",
+          "px": [
+            1348,
+            534
+          ],
+          "size": [
+            104,
+            42
+          ],
+          "fields": {
+            "name": "client_cot",
+            "kind": "lodging_cot_plum",
+            "draw": "Structure",
+            "breakable": false
+          }
+        },
+        "iid": "Prop-1613448"
+      }
+    ],
+    "business_exchange_street": [
+      {
+        "op": "add",
+        "iid": "DebugLabel-1613429",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            1196,
+            1343
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "biz_justin_case_post",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1613430",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            1290,
+            1343
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "biz_justin_case_round",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1611997",
+        "kind": "NpcSpawn",
+        "at": [
+          1180,
+          1280
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ],
+    "business_founders_plaza": [
+      {
+        "op": "add",
+        "iid": "DebugLabel-1613415",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            900,
+            639
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "biz_barista_post",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1613416",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            960,
+            639
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "biz_barista_round",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1613417",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            1220,
+            639
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "biz_dirk_quarterly_post",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1613418",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            1120,
+            639
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "biz_dirk_quarterly_round",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1613419",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            1860,
+            639
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "biz_solly_darity_post",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1613420",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            1940,
+            639
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "biz_solly_darity_round",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1608507",
+        "kind": "NpcSpawn",
+        "at": [
+          884,
+          576
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1608508",
+        "kind": "NpcSpawn",
+        "at": [
+          1204,
+          576
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1608511",
+        "kind": "NpcSpawn",
+        "at": [
+          1844,
+          576
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ],
+    "business_patent_office": [
+      {
+        "op": "add",
+        "iid": "DebugLabel-1613435",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            400,
+            1023
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "biz_justin_case_evening",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1613436",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            1190,
+            1023
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "biz_sue_poena_post",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1613437",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            1290,
+            1023
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "biz_sue_poena_round",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1611975",
+        "kind": "NpcSpawn",
+        "at": [
+          1174,
+          960
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      },
+      {
+        "op": "add",
+        "entity": {
+          "type": "Prop",
+          "px": [
+            420,
+            982
+          ],
+          "size": [
+            104,
+            42
+          ],
+          "fields": {
+            "name": "justin_cot",
+            "kind": "lodging_cot_slate",
+            "draw": "Structure",
+            "breakable": false
+          }
+        },
+        "iid": "Prop-1613449"
+      }
+    ],
+    "business_pawn_shop": [
+      {
+        "op": "add",
+        "iid": "DebugLabel-1613440",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            400,
+            575
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "biz_ward_count_evening",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1613441",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            988,
+            575
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "biz_vig_post",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1613442",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            900,
+            575
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "biz_vig_round",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1609916",
+        "kind": "NpcSpawn",
+        "at": [
+          972,
+          500
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      },
+      {
+        "op": "add",
+        "entity": {
+          "type": "Prop",
+          "px": [
+            400,
+            534
+          ],
+          "size": [
+            104,
+            42
+          ],
+          "fields": {
+            "name": "ward_cot",
+            "kind": "lodging_cot_rust",
+            "draw": "Structure",
+            "breakable": false
+          }
+        },
+        "iid": "Prop-1613450"
+      }
+    ],
+    "business_perpetual_summit": [
+      {
+        "op": "add",
+        "iid": "DebugLabel-1613438",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            830,
+            1023
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "biz_annette_works_post",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1613439",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            930,
+            1023
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "biz_annette_works_round",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1609887",
+        "kind": "NpcSpawn",
+        "at": [
+          814,
+          960
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ],
+    "business_records_processing": [
+      {
+        "op": "add",
+        "iid": "DebugLabel-1613421",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            520,
+            447
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "biz_records_clerk_post",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1613422",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            600,
+            447
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "biz_records_clerk_round",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1608541",
+        "kind": "NpcSpawn",
+        "at": [
+          504,
+          384
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ],
+    "business_surprise_supplies": [
+      {
+        "op": "add",
+        "iid": "DebugLabel-1613433",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            430,
+            1087
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "biz_rhea_ream_post",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1613434",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            530,
+            1087
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "biz_rhea_ream_round",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1612046",
+        "kind": "NpcSpawn",
+        "at": [
+          414,
+          1024
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ],
+    "business_write_off": [
+      {
+        "op": "add",
+        "iid": "DebugLabel-1613431",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            2262,
+            1023
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "biz_ward_count_post",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1613432",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            2160,
+            1023
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "biz_ward_count_round",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1611165",
+        "kind": "NpcSpawn",
+        "at": [
+          2246,
+          960
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ]
+  }
+}

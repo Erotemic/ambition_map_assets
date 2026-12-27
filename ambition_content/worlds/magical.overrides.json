@@ -1,0 +1,227 @@
+{
+  "schema": "ambition.room_overrides.v1",
+  "rooms": {
+    "magical_lilypad_dell": [
+      {
+        "op": "add",
+        "iid": "DebugLabel-1010034",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            664,
+            639
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "dell_fred_post",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1010035",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            780,
+            639
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "dell_fred_round",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1010036",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            850,
+            639
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "dell_theo_visit",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1009683",
+        "kind": "NpcSpawn",
+        "at": [
+          664,
+          600
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ],
+    "magical_pond_cottage": [
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1009956",
+        "kind": "NpcSpawn",
+        "at": [
+          404,
+          394
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1010037",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            560,
+            447
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "cottage_fred_evening",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1010038",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            404,
+            447
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "cottage_theo_post",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1010039",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            760,
+            447
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "cottage_theo_round",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            420,
+            447
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "cottage_theo_night",
+            "text": ""
+          }
+        },
+        "iid": "DebugLabel-1010040"
+      },
+      {
+        "op": "add",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            950,
+            447
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "cottage_fred_night",
+            "text": ""
+          }
+        },
+        "iid": "DebugLabel-1010041"
+      },
+      {
+        "op": "add",
+        "entity": {
+          "type": "Prop",
+          "px": [
+            368,
+            406
+          ],
+          "size": [
+            104,
+            42
+          ],
+          "fields": {
+            "name": "theo_bed",
+            "kind": "lodging_cot_moss",
+            "draw": "Structure",
+            "breakable": false
+          }
+        },
+        "iid": "Prop-1010042"
+      },
+      {
+        "op": "add",
+        "entity": {
+          "type": "Prop",
+          "px": [
+            900,
+            406
+          ],
+          "size": [
+            104,
+            42
+          ],
+          "fields": {
+            "name": "fred_bed",
+            "kind": "lodging_cot_slate",
+            "draw": "Structure",
+            "breakable": false
+          }
+        },
+        "iid": "Prop-1010043"
+      }
+    ]
+  }
+}

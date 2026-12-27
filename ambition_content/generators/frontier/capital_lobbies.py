@@ -11,6 +11,9 @@ from rail_line import hidden
 W, H, FLOOR, TOP = 1088, 576, 448, 16
 BAY = 176
 GALLERY = FLOOR - 144
+#: The door of the flat on the ground floor, from the end of the gallery, for a
+#: stair at the west (-1) and at the east (1).
+FLAT_DOOR = {-1: 34, 1: 110}
 RUN = 224
 
 
@@ -36,15 +39,15 @@ class Hall:
         self.rows.append(entity("LightSource", x - 16, y - 16, 32, 32, name=f"{self.rid}_light_{self.n}", radius=radius,
                                 color=color, intensity=intensity))
 
-    def walls(self, skin, windows):
-        for i in range(6):
+    def walls(self, skin, windows, bays=6):
+        for i in range(bays):
             x = 16 + BAY * i
             self.put(f"{skin}_window_wall" if i in windows else f"{skin}_wall", x, FLOOR, BAY, FLOOR - TOP)
         for i in windows:
             x = 16 + BAY * i
             self.put("workshop_home_pane", x + 50, 308, 76, 116)
             self.put("workshop_home_window", x + 42, 316, 92, 132)
-        for x in (130, 402, 686, 958):
+        for x in (130, 402, 686, 958)[:bays - 2]:
             self.put("workshop_pendant_lamp", x - 18, TOP + 154, 36, 154)
 
     def curtains(self, i):
@@ -90,7 +93,7 @@ def flats(skin, side, name, doors, things):
         r.walls(skin, (1, 4))
         r.curtains(1 if side > 0 else 4)
         x0 = r.stair(side, doors[:2])
-        r.put(f"flat_door_{doors[2]}", x0 + (110 if side > 0 else 34), FLOOR, 64, 104)
+        r.put(f"flat_door_{doors[2]}", x0 + FLAT_DOOR[side], FLOOR, 64, 104)
         r.sconce(484), r.sconce(604)
         r.board(544, 244, name)
         base = 16 if side > 0 else 640
@@ -187,6 +190,58 @@ KEEPERS = {
     "arcade_lodging": ("landlady", 140, 246, 400), "ward_1_upper_shop": ("bookseller", 362, 116, 890),
     "rail_workers_artisan": ("potter", 382, 196, 706),
 }
+
+# The flat behind the ground-floor door of a hall: which side its door is on
+# in the hall, its color, its walls, the people who sleep there, in the order
+# of their beds, and what else stands in it.
+FLATS = {
+    "arcade_lodging": (1, "blue", "paper", ("landlady", "nell", "rima"), (("tall_clock", 470, 0, 28, 92),)),
+    "cliff_block_0_0": (-1, "red", "public", ("clothier", "tare"), (("dress_form", 330, 0, 32, 70), ("sacks", 392, 0, 62, 36))),
+    "cliff_block_0_1": (1, "green", "clay", ("tinsmith",), (("work_bench", 200, 0, 112, 44), ("pans", 210, 96, 104, 62), ("palm", 360, 0, 44, 84))),
+    "cliff_block_0_2": (-1, "green", "paper", ("shopkeeper",), (("papers", 200, 0, 44, 60), ("bench", 280, 0, 96, 36), ("palm", 420, 0, 44, 84))),
+    "cliff_block_1_0": (-1, "blue", "public", ("merritt",), (("tack_box", 200, 0, 48, 64), ("tack_box", 254, 0, 48, 64), ("bench", 340, 0, 96, 36))),
+    "ward_1_upper_house": (-1, "red", "paper", ("bookseller",), (("papers", 200, 0, 44, 60), ("papers", 252, 0, 44, 60), ("papers", 304, 0, 44, 60), ("desk", 370, 0, 128, 44))),
+    "rail_workers_house": (1, "green", "clay", ("potter",), (("wheel", 210, 0, 50, 46), ("pots", 290, 0, 96, 100), ("wash_tub", 410, 0, 52, 40))),
+}
+FLAT_BAYS = 4
+FLAT_W = 2 * 16 + BAY * FLAT_BAYS
+FLAT_EXIT = FLAT_W - 16 - 90
+BEDS = ("workshop_bed_fia", "western_cot_clay", "western_cot_green")
+
+
+def flat_id(key):
+    return f"frontier_capital_flat_{key}"
+
+
+def way_to_flat(rid):
+    """The ground-floor door of a hall that has a flat behind it."""
+    key = rid.removeprefix("frontier_capital_lobby_")
+    if key not in FLATS:
+        return []
+    side = FLATS[key][0]
+    x = (W - 16 - 208 if side > 0 else 16) + FLAT_DOOR[side]
+    return [entity("LoadingZone", x, FLOOR - 104, 64, 104, id=f"{rid}_flat", name="into the flat", activation="Door",
+                   presentation="SceneArt", target_room=flat_id(key), target_zone=f"{flat_id(key)}_door", bidirectional=True)]
+
+
+def furnish_flat(key):
+    """One room: a bed for each person in it, what they keep, and the door."""
+    _, color, skin, people, things = FLATS[key]
+    r = Hall(flat_id(key))
+    r.walls(skin, (2,), FLAT_BAYS)
+    r.curtains(2)
+    r.sconce(300)
+    for n, who in enumerate(people):
+        x = 36 + 130 * n
+        r.rows += [prop(f"{who}_bed", BEDS[n], x, FLOOR - 54, 108, 54, draw="Structure"),
+                   entity("DebugLabel", x + 54, FLOOR - 1, 1, 1, name=f"{who}_flat", text=""),
+                   # Where they pass the evening, by their things.
+                   entity("DebugLabel", 96 + 130 * len(people) + 45 * n, FLOOR - 1, 1, 1, name=f"{who}_table", text="")]
+    for kind, x, up, w, h in things:
+        r.put(kind, x, FLOOR - up, w, h)
+    r.put(f"flat_door_{color}", FLAT_EXIT, FLOOR, 64, 104)
+    return r.rows
+
 
 def furnish(rid):
     hall = Hall(rid)
