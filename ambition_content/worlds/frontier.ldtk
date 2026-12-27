@@ -11,7 +11,7 @@
 	"iid": "ambition-frontier-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 1524384,
+	"nextUid": 1524578,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -954,6 +954,43 @@
 					"allowedRefsEntityUid": null,
 					"allowedRefTags": [],
 					"tilesetUid": null
+				},
+				{
+					"identifier": "color",
+					"doc": null,
+					"__type": "String",
+					"uid": 1524385,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
 				}
 			]
 		},
@@ -7847,6 +7884,43 @@
 						"id": "V_Bool",
 						"params": [ false ]
 					},
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
+				},
+				{
+					"identifier": "stands_up",
+					"doc": null,
+					"__type": "String",
+					"uid": 1524384,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": null,
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -94453,6 +94527,39 @@
 					"entityInstances": [
 						{
 							"__identifier": "CameraZone",
+							"__grid": [182,0],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#86A8E7",
+							"__worldX": -4279,
+							"__worldY": 0,
+							"iid": "CameraZone-1524516",
+							"width": 860,
+							"height": 720,
+							"defUid": 4002,
+							"px": [2921,0],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "frontier_belt_siding_platform_robber_view", "__tile": null, "defUid": 4003, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_belt_siding_platform_robber_view"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "the locomotive on its feet", "__tile": null, "defUid": 4004, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["the locomotive on its feet"]
+								}] },
+								{ "__identifier": "mode", "__type": "String", "__value": "Default", "__tile": null, "defUid": 4005, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Default"]
+								}] },
+								{ "__identifier": "priority", "__type": "Int", "__value": 1, "__tile": null, "defUid": 4329, "realEditorValues": [{ "id": "V_Int", "params": [1] }] },
+								{ "__identifier": "zoom", "__type": "Float", "__value": 2.35, "__tile": null, "defUid": 4330, "realEditorValues": [{ "id": "V_Float", "params": [2.35] }] },
+								{ "__identifier": "target_offset_y", "__type": "Float", "__value": -225.0, "__tile": null, "defUid": 4332, "realEditorValues": [{ "id": "V_Float", "params": [-225.0] }] },
+								{ "__identifier": "easing_hz", "__type": "Float", "__value": 1.4, "__tile": null, "defUid": 4333, "realEditorValues": [{ "id": "V_Float", "params": [1.4] }] }
+							]
+						},
+						{
+							"__identifier": "CameraZone",
 							"__grid": [0,0],
 							"__pivot": [0,0],
 							"__tags": [],
@@ -96295,135 +96402,64 @@
 						},
 						{
 							"__identifier": "KinematicPath",
-							"__grid": [189,33],
+							"__grid": [192,31],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#4ECDC4",
-							"__worldX": -4162,
-							"__worldY": 528,
-							"iid": "KinematicPath-1522552",
+							"__worldX": -4119,
+							"__worldY": 502,
+							"iid": "KinematicPath-1524443",
 							"width": 16,
 							"height": 16,
 							"defUid": 2012,
-							"px": [3038,528],
+							"px": [3081,502],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "frontier_siding_line engine path", "__tile": null, "defUid": 3029, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "frontier_siding_line robber_tender path", "__tile": null, "defUid": 3029, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_siding_line engine path"]
+									"params": ["frontier_siding_line robber_tender path"]
 								}] },
-								{ "__identifier": "points", "__type": "String", "__value": "3153,536,51.233;6723,536,8;10769,536,14", "__tile": null, "defUid": 3030, "realEditorValues": [{
+								{ "__identifier": "points", "__type": "String", "__value": "3137,510,51.233;6707,510,8;10753,510,14", "__tile": null, "defUid": 3030, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["3153,536,51.233;6723,536,8;10769,536,14"]
+									"params": ["3137,510,51.233;6707,510,8;10753,510,14"]
 								}] },
 								{ "__identifier": "speed", "__type": "Float", "__value": 420.0, "__tile": null, "defUid": 3031, "realEditorValues": [{ "id": "V_Float", "params": [420.0] }] },
 								{ "__identifier": "mode", "__type": "String", "__value": "Shuttle", "__tile": null, "defUid": 3032, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Shuttle"]
 								}] },
-								{ "__identifier": "id", "__type": "String", "__value": "frontier_siding_line_engine_path", "__tile": null, "defUid": 4341, "realEditorValues": [{
+								{ "__identifier": "id", "__type": "String", "__value": "frontier_siding_line_robber_tender_path", "__tile": null, "defUid": 4341, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_siding_line_engine_path"]
+									"params": ["frontier_siding_line_robber_tender_path"]
 								}] }
 							]
 						},
 						{
 							"__identifier": "MovingPlatform",
-							"__grid": [189,33],
+							"__grid": [192,31],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#5BA1FF",
-							"__worldX": -4162,
-							"__worldY": 528,
-							"iid": "MovingPlatform-1522553",
-							"width": 230,
+							"__worldX": -4119,
+							"__worldY": 502,
+							"iid": "MovingPlatform-1524444",
+							"width": 113,
 							"height": 16,
 							"defUid": 4251,
-							"px": [3038,528],
+							"px": [3081,502],
 							"fieldInstances": [
-								{ "__identifier": "id", "__type": "String", "__value": "frontier_siding_line_engine", "__tile": null, "defUid": 6853, "realEditorValues": [{
+								{ "__identifier": "id", "__type": "String", "__value": "frontier_siding_line_robber_tender", "__tile": null, "defUid": 6853, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_siding_line_engine"]
+									"params": ["frontier_siding_line_robber_tender"]
 								}] },
-								{ "__identifier": "name", "__type": "String", "__value": "frontier_siding_line engine", "__tile": null, "defUid": 4248, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "frontier_siding_line robber_tender", "__tile": null, "defUid": 4248, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_siding_line engine"]
+									"params": ["frontier_siding_line robber_tender"]
 								}] },
-								{ "__identifier": "path_id", "__type": "String", "__value": "frontier_siding_line_engine_path", "__tile": null, "defUid": 4342, "realEditorValues": [{
+								{ "__identifier": "path_id", "__type": "String", "__value": "frontier_siding_line_robber_tender_path", "__tile": null, "defUid": 4342, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_siding_line_engine_path"]
-								}] },
-								{ "__identifier": "visual", "__type": "String", "__value": "frontier_line_engine", "__tile": null, "defUid": 6956, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["frontier_line_engine"]
-								}] },
-								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
-									"id": "V_Bool",
-									"params": [ true ]
-								}] }
-							]
-						},
-						{
-							"__identifier": "KinematicPath",
-							"__grid": [200,30],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#4ECDC4",
-							"__worldX": -3990,
-							"__worldY": 492,
-							"iid": "KinematicPath-1522554",
-							"width": 16,
-							"height": 16,
-							"defUid": 2012,
-							"px": [3210,492],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "frontier_siding_line engine_hatch path", "__tile": null, "defUid": 3029, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["frontier_siding_line engine_hatch path"]
-								}] },
-								{ "__identifier": "points", "__type": "String", "__value": "3238,500,51.233;6808,500,8;10854,500,14", "__tile": null, "defUid": 3030, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["3238,500,51.233;6808,500,8;10854,500,14"]
-								}] },
-								{ "__identifier": "speed", "__type": "Float", "__value": 420.0, "__tile": null, "defUid": 3031, "realEditorValues": [{ "id": "V_Float", "params": [420.0] }] },
-								{ "__identifier": "mode", "__type": "String", "__value": "Shuttle", "__tile": null, "defUid": 3032, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Shuttle"]
-								}] },
-								{ "__identifier": "id", "__type": "String", "__value": "frontier_siding_line_engine_hatch_path", "__tile": null, "defUid": 4341, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["frontier_siding_line_engine_hatch_path"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "MovingPlatform",
-							"__grid": [200,30],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#5BA1FF",
-							"__worldX": -3990,
-							"__worldY": 492,
-							"iid": "MovingPlatform-1522555",
-							"width": 56,
-							"height": 16,
-							"defUid": 4251,
-							"px": [3210,492],
-							"fieldInstances": [
-								{ "__identifier": "id", "__type": "String", "__value": "frontier_siding_line_engine_hatch", "__tile": null, "defUid": 6853, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["frontier_siding_line_engine_hatch"]
-								}] },
-								{ "__identifier": "name", "__type": "String", "__value": "frontier_siding_line engine_hatch", "__tile": null, "defUid": 4248, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["frontier_siding_line engine_hatch"]
-								}] },
-								{ "__identifier": "path_id", "__type": "String", "__value": "frontier_siding_line_engine_hatch_path", "__tile": null, "defUid": 4342, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["frontier_siding_line_engine_hatch_path"]
+									"params": ["frontier_siding_line_robber_tender_path"]
 								}] },
 								{ "__identifier": "visual", "__type": "String", "__value": "none", "__tile": null, "defUid": 6956, "realEditorValues": [{
 									"id": "V_String",
@@ -96432,140 +96468,148 @@
 								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
 									"id": "V_Bool",
 									"params": [ true ]
+								}] },
+								{ "__identifier": "stands_up", "__type": "String", "__value": "frontier_siding_line_robber transform robot_idle revert 3.2 wait", "__tile": null, "defUid": 1524384, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_siding_line_robber transform robot_idle revert 3.2 wait"]
 								}] }
 							]
 						},
 						{
 							"__identifier": "KinematicPath",
-							"__grid": [204,28],
+							"__grid": [198,28],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#4ECDC4",
-							"__worldX": -3922,
+							"__worldX": -4019,
 							"__worldY": 448,
-							"iid": "KinematicPath-1522556",
+							"iid": "KinematicPath-1524445",
 							"width": 16,
 							"height": 16,
 							"defUid": 2012,
-							"px": [3278,448],
+							"px": [3181,448],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "frontier_siding_line engine_cab path", "__tile": null, "defUid": 3029, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "frontier_siding_line robber path", "__tile": null, "defUid": 3029, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_siding_line engine_cab path"]
+									"params": ["frontier_siding_line robber path"]
 								}] },
-								{ "__identifier": "points", "__type": "String", "__value": "3353,456,51.233;6923,456,8;10969,456,14", "__tile": null, "defUid": 3030, "realEditorValues": [{
+								{ "__identifier": "points", "__type": "String", "__value": "3252,456,51.233;6822,456,8;10868,456,14", "__tile": null, "defUid": 3030, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["3353,456,51.233;6923,456,8;10969,456,14"]
+									"params": ["3252,456,51.233;6822,456,8;10868,456,14"]
 								}] },
 								{ "__identifier": "speed", "__type": "Float", "__value": 420.0, "__tile": null, "defUid": 3031, "realEditorValues": [{ "id": "V_Float", "params": [420.0] }] },
 								{ "__identifier": "mode", "__type": "String", "__value": "Shuttle", "__tile": null, "defUid": 3032, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Shuttle"]
 								}] },
-								{ "__identifier": "id", "__type": "String", "__value": "frontier_siding_line_engine_cab_path", "__tile": null, "defUid": 4341, "realEditorValues": [{
+								{ "__identifier": "id", "__type": "String", "__value": "frontier_siding_line_robber_path", "__tile": null, "defUid": 4341, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_siding_line_engine_cab_path"]
+									"params": ["frontier_siding_line_robber_path"]
 								}] }
 							]
 						},
 						{
 							"__identifier": "MovingPlatform",
-							"__grid": [204,28],
+							"__grid": [198,28],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#5BA1FF",
-							"__worldX": -3922,
+							"__worldX": -4019,
 							"__worldY": 448,
-							"iid": "MovingPlatform-1522557",
-							"width": 150,
+							"iid": "MovingPlatform-1524446",
+							"width": 142,
 							"height": 16,
 							"defUid": 4251,
-							"px": [3278,448],
+							"px": [3181,448],
 							"fieldInstances": [
-								{ "__identifier": "id", "__type": "String", "__value": "frontier_siding_line_engine_cab", "__tile": null, "defUid": 6853, "realEditorValues": [{
+								{ "__identifier": "id", "__type": "String", "__value": "frontier_siding_line_robber", "__tile": null, "defUid": 6853, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_siding_line_engine_cab"]
+									"params": ["frontier_siding_line_robber"]
 								}] },
-								{ "__identifier": "name", "__type": "String", "__value": "frontier_siding_line engine_cab", "__tile": null, "defUid": 4248, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "frontier_siding_line robber", "__tile": null, "defUid": 4248, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_siding_line engine_cab"]
+									"params": ["frontier_siding_line robber"]
 								}] },
-								{ "__identifier": "path_id", "__type": "String", "__value": "frontier_siding_line_engine_cab_path", "__tile": null, "defUid": 4342, "realEditorValues": [{
+								{ "__identifier": "path_id", "__type": "String", "__value": "frontier_siding_line_robber_path", "__tile": null, "defUid": 4342, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_siding_line_engine_cab_path"]
+									"params": ["frontier_siding_line_robber_path"]
 								}] },
-								{ "__identifier": "visual", "__type": "String", "__value": "none", "__tile": null, "defUid": 6956, "realEditorValues": [{
+								{ "__identifier": "visual", "__type": "String", "__value": "frontier_line_robber", "__tile": null, "defUid": 6956, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["none"]
+									"params": ["frontier_line_robber"]
 								}] },
 								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
 									"id": "V_Bool",
 									"params": [ true ]
+								}] },
+								{ "__identifier": "stands_up", "__type": "String", "__value": "frontier_siding_line_robber transform robot_idle revert 3.2 wait", "__tile": null, "defUid": 1524384, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_siding_line_robber transform robot_idle revert 3.2 wait"]
 								}] }
 							]
 						},
 						{
 							"__identifier": "KinematicPath",
-							"__grid": [214,33],
+							"__grid": [207,34],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#4ECDC4",
-							"__worldX": -3772,
-							"__worldY": 528,
-							"iid": "KinematicPath-1522558",
+							"__worldX": -3877,
+							"__worldY": 544,
+							"iid": "KinematicPath-1524447",
 							"width": 16,
 							"height": 16,
 							"defUid": 2012,
-							"px": [3428,528],
+							"px": [3323,544],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "frontier_siding_line engine_boiler path", "__tile": null, "defUid": 3029, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "frontier_siding_line robber_boiler path", "__tile": null, "defUid": 3029, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_siding_line engine_boiler path"]
+									"params": ["frontier_siding_line robber_boiler path"]
 								}] },
-								{ "__identifier": "points", "__type": "String", "__value": "3578,536,51.233;7148,536,8;11194,536,14", "__tile": null, "defUid": 3030, "realEditorValues": [{
+								{ "__identifier": "points", "__type": "String", "__value": "3420,552,51.233;6990,552,8;11036,552,14", "__tile": null, "defUid": 3030, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["3578,536,51.233;7148,536,8;11194,536,14"]
+									"params": ["3420,552,51.233;6990,552,8;11036,552,14"]
 								}] },
 								{ "__identifier": "speed", "__type": "Float", "__value": 420.0, "__tile": null, "defUid": 3031, "realEditorValues": [{ "id": "V_Float", "params": [420.0] }] },
 								{ "__identifier": "mode", "__type": "String", "__value": "Shuttle", "__tile": null, "defUid": 3032, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Shuttle"]
 								}] },
-								{ "__identifier": "id", "__type": "String", "__value": "frontier_siding_line_engine_boiler_path", "__tile": null, "defUid": 4341, "realEditorValues": [{
+								{ "__identifier": "id", "__type": "String", "__value": "frontier_siding_line_robber_boiler_path", "__tile": null, "defUid": 4341, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_siding_line_engine_boiler_path"]
+									"params": ["frontier_siding_line_robber_boiler_path"]
 								}] }
 							]
 						},
 						{
 							"__identifier": "MovingPlatform",
-							"__grid": [214,33],
+							"__grid": [207,34],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#5BA1FF",
-							"__worldX": -3772,
-							"__worldY": 528,
-							"iid": "MovingPlatform-1522559",
-							"width": 300,
+							"__worldX": -3877,
+							"__worldY": 544,
+							"iid": "MovingPlatform-1524448",
+							"width": 194,
 							"height": 16,
 							"defUid": 4251,
-							"px": [3428,528],
+							"px": [3323,544],
 							"fieldInstances": [
-								{ "__identifier": "id", "__type": "String", "__value": "frontier_siding_line_engine_boiler", "__tile": null, "defUid": 6853, "realEditorValues": [{
+								{ "__identifier": "id", "__type": "String", "__value": "frontier_siding_line_robber_boiler", "__tile": null, "defUid": 6853, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_siding_line_engine_boiler"]
+									"params": ["frontier_siding_line_robber_boiler"]
 								}] },
-								{ "__identifier": "name", "__type": "String", "__value": "frontier_siding_line engine_boiler", "__tile": null, "defUid": 4248, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "frontier_siding_line robber_boiler", "__tile": null, "defUid": 4248, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_siding_line engine_boiler"]
+									"params": ["frontier_siding_line robber_boiler"]
 								}] },
-								{ "__identifier": "path_id", "__type": "String", "__value": "frontier_siding_line_engine_boiler_path", "__tile": null, "defUid": 4342, "realEditorValues": [{
+								{ "__identifier": "path_id", "__type": "String", "__value": "frontier_siding_line_robber_boiler_path", "__tile": null, "defUid": 4342, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_siding_line_engine_boiler_path"]
+									"params": ["frontier_siding_line_robber_boiler_path"]
 								}] },
 								{ "__identifier": "visual", "__type": "String", "__value": "none", "__tile": null, "defUid": 6956, "realEditorValues": [{
 									"id": "V_String",
@@ -96574,6 +96618,85 @@
 								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
 									"id": "V_Bool",
 									"params": [ true ]
+								}] },
+								{ "__identifier": "stands_up", "__type": "String", "__value": "frontier_siding_line_robber transform robot_idle revert 3.2 wait", "__tile": null, "defUid": 1524384, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_siding_line_robber transform robot_idle revert 3.2 wait"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "KinematicPath",
+							"__grid": [219,32],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#4ECDC4",
+							"__worldX": -3683,
+							"__worldY": 527,
+							"iid": "KinematicPath-1524449",
+							"width": 16,
+							"height": 16,
+							"defUid": 2012,
+							"px": [3517,527],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "frontier_siding_line robber_head path", "__tile": null, "defUid": 3029, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_siding_line robber_head path"]
+								}] },
+								{ "__identifier": "points", "__type": "String", "__value": "3567,535,51.233;7137,535,8;11183,535,14", "__tile": null, "defUid": 3030, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["3567,535,51.233;7137,535,8;11183,535,14"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 420.0, "__tile": null, "defUid": 3031, "realEditorValues": [{ "id": "V_Float", "params": [420.0] }] },
+								{ "__identifier": "mode", "__type": "String", "__value": "Shuttle", "__tile": null, "defUid": 3032, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Shuttle"]
+								}] },
+								{ "__identifier": "id", "__type": "String", "__value": "frontier_siding_line_robber_head_path", "__tile": null, "defUid": 4341, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_siding_line_robber_head_path"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [219,32],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": -3683,
+							"__worldY": 527,
+							"iid": "MovingPlatform-1524450",
+							"width": 101,
+							"height": 16,
+							"defUid": 4251,
+							"px": [3517,527],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "frontier_siding_line_robber_head", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_siding_line_robber_head"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "frontier_siding_line robber_head", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_siding_line robber_head"]
+								}] },
+								{ "__identifier": "path_id", "__type": "String", "__value": "frontier_siding_line_robber_head_path", "__tile": null, "defUid": 4342, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_siding_line_robber_head_path"]
+								}] },
+								{ "__identifier": "visual", "__type": "String", "__value": "none", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["none"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
+								{ "__identifier": "stands_up", "__type": "String", "__value": "frontier_siding_line_robber transform robot_idle revert 3.2 wait", "__tile": null, "defUid": 1524384, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_siding_line_robber transform robot_idle revert 3.2 wait"]
 								}] }
 							]
 						},
@@ -108269,6 +108392,39 @@
 					"overrideTilesetUid": null,
 					"gridTiles": [],
 					"entityInstances": [
+						{
+							"__identifier": "CameraZone",
+							"__grid": [146,0],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#86A8E7",
+							"__worldX": 3337,
+							"__worldY": 0,
+							"iid": "CameraZone-1524577",
+							"width": 860,
+							"height": 720,
+							"defUid": 4002,
+							"px": [2345,0],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "frontier_belt_dry_dock_platform_robber_view", "__tile": null, "defUid": 4003, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_belt_dry_dock_platform_robber_view"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "the locomotive on its feet", "__tile": null, "defUid": 4004, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["the locomotive on its feet"]
+								}] },
+								{ "__identifier": "mode", "__type": "String", "__value": "Default", "__tile": null, "defUid": 4005, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Default"]
+								}] },
+								{ "__identifier": "priority", "__type": "Int", "__value": 1, "__tile": null, "defUid": 4329, "realEditorValues": [{ "id": "V_Int", "params": [1] }] },
+								{ "__identifier": "zoom", "__type": "Float", "__value": 2.35, "__tile": null, "defUid": 4330, "realEditorValues": [{ "id": "V_Float", "params": [2.35] }] },
+								{ "__identifier": "target_offset_y", "__type": "Float", "__value": -225.0, "__tile": null, "defUid": 4332, "realEditorValues": [{ "id": "V_Float", "params": [-225.0] }] },
+								{ "__identifier": "easing_hz", "__type": "Float", "__value": 1.4, "__tile": null, "defUid": 4333, "realEditorValues": [{ "id": "V_Float", "params": [1.4] }] }
+							]
+						},
 						{
 							"__identifier": "CameraZone",
 							"__grid": [0,0],
