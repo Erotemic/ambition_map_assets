@@ -12,7 +12,6 @@ clutter) names each place.
 from __future__ import annotations
 
 from district_scenery import piece
-from district_kit import supports
 
 #: Sheet pixels per world unit of the pieces published finer than the 2 that
 #: `piece` takes: `prop_density` of each one's frame.
@@ -62,7 +61,8 @@ SCENERY = {
         ("port_lamp_post", 1612, 664),
         # The drain's hole in the street (seen when its grate is open).
         ("port_drain_shaft", 1682, 762),
-        ("port_net_alley_nets", 1956, 466),
+        ("port_net_alley_nets", 1944, 456),
+        ("port_chandler_steps", 392, 548),
         ("port_waterfront_laundry", 44, 442),
     ],
     "pirate_port_tavern": [
@@ -96,12 +96,18 @@ SCENERY = {
         ("reef_wreck", 860, 280),
     ],
     # The Lighthouse Point (`targets/props/pirate_lighthouse_props.py`).
-    "pirate_lighthouse_point": [("point_cottage", 290, 760), ("point_lighthouse", 420, 200), ("point_cottage_smoke", 680, 686)],
+    "pirate_lighthouse_point": [
+        ("point_cottage", 90, 760), ("point_longboat", 1236, 1030), ("point_landing", 1130, 880),
+        ("point_lighthouse", 420, 200), ("point_cottage_smoke", 580, 686),
+    ],
     "pirate_port_docks": [
         ("port_warehouse", 828, 440),
         ("port_brig", 1496, 196),
         ("port_sky_ship", 872, 40),
+        ("port_sky_ship_flag", 1234, 46),
         ("port_sky_ship_near", 890, 304),
+        ("port_dock_gantry", 0, 356),
+        ("port_east_piles", 1608, 764),
         ("port_dock_clutter", 250, 728),
         ("port_lamp_post", 2636, 664),
         ("port_cove_entrance", 2664, 568),
@@ -155,21 +161,6 @@ def cove_scenery_yaml(generator: str) -> str:
     return f"# The pirate cove's scenery. Written by {generator}.\nlevel_id: {COVE}\nentities:\n" + "\n".join(rows) + "\n"
 
 
-#: Room -> the boxes of its built structures: the walks in each box get
-#: posts, braces and railings on the room's Structure layer at `area create`
-#: (`district_kit.supports`). A built structure is cells, not a prop.
-SUPPORTS = {
-    "pirate_port_waterfront": [
-        (400, 560, 256, 208),  # port_waterfront_stair
-        (1952, 454, 192, 314),  # the net-sorting decks
-    ],
-    "pirate_port_docks": [
-        (4, 232, 879, 696),  # port_gantry
-        (1616, 768, 1200, 160),  # port_east_pier_supports
-    ],
-}
-
-
 def scenery(room_id: str) -> list[str]:
     """The prop entity lines of `room_id`."""
     parts = [piece(kind, x, y, px=PX.get(kind, 2), name=f"{kind}_{i}", **({"flip_x": True} if mirrored else {}))
@@ -177,4 +168,4 @@ def scenery(room_id: str) -> list[str]:
     if room_id == "pirate_port_tavern":
         parts.append(piece("port_tavern_mug", 819, 329, id="tavern_bar_mug",
                            breakable=True, respawn="OnRoomReload"))
-    return parts + [supports(*box) for box in SUPPORTS.get(room_id, ())]
+    return parts
