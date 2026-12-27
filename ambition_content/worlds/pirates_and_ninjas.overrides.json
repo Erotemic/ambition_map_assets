@@ -1,0 +1,59 @@
+{
+  "schema": "ambition.room_overrides.v1",
+  "rooms": {
+    "pirate_port_waterfront": [
+      {
+        "op": "add",
+        "iid": "DebugLabel-902497",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            840,
+            767
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "port_agnes_post",
+            "category": "Custom",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-902498",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            940,
+            767
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "port_agnes_round",
+            "category": "Custom",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-607740",
+        "kind": "NpcSpawn",
+        "at": [
+          824,
+          704
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ]
+  }
+}

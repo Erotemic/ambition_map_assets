@@ -1,4 +1,59 @@
 {
   "schema": "ambition.room_overrides.v1",
-  "rooms": {}
+  "rooms": {
+    "frontier_clinker_yard": [
+      {
+        "op": "add",
+        "iid": "DebugLabel-1526580",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            330,
+            1375
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "west_yardmaster_post",
+            "category": "Custom",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "add",
+        "iid": "DebugLabel-1526581",
+        "entity": {
+          "type": "DebugLabel",
+          "px": [
+            430,
+            1375
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "fields": {
+            "name": "west_yardmaster_round",
+            "category": "Custom",
+            "text": ""
+          }
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-1509065",
+        "kind": "NpcSpawn",
+        "at": [
+          314,
+          1312
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ]
+  }
 }
