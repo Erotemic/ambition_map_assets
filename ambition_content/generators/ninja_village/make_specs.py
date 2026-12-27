@@ -153,6 +153,11 @@ def walls(kind, bay, w, top, floor, other=()):
     return [at(dict(other).get(x, kind), x, top, bay, floor - top + 10, WALL_BACK_Z, f"{kind}_{x // bay}") for x in range(0, w, bay)]
 
 
+#: The view of a street and of open country: wide enough for the people (a tall
+#: one is 90 high) and the roofs over them.
+OUTDOORS = {"zoom": 1.7, "view_lift": 130}
+
+
 def build(rid, entities, title, music=VILLAGE_MUSIC, bg=BG, **kw):
     at, size = ROOMS_AT[rid]
     # The room's scenery (`props.py`) is listed first: it draws behind.
@@ -249,12 +254,12 @@ def street():
         door("street_dojo_door", "into the dojo", 1736, ground, DOJO, "dojo_door"),
         sign("dojo_sign", 1760, 626, "VILLAGE DOJO: rank exams on the hour", 290),
         door("street_morinu_house_door", "into Morinu's house", HOUSE_DOOR_X, ground, HOUSE, "morinu_house_door"),
-        sign("morinu_house_sign", HOUSE_DOOR_X - 100, ground - 200, "MORINU'S HOUSE: the dogs are friendly. She is not.", 380),
+        sign("morinu_house_sign", HOUSE_DOOR_X + 24, ground - 150, "The dogs are friendly. She is not.", 260),
         sign("notice_board", 2240, ground - 140, "NOTICE: rooftop running permitted after the rice is in", 440),
         edge("street_east_low", "to the forest", w - WALL, ground, FOREST, "forest_west_low"),
         edge("street_east_high", "into the branches", w - WALL, east_roof, FOREST, "forest_west_high"),
     ]
-    return build(rid, e, "THE VILLAGE STREET")
+    return build(rid, e, "THE VILLAGE STREET", **OUTDOORS)
 
 
 #: The forest's branches, west to east: each 64 lower than the one before,
@@ -299,7 +304,7 @@ def forest():
         sign("kiln_sign", 424, FOREST_FLOOR - 190, "KILN LIT. Do not open for three days.", 340),
         entity("ChestSpawn", BRANCHES[3][1] + 160, BRANCHES[3][2] - 58, 76, 58, name="the crows' hoard", reward="currency:30"),
     ]
-    return build(rid, e, "THE CEDAR FOREST", music=FOREST_MUSIC)
+    return build(rid, e, "THE CEDAR FOREST", music=FOREST_MUSIC, **OUTDOORS)
 
 
 #: The tea room's step chest (x0, x1, tread) and the loft's floor (x0, x1,
@@ -523,7 +528,7 @@ def bamboo_pass():
         # The leader is last, on open ground: his star needs 230 px each way.
         pass_enemy(4, "npc_ninja_shadow_oni_leader", 2060, g, 34, 71),
     ]
-    return build(rid, e, "THE BAMBOO PASS", music=FOREST_MUSIC)
+    return build(rid, e, "THE BAMBOO PASS", music=FOREST_MUSIC, **OUTDOORS)
 
 
 def hidden_way():

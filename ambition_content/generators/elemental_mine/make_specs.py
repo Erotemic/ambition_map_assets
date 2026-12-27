@@ -121,7 +121,11 @@ def yard():
         scene("mine_hopper", 700, g, 322, 222),
         scene("mine_rail", 1040, g, 520, 48),
         scene("mine_rack", 1420, g, 218, 104),
-        door("yard_to_shaft", "take the pit stair", 342, g, SHAFT, "shaft_to_yard"),
+        # The head of the pit stair: its door is a prop, which opens.
+        scene("mine_stair_house", 300, g, 132, 140),
+        scene("mine_stair_door", 334, g, 64, 106),
+        door("yard_to_shaft", "take the pit stair", 342, g, SHAFT, "shaft_to_yard").replace(
+            "activation:", 'presentation: "SceneArt", activation:'),
         resident("npc_mine_foreman", "mine_foreman", 610, g, brain="stand_still"),
         resident("npc_mine_hand", "mine_hand", 1176, g, brain="townsfolk_roam"),
         resident("npc_mine_geologist", "mine_geologist", 1620, g, brain="stand_still"),

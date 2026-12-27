@@ -9,7 +9,6 @@ numbers are the art's (its `PIECES` frames); change them with it.
 """
 from __future__ import annotations
 
-from district_kit import supports
 from district_scenery import piece
 
 BRANCH_STEP, FOREST_FLOOR = 384, 832
@@ -37,6 +36,8 @@ SCENERY = {
         # The loose board over the hidden way.
         ("ninja_street_board", 996, 758),
         ("village_dojo_sign_board", 1612, 620),
+        # The practice platforms, over both house fronts.
+        ("village_dojo_steps", 1450, 508),
     ],
     # The Bamboo Pass (`targets/props/ninja_pass_props.py`, drawn on the
     # room's numbers): each piece at its frame.
@@ -55,17 +56,6 @@ SCENERY = {
 }
 
 
-#: Room -> the boxes of its built structures: the walks in each box get
-#: posts, braces and railings on the room's Structure layer at `area create`
-#: (`district_kit.supports`). A built structure is cells, not a prop.
-SUPPORTS = {
-    "ninja_village_street": [
-        (1456, 500, 224, 268),  # the dojo's practice platforms
-    ],
-}
-
-
 def scenery(room_id: str) -> list[str]:
     """The prop entity lines of `room_id`."""
-    return ([piece(kind, x, y, name=f"{kind}_{i}") for i, (kind, x, y) in enumerate(SCENERY.get(room_id, []))]
-            + [supports(*box) for box in SUPPORTS.get(room_id, ())])
+    return [piece(kind, x, y, name=f"{kind}_{i}") for i, (kind, x, y) in enumerate(SCENERY.get(room_id, []))]

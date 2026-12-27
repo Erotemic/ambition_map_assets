@@ -104,7 +104,7 @@ def lane(plaza, plaza_zone, row, row_zone):
     w, h = ROOMS_AT[LANE][1]
     g = LANE_FLOOR
     return [
-        art("lane_brokerage", 60, 952),
+        art("lane_brokerage", 60, 952), art("lane_door", 335, 1238),
         art("associates_fire_escape", 632, 512),
         art("associates_front", 744, 464),
         art("associates_roof_hut", 784, 356),

@@ -49,7 +49,7 @@ SPEC_OUT.mkdir(exist_ok=True)
 sys.path.insert(0, str(TOOL_SPECS))
 
 from district_kit import (  # noqa: E402
-    HALL_OF_BOSSES_LDTK, WALL, WORLDS, add_entities, breakable_prop, door, entity, ledge, make_rooms, paint, room, run, sign, solid, start, supports, water,
+    HALL_OF_BOSSES_LDTK, WALL, WORLDS, add_entities, breakable_prop, door, entity, held, ledge, make_rooms, paint, posted, room as kit_room, run, sign, solid, start, supports, water,
 )
 from ambition_ldtk_tools.ldtk.locate import worlds_for_levels  # noqa: E402
 from district_scenery import piece  # noqa: E402
@@ -473,6 +473,22 @@ GOBLINS = ("npc_goblin_", "npc_lab_raider", "npc_raid_brute")
 #: play under its road (the gorge, the river) keeps the plain camera.
 STREET_LIFT = 56
 STREETS = {VILLAGE, DOWNTOWN, FARM, WOODS, LOW_MEADOW, FREIGHT_STORE, MILLSTREAM, MOOR, CAIRNFIELD, SIDING, EAST_PASS}
+
+
+#: Rooms where a bare ledge stands on posts of its own.
+POSTED = {"fantasy_slatewater_spillway", "fantasy_slatewater_reservoir", "fantasy_reedwater", "fantasy_reed_undercroft",
+          "fantasy_reed_chapel", "fantasy_mountain_pass",
+          "intro_gate_clearing", "intro_salt_run", "hobford_iron_mine"}
+
+
+def room(rid, entities, **kw):
+    """The kit's `room`, with something under each ledge that hangs from
+    nothing: stone corbels in the barrows, posts in `POSTED`."""
+    if kw.get("biome") == "barrow_vault":
+        entities = held(entities, "stone")
+    elif rid in POSTED:
+        entities = posted(entities)
+    return kit_room(rid, entities, **kw)
 
 
 def build(rid, entities, title, music, *, look=COUNTRY_LOOK, bg=COUNTRY_BG, dangerous=False, extra="", air_jump=False):
@@ -1046,8 +1062,11 @@ def freight_lift(floor, *, upper):
     low, high = "meadow_lift_up", "precinct_lift_down"
     return [
         piece("ga_lift_head" if upper else "ga_lift_shaft", x - 74, floor - (208 if upper else 512), name="freight lift"),
+        # The doors are a prop, which slides open.
+        object_art("ga_lift_doors", x - 34, floor, 68, 104),
         threshold(high if upper else low, "Lift to the meadow" if upper else "Lift to the freight gate",
-                  x, floor, LOW_MEADOW if upper else CLEARING, low if upper else high, "hobford_iron"),
+                  x, floor, LOW_MEADOW if upper else CLEARING, low if upper else high, "hobford_iron").replace(
+            'presentation: "SceneLabel", door_skin: "hobford_iron"', 'presentation: "SceneArt"'),
         *slate("lift_destination", x, floor - 116, "MEADOW" if upper else "GA LIFT", 120),
     ]
 
@@ -3106,11 +3125,11 @@ def watch_crypt():
         supports(552, g - 56, 160, 56),
         solid("fallen_doorhead", 762, g - 160, 160, 80),
         ledge("watch_step", 574, g - 48, 96),
-        ledge("watch_corbels", 680, g - 104, 108),
-        ledge("watch_east_corbels", 929, g - 104, 128),
+        ledge("watch_corbels", 680, g - 96, 108),
+        ledge("watch_east_corbels", 929, g - 96, 128),
         ledge("watch_east_step", 1052, g - 48, 112),
         entity("ChestSpawn", 822, g - 218, 76, 58, name="the watch's lamp fund", reward="currency:10"),
-        breakable_prop("watch_corbels_cairn", "barrow_skull_cairn", 980, g - 104, 55, 46,
+        breakable_prop("watch_corbels_cairn", "barrow_skull_cairn", 980, g - 96, 55, 46,
                        respawn="Persistent", reward="Health", reward_amount=1),
         # An iron stake trap guards the service passage east of the crawler.
         # The cassette sits level with the floor and the head retracts fully
@@ -3820,7 +3839,7 @@ def brackenford():
                   "cave_to_brackenford", "hobford_iron"),
         entity("PickupSpawn", 2152, g - 28, 24, 24, name="oil for the pass", kind="health:2"),
         hen(rid, 1, 957, g), hen(rid, 2, 1255, g),
-        *stake_board("brackenford_road_board", 2305, g, "BRACKENFORD", "BREAD AT THE INN"),
+        *stake_board("brackenford_road_board", 2480, g, "BRACKENFORD", "BREAD AT THE INN"),
         *stake_board("brackenford_west_board", 220, g, "THE OLD WATCH", "KEEP OUT OF THE PEN"),
         start(rid, 2400, g),
     ]
@@ -3959,7 +3978,7 @@ def slatewater_spillway():
         object_art("fantasy_pines", 1344, g, 190, 152),
         object_art("fantasy_strata", 512, 448, 140, 116),
         ledge("spillway_broken_weir", 880, 352, 144),
-        ledge("spillway_watch_stone", 720, 296, 160),
+        ledge("spillway_watch_stone", 720, 288, 160),
         entity("PickupSpawn", 776, 268, 24, 24, name="a lost quarry token", kind="currency:6"),
         enemy("slatewater_spillway_ram", "fantasy_bellback", 1060, 400, 66, 54),
         object_art("fantasy_shelter_face", 218, 448, 192, 144),
@@ -4046,7 +4065,7 @@ def reedwater():
         enemy("reedwater_siren", "siren", 1184, g, 48, 72),
         enemy("reedwater_kappa", "kappa", 856, g, 54, 60),
         ledge("reedwater_high_bank", 1616, g - 48, 132),
-        ledge("reedwater_egret_ledge", 1504, g - 104, 132),
+        ledge("reedwater_egret_ledge", 1504, g - 96, 132),
         entity("PickupSpawn", 1550, g - 132, 24, 24, name="a ferry token", kind="currency:5"),
         *stake_board("reedwater_waymark", 1980, g, "REEDWATER", "FERRY WEST"),
     ]
@@ -4065,7 +4084,8 @@ def reed_ferry():
         object_art("fantasy_market_canopy", 960, g, 198, 106),
         piece("hill_village_cottage", 680, g - 212),
         object_art("history_country_boat", 454, g, 176, 62),
-        object_art("fantasy_burial_entry", 1308, g, 204, 160),
+        # The arch of the mound is as wide as the door in it.
+        object_art("fantasy_burial_entry", 1232, g, 356, 172),
         threshold("ferry_to_chapel", "Descend to the chapel", 1410, g, REED_CHAPEL,
                   "chapel_to_ferry", "hobford_iron"),
         object_art("fantasy_shelter_face", 170, g, 200, 140),
@@ -4097,8 +4117,8 @@ def reed_chapel():
         object_art("barrow_arch", 528, g + 96, 280, 237),
         object_art("barrow_arch", 826, g + 96, 210, 207),
         ledge("chapel_choir_step", 818, g + 32, 146),
-        ledge("chapel_gallery", 650, g - 24, 156),
-        entity("ChestSpawn", 698, g - 82, 76, 58, name="the bell ringer's purse", reward="currency:14"),
+        ledge("chapel_gallery", 650, g - 16, 156),
+        entity("ChestSpawn", 698, g - 74, 76, 58, name="the bell ringer's purse", reward="currency:14"),
         enemy("reed_chapel_statue", "living_statue", 682, g + 96, 102, 150),
         torch("chapel_east_lamp", 1158, g - 72),
         torch("chapel_choir_lamp", 180, g - 108),
@@ -4119,14 +4139,15 @@ def reed_undercroft():
         threshold("undercroft_to_ferry", "Up the ferry stairs", 158, g, REED_FERRY, "ferry_to_undercroft",
                   "hobford_iron"),
         start(rid, 1280, g),
-        solid("crypt_west_step", 376, g - 24, 48, 24),
+        solid("crypt_west_step", 376, g - 32, 48, 32),
         solid("crypt_shelf", 424, g - 48, 344, 48),
-        solid("crypt_east_step", 768, g - 24, 48, 24),
-        ledge("ossuary_step", 702, g - 102, 120),
-        ledge("ossuary_ledge", 552, g - 154, 150),
+        solid("crypt_east_step", 768, g - 32, 48, 32),
+        ledge("ossuary_step", 702, g - 96, 120),
+        ledge("ossuary_ledge", 552, g - 160, 150),
+        supports(552, g - 160, 150, 112, rails=False),
         enemy("reed_undercroft_naga", "naga", 874, g, 54, 84),
         object_art("barrow_sarcophagus", 458, g - 48, 200, 96),
-        entity("ChestSpawn", 586, g - 212, 76, 58, name="the ferry charter chest", reward="currency:24"),
+        entity("ChestSpawn", 586, g - 218, 76, 58, name="the ferry charter chest", reward="currency:24"),
         torch("undercroft_chart_lamp", 645, g - 198),
         torch("undercroft_exit_lamp", 300, g - 124),
     ]

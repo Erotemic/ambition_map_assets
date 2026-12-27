@@ -11,7 +11,7 @@
 	"iid": "ambition-authority-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 1809166,
+	"nextUid": 1809268,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -954,6 +954,43 @@
 					"allowedRefsEntityUid": null,
 					"allowedRefTags": [],
 					"tilesetUid": null
+				},
+				{
+					"identifier": "color",
+					"doc": null,
+					"__type": "String",
+					"uid": 1809166,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
 				}
 			]
 		},
@@ -11869,13 +11906,13 @@
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,
-						2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
-						2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
-						2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,
 						1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -11971,6 +12008,276 @@
 									"id": "V_String",
 									"params": ["Default"]
 								}] }
+							]
+						}
+					]
+				},
+				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"iid": "AmbitionLabels-1809113",
+					"layerDefUid": 6802,
+					"intGridCsv": [],
+					"__cWid": 150,
+					"__cHei": 68,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"levelId": 1808490,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"autoLayerTiles": [],
+					"seed": 1808490,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [9,17],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 150,
+							"__worldY": 280,
+							"iid": "DebugLabel-1808504",
+							"width": 300,
+							"height": 24,
+							"defUid": 2007,
+							"px": [150,280],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "concourse_sign_gate", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["concourse_sign_gate"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "LEGAL: THE CONCOURSE", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["LEGAL: THE CONCOURSE"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [41,23],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 660,
+							"__worldY": 380,
+							"iid": "DebugLabel-1808506",
+							"width": 200,
+							"height": 24,
+							"defUid": 2007,
+							"px": [660,380],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "concourse_sign_information", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["concourse_sign_information"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "INFORMATION", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["INFORMATION"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [116,36],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 1870,
+							"__worldY": 580,
+							"iid": "DebugLabel-1808508",
+							"width": 200,
+							"height": 24,
+							"defUid": 2007,
+							"px": [1870,580],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "concourse_sign_baggage", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["concourse_sign_baggage"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "BAGGAGE BELOW", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["BAGGAGE BELOW"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [70,51],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 1125,
+							"__worldY": 824,
+							"iid": "DebugLabel-1808681",
+							"width": 150,
+							"height": 24,
+							"defUid": 2007,
+							"px": [1125,824],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "baggage_sign_lift", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["baggage_sign_lift"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "BAGGAGE LIFT", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["BAGGAGE LIFT"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [30,46],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 480,
+							"__worldY": 744,
+							"iid": "DebugLabel-1808509",
+							"width": 540,
+							"height": 24,
+							"defUid": 2007,
+							"px": [480,744],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "baggage_sign_sentience", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["baggage_sign_sentience"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "ORGANIC TRAVELLERS' BAGS: PLEASE DECLARE ANY SENTIENCE", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["ORGANIC TRAVELLERS' BAGS: PLEASE DECLARE ANY SENTIENCE"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [83,46],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 1340,
+							"__worldY": 744,
+							"iid": "DebugLabel-1808510",
+							"width": 200,
+							"height": 24,
+							"defUid": 2007,
+							"px": [1340,744],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "baggage_sign_lost", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["baggage_sign_lost"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "LOST BAGGAGE", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["LOST BAGGAGE"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [48,4],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 770,
+							"__worldY": 64,
+							"iid": "DebugLabel-1808513",
+							"width": 861,
+							"height": 24,
+							"defUid": 2007,
+							"px": [770,64],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "authority_concourse_blurb_0", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_concourse_blurb_0"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "WHERE: the Concourse, the arrival hall of the Central Hub. WHEN: a weekday, the morning rush.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [
+										"WHERE: the Concourse, the arrival hall of the Central Hub. WHEN: a weekday, the morning rush."
+									]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Room"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [31,5],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 504,
+							"__worldY": 88,
+							"iid": "DebugLabel-1808514",
+							"width": 1392,
+							"height": 24,
+							"defUid": 2007,
+							"px": [504,88],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "authority_concourse_blurb_1", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_concourse_blurb_1"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "FACT: the Authority's own gate is LEGAL, the one address posted on every terminal; bags from every dimension come back through it, some of them changed.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [
+										"FACT: the Authority's own gate is LEGAL, the one address posted on every terminal; bags from every dimension come back through it, some of them changed."
+									]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Room"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [46,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 750,
+							"__worldY": 40,
+							"iid": "DebugLabel-1808516",
+							"width": 900,
+							"height": 24,
+							"defUid": 2007,
+							"px": [750,40],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "authority_concourse_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_concourse_title"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "THE CONCOURSE", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["THE CONCOURSE"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
 							]
 						}
 					]
@@ -12406,7 +12713,7 @@
 							"__worldY": 704,
 							"iid": "Prop-1808703",
 							"width": 400,
-							"height": 183,
+							"height": 167,
 							"defUid": 4351,
 							"px": [600,704],
 							"fieldInstances": [
@@ -12431,13 +12738,13 @@
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 314,
-							"__worldY": 914,
-							"iid": "Prop-1808960",
+							"__worldX": 316,
+							"__worldY": 912,
+							"iid": "Prop-1809185",
 							"width": 98,
-							"height": 70,
+							"height": 72,
 							"defUid": 4351,
-							"px": [314,914],
+							"px": [316,912],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "baggage_gobel5", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -12446,10 +12753,6 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "math_luggage_gobel5_open", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["math_luggage_gobel5_open"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1099, "y": 516, "w": 128, "h": 91 }, "__tile": { "tilesetUid": 6803, "x": 1099, "y": 516, "w": 128, "h": 91 }, "defUid": 6830, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["1099,516,128,91"]
 								}] }
 							]
 						},
@@ -12461,12 +12764,12 @@
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": 420,
-							"__worldY": 946,
-							"iid": "Prop-1808705",
-							"width": 52,
+							"__worldY": 945,
+							"iid": "Prop-1809186",
+							"width": 51,
 							"height": 39,
 							"defUid": 4351,
-							"px": [420,946],
+							"px": [420,945],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "baggage_belt_case_1", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -12475,27 +12778,23 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "authority_luggage_valise", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["authority_luggage_valise"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1228, "y": 516, "w": 103, "h": 78 }, "__tile": { "tilesetUid": 6803, "x": 1228, "y": 516, "w": 103, "h": 78 }, "defUid": 6830, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["1228,516,103,78"]
 								}] }
 							]
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [32,56],
+							"__grid": [33,56],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 526,
-							"__worldY": 904,
-							"iid": "Prop-1808962",
-							"width": 113,
-							"height": 80,
+							"__worldX": 528,
+							"__worldY": 902,
+							"iid": "Prop-1809187",
+							"width": 112,
+							"height": 82,
 							"defUid": 4351,
-							"px": [526,904],
+							"px": [528,902],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "baggage_belt_case_2", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -12504,10 +12803,6 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "math_luggage_gobel10_open", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["math_luggage_gobel10_open"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1332, "y": 516, "w": 128, "h": 91 }, "__tile": { "tilesetUid": 6803, "x": 1332, "y": 516, "w": 128, "h": 91 }, "defUid": 6830, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["1332,516,128,91"]
 								}] }
 							]
 						},
@@ -12518,13 +12813,13 @@
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 666,
-							"__worldY": 898,
-							"iid": "Prop-1808963",
-							"width": 120,
-							"height": 86,
+							"__worldX": 668,
+							"__worldY": 897,
+							"iid": "Prop-1809188",
+							"width": 119,
+							"height": 87,
 							"defUid": 4351,
-							"px": [666,898],
+							"px": [668,897],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "baggage_belt_case_3", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -12533,10 +12828,6 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "math_luggage_bidwell17_open", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["math_luggage_bidwell17_open"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1461, "y": 516, "w": 128, "h": 91 }, "__tile": { "tilesetUid": 6803, "x": 1461, "y": 516, "w": 128, "h": 91 }, "defUid": 6830, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["1461,516,128,91"]
 								}] }
 							]
 						},
@@ -12547,13 +12838,13 @@
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 928,
-							"__worldY": 898,
-							"iid": "Prop-1808964",
-							"width": 120,
-							"height": 86,
+							"__worldX": 930,
+							"__worldY": 897,
+							"iid": "Prop-1809189",
+							"width": 119,
+							"height": 87,
 							"defUid": 4351,
-							"px": [928,898],
+							"px": [930,897],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "baggage_belt_case_4", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -12562,10 +12853,6 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "math_luggage_trump11_open", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["math_luggage_trump11_open"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1590, "y": 516, "w": 128, "h": 91 }, "__tile": { "tilesetUid": 6803, "x": 1590, "y": 516, "w": 128, "h": 91 }, "defUid": 6830, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["1590,516,128,91"]
 								}] }
 							]
 						},
@@ -12577,12 +12864,12 @@
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": 1060,
-							"__worldY": 950,
-							"iid": "Prop-1808709",
-							"width": 62,
+							"__worldY": 949,
+							"iid": "Prop-1809190",
+							"width": 61,
 							"height": 35,
 							"defUid": 4351,
-							"px": [1060,950],
+							"px": [1060,949],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "baggage_belt_case_5", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -12591,10 +12878,6 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "authority_luggage_tech_case", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["authority_luggage_tech_case"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1719, "y": 516, "w": 123, "h": 70 }, "__tile": { "tilesetUid": 6803, "x": 1719, "y": 516, "w": 123, "h": 70 }, "defUid": 6830, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["1719,516,123,70"]
 								}] }
 							]
 						},
@@ -12605,13 +12888,13 @@
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 802,
+							"__worldX": 803,
 							"__worldY": 940,
-							"iid": "Prop-1808710",
-							"width": 75,
+							"iid": "Prop-1809191",
+							"width": 74,
 							"height": 44,
 							"defUid": 4351,
-							"px": [802,940],
+							"px": [803,940],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "baggage_primeval_nest", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -12620,10 +12903,6 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "authority_baggage_nest", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["authority_baggage_nest"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1843, "y": 516, "w": 128, "h": 76 }, "__tile": { "tilesetUid": 6803, "x": 1843, "y": 516, "w": 128, "h": 76 }, "defUid": 6830, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["1843,516,128,76"]
 								}] }
 							]
 						},
@@ -12635,12 +12914,12 @@
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": 48,
-							"__worldY": 930,
-							"iid": "Prop-1808711",
-							"width": 42,
+							"__worldY": 929,
+							"iid": "Prop-1809192",
+							"width": 41,
 							"height": 47,
 							"defUid": 4351,
-							"px": [48,930],
+							"px": [48,929],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "baggage_cart_west_load_1", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -12649,10 +12928,6 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "authority_luggage_roller", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["authority_luggage_roller"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 0, "y": 645, "w": 83, "h": 94 }, "__tile": { "tilesetUid": 6803, "x": 0, "y": 645, "w": 83, "h": 94 }, "defUid": 6830, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["0,645,83,94"]
 								}] }
 							]
 						},
@@ -12664,12 +12939,12 @@
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": 94,
-							"__worldY": 934,
-							"iid": "Prop-1808712",
-							"width": 46,
+							"__worldY": 933,
+							"iid": "Prop-1809193",
+							"width": 45,
 							"height": 43,
 							"defUid": 4351,
-							"px": [94,934],
+							"px": [94,933],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "baggage_cart_west_load_2", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -12678,10 +12953,6 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "authority_luggage_canvas_case", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["authority_luggage_canvas_case"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 84, "y": 645, "w": 91, "h": 86 }, "__tile": { "tilesetUid": 6803, "x": 84, "y": 645, "w": 91, "h": 86 }, "defUid": 6830, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["84,645,91,86"]
 								}] }
 							]
 						},
@@ -12696,7 +12967,7 @@
 							"__worldY": 955,
 							"iid": "Prop-1808713",
 							"width": 114,
-							"height": 70,
+							"height": 69,
 							"defUid": 4351,
 							"px": [37,955],
 							"fieldInstances": [
@@ -12722,12 +12993,12 @@
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": 166,
-							"__worldY": 938,
-							"iid": "Prop-1808714",
-							"width": 52,
+							"__worldY": 937,
+							"iid": "Prop-1809195",
+							"width": 51,
 							"height": 39,
 							"defUid": 4351,
-							"px": [166,938],
+							"px": [166,937],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "baggage_cart_east_load_1", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -12736,10 +13007,6 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "authority_luggage_valise", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["authority_luggage_valise"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1228, "y": 516, "w": 103, "h": 78 }, "__tile": { "tilesetUid": 6803, "x": 1228, "y": 516, "w": 103, "h": 78 }, "defUid": 6830, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["1228,516,103,78"]
 								}] }
 							]
 						},
@@ -12751,12 +13018,12 @@
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": 220,
-							"__worldY": 930,
-							"iid": "Prop-1808715",
-							"width": 42,
+							"__worldY": 929,
+							"iid": "Prop-1809196",
+							"width": 41,
 							"height": 47,
 							"defUid": 4351,
-							"px": [220,930],
+							"px": [220,929],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "baggage_cart_east_load_2", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -12765,10 +13032,6 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "authority_luggage_roller", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["authority_luggage_roller"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 0, "y": 645, "w": 83, "h": 94 }, "__tile": { "tilesetUid": 6803, "x": 0, "y": 645, "w": 83, "h": 94 }, "defUid": 6830, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["0,645,83,94"]
 								}] }
 							]
 						},
@@ -12783,7 +13046,7 @@
 							"__worldY": 955,
 							"iid": "Prop-1808716",
 							"width": 114,
-							"height": 70,
+							"height": 69,
 							"defUid": 4351,
 							"px": [157,955],
 							"fieldInstances": [
@@ -12840,8 +13103,8 @@
 							"__worldX": 1314,
 							"__worldY": 774,
 							"iid": "Prop-1808869",
-							"width": 60,
-							"height": 30,
+							"width": 59,
+							"height": 29,
 							"defUid": 4351,
 							"px": [1314,774],
 							"fieldInstances": [
@@ -12869,7 +13132,7 @@
 							"__worldX": 1396,
 							"__worldY": 770,
 							"iid": "Prop-1808870",
-							"width": 32,
+							"width": 31,
 							"height": 34,
 							"defUid": 4351,
 							"px": [1396,770],
@@ -12898,7 +13161,7 @@
 							"__worldX": 1448,
 							"__worldY": 762,
 							"iid": "Prop-1808871",
-							"width": 42,
+							"width": 41,
 							"height": 44,
 							"defUid": 4351,
 							"px": [1448,762],
@@ -12954,12 +13217,12 @@
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": 1377,
-							"__worldY": 816,
-							"iid": "Prop-1808873",
+							"__worldY": 817,
+							"iid": "Prop-1809203",
 							"width": 110,
 							"height": 36,
 							"defUid": 4351,
-							"px": [1377,816],
+							"px": [1377,817],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "authority_baggage_scabbard", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -12968,10 +13231,6 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "authority_baggage_scabbard", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["authority_baggage_scabbard"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 745, "y": 645, "w": 128, "h": 42 }, "__tile": { "tilesetUid": 6803, "x": 745, "y": 645, "w": 128, "h": 42 }, "defUid": 6830, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["745,645,128,42"]
 								}] }
 							]
 						},
@@ -12983,12 +13242,12 @@
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": 1496,
-							"__worldY": 820,
-							"iid": "Prop-1808874",
-							"width": 66,
-							"height": 32,
+							"__worldY": 822,
+							"iid": "Prop-1809204",
+							"width": 65,
+							"height": 30,
 							"defUid": 4351,
-							"px": [1496,820],
+							"px": [1496,822],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "authority_baggage_cloud", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -12997,10 +13256,6 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "authority_baggage_cloud", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["authority_baggage_cloud"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 874, "y": 645, "w": 128, "h": 62 }, "__tile": { "tilesetUid": 6803, "x": 874, "y": 645, "w": 128, "h": 62 }, "defUid": 6830, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["874,645,128,62"]
 								}] }
 							]
 						},
@@ -13012,12 +13267,12 @@
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": 1330,
-							"__worldY": 866,
-							"iid": "Prop-1808718",
-							"width": 52,
+							"__worldY": 865,
+							"iid": "Prop-1809205",
+							"width": 51,
 							"height": 39,
 							"defUid": 4351,
-							"px": [1330,866],
+							"px": [1330,865],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "lost_baggage_case_a", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -13026,10 +13281,6 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "authority_luggage_valise", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["authority_luggage_valise"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1228, "y": 516, "w": 103, "h": 78 }, "__tile": { "tilesetUid": 6803, "x": 1228, "y": 516, "w": 103, "h": 78 }, "defUid": 6830, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["1228,516,103,78"]
 								}] }
 							]
 						},
@@ -13041,12 +13292,12 @@
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": 1390,
-							"__worldY": 858,
-							"iid": "Prop-1808719",
-							"width": 42,
+							"__worldY": 857,
+							"iid": "Prop-1809206",
+							"width": 41,
 							"height": 47,
 							"defUid": 4351,
-							"px": [1390,858],
+							"px": [1390,857],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "lost_baggage_case_b", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -13055,27 +13306,23 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "authority_luggage_roller", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["authority_luggage_roller"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 0, "y": 645, "w": 83, "h": 94 }, "__tile": { "tilesetUid": 6803, "x": 0, "y": 645, "w": 83, "h": 94 }, "defUid": 6830, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["0,645,83,94"]
 								}] }
 							]
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [90,54],
+							"__grid": [90,53],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": 1449,
-							"__worldY": 864,
-							"iid": "Prop-1808720",
+							"__worldY": 863,
+							"iid": "Prop-1809207",
 							"width": 50,
-							"height": 40,
+							"height": 41,
 							"defUid": 4351,
-							"px": [1449,864],
+							"px": [1449,863],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "lost_baggage_crate", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -13084,10 +13331,6 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "authority_freight_crate_small", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["authority_freight_crate_small"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1003, "y": 645, "w": 100, "h": 81 }, "__tile": { "tilesetUid": 6803, "x": 1003, "y": 645, "w": 100, "h": 81 }, "defUid": 6830, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["1003,645,100,81"]
 								}] }
 							]
 						},
@@ -13215,12 +13458,12 @@
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": 1379,
-							"__worldY": 456,
-							"iid": "Prop-1808726",
+							"__worldY": 455,
+							"iid": "Prop-1809212",
 							"width": 62,
-							"height": 56,
+							"height": 57,
 							"defUid": 4351,
-							"px": [1379,456],
+							"px": [1379,455],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "catwalk_crate_a", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -13229,10 +13472,6 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "authority_freight_crate", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["authority_freight_crate"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1470, "y": 645, "w": 124, "h": 113 }, "__tile": { "tilesetUid": 6803, "x": 1470, "y": 645, "w": 124, "h": 113 }, "defUid": 6830, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["1470,645,124,113"]
 								}] }
 							]
 						},
@@ -13244,12 +13483,12 @@
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": 1445,
-							"__worldY": 472,
-							"iid": "Prop-1808727",
+							"__worldY": 471,
+							"iid": "Prop-1809213",
 							"width": 50,
-							"height": 40,
+							"height": 41,
 							"defUid": 4351,
-							"px": [1445,472],
+							"px": [1445,471],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "catwalk_crate_b", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -13258,27 +13497,23 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "authority_freight_crate_small", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["authority_freight_crate_small"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1003, "y": 645, "w": 100, "h": 81 }, "__tile": { "tilesetUid": 6803, "x": 1003, "y": 645, "w": 100, "h": 81 }, "defUid": 6830, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["1003,645,100,81"]
 								}] }
 							]
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [86,26],
+							"__grid": [86,25],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": 1385,
-							"__worldY": 416,
-							"iid": "Prop-1808728",
+							"__worldY": 415,
+							"iid": "Prop-1809214",
 							"width": 50,
-							"height": 40,
+							"height": 41,
 							"defUid": 4351,
-							"px": [1385,416],
+							"px": [1385,415],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "catwalk_crate_stack", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -13287,10 +13522,6 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "authority_freight_crate_small", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["authority_freight_crate_small"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1003, "y": 645, "w": 100, "h": 81 }, "__tile": { "tilesetUid": 6803, "x": 1003, "y": 645, "w": 100, "h": 81 }, "defUid": 6830, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["1003,645,100,81"]
 								}] }
 							]
 						},
@@ -13659,6 +13890,31 @@
 								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1164, "y": 129, "w": 76, "h": 62 }, "__tile": { "tilesetUid": 6803, "x": 1164, "y": 129, "w": 76, "h": 62 }, "defUid": 6831, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["1164,129,76,62"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "OneWayPlatform",
+							"__grid": [18,61],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#A4D65E",
+							"__worldX": 300,
+							"__worldY": 984,
+							"iid": "OneWayPlatform-1809230",
+							"width": 820,
+							"height": 16,
+							"defUid": 2003,
+							"px": [300,984],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "conveyor", "__tile": null, "defUid": 3008, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["conveyor"]
+								}] },
+								{ "__identifier": "color", "__type": "String", "__value": "#00000000", "__tile": null, "defUid": 1809166, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["#00000000"]
 								}] }
 							]
 						},
@@ -14079,276 +14335,6 @@
 					"overrideTilesetUid": null,
 					"gridTiles": [],
 					"entityInstances": []
-				},
-				{
-					"__identifier": "AmbitionLabels",
-					"__type": "Entities",
-					"iid": "AmbitionLabels-1809113",
-					"layerDefUid": 6802,
-					"intGridCsv": [],
-					"__cWid": 150,
-					"__cHei": 68,
-					"__gridSize": 16,
-					"__opacity": 1,
-					"__pxTotalOffsetX": 0,
-					"__pxTotalOffsetY": 0,
-					"__tilesetDefUid": null,
-					"__tilesetRelPath": null,
-					"levelId": 1808490,
-					"pxOffsetX": 0,
-					"pxOffsetY": 0,
-					"visible": true,
-					"optionalRules": [],
-					"autoLayerTiles": [],
-					"seed": 1808490,
-					"overrideTilesetUid": null,
-					"gridTiles": [],
-					"entityInstances": [
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [9,17],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 150,
-							"__worldY": 280,
-							"iid": "DebugLabel-1808504",
-							"width": 300,
-							"height": 24,
-							"defUid": 2007,
-							"px": [150,280],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "concourse_sign_gate", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["concourse_sign_gate"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "LEGAL: THE CONCOURSE", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["LEGAL: THE CONCOURSE"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [41,23],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 660,
-							"__worldY": 380,
-							"iid": "DebugLabel-1808506",
-							"width": 200,
-							"height": 24,
-							"defUid": 2007,
-							"px": [660,380],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "concourse_sign_information", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["concourse_sign_information"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "INFORMATION", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["INFORMATION"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [116,36],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 1870,
-							"__worldY": 580,
-							"iid": "DebugLabel-1808508",
-							"width": 200,
-							"height": 24,
-							"defUid": 2007,
-							"px": [1870,580],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "concourse_sign_baggage", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["concourse_sign_baggage"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "BAGGAGE BELOW", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["BAGGAGE BELOW"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [70,51],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 1125,
-							"__worldY": 824,
-							"iid": "DebugLabel-1808681",
-							"width": 150,
-							"height": 24,
-							"defUid": 2007,
-							"px": [1125,824],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "baggage_sign_lift", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["baggage_sign_lift"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "BAGGAGE LIFT", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["BAGGAGE LIFT"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [30,46],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 480,
-							"__worldY": 744,
-							"iid": "DebugLabel-1808509",
-							"width": 540,
-							"height": 24,
-							"defUid": 2007,
-							"px": [480,744],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "baggage_sign_sentience", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["baggage_sign_sentience"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "ORGANIC TRAVELLERS' BAGS: PLEASE DECLARE ANY SENTIENCE", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["ORGANIC TRAVELLERS' BAGS: PLEASE DECLARE ANY SENTIENCE"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [83,46],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 1340,
-							"__worldY": 744,
-							"iid": "DebugLabel-1808510",
-							"width": 200,
-							"height": 24,
-							"defUid": 2007,
-							"px": [1340,744],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "baggage_sign_lost", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["baggage_sign_lost"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "LOST BAGGAGE", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["LOST BAGGAGE"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [48,4],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 770,
-							"__worldY": 64,
-							"iid": "DebugLabel-1808513",
-							"width": 861,
-							"height": 24,
-							"defUid": 2007,
-							"px": [770,64],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "authority_concourse_blurb_0", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["authority_concourse_blurb_0"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "WHERE: the Concourse, the arrival hall of the Central Hub. WHEN: a weekday, the morning rush.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": [
-										"WHERE: the Concourse, the arrival hall of the Central Hub. WHEN: a weekday, the morning rush."
-									]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Room"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [31,5],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 504,
-							"__worldY": 88,
-							"iid": "DebugLabel-1808514",
-							"width": 1392,
-							"height": 24,
-							"defUid": 2007,
-							"px": [504,88],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "authority_concourse_blurb_1", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["authority_concourse_blurb_1"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "FACT: the Authority's own gate is LEGAL, the one address posted on every terminal; bags from every dimension come back through it, some of them changed.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": [
-										"FACT: the Authority's own gate is LEGAL, the one address posted on every terminal; bags from every dimension come back through it, some of them changed."
-									]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Room"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [46,2],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 750,
-							"__worldY": 40,
-							"iid": "DebugLabel-1808516",
-							"width": 900,
-							"height": 24,
-							"defUid": 2007,
-							"px": [750,40],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "authority_concourse_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["authority_concourse_title"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "THE CONCOURSE", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["THE CONCOURSE"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						}
-					]
 				},
 				{
 					"__identifier": "Structure",
@@ -15235,13 +15221,13 @@
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,
-						1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,
+						1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,
-						2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,
@@ -15365,6 +15351,274 @@
 									"id": "V_String",
 									"params": ["Default"]
 								}] }
+							]
+						}
+					]
+				},
+				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"iid": "AmbitionLabels-1809114",
+					"layerDefUid": 6802,
+					"intGridCsv": [],
+					"__cWid": 190,
+					"__cHei": 48,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"levelId": 1808520,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"autoLayerTiles": [],
+					"seed": 1808520,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [6,6],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 2508,
+							"__worldY": 100,
+							"iid": "DebugLabel-1808530",
+							"width": 320,
+							"height": 24,
+							"defUid": 2007,
+							"px": [108,100],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "plaza_sign_authority", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["plaza_sign_authority"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "THE GATE AUTHORITY", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["THE GATE AUTHORITY"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [103,29],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 4050,
+							"__worldY": 472,
+							"iid": "DebugLabel-1808532",
+							"width": 340,
+							"height": 24,
+							"defUid": 2007,
+							"px": [1650,472],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "plaza_notice_kevin", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["plaza_notice_kevin"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "LOST: ONE DIMENSION. ANSWERS TO KEVIN.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["LOST: ONE DIMENSION. ANSWERS TO KEVIN."]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [103,32],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 4050,
+							"__worldY": 512,
+							"iid": "DebugLabel-1808533",
+							"width": 340,
+							"height": 24,
+							"defUid": 2007,
+							"px": [1650,512],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "plaza_notice_gates", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["plaza_notice_gates"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "UNLICENSED GATES ARE NOT GATES.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["UNLICENSED GATES ARE NOT GATES."]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [103,34],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 4050,
+							"__worldY": 552,
+							"iid": "DebugLabel-1808534",
+							"width": 340,
+							"height": 24,
+							"defUid": 2007,
+							"px": [1650,552],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "plaza_notice_legal", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["plaza_notice_legal"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "THE ONLY ADDRESS YOU NEED IS LEGAL.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["THE ONLY ADDRESS YOU NEED IS LEGAL."]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [131,19],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 4510,
+							"__worldY": 316,
+							"iid": "DebugLabel-1808536",
+							"width": 240,
+							"height": 24,
+							"defUid": 2007,
+							"px": [2110,316],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "plaza_sign_office", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["plaza_sign_office"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "THE MANIFEST OFFICE", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["THE MANIFEST OFFICE"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [161,7],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 4980,
+							"__worldY": 120,
+							"iid": "DebugLabel-1809044",
+							"width": 280,
+							"height": 24,
+							"defUid": 2007,
+							"px": [2580,120],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "plaza_sign_bastion", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["plaza_sign_bastion"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "THE IRON BASTION", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["THE IRON BASTION"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [66,4],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 3458,
+							"__worldY": 64,
+							"iid": "DebugLabel-1809046",
+							"width": 924,
+							"height": 24,
+							"defUid": 2007,
+							"px": [1058,64],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "authority_plaza_blurb_0", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_plaza_blurb_0"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "WHERE: Authority Plaza, the seat of the Gate Authority. WHEN: blossom season, the armistice holding.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [
+										"WHERE: Authority Plaza, the seat of the Gate Authority. WHEN: blossom season, the armistice holding."
+									]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Room"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [77,5],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 3638,
+							"__worldY": 88,
+							"iid": "DebugLabel-1809047",
+							"width": 564,
+							"height": 24,
+							"defUid": 2007,
+							"px": [1238,88],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "authority_plaza_blurb_1", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_plaza_blurb_1"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "FACT: every licensed gate keeps its time by the great clock.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["FACT: every licensed gate keeps its time by the great clock."]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Room"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [66,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 3470,
+							"__worldY": 40,
+							"iid": "DebugLabel-1809049",
+							"width": 900,
+							"height": 24,
+							"defUid": 2007,
+							"px": [1070,40],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "authority_plaza_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_plaza_title"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "AUTHORITY PLAZA", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["AUTHORITY PLAZA"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
 							]
 						}
 					]
@@ -15539,6 +15793,32 @@
 							]
 						},
 						{
+							"__identifier": "Prop",
+							"__grid": [166,31],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 5070,
+							"__worldY": 500,
+							"iid": "Prop-1809163",
+							"width": 100,
+							"height": 140,
+							"defUid": 4351,
+							"px": [2670,500],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "authority_bastion_door", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_bastion_door"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "authority_bastion_door", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_bastion_door"]
+								}] },
+								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] }
+							]
+						},
+						{
 							"__identifier": "LoadingZone",
 							"__grid": [0,34],
 							"__pivot": [0,0],
@@ -15659,6 +15939,31 @@
 							]
 						},
 						{
+							"__identifier": "OneWayPlatform",
+							"__grid": [58,37],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#A4D65E",
+							"__worldX": 3340,
+							"__worldY": 604,
+							"iid": "OneWayPlatform-1809245",
+							"width": 100,
+							"height": 16,
+							"defUid": 2003,
+							"px": [940,604],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "bench_0", "__tile": null, "defUid": 3008, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["bench_0"]
+								}] },
+								{ "__identifier": "color", "__type": "String", "__value": "#00000000", "__tile": null, "defUid": 1809166, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["#00000000"]
+								}] }
+							]
+						},
+						{
 							"__identifier": "Prop",
 							"__grid": [85,35],
 							"__pivot": [0,0],
@@ -15684,6 +15989,31 @@
 								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 510, "y": 774, "w": 128, "h": 92 }, "__tile": { "tilesetUid": 6803, "x": 510, "y": 774, "w": 128, "h": 92 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["510,774,128,92"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "OneWayPlatform",
+							"__grid": [85,37],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#A4D65E",
+							"__worldX": 3760,
+							"__worldY": 604,
+							"iid": "OneWayPlatform-1809247",
+							"width": 100,
+							"height": 16,
+							"defUid": 2003,
+							"px": [1360,604],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "bench_1", "__tile": null, "defUid": 3008, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["bench_1"]
+								}] },
+								{ "__identifier": "color", "__type": "String", "__value": "#00000000", "__tile": null, "defUid": 1809166, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["#00000000"]
 								}] }
 							]
 						},
@@ -15934,50 +16264,6 @@
 									"id": "V_String",
 									"params": ["677,774,41,128"]
 								}] }
-							]
-						},
-						{
-							"__identifier": "Prop",
-							"__grid": [166,31],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#9966CC",
-							"__worldX": 5070,
-							"__worldY": 500,
-							"iid": "Prop-1809163",
-							"width": 100,
-							"height": 140,
-							"defUid": 4351,
-							"px": [2670,500],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "authority_bastion_door", "__tile": null, "defUid": 4349, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["authority_bastion_door"]
-								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "authority_bastion_door", "__tile": null, "defUid": 4350, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["authority_bastion_door"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
-								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 1809144, "realEditorValues": [] },
-								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 1809145, "realEditorValues": [] },
-								{ "__identifier": "support_base", "__type": "String", "__value": null, "__tile": null, "defUid": 1809146, "realEditorValues": [] },
-								{ "__identifier": "flip_y", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1809147, "realEditorValues": [] },
-								{ "__identifier": "draw", "__type": "String", "__value": null, "__tile": null, "defUid": 1809148, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1809149, "realEditorValues": [] },
-								{ "__identifier": "max_hp", "__type": "Int", "__value": null, "__tile": null, "defUid": 1809150, "realEditorValues": [] },
-								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 1809151, "realEditorValues": [] },
-								{ "__identifier": "respawn_seconds", "__type": "Float", "__value": null, "__tile": null, "defUid": 1809152, "realEditorValues": [] },
-								{ "__identifier": "fracture_style", "__type": "String", "__value": null, "__tile": null, "defUid": 1809153, "realEditorValues": [] },
-								{ "__identifier": "fracture_progress", "__type": "String", "__value": null, "__tile": null, "defUid": 1809154, "realEditorValues": [] },
-								{ "__identifier": "material", "__type": "String", "__value": null, "__tile": null, "defUid": 1809155, "realEditorValues": [] },
-								{ "__identifier": "reward", "__type": "String", "__value": null, "__tile": null, "defUid": 1809156, "realEditorValues": [] },
-								{ "__identifier": "reward_amount", "__type": "Int", "__value": null, "__tile": null, "defUid": 1809157, "realEditorValues": [] },
-								{ "__identifier": "reward_item", "__type": "String", "__value": null, "__tile": null, "defUid": 1809158, "realEditorValues": [] },
-								{ "__identifier": "reward_trigger", "__type": "String", "__value": null, "__tile": null, "defUid": 1809159, "realEditorValues": [] },
-								{ "__identifier": "break_banner", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1809160, "realEditorValues": [] },
-								{ "__identifier": "blast_only", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1809161, "realEditorValues": [] }
 							]
 						}
 					]
@@ -16270,274 +16556,6 @@
 					"entityInstances": []
 				},
 				{
-					"__identifier": "AmbitionLabels",
-					"__type": "Entities",
-					"iid": "AmbitionLabels-1809114",
-					"layerDefUid": 6802,
-					"intGridCsv": [],
-					"__cWid": 190,
-					"__cHei": 48,
-					"__gridSize": 16,
-					"__opacity": 1,
-					"__pxTotalOffsetX": 0,
-					"__pxTotalOffsetY": 0,
-					"__tilesetDefUid": null,
-					"__tilesetRelPath": null,
-					"levelId": 1808520,
-					"pxOffsetX": 0,
-					"pxOffsetY": 0,
-					"visible": true,
-					"optionalRules": [],
-					"autoLayerTiles": [],
-					"seed": 1808520,
-					"overrideTilesetUid": null,
-					"gridTiles": [],
-					"entityInstances": [
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [6,6],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 2508,
-							"__worldY": 100,
-							"iid": "DebugLabel-1808530",
-							"width": 320,
-							"height": 24,
-							"defUid": 2007,
-							"px": [108,100],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "plaza_sign_authority", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["plaza_sign_authority"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "THE GATE AUTHORITY", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["THE GATE AUTHORITY"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [103,29],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 4050,
-							"__worldY": 472,
-							"iid": "DebugLabel-1808532",
-							"width": 340,
-							"height": 24,
-							"defUid": 2007,
-							"px": [1650,472],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "plaza_notice_kevin", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["plaza_notice_kevin"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "LOST: ONE DIMENSION. ANSWERS TO KEVIN.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["LOST: ONE DIMENSION. ANSWERS TO KEVIN."]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [103,32],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 4050,
-							"__worldY": 512,
-							"iid": "DebugLabel-1808533",
-							"width": 340,
-							"height": 24,
-							"defUid": 2007,
-							"px": [1650,512],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "plaza_notice_gates", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["plaza_notice_gates"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "UNLICENSED GATES ARE NOT GATES.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["UNLICENSED GATES ARE NOT GATES."]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [103,34],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 4050,
-							"__worldY": 552,
-							"iid": "DebugLabel-1808534",
-							"width": 340,
-							"height": 24,
-							"defUid": 2007,
-							"px": [1650,552],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "plaza_notice_legal", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["plaza_notice_legal"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "THE ONLY ADDRESS YOU NEED IS LEGAL.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["THE ONLY ADDRESS YOU NEED IS LEGAL."]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [131,19],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 4510,
-							"__worldY": 316,
-							"iid": "DebugLabel-1808536",
-							"width": 240,
-							"height": 24,
-							"defUid": 2007,
-							"px": [2110,316],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "plaza_sign_office", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["plaza_sign_office"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "THE MANIFEST OFFICE", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["THE MANIFEST OFFICE"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [161,7],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 4980,
-							"__worldY": 120,
-							"iid": "DebugLabel-1809044",
-							"width": 280,
-							"height": 24,
-							"defUid": 2007,
-							"px": [2580,120],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "plaza_sign_bastion", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["plaza_sign_bastion"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "THE IRON BASTION", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["THE IRON BASTION"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [66,4],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 3458,
-							"__worldY": 64,
-							"iid": "DebugLabel-1809046",
-							"width": 924,
-							"height": 24,
-							"defUid": 2007,
-							"px": [1058,64],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "authority_plaza_blurb_0", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["authority_plaza_blurb_0"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "WHERE: Authority Plaza, the seat of the Gate Authority. WHEN: blossom season, the armistice holding.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": [
-										"WHERE: Authority Plaza, the seat of the Gate Authority. WHEN: blossom season, the armistice holding."
-									]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Room"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [77,5],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 3638,
-							"__worldY": 88,
-							"iid": "DebugLabel-1809047",
-							"width": 564,
-							"height": 24,
-							"defUid": 2007,
-							"px": [1238,88],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "authority_plaza_blurb_1", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["authority_plaza_blurb_1"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "FACT: every licensed gate keeps its time by the great clock.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["FACT: every licensed gate keeps its time by the great clock."]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Room"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [66,2],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 3470,
-							"__worldY": 40,
-							"iid": "DebugLabel-1809049",
-							"width": 900,
-							"height": 24,
-							"defUid": 2007,
-							"px": [1070,40],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "authority_plaza_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["authority_plaza_title"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "AUTHORITY PLAZA", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["AUTHORITY PLAZA"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						}
-					]
-				},
-				{
 					"__identifier": "Structure",
 					"__type": "IntGrid",
 					"iid": "Structure-1808825",
@@ -16745,18 +16763,18 @@
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,
-						0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,
+						0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,
-						0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -17264,11 +17282,11 @@
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
-						2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,
 						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
-						2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,
 						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,
@@ -17372,6 +17390,194 @@
 					]
 				},
 				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"iid": "AmbitionLabels-1809115",
+					"layerDefUid": 6802,
+					"intGridCsv": [],
+					"__cWid": 100,
+					"__cHei": 48,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"levelId": 1808544,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"autoLayerTiles": [],
+					"seed": 1808544,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [10,28],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 3360,
+							"__worldY": -352,
+							"iid": "DebugLabel-1808551",
+							"width": 200,
+							"height": 24,
+							"defUid": 2007,
+							"px": [160,448],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "office_sign_ticket", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["office_sign_ticket"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "TAKE A NUMBER", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["TAKE A NUMBER"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [33,14],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 3730,
+							"__worldY": -562,
+							"iid": "DebugLabel-1808552",
+							"width": 240,
+							"height": 24,
+							"defUid": 2007,
+							"px": [530,238],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "office_sign_serving", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["office_sign_serving"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "NOW SERVING: 4,096", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["NOW SERVING: 4,096"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [67,26],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 4280,
+							"__worldY": -380,
+							"iid": "DebugLabel-1808554",
+							"width": 160,
+							"height": 24,
+							"defUid": 2007,
+							"px": [1080,420],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "office_sign_corrected", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["office_sign_corrected"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "CORRECTED", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["CORRECTED"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [30,4],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 3682,
+							"__worldY": -736,
+							"iid": "DebugLabel-1808556",
+							"width": 636,
+							"height": 24,
+							"defUid": 2007,
+							"px": [482,64],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "authority_manifest_office_blurb_0", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_manifest_office_blurb_0"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "WHERE: the Manifest Office, off Authority Plaza. WHEN: number 4,096.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["WHERE: the Manifest Office, off Authority Plaza. WHEN: number 4,096."]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Room"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [34,5],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 3750,
+							"__worldY": -712,
+							"iid": "DebugLabel-1808557",
+							"width": 501,
+							"height": 24,
+							"defUid": 2007,
+							"px": [550,88],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "authority_manifest_office_blurb_1", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_manifest_office_blurb_1"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "FACT: no record here is ever deleted, only corrected.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["FACT: no record here is ever deleted, only corrected."]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Room"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [21,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 3550,
+							"__worldY": -760,
+							"iid": "DebugLabel-1808559",
+							"width": 900,
+							"height": 24,
+							"defUid": 2007,
+							"px": [350,40],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "authority_manifest_office_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["authority_manifest_office_title"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "THE MANIFEST OFFICE", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["THE MANIFEST OFFICE"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						}
+					]
+				},
+				{
 					"__identifier": "Ambition",
 					"__type": "Entities",
 					"iid": "Ambition-1808546",
@@ -17432,12 +17638,12 @@
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": 4119,
-							"__worldY": -530,
-							"iid": "Prop-1808741",
+							"__worldY": -531,
+							"iid": "Prop-1809252",
 							"width": 290,
-							"height": 138,
+							"height": 139,
 							"defUid": 4351,
-							"px": [919,270],
+							"px": [919,269],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "authority_office_pigeonholes", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -17446,10 +17652,6 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "authority_office_pigeonholes", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["authority_office_pigeonholes"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 794, "y": 774, "w": 128, "h": 61 }, "__tile": { "tilesetUid": 6803, "x": 794, "y": 774, "w": 128, "h": 61 }, "defUid": 6830, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["794,774,128,61"]
 								}] }
 							]
 						},
@@ -17794,6 +17996,31 @@
 								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1101, "y": 774, "w": 81, "h": 128 }, "__tile": { "tilesetUid": 6803, "x": 1101, "y": 774, "w": 81, "h": 128 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["1101,774,81,128"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "OneWayPlatform",
+							"__grid": [26,38],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#A4D65E",
+							"__worldX": 3620,
+							"__worldY": -185,
+							"iid": "OneWayPlatform-1809267",
+							"width": 400,
+							"height": 16,
+							"defUid": 2003,
+							"px": [420,615],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "chairs", "__tile": null, "defUid": 3008, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["chairs"]
+								}] },
+								{ "__identifier": "color", "__type": "String", "__value": "#00000000", "__tile": null, "defUid": 1809166, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["#00000000"]
 								}] }
 							]
 						},
@@ -18334,194 +18561,6 @@
 					"overrideTilesetUid": null,
 					"gridTiles": [],
 					"entityInstances": []
-				},
-				{
-					"__identifier": "AmbitionLabels",
-					"__type": "Entities",
-					"iid": "AmbitionLabels-1809115",
-					"layerDefUid": 6802,
-					"intGridCsv": [],
-					"__cWid": 100,
-					"__cHei": 48,
-					"__gridSize": 16,
-					"__opacity": 1,
-					"__pxTotalOffsetX": 0,
-					"__pxTotalOffsetY": 0,
-					"__tilesetDefUid": null,
-					"__tilesetRelPath": null,
-					"levelId": 1808544,
-					"pxOffsetX": 0,
-					"pxOffsetY": 0,
-					"visible": true,
-					"optionalRules": [],
-					"autoLayerTiles": [],
-					"seed": 1808544,
-					"overrideTilesetUid": null,
-					"gridTiles": [],
-					"entityInstances": [
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [10,28],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 3360,
-							"__worldY": -352,
-							"iid": "DebugLabel-1808551",
-							"width": 200,
-							"height": 24,
-							"defUid": 2007,
-							"px": [160,448],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "office_sign_ticket", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["office_sign_ticket"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "TAKE A NUMBER", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["TAKE A NUMBER"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [33,14],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 3730,
-							"__worldY": -562,
-							"iid": "DebugLabel-1808552",
-							"width": 240,
-							"height": 24,
-							"defUid": 2007,
-							"px": [530,238],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "office_sign_serving", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["office_sign_serving"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "NOW SERVING: 4,096", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["NOW SERVING: 4,096"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [67,26],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 4280,
-							"__worldY": -380,
-							"iid": "DebugLabel-1808554",
-							"width": 160,
-							"height": 24,
-							"defUid": 2007,
-							"px": [1080,420],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "office_sign_corrected", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["office_sign_corrected"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "CORRECTED", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["CORRECTED"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [30,4],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 3682,
-							"__worldY": -736,
-							"iid": "DebugLabel-1808556",
-							"width": 636,
-							"height": 24,
-							"defUid": 2007,
-							"px": [482,64],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "authority_manifest_office_blurb_0", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["authority_manifest_office_blurb_0"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "WHERE: the Manifest Office, off Authority Plaza. WHEN: number 4,096.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["WHERE: the Manifest Office, off Authority Plaza. WHEN: number 4,096."]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Room"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [34,5],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 3750,
-							"__worldY": -712,
-							"iid": "DebugLabel-1808557",
-							"width": 501,
-							"height": 24,
-							"defUid": 2007,
-							"px": [550,88],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "authority_manifest_office_blurb_1", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["authority_manifest_office_blurb_1"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "FACT: no record here is ever deleted, only corrected.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["FACT: no record here is ever deleted, only corrected."]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Room", "__tile": null, "defUid": 3017, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Room"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [21,2],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 3550,
-							"__worldY": -760,
-							"iid": "DebugLabel-1808559",
-							"width": 900,
-							"height": 24,
-							"defUid": 2007,
-							"px": [350,40],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "authority_manifest_office_title", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["authority_manifest_office_title"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "THE MANIFEST OFFICE", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["THE MANIFEST OFFICE"]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						}
-					]
 				},
 				{
 					"__identifier": "Structure",

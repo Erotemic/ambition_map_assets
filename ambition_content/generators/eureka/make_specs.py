@@ -288,14 +288,14 @@ def quad():
         ledge("hall_east_step_2", 2240, street - 96, 96),
         ledge("hall_east_step_3", 2176, street - 144, 96),
         # QED-TV on the terrace, west of the observatory (`eureka_qed_props.py`).
-        door("quad_qed_door", "into QED-TV", QED_DOOR_X, terrace, QED, "qed_door"),
+        prop_door(door("quad_qed_door", "into QED-TV", QED_DOOR_X, terrace, QED, "qed_door")),
         sign("qed_sign", 1760, 200, "QED-TV: the news, straight from the horse's mouth", 360),
         resident("npc_eureka_halvorsen", "eureka_halvorsen", 1800, terrace),
         door("quad_dome_door", "up to the observatory", 2180, terrace, DOME, "dome_door"),
         sign("dome_sign", 2204, terrace - 140, "OBSERVATORY: visiting hours after dark", 340),
         sign("hall_sign", 1960, terrace + 16, "THE LECTURE HALL OF THE EUREKA INSTITUTE", 460),
-        door("quad_collider_door", "down to the Collider", COLLIDER_DOOR_X, street, COLLIDER, "collider_door"),
-        door("quad_lab_door", "into Tesseract Laboratories", 2440, street, LAB, "lab_door"),
+        prop_door(door("quad_collider_door", "down to the Collider", COLLIDER_DOOR_X, street, COLLIDER, "collider_door")),
+        prop_door(door("quad_lab_door", "into Tesseract Laboratories", 2440, street, LAB, "lab_door")),
         sign("lab_sign", 2464, street - 150, "TESSERACT LABORATORIES: mind the coils", 360),
         resident("npc_eureka_wilbur", "eureka_wilbur", 2620, street),
         edge("quad_east", "to the tether's ground station", w - WALL, street, STATION, "station_west"),
@@ -752,6 +752,12 @@ ROOMS = {
 #: The gate network's ring and terminal in the gate court, if it has written
 #: them: a regenerate of the rooms puts them back.
 GATE_INTERFACE = HERE / "gate_interface.yaml"
+
+
+def prop_door(line):
+    """A door that is a prop of the room (`props.py`), which opens: the zone
+    draws none."""
+    return line.replace("activation:", 'presentation: "SceneArt", activation:')
 
 
 def main(argv):
