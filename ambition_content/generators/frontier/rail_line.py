@@ -164,8 +164,9 @@ TRACKSIDE = {
     OUTER_SALT: {"mail": ((1100, "currency:25"), (2700, "currency:25"))},
     WEST_SALT: {"bridges": (1240, 2860)},
 }
-#: The deck of a low bridge and the foot of its beams.
-BRIDGE_TOP, BRIDGE_FOOT = 376, 440
+#: The deck of a low bridge and the foot of its beams. It sweeps a person who
+#: stands on a roof (480), and clears a tall one on a tender (528).
+BRIDGE_TOP, BRIDGE_FOOT = 376, 436
 #: From a low bridge to the ropes that warn of it, on each side: a second at
 #: the speed of the fast lines.
 WARNING = 620

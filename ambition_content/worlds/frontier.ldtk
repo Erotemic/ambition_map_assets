@@ -53821,13 +53821,10 @@
 			"__smartColor": "#FFFFFF",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [
-				{ "__identifier": "activeArea", "__type": "String", "__value": "frontier_belt", "__tile": null, "defUid": 4000, "realEditorValues": [{
-					"id": "V_String",
-					"params": ["frontier_belt"]
-				}] },
-				{ "__identifier": "backdrop", "__type": "String", "__value": null, "__tile": null, "defUid": 8264, "realEditorValues": [] }
-			],
+			"fieldInstances": [{ "__identifier": "activeArea", "__type": "String", "__value": "frontier_belt", "__tile": null, "defUid": 4000, "realEditorValues": [{
+				"id": "V_String",
+				"params": ["frontier_belt"]
+			}] }],
 			"layerInstances": [
 				{
 					"__identifier": "Collision",
@@ -57948,7 +57945,7 @@
 							"__worldY": 376,
 							"iid": "MovingPlatform-1514421",
 							"width": 132,
-							"height": 64,
+							"height": 60,
 							"defUid": 4251,
 							"px": [914,376],
 							"fieldInstances": [
@@ -58054,7 +58051,7 @@
 							"__worldY": 376,
 							"iid": "MovingPlatform-1514425",
 							"width": 132,
-							"height": 64,
+							"height": 60,
 							"defUid": 4251,
 							"px": [2554,376],
 							"fieldInstances": [
@@ -81125,6 +81122,31 @@
 						},
 						{
 							"__identifier": "Prop",
+							"__grid": [25,46],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 42362,
+							"__worldY": 737,
+							"iid": "Prop-1524371",
+							"width": 58,
+							"height": 48,
+							"defUid": 4351,
+							"px": [410,737],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "timekeeper_flag", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["timekeeper_flag"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_salt_flag", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_salt_flag"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
 							"__grid": [56,80],
 							"__pivot": [0,0],
 							"__tags": [],
@@ -81145,6 +81167,31 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "frontier_salt_stand", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_salt_stand"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [67,80],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 43026,
+							"__worldY": 1286,
+							"iid": "Prop-1524377",
+							"width": 128,
+							"height": 46,
+							"defUid": 4351,
+							"px": [1074,1286],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "grandstand_bunting", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["grandstand_bunting"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_salt_bunting", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_salt_bunting"]
 								}] }
 							]
 						},
@@ -82881,7 +82928,7 @@
 							"__worldY": 376,
 							"iid": "MovingPlatform-1513894",
 							"width": 132,
-							"height": 64,
+							"height": 60,
 							"defUid": 4251,
 							"px": [1174,376],
 							"fieldInstances": [
@@ -82987,7 +83034,7 @@
 							"__worldY": 376,
 							"iid": "MovingPlatform-1513898",
 							"width": 132,
-							"height": 64,
+							"height": 60,
 							"defUid": 4251,
 							"px": [2794,376],
 							"fieldInstances": [
@@ -83081,56 +83128,6 @@
 									"params": ["frontier_salt"]
 								}] },
 								{ "__identifier": "bare", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1514878, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "Prop",
-							"__grid": [25,46],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#9966CC",
-							"__worldX": 42362,
-							"__worldY": 737,
-							"iid": "Prop-1524371",
-							"width": 58,
-							"height": 48,
-							"defUid": 4351,
-							"px": [410,737],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "timekeeper_flag", "__tile": null, "defUid": 4349, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["timekeeper_flag"]
-								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "frontier_salt_flag", "__tile": null, "defUid": 4350, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["frontier_salt_flag"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "Prop",
-							"__grid": [67,80],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#9966CC",
-							"__worldX": 43026,
-							"__worldY": 1286,
-							"iid": "Prop-1524377",
-							"width": 128,
-							"height": 46,
-							"defUid": 4351,
-							"px": [1074,1286],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "grandstand_bunting", "__tile": null, "defUid": 4349, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["grandstand_bunting"]
-								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "frontier_salt_bunting", "__tile": null, "defUid": 4350, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["frontier_salt_bunting"]
-								}] }
 							]
 						}
 					]
@@ -95419,7 +95416,7 @@
 							"__worldY": 376,
 							"iid": "MovingPlatform-1514005",
 							"width": 132,
-							"height": 64,
+							"height": 60,
 							"defUid": 4251,
 							"px": [2894,376],
 							"fieldInstances": [
@@ -113876,13 +113873,10 @@
 			"__smartColor": "#FFFFFF",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [
-				{ "__identifier": "activeArea", "__type": "String", "__value": "frontier_belt", "__tile": null, "defUid": 4000, "realEditorValues": [{
-					"id": "V_String",
-					"params": ["frontier_belt"]
-				}] },
-				{ "__identifier": "backdrop", "__type": "String", "__value": null, "__tile": null, "defUid": 8264, "realEditorValues": [] }
-			],
+			"fieldInstances": [{ "__identifier": "activeArea", "__type": "String", "__value": "frontier_belt", "__tile": null, "defUid": 4000, "realEditorValues": [{
+				"id": "V_String",
+				"params": ["frontier_belt"]
+			}] }],
 			"layerInstances": [
 				{
 					"__identifier": "Collision",
@@ -115822,6 +115816,56 @@
 							]
 						},
 						{
+							"__identifier": "Prop",
+							"__grid": [209,121],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 8445,
+							"__worldY": 1941,
+							"iid": "Prop-1524369",
+							"width": 52,
+							"height": 39,
+							"defUid": 4351,
+							"px": [3357,1941],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "outlaw_campfire", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["outlaw_campfire"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_sage_campfire", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_sage_campfire"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [204,117],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 8365,
+							"__worldY": 1887,
+							"iid": "Prop-1524370",
+							"width": 214,
+							"height": 69,
+							"defUid": 4351,
+							"px": [3277,1887],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "outlaw_washing", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["outlaw_washing"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_sage_washing", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_sage_washing"]
+								}] }
+							]
+						},
+						{
 							"__identifier": "BreakablePlatform",
 							"__grid": [194,117],
 							"__pivot": [0,0],
@@ -116741,7 +116785,7 @@
 							"__worldY": 376,
 							"iid": "MovingPlatform-1514222",
 							"width": 132,
-							"height": 64,
+							"height": 60,
 							"defUid": 4251,
 							"px": [1414,376],
 							"fieldInstances": [
@@ -117406,56 +117450,6 @@
 								{ "__identifier": "reward", "__type": "String", "__value": "currency:80", "__tile": null, "defUid": 3042, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["currency:80"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "Prop",
-							"__grid": [209,121],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#9966CC",
-							"__worldX": 8445,
-							"__worldY": 1941,
-							"iid": "Prop-1524369",
-							"width": 52,
-							"height": 39,
-							"defUid": 4351,
-							"px": [3357,1941],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "outlaw_campfire", "__tile": null, "defUid": 4349, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["outlaw_campfire"]
-								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "frontier_sage_campfire", "__tile": null, "defUid": 4350, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["frontier_sage_campfire"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "Prop",
-							"__grid": [204,117],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#9966CC",
-							"__worldX": 8365,
-							"__worldY": 1887,
-							"iid": "Prop-1524370",
-							"width": 214,
-							"height": 69,
-							"defUid": 4351,
-							"px": [3277,1887],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "outlaw_washing", "__tile": null, "defUid": 4349, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["outlaw_washing"]
-								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "frontier_sage_washing", "__tile": null, "defUid": 4350, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["frontier_sage_washing"]
 								}] }
 							]
 						}
@@ -120810,13 +120804,10 @@
 			"__smartColor": "#FFFFFF",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [
-				{ "__identifier": "activeArea", "__type": "String", "__value": "frontier_belt", "__tile": null, "defUid": 4000, "realEditorValues": [{
-					"id": "V_String",
-					"params": ["frontier_belt"]
-				}] },
-				{ "__identifier": "backdrop", "__type": "String", "__value": null, "__tile": null, "defUid": 8264, "realEditorValues": [] }
-			],
+			"fieldInstances": [{ "__identifier": "activeArea", "__type": "String", "__value": "frontier_belt", "__tile": null, "defUid": 4000, "realEditorValues": [{
+				"id": "V_String",
+				"params": ["frontier_belt"]
+			}] }],
 			"layerInstances": [
 				{
 					"__identifier": "Collision",
@@ -124787,7 +124778,7 @@
 							"__worldY": 376,
 							"iid": "MovingPlatform-1514270",
 							"width": 132,
-							"height": 64,
+							"height": 60,
 							"defUid": 4251,
 							"px": [2234,376],
 							"fieldInstances": [
@@ -147622,7 +147613,7 @@
 							"__worldY": 376,
 							"iid": "MovingPlatform-1514547",
 							"width": 132,
-							"height": 64,
+							"height": 60,
 							"defUid": 4251,
 							"px": [2934,376],
 							"fieldInstances": [
