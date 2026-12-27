@@ -70,14 +70,14 @@ def works():
         # The atrium's ceiling is the floor of the office that nobody has.
         solid("office_floor", WALL, OFFICE, 608, 20),
         sign("works_sign_office", 240, OFFICE - 214, "ASSISTANT REGIONAL MANAGER", 340),
-        resident("npc_ninja_shadow_oni_leader", "business_zorlack_slop", 340, OFFICE, w=34, h=71, present_when=PROMOTED),
+        resident("npc_ninja_shadow_oni_leader_business", "business_zorlack_slop", 340, OFFICE, w=34, h=71, present_when=PROMOTED),
         behind("npc_business_moira_volume", "business_moira", 370, FLOOR), on("slop_reception", 250, FLOOR),
         resident("npc_business_janet", "business_janet_slop", 596, FLOOR, present_when="world.flag_set business_merged"),
         *lift("works_skip", "business_slop_skip", ((698, FLOOR - 8), (698, WALK + 8)), 144),
         # Between the vats, up to their lids; and the grate over the pit.
         *[part for x in (*VATS[1:], VATS[2] + 420) for n, y in enumerate((1264, 1176)) for part in walk("slop", f"vat_step_{x}_{n}", x - 112, y, 100)],
         *[ledge(f"vat_lid_{x}", x - 6, FLOOR - 286, 312) for x in VATS],
-        *walk("slop", "pit_grate", 2108, FLOOR, 64),
+        *walk("slop", "pit_grate", 2108, FLOOR, 64, held=False),
         ledge("belt", 1930, 1040, 480),
         *walk("slop", "high_walk", 790, WALK, 1180),
         *walk("slop", "east_step", 2040, 624, 130), *walk("slop", "east_loft", 2230, 544, 420),

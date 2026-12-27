@@ -41,7 +41,7 @@ def quarter(street, street_zone):
         edge("write_off_to_trail", "to the Paper Trail", 0, G, TRAIL, "trail_to_write_off"),
         start(QUARTER, 1300, G),
         *[ledge(f"stair_{n}", 1424 if n % 2 else 1296, y, 128) for n, y in enumerate(range(960, 0, -64))], supports(1296, 48, 256, G - 48),
-        *walk("iron", "bin", 1000, 912, 100), ledge("pawn_name", 552, 798, 536), *walk("iron", "pawn_bracket", 1092, 716, 80), ledge("pawn_roof", 552, 640, 536),
+        *walk("iron", "bin", 1000, 912, 100, held=False), ledge("pawn_name", 552, 798, 536), *walk("iron", "pawn_bracket", 1092, 716, 80), ledge("pawn_roof", 552, 640, 536),
         *walk("iron", "west_escape", 492, 552, 64), ledge("west_roof", 112, 448, 376), chest("the rent, for the rent collector", "currency:65", 300, 448),
         *[part for n, y in enumerate((912, 800, 688, 576, 480)) for part in walk("iron", f"east_escape_{n}", 1632, y, 64)], ledge("east_roof", 1692, 384, 576),
         ledge("shack_roof", 2300, 896, 210), chest("someone else's savings", "currency:50", 2130, 384),
@@ -76,7 +76,7 @@ def trail(plaza, plaza_zone):
     w, h = ROOMS_AT[TRAIL][1]
     g, top, x0 = 1024, 608, 256
     return [
-        *bays("trail_wall", 0, 32, 320, 1), *bays("trail_wall", 0, 320, 320, 1), *bays("trail_wall", 0, top, 320, 8), art("trail_wall", w - 320, top),
+        *bays("trail_wall", 0, 32, 320, 1), *bays("trail_wall", 0, 320, 320, 1), *bays("trail_wall", 0, top, 320, 8), art("trail_wall", w - 321, top),
         *bays("trail_tubes", x0, 678, 640, 4), art("trail_shreds", x0 + 1260, 624), on("trail_heap", x0 + 1210, g), on("trail_cart", x0 + 520, g), on("trail_cart", x0 + 1980, g),
         solid("floor", 0, g, w, h - g), solid("west_wall", 0, 0, WALL, g), solid("rock", 320, 0, w - 320, top), solid("east_wall", w - WALL, top, WALL, g - 96 - top),
         solid("lip_west", WALL, 0, SHAFT[0] - WALL, 32), solid("lip_east", SHAFT[1], 0, 320 - SHAFT[1], 32),

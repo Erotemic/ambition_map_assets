@@ -688,7 +688,7 @@ def high_road():
 def high_line():
     rid = high_belt.RID
     return rid, room(rid, [*high_belt.entities(), *blurb(rid, 3700)], at=high_belt.AT, size=(high_belt.WIDTH, high_belt.HEIGHT),
-                     biome=high_belt.BIOME, music="halfway_siding", bg="#1e1446", title="The High Belt", generator=GENERATOR, dangerous=True, zoom=2.0,
+                     biome=high_belt.BIOME, music="one_click_missing", bg="#1e1446", title="The High Belt", generator=GENERATOR, dangerous=True, zoom=2.0,
                      extra='\n    backdrop: "frontier_orbit",')
 
 
@@ -824,7 +824,7 @@ def inn_dressing(floor):
         put("tall_clock", 178, 0, 28, 92),
         put("keys", 262, 112, 72, 54),
         put("desk", 232, 0, 128, 44),
-        put("desk_things", 290, 44, 52, 26),
+        put("desk_things", 234, 44, 52, 26),
         put("linen_chest", 368, 0, 80, 64),
         # The gallery, and the doors on it.
         *[put(f"flat_door_{color}", x, 128, 64, 104) for color, x in (("blue", 1008), ("green", 1100), ("red", 1190))],
@@ -1397,6 +1397,7 @@ def main(argv):
         if code and "already" not in out and "duplicate" not in out.lower():
             return code
     # Casks that do not go up and down in step (`brine_mills.lagoon`).
+    run("def", "update-entity", "OneWayPlatform", str(WORLD), "--add-field", "belt_speed:Float:", "--in-place")
     code, out = run("def", "update-entity", "KinematicPath", str(WORLD), "--add-field", "start_offset_seconds:Float:", "--in-place")
     if code and "already" not in out and "duplicate" not in out.lower():
         return code

@@ -101,7 +101,7 @@ TOWER_DOOR_X = 2696
 TOWER = "military_tower"
 #: The Manifest Office.
 CHAIRS = (420, 820, 615)
-SORTING_COUNTER = (896, 1232, 560)
+SORTING_COUNTER = (896, 1232, 584)
 CABINETS = ((1240, 1400, 512), (1400, 1584, 384))
 FILE_TRAY = (1312, 1392, 448)
 
@@ -152,7 +152,7 @@ def concourse():
         # Information.
         # The gate specialist minds the dialer, clear of the ring's way out.
         resident("npc_authority_gate_specialist", "concourse_gate_specialist", 485, FLOOR),
-        resident("npc_authority_soldier_female", "concourse_trooper", 640, FLOOR),
+        resident("npc_authority_soldier_female", "concourse_trooper", 600, FLOOR),
         resident("npc_authority_information", "authority_information", 760, FLOOR),
         sign("concourse_sign_information", 760, 380, "INFORMATION", 200),
         # The catwalk of freight.

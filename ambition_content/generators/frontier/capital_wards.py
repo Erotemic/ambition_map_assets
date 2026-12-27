@@ -336,19 +336,6 @@ def ward(rid, spec):
     return (left, top, w, h), entities, paint, doors
 
 
-#: Who lives behind a street door (`npc_lives.ron`): the mark on its floor.
-HOMES = {
-    "frontier_capital_lobby_arcade_grocer": {"rima_home_arrival": 744},
-    "frontier_capital_lobby_arcade_lodging": {"nell_home_arrival": 744},
-    "frontier_capital_lobby_cliff_block_1_0": {"merritt_home_arrival": 744},
-    "frontier_capital_lobby_cliff_block_0_0": {"clothier_home_arrival": 744, "tare_home_arrival": 470},
-    "frontier_capital_lobby_cliff_block_0_1": {"tinsmith_home_arrival": 470},
-    "frontier_capital_lobby_cliff_block_0_2": {"shopkeeper_home_arrival": 744},
-    "frontier_capital_lobby_ward_1_upper_house": {"bookseller_home_arrival": 744},
-    "frontier_capital_lobby_rail_workers_house": {"potter_home_arrival": 470},
-}
-
-
 def lobby(entrance, ward_rid, ward_zone, at):
     rid = lobby_id(entrance)
     w, h, floor = LOBBY_W, LOBBY_H, LOBBY_FLOOR
@@ -360,8 +347,25 @@ def lobby(entrance, ward_rid, ward_zone, at):
         *capital_lobbies.furnish(rid),
         entity("LoadingZone", w // 2 - 38, floor - 104, 76, 104, id=f"{rid}_door", name="out to the street", activation="Door",
                presentation="SceneArt", target_room=ward_rid, target_zone=ward_zone, bidirectional=True),
+        *capital_lobbies.way_to_flat(rid),
         start(rid, w // 2 + 120, floor),
-        *(entity("DebugLabel", x, floor - 24, 1, 1, name=name, text="") for name, x in HOMES.get(rid, {}).items()),
+    ], at=at, size=(w, h), biome="frontier_interior", music="halfway_siding", bg="#473830",
+        title=None, generator=GENERATOR_NAME, zoom=1.7, extra='backdrop: "frontier_capital",')
+
+
+def flat(key, at):
+    """The flat behind the ground-floor door of the hall `key`."""
+    rid, floor = capital_lobbies.flat_id(key), LOBBY_FLOOR
+    w, h = capital_lobbies.FLAT_W, LOBBY_H
+    return rid, room(rid, [
+        solid("floor", 0, floor, w, h - floor),
+        solid("west_wall", 0, 0, WALL, floor),
+        solid("east_wall", w - WALL, 0, WALL, floor),
+        solid("ceiling", 0, 0, w, WALL),
+        *capital_lobbies.furnish_flat(key),
+        entity("LoadingZone", capital_lobbies.FLAT_EXIT, floor - 104, 64, 104, id=f"{rid}_door", name="out to the hall", activation="Door",
+               presentation="SceneArt", target_room=f"frontier_capital_lobby_{key}", target_zone=f"frontier_capital_lobby_{key}_flat", bidirectional=True),
+        start(rid, capital_lobbies.FLAT_EXIT - 60, floor),
     ], at=at, size=(w, h), biome="frontier_interior", music="halfway_siding", bg="#473830",
         title=None, generator=GENERATOR_NAME, zoom=1.7, extra='backdrop: "frontier_capital",')
 
@@ -435,3 +439,5 @@ def rooms(generator, market_door):
     street_doors.sort(key=lambda made: made[1] == SOUTH_WARD)
     for n, (e, ward_rid, zone) in enumerate(street_doors):
         yield lobby(e, ward_rid, zone, (21472 + n * (LOBBY_W + 64), -7616))
+    for n, key in enumerate(capital_lobbies.FLATS):
+        yield flat(key, (21472 + n * (capital_lobbies.FLAT_W + 64), -7616 - LOBBY_H - 64))

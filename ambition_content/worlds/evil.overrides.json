@@ -1,0 +1,87 @@
+{
+  "schema": "ambition.room_overrides.v1",
+  "rooms": {
+    "castle_godwin_complaints": [
+      {
+        "op": "set",
+        "iid": "NpcSpawn-309165",
+        "kind": "NpcSpawn",
+        "at": [
+          184,
+          320
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      }
+    ],
+    "castle_godwin_kitchens": [
+      {
+        "op": "set",
+        "iid": "NpcSpawn-308912",
+        "kind": "NpcSpawn",
+        "at": [
+          264,
+          448
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      },
+      {
+        "op": "set",
+        "iid": "NpcSpawn-308914",
+        "kind": "NpcSpawn",
+        "at": [
+          1024,
+          448
+        ],
+        "fields": {
+          "brain_override": "walks_to_town"
+        }
+      },
+      {
+        "op": "add",
+        "entity": {
+          "type": "Prop",
+          "px": [
+            752,
+            470
+          ],
+          "size": [
+            104,
+            42
+          ],
+          "fields": {
+            "name": "watch_cot",
+            "kind": "lodging_cot_slate",
+            "draw": "Structure",
+            "breakable": false
+          }
+        },
+        "iid": "Prop-312743"
+      },
+      {
+        "op": "add",
+        "entity": {
+          "type": "Prop",
+          "px": [
+            466,
+            470
+          ],
+          "size": [
+            104,
+            42
+          ],
+          "fields": {
+            "name": "mudge_cot",
+            "kind": "lodging_cot_plum",
+            "draw": "Structure",
+            "breakable": false
+          }
+        },
+        "iid": "Prop-312744"
+      }
+    ]
+  }
+}
