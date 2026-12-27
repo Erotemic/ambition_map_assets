@@ -101,6 +101,7 @@ def market():
     return [
         fixture("market_block", 0, FLOOR, 1184, 460),
         fixture("shop_front", 1352, FLOOR, 640, 320),
+        fixture("shop_doors", 1616, FLOOR, 112, 117),
         fixture("bread_stall", 522, FLOOR, 178, 152),
         fixture("market_block", 1888, FLOOR, 1184, 460, name="upper_market_buildings"),
         *exterior(MARKET, ("to the passenger terminus", TERMINUS, f"{TERMINUS}_east"),
@@ -109,8 +110,7 @@ def market():
              TERMINUS, f"{TERMINUS}_gallery_east", h=84),
         *steps("market_platform_steps", [(0, WALK, 1168), (1152, 512, 144), (1290, 576, 146)]),
         threshold("capital_market_shop", "into Oiler’s workshop", 1672, WORKSHOP, "capital_shop_market"),
-        door("capital_market_lower_wards", "down to the Lower Wards", 2560, FLOOR,
-             "frontier_capital_lower_wards", "lower_wards_market"),
+        *rail_belt.stairs("capital_market_lower_wards", "down to the Lower Wards", 2584, FLOOR, "frontier_capital_lower_wards", "lower_wards_market"),
         sign("capital_market_lower_wards_sign", 2584, FLOOR - 150, "LOWER WARDS  ↓", 240),
         resident("npc_capital_vendor", "capital_vendor", 632, FLOOR, brain="keeps_to_its_tasks", w=32, h=62),
         mark("market_rima", 632),
@@ -141,7 +141,7 @@ def salvage():
         edge(f"{SALVAGE}_upper_east", "east along the promenade", SALVAGE_W - WALL, WALK,
              WATERWORKS, f"{WATERWORKS}_upper_west"),
         threshold("capital_salvage_shop", "into the workshop loading bay", 360, WORKSHOP, "capital_shop_salvage"),
-        door("capital_salvage_east_ward", "up to the East Ward", 2120, FLOOR, "frontier_capital_east_ward", "east_ward_salvage"),
+        *rail_belt.stairs("capital_salvage_east_ward", "up to the East Ward", 2144, FLOOR, "frontier_capital_east_ward", "east_ward_salvage"),
         resident("npc_capital_salvager", "capital_salvager", 1060, FLOOR, brain="keeps_to_its_tasks", w=36, h=68),
         mark("yard_merritt", 1060),
         mark("yard_merritt_rack", 1120),
@@ -189,8 +189,7 @@ def waterworks():
         *promenade(WATERWORKS, WATERWORKS_W, SALVAGE, CIVIC),
         *steps("waterworks_steps", [(296, 576, 144), (432, 512, 144)]),
         sign("waterworks_sign", 382, FLOOR - 108, "PUMP HOUSE  ·  CISTERN WALK", 310),
-        door("capital_waterworks_rail_workers", "up to the Rail Workers' Terrace", 1360, FLOOR,
-             "frontier_capital_rail_workers", "rail_workers_waterworks"),
+        *rail_belt.stairs("capital_waterworks_rail_workers", "up to the Rail Workers' Terrace", 1384, FLOOR, "frontier_capital_rail_workers", "rail_workers_waterworks"),
     ]
 
 

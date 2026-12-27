@@ -35,7 +35,7 @@ CAMPUS_LADDERS = ladder((288, 1072, 32, 272))
 def campus(row, row_zone):
     w, h = ROOMS_AT[CAMPUS][1]
     return [
-        art("slop_pipe", 236, 952), art("slop_tanks", 138, 1012), art("slop_tower", 884, 288), on("slop_fountain", 1760, G), on("slop_lorry", 2140, G),
+        art("slop_pipe", 236, 952), art("slop_tanks", 138, 1012), art("slop_tower", 884, 288), art("slop_doors", 1198, 1204), on("slop_fountain", 1760, G), on("slop_lorry", 2140, G),
         *[on("street_lamp", x, G) for x in (820, 1722)],
         solid("paving", 0, G, w, h - G), solid("west_wall", 0, 0, WALL, G), solid("east_wall", w - WALL, 0, WALL, G - 96),
         edge("campus_to_supply", "to Supply Row", w - WALL, G, row, row_zone),

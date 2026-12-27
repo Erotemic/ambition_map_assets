@@ -95,6 +95,20 @@ GROUND = 192
 LOBBY_W, LOBBY_H, LOBBY_FLOOR = 1088, 576, 448
 
 
+#: The front of a street door -> its door prop, by the colours of the front
+#: (`frontier_capital_street_scale.PALETTES`).
+STREET_DOORS = {f"frontier_street_scale_{front}": f"frontier_street_door_{kind}" for front, kind in (
+    ("rowhouse", 0), ("cliff_cottage", 0), ("terrace_shop", 1), ("rail_workers_house", 1),
+    ("boarding_house", 2), ("courtyard_shop", 2), ("corner_house", 3), ("artisan_workshop", 3))}
+
+
+def ground(name, x, y, w, h):
+    """Rock of the city, in whole cells of the room: its skin is the ground
+    that a body sees under the streets."""
+    top = y // 16 * 16
+    return solid(name, x, top, w, h + y - top)
+
+
 def ward_entrances(groups):
     """The street doors of the groups' buildings: on their plane, over their ground."""
     out = []
@@ -214,7 +228,7 @@ def ward(rid, spec):
                 if x1 <= x0:
                     continue
             y_bottom = max(y_bottom, bottom - GROUND)
-            entities.append(solid(f"{cid}_{n}", rx(x0), ry(y_top), round(x1 - x0), max(16, ry(y_bottom) - ry(y_top))))
+            entities.append(ground(f"{cid}_{n}", rx(x0), ry(y_top), round(x1 - x0), max(16, ry(y_bottom) - ry(y_top))))
             covered.append((x0, x1, y_top))
     walks = []  # (x0, x1, y) of each walk surface, to know where a stair's foot stands
     for g in groups:
@@ -225,10 +239,10 @@ def ward(rid, spec):
         x = lo
         for x0, x1, _ in sorted(c for c in covered if abs(c[2] - gy) < 24):
             if x0 > x + 16:
-                entities.append(solid(f"{g['id']}_ground_{round(x)}", rx(x), ry(gy), round(x0 - x), h - ry(gy)))
+                entities.append(ground(f"{g['id']}_ground_{round(x)}", rx(x), ry(gy), round(x0 - x), h - ry(gy)))
             x = max(x, x1)
         if hi > x + 16:
-            entities.append(solid(f"{g['id']}_ground_{round(x)}", rx(x), ry(gy), round(hi - x), h - ry(gy)))
+            entities.append(ground(f"{g['id']}_ground_{round(x)}", rx(x), ry(gy), round(hi - x), h - ry(gy)))
         for sid in g["connected_roofs"] + g["decks"]:
             (x0, sy, _), (x1, _, _) = SURFACES[sid]["segment"]
             walks.append((min(x0, x1), max(x0, x1), sy))
@@ -310,7 +324,10 @@ def ward(rid, spec):
     for e in ward_entrances(groups):
         x, y, _ = e["threshold"]
         zone = e["id"].replace(".", "_")
-        # The building's art draws its door: the zone draws no door of its own.
+        # The front shows its door shut. The room puts the same door over it,
+        # which opens, and the zone draws none.
+        kind = STREET_DOORS.get(e["target"], e["target"].replace("frontier_arcade_", "frontier_arcade_door_"))
+        entities.append(prop(f"{zone}_door", kind, rx(x) - 64, ry(y) - 158, 128, 158))
         entities.append(door(zone, "in", rx(x) - 24, ry(y), lobby_id(e), f"{lobby_id(e)}_door").replace(
             "activation:", 'presentation: "SceneArt", activation:'))
         doors.append((e, rid, zone))

@@ -56,7 +56,7 @@ TAKEOVER = "business_supplies.takeover"
 def row(lane, lane_zone, campus, campus_zone):
     w, h = ROOMS_AT[ROW][1]
     return [
-        art("supply_crane", 116, 664), art("supply_crates", 190, 890), art("supply_front", 808, 464),
+        art("supply_crane", 116, 664), art("supply_crates", 190, 890), art("supply_front", 808, 464), art("supply_shop_door", 1545, 989), art("supply_roof_door", 1184, 494),
         art("supply_sign_goods", 1520, 454), art("supply_sign_box", 1520, 476),
         on("supply_forklift", 652, G), *[on("street_lamp", x, G) for x in (60, 1990, 2190)],
         solid("paving", 0, G, w, h - G),

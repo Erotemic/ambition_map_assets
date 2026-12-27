@@ -65,7 +65,8 @@ def walk(style, name, x, y, w):
 
 
 def painted(line):
-    """The art of the building has this door in it, so the room draws none."""
+    """The door is a prop of the room (a piece cut from its front), which opens:
+    the zone draws none."""
     return line.replace('activation: "Door"', 'activation: "Door", presentation: "SceneArt"')
 
 
