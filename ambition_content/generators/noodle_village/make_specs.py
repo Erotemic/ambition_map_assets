@@ -305,6 +305,10 @@ def market():
         sign("market_sign_racks", 640, g - 120, "FRESH NOODLES. DRYING NOODLES. NOODLES OF UNCERTAIN AGE.", 520),
         sign("market_sign_out", 1760, g - 150, "TO THE SPRINGS. Bring a towel.", 260),
         chest("the racks' best", "currency:60", 1400, 256),
+        # Dill sells for the pickle factory on market days.
+        piece("dill_pickle_cart", 1050, g - 124),
+        resident("npc_dill", "noodle_dill", 1228, g),
+        sign("market_sign_pickles", 1112, g - 150, "PARADISE LOST PICKLES", 200),
         # Chairman Quison's arena is behind the red arch, under the racks.
         piece("noodle_arena_entrance", ARENA_DOOR_X - 56, g - 224),
         door("market_arena_door", "into the Kitchen Arena", ARENA_DOOR_X, g, ARENA, "arena_door"),

@@ -153,6 +153,16 @@ def shark_line(rid, y, count, speed, phase=0):
             for i in range(count)]
 
 
+#: A chest that a person carries between two hands: 75 by 58 cm.
+CHEST = (36, 28)
+
+
+def chest(cx, floor, name, reward):
+    """A chest with its middle over `cx`, on `floor`."""
+    w, h = CHEST
+    return entity("ChestSpawn", cx - w // 2, floor - h, w, h, name=name, reward=reward)
+
+
 def build(rid, entities, title, music=TOWN_MUSIC, **kw):
     at, size = ROOMS_AT[rid]
     # The room's scenery (`props.py`) is listed first: it draws behind.
@@ -306,7 +316,7 @@ def sail_loft():
         start(rid, 140, floor),
         *[ledge(f"canvas_shelf_{i}", x0, top, x1 - x0) for i, (x0, x1, top) in enumerate(LOFT_STEPS)],
         ledge("rigging_gallery", left, gallery_top, right - left),
-        entity("ChestSpawn", 752, gallery_top - 58, 76, 58, name="the sailmaker's patch kit", reward="health:2"),
+        chest(790, gallery_top, "the sailmaker's patch kit", "health:2"),
         resident("npc_port_bolt", "pirate_port_bolt", 830, floor),
         sign("loft_sign_flags", 560, ceiling + 260, "FLAGS TO ORDER: any face you like, on a skull", 420),
     ]
@@ -457,7 +467,7 @@ def reef():
         resident("npc_port_brine", "pirate_port_brine", 240, DECK),
         sign("reef_sign", 300, DECK - 300, "WRECKERS' REEF: the lighthouse is lying", 400),
         sign("reef_sign_wreck", 1150, sd - 170, "THE GOOD SHIP PROBABLY (late)", 320),
-        entity("ChestSpawn", REEF_AFT[0] + 40, REEF_AFT[2] - 58, 76, 58, name="the captain's strongbox", reward="currency:100"),
+        chest(REEF_AFT[0] + 78, REEF_AFT[2], "the captain's strongbox", "currency:100"),
         reef_enemy(1, "npc_pirate_cutlass_viper", 1000, sd, 32, 68),
         reef_enemy(2, "npc_pirate_quartermaster", 1200, sd, 34, 71),
         reef_enemy(3, "npc_pirate_cutlass_viper", 1880, bd, 32, 68),
@@ -474,6 +484,22 @@ POINT_LANDINGS = ((930, 1000, 880), (1000, 1070, 800), (935, 1005, 720), (995, 1
 POINT_GALLERY = (860, 1140, 400)
 POINT_OIL_STEP = (1120, 1216, 896)
 POINT_WATCH_DECK = (1152, 1520, 832)
+#: The sea has broken the rock in pieces: the sea (level with the reef's) and
+#: its floor, the keeper's bluff (its east end), the stack in the gap (x0, x1,
+#: top), the tower's rock (x0, x1).
+POINT_SEA, POINT_SEA_FLOOR = 1104, 1248
+POINT_BLUFF = 688
+POINT_STACK = (752, 816, 992)
+POINT_ROCK = (864, 1136)
+#: The wreckers' landing in the sea under the oil deck, the rock at its east
+#: end (x0, top), and the steps from it up to the deck.
+POINT_JETTY = (1136, 1456, 1072)
+POINT_EAST_ROCK = (1456, 1008)
+POINT_EAST_STEPS = ((1536, 1584, 944), (1520, 1584, 888))
+#: The wreckers' cloth over the lamp: its rope is a lever on the gallery.
+LIGHT_ROPE = "pirate_lighthouse_cloth"
+#: The flag that the rope sets, for good.
+LIGHT_FREE = "pirate_lighthouse_uncovered"
 
 
 def point_enemy(n, character, x, feet, w, h):
@@ -483,32 +509,57 @@ def point_enemy(n, character, x, feet, w, h):
 
 def point():
     """Out past the reef: the Lighthouse Point, the honest light the wreckers
-    would like out. The rock (y 960) from the reef's east rocks; the
-    keeper's cottage; the lighthouse cut away, its stair of landings up
-    inside to the gallery (y 400) and the lamp. The lookout watches
-    from the oil deck on the east side of the tower."""
+    would like out. The keeper's bluff (y 960) is level with the reef's east
+    rocks. The sea has cut the tower's rock off from it, with one stack in the
+    gap. The tower is cut away: a stair of landings goes up inside to the
+    gallery (y 400) and the lamp.
+
+    The wreckers came by boat: their landing (y 1072) is under the oil deck,
+    down the ladder at the rock's east end, and steps go up from it to the
+    deck (y 832). They have hung a cloth over the east side of the lamp, and
+    two of them hold the gallery. The rope takes the cloth off, and the light
+    shines to the east again."""
     rid = POINT
     _, (w, h) = ROOMS_AT[rid]
     g = POINT_FLOOR
     gx0, gx1, gy = POINT_GALLERY
+    s0, s1, stack = POINT_STACK
+    r0, r1 = POINT_ROCK
+    j0, j1, jetty = POINT_JETTY
+    e0, east = POINT_EAST_ROCK
+    down = POINT_SEA_FLOOR
     e = [
-        solid("rock", 0, g, w, h - g),
+        props.piece("point_light_beam", 1000, 240, name="point_light_beam", present_when=f"world.flag_set {LIGHT_FREE}"),
+        props.piece("point_light_cloth", 980, 268, name="point_light_cloth", present_when=f"not world.flag_set {LIGHT_FREE}"),
+        water("point_sea", POINT_BLUFF, POINT_SEA, w - WALL - POINT_BLUFF, down - POINT_SEA),
+        solid("bluff", 0, g, POINT_BLUFF, h - g),
+        solid("stack", s0, stack, s1 - s0, down - stack),
+        solid("tower_rock", r0, g, r1 - r0, down - g),
+        solid("east_rock", e0, east, w - WALL - e0, down - east),
+        solid("sea_floor", POINT_BLUFF, down, w - POINT_BLUFF, h - down),
         solid("west_wall", 0, 0, WALL, g - 112),
-        solid("east_wall", w - WALL, 0, WALL, g),
+        solid("east_wall", w - WALL, 0, WALL, down),
         edge("point_west", "back to the reef", 0, g, REEF, "reef_east"),
         start(rid, 120, g),
         *[ledge(f"landing_{i}", x0, y, x1 - x0) for i, (x0, x1, y) in enumerate(POINT_LANDINGS)],
         ledge("gallery", gx0, gy, gx1 - gx0),
         ledge("oil_step", POINT_OIL_STEP[0], POINT_OIL_STEP[2], POINT_OIL_STEP[1] - POINT_OIL_STEP[0]),
         ledge("oil_deck", POINT_WATCH_DECK[0], POINT_WATCH_DECK[2], POINT_WATCH_DECK[1] - POINT_WATCH_DECK[0]),
+        ledge("wreckers_jetty", j0, jetty, j1 - j0),
+        *[ledge(f"east_step_{i}", x0, y, x1 - x0) for i, (x0, x1, y) in enumerate(POINT_EAST_STEPS)],
         # Ezra Lamplugh, the keeper, by his cottage (`pirate_port.yarn`).
-        resident("npc_port_lamplugh", "pirate_port_lamplugh", 700, g),
-        entity("ChestSpawn", gx0 + 6, gy - 58, 76, 58, name="the keeper's oil money", reward="currency:60"),
-        sign("point_sign", 1000, 150, "THE LIGHTHOUSE: the honest one", 380),
-        sign("point_sign_cottage", 620, g - 200, "KEEPER'S COTTAGE. Wreckers: no.", 320),
-        # The wreckers, come round the point at the tower's far side.
-        point_enemy(1, "npc_pirate_cutlass_viper", 1320, g, 32, 68),
+        resident("npc_port_lamplugh", "pirate_port_lamplugh", 600, g),
+        chest(gx0 + 34, gy, "the keeper's oil money", "currency:60"),
+        entity("Switch", 1096, gy - 32, 24, 32, id=LIGHT_ROPE, name="the cloth's rope", prompt="Pull the rope", action="ToggleFlag",
+               on_activate=f"world.set_flag {LIGHT_FREE} true"),
+        sign("point_sign", 1000, 180, "THE LIGHTHOUSE: the honest one", 380),
+        sign("point_sign_cottage", 520, g - 200, "KEEPER'S COTTAGE. Wreckers: no.", 320),
+        sign("point_sign_landing", 1300, jetty - 72, "LIGHT CLOSED FOR REPAIRS (signed, not wreckers)", 340),
+        # The wreckers: one watches the boat, one the oil, and two have the light.
+        point_enemy(1, "npc_pirate_cutlass_viper", 1400, jetty, 32, 68),
         point_enemy(2, "npc_pirate_lookout", 1460, POINT_WATCH_DECK[2], 32, 65),
+        point_enemy(3, "npc_pirate_cutlass_viper", 950, gy, 32, 68),
+        point_enemy(4, "npc_pirate_quartermaster", 1040, gy, 34, 71),
     ]
     return build(rid, e, "THE LIGHTHOUSE POINT", music=DOCK_MUSIC, parallax_theme="cove", **OUTDOORS, extra='\n    backdrop: "pirate_headland",')
 
@@ -552,7 +603,7 @@ def cellars():
         # Fennimore Slipp by his desk (`pirate_port.yarn`).
         resident("npc_port_slipp", "pirate_port_slipp", 340, g),
         sign("cellars_sign", 510, 379, "BONDED CELLARS: bonded to nobody", 324),
-        entity("ChestSpawn", b0 + 70, by - 58, 76, 58, name="the undeclared strongbox", reward="currency:80"),
+        chest(b0 + 108, by, "the undeclared strongbox", "currency:80"),
         # His colleagues, east past the crates.
         cellars_enemy(1, "npc_pirate_cutlass_viper", 880, g, 32, 68),
         cellars_enemy(2, "npc_pirate_quartermaster", 1226, CELLARS_INSPECTION_TOP, 34, 71),
@@ -636,7 +687,7 @@ def hoard():
         start(rid, 100, g),
         entity("SurfaceChain", 112, HOARD_CREST, 16, 16, name="coin pile",
                points="; ".join(f"{x},{y}" for x, y in HOARD_HEAP), visual="none"),
-        entity("ChestSpawn", 300, HOARD_CREST - 58, 76, 58, name="the last smuggler's chest", reward="currency:150"),
+        chest(338, HOARD_CREST, "the last smuggler's chest", "currency:150"),
         sign("hoard_sign", 256, 332, "FINDERS KEEPERS (signed, the finders)", 320),
     ]
     return build(rid, e, "THE SMUGGLERS' HOARD", music=DOCK_MUSIC)
@@ -660,6 +711,11 @@ LADDERS = [
     (REEF, (REEF_STERN[1] + 15) // 16 * 16, REEF_STERN[2] - 16, SEA_FLOOR),
     (REEF, REEF_BOW[0] - 32, REEF_BOW[2] - 16, SEA_FLOOR),
     (REEF, REEF_STUMP[1], REEF_STUMP[2] - 16, REEF_BOW[2]),
+    # Out of the sea on each side of the point's gap, and from the tower's
+    # rock down to the wreckers' landing.
+    (POINT, POINT_BLUFF, POINT_FLOOR - 16, POINT_SEA_FLOOR),
+    (POINT, POINT_ROCK[0] - 32, POINT_FLOOR - 16, POINT_SEA_FLOOR),
+    (POINT, POINT_ROCK[1], POINT_FLOOR - 16, POINT_SEA_FLOOR),
     # Down the old well (its top over the floor, as the Fractal Woods' hole
     # down to the Mobius Mine), and on down the cellars' shaft.
     (PLAZA, WELL[0] + 16, 704 - 64, ROOMS_AT[PLAZA][1][1]),
@@ -703,6 +759,10 @@ def main(argv):
     if "--apply" not in argv:
         return 0
     if code := ensure_world(WORLD_LDTK, UID_OFFSET):
+        return code
+    # The cloth over the lighthouse's lamp is there until its rope is pulled.
+    code, out = run("def", "update-entity", "Prop", str(WORLD_LDTK), "--add-field", "present_when:String:", "--in-place")
+    if code and "already" not in out and "duplicate" not in out.lower():
         return code
     if code := make_rooms(WORLD_LDTK, made):
         return code
