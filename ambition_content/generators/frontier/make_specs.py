@@ -1397,6 +1397,7 @@ def main(argv):
         if code and "already" not in out and "duplicate" not in out.lower():
             return code
     # Casks that do not go up and down in step (`brine_mills.lagoon`).
+    run("def", "update-entity", "OneWayPlatform", str(WORLD), "--add-field", "belt_speed:Float:", "--in-place")
     code, out = run("def", "update-entity", "KinematicPath", str(WORLD), "--add-field", "start_offset_seconds:Float:", "--in-place")
     if code and "already" not in out and "duplicate" not in out.lower():
         return code
