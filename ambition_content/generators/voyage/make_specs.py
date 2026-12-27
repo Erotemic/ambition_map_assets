@@ -41,8 +41,10 @@ the body's height. Good places, by x: main deck (floor 832) 800, 960, 1120,
 1280, 1440, 1600, 1760; quarterdeck (floor 688) 80, 160; the lower main yard
 (floor 640) 1080, 1330; the lower fore yard (floor 608) 1660, 1890.
 
-`beagle.rival_captain` (`pvn_voyage_rival`): its trigger is across the deck at
-x 1560..1624, on the way west from the plank. The main deck (floor 624) is
+`beagle.rival_captain` (`pvn_voyage_rival`): its trigger is out of reach in the
+same way, and the scene of the captain's speech starts it. A trigger on the
+deck started the won fight again when the player went back to the plank.
+The main deck (floor 624) is
 clear from x 420 to 1540. Good places: the captain at x 620; deckhands at
 x 480, 800, 960, 1120, 1280; the stern deck (floor 528) x 120, 240.
 
@@ -64,7 +66,7 @@ sys.path.insert(0, str(HERE))
 
 import props  # noqa: E402  (this directory's scenery)
 from district_kit import (  # noqa: E402
-    WALL, WORLDS, breakable_wall, door, edge, ensure_world, entity, ledge, make_rooms, pad, resident, room, run, start, water,
+    WALL, WORLDS, breakable_wall, door, edge, ensure_world, entity, ledge, make_rooms, resident, room, run, start, water,
 )
 
 WORLD = WORLDS / "voyage.ldtk"
@@ -85,6 +87,9 @@ SHARK = "burning_flying_shark"
 #: The sky goes by, and a shark catches who falls.
 FLYING = f'\n    backdrop: "pirate_high_sea",\n    sky_scroll: -90,\n    fall_rescue: "{SHARK}",'
 SIGNED_ON = "world.flag_set beagle_signed_on"
+#: The film crew goes back to the pier when the film is made (`ON_THE_PIER` in
+#: `pirate_port/make_specs.py` is the opposite of this).
+FILMING = SIGNED_ON + " and not world.flag_set beagle_wrapped"
 
 DOCKS = "pirate_port_docks"
 BOARDERS, CAPTAIN = "beagle.boarders", "beagle.rival_captain"
@@ -166,13 +171,14 @@ def ship():
         # wider than tall, so that it is an exit down.
         down("voyage_ship_ladder", "down the ladder to the island", OVERSIDE - 48, h - 112, 128, 112, ISLE, "voyage_isle_landing"),
         # Who climbs up from the island comes over the rail. An arrival at the
-        # foot of the ladder falls back out of the room.
-        pad("voyage_ship_rail", "over the rail", BOW - 72, FORECASTLE),
+        # foot of the ladder falls back out of the room. Nothing marks the place.
+        entity("LoadingZone", BOW - 72, FORECASTLE - 96, 48, 96, id="voyage_ship_rail", name="over the rail", activation="Door",
+               target_room="", target_zone="", bidirectional=False, presentation="SceneArt"),
         start(rid, 980, DECK),
         entity("EncounterTrigger", w - 64, 32, 32, 32, id=BOARDERS, name="the boarders", camera_zoom=1.15),
         resident("npc_pirate_admiral", "voyage_roo_ship", 280, QUARTERDECK, h=88, **here),
-        resident("npc_carmen_canary", "voyage_cam_ship", 490, QUARTERDECK, h=72, **here),
-        resident("npc_charley_beagle_svg", "voyage_charlie_ship", 600, QUARTERDECK, h=80, **here),
+        resident("npc_carmen_canary", "voyage_cam_ship", 490, QUARTERDECK, h=72, present_when=FILMING),
+        resident("npc_charley_beagle_svg", "voyage_charlie_ship", 600, QUARTERDECK, h=80, present_when=FILMING),
         resident("npc_pirate_heavy_broadside_bess", "voyage_bess", 1060, DECK, w=64, h=100, **here),
         resident("npc_pirate_heavy_iron_mary", "voyage_mary", 1500, DECK, w=64, h=100, **here),
         resident("npc_pirate_heavy_salt_annet", "voyage_annet", 2100, FORECASTLE, w=64, h=100, **here),
@@ -276,7 +282,7 @@ def rival():
         hull("sky_east_low", w - WALL, R_PLANK, WALL, h - R_PLANK),
         edge("voyage_rival_plank", "back over the plank", w - WALL, R_PLANK, SHIP, "voyage_ship_plank", h=128),
         start(rid, 1900, R_DECK),
-        entity("EncounterTrigger", 1560, WALL, 64, R_DECK - WALL, id=CAPTAIN, name="the rival captain", camera_zoom=1.15),
+        entity("EncounterTrigger", w - 64, 32, 32, 32, id=CAPTAIN, name="the rival captain", camera_zoom=1.15),
         entity("ChestSpawn", 720, HOLD - 52, 76, 58, name="the booty", reward="flag:beagle_took_booty"),
     ]
     return build(rid, e, None, "ten_fathoms_and_a_grudge", dangerous=True, paint=(

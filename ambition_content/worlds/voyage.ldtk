@@ -11,7 +11,7 @@
 	"iid": "ambition-voyage-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 2511405,
+	"nextUid": 2511436,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -13456,6 +13456,10 @@
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": false, "__tile": null, "defUid": 3007, "realEditorValues": [{
 									"id": "V_Bool",
 									"params": [ false ]
+								}] },
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "SceneArt", "__tile": null, "defUid": 8166, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["SceneArt"]
 								}] }
 							]
 						},
@@ -13566,9 +13570,9 @@
 									"id": "V_String",
 									"params": ["stand_still"]
 								}] },
-								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set beagle_signed_on", "__tile": null, "defUid": 8265, "realEditorValues": [{
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set beagle_signed_on and not world.flag_set beagle_wrapped", "__tile": null, "defUid": 8265, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["world.flag_set beagle_signed_on"]
+									"params": ["world.flag_set beagle_signed_on and not world.flag_set beagle_wrapped"]
 								}] }
 							]
 						},
@@ -13600,9 +13604,9 @@
 									"id": "V_String",
 									"params": ["stand_still"]
 								}] },
-								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set beagle_signed_on", "__tile": null, "defUid": 8265, "realEditorValues": [{
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set beagle_signed_on and not world.flag_set beagle_wrapped", "__tile": null, "defUid": 8265, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["world.flag_set beagle_signed_on"]
+									"params": ["world.flag_set beagle_signed_on and not world.flag_set beagle_wrapped"]
 								}] }
 							]
 						},
@@ -18388,18 +18392,18 @@
 						},
 						{
 							"__identifier": "EncounterTrigger",
-							"__grid": [97,1],
+							"__grid": [140,2],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FF7AB6",
-							"__worldX": -744,
-							"__worldY": 144,
-							"iid": "EncounterTrigger-2511041",
-							"width": 64,
-							"height": 608,
+							"__worldX": -64,
+							"__worldY": 160,
+							"iid": "EncounterTrigger-2511435",
+							"width": 32,
+							"height": 32,
 							"defUid": 4045,
-							"px": [1560,16],
+							"px": [2240,32],
 							"fieldInstances": [
 								{ "__identifier": "id", "__type": "String", "__value": "beagle.rival_captain", "__tile": null, "defUid": 4042, "realEditorValues": [{
 									"id": "V_String",
