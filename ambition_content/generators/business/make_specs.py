@@ -136,8 +136,8 @@ def build(rid, e, title, biome="business", extra=""):
     at, size = ROOMS_AT[rid]
     words = blurb(rid, size[0] // 2) if rid in BLURB else []
     text = room(rid, scenery(rid) + e + words, at=at, size=size, biome=biome, music=MUSIC, bg=BG, title=title,
-                parallax_theme="business" if rid in OPEN_WINDOWS else None,
-                generator=GENERATOR, extra=extra)
+                generator=GENERATOR,
+                backdrop="business" if rid in OPEN_WINDOWS else None, extra=extra)
     return rid, text
 
 

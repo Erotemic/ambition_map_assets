@@ -2170,7 +2170,7 @@ def guild_room():
         piece("hill_guild_trophy_room", GUILD_SIDE, ceil),
         piece("hill_guild_counter", 175, 333),
         piece("hill_guild_register", 214, 308),
-        piece("hill_guild_coat_stand", 350, 282),
+        piece("hill_guild_coat_stand", 347, 282),
         piece("hill_guild_ceiling_rug", 698, ceil),
         piece("hill_guild_ceiling_table", 768, ceil + 3),
         # One upright chair, hung by its feet on either side of the table.

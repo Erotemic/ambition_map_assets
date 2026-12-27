@@ -140,7 +140,7 @@ def kitchens():
         sign("kitchens_sign_guild", 1010, 417, "HENCHPERSONS' GUILD, LOCAL 666", 300),
         sign("kitchens_sign_meeting", 1010, 445, "Meeting at the kettle", 300),
     ]
-    return room(KITCHENS, e, at=WHERE[KITCHENS], size=(W, H), biome="castle_godwin", music="doves_of_the_commons", bg="#1A1416",
+    return room(KITCHENS, e, at=WHERE[KITCHENS], size=(W, H), biome="castle_godwin", music="crooked_lantern", bg="#1A1416",
                 title="THE CASTLE KITCHENS", generator=GENERATOR)
 
 
@@ -163,7 +163,7 @@ def complaints():
         sign("complaints_sign_serving", 615, 70, "NOW SERVING", 160),
         sign("complaints_sign_box", 384, 248, "SUGGESTIONS", 160),
     ]
-    return room(COMPLAINTS, e, at=WHERE[COMPLAINTS], size=(CW, CH), biome="castle_godwin", music="doves_of_the_commons",
+    return room(COMPLAINTS, e, at=WHERE[COMPLAINTS], size=(CW, CH), biome="castle_godwin", music="oppressive_crush",
                 bg="#1A1416", title="THE COMPLAINTS DEPARTMENT", generator=GENERATOR)
 
 
@@ -203,7 +203,7 @@ def workshop():
         sign("workshop_sign_button", 1220, FLOOR - 110, "DO NOT", 100),
         sign("workshop_sign_tools", 255, 220, "RETURN THE BIG SPANNER", 300),
     ]
-    return room(WORKSHOP, e, at=WHERE[WORKSHOP], size=(W, H), biome="castle_godwin", music="doves_of_the_commons", bg="#1A1416",
+    return room(WORKSHOP, e, at=WHERE[WORKSHOP], size=(W, H), biome="castle_godwin", music="oppressive_crush", bg="#1A1416",
                 title="THE PROTOTYPE WORKSHOP", generator=GENERATOR)
 
 
@@ -245,7 +245,7 @@ def cells():
         sign("cells_sign_trapdoor", 573, 346, "TRAPDOOR TO THE BARRACKS", 235),
         sign("cells_sign_lever", 573, 374, "Lever by the desk", 235),
     ]
-    return room(CELLS, e, at=WHERE[CELLS], size=(LW, LH), biome="castle_godwin", music="doves_of_the_commons", bg="#1A1416",
+    return room(CELLS, e, at=WHERE[CELLS], size=(LW, LH), biome="castle_godwin", music="vault_in_the_dark", bg="#1A1416",
                 title="THE CELLS", generator=GENERATOR)
 
 
@@ -278,7 +278,7 @@ def guild():
         resident("npc_fascist_swordsman", "guild_swordsman", 748, 448),
         resident("npc_evil_failed_prototype", "guild_prototype", 490, 448),
     ]
-    return room(GUILD, e, at=WHERE[GUILD], size=(GW, H), biome="castle_godwin", music="doves_of_the_commons", bg="#1A1416",
+    return room(GUILD, e, at=WHERE[GUILD], size=(GW, H), biome="castle_godwin", music="crooked_lantern", bg="#1A1416",
                 title="THE GUILD ROOM", generator=GENERATOR)
 
 

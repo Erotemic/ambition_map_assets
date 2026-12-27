@@ -11,7 +11,7 @@
 	"iid": "ambition-frontier-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 1524380,
+	"nextUid": 1524384,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -64404,7 +64404,11 @@
 									"id": "V_String",
 									"params": ["lower_wards_market"]
 								}] },
-								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
+								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "SceneArt", "__tile": null, "defUid": 8166, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["SceneArt"]
+								}] }
 							]
 						},
 						{
@@ -64594,6 +64598,98 @@
 									"id": "V_String",
 									"params": ["world.flag_set west_galwah_shot"]
 								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [101,32],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 25904,
+							"__worldY": -1013,
+							"iid": "Prop-1524380",
+							"width": 112,
+							"height": 117,
+							"defUid": 4351,
+							"px": [1616,523],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "frontier_capital_shop_doors", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_capital_shop_doors"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_capital_shop_doors", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_capital_shop_doors"]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 1509867, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
+								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 1512209, "realEditorValues": [] },
+								{ "__identifier": "support_base", "__type": "String", "__value": null, "__tile": null, "defUid": 1512210, "realEditorValues": [] },
+								{ "__identifier": "flip_y", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1512211, "realEditorValues": [] },
+								{ "__identifier": "draw", "__type": "String", "__value": null, "__tile": null, "defUid": 1512212, "realEditorValues": [] },
+								{ "__identifier": "max_hp", "__type": "Int", "__value": null, "__tile": null, "defUid": 1512213, "realEditorValues": [] },
+								{ "__identifier": "respawn_seconds", "__type": "Float", "__value": null, "__tile": null, "defUid": 1512214, "realEditorValues": [] },
+								{ "__identifier": "fracture_style", "__type": "String", "__value": null, "__tile": null, "defUid": 1512215, "realEditorValues": [] },
+								{ "__identifier": "fracture_progress", "__type": "String", "__value": null, "__tile": null, "defUid": 1512216, "realEditorValues": [] },
+								{ "__identifier": "material", "__type": "String", "__value": null, "__tile": null, "defUid": 1512217, "realEditorValues": [] },
+								{ "__identifier": "reward", "__type": "String", "__value": null, "__tile": null, "defUid": 1512218, "realEditorValues": [] },
+								{ "__identifier": "reward_amount", "__type": "Int", "__value": null, "__tile": null, "defUid": 1512219, "realEditorValues": [] },
+								{ "__identifier": "reward_item", "__type": "String", "__value": null, "__tile": null, "defUid": 1512220, "realEditorValues": [] },
+								{ "__identifier": "reward_trigger", "__type": "String", "__value": null, "__tile": null, "defUid": 1512221, "realEditorValues": [] },
+								{ "__identifier": "break_banner", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1512222, "realEditorValues": [] },
+								{ "__identifier": "blast_only", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1512223, "realEditorValues": [] },
+								{ "__identifier": "flip_x", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1513876, "realEditorValues": [] },
+								{ "__identifier": "present_when", "__type": "String", "__value": null, "__tile": null, "defUid": 1515255, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [154,30],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 26767,
+							"__worldY": -1046,
+							"iid": "Prop-1524381",
+							"width": 210,
+							"height": 150,
+							"defUid": 4351,
+							"px": [2479,490],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "capital_market_lower_wards_house", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["capital_market_lower_wards_house"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_capital_loading_bay", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_capital_loading_bay"]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 1509867, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
+								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 1512209, "realEditorValues": [] },
+								{ "__identifier": "support_base", "__type": "String", "__value": null, "__tile": null, "defUid": 1512210, "realEditorValues": [] },
+								{ "__identifier": "flip_y", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1512211, "realEditorValues": [] },
+								{ "__identifier": "draw", "__type": "String", "__value": null, "__tile": null, "defUid": 1512212, "realEditorValues": [] },
+								{ "__identifier": "max_hp", "__type": "Int", "__value": null, "__tile": null, "defUid": 1512213, "realEditorValues": [] },
+								{ "__identifier": "respawn_seconds", "__type": "Float", "__value": null, "__tile": null, "defUid": 1512214, "realEditorValues": [] },
+								{ "__identifier": "fracture_style", "__type": "String", "__value": null, "__tile": null, "defUid": 1512215, "realEditorValues": [] },
+								{ "__identifier": "fracture_progress", "__type": "String", "__value": null, "__tile": null, "defUid": 1512216, "realEditorValues": [] },
+								{ "__identifier": "material", "__type": "String", "__value": null, "__tile": null, "defUid": 1512217, "realEditorValues": [] },
+								{ "__identifier": "reward", "__type": "String", "__value": null, "__tile": null, "defUid": 1512218, "realEditorValues": [] },
+								{ "__identifier": "reward_amount", "__type": "Int", "__value": null, "__tile": null, "defUid": 1512219, "realEditorValues": [] },
+								{ "__identifier": "reward_item", "__type": "String", "__value": null, "__tile": null, "defUid": 1512220, "realEditorValues": [] },
+								{ "__identifier": "reward_trigger", "__type": "String", "__value": null, "__tile": null, "defUid": 1512221, "realEditorValues": [] },
+								{ "__identifier": "break_banner", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1512222, "realEditorValues": [] },
+								{ "__identifier": "blast_only", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1512223, "realEditorValues": [] },
+								{ "__identifier": "flip_x", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1513876, "realEditorValues": [] },
+								{ "__identifier": "present_when", "__type": "String", "__value": null, "__tile": null, "defUid": 1515255, "realEditorValues": [] }
 							]
 						}
 					]
@@ -66433,7 +66529,11 @@
 									"id": "V_String",
 									"params": ["east_ward_salvage"]
 								}] },
-								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
+								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "SceneArt", "__tile": null, "defUid": 8166, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["SceneArt"]
+								}] }
 							]
 						},
 						{
@@ -66608,6 +66708,52 @@
 									"id": "V_String",
 									"params": ["world.flag_set west_witnesses_agreed and not world.flag_set west_bear_in_custody"]
 								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [127,30],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 29399,
+							"__worldY": -1046,
+							"iid": "Prop-1524382",
+							"width": 210,
+							"height": 150,
+							"defUid": 4351,
+							"px": [2039,490],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "capital_salvage_east_ward_house", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["capital_salvage_east_ward_house"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_capital_loading_bay", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_capital_loading_bay"]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 1509867, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
+								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 1512209, "realEditorValues": [] },
+								{ "__identifier": "support_base", "__type": "String", "__value": null, "__tile": null, "defUid": 1512210, "realEditorValues": [] },
+								{ "__identifier": "flip_y", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1512211, "realEditorValues": [] },
+								{ "__identifier": "draw", "__type": "String", "__value": null, "__tile": null, "defUid": 1512212, "realEditorValues": [] },
+								{ "__identifier": "max_hp", "__type": "Int", "__value": null, "__tile": null, "defUid": 1512213, "realEditorValues": [] },
+								{ "__identifier": "respawn_seconds", "__type": "Float", "__value": null, "__tile": null, "defUid": 1512214, "realEditorValues": [] },
+								{ "__identifier": "fracture_style", "__type": "String", "__value": null, "__tile": null, "defUid": 1512215, "realEditorValues": [] },
+								{ "__identifier": "fracture_progress", "__type": "String", "__value": null, "__tile": null, "defUid": 1512216, "realEditorValues": [] },
+								{ "__identifier": "material", "__type": "String", "__value": null, "__tile": null, "defUid": 1512217, "realEditorValues": [] },
+								{ "__identifier": "reward", "__type": "String", "__value": null, "__tile": null, "defUid": 1512218, "realEditorValues": [] },
+								{ "__identifier": "reward_amount", "__type": "Int", "__value": null, "__tile": null, "defUid": 1512219, "realEditorValues": [] },
+								{ "__identifier": "reward_item", "__type": "String", "__value": null, "__tile": null, "defUid": 1512220, "realEditorValues": [] },
+								{ "__identifier": "reward_trigger", "__type": "String", "__value": null, "__tile": null, "defUid": 1512221, "realEditorValues": [] },
+								{ "__identifier": "break_banner", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1512222, "realEditorValues": [] },
+								{ "__identifier": "blast_only", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1512223, "realEditorValues": [] },
+								{ "__identifier": "flip_x", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1513876, "realEditorValues": [] },
+								{ "__identifier": "present_when", "__type": "String", "__value": null, "__tile": null, "defUid": 1515255, "realEditorValues": [] }
 							]
 						}
 					]
@@ -72818,7 +72964,57 @@
 									"id": "V_String",
 									"params": ["rail_workers_waterworks"]
 								}] },
-								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
+								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "SceneArt", "__tile": null, "defUid": 8166, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["SceneArt"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [79,30],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 30943,
+							"__worldY": -1046,
+							"iid": "Prop-1524383",
+							"width": 210,
+							"height": 150,
+							"defUid": 4351,
+							"px": [1279,490],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "capital_waterworks_rail_workers_house", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["capital_waterworks_rail_workers_house"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_capital_loading_bay", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_capital_loading_bay"]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 1509867, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
+								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 1512209, "realEditorValues": [] },
+								{ "__identifier": "support_base", "__type": "String", "__value": null, "__tile": null, "defUid": 1512210, "realEditorValues": [] },
+								{ "__identifier": "flip_y", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1512211, "realEditorValues": [] },
+								{ "__identifier": "draw", "__type": "String", "__value": null, "__tile": null, "defUid": 1512212, "realEditorValues": [] },
+								{ "__identifier": "max_hp", "__type": "Int", "__value": null, "__tile": null, "defUid": 1512213, "realEditorValues": [] },
+								{ "__identifier": "respawn_seconds", "__type": "Float", "__value": null, "__tile": null, "defUid": 1512214, "realEditorValues": [] },
+								{ "__identifier": "fracture_style", "__type": "String", "__value": null, "__tile": null, "defUid": 1512215, "realEditorValues": [] },
+								{ "__identifier": "fracture_progress", "__type": "String", "__value": null, "__tile": null, "defUid": 1512216, "realEditorValues": [] },
+								{ "__identifier": "material", "__type": "String", "__value": null, "__tile": null, "defUid": 1512217, "realEditorValues": [] },
+								{ "__identifier": "reward", "__type": "String", "__value": null, "__tile": null, "defUid": 1512218, "realEditorValues": [] },
+								{ "__identifier": "reward_amount", "__type": "Int", "__value": null, "__tile": null, "defUid": 1512219, "realEditorValues": [] },
+								{ "__identifier": "reward_item", "__type": "String", "__value": null, "__tile": null, "defUid": 1512220, "realEditorValues": [] },
+								{ "__identifier": "reward_trigger", "__type": "String", "__value": null, "__tile": null, "defUid": 1512221, "realEditorValues": [] },
+								{ "__identifier": "break_banner", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1512222, "realEditorValues": [] },
+								{ "__identifier": "blast_only", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1512223, "realEditorValues": [] },
+								{ "__identifier": "flip_x", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1513876, "realEditorValues": [] },
+								{ "__identifier": "present_when", "__type": "String", "__value": null, "__tile": null, "defUid": 1515255, "realEditorValues": [] }
 							]
 						}
 					]

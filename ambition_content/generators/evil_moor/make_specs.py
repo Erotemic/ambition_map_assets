@@ -254,7 +254,6 @@ HAMLET_PIECES = (
     ("hamlet_cottage_a", 100, 482),
     ("hamlet_cottage_b", 352, 496),
     ("hamlet_bakery", 678, 450),
-    ("hamlet_bakery_door", 829, 594),
     ("hamlet_bakery_hanging_sign", 911, 520),
     ("hamlet_washing_line", 297, 549),
     ("hamlet_town_notice", 238, 389),
