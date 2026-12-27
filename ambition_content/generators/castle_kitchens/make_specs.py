@@ -106,7 +106,7 @@ def kitchens():
         # What moves on the hearth, at the frames of the art.
         piece("castle_kitchens_fire", 572, 440),
         piece("castle_kitchens_steam", 636, 380),
-        piece("castle_kitchen_pantry", 297, 365),
+        piece("castle_kitchen_pantry", 350, 365),
         piece("castle_kitchen_sacks", 278, FLOOR - 47),
         piece("castle_kitchen_porter_desk", 146, FLOOR - 54),
         piece("castle_kitchen_keys", 158, 378),

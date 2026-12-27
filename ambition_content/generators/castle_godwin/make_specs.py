@@ -266,6 +266,24 @@ def standing(name, kind, x, floor):
             f'size: [{round(bw / PROP_PX)}, {round(bh / PROP_PX)}], fields: ( name: "{name}", kind: "{kind}" ) ),')
 
 
+#: The walls inside (`castle_interior_props.py`): how wide a bay is, and a
+#: storey of the lab tower's.
+BAY_W, LAB_BAY = 320, (512, 448)
+
+
+def bays(kinds, stem="castle_bay"):
+    """The wall behind a room: the bays `kinds`, side by side from its west
+    end, each `BAY_W` wide. They touch, and go down past the floor."""
+    return [piece(f"{stem}_{kind}", i * BAY_W, 0, name=f"bay_{i}") for i, kind in enumerate(kinds.split())]
+
+
+def hang(name, kind, middle, foot):
+    """A poster on a plain bay: `middle` is its middle, and it is at eye
+    height over `foot`, the floor or ledge under it."""
+    _, _, bw, bh = body_box(kind)
+    return poster(name, kind, round(middle - bw / PROP_PX / 2), round(foot - 110 - bh / PROP_PX / 2))
+
+
 def room(rid, entities, label_text, theme, music, bg, cameras=None, structure=()):
     """A room's spec. `cameras`: its camera zones; one over the whole room
     when none are given. `structure`: the posts, beams and railings of its
@@ -376,7 +394,7 @@ def gatehouse():
     floor, e = shell(rid, ground=GATEHOUSE_GROUND)
     pit_x, pit_w, pit_d = PASSAGE_DOOR_X - 24, 96, 96
     s0, s1 = GATEHOUSE_STAIR
-    e = [x for x in e if '"floor"' not in x and '"east_wall"' not in x]
+    e = bays("plain plain_b plain plain_c window") + [x for x in e if '"floor"' not in x and '"east_wall"' not in x]
     e += [
         solid("floor_west", 0, floor, pit_x, h - floor),
         solid("drain_pit_floor", pit_x, floor + pit_d, pit_w, h - floor - pit_d),
@@ -395,9 +413,9 @@ def gatehouse():
         edge(f"{rid}_east", "on to the barracks", w - WALL, floor, BARRACKS, f"{BARRACKS}_west"),
         # The guard post at the gate, the posters, a searchlight at the far door.
         standing("guard_post", "castle_guard_post", 200, floor),
-        standing("wanted_robot", "castle_wanted_poster", 420, floor - 150),
-        standing("poster_obey", "castle_propaganda_poster_a", 830, floor - 170),
-        standing("poster_papers", "castle_propaganda_poster_c", 1110, floor - 120),
+        hang("wanted_robot", "castle_wanted_poster", 480, floor),
+        hang("poster_obey", "castle_propaganda_poster_a", 800, floor - 112),
+        hang("poster_papers", "castle_propaganda_poster_c", 1142, floor - 208),
         standing("searchlight_gate", "castle_searchlight", 1460, floor),
         ledge("dais", 560, floor - 64, 192),
         ledge("gallery_west_step", 752, floor - 112, 112),
@@ -414,12 +432,12 @@ def gatehouse():
         soldier(rid, 1, 1440, floor, CRAWLER),
         # The old drain down under the castle: its mouth is a pit in the
         # floor, shut by a block of cracked stone flush with the floor until
-        # the lever in the hall where the Inugami dies breaks it (Jon,
+        # the way out of the hall where the Inugami dies is open (Jon,
         # 2026-10-24: "you can open a secret passage back"; 2026-10-25: "Do
         # a cracked stone look"). Then its door is at the bottom of the pit.
         door(f"{rid}_passage", "down the old drain", PASSAGE_DOOR_X, floor + pit_d, THRONE, f"{THRONE}_passage"),
         standing("drain_mouth_rubble", "castle_drain_breach", pit_x + 12, floor + pit_d),
-        lock_wall(f"{rid}_drain_mouth", pit_x, floor, pit_w, pit_d, f"world.switch_on {DRAIN_LEVER}", "the cracked floor over the old drain",
+        lock_wall(f"{rid}_drain_mouth", pit_x, floor, pit_w, pit_d, f"world.flag_set {WAY_OUT_OPEN}", "the cracked floor over the old drain",
                   look="castle_cracked_floor"),
     ]
     # The dais and the gallery stand on steel trestles; the gallery has a rail.
@@ -442,7 +460,8 @@ def barracks():
     _, w, h = ROOMS_AT[rid]
     floor, e = shell(rid)
     t0, t1 = BARRACKS_TRAPDOOR
-    e = [x for x in e if '"west_wall"' not in x and '"east_wall"' not in x and '"floor"' not in x]
+    e = bays("window barracks plain pier barracks window plain_b plain_c") + [
+        x for x in e if '"west_wall"' not in x and '"east_wall"' not in x and '"floor"' not in x]
     e += [
         solid("floor_west", 0, floor, t0, h - floor),
         solid("floor_east", t1, floor, w - t1, h - floor),
@@ -467,9 +486,10 @@ def barracks():
         supports(287, 591, 1362, 113),
         standing("mess_table", "castle_mess_table", 1250, floor),
         standing("lockers_east", "castle_locker_row", 1900, floor),
-        standing("poster_order", "castle_propaganda_poster_b", 880, floor - 260),
-        standing("wanted_barracks", "castle_wanted_poster", 2060, floor - 150),
-        standing("poster_obey_barracks", "castle_propaganda_poster_a", 2420, floor - 170),
+        # Beside the pillar that hangs in the middle of its bay.
+        hang("poster_order", "castle_propaganda_poster_b", 882, floor - 112),
+        hang("wanted_barracks", "castle_wanted_poster", 2080, floor),
+        hang("poster_obey_barracks", "castle_propaganda_poster_a", 2400, floor),
         ledge("barracks_footlocker", 288, floor - 64, 64),
         ledge("barracks_bunk_walk_west", 656, floor - 112, 336),
         ledge("barracks_bunk_walk_east", 1296, floor - 112, 336),
@@ -505,7 +525,10 @@ def tower():
     _, w, h = ROOMS_AT[rid]
     floor, e = shell(rid)
     top_floor = TOWER_TOP_FLOOR
-    e = [x for x in e if '"west_wall"' not in x and '"east_wall"' not in x]
+    # The lab's tiled wall, a storey at a time, with a window on every second.
+    lab_w, lab_h = LAB_BAY
+    e = [piece("castle_lab_bay_window" if (col, row) in ((1, 0), (0, 2)) else "castle_lab_bay", col * lab_w, row * lab_h, name=f"bay_{col}_{row}")
+         for row in range(h // lab_h) for col in range(w // lab_w)] + [x for x in e if '"west_wall"' not in x and '"east_wall"' not in x]
     e += [
         # The tower is the castle's spine: the barracks come in partway up,
         # the cells lower down, the great hall off its top, the workshop off
@@ -554,7 +577,7 @@ def great_hall():
     rid = GREAT_HALL
     _, w, h = ROOMS_AT[rid]
     floor, e = shell(rid)
-    e = [x for x in e if '"west_wall"' not in x]
+    e = bays("pier plain window window plain_b pier", "castle_hall_bay") + [x for x in e if '"west_wall"' not in x]
     e += [
         solid("west_wall", 0, 48, WALL, floor - 112 - 48),
         edge(f"{rid}_west", "back down the tower", 0, floor, TOWER, f"{TOWER}_top"),
@@ -575,8 +598,8 @@ def great_hall():
         standing("rally_podium", "castle_rally_podium", w // 2 - 64, floor - 48),
         standing("searchlight_west", "castle_searchlight", w // 2 - 260, floor),
         standing("searchlight_east", "castle_searchlight", w // 2 + 196, floor),
-        standing("poster_hall_obey", "castle_propaganda_poster_a", 560, floor - 300),
-        standing("poster_hall_order", "castle_propaganda_poster_b", w - 620, floor - 300),
+        hang("poster_hall_obey", "castle_propaganda_poster_a", 480, floor - 192),
+        hang("poster_hall_order", "castle_propaganda_poster_b", 1440, floor - 192),
         ledge("balcony", w // 2 - 192, floor - 352, 384),
     ]
     steps = ((400, 64, 112), (448, 128, 112), (720, 256, 112), (800, 304, 96))
@@ -612,8 +635,8 @@ COIL_WEST_X, COIL_EAST_X = 460, 760
 #:   step down every `RUN_STEP` (`RUN_STEPS` of them), `RUN_CLEAR` high: the
 #:   head flies it after you with room over it, and nothing hangs in its way;
 #: - the hall at its west end (`FINAL_W`), under the gatehouse, where Morinu
-#:   breaks its ward and you finish it. A lever there opens the old drain up
-#:   to the gatehouse.
+#:   breaks its ward and you finish it. Then she opens the old drain up to
+#:   the gatehouse.
 THRONE_W, EAST_W, SHAFT_W, FINAL_W = 1920, 1920, 640, 1600
 RUN_STEPS, RUN_DROP, RUN_CLEAR = 10, 96, 640
 #: The arena: its vault, and the top of its floor (784 under the vault's
@@ -641,12 +664,10 @@ def poster(name, kind, x, top):
             f'fields: ( name: "{name}", kind: "{kind}" ) ),')
 
 
-#: The lever of the old drain: a mechanism the save keeps
-#: (`world.switch_on`), so the drain stays open.
-DRAIN_LEVER = "castle_godwin_drain_lever"
-#: The cracked wall across it: as wide as its look (`castle_cracked_wall`,
-#: 64 x 160), so the stone is not stretched.
-DRAIN_WALL_W = 64
+#: The flag that opens the old drain at both ends: the bars of its door in the
+#: throne room and the cracked floor in the gatehouse. The scene
+#: `castle_godwin_way_out` sets it when the Inugami is dead.
+WAY_OUT_OPEN = "castle_godwin_way_out_open"
 
 
 def throne():
@@ -667,9 +688,8 @@ def throne():
     - The run: straight west under the castle, a step down at a time; the
       lab's junk to jump, coils, and the regime's posters on its barricades.
     - The hall at the end: where Morinu breaks its ward and you finish it.
-      Its west wall holds the old drain up to the gatehouse, behind a wall of
-      cracked stone that its lever breaks; the lever is caged until the
-      Inugami is dead.
+      Its west wall holds the door of the old drain up to the gatehouse. It
+      has bars until the Inugami is dead and Morinu comes back to break them.
     """
     rid = THRONE
     _, w, h = ROOMS_AT[rid]
@@ -776,20 +796,11 @@ def throne():
         ledge("final_gallery_east", FINAL_W - 516, final_floor - 160, 256),
         ledge("final_high", FINAL_W // 2 - 160, final_floor - 320, 320),
         standing("final_coil_east", "castle_tesla_coil", FINAL_W - 220, final_floor),
-        # The old drain: an opening in the west wall under a stone lintel, its
-        # door at the back, and a wall of cracked stone across it that the
-        # lever breaks (Jon, 2026-10-25: "Do a cracked stone look"); the
-        # breach behind it shows when it is broken through.
+        # The old drain: an opening in the west wall under a stone lintel, and
+        # its door at the back. The door has bars until Morinu breaks them
+        # (`data/door_locks.ron`).
         solid("drain_lintel", lintel_x, final_vault, lintel_w, final_floor - opening - final_vault),
         door(f"{rid}_passage", "up the old drain", lintel_x + 40, final_floor, GATEHOUSE, f"{GATEHOUSE}_passage"),
-        standing("drain_breach", "castle_drain_breach", lintel_x + lintel_w - DRAIN_WALL_W - 4, final_floor),
-        lock_wall(f"{rid}_drain_wall", lintel_x + lintel_w - DRAIN_WALL_W, final_floor - opening, DRAIN_WALL_W, opening,
-                  f"world.switch_on {DRAIN_LEVER}", "the cracked wall of the old drain", look="castle_cracked_wall"),
-        lever(DRAIN_LEVER, "the lever of the old drain", "Pull the lever", 300, final_floor, action="ToggleFlag"),
-        # The lever is walled into a niche of the drain's cracked stone until
-        # the Inugami is dead; then the stone breaks open.
-        lock_wall(f"{rid}_lever_cage", 284, final_floor - 64, 56, 64, f"boss.cleared {INUGAMI_ENCOUNTER}", "the cage of the lever",
-                  look="castle_cracked_niche"),
         # The regime's posters on the lintel.
         poster("final_poster_a", "castle_propaganda_poster_a", lintel_x + 24, final_floor - opening - 96),
         poster("final_poster_b", "castle_wanted_poster", lintel_x + 112, final_floor - opening - 88),

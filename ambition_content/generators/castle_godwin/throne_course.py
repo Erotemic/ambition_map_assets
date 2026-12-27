@@ -33,6 +33,8 @@ ARENA = (6032, 48, 7248, 832)
 GATE_X = 7248
 #: Of the default view, 568 x 320: 1221 x 688, the arena from wall to wall.
 ARENA_ZOOM = 2.15
+#: How far ahead of a runner the picture's middle is: 740 px ahead, 480 behind.
+RUN_LEAD = 130.0
 
 #: Air, as (x0, y0, x1, y1). Everything else is stone.
 AIR = [
@@ -103,7 +105,10 @@ BOARDS = [
     ("storm_boards_1", 5440, 5568, 1952, "Either"),
     ("storm_boards_2", 5568, 5696, 1952, "Either"),
 ]
-GONE = ["trench_boards_0", "trench_boards_1", "trench_boards_2"]
+#: What was in the course and is not now: old boards, and the lever, its cage
+#: and the cracked wall of the old drain, whose door has bars instead.
+GONE = ["trench_boards_0", "trench_boards_1", "trench_boards_2", "the lever of the old drain", "the cage of the lever",
+        "the cracked wall of the old drain", "drain_breach"]
 
 #: The head's middle goes along this: it floats a head's half over the floor.
 ROUTE = [(6900, 420), (7440, 532), (10160, 532), (10160, 1364), (9088, 1364), (7952, 1460),
@@ -191,9 +196,14 @@ def edits(room: str, live: dict) -> list[dict]:
     # bottom one too; the default camera has what is left. So the arena's zone
     # goes that far past the arena on each side, and holds the camera at its
     # middle: the arena is one picture, with its floor low in it. The zone of
-    # the final hall ends at the room's floor, so its blend is short.
+    # the final hall ends at the room's floor, so its blend is short. On the
+    # run the picture shows more of the way ahead, and enough of the way behind
+    # for the face that hunts you (`FAR` in `inugami/chase.rs`).
     for zone, blend, more in (("", 512.0, {"zoom": ARENA_ZOOM, "cinematic_lock": True, "clamp_mode": "room_bounds"}),
-                              ("_east", 512.0, {}), ("_drop", 512.0, {}), ("_run", 512.0, {}), ("_final", 160.0, {"zoom": ARENA_ZOOM})):
+                              ("_east", 512.0, {"zoom": ARENA_ZOOM, "target_offset_x": RUN_LEAD}),
+                              ("_drop", 512.0, {"zoom": ARENA_ZOOM, "target_offset_y": 0.0}),
+                              ("_run", 512.0, {"zoom": ARENA_ZOOM, "target_offset_x": -RUN_LEAD}),
+                              ("_final", 160.0, {"zoom": ARENA_ZOOM})):
         e = live[f"{room}{zone}_camera"]
         out.append({"op": "set", "iid": e["iid"], "kind": "CameraZone", "at": list(e["px"]),
                     "fields": {"selection": "blend_edge", "blend_width": blend} | more})
