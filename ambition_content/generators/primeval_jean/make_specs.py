@@ -63,7 +63,7 @@ KITCHEN_ART = (
 #: The machines are steps to the top of the cabinet.
 MACHINES = (("regulator", 208, 448, 96), ("engine", 320, 384, 96), ("cabinet", 432, 320, 144), ("sofa", 1024, 416, 400))
 PARLOUR_ART = (
-    ("jean_parlour_room", 0, 32), ("jean_parlour_fern", 182, 340), ("jean_parlour_regulator", 198, 440),
+    ("jean_parlour_room", 0, 32), ("jean_parlour_robots", 184, 74), ("jean_parlour_fern", 182, 340), ("jean_parlour_regulator", 198, 440),
     ("jean_parlour_engine", 308, 374), ("jean_parlour_cabinet", 422, 314), ("jean_parlour_sofa", 992, 384),
 )
 BEDROOM_ART = (

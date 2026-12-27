@@ -174,6 +174,7 @@ def assay():
         door("assay_to_basin", "down the sample chute stairs", 1424, g, BASIN, "basin_to_assay"),
         door("assay_to_lower", "down the service stairs", 1752, g, LOWER, "lower_to_assay"),
         resident("npc_mine_sampler", "mine_sampler", 332, g, brain="stand_still"),
+        resident("npc_jem", "mine_jem", 480, g, brain="stand_still"),
         scene("mine_rack", 260, g, 200, 100),
         scene("mine_lamp", 351, 366, 44, 75),
         scene("mine_air_line", 695, 296, 704, 72),
