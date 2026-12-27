@@ -71,7 +71,7 @@ def trays():
 
 def the_loop():
     w, h = ROOMS_AT[LOOP][1]
-    firm = lambda k, who, x, floor, face: [*behind(f"npc_business_{who}", f"business_{who}", x, floor, face=face), on(f"loop_desk_{k}", x - 75, floor, 76)]
+    firm = lambda k, who, x, floor, face: [behind(f"npc_business_{who}", f"business_{who}", x, floor, face=face), on(f"loop_desk_{k}", x - 75, floor, 76)]
     return [
         *[part for y in (32, 416, 800) for part in bays("loop_wall", 0, y, 256, 6)],
         art("loop_ring", 618, 610),

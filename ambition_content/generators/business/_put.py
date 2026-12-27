@@ -43,12 +43,11 @@ def foe(room, n, who, x, floor, w, h):
     return entity("EnemySpawn", x - w // 2, floor - h, w, h, name=f"{room}_{who}_{n}", brain="combatant", character_id=who, respawn="OnRoomReenter")
 
 
-def behind(character, dialogue, x, floor, up=32, face="Right", **fields):
-    """Someone who works behind a counter. A board that the counter hides
-    holds them up, so that a visitor sees more than a hat. `up` is a multiple
-    of the 16 of the cells."""
-    who = resident(character, dialogue, x, floor - up, **fields)
-    return [ledge(f"{character}_board", x - 32, floor - up, 64), who if face == "Right" else left(who)]
+def behind(character, dialogue, x, floor, face="Right", **fields):
+    """Someone who works behind a counter, on the floor. The counter hides their
+    legs (its `over: Actors`); a counter must leave the head and the chest to see."""
+    who = resident(character, dialogue, x, floor, **fields)
+    return who if face == "Right" else left(who)
 
 
 def walk(style, name, x, y, w):

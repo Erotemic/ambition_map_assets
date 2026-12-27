@@ -46,12 +46,12 @@ def street(records, records_zone, write_off, write_off_zone):
         floor_way("exchange_to_write_off", "down to the Write-Off", STAIR[0], h - 16, STAIR[1] - STAIR[0], write_off, write_off_zone),
         start(STREET, 160, G),
         # The Exchange: from the kiosk's counter and roof to the beam and the peak.
-        ledge("exchange_steps", 300, 1280, 740),
+        ledge("exchange_steps", 240, 1280, 860),
         painted(door("exchange_floor_door", "onto the trading floor", 647, 1280, "business_trading_floor", "floor_door")),
         # He has a claim, and few words for it.
         resident("npc_paul_diracula", "business_diracula", 1118, G, w=36, h=88),
-        ledge("kiosk_counter", 1136, 1252, 192), ledge("kiosk_roof", 1144, 1168, 176), *walk("iron", "exchange_bracket", 1112, 1056, 96), ledge("exchange_beam", 236, 928, 868), ledge("exchange_peak", 612, 832, 116),
-        *behind("npc_business_justin_case", "business_justin", 1196, G, up=32), on("insurance_kiosk", 1140, G, 176),
+        ledge("kiosk_counter", 1136, 1292, 192), ledge("kiosk_roof", 1144, 1168, 176), *walk("iron", "exchange_bracket", 1112, 1056, 96), ledge("exchange_beam", 236, 928, 868), ledge("exchange_peak", 612, 832, 116),
+        behind("npc_business_justin_case", "business_justin", 1196, G), on("insurance_kiosk", 1140, G, 176),
         # The Patent Office.
         *walk("iron", "patent_sill", 1590, 1232, 90), ledge("patent_name", 1660, 1112, 500), *walk("iron", "patent_drawer_1", 1664, 1000, 130), *walk("iron", "patent_drawer_2", 1800, 888, 130), ledge("patent_roof", 1630, 768, 560),
         painted(door("exchange_patent_door", "into the Patent Office", 1887, G, PATENTS, "patents_door")),
@@ -79,7 +79,7 @@ def patents():
         *walk("wood", "files_top", 860, 344, 172), *walk("wood", "gallery", 1048, 512, 700), *walk("wood", "gallery_step", 1800, 640, 130), *walk("wood", "gallery_low", 1920, 768, 140), *walk("wood", "gallery_foot", 1944, 896, 116),
         chest("a prior claim", "currency:55", 1640, 512),
         # He is a guest at the dinner on the comet (`generators/comet`).
-        *behind("special_patent_clerk", "business_patent_clerk", 740, g, up=16, present_when=NOT_AT_DINNER), on("patent_window", 640, g, 130),
+        behind("special_patent_clerk", "business_patent_clerk", 740, g, present_when=NOT_AT_DINNER), on("patent_window", 640, g, 116),
         sign("patents_sign_court", 1430, 700, "TRIAL BY COMBAT. NO JURY.", 300),
         # The ring: who comes here is served with a literal summons.
         on("patent_ring", 1240, g, 48, **FRONT),
@@ -104,7 +104,7 @@ def summit():
         solid("stage", stage, g - 52, 640, 52),
         way_out("summit_door", "out to Exchange Street", 72, g, STREET, "exchange_summit_door"),
         start(SUMMIT, 150, g),
-        left(resident("npc_business_kay_note", "business_kay", 2136, g - 52)), on("summit_lectern", 2076, g - 52, 72),
+        behind("npc_business_kay_note", "business_kay", 2112, g - 52, face="Left"), on("summit_lectern", 2076, g - 52, 58),
         resident("npc_business_annette_works", "business_annette", 830, g),
         on("summit_badges", 200, g, 72), *[on("summit_table", x, g, 66) for x in (560, 900, 1200)],
         # The mezzanine and the gallery over it, by the glass lift.
