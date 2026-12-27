@@ -11,7 +11,7 @@
 	"iid": "ambition-intro-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 129181,
+	"nextUid": 129310,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "GridVania",
@@ -954,6 +954,43 @@
 					"allowedRefsEntityUid": null,
 					"allowedRefTags": [],
 					"tilesetUid": null
+				},
+				{
+					"identifier": "color",
+					"doc": null,
+					"__type": "String",
+					"uid": 129181,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
 				}
 			]
 		},
@@ -29020,6 +29057,31 @@
 							]
 						},
 						{
+							"__identifier": "Prop",
+							"__grid": [148,35],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 12802,
+							"__worldY": 2616,
+							"iid": "Prop-129269",
+							"width": 68,
+							"height": 104,
+							"defUid": 104426,
+							"px": [2370,568],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "ga_lift_doors", "__tile": null, "defUid": 104424, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["ga_lift_doors"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "ga_lift_doors", "__tile": null, "defUid": 104425, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["ga_lift_doors"]
+								}] }
+							]
+						},
+						{
 							"__identifier": "LoadingZone",
 							"__grid": [148,36],
 							"__pivot": [0,0],
@@ -29052,9 +29114,9 @@
 									"params": ["meadow_lift_up"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
-								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "SceneLabel", "__tile": null, "defUid": 105004, "realEditorValues": [{
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "SceneArt", "__tile": null, "defUid": 105004, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["SceneLabel"]
+									"params": ["SceneArt"]
 								}] },
 								{ "__identifier": "door_skin", "__type": "String", "__value": "hobford_iron", "__tile": null, "defUid": 110504, "realEditorValues": [{
 									"id": "V_String",
@@ -66946,12 +67008,12 @@
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,
-						2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,2,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -67378,7 +67440,7 @@
 							"__worldX": -8352,
 							"__worldY": 1747,
 							"iid": "Prop-109422",
-							"width": 356,
+							"width": 355,
 							"height": 205,
 							"defUid": 104426,
 							"px": [1472,211],
@@ -67404,13 +67466,13 @@
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": -8714,
+							"__worldX": -8715,
 							"__worldY": 1816,
-							"iid": "Prop-109423",
+							"iid": "Prop-129189",
 							"width": 86,
 							"height": 136,
 							"defUid": 104426,
-							"px": [1110,280],
+							"px": [1109,280],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "hill_village_well", "__tile": null, "defUid": 104424, "realEditorValues": [{
 									"id": "V_String",
@@ -67419,10 +67481,6 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "hill_village_well", "__tile": null, "defUid": 104425, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["hill_village_well"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 258, "y": 2838, "w": 81, "h": 128 }, "__tile": { "tilesetUid": 6803, "x": 258, "y": 2838, "w": 81, "h": 128 }, "defUid": 6830, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["258,2838,81,128"]
 								}] }
 							]
 						},
@@ -67653,6 +67711,31 @@
 								{ "__identifier": "door_skin", "__type": "String", "__value": "hobford_red", "__tile": null, "defUid": 110504, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["hobford_red"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "OneWayPlatform",
+							"__grid": [73,21],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#A4D65E",
+							"__worldX": -8646,
+							"__worldY": 1884,
+							"iid": "OneWayPlatform-129196",
+							"width": 147,
+							"height": 16,
+							"defUid": 2003,
+							"px": [1178,348],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "well_market_canopy", "__tile": null, "defUid": 3008, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["well_market_canopy"]
+								}] },
+								{ "__identifier": "color", "__type": "String", "__value": "#00000000", "__tile": null, "defUid": 129181, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["#00000000"]
 								}] }
 							]
 						},
@@ -101340,18 +101423,18 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [81,18],
+							"__grid": [77,17],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": -20164,
-							"__worldY": 1824,
-							"iid": "Prop-113619",
-							"width": 204,
-							"height": 160,
+							"__worldX": -20240,
+							"__worldY": 1812,
+							"iid": "Prop-129205",
+							"width": 356,
+							"height": 172,
 							"defUid": 104426,
-							"px": [1308,288],
+							"px": [1232,276],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "fantasy_burial_entry", "__tile": null, "defUid": 104424, "realEditorValues": [{
 									"id": "V_String",
@@ -101360,10 +101443,6 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "fantasy_burial_entry", "__tile": null, "defUid": 104425, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["fantasy_burial_entry"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1213, "y": 3741, "w": 128, "h": 55 }, "__tile": { "tilesetUid": 6803, "x": 1213, "y": 3741, "w": 128, "h": 55 }, "defUid": 6830, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["1213,3741,128,55"]
 								}] }
 							]
 						},
@@ -110385,6 +110464,31 @@
 							]
 						},
 						{
+							"__identifier": "Prop",
+							"__grid": [148,25],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 12802,
+							"__worldY": 3224,
+							"iid": "Prop-129309",
+							"width": 68,
+							"height": 104,
+							"defUid": 104426,
+							"px": [2370,408],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "ga_lift_doors", "__tile": null, "defUid": 104424, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["ga_lift_doors"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "ga_lift_doors", "__tile": null, "defUid": 104425, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["ga_lift_doors"]
+								}] }
+							]
+						},
+						{
 							"__identifier": "LoadingZone",
 							"__grid": [148,26],
 							"__pivot": [0,0],
@@ -110417,9 +110521,9 @@
 									"params": ["precinct_lift_down"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
-								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "SceneLabel", "__tile": null, "defUid": 105004, "realEditorValues": [{
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "SceneArt", "__tile": null, "defUid": 105004, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["SceneLabel"]
+									"params": ["SceneArt"]
 								}] },
 								{ "__identifier": "door_skin", "__type": "String", "__value": "hobford_iron", "__tile": null, "defUid": 110504, "realEditorValues": [{
 									"id": "V_String",
