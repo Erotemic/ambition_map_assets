@@ -307,6 +307,7 @@ def mara_town():
         resident("npc_mara_vance", "mara_vance", HOUSES[1] + 60, g),
         resident("npc_mara_subclause", "mara_subclause", clock + 70, g, w=28, h=40),
         resident("npc_mara_voss", "mara_voss_other", HOUSES[3] + 60, g),
+        resident("npc_mara_voss", "mara_voss_pencils", HOUSES[4] + 60, g),
         *mayor("gate", 320, g, 372),
         *mayor("clocks", HOUSES[0] + 60, g, HOUSES[0] + 8),
         *mayor("library", HOUSES[1] + 60, g, HOUSES[1] + 8),
@@ -321,7 +322,7 @@ def mara_town():
         sign("mara_sign_1", HOUSES[1], g - 154, "VANCE & VOSS. LIBRARY AND GEARS.", 340),
         sign("mara_sign_2", HOUSES[2], g - 154, "THE COPPER COG. ALE AND GEARS.", 340),
         sign("mara_sign_3", HOUSES[3], g - 154, "VOSS & VOSS. GEARS AND GEARS.", 340),
-        sign("mara_sign_4", HOUSES[4], g - 154, "TO LET. WOULD SUIT A MARA.", 340),
+        sign("mara_sign_4", HOUSES[4], g - 154, "MARA & MARA PENCILS. 1 MADE SO FAR.", 340),
         sign("mara_sign_works", (x0 + x1) // 2, g - 298, "THE WORKS. DO NOT STOP IT.", 400),
         sign("mara_sign_works_why", (x0 + x1) // 2, g - 272, "WE DO NOT KNOW WHAT IT DOES.", 400),
     ]
