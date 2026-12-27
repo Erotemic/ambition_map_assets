@@ -46,6 +46,7 @@ LIGHT_FLOOR, LIGHT_X = 1408, 860
 MARA_FRAMES = {
     "mara_house": (-204, -444), "mara_clock_tower": (-120, -720), "mara_clock_hands": (-48, -48),
     "mara_gatehouse": (-136, -312), "mara_gear_large": (-82, -82), "mara_gear_small": (-42, -42),
+    "mara_gear_post": (-36, -236), "mara_gear_post_low": (-36, -140),
     "mara_lighthouse": (-128, -1032), "mara_light_beam": (-700, -92), "mara_rowboat": (-116, -106),
     "mara_tavern_table": (-76, -88), "mara_works_board": (-208, -80),
 }
@@ -94,11 +95,14 @@ SCENERY = {
     "mara_town": [
         mara("gatehouse", 200, TOWN_FLOOR),
         *gears(1248, TOWN_FLOOR - 86, (0, -1)),
+        mara("gear_post", 1248, TOWN_FLOOR),
         *gears(1592, TOWN_FLOOR - 86, (0, -1)),
+        mara("gear_post", 1592, TOWN_FLOOR),
         mara("clock_tower", CLOCK_X, TOWN_FLOOR),
         mara("clock_hands", CLOCK_X, TOWN_FLOOR - 468),
         *[mara("house", x, TOWN_FLOOR) for x in HOUSES],
         *gears(WORKS[0] + 90, TOWN_FLOOR - 112, (1, 0), (1, 0)),
+        *[mara("gear_post_low", WORKS[0] + 90 + n * MESH, TOWN_FLOOR) for n in range(3)],
         mara("works_board", sum(WORKS) // 2, TOWN_FLOOR - 224),
     ],
     "mara_tavern": [

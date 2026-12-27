@@ -11,7 +11,7 @@
 	"iid": "ambition-authority-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 1809268,
+	"nextUid": 1809350,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -13798,18 +13798,18 @@
 						},
 						{
 							"__identifier": "NpcSpawn",
-							"__grid": [39,36],
+							"__grid": [36,36],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FF9EEA",
-							"__worldX": 624,
+							"__worldX": 584,
 							"__worldY": 576,
-							"iid": "NpcSpawn-1809000",
+							"iid": "NpcSpawn-1809326",
 							"width": 32,
 							"height": 64,
 							"defUid": 2006,
-							"px": [624,576],
+							"px": [584,576],
 							"fieldInstances": [
 								{ "__identifier": "character_id", "__type": "String", "__value": "npc_authority_soldier_female", "__tile": null, "defUid": 3012, "realEditorValues": [{
 									"id": "V_String",
@@ -13823,10 +13823,6 @@
 								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["stand_still"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1756, "y": 645, "w": 38, "h": 128 }, "__tile": { "tilesetUid": 6803, "x": 1756, "y": 645, "w": 38, "h": 128 }, "defUid": 6804, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["1756,645,38,128"]
 								}] }
 							]
 						},
@@ -17277,8 +17273,8 @@
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
 						1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
-						2,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,
@@ -18026,18 +18022,18 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [56,27],
+							"__grid": [56,29],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": 4096,
-							"__worldY": -360,
-							"iid": "Prop-1808548",
+							"__worldY": -336,
+							"iid": "Prop-1809347",
 							"width": 336,
-							"height": 201,
+							"height": 177,
 							"defUid": 4351,
-							"px": [896,440],
+							"px": [896,464],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "authority_office_counter", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -18046,27 +18042,48 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "authority_office_counter", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["authority_office_counter"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1183, "y": 774, "w": 128, "h": 77 }, "__tile": { "tilesetUid": 6803, "x": 1183, "y": 774, "w": 128, "h": 77 }, "defUid": 6830, "realEditorValues": [{
+								}] }
+							]
+						},
+						{
+							"__identifier": "OneWayPlatform",
+							"__grid": [56,36],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#A4D65E",
+							"__worldX": 4096,
+							"__worldY": -216,
+							"iid": "OneWayPlatform-1809348",
+							"width": 336,
+							"height": 16,
+							"defUid": 2003,
+							"px": [896,584],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "sorting_counter", "__tile": null, "defUid": 3008, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["1183,774,128,77"]
+									"params": ["sorting_counter"]
+								}] },
+								{ "__identifier": "color", "__type": "String", "__value": "#00000000", "__tile": null, "defUid": 1809166, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["#00000000"]
 								}] }
 							]
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [70,30],
+							"__grid": [70,31],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
 							"__worldX": 4330,
-							"__worldY": -314,
-							"iid": "Prop-1808753",
+							"__worldY": -290,
+							"iid": "Prop-1809349",
 							"width": 60,
 							"height": 74,
 							"defUid": 4351,
-							"px": [1130,486],
+							"px": [1130,510],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "registrar_stamp", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -18075,10 +18092,6 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "authority_office_stamp", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["authority_office_stamp"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1312, "y": 774, "w": 103, "h": 128 }, "__tile": { "tilesetUid": 6803, "x": 1312, "y": 774, "w": 103, "h": 128 }, "defUid": 6830, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["1312,774,103,128"]
 								}] }
 							]
 						},
