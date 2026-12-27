@@ -84,9 +84,9 @@ def street_door(*args):
     return door(*args).replace('activation: "Door"', 'activation: "Door", presentation: "SceneLabel", door_skin: "business"')
 
 
-def staff(dialogue, x, floor, facing="Right", who=None):
+def staff(dialogue, x, floor, facing="Right", who=None, **rest):
     """One of her bodies. Each job has clothes of its own (`npc_sybil_*`)."""
-    line = resident(f"npc_sybil_{who}" if who else "npc_sybil", dialogue, x, floor)
+    line = resident(f"npc_sybil_{who}" if who else "npc_sybil", dialogue, x, floor, **rest)
     return line if facing == "Right" else line.replace("brain_override:", f'facing: "{facing}", brain_override:')
 
 
@@ -152,9 +152,11 @@ def lobby():
         # The stair, one jump to each landing.
         ledge("stair_1", 972, 512, 132), ledge("stair_2", 1100, 448, 132), ledge("stair_3", 1228, 384, 132), ledge("stair_4", 1356, LANDING, 164),
         edge("lobby_to_offices", "up to the offices", w - WALL, LANDING, OFFICES, "offices_from_lobby"),
-        staff("business_sybil_client", 330, g, who="client"),
-        staff("business_sybil_reception", 700, g, facing="Left", who="reception"),
-        staff("business_sybil_stair", 948, g, facing="Left", who="guard"),
+        staff("business_sybil_client", 330, g, who="client", brain="walks_to_town"),
+        staff("business_sybil_reception", 700, g, facing="Left", who="reception", brain="walks_to_town"),
+        staff("business_sybil_stair", 948, g, facing="Left", who="guard", brain="walks_to_town"),
+        *[entity("DebugLabel", x, g - 1, 1, 1, name=f"associates_{name}", text="")
+          for name, x in (("chairs", 330), ("desk", 700), ("files", 590), ("stair", 948), ("door", 210))],
         on("reception", 592, g),
     ]
 

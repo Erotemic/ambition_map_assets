@@ -338,9 +338,14 @@ def ward(rid, spec):
 
 #: Who lives behind a street door (`npc_lives.ron`): the mark on its floor.
 HOMES = {
-    "frontier_capital_lobby_arcade_grocer": "rima_home_arrival",
-    "frontier_capital_lobby_arcade_lodging": "nell_home_arrival",
-    "frontier_capital_lobby_cliff_block_1_0": "merritt_home_arrival",
+    "frontier_capital_lobby_arcade_grocer": {"rima_home_arrival": 744},
+    "frontier_capital_lobby_arcade_lodging": {"nell_home_arrival": 744},
+    "frontier_capital_lobby_cliff_block_1_0": {"merritt_home_arrival": 744},
+    "frontier_capital_lobby_cliff_block_0_0": {"clothier_home_arrival": 744, "tare_home_arrival": 470},
+    "frontier_capital_lobby_cliff_block_0_1": {"tinsmith_home_arrival": 470},
+    "frontier_capital_lobby_cliff_block_0_2": {"shopkeeper_home_arrival": 744},
+    "frontier_capital_lobby_ward_1_upper_house": {"bookseller_home_arrival": 744},
+    "frontier_capital_lobby_rail_workers_house": {"potter_home_arrival": 470},
 }
 
 
@@ -356,7 +361,7 @@ def lobby(entrance, ward_rid, ward_zone, at):
         entity("LoadingZone", w // 2 - 38, floor - 104, 76, 104, id=f"{rid}_door", name="out to the street", activation="Door",
                presentation="SceneArt", target_room=ward_rid, target_zone=ward_zone, bidirectional=True),
         start(rid, w // 2 + 120, floor),
-        *([entity("DebugLabel", w // 2 + 200, floor - 24, 1, 1, name=HOMES[rid], text="")] if rid in HOMES else []),
+        *(entity("DebugLabel", x, floor - 24, 1, 1, name=name, text="") for name, x in HOMES.get(rid, {}).items()),
     ], at=at, size=(w, h), biome="frontier_interior", music="halfway_siding", bg="#473830",
         title=None, generator=GENERATOR_NAME, zoom=1.7, extra='backdrop: "frontier_capital",')
 

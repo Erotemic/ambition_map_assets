@@ -395,6 +395,9 @@ def gatehouse():
         edge(f"{rid}_east", "on to the barracks", w - WALL, floor, BARRACKS, f"{BARRACKS}_west"),
         # The guard post at the gate, the posters, a searchlight at the far door.
         standing("guard_post", "castle_guard_post", 200, floor),
+        # The watch at the gate: one person by day and one by night (`npc_lives.ron`).
+        (f'( type: "DebugLabel", px: [375, {floor - 1}], size: [1, 1], fields: ( name: "castle_gate_post", text: "" ) ),'),
+        (f'( type: "DebugLabel", px: [170, {floor - 1}], size: [1, 1], fields: ( name: "castle_gate_door", text: "" ) ),'),
         standing("wanted_robot", "castle_wanted_poster", 420, floor - 150),
         standing("poster_obey", "castle_propaganda_poster_a", 830, floor - 170),
         standing("poster_papers", "castle_propaganda_poster_c", 1110, floor - 120),

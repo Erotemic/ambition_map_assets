@@ -433,13 +433,13 @@ def room(rid, entities, label_text, theme=BIOME, *, bg=BG, music=MUSIC, zoom=Non
 """
 
 
-def wanderer(name, character, x, floor, h=64, dialogue=None):
+def wanderer(name, character, x, floor, h=64, dialogue=None, brain="townsfolk_roam"):
     """A townsperson who walks about the room and pays the player no mind,
     and says `dialogue` when spoken to."""
     del name  # An NpcSpawn has no name field; the character is its name.
     talk = f', dialogue_id: "{dialogue}"' if dialogue else ""
     return (f'( type: "NpcSpawn", px: [{x}, {floor - h}], size: [32, {h}], fields: ( '
-            f'character_id: "{character}", brain_override: "townsfolk_roam"{talk} ) ),')
+            f'character_id: "{character}", brain_override: "{brain}"{talk} ) ),')
 
 
 def line(name, points, boarding="auto"):
@@ -774,13 +774,19 @@ def street():
         e.append(standing(name, kind, x, ground)[0])
     # Townsfolk: the Math dimension's own.
     e += [
-        wanderer("townsperson_peggy", "npc_peggy", 680, STREET_Y, dialogue="peggy"),
-        wanderer("townsperson_victor", "npc_victor", 1040, STREET_Y, dialogue="victor"),
-        wanderer("townsperson_lovelace", "npc_data_lovelace", 1420, STREET_Y, dialogue="data_lovelace"),
-        wanderer("townsperson_olivia", "npc_olivia", CLIFF1 + 60, T1, dialogue="olivia"),
+        wanderer("townsperson_peggy", "npc_peggy", 680, STREET_Y, brain="walks_to_town", dialogue="peggy"),
+        entity("DebugLabel", 640, STREET_Y - 1, 1, 1, name="peggy_west", text=""), entity("DebugLabel", 820, STREET_Y - 1, 1, 1, name="peggy_east", text=""),
+        wanderer("townsperson_victor", "npc_victor", 1040, STREET_Y, brain="walks_to_town", dialogue="victor"),
+        entity("DebugLabel", 1000, STREET_Y - 1, 1, 1, name="victor_west", text=""), entity("DebugLabel", 1230, STREET_Y - 1, 1, 1, name="victor_east", text=""),
+        wanderer("townsperson_lovelace", "npc_data_lovelace", 1420, STREET_Y, brain="walks_to_town", dialogue="data_lovelace"),
+        entity("DebugLabel", 1300, STREET_Y - 1, 1, 1, name="lovelace_west", text=""), entity("DebugLabel", 1420, STREET_Y - 1, 1, 1, name="lovelace_east", text=""),
+        wanderer("townsperson_olivia", "npc_olivia", CLIFF1 + 60, T1, brain="walks_to_town", dialogue="olivia"),
+        entity("DebugLabel", 1850, T1 - 1, 1, 1, name="olivia_west", text=""), entity("DebugLabel", 2100, T1 - 1, 1, 1, name="olivia_east", text=""),
         # Canter and Hylbert are at work inside, and Erdish is at the cafe.
-        wanderer("townsperson_leib", "npc_leib_knives", CLIFF2 + 120, T2, dialogue="leib_knives"),
-        wanderer("stargazer_hypatia", "npc_hypatia_prime", CLIFF3 + 60, SUMMIT, dialogue="hypatia_prime"),
+        wanderer("townsperson_leib", "npc_leib_knives", CLIFF2 + 120, T2, brain="walks_to_town", dialogue="leib_knives"),
+        entity("DebugLabel", 2480, T2 - 1, 1, 1, name="leib_west", text=""), entity("DebugLabel", 2700, T2 - 1, 1, 1, name="leib_east", text=""),
+        wanderer("stargazer_hypatia", "npc_hypatia_prime", CLIFF3 + 60, SUMMIT, brain="walks_to_town", dialogue="hypatia_prime"),
+        entity("DebugLabel", 2950, SUMMIT - 1, 1, 1, name="hypatia_west", text=""), entity("DebugLabel", 3090, SUMMIT - 1, 1, 1, name="hypatia_east", text=""),
         label("street_sign", 180, STREET_Y - 300, "Euclid Street (the long way round)", 380),
         label("passage_sign", w - 300, TUNNEL_TOP + 12, "Aqueduct foundations", 240),
         label("office_sign", CLIFF2 + 60, T2 - 300, "Surveyor's Office", 240),
@@ -917,6 +923,9 @@ def cafe():
         wanderer("cafe_erdish", "npc_erdish", 300, floor, dialogue="erdish"),
         wanderer("cafe_noether", "npc_emmy_noether", counter_x + 240, floor, dialogue="emmy_noether_cafe"),
         entity("DebugLabel", counter_x + 240, floor - 24, 1, 1, name="cafe_emmy", text=""),
+        # Where the people of the street stand for their hour in the cafe.
+        *[entity("DebugLabel", x, floor - 1, 1, 1, name=f"cafe_{who}", text="")
+          for who, x in (("peggy", 262), ("victor", 332), ("olivia", 430), ("lovelace", 452), ("leib", 590), ("hypatia", 440))],
     ]
     return rid, room(rid, e, "The Convergent Series: the cafe of the first terrace.", theme=INTERIOR, backdrop="window_terrace")
 
@@ -940,6 +949,8 @@ def surveyors_office():
         piece("office_cabinet", "math_office_cabinet", 620, floor),
         piece("office_theodolite", "math_office_theodolite", 104, floor),
         wanderer("office_canter", "npc_georg_canter", 420, floor, dialogue="georg_canter"),
+        entity("DebugLabel", 580, floor - 1, 1, 1, name="olivia_home", text=""),
+        entity("DebugLabel", 700, floor - 1, 1, 1, name="leib_home", text=""),
     ]
     return rid, room(rid, e, "The Surveyor's Office of the second terrace.", theme=INTERIOR)
 
@@ -976,6 +987,7 @@ def observatory():
         # Hylbert keeps his hotel's desk now (`hotel_lobby`); Kepplar keeps
         # the telescope (`math.yarn` `observatory_kepplar`).
         f'( type: "NpcSpawn", px: [190, {floor - 64}], size: [32, 64], fields: ( character_id: "npc_math_kepplar", prompt: "Talk", dialogue_id: "observatory_kepplar", brain_override: "stand_still" ) ),',
+        entity("DebugLabel", 300, floor - 1, 1, 1, name="hypatia_home", text=""),
     ]
     return rid, room(rid, e, "The Observatory on the summit.", theme=INTERIOR)
 
@@ -1105,6 +1117,9 @@ def hotel_lobby():
         still("hotel_desk_top", 520, floor - 48, 240, 4),
         piece("hotel_lobby_chair", "math_hotel_chair", 400, floor),
         wanderer("hotel_hylbert", "npc_davy_hylbert", 640, floor, dialogue="davy_hylbert"),
+        entity("DebugLabel", 470, floor - 1, 1, 1, name="peggy_home", text=""),
+        entity("DebugLabel", 830, floor - 1, 1, 1, name="victor_home", text=""),
+        entity("DebugLabel", 1120, floor - 1, 1, 1, name="lovelace_home", text=""),
         (f'( type: "NpcSpawn", px: [224, {floor - 64}], size: [32, 64], fields: ( character_id: "npc_hotel_bellhop", '
          'prompt: "Talk", dialogue_id: "hotel_bellhop" ) ),'),
         # The register on the desk: how the hotel numbers a guest who asked

@@ -351,8 +351,9 @@ def coil_lab():
         # of the door, the bench, and the gravity-prototype lever.
         # They live their authored days (`data/npc_lives.ron`): a brain that
         # goes only where a plan sends it.
-        resident("npc_science_nikobolt", "eureka_nikobolt", 750, floor, brain="keeps_to_its_tasks", h=76),
-        resident("npc_science_coulomba", "eureka_coulomba", 840, floor, brain="keeps_to_its_tasks", h=68),
+        resident("npc_science_nikobolt", "eureka_nikobolt", 750, floor, brain="walks_to_town", h=76),
+        resident("npc_science_coulomba", "eureka_coulomba", 840, floor, brain="walks_to_town", h=68),
+        entity("DebugLabel", 700, floor - 1, 1, 1, name="coil_lab_floor", text=""),
         sign("lab_sign_rules", 640, ceiling + 40, "DO NOT TOUCH THE COILS. The coils will touch you.", 520),
         sign("lab_sign_director", 1100, floor - 240, "N. TESSERACT, DIRECTOR: AT WORK", 320),
         # The places of Nikobolt's day, by name: his plan's `go_to workbench`
@@ -401,6 +402,9 @@ def observatory():
         *[ledge(f"viewing_stair_{i + 1}", x0, y, x1 - x0) for i, (x0, x1, y) in enumerate(viewing_stair)],
         ledge("telescope_platform", 320, platform, 480),
         resident("npc_carl_stargan", "eureka_stargan", 560, platform, present_when=NOT_AT_DINNER),
+        # Where the two of the coil lab are by night (`npc_lives.ron`).
+        entity("DebugLabel", 420, floor - 1, 1, 1, name="nikobolt_night", text=""),
+        entity("DebugLabel", 600, floor - 1, 1, 1, name="coulomba_night", text=""),
         sign("dome_sign_slit", 640, 72, "The station: a pale dot, directly overhead", 440),
     ]
     return build(rid, e, None, music=DOME_MUSIC, extra=ladder)

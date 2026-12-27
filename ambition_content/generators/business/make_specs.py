@@ -282,6 +282,9 @@ def college_lecture_hall():
         solid("stage", 176, STAGE, 400, floor - STAGE),
         *[ledge(f"tier_{n}", x0, top, x1 - x0) for n, (x0, x1, top) in enumerate(TIERS)],
         resident("npc_business_professor", "business_professor", 370, STAGE),
+        # The evening class (`npc_lives.ron`).
+        entity("DebugLabel", 620, floor - 1, 1, 1, name="college_seat_reception", text=""),
+        entity("DebugLabel", 690, floor - 1, 1, 1, name="college_seat_client", text=""),
         sign("hall_sign_board", 460, 342, "SYNERGY: 1 + 1 = 3  (RESULTS NOT TYPICAL)", 440),
         sign("hall_sign_careers", 1112, 320, "CAREERS FAIR FRIDAY. DRESS CODE: BRING YOUR WHOLE SELF (IN A NAVY SUIT).", 680),
     ]
