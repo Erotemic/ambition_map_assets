@@ -2122,6 +2122,8 @@ def downtown():
           for x in (1904, 2078)],
         *[house_prop("fantasy_joinery_knee", 1920, y + 42, 34, 35,
                      name=f"stair knee {y}", structure=True) for y in (176, 272, 368, 464)],
+        *[house_prop("fantasy_joinery_knee", 2046, y + 42, 34, 35,
+                     name=f"east stair knee {y}", structure=True, flip_x=True) for y in (224, 320, 416)],
         *stake_board("downtown_sign_west", 190, g, "THE MILL", "RIVER ROAD"),
         *stake_board("downtown_sign_town", 1636, g, "UP TO HOBFORD", "USE THE STAIRS"),
         *[house_prop("fantasy_joinery_post", x, g, 24, 198, name=f"tailor stall post {n}", structure=True)
