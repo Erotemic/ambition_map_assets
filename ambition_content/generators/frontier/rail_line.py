@@ -250,25 +250,22 @@ def runs():
 timetable.check(runs())
 
 
-def names(engine):
-    return engine.replace("_", " ").upper()
+#: The large stations, by the names of their boards.
+BOARDS = {SIDING: "siding", DRY_DOCK: "dry_dock", CAPITAL: "capital", COPPER: "copper"}
 
 
 def board(rid):
-    """The board of trains, with who leaves this station and which way."""
-    x, w, _ = STATIONS[rid]
-    if w != 1380:
+    """The board of trains (`frontier_line_freight.BOARDS`). In the window of
+    each row the game counts down to the time that the train leaves that way
+    (`rendering/train_times.rs`). The rows are in the order of the lines."""
+    if rid not in BOARDS:
         return []
-    ways = {"WEST": [], "EAST": []}
-    for line in LINES:
-        stops = [stop for stop, _ in line.stops]
-        if rid in stops[1:]:
-            ways["WEST"].append(names(line.engine))
-        if rid in stops[:-1]:
-            ways["EAST"].append(names(line.engine))
-    text = "   ".join([*(f"{way}: {', '.join(who)}" for way, who in ways.items() if who), "THE HIGH BELT: ANTHONY THRACITE"])
-    return [prop("train_board", "frontier_line_timetable", x + 640, PLATFORM - 168, 280, 168),
-            sign("train_board_text", x + 780, PLATFORM - 204, text, 620)]
+    x, top = STATIONS[rid][0] + 640, PLATFORM - 168
+    leaving = [(line.name, way) for line in LINES for stops in [[stop for stop, _ in line.stops]]
+               for way, among in (("west", stops[1:]), ("east", stops[:-1])) if rid in among]
+    return [prop("train_board", f"frontier_line_timetable_{BOARDS[rid]}", x, top, 280, 168),
+            *(sign(f"train_board_time_{n}", x + 229, top + 64 + n * 27, f"{{train {line}_coach_1 {way}}}", 54)
+              for n, (line, way) in enumerate(leaving))]
 
 
 def loco_view(name, x, rail):
@@ -324,14 +321,10 @@ def trackside(rid):
            [part for x, kind in here.get("mail", ()) for part in mail_crane(x, kind)]
 
 
-def closed(line):
-    """The flag that is set while `line` is closed (`world.set_region rail_<line> closed`)."""
-    return f"region.rail_{line}.closed"
-
-
 def signals(rid):
     """At each station, a signal for each line that stops there, on the side
-    that its trains leave by. The state of the line sets its arm."""
+    that its trains leave by. It is at stop until a train is about to leave,
+    and at stop again when the train has passed. A closed line keeps it there."""
     x, w, _ = STATIONS[rid]
     made = []
     for line in LINES:
@@ -340,8 +333,9 @@ def signals(rid):
             continue
         east = rid != stops[-1]
         at = x + w - 100 if east else x + 8
-        shut, slow = f"world.flag_set {closed(line.name)}", f"world.flag_set region.rail_{line.name}.degraded"
-        for aspect, when in (("stop", shut), ("caution", slow), ("clear", f"not {shut} and not {slow}")):
+        slow = f"world.flag_set region.rail_{line.name}.degraded"
+        go = f"world.flag_set train.{line.name}_coach_1.{'east' if east else 'west'}.clear"
+        for aspect, when in (("stop", f"not {go}"), ("caution", f"{go} and {slow}"), ("clear", f"{go} and not {slow}")):
             made.append(prop(f"{line.name}_signal_{aspect}", f"frontier_line_signal_{aspect}", at, 480, 92, 240,
                              flip_x=not east, present_when=when))
     return made

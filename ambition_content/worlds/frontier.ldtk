@@ -11,7 +11,7 @@
 	"iid": "ambition-frontier-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 1525999,
+	"nextUid": 1526168,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -90781,9 +90781,9 @@
 									"id": "V_Bool",
 									"params": [ true ]
 								}] },
-								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set region.rail_frontier_salt_line.closed", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+								{ "__identifier": "present_when", "__type": "String", "__value": "not world.flag_set train.frontier_salt_line_coach_1.west.clear", "__tile": null, "defUid": 1515255, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["world.flag_set region.rail_frontier_salt_line.closed"]
+									"params": ["not world.flag_set train.frontier_salt_line_coach_1.west.clear"]
 								}] }
 							]
 						},
@@ -90814,9 +90814,11 @@
 									"id": "V_Bool",
 									"params": [ true ]
 								}] },
-								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set region.rail_frontier_salt_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set train.frontier_salt_line_coach_1.west.clear and world.flag_set region.rail_frontier_salt_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["world.flag_set region.rail_frontier_salt_line.degraded"]
+									"params": [
+										"world.flag_set train.frontier_salt_line_coach_1.west.clear and world.flag_set region.rail_frontier_salt_line.degraded"
+									]
 								}] }
 							]
 						},
@@ -90847,10 +90849,10 @@
 									"id": "V_Bool",
 									"params": [ true ]
 								}] },
-								{ "__identifier": "present_when", "__type": "String", "__value": "not world.flag_set region.rail_frontier_salt_line.closed and not world.flag_set region.rail_frontier_salt_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set train.frontier_salt_line_coach_1.west.clear and not world.flag_set region.rail_frontier_salt_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
 									"id": "V_String",
 									"params": [
-										"not world.flag_set region.rail_frontier_salt_line.closed and not world.flag_set region.rail_frontier_salt_line.degraded"
+										"world.flag_set train.frontier_salt_line_coach_1.west.clear and not world.flag_set region.rail_frontier_salt_line.degraded"
 									]
 								}] }
 							]
@@ -95832,26 +95834,26 @@
 					"entityInstances": [
 						{
 							"__identifier": "DebugLabel",
-							"__grid": [29,26],
+							"__grid": [52,32],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FFFFFF",
-							"__worldX": -6730,
-							"__worldY": 416,
-							"iid": "DebugLabel-1524982",
-							"width": 620,
+							"__worldX": -6358,
+							"__worldY": 516,
+							"iid": "DebugLabel-1526102",
+							"width": 54,
 							"height": 24,
 							"defUid": 2007,
-							"px": [470,416],
+							"px": [842,516],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "train_board_text", "__tile": null, "defUid": 3015, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "train_board_time_0", "__tile": null, "defUid": 3015, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["train_board_text"]
+									"params": ["train_board_time_0"]
 								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "EAST: TOMAS   THE HIGH BELT: ANTHONY THRACITE", "__tile": null, "defUid": 3016, "realEditorValues": [{
+								{ "__identifier": "text", "__type": "String", "__value": "{train frontier_siding_line_coach_1 east}", "__tile": null, "defUid": 3016, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["EAST: TOMAS   THE HIGH BELT: ANTHONY THRACITE"]
+									"params": ["{train frontier_siding_line_coach_1 east}"]
 								}] },
 								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
 							]
@@ -96334,9 +96336,9 @@
 									"params": ["frontier_line_signal_stop"]
 								}] },
 								{ "__identifier": "flip_x", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1513876, "realEditorValues": [] },
-								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set region.rail_frontier_siding_line.closed", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+								{ "__identifier": "present_when", "__type": "String", "__value": "not world.flag_set train.frontier_siding_line_coach_1.east.clear", "__tile": null, "defUid": 1515255, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["world.flag_set region.rail_frontier_siding_line.closed"]
+									"params": ["not world.flag_set train.frontier_siding_line_coach_1.east.clear"]
 								}] }
 							]
 						},
@@ -96364,9 +96366,11 @@
 									"params": ["frontier_line_signal_caution"]
 								}] },
 								{ "__identifier": "flip_x", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1513876, "realEditorValues": [] },
-								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set region.rail_frontier_siding_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set train.frontier_siding_line_coach_1.east.clear and world.flag_set region.rail_frontier_siding_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["world.flag_set region.rail_frontier_siding_line.degraded"]
+									"params": [
+										"world.flag_set train.frontier_siding_line_coach_1.east.clear and world.flag_set region.rail_frontier_siding_line.degraded"
+									]
 								}] }
 							]
 						},
@@ -96394,10 +96398,10 @@
 									"params": ["frontier_line_signal_clear"]
 								}] },
 								{ "__identifier": "flip_x", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1513876, "realEditorValues": [] },
-								{ "__identifier": "present_when", "__type": "String", "__value": "not world.flag_set region.rail_frontier_siding_line.closed and not world.flag_set region.rail_frontier_siding_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set train.frontier_siding_line_coach_1.east.clear and not world.flag_set region.rail_frontier_siding_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
 									"id": "V_String",
 									"params": [
-										"not world.flag_set region.rail_frontier_siding_line.closed and not world.flag_set region.rail_frontier_siding_line.degraded"
+										"world.flag_set train.frontier_siding_line_coach_1.east.clear and not world.flag_set region.rail_frontier_siding_line.degraded"
 									]
 								}] }
 							]
@@ -96421,9 +96425,9 @@
 									"id": "V_String",
 									"params": ["train_board"]
 								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "frontier_line_timetable", "__tile": null, "defUid": 4350, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_line_timetable_siding", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_line_timetable"]
+									"params": ["frontier_line_timetable_siding"]
 								}] }
 							]
 						},
@@ -104326,9 +104330,9 @@
 									"params": ["frontier_line_signal_stop"]
 								}] },
 								{ "__identifier": "flip_x", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1513876, "realEditorValues": [] },
-								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set region.rail_frontier_siding_line.closed", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+								{ "__identifier": "present_when", "__type": "String", "__value": "not world.flag_set train.frontier_siding_line_coach_1.east.clear", "__tile": null, "defUid": 1515255, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["world.flag_set region.rail_frontier_siding_line.closed"]
+									"params": ["not world.flag_set train.frontier_siding_line_coach_1.east.clear"]
 								}] }
 							]
 						},
@@ -104356,9 +104360,11 @@
 									"params": ["frontier_line_signal_caution"]
 								}] },
 								{ "__identifier": "flip_x", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1513876, "realEditorValues": [] },
-								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set region.rail_frontier_siding_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set train.frontier_siding_line_coach_1.east.clear and world.flag_set region.rail_frontier_siding_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["world.flag_set region.rail_frontier_siding_line.degraded"]
+									"params": [
+										"world.flag_set train.frontier_siding_line_coach_1.east.clear and world.flag_set region.rail_frontier_siding_line.degraded"
+									]
 								}] }
 							]
 						},
@@ -104386,10 +104392,10 @@
 									"params": ["frontier_line_signal_clear"]
 								}] },
 								{ "__identifier": "flip_x", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1513876, "realEditorValues": [] },
-								{ "__identifier": "present_when", "__type": "String", "__value": "not world.flag_set region.rail_frontier_siding_line.closed and not world.flag_set region.rail_frontier_siding_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set train.frontier_siding_line_coach_1.east.clear and not world.flag_set region.rail_frontier_siding_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
 									"id": "V_String",
 									"params": [
-										"not world.flag_set region.rail_frontier_siding_line.closed and not world.flag_set region.rail_frontier_siding_line.degraded"
+										"world.flag_set train.frontier_siding_line_coach_1.east.clear and not world.flag_set region.rail_frontier_siding_line.degraded"
 									]
 								}] }
 							]
@@ -109781,26 +109787,52 @@
 					"entityInstances": [
 						{
 							"__identifier": "DebugLabel",
-							"__grid": [33,26],
+							"__grid": [56,32],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FFFFFF",
-							"__worldX": 1526,
-							"__worldY": 416,
-							"iid": "DebugLabel-1525003",
-							"width": 620,
+							"__worldX": 1898,
+							"__worldY": 516,
+							"iid": "DebugLabel-1526123",
+							"width": 54,
 							"height": 24,
 							"defUid": 2007,
-							"px": [534,416],
+							"px": [906,516],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "train_board_text", "__tile": null, "defUid": 3015, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "train_board_time_0", "__tile": null, "defUid": 3015, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["train_board_text"]
+									"params": ["train_board_time_0"]
 								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "WEST: TOMAS   EAST: JACK NIMBLE   THE HIGH BELT: ANTHONY THRACITE", "__tile": null, "defUid": 3016, "realEditorValues": [{
+								{ "__identifier": "text", "__type": "String", "__value": "{train frontier_siding_line_coach_1 west}", "__tile": null, "defUid": 3016, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["WEST: TOMAS   EAST: JACK NIMBLE   THE HIGH BELT: ANTHONY THRACITE"]
+									"params": ["{train frontier_siding_line_coach_1 west}"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [56,33],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 1898,
+							"__worldY": 543,
+							"iid": "DebugLabel-1526124",
+							"width": 54,
+							"height": 24,
+							"defUid": 2007,
+							"px": [906,543],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "train_board_time_1", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["train_board_time_1"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "{train frontier_mesa_line_coach_1 east}", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["{train frontier_mesa_line_coach_1 east}"]
 								}] },
 								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
 							]
@@ -110180,9 +110212,9 @@
 									"id": "V_Bool",
 									"params": [ true ]
 								}] },
-								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set region.rail_frontier_siding_line.closed", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+								{ "__identifier": "present_when", "__type": "String", "__value": "not world.flag_set train.frontier_siding_line_coach_1.west.clear", "__tile": null, "defUid": 1515255, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["world.flag_set region.rail_frontier_siding_line.closed"]
+									"params": ["not world.flag_set train.frontier_siding_line_coach_1.west.clear"]
 								}] }
 							]
 						},
@@ -110213,9 +110245,11 @@
 									"id": "V_Bool",
 									"params": [ true ]
 								}] },
-								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set region.rail_frontier_siding_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set train.frontier_siding_line_coach_1.west.clear and world.flag_set region.rail_frontier_siding_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["world.flag_set region.rail_frontier_siding_line.degraded"]
+									"params": [
+										"world.flag_set train.frontier_siding_line_coach_1.west.clear and world.flag_set region.rail_frontier_siding_line.degraded"
+									]
 								}] }
 							]
 						},
@@ -110246,10 +110280,10 @@
 									"id": "V_Bool",
 									"params": [ true ]
 								}] },
-								{ "__identifier": "present_when", "__type": "String", "__value": "not world.flag_set region.rail_frontier_siding_line.closed and not world.flag_set region.rail_frontier_siding_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set train.frontier_siding_line_coach_1.west.clear and not world.flag_set region.rail_frontier_siding_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
 									"id": "V_String",
 									"params": [
-										"not world.flag_set region.rail_frontier_siding_line.closed and not world.flag_set region.rail_frontier_siding_line.degraded"
+										"world.flag_set train.frontier_siding_line_coach_1.west.clear and not world.flag_set region.rail_frontier_siding_line.degraded"
 									]
 								}] }
 							]
@@ -110278,9 +110312,9 @@
 									"params": ["frontier_line_signal_stop"]
 								}] },
 								{ "__identifier": "flip_x", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1513876, "realEditorValues": [] },
-								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set region.rail_frontier_mesa_line.closed", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+								{ "__identifier": "present_when", "__type": "String", "__value": "not world.flag_set train.frontier_mesa_line_coach_1.east.clear", "__tile": null, "defUid": 1515255, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["world.flag_set region.rail_frontier_mesa_line.closed"]
+									"params": ["not world.flag_set train.frontier_mesa_line_coach_1.east.clear"]
 								}] }
 							]
 						},
@@ -110308,9 +110342,11 @@
 									"params": ["frontier_line_signal_caution"]
 								}] },
 								{ "__identifier": "flip_x", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1513876, "realEditorValues": [] },
-								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set region.rail_frontier_mesa_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set train.frontier_mesa_line_coach_1.east.clear and world.flag_set region.rail_frontier_mesa_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["world.flag_set region.rail_frontier_mesa_line.degraded"]
+									"params": [
+										"world.flag_set train.frontier_mesa_line_coach_1.east.clear and world.flag_set region.rail_frontier_mesa_line.degraded"
+									]
 								}] }
 							]
 						},
@@ -110338,10 +110374,10 @@
 									"params": ["frontier_line_signal_clear"]
 								}] },
 								{ "__identifier": "flip_x", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1513876, "realEditorValues": [] },
-								{ "__identifier": "present_when", "__type": "String", "__value": "not world.flag_set region.rail_frontier_mesa_line.closed and not world.flag_set region.rail_frontier_mesa_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set train.frontier_mesa_line_coach_1.east.clear and not world.flag_set region.rail_frontier_mesa_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
 									"id": "V_String",
 									"params": [
-										"not world.flag_set region.rail_frontier_mesa_line.closed and not world.flag_set region.rail_frontier_mesa_line.degraded"
+										"world.flag_set train.frontier_mesa_line_coach_1.east.clear and not world.flag_set region.rail_frontier_mesa_line.degraded"
 									]
 								}] }
 							]
@@ -110365,9 +110401,9 @@
 									"id": "V_String",
 									"params": ["train_board"]
 								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "frontier_line_timetable", "__tile": null, "defUid": 4350, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_line_timetable_dry_dock", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_line_timetable"]
+									"params": ["frontier_line_timetable_dry_dock"]
 								}] }
 							]
 						},
@@ -133265,9 +133301,9 @@
 									"params": ["frontier_line_signal_stop"]
 								}] },
 								{ "__identifier": "flip_x", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1513876, "realEditorValues": [] },
-								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set region.rail_frontier_mesa_line.closed", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+								{ "__identifier": "present_when", "__type": "String", "__value": "not world.flag_set train.frontier_mesa_line_coach_1.east.clear", "__tile": null, "defUid": 1515255, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["world.flag_set region.rail_frontier_mesa_line.closed"]
+									"params": ["not world.flag_set train.frontier_mesa_line_coach_1.east.clear"]
 								}] }
 							]
 						},
@@ -133295,9 +133331,11 @@
 									"params": ["frontier_line_signal_caution"]
 								}] },
 								{ "__identifier": "flip_x", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1513876, "realEditorValues": [] },
-								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set region.rail_frontier_mesa_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set train.frontier_mesa_line_coach_1.east.clear and world.flag_set region.rail_frontier_mesa_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["world.flag_set region.rail_frontier_mesa_line.degraded"]
+									"params": [
+										"world.flag_set train.frontier_mesa_line_coach_1.east.clear and world.flag_set region.rail_frontier_mesa_line.degraded"
+									]
 								}] }
 							]
 						},
@@ -133325,10 +133363,10 @@
 									"params": ["frontier_line_signal_clear"]
 								}] },
 								{ "__identifier": "flip_x", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1513876, "realEditorValues": [] },
-								{ "__identifier": "present_when", "__type": "String", "__value": "not world.flag_set region.rail_frontier_mesa_line.closed and not world.flag_set region.rail_frontier_mesa_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set train.frontier_mesa_line_coach_1.east.clear and not world.flag_set region.rail_frontier_mesa_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
 									"id": "V_String",
 									"params": [
-										"not world.flag_set region.rail_frontier_mesa_line.closed and not world.flag_set region.rail_frontier_mesa_line.degraded"
+										"world.flag_set train.frontier_mesa_line_coach_1.east.clear and not world.flag_set region.rail_frontier_mesa_line.degraded"
 									]
 								}] }
 							]
@@ -138555,26 +138593,52 @@
 					"entityInstances": [
 						{
 							"__identifier": "DebugLabel",
-							"__grid": [33,26],
+							"__grid": [56,32],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FFFFFF",
-							"__worldX": 22006,
-							"__worldY": 416,
-							"iid": "DebugLabel-1525121",
-							"width": 620,
+							"__worldX": 22378,
+							"__worldY": 516,
+							"iid": "DebugLabel-1526147",
+							"width": 54,
 							"height": 24,
 							"defUid": 2007,
-							"px": [534,416],
+							"px": [906,516],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "train_board_text", "__tile": null, "defUid": 3015, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "train_board_time_0", "__tile": null, "defUid": 3015, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["train_board_text"]
+									"params": ["train_board_time_0"]
 								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "WEST: JACK NIMBLE   EAST: CONTRARY MARY   THE HIGH BELT: ANTHONY THRACITE", "__tile": null, "defUid": 3016, "realEditorValues": [{
+								{ "__identifier": "text", "__type": "String", "__value": "{train frontier_mesa_line_coach_1 west}", "__tile": null, "defUid": 3016, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["WEST: JACK NIMBLE   EAST: CONTRARY MARY   THE HIGH BELT: ANTHONY THRACITE"]
+									"params": ["{train frontier_mesa_line_coach_1 west}"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [56,33],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 22378,
+							"__worldY": 543,
+							"iid": "DebugLabel-1526148",
+							"width": 54,
+							"height": 24,
+							"defUid": 2007,
+							"px": [906,543],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "train_board_time_1", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["train_board_time_1"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "{train frontier_salt_line_coach_1 east}", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["{train frontier_salt_line_coach_1 east}"]
 								}] },
 								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
 							]
@@ -139043,9 +139107,9 @@
 									"id": "V_Bool",
 									"params": [ true ]
 								}] },
-								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set region.rail_frontier_mesa_line.closed", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+								{ "__identifier": "present_when", "__type": "String", "__value": "not world.flag_set train.frontier_mesa_line_coach_1.west.clear", "__tile": null, "defUid": 1515255, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["world.flag_set region.rail_frontier_mesa_line.closed"]
+									"params": ["not world.flag_set train.frontier_mesa_line_coach_1.west.clear"]
 								}] }
 							]
 						},
@@ -139076,9 +139140,11 @@
 									"id": "V_Bool",
 									"params": [ true ]
 								}] },
-								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set region.rail_frontier_mesa_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set train.frontier_mesa_line_coach_1.west.clear and world.flag_set region.rail_frontier_mesa_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["world.flag_set region.rail_frontier_mesa_line.degraded"]
+									"params": [
+										"world.flag_set train.frontier_mesa_line_coach_1.west.clear and world.flag_set region.rail_frontier_mesa_line.degraded"
+									]
 								}] }
 							]
 						},
@@ -139109,10 +139175,10 @@
 									"id": "V_Bool",
 									"params": [ true ]
 								}] },
-								{ "__identifier": "present_when", "__type": "String", "__value": "not world.flag_set region.rail_frontier_mesa_line.closed and not world.flag_set region.rail_frontier_mesa_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set train.frontier_mesa_line_coach_1.west.clear and not world.flag_set region.rail_frontier_mesa_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
 									"id": "V_String",
 									"params": [
-										"not world.flag_set region.rail_frontier_mesa_line.closed and not world.flag_set region.rail_frontier_mesa_line.degraded"
+										"world.flag_set train.frontier_mesa_line_coach_1.west.clear and not world.flag_set region.rail_frontier_mesa_line.degraded"
 									]
 								}] }
 							]
@@ -139141,9 +139207,9 @@
 									"params": ["frontier_line_signal_stop"]
 								}] },
 								{ "__identifier": "flip_x", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1513876, "realEditorValues": [] },
-								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set region.rail_frontier_salt_line.closed", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+								{ "__identifier": "present_when", "__type": "String", "__value": "not world.flag_set train.frontier_salt_line_coach_1.east.clear", "__tile": null, "defUid": 1515255, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["world.flag_set region.rail_frontier_salt_line.closed"]
+									"params": ["not world.flag_set train.frontier_salt_line_coach_1.east.clear"]
 								}] }
 							]
 						},
@@ -139171,9 +139237,11 @@
 									"params": ["frontier_line_signal_caution"]
 								}] },
 								{ "__identifier": "flip_x", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1513876, "realEditorValues": [] },
-								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set region.rail_frontier_salt_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set train.frontier_salt_line_coach_1.east.clear and world.flag_set region.rail_frontier_salt_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["world.flag_set region.rail_frontier_salt_line.degraded"]
+									"params": [
+										"world.flag_set train.frontier_salt_line_coach_1.east.clear and world.flag_set region.rail_frontier_salt_line.degraded"
+									]
 								}] }
 							]
 						},
@@ -139201,10 +139269,10 @@
 									"params": ["frontier_line_signal_clear"]
 								}] },
 								{ "__identifier": "flip_x", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1513876, "realEditorValues": [] },
-								{ "__identifier": "present_when", "__type": "String", "__value": "not world.flag_set region.rail_frontier_salt_line.closed and not world.flag_set region.rail_frontier_salt_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set train.frontier_salt_line_coach_1.east.clear and not world.flag_set region.rail_frontier_salt_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
 									"id": "V_String",
 									"params": [
-										"not world.flag_set region.rail_frontier_salt_line.closed and not world.flag_set region.rail_frontier_salt_line.degraded"
+										"world.flag_set train.frontier_salt_line_coach_1.east.clear and not world.flag_set region.rail_frontier_salt_line.degraded"
 									]
 								}] }
 							]
@@ -139228,9 +139296,9 @@
 									"id": "V_String",
 									"params": ["train_board"]
 								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "frontier_line_timetable", "__tile": null, "defUid": 4350, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_line_timetable_capital", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_line_timetable"]
+									"params": ["frontier_line_timetable_capital"]
 								}] }
 							]
 						},
@@ -160813,26 +160881,52 @@
 					"entityInstances": [
 						{
 							"__identifier": "DebugLabel",
-							"__grid": [33,26],
+							"__grid": [56,32],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FFFFFF",
-							"__worldX": 34294,
-							"__worldY": 416,
-							"iid": "DebugLabel-1525098",
-							"width": 620,
+							"__worldX": 34666,
+							"__worldY": 516,
+							"iid": "DebugLabel-1526166",
+							"width": 54,
 							"height": 24,
 							"defUid": 2007,
-							"px": [534,416],
+							"px": [906,516],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "train_board_text", "__tile": null, "defUid": 3015, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "train_board_time_0", "__tile": null, "defUid": 3015, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["train_board_text"]
+									"params": ["train_board_time_0"]
 								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "WEST: CONTRARY MARY   EAST: CONTRARY MARY   THE HIGH BELT: ANTHONY THRACITE", "__tile": null, "defUid": 3016, "realEditorValues": [{
+								{ "__identifier": "text", "__type": "String", "__value": "{train frontier_salt_line_coach_1 west}", "__tile": null, "defUid": 3016, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["WEST: CONTRARY MARY   EAST: CONTRARY MARY   THE HIGH BELT: ANTHONY THRACITE"]
+									"params": ["{train frontier_salt_line_coach_1 west}"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [56,33],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 34666,
+							"__worldY": 543,
+							"iid": "DebugLabel-1526167",
+							"width": 54,
+							"height": 24,
+							"defUid": 2007,
+							"px": [906,543],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "train_board_time_1", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["train_board_time_1"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "{train frontier_salt_line_coach_1 east}", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["{train frontier_salt_line_coach_1 east}"]
 								}] },
 								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
 							]
@@ -161234,9 +161328,9 @@
 									"params": ["frontier_line_signal_stop"]
 								}] },
 								{ "__identifier": "flip_x", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1513876, "realEditorValues": [] },
-								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set region.rail_frontier_salt_line.closed", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+								{ "__identifier": "present_when", "__type": "String", "__value": "not world.flag_set train.frontier_salt_line_coach_1.east.clear", "__tile": null, "defUid": 1515255, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["world.flag_set region.rail_frontier_salt_line.closed"]
+									"params": ["not world.flag_set train.frontier_salt_line_coach_1.east.clear"]
 								}] }
 							]
 						},
@@ -161264,9 +161358,11 @@
 									"params": ["frontier_line_signal_caution"]
 								}] },
 								{ "__identifier": "flip_x", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1513876, "realEditorValues": [] },
-								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set region.rail_frontier_salt_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set train.frontier_salt_line_coach_1.east.clear and world.flag_set region.rail_frontier_salt_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["world.flag_set region.rail_frontier_salt_line.degraded"]
+									"params": [
+										"world.flag_set train.frontier_salt_line_coach_1.east.clear and world.flag_set region.rail_frontier_salt_line.degraded"
+									]
 								}] }
 							]
 						},
@@ -161294,10 +161390,10 @@
 									"params": ["frontier_line_signal_clear"]
 								}] },
 								{ "__identifier": "flip_x", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1513876, "realEditorValues": [] },
-								{ "__identifier": "present_when", "__type": "String", "__value": "not world.flag_set region.rail_frontier_salt_line.closed and not world.flag_set region.rail_frontier_salt_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set train.frontier_salt_line_coach_1.east.clear and not world.flag_set region.rail_frontier_salt_line.degraded", "__tile": null, "defUid": 1515255, "realEditorValues": [{
 									"id": "V_String",
 									"params": [
-										"not world.flag_set region.rail_frontier_salt_line.closed and not world.flag_set region.rail_frontier_salt_line.degraded"
+										"world.flag_set train.frontier_salt_line_coach_1.east.clear and not world.flag_set region.rail_frontier_salt_line.degraded"
 									]
 								}] }
 							]
@@ -161321,9 +161417,9 @@
 									"id": "V_String",
 									"params": ["train_board"]
 								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "frontier_line_timetable", "__tile": null, "defUid": 4350, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_line_timetable_copper", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["frontier_line_timetable"]
+									"params": ["frontier_line_timetable_copper"]
 								}] }
 							]
 						},
