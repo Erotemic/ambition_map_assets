@@ -688,7 +688,7 @@ def high_road():
 def high_line():
     rid = high_belt.RID
     return rid, room(rid, [*high_belt.entities(), *blurb(rid, 3700)], at=high_belt.AT, size=(high_belt.WIDTH, high_belt.HEIGHT),
-                     biome=high_belt.BIOME, music="halfway_siding", bg="#1e1446", title="The High Belt", generator=GENERATOR, dangerous=True, zoom=2.0,
+                     biome=high_belt.BIOME, music="one_click_missing", bg="#1e1446", title="The High Belt", generator=GENERATOR, dangerous=True, zoom=2.0,
                      extra='\n    backdrop: "frontier_orbit",')
 
 
