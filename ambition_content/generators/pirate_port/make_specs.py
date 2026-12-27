@@ -250,7 +250,7 @@ def tavern():
         resident("npc_pirate_heavy_broadside_bess", "pirate_port_bess", 400, floor, w=64, h=96),
         sign("tavern_sign_rules", 520, ceiling + 40, "No duels. No gate talk before noon.", 360),
     ]
-    return build(rid, e, None)
+    return build(rid, e, None, backdrop="window_harbour")
 
 
 LOFT_STEPS = ((208, 304, 320), (128, 304, 272), (128, 304, 208))

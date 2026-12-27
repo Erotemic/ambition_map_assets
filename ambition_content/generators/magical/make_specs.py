@@ -385,7 +385,7 @@ def pond_cottage():
         start(rid, COTTAGE_IN_DOOR_X + 80, f),
     ]
     paint = [("Climbable", 1, (LOFT_LADDER_X - 16, loft_y - 16), (32, f - loft_y + 16))]
-    return rid, room(rid, e, at=(DELL_AT[0] + DELL_HOUSE_X - w // 2, -COTTAGE_IN_H - 256), size=(w, h), biome="starlight",
+    return rid, room(rid, e, at=(DELL_AT[0] + DELL_HOUSE_X - w // 2, -COTTAGE_IN_H - 256), size=(w, h), biome="starlight", backdrop="window_starlight",
                      music="support_theme", bg="#473048", title=None, generator=GENERATOR, zoom=1.6, paint=paint)
 
 

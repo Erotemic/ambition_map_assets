@@ -31,7 +31,9 @@ PARLOUR, BEDROOM = "primeval_jeans_parlour", "primeval_jeans_bedroom"
 #: camera stands back, so that it shows all of her.
 ZOOM = 1.65
 COMMON = dict(biome="primeval", music="liberated_dinosaur_libertarians", generator=GENERATOR, zoom=ZOOM)
-INSIDE = dict(COMMON, parallax_theme="fantasy_timber_interior", bg="#342721")
+INSIDE = dict(COMMON, parallax_theme="fantasy_timber_interior", bg="#342721",
+              # The jungle stands behind her windows.
+              backdrop="window_jungle")
 
 #: The garden. The trailhead's west side is at world x 20000. The art of the
 #: cottage is drawn from its front wall, which is `HOUSE` to the east here.
