@@ -145,7 +145,7 @@ LOBBIES = {
         ("capital_stone", 830, 0, 54, 44), ("blocks", 900, 0, 64, 48), ("blocks", 976, 0, 64, 48), ("stone_head", 990, 48, 40, 56),
     )),
     "arcade_lodging": flats("paper", 1, "MRS. QUILL'S LODGINGS", ("red", "green", "blue"), (
-        ("desk", 60, 0, 128, 44), ("desk_things", 96, 44, 52, 26), ("keys", 88, 90, 72, 54), ("tall_clock", 214, 0, 28, 92),
+        ("desk", 60, 0, 128, 44), ("desk_things", 64, 44, 52, 26), ("keys", 88, 90, 72, 54), ("tall_clock", 214, 0, 28, 92),
         ("bench", 262, 0, 96, 36), ("umbrellas", 370, 0, 24, 46, True), ("palm", 412, 0, 44, 84))),
     "cliff_block_0_0": flats("public", -1, "CLIFF BLOCK 1", ("blue", "green", "red"), (
         POST, ("bench", 60, 0, 96, 36), ("palm", 170, 0, 44, 84), ("bicycle", 232, 0, 70, 44), ("tall_clock", 380, 0, 28, 92))),
