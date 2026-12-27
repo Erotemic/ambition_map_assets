@@ -54,7 +54,7 @@ def works():
     vats = []
     for x in VATS:
         y = FLOOR - 320
-        vats += [art("slop_spout", x + 100, WALK + 12), art("slop_vat_slop", x, y - 2), art("slop_fall", x + 106, WALK + 60), art("slop_vat", x - 8, y)]
+        vats += [art("slop_spout", x + 100, WALK + 12), art("slop_fall", x + 106, WALK + 60), art("slop_vat_slop", x, y - 2), art("slop_vat", x - 8, y)]
     return [
         *bays("slop_works_wall", 624, 32, 320, 7), *bays("slop_works_wall", 624, 480, 320, 7), *bays("slop_works_wall", 624, 928, 320, 7),
         *bays("slop_works_wall", 0, 32, 304, 2), *bays("slop_works_wall", 0, 480, 304, 2), *bays("slop_hall_wall", 16, FLOOR - 460, 304, 2),

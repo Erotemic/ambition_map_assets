@@ -104,8 +104,8 @@ INTERIOR_BG = "#342721"
 #: uses -230 and -760 for larger setbacks).
 FURNITURE_BACK_Z = -40.0
 #: What hangs on the wall, and the wall.
-HUNG_BACK_Z = -100.0
-WALL_BACK_Z = -120.0
+HUNG_BACK_Z = -46.0
+WALL_BACK_Z = -48.0
 
 #: The village is 10000 px under the port in the PvN world file (`pirates_and_ninjas.ldtk`):
 #: the two were laid out each in its own file, from the same corner.
@@ -146,9 +146,11 @@ def at(kind, x, y, w, h, back=FURNITURE_BACK_Z, name=None):
     return prop(name or kind, kind, x, y, w, h, draw="Structure", scenery_depth=back)
 
 
-def walls(kind, bay, w, top, floor):
-    """The wall of a room inside, one bay after another."""
-    return [at(kind, x, top, bay, floor - top, WALL_BACK_Z, f"{kind}_{x // bay}") for x in range(0, w, bay)]
+def walls(kind, bay, w, top, floor, other=()):
+    """The wall of a room inside, one bay after another. `other` names the bay
+    at an x that is not of `kind`: one with a window. The wall goes on behind
+    the edge of the floor: it is behind the play, and a line shows without it."""
+    return [at(dict(other).get(x, kind), x, top, bay, floor - top + 10, WALL_BACK_Z, f"{kind}_{x // bay}") for x in range(0, w, bay)]
 
 
 #: The view of a street and of open country: wide enough for the people (a tall
@@ -379,10 +381,8 @@ def house():
     lx0, lx1, loft = HOUSE_LOFT
 
     e = [
-        *walls("morinu_wall_bay", 160, w, top, g),
-        at("morinu_shoji", 336, g - 242, 128, 236, -110.0),
-        at("morinu_moon_window", 664, 170, 112, 112, -110.0),
-        at("morinu_moon_window", 1140, 140, 112, 112, -110.0, name="morinu_loft_window"),
+        *walls("morinu_wall_bay", 160, w, top, g, {640: "morinu_moon_bay", 1120: "morinu_moon_bay_high"}),
+        at("morinu_shoji", 336, g - 242, 128, 236, -47.0),
         solid("floor", 0, g, w, h - g),
         solid("ceiling", 0, 0, w, top),
         solid("west_wall", 0, top, WALL, g - top),
@@ -412,7 +412,7 @@ def house():
         *[entity("NpcSpawn", x - 32, g - 64, 64, 64, character_id=f"npc_{dog}", prompt=prompt, dialogue_id=f"ninja_village_{dog}",
                  patrol_radius=250.0, brain_override="companion_dog_roam") for dog, x, prompt in HOUSE_DOGS],
     ]
-    return build(rid, e, "MORINU'S HOUSE", bg=INTERIOR_BG, parallax_theme=INTERIOR_THEME)
+    return build(rid, e, "MORINU'S HOUSE", bg=INTERIOR_BG, parallax_theme=INTERIOR_THEME, backdrop="window_bamboo")
 
 
 def dojo():

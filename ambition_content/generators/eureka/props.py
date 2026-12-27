@@ -73,7 +73,7 @@ SCENERY = {
         ("eureka_patent_lamp", 501, 490),
         ("eureka_patent_desktop", 554, 509),
         ("eureka_patent_cabinets", 815, 479),
-        ("eureka_patent_coat_stand", 111, 441),
+        ("eureka_patent_coat_stand", 91, 441),
         ("eureka_patent_step", 735, 527),
     ],
     "eureka_observatory": [

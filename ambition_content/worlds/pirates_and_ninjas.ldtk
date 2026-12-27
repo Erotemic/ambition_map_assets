@@ -954,6 +954,43 @@
 					"allowedRefsEntityUid": null,
 					"allowedRefTags": [],
 					"tilesetUid": null
+				},
+				{
+					"identifier": "color",
+					"doc": null,
+					"__type": "String",
+					"uid": 902026,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
 				}
 			]
 		},
@@ -19051,6 +19088,10 @@
 				{ "__identifier": "parallax_theme", "__type": "String", "__value": "pirate_port", "__tile": null, "defUid": 4337, "realEditorValues": [{
 					"id": "V_String",
 					"params": ["pirate_port"]
+				}] },
+				{ "__identifier": "backdrop", "__type": "String", "__value": "window_harbour", "__tile": null, "defUid": 901095, "realEditorValues": [{
+					"id": "V_String",
+					"params": ["window_harbour"]
 				}] }
 			],
 			"layerInstances": [
@@ -19099,9 +19140,9 @@
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,2,2,2,2,2,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,2,2,
-						2,2,2,2,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,
 						1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
@@ -19766,6 +19807,31 @@
 								"id": "V_String",
 								"params": ["pirate_port_tavern_spawn"]
 							}] }]
+						},
+						{
+							"__identifier": "OneWayPlatform",
+							"__grid": [45,21],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#A4D65E",
+							"__worldX": 2576,
+							"__worldY": 1944,
+							"iid": "OneWayPlatform-902048",
+							"width": 240,
+							"height": 16,
+							"defUid": 2003,
+							"px": [720,344],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "counter", "__tile": null, "defUid": 3008, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["counter"]
+								}] },
+								{ "__identifier": "color", "__type": "String", "__value": "#00000000", "__tile": null, "defUid": 902026, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["#00000000"]
+								}] }
+							]
 						},
 						{
 							"__identifier": "NpcSpawn",
@@ -34524,7 +34590,7 @@
 							"__worldY": 11632,
 							"iid": "Prop-901936",
 							"width": 160,
-							"height": 480,
+							"height": 490,
 							"defUid": 4351,
 							"px": [0,32],
 							"fieldInstances": [
@@ -34540,7 +34606,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -120.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-120.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -48.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-48.0] }] }
 							]
 						},
 						{
@@ -34554,7 +34620,7 @@
 							"__worldY": 11632,
 							"iid": "Prop-901937",
 							"width": 160,
-							"height": 480,
+							"height": 490,
 							"defUid": 4351,
 							"px": [160,32],
 							"fieldInstances": [
@@ -34570,7 +34636,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -120.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-120.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -48.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-48.0] }] }
 							]
 						},
 						{
@@ -34584,7 +34650,7 @@
 							"__worldY": 11632,
 							"iid": "Prop-901938",
 							"width": 160,
-							"height": 480,
+							"height": 490,
 							"defUid": 4351,
 							"px": [320,32],
 							"fieldInstances": [
@@ -34600,7 +34666,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -120.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-120.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -48.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-48.0] }] }
 							]
 						},
 						{
@@ -34614,7 +34680,7 @@
 							"__worldY": 11632,
 							"iid": "Prop-901939",
 							"width": 160,
-							"height": 480,
+							"height": 490,
 							"defUid": 4351,
 							"px": [480,32],
 							"fieldInstances": [
@@ -34630,7 +34696,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -120.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-120.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -48.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-48.0] }] }
 							]
 						},
 						{
@@ -34644,7 +34710,7 @@
 							"__worldY": 11632,
 							"iid": "Prop-901940",
 							"width": 160,
-							"height": 480,
+							"height": 490,
 							"defUid": 4351,
 							"px": [640,32],
 							"fieldInstances": [
@@ -34660,7 +34726,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -120.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-120.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -48.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-48.0] }] }
 							]
 						},
 						{
@@ -34674,7 +34740,7 @@
 							"__worldY": 11632,
 							"iid": "Prop-901941",
 							"width": 160,
-							"height": 480,
+							"height": 490,
 							"defUid": 4351,
 							"px": [800,32],
 							"fieldInstances": [
@@ -34690,7 +34756,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -120.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-120.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -48.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-48.0] }] }
 							]
 						},
 						{
@@ -34704,7 +34770,7 @@
 							"__worldY": 11632,
 							"iid": "Prop-901942",
 							"width": 160,
-							"height": 480,
+							"height": 490,
 							"defUid": 4351,
 							"px": [960,32],
 							"fieldInstances": [
@@ -34720,7 +34786,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -120.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-120.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -48.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-48.0] }] }
 							]
 						},
 						{
@@ -34734,7 +34800,7 @@
 							"__worldY": 11632,
 							"iid": "Prop-901943",
 							"width": 160,
-							"height": 480,
+							"height": 490,
 							"defUid": 4351,
 							"px": [1120,32],
 							"fieldInstances": [
@@ -34750,7 +34816,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -120.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-120.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -48.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-48.0] }] }
 							]
 						},
 						{
@@ -34764,7 +34830,7 @@
 							"__worldY": 11632,
 							"iid": "Prop-901944",
 							"width": 160,
-							"height": 480,
+							"height": 490,
 							"defUid": 4351,
 							"px": [1280,32],
 							"fieldInstances": [
@@ -34780,7 +34846,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -120.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-120.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -48.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-48.0] }] }
 							]
 						},
 						{
@@ -34794,7 +34860,7 @@
 							"__worldY": 11632,
 							"iid": "Prop-901945",
 							"width": 160,
-							"height": 480,
+							"height": 490,
 							"defUid": 4351,
 							"px": [1440,32],
 							"fieldInstances": [
@@ -34810,7 +34876,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -120.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-120.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -48.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-48.0] }] }
 							]
 						},
 						{
@@ -34840,7 +34906,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -100.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-100.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -46.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-46.0] }] }
 							]
 						},
 						{
@@ -34930,7 +34996,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -100.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-100.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -46.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-46.0] }] }
 							]
 						},
 						{
@@ -34990,7 +35056,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -100.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-100.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -46.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-46.0] }] }
 							]
 						},
 						{
@@ -35050,7 +35116,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -100.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-100.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -46.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-46.0] }] }
 							]
 						},
 						{
@@ -35080,7 +35146,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -100.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-100.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -46.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-46.0] }] }
 							]
 						},
 						{
@@ -35110,7 +35176,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -100.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-100.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -46.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-46.0] }] }
 							]
 						},
 						{
@@ -35140,7 +35206,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -100.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-100.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -46.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-46.0] }] }
 							]
 						},
 						{
@@ -36007,7 +36073,7 @@
 							"__worldY": 11632,
 							"iid": "Prop-901908",
 							"width": 128,
-							"height": 416,
+							"height": 426,
 							"defUid": 4351,
 							"px": [0,32],
 							"fieldInstances": [
@@ -36023,7 +36089,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -120.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-120.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -48.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-48.0] }] }
 							]
 						},
 						{
@@ -36037,7 +36103,7 @@
 							"__worldY": 11632,
 							"iid": "Prop-901909",
 							"width": 128,
-							"height": 416,
+							"height": 426,
 							"defUid": 4351,
 							"px": [128,32],
 							"fieldInstances": [
@@ -36053,7 +36119,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -120.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-120.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -48.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-48.0] }] }
 							]
 						},
 						{
@@ -36067,7 +36133,7 @@
 							"__worldY": 11632,
 							"iid": "Prop-901910",
 							"width": 128,
-							"height": 416,
+							"height": 426,
 							"defUid": 4351,
 							"px": [256,32],
 							"fieldInstances": [
@@ -36083,7 +36149,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -120.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-120.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -48.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-48.0] }] }
 							]
 						},
 						{
@@ -36097,7 +36163,7 @@
 							"__worldY": 11632,
 							"iid": "Prop-901911",
 							"width": 128,
-							"height": 416,
+							"height": 426,
 							"defUid": 4351,
 							"px": [384,32],
 							"fieldInstances": [
@@ -36113,7 +36179,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -120.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-120.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -48.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-48.0] }] }
 							]
 						},
 						{
@@ -36127,7 +36193,7 @@
 							"__worldY": 11632,
 							"iid": "Prop-901912",
 							"width": 128,
-							"height": 416,
+							"height": 426,
 							"defUid": 4351,
 							"px": [512,32],
 							"fieldInstances": [
@@ -36143,7 +36209,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -120.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-120.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -48.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-48.0] }] }
 							]
 						},
 						{
@@ -36157,7 +36223,7 @@
 							"__worldY": 11632,
 							"iid": "Prop-901913",
 							"width": 128,
-							"height": 416,
+							"height": 426,
 							"defUid": 4351,
 							"px": [640,32],
 							"fieldInstances": [
@@ -36173,7 +36239,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -120.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-120.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -48.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-48.0] }] }
 							]
 						},
 						{
@@ -36187,7 +36253,7 @@
 							"__worldY": 11632,
 							"iid": "Prop-901914",
 							"width": 128,
-							"height": 416,
+							"height": 426,
 							"defUid": 4351,
 							"px": [768,32],
 							"fieldInstances": [
@@ -36203,7 +36269,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -120.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-120.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -48.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-48.0] }] }
 							]
 						},
 						{
@@ -36217,7 +36283,7 @@
 							"__worldY": 11632,
 							"iid": "Prop-901915",
 							"width": 128,
-							"height": 416,
+							"height": 426,
 							"defUid": 4351,
 							"px": [896,32],
 							"fieldInstances": [
@@ -36233,7 +36299,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -120.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-120.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -48.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-48.0] }] }
 							]
 						},
 						{
@@ -36263,7 +36329,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -100.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-100.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -46.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-46.0] }] }
 							]
 						},
 						{
@@ -36293,7 +36359,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -100.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-100.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -46.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-46.0] }] }
 							]
 						},
 						{
@@ -36323,7 +36389,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -100.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-100.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -46.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-46.0] }] }
 							]
 						},
 						{
@@ -36353,7 +36419,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -100.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-100.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -46.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-46.0] }] }
 							]
 						},
 						{
@@ -36413,7 +36479,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -100.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-100.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -46.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-46.0] }] }
 							]
 						},
 						{
@@ -36533,7 +36599,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -100.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-100.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -46.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-46.0] }] }
 							]
 						},
 						{
@@ -36563,7 +36629,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -100.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-100.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -46.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-46.0] }] }
 							]
 						},
 						{
@@ -36593,7 +36659,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -100.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-100.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -46.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-46.0] }] }
 							]
 						},
 						{
@@ -46235,6 +46301,10 @@
 				{ "__identifier": "parallax_theme", "__type": "String", "__value": "ninja_timber_interior", "__tile": null, "defUid": 4337, "realEditorValues": [{
 					"id": "V_String",
 					"params": ["ninja_timber_interior"]
+				}] },
+				{ "__identifier": "backdrop", "__type": "String", "__value": "window_bamboo", "__tile": null, "defUid": 901095, "realEditorValues": [{
+					"id": "V_String",
+					"params": ["window_bamboo"]
 				}] }
 			],
 			"layerInstances": [
@@ -46480,7 +46550,7 @@
 							"__worldY": 11696,
 							"iid": "Prop-901833",
 							"width": 160,
-							"height": 352,
+							"height": 362,
 							"defUid": 4351,
 							"px": [0,96],
 							"fieldInstances": [
@@ -46496,7 +46566,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -120.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-120.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -48.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-48.0] }] }
 							]
 						},
 						{
@@ -46510,7 +46580,7 @@
 							"__worldY": 11696,
 							"iid": "Prop-901834",
 							"width": 160,
-							"height": 352,
+							"height": 362,
 							"defUid": 4351,
 							"px": [160,96],
 							"fieldInstances": [
@@ -46526,7 +46596,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -120.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-120.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -48.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-48.0] }] }
 							]
 						},
 						{
@@ -46540,7 +46610,7 @@
 							"__worldY": 11696,
 							"iid": "Prop-901835",
 							"width": 160,
-							"height": 352,
+							"height": 362,
 							"defUid": 4351,
 							"px": [320,96],
 							"fieldInstances": [
@@ -46556,7 +46626,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -120.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-120.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -48.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-48.0] }] }
 							]
 						},
 						{
@@ -46570,7 +46640,7 @@
 							"__worldY": 11696,
 							"iid": "Prop-901836",
 							"width": 160,
-							"height": 352,
+							"height": 362,
 							"defUid": 4351,
 							"px": [480,96],
 							"fieldInstances": [
@@ -46586,7 +46656,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -120.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-120.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -48.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-48.0] }] }
 							]
 						},
 						{
@@ -46600,7 +46670,7 @@
 							"__worldY": 11696,
 							"iid": "Prop-901837",
 							"width": 160,
-							"height": 352,
+							"height": 362,
 							"defUid": 4351,
 							"px": [640,96],
 							"fieldInstances": [
@@ -46608,15 +46678,15 @@
 									"id": "V_String",
 									"params": ["morinu_wall_bay_4"]
 								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "morinu_wall_bay", "__tile": null, "defUid": 4350, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "morinu_moon_bay", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["morinu_wall_bay"]
+									"params": ["morinu_moon_bay"]
 								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 901640, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -120.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-120.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -48.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-48.0] }] }
 							]
 						},
 						{
@@ -46630,7 +46700,7 @@
 							"__worldY": 11696,
 							"iid": "Prop-901838",
 							"width": 160,
-							"height": 352,
+							"height": 362,
 							"defUid": 4351,
 							"px": [800,96],
 							"fieldInstances": [
@@ -46646,7 +46716,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -120.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-120.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -48.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-48.0] }] }
 							]
 						},
 						{
@@ -46660,7 +46730,7 @@
 							"__worldY": 11696,
 							"iid": "Prop-901839",
 							"width": 160,
-							"height": 352,
+							"height": 362,
 							"defUid": 4351,
 							"px": [960,96],
 							"fieldInstances": [
@@ -46676,7 +46746,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -120.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-120.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -48.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-48.0] }] }
 							]
 						},
 						{
@@ -46690,7 +46760,7 @@
 							"__worldY": 11696,
 							"iid": "Prop-901840",
 							"width": 160,
-							"height": 352,
+							"height": 362,
 							"defUid": 4351,
 							"px": [1120,96],
 							"fieldInstances": [
@@ -46698,15 +46768,15 @@
 									"id": "V_String",
 									"params": ["morinu_wall_bay_7"]
 								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "morinu_wall_bay", "__tile": null, "defUid": 4350, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "morinu_moon_bay_high", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["morinu_wall_bay"]
+									"params": ["morinu_moon_bay_high"]
 								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 901640, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -120.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-120.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -48.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-48.0] }] }
 							]
 						},
 						{
@@ -46736,67 +46806,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -110.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-110.0] }] }
-							]
-						},
-						{
-							"__identifier": "Prop",
-							"__grid": [41,10],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#9966CC",
-							"__worldX": 4248,
-							"__worldY": 11770,
-							"iid": "Prop-901842",
-							"width": 112,
-							"height": 112,
-							"defUid": 4351,
-							"px": [664,170],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "morinu_moon_window", "__tile": null, "defUid": 4349, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["morinu_moon_window"]
-								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "morinu_moon_window", "__tile": null, "defUid": 4350, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["morinu_moon_window"]
-								}] },
-								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 901640, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Structure"]
-								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -110.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-110.0] }] }
-							]
-						},
-						{
-							"__identifier": "Prop",
-							"__grid": [71,8],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#9966CC",
-							"__worldX": 4724,
-							"__worldY": 11740,
-							"iid": "Prop-901883",
-							"width": 112,
-							"height": 112,
-							"defUid": 4351,
-							"px": [1140,140],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "morinu_loft_window", "__tile": null, "defUid": 4349, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["morinu_loft_window"]
-								}] },
-								{ "__identifier": "kind", "__type": "String", "__value": "morinu_moon_window", "__tile": null, "defUid": 4350, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["morinu_moon_window"]
-								}] },
-								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 901640, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Structure"]
-								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -110.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-110.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -47.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-47.0] }] }
 							]
 						},
 						{
@@ -46910,7 +46920,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -100.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-100.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -46.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-46.0] }] }
 							]
 						},
 						{
@@ -47000,7 +47010,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -100.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-100.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -46.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-46.0] }] }
 							]
 						},
 						{
@@ -47060,7 +47070,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -100.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-100.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -46.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-46.0] }] }
 							]
 						},
 						{
@@ -47120,7 +47130,7 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -100.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-100.0] }] }
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": -46.0, "__tile": null, "defUid": 901641, "realEditorValues": [{ "id": "V_Float", "params": [-46.0] }] }
 							]
 						},
 						{
