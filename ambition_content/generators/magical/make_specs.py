@@ -132,6 +132,8 @@ DELL_HOUSE_X = 1000
 #: world unit, its door's middle and ground line, and the seat's edge.
 COTTAGE_PX = 3.0
 COTTAGE_DOOR_PX, COTTAGE_GROUND_PX = 520, 746
+#: The top left of its door's frame (`magical_pond_cottage.DOOR_FRAME`).
+COTTAGE_LEAF_PX = 424, 476
 COTTAGE_SEAT_PX, COTTAGE_SEAT_TOP_PX = (86, 950), 99
 
 
@@ -326,6 +328,8 @@ def dell():
         # its ground at y 746.
         piece("magical_pond_cottage", DELL_HOUSE_X - COTTAGE_DOOR_PX / COTTAGE_PX,
               FLOOR - COTTAGE_GROUND_PX / COTTAGE_PX, px=COTTAGE_PX),
+        piece("magical_pond_cottage_door", DELL_HOUSE_X + (COTTAGE_LEAF_PX[0] - COTTAGE_DOOR_PX) / COTTAGE_PX,
+              FLOOR + (COTTAGE_LEAF_PX[1] - COTTAGE_GROUND_PX) / COTTAGE_PX, px=COTTAGE_PX),
         # The steps' flat tops are 10 units down their frames.
         piece("magical_near_dell_step_low", STEP_LOW_X - 48, step_low_top - 10, px=1),
         piece("magical_near_dell_step_tall", STEP_TALL_X - 54, step_tall_top - 10, px=1),
@@ -342,7 +346,7 @@ def dell():
                            FLOOR - (COTTAGE_GROUND_PX - COTTAGE_SEAT_TOP_PX) / COTTAGE_PX,
                            cottage_span(*COTTAGE_SEAT_PX)[1])),
         solid("west_wall", 0, 0, WALL, FLOOR),
-        # The arched door is the cottage's own (`magical_pond_cottage`).
+        # Its arched door is a prop (`magical_pond_cottage_door`).
         door("dell_house_door", "in", DELL_HOUSE_X - 24, FLOOR, COTTAGE_IN, "pond_cottage_door").replace(
             "activation:", 'presentation: "SceneArt", activation:'),
         sign("dell_house_sign", 1280, FLOOR - 160, "POND COTTAGE: F. FROG & T. TOAD", 360),
