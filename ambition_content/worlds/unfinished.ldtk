@@ -11,7 +11,7 @@
 	"iid": "ambition-unfinished-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 1909161,
+	"nextUid": 1909226,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -17678,9 +17678,9 @@
 									"id": "V_String",
 									"params": ["mara_sign_4"]
 								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "TO LET. WOULD SUIT A MARA.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+								{ "__identifier": "text", "__type": "String", "__value": "MARA & MARA PENCILS. 1 MADE SO FAR.", "__tile": null, "defUid": 3016, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["TO LET. WOULD SUIT A MARA."]
+									"params": ["MARA & MARA PENCILS. 1 MADE SO FAR."]
 								}] },
 								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
 							]
@@ -18853,6 +18853,36 @@
 								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set calendar.weekday.4 or world.flag_set calendar.weekday.6", "__tile": null, "defUid": 8265, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["world.flag_set calendar.weekday.4 or world.flag_set calendar.weekday.6"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [172,60],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 7564,
+							"__worldY": 576,
+							"iid": "NpcSpawn-1909214",
+							"width": 32,
+							"height": 64,
+							"defUid": 2006,
+							"px": [2764,960],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_mara_voss", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_mara_voss"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "mara_voss_pencils", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["mara_voss_pencils"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stand_still"]
 								}] }
 							]
 						}
