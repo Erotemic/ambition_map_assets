@@ -128,10 +128,15 @@ def chest(name, reward, x, floor):
     return entity("ChestSpawn", x, floor - 58, 76, 58, name=name, reward=reward)
 
 
+#: The indoor rooms whose windows are openings: the city stands behind them.
+OPEN_WINDOWS = (associates.LOBBY, associates.OFFICES)
+
+
 def build(rid, e, title, biome="business", extra=""):
     at, size = ROOMS_AT[rid]
     words = blurb(rid, size[0] // 2) if rid in BLURB else []
     text = room(rid, scenery(rid) + e + words, at=at, size=size, biome=biome, music=MUSIC, bg=BG, title=title,
+                parallax_theme="business" if rid in OPEN_WINDOWS else None,
                 generator=GENERATOR, extra=extra)
     return rid, text
 
