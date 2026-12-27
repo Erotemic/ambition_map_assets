@@ -1050,7 +1050,7 @@ def freight_lift(floor, *, upper):
         object_art("ga_lift_doors", x - 34, floor, 68, 104),
         threshold(high if upper else low, "Lift to the meadow" if upper else "Lift to the freight gate",
                   x, floor, LOW_MEADOW if upper else CLEARING, low if upper else high, "hobford_iron").replace(
-            'presentation: "SceneLabel"', 'presentation: "SceneArt"'),
+            'presentation: "SceneLabel", door_skin: "hobford_iron"', 'presentation: "SceneArt"'),
         *slate("lift_destination", x, floor - 116, "MEADOW" if upper else "GA LIFT", 120),
     ]
 
