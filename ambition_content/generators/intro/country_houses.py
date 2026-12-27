@@ -257,7 +257,7 @@ def stock(key):
     if key == "hobford_practice_yard":
         return [
             *sleeping_loft("fencer", ("jean_claude",)),
-            prop("hill_guild_coat_stand", 167, g, 38, 86),
+            prop("hill_guild_coat_stand", 160, g, 52, 86),
             furniture("fencer_table", 301, 127, g - 44),
             prop("hill_guild_helmet_display", 346, g - 44, 53, 52),
             prop("fantasy_trade_tool_rack", 292, 208, 142, 67),
@@ -298,7 +298,7 @@ def stock(key):
             *sleeping_loft("mayor", ("widdershins",)), *hearth(key, 486, w=138),
             furniture("mayor_kitchen_table", 293, 105, g - 28),
             prop("ceramic_water_pitcher", 317, g - 28, 26, 29),
-            prop("hill_guild_coat_stand", 422, g, 30, 69),
+            prop("hill_guild_coat_stand", 417, g, 41, 69),
             prop("fantasy_wall_textile", 372, 214, 57, 67),
             furnishing("mayor_home_crock", "ceramic_lidded_crock", 650, 36, 37),
             entity("DebugLabel", 270, g - 1, 1, 1, name="mayor_home_arrival", text=""),
@@ -310,7 +310,7 @@ def stock(key):
             furniture("town_office_desk", 505, 155, g - 20),
             prop("hill_guild_register", 537, g - 20, 46, 17, name="the town register"),
             prop("fantasy_wall_chart", 323, 206, 104, 64),
-            prop("hill_guild_coat_stand", 250, g, 42, 92, name="the mayor's coat stand"),
+            prop("hill_guild_coat_stand", 244, g, 55, 92, name="the mayor's coat stand"),
             furnishing("town_office_jar", "ceramic_green_stoneware_jar", 690, 36, 39),
             *wall_slate("town_office_hours", 530, 62, "OFFICE HOURS: 9 TO NOON."),
             entity("DebugLabel", 440, g - 1, 1, 1, name="town_office_arrival", text=""),
@@ -341,7 +341,7 @@ def stock(key):
             furniture("cottage_table", 294, 126, table),
             prop("port_tavern_stool", 260, g, 32, 38),
             furnishing("cottage_blue_bowl", "ceramic_wide_bowl", 347, 34, 19, table),
-            prop("hill_guild_coat_stand", 198, g, 42, 92),
+            prop("hill_guild_coat_stand", 192, g, 55, 92),
             furnishing("cottage_flour_crock", "ceramic_lidded_crock", 516, 36, 37),
             resident("gnome", "fantasy_hobford_gnome", "Talk to the gnome", 473, h=40, w=28),
             lamp("cottage_fire", 694, 304),
@@ -460,7 +460,7 @@ def stock(key):
             prop("hill_guild_banner_blue", 278, 243, 41, 112, flip_y=True),
             prop("hill_guild_banner_red", 795, 243, 41, 112, flip_y=True),
             furniture("guild_intake_counter", 435, 237, desk, counter=True),
-            prop("hill_guild_register", 516, desk, 59, 27), prop("hill_guild_coat_stand", 716, g, 51, 102),
+            prop("hill_guild_register", 516, desk, 59, 27), prop("hill_guild_coat_stand", 711, g, 61, 102),
             furnishing("guild_entry_jug", "ceramic_water_pitcher", 380, 35, 43),
             resident("dwarf_guard", "fantasy_guild_clerk", "Talk to the guild clerk", 648, w=40, h=54),
             *wall_slate("guild_office_notice", 571, 157, "TROPHIES ABOVE. SIGN THE BOOK."),
@@ -620,10 +620,9 @@ def build_house(key, generator):
         *stock(key),
         start(key, 157, g),
     ]
-    outside = f'\n    backdrop: "{OUTSIDE[street]}",' if key in WINDOWS else ""
     map_path = "Brackenford" if street.startswith("fantasy_") else "Hobford"
     identities = ('\n    entity_identity_fields: {"NpcSpawn": "character_id", "DebugLabel": "name", "Prop": "name"},'
                   if key == "hobford_plough" else "")
     return key, room(key, e, at=at, size=(width, HEIGHT), biome="barrow_vault",
                      music="doves_of_the_commons", bg="#342721", title=title, parallax_theme="fantasy_timber_interior",
-                     generator=generator, extra=outside + f'\n    darkness: 20,\n    ambient: "#51433d",\n    map_path: "{map_path}",{identities}')
+                     generator=generator, backdrop=OUTSIDE[street] if key in WINDOWS else None, extra=f'\n    darkness: 20,\n    ambient: "#51433d",\n    map_path: "{map_path}",{identities}')
