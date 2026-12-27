@@ -151,7 +151,7 @@ def founders_plaza():
         # The stair to the Paper Trail goes down through the paving. Its lid
         # holds whoever walks over it: Down and Jump is the way through.
         solid("paving_west", 0, floor, s0, h - floor), solid("paving_east", s1, floor, w - s1, h - floor),
-        put.art("stair_shaft", s0, floor), ledge("trail_stair_lid", s0, floor, s1 - s0), put.on("stair_rail", s0 - 11, floor),
+        *put.bays("stair_shaft", s0 - 16, floor, 160, 1), ledge("trail_stair_lid", s0, floor, s1 - s0), put.on("stair_rail", s0 - 11, floor),
         put.floor_way("plaza_to_trail", "down to the Paper Trail", s0, h - 16, s1 - s0, write_off.TRAIL, "trail_to_plaza"),
         *side_walls(w, h, floor, floor),
         edge("plaza_to_lane", "to Arm's Length Lane", 0, floor, associates.LANE, "lane_to_plaza"),

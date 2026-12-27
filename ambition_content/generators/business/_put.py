@@ -3,7 +3,7 @@ thing on a floor, a wall of bays, a lift, an enemy, and the way out."""
 from __future__ import annotations
 
 from district_kit import door, entity, ledge, resident
-from district_scenery import foot, piece
+from district_scenery import body_box, foot, piece, pixels_per_unit
 
 #: A thing that stands in front of everyone, the player also: a rope, a ring.
 #: A counter or a desk hides its clerk and not the player: its row in
@@ -22,7 +22,12 @@ def on(kind, x, floor, **fields):
 
 
 def bays(kind, x0, y, width, count):
-    return [art(kind, x0 + width * n, y) for n in range(count)]
+    """`count` bays of a wall, one after another. A bay is drawn a little past
+    its box, so no light shows between two: the box is at `x0`, `y`."""
+    bx, by, bw, _ = body_box(f"business_{kind}")
+    px = pixels_per_unit(f"business_{kind}")
+    over = (bx / px, by / px) if bw == width * px else (0, 0)
+    return [art(kind, x0 + width * n - over[0], y - over[1], name=f"{kind}_{x0 + width * n}_{y}") for n in range(count)]
 
 
 def lift(name, look, way, w, speed=64.0, start=0):
