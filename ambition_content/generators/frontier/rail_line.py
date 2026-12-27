@@ -69,7 +69,7 @@ LOCO_RIDERS = "wait"
 #: The seconds of a stop that one needs, to stand up and to fold.
 STANDS_FROM = 9.5
 
-#: Old King Coal's cars, from the west end of the first, and his own place.
+#: Anthony Thracite's cars, from the west end of the first, and his own place.
 FREIGHT_CARS = (
     ("logs", 0, FLOOR, 528, "frontier_line_logs"),
     ("logs_top", 44, 544, 396, "none"),
@@ -90,9 +90,9 @@ def surfaces(line):
 def freight_surfaces():
     west = [(name, x, top, w, "frontier_freight_engine_west" if visual != "none" else visual)
             for name, x, top, w, visual in SURFACES if name.startswith("engine_west")]
-    king = [(name, x - SHORTER, top, w, "frontier_loco_old_king_coal" if visual == "loco" else visual)
+    his = [(name, x - SHORTER, top, w, "frontier_loco_anthony_thracite" if visual == "loco" else visual)
             for name, x, top, w, visual in LOCO]
-    return (*west, *FREIGHT_CARS, *king)
+    return (*west, *FREIGHT_CARS, *his)
 
 
 #: The stretches of the belt's stage, from west to east. The Number 9 is
@@ -275,7 +275,7 @@ for _, _, aside, _, _ in freight_surfaces():
 
 
 def freight(rid):
-    """Old King Coal's train, on the second track at Dry Dock."""
+    """Anthony Thracite's train, on the second track at Dry Dock."""
     if rid != DRY_DOCK:
         return []
     begin = STRETCHES.index(rid) * WIDTH
@@ -340,7 +340,7 @@ def board(rid):
         if rid in stops[:-1]:
             ways["EAST"].append(names(line.engine))
     if rid in LOOPS:
-        ways["EAST" if rid == DRY_DOCK else "WEST"].append("OLD KING COAL")
+        ways["EAST" if rid == DRY_DOCK else "WEST"].append("ANTHONY THRACITE")
     text = "   ".join(f"{way}: {', '.join(who)}" for way, who in ways.items() if who)
     return [prop("train_board", "frontier_line_timetable", x + 640, PLATFORM - 168, 280, 168),
             sign("train_board_text", x + 780, PLATFORM - 204, text, 620)]
