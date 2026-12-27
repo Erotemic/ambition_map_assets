@@ -61,7 +61,7 @@ sys.path.insert(0, str(TOOL_SPECS))
 sys.path.insert(0, str(TOOL_SPECS / "gate_network"))
 sys.path.insert(0, str(HERE))
 
-from district_kit import HALL_OF_BOSSES_LDTK, WALL, WORLDS, add_entities, breakable_prop, door, edge, ensure_world, entity, ledge, make_rooms, prop, resident, room, run, sign, solid, start  # noqa: E402
+from district_kit import HALL_OF_BOSSES_LDTK, WALL, WORLDS, add_entities, breakable_prop, door, edge, ensure_world, entity, held, ledge, make_rooms, prop, resident, room, run, sign, solid, start  # noqa: E402
 
 import capital  # noqa: E402
 import capital_wards  # noqa: E402
@@ -460,6 +460,7 @@ def wet_whistle():
         sign("whistle_sign_drinks", 440, 120, "WATER 2  -  COFFEE 3  -  WHISKEY 5  -  COOLANT (DO NOT DRINK) 1", 640),
         sign("whistle_sign_piano", 1132, floor - 235, "PLEASE DO NOT SHOOT THE PIANO", 300),
     ]
+    e = held(e, "oak", only=("whistle_entry_step", "whistle_entry_landing"))
     return build(rid, e, "THE WET WHISTLE", SALOON_MUSIC, biome="frontier_interior",
                  extra='\n    backdrop: "frontier",')
 
@@ -1029,8 +1030,16 @@ def sliding_crate(rid, n, x, deck, dx, speed=70.0):
                   sweep_dx=float(dx), speed=speed, visual="frontier_loose_crate")
 
 
+def clear(line):
+    """`line`, a solid that the art of the train draws: no rock shows past the
+    round end of a tank."""
+    return line.replace("fields: ( ", 'fields: ( color: "#00000000", ', 1) if line.lstrip().startswith('( type: "Solid"') and "color:" not in line else line
+
+
 def build_freight(rid, e, title, music=FREIGHT_MUSIC, extra=""):
     w, _ = ROOMS_AT[rid][1]
+    ground = set(rail_belt.desert(rid, w))
+    e = [line if line in ground else clear(line) for line in e]
     return build(rid, e, title, music, dangerous=True, back=rail_belt.viaduct(w),
                  extra=f'\n    backdrop: "frontier_rail_belt",{extra}')
 
