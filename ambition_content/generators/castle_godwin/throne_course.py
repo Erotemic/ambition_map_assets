@@ -33,8 +33,9 @@ ARENA = (6032, 48, 7248, 832)
 GATE_X = 7248
 #: Of the default view, 568 x 320: 1221 x 688, the arena from wall to wall.
 ARENA_ZOOM = 2.15
-#: How far ahead of a runner the picture's middle is: 740 px ahead, 480 behind.
-RUN_LEAD = 130.0
+#: How far ahead of a runner the picture's middle is asked to be. It lags some
+#: 30 px at a run, so 740 px show ahead and 480 behind.
+RUN_LEAD = 160.0
 
 #: Air, as (x0, y0, x1, y1). Everything else is stone.
 AIR = [
