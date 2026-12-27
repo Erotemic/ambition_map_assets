@@ -74,7 +74,7 @@ UNDER = TOP + H
 SHAFT = (200, 264)
 
 #: A gallery waltz, polite and in 6/8. In the basement, the tune of the inn at Godwin.
-STREET_MUSIC, CELLAR_MUSIC, WORKS_MUSIC = "artists_guild_chiaroscuro", "crooked_lantern", "military_iron_resolve"
+STREET_MUSIC, CELLAR_MUSIC, WORKS_MUSIC = "oppressive_crush", "crooked_lantern", "military_iron_resolve"
 BG = "#A9CBDD"
 #: The buildings are too large for the usual view: it is wider here, and it
 #: looks up from the street.

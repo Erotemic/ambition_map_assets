@@ -84,11 +84,12 @@ SCENERY = {
     "frontier_refinery": [
         ("frontier_refinery_tanks", 780, 420),
         ("frontier_cracking_tower", 1660, 0),
+        ("frontier_cracking_flare", 1922, 0),
         *(("frontier_refinery_step", x, y - 24) for x, y in REFINERY_STEPS),
     ],
     "frontier_ore_corral": corral_yard(),
     "hall_marshal_gallus_corral": corral_yard(),
-    "frontier_saddle_lookout": [("frontier_lookout_summit", 950, 194)],
+    "frontier_saddle_lookout": [("frontier_lookout_summit", 950, 194), ("frontier_lookout_flag", 1472, 194)],
     # The first slice (`targets/props/frontier_slice_props.py`).
     "frontier_siding_station": [("frontier_siding_station_house", 536, 370)],
     "frontier_siding_street": [
@@ -128,6 +129,7 @@ SCENERY = {
         ("frontier_flat_car_2_end", 0, 530),
         ("frontier_box_car_4", 350, 470),
         ("frontier_rustler", 720, 168, 1.0),
+        ("frontier_rustler_smoke", 1690, 206),
     ],
     "frontier_clinker_yard": [
         ("frontier_yard_tracks", 0, 1240, 1.0),
@@ -140,6 +142,8 @@ SCENERY = {
     ],
     "frontier_clinker_works": [
         ("frontier_furnace_house", 90, 0),
+        ("frontier_furnace_smoke", 530, 4),
+        ("frontier_furnace_fire", 308, 566),
         ("frontier_works_crane", 598, 280),
         ("frontier_slag_pots", 670, 530),
     ],
@@ -151,6 +155,7 @@ SCENERY = {
         ("frontier_shack_teal", 588, 498),
         ("frontier_row_crate", 764, 604, 2.0, "row_crate_west"),
         ("frontier_row_pump", 850, 408),
+        ("frontier_row_washing", 1056, 430),
         ("frontier_shack_drab", 1588, 482),
         ("frontier_shack_board_long", 1596, 450),
         ("frontier_row_barrel", 1654, 612, 2.0, "row_barrel_east"),

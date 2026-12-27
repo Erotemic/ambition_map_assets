@@ -35,8 +35,8 @@ CAMPUS_LADDERS = ladder((288, 1072, 32, 272))
 def campus(row, row_zone):
     w, h = ROOMS_AT[CAMPUS][1]
     return [
-        art("slop_pipe", 236, 952), art("slop_tanks", 138, 1012), art("slop_tower", 884, 288), on("slop_fountain", 1760, G, 176), on("slop_lorry", 2140, G, 138),
-        *[on("street_lamp", x, G, 136) for x in (820, 1722)],
+        art("slop_pipe", 236, 952), art("slop_tanks", 138, 1012), art("slop_tower", 884, 288), on("slop_fountain", 1760, G), on("slop_lorry", 2140, G),
+        *[on("street_lamp", x, G) for x in (820, 1722)],
         solid("paving", 0, G, w, h - G), solid("west_wall", 0, 0, WALL, G), solid("east_wall", w - WALL, 0, WALL, G - 96),
         edge("campus_to_supply", "to Supply Row", w - WALL, G, row, row_zone),
         start(CAMPUS, 2420, G),
@@ -59,9 +59,9 @@ def works():
         *bays("slop_works_wall", 624, 32, 320, 7), *bays("slop_works_wall", 624, 480, 320, 7), *bays("slop_works_wall", 624, 928, 320, 7),
         *bays("slop_works_wall", 0, 32, 304, 2), *bays("slop_works_wall", 0, 480, 304, 2), *bays("slop_hall_wall", 16, FLOOR - 460, 304, 2),
         *vats,
-        art("slop_metrics", 1010, 440), art("slop_office", 60, OFFICE - 176), on("slop_office_desk", 130, OFFICE, 64),
-        art("slop_belt", 1930, 1004), on("slop_heap", 2380, FLOOR, 200), art("slop_pool", PIT[0], FLOOR + 32),
-        on("associates_plant", 540, FLOOR, 96), on("associates_sofa", 100, FLOOR, 44),
+        art("slop_metrics", 1010, 440), art("slop_office", 60, OFFICE - 176), on("slop_office_desk", 130, OFFICE),
+        art("slop_belt", 1930, 1004), on("slop_heap", 2380, FLOOR), art("slop_pool", PIT[0], FLOOR + 32),
+        on("associates_plant", 540, FLOOR), on("associates_sofa", 100, FLOOR),
         solid("floor_west", 0, FLOOR, PIT[0], h - FLOOR), solid("floor_east", PIT[1], FLOOR, w - PIT[1], h - FLOOR),
         entity("HazardBlock", PIT[0], h - 32, PIT[1] - PIT[0], 32, name="the overflow"),
         solid("ceiling", 0, 0, w, 32), solid("west_wall", 0, 32, WALL, FLOOR - 32), solid("east_wall", w - WALL, 32, WALL, FLOOR - 32),
@@ -71,7 +71,8 @@ def works():
         solid("office_floor", WALL, OFFICE, 608, 20),
         sign("works_sign_office", 240, OFFICE - 214, "ASSISTANT REGIONAL MANAGER", 340),
         resident("npc_ninja_shadow_oni_leader", "business_zorlack_slop", 340, OFFICE, w=34, h=71, present_when=PROMOTED),
-        *behind("npc_business_moira_volume", "business_moira", 370, FLOOR, up=32), on("slop_reception", 250, FLOOR, 84),
+        behind("npc_business_moira_volume", "business_moira", 370, FLOOR), on("slop_reception", 250, FLOOR),
+        resident("npc_business_janet", "business_janet_slop", 596, FLOOR, present_when="world.flag_set business_merged"),
         *lift("works_skip", "business_slop_skip", ((698, FLOOR - 8), (698, WALK + 8)), 144),
         # Between the vats, up to their lids; and the grate over the pit.
         *[part for x in (*VATS[1:], VATS[2] + 420) for n, y in enumerate((1264, 1176)) for part in walk("slop", f"vat_step_{x}_{n}", x - 112, y, 100)],

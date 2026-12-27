@@ -16,7 +16,7 @@ from district_kit import supports
 
 #: Sheet pixels per world unit of the pieces published finer than the 2 that
 #: `piece` takes: `prop_density` of each one's frame.
-PX = {"port_tavern_meal": 4, "pirate_hoard_candle": 4, "reef_sandbank": 3, "reef_rock": 4, "reef_false_light": 4,
+PX = {"cove_cave_moon_path": 3, "port_tavern_meal": 4, "pirate_hoard_candle": 4, "reef_sandbank": 3, "reef_rock": 4, "reef_false_light": 4,
       **{f"cove_{name}": 4 for name in ("stair_passage", "docks_tunnel", "arena_mouth", "longboat", "treasure", "perch")},
       **{f"cargo_{name}": 4 for name in ("barrel", "crate", "crate_skull", "rope_coil", "net_heap", "lantern")}}
 
@@ -33,9 +33,10 @@ SCENERY = {
         ("port_lamp_post", 940, 600),
         # The old well (`targets/props/pirate_cellars_props.py`).
         ("plaza_well", 16, 596),
+        ("port_harbour_bunting", 1238, 406),
     ],
     # The cellars under customs, down the well.
-    "pirate_customs_cellars": [("cellars_vault", 16, 16)],
+    "pirate_customs_cellars": [("cellars_vault", 16, 16), ("cellars_still_fire", 1216, 520)],
     # The smugglers' tunnel east of them, and the hoard behind its planks
     # (`targets/props/pirate_tunnel_props.py`).
     "pirate_smugglers_tunnel": [
@@ -62,6 +63,7 @@ SCENERY = {
         # The drain's hole in the street (seen when its grate is open).
         ("port_drain_shaft", 1682, 762),
         ("port_net_alley_nets", 1956, 466),
+        ("port_waterfront_laundry", 44, 442),
     ],
     "pirate_port_tavern": [
         ("port_tavern_room", 16, 32),
@@ -94,7 +96,7 @@ SCENERY = {
         ("reef_wreck", 860, 280),
     ],
     # The Lighthouse Point (`targets/props/pirate_lighthouse_props.py`).
-    "pirate_lighthouse_point": [("point_cottage", 290, 760), ("point_lighthouse", 420, 200)],
+    "pirate_lighthouse_point": [("point_cottage", 290, 760), ("point_lighthouse", 420, 200), ("point_cottage_smoke", 680, 686)],
     "pirate_port_docks": [
         ("port_warehouse", 828, 440),
         ("port_brig", 1496, 196),
@@ -107,6 +109,8 @@ SCENERY = {
         ("port_swim_landing", 1616, 732),
         ("port_swim_landing", 2624, 732),
         ("port_gantry_crane", 784, 224),
+        ("port_brig_pennants", 1518, 416),
+        ("port_brig_flag", 2257, 198),
     ],
 }
 
@@ -129,6 +133,7 @@ COVE_SCENERY = [
     ("cargo_rope_coil", 188, 592),
     ("cargo_crate_skull", 246, 569),
     ("cargo_crate", 287, 573),
+    ("cove_cave_moon_path", 556, 364),
 ]
 
 

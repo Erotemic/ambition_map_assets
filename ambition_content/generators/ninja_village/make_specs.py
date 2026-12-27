@@ -329,6 +329,7 @@ def tea_room():
         at("tea_shelf", 604, 280, 132, 76, HUNG_BACK_Z),
         # The hearth and its kettle are of the kind Morinu has.
         at("morinu_hearth", 272, g - 24, 96, 24),
+        at("morinu_smoke_window", 264, 84, 112, 44, HUNG_BACK_Z),
         at("morinu_pot_hook", 296, 78, 48, 292, -50.0),
         at("tea_table_set", 612, g - 46, 132, 46, name="tea_table_west"),
         at("tea_table_set", 872, g - 46, 132, 46, name="tea_table_east"),
@@ -392,6 +393,7 @@ def house():
         at("morinu_arms_rack", 174, 196, 132, 84, HUNG_BACK_Z),
         at("morinu_tea_table", 334, g - 48, 132, 48),
         at("morinu_hearth", 512, g - 24, 96, 24),
+        at("morinu_smoke_window", 504, top + 54, 112, 44, HUNG_BACK_Z),
         at("morinu_pot_hook", 536, top + 42, 48, 240, -50.0),
         at("morinu_ofuda_line", 636, 300, 168, 52, HUNG_BACK_Z),
         at("morinu_talisman_desk", 658, g - 52, 116, 52),

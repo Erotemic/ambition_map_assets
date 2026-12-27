@@ -74,6 +74,8 @@ def war_room():
         solid("west_wall", 0, 32, WALL, FLOOR - 32),
         solid("east_wall", w - WALL, 32, WALL, FLOOR - 32),
         piece("war_room_command_wall", 16, 32, px=1),
+        piece("war_room_relay_trace", 282, 457, name="relay_trace_west"),
+        piece("war_room_relay_trace", 1514, 457, name="relay_trace_east"),
         supports(432, 432, 1056, 272),
         door(ENTRY, "back to the hall", 48, FLOOR, HALL, HALL_DOOR),
         start(ROOM, 150, FLOOR),

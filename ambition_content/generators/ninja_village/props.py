@@ -51,6 +51,7 @@ SCENERY = {
         # The charcoal burner's camp (`ninja_forest_props.py`, room coordinates).
         ("forest_kiln_camp", 330, FOREST_FLOOR - 200),
         ("forest_fallen_cedar", 824, 576),
+        ("forest_kiln_smoke", 364, FOREST_FLOOR - 178),
     ],
 }
 

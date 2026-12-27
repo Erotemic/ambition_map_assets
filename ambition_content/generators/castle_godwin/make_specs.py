@@ -341,6 +341,9 @@ def forest():
         *gates.as_ron(gates.terminal(EVIL_GATE, EVIL_TERMINAL, 364, floor)),
         # Scenery, furthest back first: the castle's front, the thorns, the sign.
         standing("castle_godwin_front", "castle_godwin_entrance", entrance_x, floor),
+        # The flames of the two torches, on the frame of the front (352 by 448).
+        *[f'( type: "Prop", px: [{entrance_x + x}, {floor - 143}], size: [24, 39], fields: ( name: "castle_godwin_torch_{side}", kind: "castle_godwin_torch_flame" ) ),'
+          for side, x in (("west", 110), ("east", 226))],
         standing("thorns_gate", "evil_thorn_bush", 430, floor),
         standing("thorns_road_a", "evil_thorn_bush", 900, floor),
         standing("thorns_road_b", "evil_thorn_bush", 1180, floor),

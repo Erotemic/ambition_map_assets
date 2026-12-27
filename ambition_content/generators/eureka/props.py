@@ -38,8 +38,11 @@ SCENERY = {
         ("quad_fountain", 1250, 600),
         # The manhole down to the steam plant (`eureka_plant_props.py`).
         ("quad_manhole", 870, 728),
+        ("quad_lab_arcs", 2558, 272),
     ],
-    "eureka_steam_plant": [("plant_west", 16, 16), ("plant_east", 1200, 16)],
+    "eureka_steam_plant": [("plant_west", 16, 16), ("plant_east", 1200, 16),
+                           # The fires of the two boilers.
+                           ("eureka_boiler_fire", 1142, 854), ("eureka_boiler_fire", 1822, 854)],
     "eureka_first_lab": [
         ("first_lab_room", 16, 16),
         ("first_lab_bulb", 308, 48),
@@ -102,6 +105,9 @@ SCENERY = {
         ("qed_floor_tape", 1506, 636),
         ("qed_van_de_graaff", 1512, 444),
         ("qed_production", 1600, 32),
+        ("qed_monitor_rack", 1652, 212),
+        ("qed_booth_screens", 1060, 220),
+        ("qed_van_de_graaff_arc", 1567, 448),
     ],
     "eureka_coil_lab": [
         ("eureka_lab_room", 16, 32),
@@ -124,9 +130,11 @@ SCENERY = {
         ("eureka_range_tower", 1960, 270),
         ("eureka_range_rocket", 660, 140),
         ("eureka_range_bunker", 1552, 560),
+        ("eureka_range_windsock", 2416, 276),
     ],
     "eureka_elevator_station": [
         ("eureka_tether_hall", 0, 0),
+        ("eureka_tether_trace", 608, 1192),
     ],
     # On the climb, each at its sign's altitude (`orbital_climb_props.py`).
     "eureka_elevator_climb": [
@@ -138,7 +146,7 @@ SCENERY = {
         ("climb_route_upper", 288, 600),
     ],
     # Under the lecture hall (`eureka_collider_props.py`, room coordinates).
-    "eureka_collider": [("collider_tunnel", 16, 48)],
+    "eureka_collider": [("collider_tunnel", 16, 48), ("collider_console_screens", 1816, 490)],
     # The station end (`orbital_terminus_props.py`, room coordinates).
     "orbital_station_tether_terminus": [
         ("terminus_hall", 16, 48),

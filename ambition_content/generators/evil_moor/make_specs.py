@@ -420,6 +420,8 @@ def inn():
     w, h, g = INN_W, INN_H, INN_FLOOR
     e = [
         piece("inn_room", 16, 32, name="inn_room"),
+        piece("inn_fire", 288, 378),
+        piece("candle_flame", 910 - 12, 405 - 26, name="inn_candle"),
         piece("moor_inn_wood_box", 142, 382),
         piece("moor_inn_cask", 568, 288, id="moor_inn_front_cask",
               breakable=True, respawn="OnRoomReload"),
@@ -455,6 +457,8 @@ def crypt():
     s0, s1, lid = SARCOPHAGUS
     e = [
         piece("crypt_room", 16, 32, name="crypt_room"),
+        # The flames of the candles: the root of one is at (12, 26) in its frame.
+        *(piece("candle_flame", x - 12, 487 - 26, name=f"crypt_candle_{n}") for n, x in enumerate((240, 560, 980, 1400), 1)),
         solid("floor", 0, g, w, h - g),
         solid("ceiling_west", 0, 0, CRYPT_SHAFT[0], 32),
         solid("ceiling_east", CRYPT_SHAFT[1], 0, w - CRYPT_SHAFT[1], 32),
@@ -583,6 +587,7 @@ def catacombs():
     e = [
         piece("catacombs_west", 16, 0, name="catacombs_west"),
         piece("catacombs_east", 1280, 32, name="catacombs_east"),
+        piece("candle_flame", 1837 - 12, 355 - 26, name="catacombs_candle"),
         solid("floor", 0, g, w, h - g),
         solid("ceiling_west", 0, 0, s0, 32),
         solid("ceiling_east", s1, 0, w - s1, 32),
@@ -621,6 +626,8 @@ def ossuary():
     w, h, g = OSSUARY_W, CRYPT_H, CRYPT_FLOOR
     e = [
         piece("ossuary_room", 16, 0, name="ossuary_room"),
+        *(piece("candle_flame", x - 12, y - 26, name=f"ossuary_candle_{n}")
+          for n, (x, y) in enumerate(((131, 417), (249, 352), (391, 352), (509, 417)), 1)),
         solid("floor", 0, g, w, h - g),
         solid("ceiling", 0, 0, w, 32),
         solid("west_wall", 0, 32, WALL, g - 32),
