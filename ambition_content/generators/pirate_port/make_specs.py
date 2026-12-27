@@ -498,6 +498,8 @@ POINT_EAST_ROCK = (1456, 1008)
 POINT_EAST_STEPS = ((1536, 1584, 944), (1520, 1584, 888))
 #: The wreckers' cloth over the lamp: its rope is a lever on the gallery.
 LIGHT_ROPE = "pirate_lighthouse_cloth"
+#: The flag that the rope sets, for good.
+LIGHT_FREE = "pirate_lighthouse_uncovered"
 
 
 def point_enemy(n, character, x, feet, w, h):
@@ -527,8 +529,8 @@ def point():
     e0, east = POINT_EAST_ROCK
     down = POINT_SEA_FLOOR
     e = [
-        props.piece("point_light_beam", 1000, 240, name="point_light_beam", present_when=f"world.switch_on {LIGHT_ROPE}"),
-        props.piece("point_light_cloth", 980, 268, name="point_light_cloth", present_when=f"not world.switch_on {LIGHT_ROPE}"),
+        props.piece("point_light_beam", 1000, 240, name="point_light_beam", present_when=f"world.flag_set {LIGHT_FREE}"),
+        props.piece("point_light_cloth", 980, 268, name="point_light_cloth", present_when=f"not world.flag_set {LIGHT_FREE}"),
         water("point_sea", POINT_BLUFF, POINT_SEA, w - WALL - POINT_BLUFF, down - POINT_SEA),
         solid("bluff", 0, g, POINT_BLUFF, h - g),
         solid("stack", s0, stack, s1 - s0, down - stack),
@@ -548,7 +550,8 @@ def point():
         # Ezra Lamplugh, the keeper, by his cottage (`pirate_port.yarn`).
         resident("npc_port_lamplugh", "pirate_port_lamplugh", 600, g),
         chest(gx0 + 34, gy, "the keeper's oil money", "currency:60"),
-        entity("Switch", 1096, gy - 32, 24, 32, id=LIGHT_ROPE, name="the cloth's rope", prompt="Pull the rope", action="ToggleFlag"),
+        entity("Switch", 1096, gy - 32, 24, 32, id=LIGHT_ROPE, name="the cloth's rope", prompt="Pull the rope", action="ToggleFlag",
+               on_activate=f"world.set_flag {LIGHT_FREE} true"),
         sign("point_sign", 1000, 180, "THE LIGHTHOUSE: the honest one", 380),
         sign("point_sign_cottage", 520, g - 200, "KEEPER'S COTTAGE. Wreckers: no.", 320),
         sign("point_sign_landing", 1300, jetty - 72, "LIGHT CLOSED FOR REPAIRS (signed, not wreckers)", 340),

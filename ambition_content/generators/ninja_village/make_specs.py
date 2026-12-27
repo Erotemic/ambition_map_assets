@@ -141,7 +141,7 @@ ROOMS_AT = {
     WAY: ((1024, VILLAGE_Y + 832), (1920, 576)),
     PASS: ((4416 + 2816, VILLAGE_Y - 128), (2400, 960)),
     # Under the pass, with its falls over the pass's falls.
-    GROTTO: ((4416 + 2816 + 1060, VILLAGE_Y + 832), (1280, 576)),
+    GROTTO: ((4416 + 2816 + 1056, VILLAGE_Y + 832), (1280, 576)),
 }
 
 
@@ -543,7 +543,7 @@ def bamboo_pass():
         sign("bridge_sign", 1150, g - 110, "ROPE BRIDGE: one at a time. Opponents count.", 380),
         sign("ford_sign", 967, 775, "FORD", 58),
         sign("falls_sign", 2120, g - 140, "Please do not fight the jizo.", 300),
-        sign("falls_sign_nothing", 2262, g - 470, "THERE IS NOTHING BEHIND THE FALLS", 260),
+        sign("falls_sign_nothing", 2238, g - 470, "THERE IS NOTHING BEHIND THE FALLS", 260),
         # A secret: the map shows the way when it is found.
         unmarked("secret_pass_falls", "through the falls", PASS_FALLS_X, g, GROTTO, "grotto_falls"),
         # The ninjas who can fight where they are placed (locomotion
@@ -583,7 +583,8 @@ def grotto():
         solid("floor_west", 0, g, p0, h - g),
         solid("pool_bed", p0, bed, p1 - p0, h - bed),
         solid("floor_east", p1, g, w - p1, h - g),
-        *[solid(f"pool_stone_{i}", x0, g, x1 - x0, bed - g) for i, (x0, x1) in enumerate(GROTTO_STONES)],
+        # The cave's art draws the stones.
+        *[entity("Solid", x0, g, x1 - x0, bed - g, name=f"pool_stone_{i}", color="#00000000") for i, (x0, x1) in enumerate(GROTTO_STONES)],
         solid("roof", 0, 0, w, top),
         solid("west_wall", 0, top, WALL, g - top),
         solid("east_wall", w - WALL, top, WALL, g - top),

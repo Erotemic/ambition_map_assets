@@ -98,6 +98,16 @@ BOARDERS, CAPTAIN = "beagle.boarders", "beagle.rival_captain"
 CLEAR = "#00000000"
 
 
+# A chest that a person can carry between two hands.
+CHEST = (36, 28)
+
+
+def chest(cx, floor, name, reward):
+    """A chest with its middle over `cx`, on `floor`."""
+    w, h = CHEST
+    return entity("ChestSpawn", cx - w // 2, floor - h, w, h, name=name, reward=reward)
+
+
 def hull(name, x, y, w, h):
     """A solid part of a ship or of the island that a prop draws."""
     return entity("Solid", x, y, w, h, name=name, color=CLEAR)
@@ -182,7 +192,7 @@ def ship():
         resident("npc_pirate_heavy_broadside_bess", "voyage_bess", 1060, DECK, w=64, h=100, **here),
         resident("npc_pirate_heavy_iron_mary", "voyage_mary", 1500, DECK, w=64, h=100, **here),
         resident("npc_pirate_heavy_salt_annet", "voyage_annet", 2100, FORECASTLE, w=64, h=100, **here),
-        entity("ChestSpawn", 1160, YARDS[3][3] - 52, 76, 58, name="the lookout's lunch money", reward="currency:40"),
+        chest(1198, YARDS[3][3], "the lookout's lunch money", "currency:40"),
         *[entity("MovingPlatform", x, y, 120, 22, id=f"voyage_shark_{n}", name="a burning shark on its way home", speed=speed,
                  loop_dx=-(w + 280), loop_min_x=-140, bob=7.0, visual=SHARK, one_way=True)
           for n, (x, y, speed) in enumerate(((2100, 200, 75.0), (900, 128, 92.0)))],
@@ -240,7 +250,7 @@ def isle():
         ledge("wreck_castle", 144, WRECK_CASTLE, 272),
         *[ledge(name, x0, y, x1 - x0) for name, x0, x1, y in WRECK_STEPS],
         breakable_wall("voyage_isle_store_face", s0, roof, 64, BEACH - roof, look="voyage_isle_store_face", name="a cracked rock"),
-        entity("ChestSpawn", 1088, BEACH - 52, 76, 58, name="the birds' store", reward="currency:120"),
+        chest(1126, BEACH, "the birds' store", "currency:120"),
         *[resident(who, node, x, y, brain="patrol_peaceful", w=48, h=40) for who, node, x, y in (
             ("stochastic_parrot", "parrot_cove", 1900, 520), ("african_grey_parrot", "hall_african_grey_parrot", 2360, 600),
             ("stochastic_parrot", "parrot_cove", 760, 620), ("stochastic_parrot", "parrot_cove", 1420, 420))],
@@ -283,7 +293,7 @@ def rival():
         edge("voyage_rival_plank", "back over the plank", w - WALL, R_PLANK, SHIP, "voyage_ship_plank", h=128),
         start(rid, 1900, R_DECK),
         entity("EncounterTrigger", w - 64, 32, 32, 32, id=CAPTAIN, name="the rival captain", camera_zoom=1.15),
-        entity("ChestSpawn", 720, HOLD - 52, 76, 58, name="the booty", reward="flag:beagle_took_booty"),
+        chest(758, HOLD, "the booty", "flag:beagle_took_booty"),
     ]
     return build(rid, e, None, "ten_fathoms_and_a_grudge", dangerous=True, paint=(
         ladder((a + b) // 2 - 16, R_DECK - 16, HOLD), ladder(1104, 416, R_DECK)),
