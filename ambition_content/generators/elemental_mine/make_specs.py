@@ -9,7 +9,7 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[4] / "tools" / "ambition_ldtk_tools" / "specs"))
 
-from district_kit import (HALL_OF_BOSSES_LDTK, WALL, WORLDS, add_entities, breakable_prop, breakable_wall, door, edge,
+from district_kit import (HALL_OF_BOSSES_LDTK, WALL, WORLDS, add_entities, breakable_prop, breakable_wall, door, edge, held,
                           entity, ledge, make_rooms, prop, resident, room, run, sign, solid, start, water)
 
 WORLD = WORLDS / "science.ldtk"
@@ -55,6 +55,8 @@ def build(rid, name, entities, *, deep=False, danger=False, extra="", zoom=None,
         if charted:
             extra += '\n    map_path: "The Elemental Mine",'
         extra += '\n    darkness: 35, ambient: "#121b25",' if deep else '\n    darkness: 18, ambient: "#132027",'
+    # The walks of the drifts stand on steel brackets in the rock.
+    entities = held(entities, "steel")
     theme = "eureka" if surface else ("mine_lode" if deep else "mine_cut")
     return rid, room(rid, entities, at=at, size=size, biome=theme, parallax_theme=theme,
                      music="scaling_laws" if surface else "elemental_mine_deep_shift",
@@ -119,7 +121,7 @@ def yard():
              "eureka_test_range", "range_to_mine", h=112),
         scene("mine_headframe", 160, g, 448, 348),
         scene("mine_hopper", 700, g, 322, 222),
-        scene("mine_rail", 1040, g, 520, 48),
+        *[scene("mine_rail", x, g, 260, 15) for x in (1040, 1300)],
         scene("mine_rack", 1420, g, 218, 104),
         # The head of the pit stair: its door is a prop, which opens.
         scene("mine_stair_house", 300, g, 132, 140),
@@ -230,7 +232,7 @@ def basin():
         door("basin_to_shaft", "back to the shaft bottom", 1488, g, SHAFT, "shaft_to_basin"),
         door("basin_to_assay", "up the sample stairs", 1648, g, ASSAY, "assay_to_basin"),
         *carrier("mine_ore_cart", "the ore shuttle", "mine_ore_cart", 192, (469, 476), (1270, 476), 172),
-        scene("mine_rail", 374, g + 12, 1040, 34),
+        *[scene("mine_rail_bridge", x, 496 + 64, 320, 64) for x in (392, 712, 1032)],
         scene("mine_lamp", 358, 380, 48, 78),
         scene("mine_lamp", 1433, 380, 48, 78),
         scene("mine_silver_vein", 800, 640, 188, 120),
