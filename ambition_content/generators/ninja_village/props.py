@@ -43,6 +43,8 @@ SCENERY = {
     # room's numbers): each piece at its frame.
     "ninja_bamboo_pass": [("pass_bamboo", 0, 300), ("pass_bridge", 870, 770), ("pass_lookout", 1530, 500), ("pass_falls", 1880, 390),
                           ("pass_scoreboard", 200, 722)],
+    # Behind the falls (`targets/props/ninja_grotto_props.py`).
+    "ninja_falls_grotto": [("grotto_cave", 16, 48), ("grotto_lost_property", 856, 350), ("grotto_curtain", 1080, 48)],
     "ninja_village_forest": [
         # Cedar i stands at the room's branch i (x i*384, +16 for the first;
         # y 384 + 64 i): its frame is 40 west of the branch and 300 over it.
@@ -51,6 +53,7 @@ SCENERY = {
         # The charcoal burner's camp (`ninja_forest_props.py`, room coordinates).
         ("forest_kiln_camp", 330, FOREST_FLOOR - 200),
         ("forest_fallen_cedar", 824, 576),
+        ("forest_hollow_stump", 1552, FOREST_FLOOR - 134),
         ("forest_kiln_smoke", 364, FOREST_FLOOR - 178),
     ],
 }

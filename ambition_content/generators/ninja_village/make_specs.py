@@ -49,7 +49,7 @@ sys.path.insert(0, str(TOOL_SPECS))
 sys.path.insert(0, str(HERE))
 
 from district_kit import (  # noqa: E402
-    HUB_ROOM, SANDBOX_LDTK, WALL, WORLDS, add_entities, door, edge, ensure_world, entity, ledge, make_rooms, paint, prop, resident, room, run, sign, solid, start, supports,
+    HUB_ROOM, SANDBOX_LDTK, WALL, WORLDS, add_entities, door, edge, ensure_world, entity, ledge, make_rooms, paint, prop, resident, room, run, sign, solid, start, supports, water,
 )
 
 import props  # noqa: E402  (this directory's scenery)
@@ -74,6 +74,9 @@ FOREST = "ninja_village_forest"
 #: Out of the village (Jon, 2026-10-30: "out of town zones with enemies"):
 #: the Bamboo Pass, east of the forest by a side exit.
 PASS = "ninja_bamboo_pass"
+#: Behind the pass's falls (Jon, 2026-12-26: "keep working on pvn"): a grotto,
+#: which comes out in the cedar forest through the stump of an old cedar.
+GROTTO = "ninja_falls_grotto"
 
 #: The contract with Agent GATE: the arrival point a dialled SILENT names.
 ARRIVAL = "ninja_village_gate_arrival"
@@ -137,6 +140,8 @@ ROOMS_AT = {
     HOUSE: ((3584, VILLAGE_Y + 1600), (1280, 512)),
     WAY: ((1024, VILLAGE_Y + 832), (1920, 576)),
     PASS: ((4416 + 2816, VILLAGE_Y - 128), (2400, 960)),
+    # Under the pass, with its falls over the pass's falls.
+    GROTTO: ((4416 + 2816 + 1060, VILLAGE_Y + 832), (1280, 576)),
 }
 
 
@@ -156,6 +161,16 @@ def walls(kind, bay, w, top, floor, other=()):
 #: The view of a street and of open country: wide enough for the people (a tall
 #: one is 90 high) and the roofs over them.
 OUTDOORS = {"zoom": 1.7, "view_lift": 130}
+
+
+#: A chest that a person carries between two hands: 75 by 58 cm.
+CHEST = (36, 28)
+
+
+def chest(cx, floor, name, reward):
+    """A chest with its middle over `cx`, on `floor`."""
+    w, h = CHEST
+    return entity("ChestSpawn", cx - w // 2, floor - h, w, h, name=name, reward=reward)
 
 
 def build(rid, entities, title, music=VILLAGE_MUSIC, bg=BG, **kw):
@@ -302,7 +317,8 @@ def forest():
         # crows' hoard on the fourth branch that he tells of.
         resident("npc_village_moriyama", "ninja_village_moriyama", 540, FOREST_FLOOR),
         sign("kiln_sign", 424, FOREST_FLOOR - 190, "KILN LIT. Do not open for three days.", 340),
-        entity("ChestSpawn", BRANCHES[3][1] + 160, BRANCHES[3][2] - 58, 76, 58, name="the crows' hoard", reward="currency:30"),
+        unmarked("secret_forest_stump", "down into the hollow stump", STUMP_X, FOREST_FLOOR, GROTTO, "grotto_stump"),
+        chest(BRANCHES[3][1] + 198, BRANCHES[3][2], "the crows' hoard", "currency:30"),
     ]
     return build(rid, e, "THE CEDAR FOREST", music=FOREST_MUSIC, **OUTDOORS)
 
@@ -350,7 +366,7 @@ def tea_room():
         at("tea_guest_futon", 682, loft - 34, 132, 34),
         at("tea_medicine_chest", 926, loft - 78, 72, 78),
         resident("npc_village_tsuru", "ninja_village_tsuru", 868, TEA_LOFT[2]),
-        entity("ChestSpawn", 610, TEA_LOFT[2] - 58, 76, 58, name="a thank-you, left on the pillow", reward="currency:20"),
+        chest(648, TEA_LOFT[2], "a thank-you, left on the pillow", "currency:20"),
     ]
     return build(rid, e, "UME'S TEA HOUSE", bg=INTERIOR_BG, parallax_theme=INTERIOR_THEME)
 
@@ -473,6 +489,23 @@ def walk(name, x, y, w):
     return entity("MovingPlatform", x, y, w, 16, id=name, name=name, speed=0.0, visual="none", one_way=True)
 
 
+#: The falls that a body goes through (x), and the hollow stump in the forest
+#: (its door, x): `targets/props/ninja_grotto_props.py` draws them.
+PASS_FALLS_X, STUMP_X = 2260, 1632
+#: The grotto (the same file draws on these): its floor and roof, the pool and
+#: its bed, the stones in it (x0, x1), the ledges (x0, x1, y).
+GROTTO_FLOOR, GROTTO_ROOF = 512, 48
+GROTTO_POOL, GROTTO_BED = (464, 816), 560
+GROTTO_STONES = ((528, 576), (624, 672), (720, 768))
+GROTTO_LEDGES = ((336, 432, 448), (432, 528, 384), (528, 608, 320), (640, 832, 288))
+
+
+def unmarked(zone, name, x, floor, to_room, to_zone, w=48):
+    """A door that the room's art shows: nothing is drawn over it."""
+    return entity("LoadingZone", x - w // 2, floor - 96, w, 96, id=zone, name=name, activation="Door",
+                  target_room=to_room, target_zone=to_zone, bidirectional=True, presentation="SceneArt")
+
+
 def pass_enemy(n, character, x, feet, w, h, rid=PASS):
     return entity("EnemySpawn", x, feet - h, w, h, name=f"{rid}_{character}_{n}", brain="combatant",
                   character_id=character, respawn="OnRoomReenter")
@@ -502,7 +535,7 @@ def bamboo_pass():
         *[ledge(f"ford_stone_{i}", left, y, right - left) for i, (left, right, y) in enumerate(PASS_FORD)],
         walk("lookout_low", l0, low, l1 - l0),
         walk("lookout_high", l0, high, l1 - l0),
-        entity("ChestSpawn", l0 + 4, high - 58, 76, 58, name="the clan's prize", reward="health:2"),
+        chest(l0 + 42, high, "the clan's prize", "health:2"),
         sign("pass_sign", 420, g - 200, "SHADOW CLAN SPARRING GROUND: all who pass are opponents. Nothing personal.", 560),
         # Matsuda, the pass's referee, by his tally board before the first
         # bout (`ninja_pass_props.py` `pass_scoreboard`).
@@ -510,6 +543,9 @@ def bamboo_pass():
         sign("bridge_sign", 1150, g - 110, "ROPE BRIDGE: one at a time. Opponents count.", 380),
         sign("ford_sign", 967, 775, "FORD", 58),
         sign("falls_sign", 2120, g - 140, "Please do not fight the jizo.", 300),
+        sign("falls_sign_nothing", 2262, g - 470, "THERE IS NOTHING BEHIND THE FALLS", 260),
+        # A secret: the map shows the way when it is found.
+        unmarked("secret_pass_falls", "through the falls", PASS_FALLS_X, g, GROTTO, "grotto_falls"),
         # The ninjas who can fight where they are placed (locomotion
         # authored): the swordsmen of the rank exam and their oni leader.
         pass_enemy(1, "npc_ninja_shadow_duelist_eye_band", 640, g, 32, 66),
@@ -529,6 +565,37 @@ def bamboo_pass():
         pass_enemy(4, "npc_ninja_shadow_oni_leader", 2060, g, 34, 71),
     ]
     return build(rid, e, "THE BAMBOO PASS", music=FOREST_MUSIC, **OUTDOORS)
+
+
+def grotto():
+    """Behind the falls of the Bamboo Pass. Floor 512. The pool can be waded,
+    or crossed on its stones. Ledges go up on the west side to the shelf over
+    the pool, and to what the river kept there. The way out at the west end is
+    up through a hollow stump in the cedar forest, so the pass is a loop. No
+    opponent is here: the last bout is in front of the falls."""
+    rid = GROTTO
+    _, (w, h) = ROOMS_AT[rid]
+    g, top, bed = GROTTO_FLOOR, GROTTO_ROOF, GROTTO_BED
+    p0, p1 = GROTTO_POOL
+    shelf = GROTTO_LEDGES[-1]
+    e = [
+        water("grotto_pool", p0, g + 8, p1 - p0, bed - g - 8),
+        solid("floor_west", 0, g, p0, h - g),
+        solid("pool_bed", p0, bed, p1 - p0, h - bed),
+        solid("floor_east", p1, g, w - p1, h - g),
+        *[solid(f"pool_stone_{i}", x0, g, x1 - x0, bed - g) for i, (x0, x1) in enumerate(GROTTO_STONES)],
+        solid("roof", 0, 0, w, top),
+        solid("west_wall", 0, top, WALL, g - top),
+        solid("east_wall", w - WALL, top, WALL, g - top),
+        *[walk(f"grotto_ledge_{i}", x0, y, x1 - x0) for i, (x0, x1, y) in enumerate(GROTTO_LEDGES)],
+        unmarked("grotto_falls", "out through the falls", PASS_FALLS_X - 1060, g, PASS, "secret_pass_falls"),
+        unmarked("grotto_stump", "up into the stump", 76, g, FOREST, "secret_forest_stump"),
+        start(rid, 1060, g),
+        chest(shelf[1] - 48, shelf[2], "what the river kept", "currency:90"),
+        sign("grotto_sign_lost", 980, 360, "LOST PROPERTY (left sandals only)", 240),
+        sign("grotto_sign_stump", 200, 330, "UP: the forest. Knock first.", 220),
+    ]
+    return build(rid, e, "BEHIND THE FALLS", music=FOREST_MUSIC)
 
 
 def hidden_way():
@@ -560,7 +627,7 @@ def hidden_way():
         sign("way_sign", 960, 90, "THIS PASSAGE DOES NOT EXIST", 300),
         sign("way_sign_floor", 820, 380, "NIGHTINGALE FLOOR: it is rude to sneak", 340),
         sign("way_sign_slab", s0 + 40, 110, "UP: the shrine (lever). Bow on the way.", 320),
-        entity("ChestSpawn", 1300, WAY_GALLERY_TOP - 58, 76, 58, name="a ninja's savings", reward="currency:60"),
+        chest(1338, WAY_GALLERY_TOP, "a ninja's savings", "currency:60"),
         # The passage's own stake trap, under the west gallery's lip: the
         # retracted head hides entirely inside the 64-pixel floor slab, so
         # the hidden box stays behind solid. The open slot beside it is the
@@ -579,7 +646,7 @@ def hidden_way():
 
 
 # The buildings first (they move out of the hidden way's way).
-ROOMS = (dojo, tea_room, house, hidden_way, shrine, street, forest, bamboo_pass)
+ROOMS = (dojo, tea_room, house, hidden_way, grotto, shrine, street, forest, bamboo_pass)
 
 #: The ladder up the baker's wall: (room, x, top, bottom).
 LADDERS = [(STREET, 400, ROOFS[0][3] - 16, 768), (PASS, PASS_LOOKOUT[1] + 4, PASS_LOOKOUT[2][1] - 16, FOREST_FLOOR),
