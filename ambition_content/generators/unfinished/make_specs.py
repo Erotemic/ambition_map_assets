@@ -179,7 +179,7 @@ def staging():
         sign("staging_sign_office", 740, 420, "SITE OFFICE", 200),
         # The survey post.
         resident("npc_unfinished_subclause_surveyor", "unfinished_surveyor", 1050, FLOOR, w=28, h=40),
-        resident("npc_unfinished_wren", "unfinished_wren", 1250, FLOOR, w=28, h=40, present_when=not_on_days(*WREN_VISITS)),
+        resident("npc_unfinished_wren", "unfinished_wren", 1250, FLOOR, present_when=not_on_days(*WREN_VISITS)),
         sign("staging_sign_dust", 1440, 260, "PARDON OUR DUST: A WORLD IS UNDER CONSTRUCTION", 460),
         # The scaffold.
         resident("npc_unfinished_geppetto_builder", "unfinished_geppetto_builder", 1900, DECKS[0], w=28, h=40),
@@ -310,7 +310,7 @@ def mara_town():
         # The three agents visit, each on a day of their own and all on the sixth.
         resident("npc_clause", "mara_visit_clause", clock + 160, g, present_when=on_days(1, 6)),
         resident("npc_geppetto", "mara_visit_geppetto", HOUSES[1] + 150, g, present_when=on_days(3, 6)),
-        resident("npc_unfinished_wren", "mara_visit_wren", HOUSES[3] + 150, g, w=28, h=40, present_when=on_days(*WREN_VISITS)),
+        resident("npc_unfinished_wren", "mara_visit_wren", HOUSES[3] + 150, g, present_when=on_days(*WREN_VISITS)),
         sign("mara_sign_gate", 200, g - 264, "MARA TOWN", 160),
         sign("mara_sign_population", 200, g - 211, "POP.: MARA", 150),
         sign("mara_sign_0", HOUSES[0], g - 154, "VOSS & VANCE. CLOCKS AND GEARS.", 340),
