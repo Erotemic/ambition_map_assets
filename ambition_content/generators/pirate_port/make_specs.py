@@ -185,7 +185,8 @@ def plaza():
         # The clerk's booth, and the ring's freight stacked by it.
         ledge("freight_crate_low", 560, floor - 48, 96),
         ledge("freight_crate_high", 584, floor - 96, 48),
-        resident("npc_port_ines", "pirate_port_ines", 704, floor),
+        # West of the cargo hoist (x 688..784), not under it.
+        resident("npc_port_ines", "pirate_port_ines", 656, floor),
         resident("npc_port_tomas", "pirate_port_tomas", 880, floor),
         sign("plaza_sign_freight", 700, floor - 200, "RING FREIGHT: declare all cargo, livestock and curses", 420),
         sign("plaza_sign_arrivals", 336, floor - 300, "SAILING: arrivals, mind the step and the nausea", 380),
@@ -243,6 +244,7 @@ def waterfront():
         sign("market_sign", 1900, street - 120, "Fish from three seas. Ask which.", 300),
         door("waterfront_loft_door", "into the sail loft", LOFT_DOOR_X, street, LOFT, "loft_door"),
         sign("loft_sign", LOFT_DOOR_X + 24, street - 140, "BOLT: SAILS & FLAGS", 240),
+        *shark_line(rid, 392, 2, 62, phase=500),
         edge("waterfront_east_low", "to the docks", w - WALL, street, DOCKS, "docks_west_low"),
         edge("waterfront_east_high", "along the roofs to the gantry", w - WALL, roof_b, DOCKS, "docks_west_high"),
     ]
@@ -330,8 +332,10 @@ WAREHOUSE_ROOF, GANTRY = 448, 384
 #: these): the sill of her entry port, and the plank down to the roof.
 GANGWAY = ((1318, 384), (1350, 384), (1390, 384), (1494, 448))
 ENTRY_PORT_X = 1330
-#: The crane's sling: from the pier up to the warehouse roof.
-SLING_X, SLING_LOW = 832, DECK - 16
+#: The crane's sling, under the warehouse's hoist: from the pier up to the
+#: roof. It is away from the pier's gaps, so that a jump over one does not end
+#: on it and lift a player who only goes past.
+SLING_X, SLING_LOW = 1227, DECK - 16
 
 
 def docks():
@@ -380,7 +384,7 @@ def docks():
                target_zone="voyage_ship_gangway", bidirectional=True, presentation="SceneArt"),
         entity("MovingPlatform", SLING_X, SLING_LOW, 96, 16, id="docks_crane_sling", name="the crane's sling",
                speed=130.0, lift_dy=float(WAREHOUSE_ROOF - DECK), visual="port_plaza_cargo_sling", one_way=True),
-        sign("docks_sign_sling", 1004, DECK - 150, "THE THRASHER: ride the sling up", 300),
+        sign("docks_sign_sling", 1300, DECK - 150, "THE THRASHER: ride the sling up", 300),
         resident("npc_charley_beagle_svg", "voyage_charlie_docks", 1040, DECK, h=80, present_when=ON_THE_PIER),
         resident("npc_carmen_canary", "voyage_cam_docks", 1130, DECK, h=72, present_when=ON_THE_PIER),
         *shark_line(rid, 336, 2, 70),
@@ -459,8 +463,8 @@ def reef():
         reef_enemy(3, "npc_pirate_cutlass_viper", 1880, bd, 32, 68),
         reef_enemy(4, "npc_pirate_lookout", 1990, top, 32, 65),
     ]
-    return build(rid, e, "THE WRECKERS' REEF", music=DOCK_MUSIC, dangerous=True, parallax_theme="cove",
-                 extra='\n    backdrop: "pirate_headland",', **OUTDOORS)
+    return build(rid, e, "THE WRECKERS' REEF", music=DOCK_MUSIC, dangerous=True, **OUTDOORS,
+                 extra='\n    backdrop: "pirate_headland",')
 
 
 #: The lighthouse (`pirate_lighthouse_props.py` draws on these): the point's
