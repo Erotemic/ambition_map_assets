@@ -2,7 +2,7 @@
 thing on a floor, a wall of bays, a lift, an enemy, and the way out."""
 from __future__ import annotations
 
-from district_kit import door, entity, ledge, resident
+from district_kit import CORBEL_H, CORBEL_UP, CORBEL_W, door, entity, ledge, prop, resident
 from district_scenery import body_box, foot, piece, pixels_per_unit
 
 #: A thing that stands in front of everyone, the player also: a rope, a ring.
@@ -55,13 +55,17 @@ def behind(character, dialogue, x, floor, face="Right", **fields):
     return who if face == "Right" else left(who)
 
 
-def walk(style, name, x, y, w):
+def walk(style, name, x, y, w, held=None):
     """A walk in front of a painted wall. A room does not draw its own walks
-    there, so the walk has art: 64 long, laid end to end."""
+    there, so the walk has art: 64 long, laid end to end. A short one is a
+    shelf, and two corbels on the wall hold it (`held`: say so, or not)."""
     xs = list(range(x, x + w - 63, 64))
     if xs[-1] + 64 < x + w:
         xs.append(x + w - 64)
-    return [ledge(name, x, y, w), *[art(f"walk_{style}", at, y) for at in xs]]
+    look, inset = "oak" if style == "wood" else "steel", 6 if w < 100 else 14
+    corbels = [prop(f"corbel_{name}_{side}", f"shelf_corbel_{look}", at, y + CORBEL_UP, CORBEL_W, CORBEL_H)
+               for side, at in (("west", x + inset), ("east", x + w - inset - CORBEL_W))] if (w <= 220 if held is None else held) else []
+    return [ledge(name, x, y, w), *corbels, *[art(f"walk_{style}", at, y) for at in xs]]
 
 
 def painted(line):

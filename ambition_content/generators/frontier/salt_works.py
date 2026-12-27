@@ -13,10 +13,9 @@ takes, from the second pan to the west end of the mine.
 The art is `targets/props/frontier_salt_works.py`; the numbers are its.
 """
 
-import math
-
 from district_kit import entity, prop, sign, solid, water
 
+import bucket_chain
 import landforms
 import rail_line
 
@@ -76,7 +75,6 @@ WALKS = (
 #: loop, how many buckets it has, and how fast they go.
 CHAIN_X = (3012, 3084)
 CHAIN_TOP, CHAIN_FOOT = 776, 1792
-BUCKET = 64
 BUCKETS = 10
 CHAIN_SPEED = 90
 #: The picture of the chain and of its frame.
@@ -152,46 +150,9 @@ def mine():
     ]
 
 
-def loop():
-    """The path of a bucket's middle: up the west side, over the top wheel,
-    down the east side and under the foot wheel."""
-    (west, east), r = CHAIN_X, (CHAIN_X[1] - CHAIN_X[0]) / 2
-    mid = (west + east) / 2
-    turn = lambda a, y: (round(mid + r * math.cos(a), 1), round(y - r * math.sin(a), 1))
-    over = [turn(math.pi * (1 - n / 8), CHAIN_TOP + r) for n in range(9)]
-    under = [turn(-math.pi * n / 8, CHAIN_FOOT - r) for n in range(9)]
-    return [*over, *under]
-
-
-def loop_from(points, along):
-    """The same loop, begun `along` px after its first point. A path has no
-    phase of its own in the map, so each bucket's path begins where it does."""
-    points = [*points, points[0]]
-    for n, (a, b) in enumerate(zip(points, points[1:])):
-        step = math.dist(a, b)
-        if along < step:
-            k = along / step
-            start = (round(a[0] + (b[0] - a[0]) * k, 1), round(a[1] + (b[1] - a[1]) * k, 1))
-            return [start, *points[n + 1:-1], *points[:n + (k > 0)]]
-        along -= step
-    raise SystemExit("the place is past the end of the loop")
-
-
 def buckets():
-    points = loop()
-    length = sum(math.dist(a, b) for a, b in zip(points, [*points[1:], points[0]]))
     made = [prop("bucket_chain", "frontier_salt_chain", *FRAME)]
-    for n in range(BUCKETS):
-        name = f"salt_bucket_{n + 1}"
-        path = loop_from(points, length * n / BUCKETS)
-        x, y = path[0]
-        made += [
-            entity("KinematicPath", round(x), round(y), 16, 16, name=f"{name} path", id=f"{name}_path", speed=CHAIN_SPEED,
-                   mode="Loop", points=";".join(f"{px:g},{py:g}" for px, py in path)),
-            entity("MovingPlatform", round(x) - BUCKET // 2, round(y) - 8, BUCKET, 16, id=name, name="a salt bucket",
-                   path_id=f"{name}_path", one_way=True, visual="frontier_salt_bucket"),
-        ]
-    return made
+    return made + bucket_chain.buckets("salt_bucket", "a salt bucket", "frontier_salt_bucket", CHAIN_X, CHAIN_TOP, CHAIN_FOOT, BUCKETS, CHAIN_SPEED)
 
 
 def heaps():

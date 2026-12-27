@@ -83,6 +83,8 @@ def viaduct():
         *(prop(f"scaffold_{x}", "frontier_timber_frame_192", x, 224, 192, 496) for x in (912, 2976)),
         prop("mine_back", "frontier_red_mesa_mine", west, TUNNEL_ROOF, east - west, ADIT - TUNNEL_ROOF),
         *(prop(f"adit_back_{x}", "frontier_red_mesa_adit", x, ADIT - 160, 160, 160) for x in (MESA[0], east)),
+        # The end of the gallery, past the mine's far wall.
+        prop("gallery_back", "frontier_red_mesa_adit", east, ADIT - 376, 160, 160),
         *(prop(f"tunnel_rails_{at}", "frontier_red_mesa_rails", at, 708, 512, 24) for at in (944, 1456, 1968, 2480)),
         prop("tunnel_rails_end", "frontier_red_mesa_rails", MESA[1] - 512, 708, 512, 24),
     ]

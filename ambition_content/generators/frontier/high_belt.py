@@ -7,23 +7,24 @@ freight has this line for itself, so it does not stand behind the passenger
 trains on the ground.
 
 The cars and their heights are `rail_line`'s; the rail here is `DOWN` lower, to
-leave room for a locomotive on its feet. The art is
-`targets/props/frontier_high_belt.py`.
+leave room for a locomotive on its feet and for the coal moon. The art is
+`targets/props/frontier_high_belt.py` and `frontier_coal_moon.py`.
 """
 
+import bucket_chain
 import rail_line
 
-from district_kit import WALL, entity, prop, sign, solid, start
+from district_kit import WALL, breakable_wall, entity, prop, sign, solid, start
 
 RID = "frontier_high_belt"
-WIDTH, HEIGHT = 16384, 1472
+WIDTH, HEIGHT = 16384, 1632
 #: Over the capital's wards on the map.
 AT = (0, -12288)
 #: It is over the sky that joins the rooms of the country, so it takes no part
 #: in it: an `_interior` has no opening to the sky and no weather.
 BIOME = "frontier_interior"
 
-DOWN = 240
+DOWN = 400
 RAIL, PLATFORM = rail_line.RAIL + DOWN, rail_line.PLATFORM + DOWN
 SPAN, DECK = 512, 1380
 LINE, SPEED = "frontier_high_line", 560
@@ -45,8 +46,8 @@ def places():
 LOOKOUT, HEIGHTS = "frontier_saddle_lookout", "frontier_capital_heights"
 
 BRIDGES = (5200, 10900)
-MAIL = ((6120, "currency:25"), (9700, "currency:25"), (11900, "health:2"))
-SUN_MILLS = (2960, 6300, 9060, 11360)
+MAIL = ((6120, "currency:25"), (10320, "currency:25"), (11900, "health:2"))
+SUN_MILLS = (2960, 6300, 10460, 11560)
 
 
 def cable(name, x, top, foot):
@@ -91,6 +92,43 @@ def station(room, name, first):
     ]
 
 
+#: The coal works, from the halt to the moon: a tower with three landings and
+#: a chain of buckets, the rim of the bin, a belt that runs against the traveler,
+#: and the mine. The heights are those of the art, over the rail at 720.
+TOWER, BIN, BELT, MOON = 8000, 8486, 8850, 9000
+RIM, BELT_LONG, BELT_SPEED = 162, 610, -100.0
+#: What is solid in the moon (x, y, w, h), from its west end, and its landings.
+ROCK = ((60, 176, 1060, 160), (112, -180, 178, 200), (290, -10, 570, 30), (400, -180, 590, 40), (990, -180, 160, 342))
+LANDINGS = ((930, 104, 60), (870, 46, 54), (290, -66, 52), (348, -123, 52))
+SEAM = 620
+
+
+def coal_works():
+    walk = rail_line.hidden
+    belt = entity("OneWayPlatform", BELT, RIM + DOWN, BELT_LONG, 16, name="coal_belt", belt_speed=BELT_SPEED, color="#00000000")
+    return [
+        prop("coal_moon", "frontier_coal_moon", MOON, DOWN - 312, 1260, 1032),
+        prop("coal_moon_banner", "frontier_coal_banner", MOON + 756, DOWN - 304, 88, 76),
+        *(walk(f"coal_moon_rock_{n}", MOON + x, y + DOWN, w, h, one_way=False) for n, (x, y, w, h) in enumerate(ROCK)),
+        walk("coal_moon_floor", BELT + BELT_LONG, RIM + DOWN, MOON + 990 - BELT - BELT_LONG, 16, one_way=False),
+        *(walk(f"coal_moon_landing_{n}", MOON + x, y + DOWN, w) for n, (x, y, w) in enumerate(LANDINGS)),
+        breakable_wall("coal_moon_seam", MOON + SEAM, DOWN - 140, 48, 130, look="mine_seam_wall", hp=3, name="a seam of moon coal"),
+        *(entity("PickupSpawn", MOON + x, y + DOWN - 40, 24, 24, name=name, kind=kind, respawn="Never")
+          for name, kind, x, y in (("a tin on the miners' shelf", "health:2", 720, 162), ("the miners' pay", "currency:50", 1080, -180))),
+        sign("coal_moon_sign", TOWER + 100, 330 + DOWN, "THE COAL MOON  ↑", 260),
+        prop("coal_belt_art", "frontier_coal_belt", BELT, 138 + DOWN, BELT_LONG, 62),
+        belt,
+        prop("coal_tower", "frontier_coal_tower", TOWER, 72 + DOWN, 500, 648),
+        walk("coal_tower_deck", TOWER, PLATFORM, 200, one_way=False),
+        *(walk(f"coal_tower_landing_{n}", TOWER + x, y + DOWN, w) for n, (x, y, w) in enumerate(((140, 556, 106), (24, 492, 106), (140, 428, 106), (400, RIM, 100)))),
+        prop("coaling_stage", "frontier_high_bunker", BIN, 96 + DOWN, 380, 624),
+        walk("coal_bin_rim", BIN + 12, RIM + DOWN, 356),
+        # It falls while his hopper is under the chute.
+        prop("coal_pour", "frontier_coal_pour", BIN + 140, 442 + DOWN, 100, 80, present_when=f"world.flag_set train.{LINE}_coach_1.here"),
+        *bucket_chain.buckets("coal_bucket", "a coal bucket", "frontier_coal_bucket", (TOWER + 290, TOWER + 362), 130 + DOWN, 424 + DOWN, 4, 70),
+    ]
+
+
 def flat(parts):
     """`parts` with the lists in it opened."""
     return [p for part in parts for p in (part if isinstance(part, list) else [part])]
@@ -98,7 +136,6 @@ def flat(parts):
 
 def entities():
     tender = rail_line.LOCO[0][1] - rail_line.SHORTER
-    hopper = 1136 + 240
     return flat([
         solid("west_end", 0, 0, WALL, HEIGHT),
         solid("east_end", WIDTH - WALL, 0, WALL, HEIGHT),
@@ -110,10 +147,10 @@ def entities():
         rail_line.hidden("high_belt_track", 0, RAIL, WIDTH, 64, one_way=False),
         *station(LOOKOUT, "SADDLE HIGH", WEST),
         *station(HEIGHTS, "CAPITAL HIGH", EAST),
-        prop("coaling_stage", "frontier_high_bunker", COALING + hopper - 190, RAIL - 624, 380, 624),
+        *coal_works(),
         prop("coaling_halt", "frontier_line_halt", COALING - 20, PLATFORM - 8, 720, 108),
         rail_line.hidden("coaling_halt_deck", COALING - 20, PLATFORM, 720, one_way=False),
-        *(rail_line.step(f"coaling_{side}", x, DOWN) for side, x in (("west", COALING - 84), ("east", COALING + 700))),
+        *(rail_line.step(f"coaling_{side}", x, DOWN) for side, x in (("west", COALING - 84), ("east", TOWER + 200))),
         *(rail_line.low_bridge(RID, x, DOWN) for x in BRIDGES),
         *(rail_line.mail_crane(x, kind, DOWN) for x, kind in MAIL),
         *rail_line.train(LINE, rail_line.freight_surfaces(), places(), SPEED, DOWN),

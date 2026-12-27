@@ -77,7 +77,7 @@ def works():
         # Between the vats, up to their lids; and the grate over the pit.
         *[part for x in (*VATS[1:], VATS[2] + 420) for n, y in enumerate((1264, 1176)) for part in walk("slop", f"vat_step_{x}_{n}", x - 112, y, 100)],
         *[ledge(f"vat_lid_{x}", x - 6, FLOOR - 286, 312) for x in VATS],
-        *walk("slop", "pit_grate", 2108, FLOOR, 64),
+        *walk("slop", "pit_grate", 2108, FLOOR, 64, held=False),
         ledge("belt", 1930, 1040, 480),
         *walk("slop", "high_walk", 790, WALK, 1180),
         *walk("slop", "east_step", 2040, 624, 130), *walk("slop", "east_loft", 2230, 544, 420),
