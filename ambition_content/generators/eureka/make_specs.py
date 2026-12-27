@@ -324,7 +324,7 @@ def patent_office():
         resident("npc_business_art_pryor", "eureka_art_pryor", 640, floor),
         sign("patent_sign_rules", 520, ceiling + 40, "All applications are processed relative to the applicant.", 520),
     ]
-    return build(rid, e, None, music=PATENT_MUSIC)
+    return build(rid, e, None, music=PATENT_MUSIC, backdrop="window_eureka")
 
 
 def coil_lab():
@@ -369,7 +369,7 @@ def coil_lab():
         sign("lab_sign_prototype", LAB_LEVER_X - 132, floor - 208, "ANTI-GRAVITY PROTOTYPE: DO NOT PRESS", 380),
         sign("lab_sign_told_you", LAB_LEVER_X - 60, ceiling + 70, "TOLD YOU.", 160),
     ]
-    return build(rid, e, None, music=LAB_MUSIC)
+    return build(rid, e, None, music=LAB_MUSIC, backdrop="window_eureka")
 
 
 #: Where the coil lab's gravity levers stand (x), one on the floor and one
@@ -502,7 +502,7 @@ def terminus():
         sign("terminus_sign_bay", 127, 789, "← DOCKING BAY", 192),
         resident("npc_station_dobbs", "station_dobbs", 390, floor),
     ]
-    return build(rid, e, "THE TETHER TERMINUS", music=STATION_MUSIC, biome=STATION_THEME)
+    return build(rid, e, "THE TETHER TERMINUS", music=STATION_MUSIC, biome=STATION_THEME, backdrop="window_orbit")
 
 
 def range_enemy(n, character, x, feet, w, h, brain="combatant"):

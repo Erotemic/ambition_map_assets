@@ -42,7 +42,7 @@ def street(records, records_zone, write_off, write_off_zone):
         solid("paving_west", 0, G, STAIR[0], h - G), solid("paving_east", STAIR[1], G, w - STAIR[1], h - G),
         solid("west_wall", 0, 0, WALL, G - 96), solid("east_wall", w - WALL, 0, WALL, G),
         edge("exchange_to_records", "to Records & Processing", 0, G, records, records_zone),
-        ledge("stair_lid", STAIR[0], G, STAIR[1] - STAIR[0]), on("stair_rail", 1349, G),
+        *bays("stair_shaft", STAIR[0] - 16, G, 160, 1), ledge("stair_lid", STAIR[0], G, STAIR[1] - STAIR[0]), on("stair_rail", 1349, G),
         floor_way("exchange_to_write_off", "down to the Write-Off", STAIR[0], h - 16, STAIR[1] - STAIR[0], write_off, write_off_zone),
         start(STREET, 160, G),
         # The Exchange: from the kiosk's counter and roof to the beam and the peak.

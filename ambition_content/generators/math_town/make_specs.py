@@ -313,17 +313,9 @@ HOTEL_BACKDROPS = {
     **dict.fromkeys(shifting_wing.ROOMS_AT, "hotel_spectral_depth"),
 }
 
-#: Pixels of a town prop's frame to one world unit (`math_town_facades.PX`,
-#: `math_town_terraces.PX`).
-PROP_PX = 2
-#: The hotel's and the cafe's loose pieces are published at `prop_density` of
-#: their frames (`_district_props.Piece`): four for a frame up to 384 long.
-FURNITURE_PX = 4
-#: The hotel's sheets that are not: rooms drawn whole, and the lift's doors
-#: and call button, which have targets of their own.
-COARSE_HOTEL = ("math_hotel_lobby_room", "math_hotel_corridor_room", "math_hotel_corridor_floor", "math_hotel_lift_shaft",
-                "math_hotel_lift_cabin", "math_hotel_lift_doors", "math_hotel_call_button", "math_hotel_night_court")
-FINE_TOWN = ("math_cafe_table", "math_cafe_chair", "math_cafe_lamp", "math_olive")
+#: Pixels of a town prop's frame to one world unit, for a sheet that does not
+#: state it (`math_town_facades.PX`, `math_town_terraces.PX`).
+PROP_PX = {"math_olive": 4}
 
 
 #: What stands on a piece stands at its top. The writing desk's top is under
@@ -337,8 +329,9 @@ def prop_px(kind):
     """Pixels of `kind`'s published frame to one world unit."""
     if kind in HEIGHT_CM:
         return body_box(kind)[3] / (HEIGHT_CM[kind] * UNITS_PER_CM)
-    fine = kind in FINE_TOWN or (kind.startswith("math_hotel_") and kind not in COARSE_HOTEL)
-    return FURNITURE_PX if fine else PROP_PX
+    from district_scenery import pixels_per_unit
+
+    return pixels_per_unit(kind) or PROP_PX.get(kind, 2)
 
 
 def solid(name, x, y, w, h):
@@ -901,6 +894,7 @@ def cafe():
     e, floor = shell(rid)
     _, w, _h = ROOMS_AT[rid]
     counter_x = 620
+    e.insert(0, f'( type: "Prop", px: [0, 24], size: [{w}, 368], fields: ( name: "cafe_wall", kind: "math_cafe_wall", draw: "Structure" ) ),')
     e += [
         f'( type: "PlayerStart", px: [96, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
         *[piece(f"cafe_lamp_{tag}", "math_cafe_lamp", x, INSIDE_CEILING + 131) for tag, x in (("west", 266), ("middle", 463), ("counter", 610))],
@@ -924,7 +918,7 @@ def cafe():
         wanderer("cafe_noether", "npc_emmy_noether", counter_x + 240, floor, dialogue="emmy_noether_cafe"),
         entity("DebugLabel", counter_x + 240, floor - 24, 1, 1, name="cafe_emmy", text=""),
     ]
-    return rid, room(rid, e, "The Convergent Series: the cafe of the first terrace.", theme=INTERIOR)
+    return rid, room(rid, e, "The Convergent Series: the cafe of the first terrace.", theme=INTERIOR, backdrop="window_terrace")
 
 
 def surveyors_office():

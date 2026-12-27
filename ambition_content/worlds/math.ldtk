@@ -11,7 +11,7 @@
 	"iid": "ambition-math-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 218639,
+	"nextUid": 218662,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -18378,6 +18378,10 @@
 				{ "__identifier": "parallax_theme", "__type": "String", "__value": "math_interior", "__tile": null, "defUid": 4337, "realEditorValues": [{
 					"id": "V_String",
 					"params": ["math_interior"]
+				}] },
+				{ "__identifier": "backdrop", "__type": "String", "__value": "window_terrace", "__tile": null, "defUid": 214686, "realEditorValues": [{
+					"id": "V_String",
+					"params": ["window_terrace"]
 				}] }
 			],
 			"layerInstances": [
@@ -18612,6 +18616,35 @@
 					"overrideTilesetUid": null,
 					"gridTiles": [],
 					"entityInstances": [
+						{
+							"__identifier": "Prop",
+							"__grid": [0,1],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 5100,
+							"__worldY": 2424,
+							"iid": "Prop-218661",
+							"width": 960,
+							"height": 368,
+							"defUid": 4351,
+							"px": [0,24],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "cafe_wall", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["cafe_wall"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "math_cafe_wall", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["math_cafe_wall"]
+								}] },
+								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 213414, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] }
+							]
+						},
 						{
 							"__identifier": "LoadingZone",
 							"__grid": [2,18],
@@ -69474,18 +69507,18 @@
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [2,70],
+							"__grid": [2,71],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 1744,
-							"__worldY": 1134,
-							"iid": "Prop-215162",
-							"width": 252,
-							"height": 146,
+							"__worldX": 1750,
+							"__worldY": 1150,
+							"iid": "Prop-218654",
+							"width": 240,
+							"height": 130,
 							"defUid": 4351,
-							"px": [32,1134],
+							"px": [38,1150],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "hotel_west_orangery", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -69494,27 +69527,23 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "math_grand_hotel_orangery", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["math_grand_hotel_orangery"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1303, "y": 10328, "w": 128, "h": 69 }, "__tile": { "tilesetUid": 6803, "x": 1303, "y": 10328, "w": 128, "h": 69 }, "defUid": 6830, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["1303,10328,128,69"]
 								}] }
 							]
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [77,70],
+							"__grid": [77,71],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 2952,
-							"__worldY": 1134,
-							"iid": "Prop-215163",
-							"width": 252,
-							"height": 146,
+							"__worldX": 2958,
+							"__worldY": 1150,
+							"iid": "Prop-218655",
+							"width": 240,
+							"height": 130,
 							"defUid": 4351,
-							"px": [1240,1134],
+							"px": [1246,1150],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "hotel_east_orangery", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -69523,27 +69552,23 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "math_grand_hotel_orangery", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["math_grand_hotel_orangery"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1303, "y": 10328, "w": 128, "h": 69 }, "__tile": { "tilesetUid": 6803, "x": 1303, "y": 10328, "w": 128, "h": 69 }, "defUid": 6830, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["1303,10328,128,69"]
 								}] }
 							]
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [9,51],
+							"__grid": [9,52],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 1862,
-							"__worldY": 818,
-							"iid": "Prop-215164",
-							"width": 1208,
-							"height": 462,
+							"__worldX": 1859,
+							"__worldY": 845,
+							"iid": "Prop-218656",
+							"width": 1214,
+							"height": 435,
 							"defUid": 4351,
-							"px": [150,818],
+							"px": [147,845],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "hotel_front", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -69552,27 +69577,23 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "math_grand_hotel_front", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["math_grand_hotel_front"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1432, "y": 10328, "w": 128, "h": 46 }, "__tile": { "tilesetUid": 6803, "x": 1432, "y": 10328, "w": 128, "h": 46 }, "defUid": 6830, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["1432,10328,128,46"]
 								}] }
 							]
 						},
 						{
 							"__identifier": "Prop",
-							"__grid": [38,67],
+							"__grid": [37,68],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#9966CC",
-							"__worldX": 2320,
-							"__worldY": 1075,
-							"iid": "Prop-215165",
-							"width": 292,
-							"height": 205,
+							"__worldX": 2314,
+							"__worldY": 1095,
+							"iid": "Prop-218657",
+							"width": 304,
+							"height": 185,
 							"defUid": 4351,
-							"px": [608,1075],
+							"px": [602,1095],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "hotel_portico", "__tile": null, "defUid": 4349, "realEditorValues": [{
 									"id": "V_String",
@@ -69581,10 +69602,6 @@
 								{ "__identifier": "kind", "__type": "String", "__value": "math_grand_hotel_portico", "__tile": null, "defUid": 4350, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["math_grand_hotel_portico"]
-								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1561, "y": 10328, "w": 128, "h": 78 }, "__tile": { "tilesetUid": 6803, "x": 1561, "y": 10328, "w": 128, "h": 78 }, "defUid": 6830, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["1561,10328,128,78"]
 								}] }
 							]
 						},
@@ -69667,7 +69684,7 @@
 							"__worldX": 2296,
 							"__worldY": 1241,
 							"iid": "Prop-215168",
-							"width": 14,
+							"width": 18,
 							"height": 39,
 							"defUid": 4351,
 							"px": [584,1241],
@@ -69696,7 +69713,7 @@
 							"__worldX": 2626,
 							"__worldY": 1241,
 							"iid": "Prop-215169",
-							"width": 14,
+							"width": 18,
 							"height": 39,
 							"defUid": 4351,
 							"px": [914,1241],
@@ -70421,31 +70438,6 @@
 						0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 						
 					],
-					"__cWid": 100,
-					"__cHei": 84,
-					"__gridSize": 16,
-					"__opacity": 1,
-					"__pxTotalOffsetX": 0,
-					"__pxTotalOffsetY": 0,
-					"__tilesetDefUid": null,
-					"__tilesetRelPath": null,
-					"levelId": 215147,
-					"pxOffsetX": 0,
-					"pxOffsetY": 0,
-					"visible": true,
-					"optionalRules": [],
-					"autoLayerTiles": [],
-					"seed": 215147,
-					"overrideTilesetUid": null,
-					"gridTiles": [],
-					"entityInstances": []
-				},
-				{
-					"__identifier": "AmbitionLabels",
-					"__type": "Entities",
-					"iid": "AmbitionLabels-216575",
-					"layerDefUid": 6802,
-					"intGridCsv": [],
 					"__cWid": 100,
 					"__cHei": 84,
 					"__gridSize": 16,
