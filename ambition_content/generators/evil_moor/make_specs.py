@@ -19,8 +19,8 @@ since: its west exit is ADDED to it (and its wall opened), not regenerated.
 - Barbed wire. Attack hounds, failed prototypes and zombies.
 - At its far west end, the Crooked Lantern: an inn (a door), Gudrun and
   Tobias inside.
-- Beside the founder's plinth, a gate down to his crypt: a stair down a
-  hole under the gate's porch (no door: the crypt is right under the moor).
+- Beside the founder's plinth, the gate of his crypt: an iron door under a
+  porch. The crypt is right under the moor.
 - Up the moor's watchtower and out of the top of the room, the Searchlight
   Ridge over the moor and the allotments: its searchlights, a sentry hut,
   and a gap at its west end to drop onto the allotments' greenhouse roof.
@@ -73,12 +73,11 @@ INN = "evil_crooked_lantern"
 INN_AT, INN_W, INN_H, INN_FLOOR = (-2400, 2304), 1024, 512, 448
 #: The founder's crypt, down a gate beside his plinth, and where it is.
 CRYPT = "evil_founders_crypt"
-#: Right under the moor's east half: its shaft under the gate's porch.
+#: Right under the moor's east half.
 CRYPT_AT, CRYPT_W, CRYPT_H, CRYPT_FLOOR = (-1600, 784), 1600, 576, 512
-#: The stair down at the crypt gate, in the moor (x0, x1), and its shaft in
-#: the crypt.
-CRYPT_STAIR = (2282, 2346)
-CRYPT_SHAFT = (CRYPT_STAIR[0] - 800, CRYPT_STAIR[1] - 800)
+#: The left of the crypt's door in the moor (its gate's opening), and of the
+#: same door down in the crypt.
+CRYPT_GATE_X, CRYPT_DOOR_X = 2290, 1488
 #: Under the allotments and the moor's west half, from the crypt west to the
 #: shaft up under Crabbe's plot (13): the allotments' x 280..344.
 CATACOMBS = "evil_catacombs"
@@ -144,6 +143,12 @@ def enemy(n, character, x, feet, w, h):
                   character_id=character, respawn="OnRoomReenter")
 
 
+def art_door(zone, name, x, floor, to_room, to_zone):
+    """A door that the room's art draws and opens, its left at `x`."""
+    return entity("LoadingZone", x, floor - 96, 48, 96, id=zone, name=name, activation="Door", presentation="SceneArt",
+                  target_room=to_room, target_zone=to_zone, bidirectional=True)
+
+
 def moor():
     bx0, bx1, water = BOG
     e = [
@@ -156,15 +161,11 @@ def moor():
         piece("moor_watchtower", 1180, 0, name="moor_watchtower"),
         piece("moor_statue", 1740, 390, name="moor_statue"),
         piece("moor_crypt_gate", 2250, 500, name="moor_crypt_gate"),
-        # The stair down under the gate's porch to the crypt: a hole in the
-        # ground, a ladder down it (`main`), the way down at its bottom.
-        entity("LoadingZone", CRYPT_STAIR[0], H - 16, CRYPT_STAIR[1] - CRYPT_STAIR[0], 16, id="moor_crypt_stair",
-               name="down the steps to the founder's crypt", activation="EdgeExit", target_room=CRYPT,
-               target_zone="crypt_up", bidirectional=True),
+        # The gate draws the door, and opens it.
+        art_door("moor_crypt_stair", "down to the founder's crypt", CRYPT_GATE_X, FLOOR, CRYPT, "crypt_up"),
         solid("ground_west", 0, FLOOR, bx0, H - FLOOR),
         solid("bog_bed", bx0, 720, bx1 - bx0, H - 720),
-        solid("ground_east", bx1, FLOOR, CRYPT_STAIR[0] - bx1, H - FLOOR),
-        solid("ground_gate", CRYPT_STAIR[1], FLOOR, W - CRYPT_STAIR[1], H - FLOOR),
+        solid("ground_east", bx1, FLOOR, W - bx1, H - FLOOR),
         solid("west_wall", 0, 0, WALL, FLOOR - 112),
         edge("moor_west", "to the allotments", 0, FLOOR, ALLOT, "allot_east"),
         solid("east_wall", W - WALL, 0, WALL, FLOOR - 112),
@@ -326,7 +327,7 @@ def cottage(rid):
         e.append(entity("NpcSpawn", x - 32, g - 64, 64, 64, character_id=f"npc_dog_{dog}_booties",
                         dialogue_id=f"godwin_{dog}", prompt=f"Greet {dog.title()}", patrol_radius=108.0))
     return rid, room(rid, e, at=(-6800 if crier else -5760, 1600), size=(w, h), biome="castle_godwin",
-                     music="crooked_lantern", bg="#382325", generator=GENERATOR,
+                     music="crooked_lantern", bg="#382325", generator=GENERATOR, extra='\n    backdrop: "window_moor",',
                      title="BARNABY BELLOWS' COTTAGE" if crier else "PRUDENCE CRUMB'S COTTAGE")
 
 
@@ -456,18 +457,16 @@ def crypt():
     s0, s1, lid = SARCOPHAGUS
     e = [
         piece("crypt_room", 16, 32, name="crypt_room"),
+        piece("crypt_room_door", CRYPT_DOOR_X - 8, g - 104, name="crypt_room_door"),
         # The flames of the candles: the root of one is at (12, 26) in its frame.
         *(piece("candle_flame", x - 12, 487 - 26, name=f"crypt_candle_{n}") for n, x in enumerate((240, 560, 980, 1400), 1)),
         solid("floor", 0, g, w, h - g),
-        solid("ceiling_west", 0, 0, CRYPT_SHAFT[0], 32),
-        solid("ceiling_east", CRYPT_SHAFT[1], 0, w - CRYPT_SHAFT[1], 32),
+        solid("ceiling", 0, 0, w, 32),
         solid("west_wall", 0, 32, WALL, g - 112 - 32),
         solid("east_wall", w - WALL, 32, WALL, g - 32),
-        entity("LoadingZone", CRYPT_SHAFT[0], 0, CRYPT_SHAFT[1] - CRYPT_SHAFT[0], 16, id="crypt_up",
-               name="up the steps to the moor", activation="EdgeExit", target_room=MOOR, target_zone="moor_crypt_stair",
-               bidirectional=True),
+        art_door("crypt_up", "up to the moor", CRYPT_DOOR_X, g, MOOR, "moor_crypt_stair"),
         edge("crypt_west", "into the catacombs", 0, g, CATACOMBS, "catacombs_east"),
-        start(CRYPT, CRYPT_SHAFT[0] - 120, g),
+        start(CRYPT, CRYPT_DOOR_X - 126, g),
         ledge("crypt_west_plinth", 256, 448, 80),
         ledge("crypt_funeral_walk", 352, 384, 464),
         ledge("crypt_memorial_ledge", 848, 416, 208),
@@ -478,7 +477,7 @@ def crypt():
         sign("crypt_sign_busts", 597, 298, "He pointed the way. West. At nothing.", 320),
         enemy(10, "npc_evil_spectral_wolf", 620, g, 56, 56),
         enemy(11, "npc_shock_warden", 900, g, 40, 64),
-        # West, toward the catacombs: not by the steps down.
+        # West, toward the catacombs: not by the door.
         enemy(12, "npc_evil_zombie", 260, g, 30, 67),
     ]
     return CRYPT, room(CRYPT, e, at=CRYPT_AT, size=(w, h), biome="castle_godwin", music="vault_in_the_dark", bg="#141012",
@@ -675,10 +674,8 @@ def main(argv):
     # only the end state is checked (the last `validate`).
     if code := make_rooms(WORLD, paths, keep_position="--relayout" not in argv):
         return code
-    # The ladders at the crypt gate and in the crypt and allotments.
-    for args in ((MOOR, "Climbable", 1, CRYPT_STAIR[0] + 16, FLOOR - 64, 32, H - FLOOR + 64),
-                 (CRYPT, "Climbable", 1, CRYPT_SHAFT[0] + 16, 0, 32, CRYPT_FLOOR),
-                 (ALLOT, "Climbable", 1, PLOT_13[0] + 16, FLOOR - 64, 32, H - FLOOR + 64),
+    # The ladders: the hole in plot 13, and up the towers.
+    for args in ((ALLOT, "Climbable", 1, PLOT_13[0] + 16, FLOOR - 64, 32, H - FLOOR + 64),
                  # The watchtower's top ladder, from its last landing (272) up
                  # out of the moor: a climb, so the body comes up into the
                  # ridge on its ladder, not falling back through the hole.
