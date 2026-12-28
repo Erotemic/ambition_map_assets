@@ -270,13 +270,14 @@ BOARDS = {SIDING: "siding", DRY_DOCK: "dry_dock", CAPITAL: "capital", COPPER: "c
 def board(rid):
     """The board of trains (`frontier_line_freight.BOARDS`). In the window of
     each row the game counts down to the time that the train leaves that way
-    (`rendering/train_times.rs`). The rows are in the order of the lines."""
+    (`rendering/train_times.rs`). The rows are in the order of the lines. It is
+    over the roofs of a train that stands in front of it."""
     if rid not in BOARDS:
         return []
-    x, top = STATIONS[rid][0] + 640, PLATFORM - 168
+    x, top = STATIONS[rid][0] + 640, PLATFORM - 328
     leaving = [(line.name, way) for line in LINES for stops in [[stop for stop, _ in line.stops]]
                for way, among in (("west", stops[1:]), ("east", stops[:-1])) if rid in among]
-    return [prop("train_board", f"frontier_line_timetable_{BOARDS[rid]}", x, top, 280, 168),
+    return [prop("train_board", f"frontier_line_timetable_{BOARDS[rid]}", x, top, 280, 328),
             *(sign(f"train_board_time_{n}", x + 229, top + 64 + n * 27, f"{{train {line}_coach_1 {way}}}", 54)
               for n, (line, way) in enumerate(leaving))]
 
