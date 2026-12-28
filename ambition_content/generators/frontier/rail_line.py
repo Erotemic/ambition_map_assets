@@ -50,15 +50,7 @@ SURFACES = (
     ("box", 1744, ROOF, 480, "frontier_line_box"),
 )
 
-#: The ordinary engine at the west end of the freight.
-ENGINE_WEST = (
-    ("engine_west", -254, 528, 230, "frontier_line_engine_west"),
-    ("engine_west_hatch", -252, 492, 56, "none"),
-    ("engine_west_cab", -414, 448, 150, "none"),
-    ("engine_west_boiler", -714, 528, 300, "none"),
-)
-
-#: The locomotive at each end of a passenger train is a person
+#: The locomotive at each end of a train is a person
 #: (`frontier_line_locomotives.py`), who stands up at each long stop. They wait
 #: until nobody is on them: `drop` or `crush` here changes that.
 LOCO = (
@@ -103,7 +95,7 @@ def pulled_by(who, parts):
 
 def freight_surfaces():
     his = [(name, x - SHORTER, top, w, visual) for name, x, top, w, visual in pulled_by("anthony_thracite", LOCO)]
-    return (*ENGINE_WEST, *FREIGHT_CARS, *his)
+    return (*pulled_by("wee_willie_clinker", LOCO_WEST), *FREIGHT_CARS, *his)
 
 
 #: The stretches of the belt's stage, from west to east. The Number 9 is

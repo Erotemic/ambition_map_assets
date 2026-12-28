@@ -1,7 +1,8 @@
 """The High Belt: a railway round the planet, above the towns and the air.
 
-It has one track and one train, Anthony Thracite's, which goes from Saddle High
-by the coaling stage to Capital High and back. A lift goes up to each end of it:
+It has one track and one train, which goes from Saddle High by the coaling stage
+to Capital High and back: Anthony Thracite pulls it east, and Wee Willie Clinker
+pulls it west. A lift goes up to each end of it:
 from the mesa top over Dry Dock, and from Civic Heights in the capital. The
 freight has this line for itself, so it does not stand behind the passenger
 trains on the ground.
@@ -73,8 +74,13 @@ def foot(room, x, floor):
             sign(f"{zone}_sign", x, floor - 312, "THE HIGH BELT  ↑", 260)]
 
 
+#: From the west end of a station's decks to its glass roof: the arch is at its
+#: highest over the engine that stands up in front of the first car.
+ROOF_IN = 220
+
+
 def lift_at(first):
-    return first - DECK - 104 + 170
+    return first - DECK - 104 + ROOF_IN + 170
 
 
 def station(room, name, first):
@@ -83,11 +89,11 @@ def station(room, name, first):
     hall = first - DECK - 104
     zone, at = f"high_belt_{room}", lift_at(first)
     return [
-        prop(f"{zone}_shed", "frontier_high_shed", hall, 90 + DOWN, DECK, 630),
+        prop(f"{zone}_shed", "frontier_high_shed", hall + ROOF_IN, 90 + DOWN, DECK, 630),
         *(prop(f"{zone}_deck_{n}", "frontier_high_platform", hall + n * DECK, PLATFORM - 8, DECK, 108) for n in range(2)),
         rail_line.hidden(f"{zone}_deck", hall, PLATFORM, DECK * 2, one_way=False),
         *lift(zone, "down to the ground", at, PLATFORM, room, f"{room}_high_lift"),
-        sign(f"{zone}_name", hall + DECK // 2, 90 + DOWN + 212, name, 420),
+        sign(f"{zone}_name", hall + ROOF_IN + DECK // 2, 90 + DOWN + 212, name, 420),
         *(rail_line.step(f"{zone}_{side}", x, DOWN) for side, x in (("west", hall - 64), ("east", hall + DECK * 2)) if x >= WALL),
     ]
 
@@ -156,6 +162,8 @@ def entities():
         *rail_line.train(LINE, rail_line.freight_surfaces(), places(), SPEED, DOWN),
         rail_line.person("ringold_starr", f"{LINE}_coach_1", WEST + 200, rail_line.FLOOR + DOWN, "Left"),
         rail_line.voice("anthony_thracite", LINE, rail_line.LOCO, WEST, RAIL, rail_line.SHORTER),
+        rail_line.voice("wee_willie_clinker", LINE, rail_line.LOCO_WEST, WEST, RAIL),
         *(rail_line.loco_view(f"high_belt_{side}", x + tender, RAIL) for side, x in (("west", WEST), ("east", EAST))),
+        *(rail_line.loco_view(f"high_belt_{side}_willie", x - 580, RAIL, 640) for side, x in (("west", WEST), ("east", EAST))),
         start(RID, WEST - DECK + 200, PLATFORM),
     ])
