@@ -315,9 +315,19 @@ def person(who, car, x, floor, facing, **fields):
                   prompt="Talk", rides=car, facing=facing, **fields)
 
 
+def voice(who, line, parts, at, rail, short=0):
+    """The locomotive `who` of the train `line`, to talk to while they stand:
+    `parts` are their surfaces (`LOCO`), and `at` is where the train's first
+    car is. The train is what is drawn."""
+    name, x, _, w, _ = next(part for part in parts if part[4] == "loco")
+    who = {"tomas": "tomas_thomas"}.get(who, who)
+    return entity("NpcSpawn", max(0, at + x - short) + w // 2 - 14, rail - 48, 28, 48, character_id=f"npc_frontier_{who}",
+                  dialogue_id=f"frontier_{who}", prompt="Talk", voice_of=f"{line}_{name}")
+
+
 def passengers(rid):
     """The people in the first coach of each train that begins here, and its
-    conductor in the second."""
+    conductor in the second. Its two locomotives are people too."""
     made = []
     for line in LINES:
         if line.begins != rid:
@@ -326,6 +336,7 @@ def passengers(rid):
         for who, along, facing in PASSENGERS[line.name]:
             made.append(person(who, f"{line.name}_coach_1", coach + along, FLOOR, facing, pose="chair_sit_idle"))
         made.append(person(CONDUCTORS[line.name], f"{line.name}_coach_2", coach + 608 + 110, FLOOR, "Left"))
+        made += [voice(line.engine, line.name, LOCO, coach, RAIL), voice(line.engine_west, line.name, LOCO_WEST, coach, RAIL)]
     return made
 
 

@@ -11,7 +11,7 @@
 	"iid": "ambition-frontier-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 1527994,
+	"nextUid": 1528363,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -1755,6 +1755,43 @@
 					"doc": null,
 					"__type": "String",
 					"uid": 1517814,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
+				},
+				{
+					"identifier": "voice_of",
+					"doc": null,
+					"__type": "String",
+					"uid": 1527994,
 					"type": "F_String",
 					"isArray": false,
 					"canBeNull": true,
@@ -99024,6 +99061,66 @@
 							]
 						},
 						{
+							"__identifier": "NpcSpawn",
+							"__grid": [202,42],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": -3962,
+							"__worldY": 672,
+							"iid": "NpcSpawn-1528067",
+							"width": 28,
+							"height": 48,
+							"defUid": 2006,
+							"px": [3238,672],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_frontier_tomas_thomas", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_frontier_tomas_thomas"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "frontier_tomas_thomas", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_tomas_thomas"]
+								}] },
+								{ "__identifier": "voice_of", "__type": "String", "__value": "frontier_siding_line_loco", "__tile": null, "defUid": 1527994, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_siding_line_loco"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [33,42],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": -6662,
+							"__worldY": 672,
+							"iid": "NpcSpawn-1528068",
+							"width": 28,
+							"height": 48,
+							"defUid": 2006,
+							"px": [538,672],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_frontier_miss_muffler", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_frontier_miss_muffler"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "frontier_miss_muffler", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_miss_muffler"]
+								}] },
+								{ "__identifier": "voice_of", "__type": "String", "__value": "frontier_siding_line_west_loco", "__tile": null, "defUid": 1527994, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_siding_line_west_loco"]
+								}] }
+							]
+						},
+						{
 							"__identifier": "LoadingZone",
 							"__grid": [0,82],
 							"__pivot": [0,0],
@@ -112920,6 +113017,66 @@
 								{ "__identifier": "facing", "__type": "String", "__value": "Left", "__tile": null, "defUid": 1513875, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Left"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [166,42],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 3654,
+							"__worldY": 672,
+							"iid": "NpcSpawn-1528136",
+							"width": 28,
+							"height": 48,
+							"defUid": 2006,
+							"px": [2662,672],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_frontier_jack_nimble", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_frontier_jack_nimble"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "frontier_jack_nimble", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_jack_nimble"]
+								}] },
+								{ "__identifier": "voice_of", "__type": "String", "__value": "frontier_mesa_line_loco", "__tile": null, "defUid": 1527994, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_mesa_line_loco"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [3,42],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 1049,
+							"__worldY": 672,
+							"iid": "NpcSpawn-1528137",
+							"width": 28,
+							"height": 48,
+							"defUid": 2006,
+							"px": [57,672],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_frontier_georgie_porter", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_frontier_georgie_porter"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "frontier_georgie_porter", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_georgie_porter"]
+								}] },
+								{ "__identifier": "voice_of", "__type": "String", "__value": "frontier_mesa_line_west_loco", "__tile": null, "defUid": 1527994, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_mesa_line_west_loco"]
 								}] }
 							]
 						},
@@ -141827,6 +141984,66 @@
 								{ "__identifier": "facing", "__type": "String", "__value": "Left", "__tile": null, "defUid": 1513875, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Left"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [166,42],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 24134,
+							"__worldY": 672,
+							"iid": "NpcSpawn-1528206",
+							"width": 28,
+							"height": 48,
+							"defUid": 2006,
+							"px": [2662,672],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_frontier_contrary_mary", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_frontier_contrary_mary"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "frontier_contrary_mary", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_contrary_mary"]
+								}] },
+								{ "__identifier": "voice_of", "__type": "String", "__value": "frontier_salt_line_loco", "__tile": null, "defUid": 1527994, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_salt_line_loco"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [3,42],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 21529,
+							"__worldY": 672,
+							"iid": "NpcSpawn-1528207",
+							"width": 28,
+							"height": 48,
+							"defUid": 2006,
+							"px": [57,672],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_frontier_humpty_dumper", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_frontier_humpty_dumper"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "frontier_humpty_dumper", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_humpty_dumper"]
+								}] },
+								{ "__identifier": "voice_of", "__type": "String", "__value": "frontier_salt_line_west_loco", "__tile": null, "defUid": 1527994, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_salt_line_west_loco"]
 								}] }
 							]
 						},
@@ -277911,6 +278128,36 @@
 								{ "__identifier": "facing", "__type": "String", "__value": "Left", "__tile": null, "defUid": 1513875, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Left"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [241,67],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 3868,
+							"__worldY": -11216,
+							"iid": "NpcSpawn-1528362",
+							"width": 28,
+							"height": 48,
+							"defUid": 2006,
+							"px": [3868,1072],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_frontier_anthony_thracite", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_frontier_anthony_thracite"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "frontier_anthony_thracite", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_anthony_thracite"]
+								}] },
+								{ "__identifier": "voice_of", "__type": "String", "__value": "frontier_high_line_loco", "__tile": null, "defUid": 1527994, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_high_line_loco"]
 								}] }
 							]
 						},

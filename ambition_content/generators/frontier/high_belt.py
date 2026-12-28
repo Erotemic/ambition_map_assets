@@ -155,6 +155,7 @@ def entities():
         *(rail_line.mail_crane(x, kind, DOWN) for x, kind in MAIL),
         *rail_line.train(LINE, rail_line.freight_surfaces(), places(), SPEED, DOWN),
         rail_line.person("ringold_starr", f"{LINE}_coach_1", WEST + 200, rail_line.FLOOR + DOWN, "Left"),
+        rail_line.voice("anthony_thracite", LINE, rail_line.LOCO, WEST, RAIL, rail_line.SHORTER),
         *(rail_line.loco_view(f"high_belt_{side}", x + tender, RAIL) for side, x in (("west", WEST), ("east", EAST))),
         start(RID, WEST - DECK + 200, PLATFORM),
     ])
