@@ -12,7 +12,7 @@
 - Inside, the racks of the warehouse are the way from the shop to the office
   over it and to the roof stair.
 - The HELP WANTED sign is on the pavement only while the vacancy is open
-  (`VACANCY`). The vacancy opens with the ninja village's rank, and stays open
+  (`VACANCY`). The vacancy opens at the end of Zorlack's story with his clan, and stays open
   until someone has the post (`business_vacancy_filled`).
 - Inside, the rooms join by their sides (Jon: a door goes into a building, not
   from room to room): the closet is west of the office, the dock is east of the
@@ -37,7 +37,9 @@ ROOMS_AT = {
     DOCK: ((-1952, -3760), (1792, 768)),
 }
 
-VACANCY = "world.flag_set ninja_village_rank_awarded and not world.flag_set business_vacancy_filled"
+#: Nothing sets `zorlack_clan_story_done` yet: it is for the end of his story with the clan
+#: (Jon, 2026-12-28: he is only in Pirates and Ninjas until much later).
+VACANCY = "world.flag_set zorlack_clan_story_done and not world.flag_set business_vacancy_filled"
 #: Zorlack has the post here until Slop Solutions asks for him (`slop.PROMOTED`).
 HIRED = "world.flag_set business_vacancy_filled and not world.flag_set business_zorlack_promoted"
 
