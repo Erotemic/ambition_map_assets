@@ -37,13 +37,9 @@ HATCH = 64
 
 #: Each surface of the train: its name, its x from the west end of the first coach, its
 #: top, its width, and the art that is drawn from it.
-#: The first coach is at 0, and an engine is at each end: the one in front
-#: works, whichever way the train goes. The one at the east end is `LOCO`.
+#: The first coach is at 0, and an engine is at each end (`LOCO`, `LOCO_WEST`):
+#: the one in front works, whichever way the train goes.
 SURFACES = (
-    ("engine_west", -254, 528, 230, "frontier_line_engine_west"),
-    ("engine_west_hatch", -252, 492, 56, "none"),
-    ("engine_west_cab", -414, 448, 150, "none"),
-    ("engine_west_boiler", -714, 528, 300, "none"),
     ("coach_1", 0, FLOOR, 608, "frontier_line_coach_1"),
     ("coach_1_roof", 6, ROOF, 548, "none"),
     ("coach_2", 608, FLOOR, 608, "frontier_line_coach_2"),
@@ -54,7 +50,15 @@ SURFACES = (
     ("box", 1744, ROOF, 480, "frontier_line_box"),
 )
 
-#: The locomotive at the east end of each train is a person
+#: The ordinary engine at the west end of the freight.
+ENGINE_WEST = (
+    ("engine_west", -254, 528, 230, "frontier_line_engine_west"),
+    ("engine_west_hatch", -252, 492, 56, "none"),
+    ("engine_west_cab", -414, 448, 150, "none"),
+    ("engine_west_boiler", -714, 528, 300, "none"),
+)
+
+#: The locomotive at each end of a passenger train is a person
 #: (`frontier_line_locomotives.py`), who stands up at each long stop. They wait
 #: until nobody is on them: `drop` or `crush` here changes that.
 LOCO = (
@@ -63,6 +67,10 @@ LOCO = (
     ("loco_boiler", 2533, 544, 194, "none"),
     ("loco_head", 2727, 527, 101, "none"),
 )
+#: The one at the west end is the same machine, in a mirror about the middle of
+#: the cars.
+CARS = 2224
+LOCO_WEST = tuple((name.replace("loco", "west_loco"), CARS - x - w, top, w, visual) for name, x, top, w, visual in LOCO)
 LOCO_RIDERS = "wait"
 #: The seconds of a stop that one needs, to stand up and to fold.
 STANDS_FROM = 9.5
@@ -84,15 +92,18 @@ SHORTER = 80
 
 def surfaces(line):
     """The surfaces of the line's train."""
-    return (*SURFACES, *((name, x, top, w, f"frontier_loco_{line.engine}" if visual == "loco" else visual)
-                         for name, x, top, w, visual in LOCO))
+    return (*pulled_by(line.engine_west, LOCO_WEST), *SURFACES, *pulled_by(line.engine, LOCO))
+
+
+def pulled_by(who, parts):
+    """A locomotive's surfaces, with the look of the person that it is."""
+    return tuple((name, x, top, w, f"frontier_loco_{who}" if visual == "loco" else visual)
+                 for name, x, top, w, visual in parts)
 
 
 def freight_surfaces():
-    west = [surface for surface in SURFACES if surface[0].startswith("engine_west")]
-    his = [(name, x - SHORTER, top, w, "frontier_loco_anthony_thracite" if visual == "loco" else visual)
-           for name, x, top, w, visual in LOCO]
-    return (*west, *FREIGHT_CARS, *his)
+    his = [(name, x - SHORTER, top, w, visual) for name, x, top, w, visual in pulled_by("anthony_thracite", LOCO)]
+    return (*ENGINE_WEST, *FREIGHT_CARS, *his)
 
 
 #: The stretches of the belt's stage, from west to east. The Number 9 is
@@ -132,8 +143,9 @@ class Line:
     name: str
     speed: int
     stops: tuple
-    #: Who pulls it (`_locomotive_liveries.py`).
+    #: Who pulls it east, and who pulls it west (`_locomotive_liveries.py`).
     engine: str
+    engine_west: str
 
     @property
     def begins(self):
@@ -154,9 +166,9 @@ class Line:
 
 
 LINES = (
-    Line("frontier_siding_line", 420, ((SIDING, None), (CINDER, 8), (DRY_DOCK, 14)), "tomas"),
-    Line("frontier_mesa_line", 600, ((DRY_DOCK, None), (RED_MESA, 8), (CAPITAL, 14)), "jack_nimble"),
-    Line("frontier_salt_line", 660, ((CAPITAL, None), (COPPER, 8), (SIDING_WEST, 6)), "contrary_mary"),
+    Line("frontier_siding_line", 420, ((SIDING, None), (CINDER, 8), (DRY_DOCK, 14)), "tomas", "miss_muffler"),
+    Line("frontier_mesa_line", 600, ((DRY_DOCK, None), (RED_MESA, 8), (CAPITAL, 14)), "jack_nimble", "georgie_porter"),
+    Line("frontier_salt_line", 660, ((CAPITAL, None), (COPPER, 8), (SIDING_WEST, 6)), "contrary_mary", "humpty_dumper"),
 )
 
 #: The Contrary Mary's box car hums (`mary_ride.py`).
@@ -219,7 +231,7 @@ def train(name, parts, places, speed, down=0):
             entity("KinematicPath", shown, y, 16, 16, name=f"{name} {part} path", id=f"{car}_path",
                    points=points, speed=speed, mode="Shuttle"),
             entity("MovingPlatform", shown, y, w, 16, id=car, name=f"{name} {part}", path_id=f"{car}_path",
-                   one_way=True, visual=LOOKS.get(car, visual), **(stands_up(name) if part.startswith("loco") else {})),
+                   one_way=True, visual=LOOKS.get(car, visual), **(stands_up(name, part) if "loco" in part else {})),
         ]
     return made
 
@@ -230,8 +242,9 @@ def trains(rid):
             for part in train(line.name, surfaces(line), line.places(), line.speed)]
 
 
-def stands_up(line):
-    return {"stands_up": f"{line}_loco transform robot_idle revert 3.2 {LOCO_RIDERS}"}
+def stands_up(line, part):
+    group = "west_loco" if part.startswith("west") else "loco"
+    return {"stands_up": f"{line}_{group} transform robot_idle revert 3.2 {LOCO_RIDERS}"}
 
 
 def runs():
@@ -240,7 +253,7 @@ def runs():
     for line in LINES:
         first = STRETCHES.index(line.begins) * WIDTH
         there = [(first + x, wait) for x, wait in line.places()]
-        made.append(timetable.Run(line.name, line.speed, (*there, *there[-2:0:-1]), (-714, 2828)))
+        made.append(timetable.Run(line.name, line.speed, (*there, *there[-2:0:-1]), (-604, 2828)))
     return made
 
 
@@ -268,10 +281,10 @@ def board(rid):
               for n, (line, way) in enumerate(leaving))]
 
 
-def loco_view(name, x, rail):
+def loco_view(name, x, rail, w=860):
     """Where the locomotive at `x` stands up, the view looks up: it is 600
     high on its feet."""
-    return entity("CameraZone", x - 160, 0, 860, rail, id=f"{name}_loco_view", name="the locomotive on its feet",
+    return entity("CameraZone", x - 160, 0, w, rail, id=f"{name}_loco_view", name="the locomotive on its feet",
                   mode="Default", priority=1, easing_hz=1.4, zoom=2.35, target_offset_y=-225.0)
 
 
@@ -279,7 +292,20 @@ def loco_views(rid):
     first = STRETCHES.index(rid) * WIDTH
     long_stops = [line for line in LINES for x, wait in line.places()
                   if wait >= STANDS_FROM and STRETCHES.index(line.begins) * WIDTH + x == first + STATIONS.get(rid, (0, 0, -1))[2]]
-    return [loco_view(rid, STATIONS[rid][2] + LOCO[0][1], RAIL)] if long_stops else []
+    east = [loco_view(rid, STATIONS[rid][2] + LOCO[0][1], RAIL)] if long_stops else []
+    return east + loco_views_west(rid)
+
+
+def loco_views_west(rid):
+    """The same at the west ends. The one there can stand in the stretch before
+    its station's."""
+    here, made = STRETCHES.index(rid) * WIDTH, []
+    ends = {STRETCHES.index(line.begins) * WIDTH + x for line in LINES for x, wait in line.places() if wait >= STANDS_FROM}
+    for at in sorted(ends):
+        x0, x1 = max(at - 740, here), min(at - 100, here + WIDTH)
+        if x1 - x0 > 200:
+            made.append(loco_view(f"{rid}_west", x0 - here + 160, RAIL, x1 - x0))
+    return made
 
 
 def person(who, car, x, floor, facing, **fields):
