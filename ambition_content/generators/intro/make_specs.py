@@ -408,12 +408,10 @@ def _residents_with_a_day():
 
 
 RESIDENTS = _residents_with_a_day()
-#: The mayor waits with Bob until their scene sends him home.
-WAITS_FOR_A_SCENE = {"npc_hobford_widdershins"}
 
 
 def npc(character, dialogue, prompt, x, floor, brain=None, w=32, h=48, present_when=None):
-    if brain in ("stand_still", "turn_to_visitors") and character in RESIDENTS - WAITS_FOR_A_SCENE:
+    if brain in ("stand_still", "turn_to_visitors") and character in RESIDENTS:
         raise SystemExit(f"{character} has a day in npc_lives.ron: a brain that stands still never gets there")
     fields = dict(character_id=character, prompt=prompt, dialogue_id=dialogue)
     if brain:
@@ -1167,7 +1165,7 @@ def lower_meadow():
         piece("hill_survey_station", w - 585, g - 112),
         npc("npc_bob", "bob_survey_meeting", "Talk to Bob", w - 500, g, brain="stand_still"),
         npc("npc_hobford_widdershins", "hobford_widdershins", "Talk to the mayor", w - 370, g,
-            brain="stand_still"),
+            brain="keeps_to_its_tasks"),
         *stake_board("lower_meadow_hobford", 180, g, "HOBFORD", "ACROSS THE FORD"),
         npc("npc_authority_soldier_female", "outpost_road_guard", "Talk to the trooper", 2520, g,
             brain="turn_to_visitors", present_when="world.flag_set intro_creator_dead"),
