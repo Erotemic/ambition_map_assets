@@ -728,7 +728,9 @@ def qed_studios():
         sign("qed_sign_sign_in", 255, floor - 120, "Guests sign in. Autographs by appointment.", 380),
         # The studio.
         ledge("anchor_desk", 780, floor - 56, 180),
-        resident("npc_will_force", "eureka_will_force", 1000, floor, h=74),
+        # East of the strip under the desk: that is a part of the desk and would
+        # cover his hooves.
+        resident("npc_will_force", "eureka_will_force", 1030, floor, h=83),
         walk("lighting_grid", g0, gy, g1 - g0),
         walk("production_walk", bx0, by, bx1 - bx0),
         entity("ChestSpawn", 1120, gy - 58, 76, 58, name="a box of spare bow ties", reward="currency:40"),
