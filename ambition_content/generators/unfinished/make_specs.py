@@ -355,8 +355,8 @@ def mara_tavern():
         resident("npc_mara_elara", "mara_elara", 610, g, facing="Left"),
         *mayor("tavern", 610, g, 662),
         # The regulars: two more of Mara Voss, and one more of Mara Vance.
-        resident("npc_mara_voss", "mara_voss", 250, g),
-        resident("npc_mara_voss", "mara_voss_other", 400, g, facing="Left"),
+        resident("npc_mara_voss", "mara_voss", 250, g, id="mara_voss_with_the_wrench"),
+        resident("npc_mara_voss", "mara_voss_other", 400, g, facing="Left", id="mara_voss_with_the_other_wrench"),
         resident("npc_mara_vance", "mara_vance", 520, g),
         sign("tavern_sign_menu", 900, 226, "TODAY: STEW. TOMORROW: STEW (RESILIENT).", 400),
     ]
@@ -403,11 +403,12 @@ def main(argv):
         return 0
     if code := ensure_world(WORLD, UID_OFFSET):
         return code
-    # A world made from the sandbox's defs has no `facing` on its people and no
-    # `dangerous` level field.
-    code, out = run("def", "update-entity", "NpcSpawn", str(WORLD), "--add-field", "facing:String:", "--in-place")
-    if code and "already" not in out:
-        return code
+    # A world made from the sandbox's defs has no `facing` or `id` on its people and
+    # no `dangerous` level field.
+    for field in ("facing", "id"):
+        code, out = run("def", "update-entity", "NpcSpawn", str(WORLD), "--add-field", f"{field}:String:", "--in-place")
+        if code and "already" not in out:
+            return code
     code, out = run("level", "add-field-def", "dangerous", "--type", "Bool", "--default", "false", "--doc",
                     "Out of town: an NPC on the player's side joins the player's fights here (RoomMetadata::dangerous).",
                     str(WORLD), "--in-place")
