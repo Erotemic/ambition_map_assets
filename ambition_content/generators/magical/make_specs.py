@@ -427,7 +427,7 @@ def square():
         # magic dimension"): tea outside the bakery, Helmfoot minding the well,
         # Fan Belly calling the loaves.
         resident("teapot", "magical_teapot", 1250, FLOOR, w=27, h=43),
-        resident("teacup", "magical_teacup", 1310, FLOOR, w=27, h=28),
+        resident("teacup", "magical_teacup", 1310, FLOOR, w=27, h=28, facing="Left"),
         resident("helmfoot", "magical_helmfoot", 1730, FLOOR, w=32, h=49),
         resident("fan_belly", "magical_fan_belly", 2240, FLOOR, w=38, h=54),
         # Mary-O's own Solid Snake, off duty in town (it wanders, as it does

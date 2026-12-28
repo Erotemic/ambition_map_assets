@@ -368,7 +368,7 @@ def cellar():
         *[art("rope", x, g, n) for n, x in enumerate((1130, 690))],
         door("cellar_stair", "up to the State Gallery", 1480, g, GALLERY, "gallery_cellar_door"),
         start(rid, 1420, g),
-        resident("npc_springtime_frith", "springtime_frith", 960, g),
+        resident("npc_springtime_frith", "springtime_frith", 960, g, facing="Left"),
         resident("npc_springtime_smudge", "springtime_smudge", 290, g),
         *notice("sign_show", 1388, 200, "EXHIBITION OF UNACCEPTABLE ART"),
         *notice("sign_show_low", 1388, 240, "Extended again, by popular disgust."),
