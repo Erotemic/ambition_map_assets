@@ -824,7 +824,7 @@ def inn_dressing(floor):
         put("tall_clock", 178, 0, 28, 92),
         put("keys", 262, 112, 72, 54),
         put("desk", 232, 0, 128, 44),
-        put("desk_things", 290, 44, 52, 26),
+        put("desk_things", 234, 44, 52, 26),
         put("linen_chest", 368, 0, 80, 64),
         # The gallery, and the doors on it.
         *[put(f"flat_door_{color}", x, 128, 64, 104) for color, x in (("blue", 1008), ("green", 1100), ("red", 1190))],

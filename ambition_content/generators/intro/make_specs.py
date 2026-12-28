@@ -101,6 +101,14 @@ HALL_TOMB = "hall_barrow_king_tomb"
 HALL_DOOR = "hall_to_barrow_king"
 HALL_TOMB_ENTRY = "hall_barrow_king_return"
 HALL_KING = "hall.barrow_king"
+#: The salt mine's boss, and its practice copy.
+SLUG_ENCOUNTER = "intro_salt_run_great_slug"
+HALL_SLUG = "hall_great_puppy_slug_cavern"
+HALL_SLUG_DOOR = "hall_to_great_puppy_slug"
+HALL_SLUG_ENTRY = "hall_great_puppy_slug_return"
+HALL_SLUG_BOSS = "hall.great_puppy_slug"
+#: Its body: 244 long, 64 tall (`great_puppy_slug.py`).
+SLUG_W, SLUG_H = 244, 64
 MOUNTAIN_ASCENT = "fantasy_mountain_ascent"
 MOUNTAIN_PASS = "fantasy_mountain_pass"
 MOUNTAIN_SHELTER = "fantasy_mountain_shelter"
@@ -296,6 +304,7 @@ ROOMS_AT = {
             (CHOIR_W, CHOIR_H)),
     CISTERN: ((TALLY_X + TALLY_W + ROYAL_W, TALLY_Y + TALLY_FLOOR - ROYAL_FLOOR), (CISTERN_W, CISTERN_H)),
     HALL_TOMB: ((1792, 0), (ROYAL_W, ROYAL_H)),
+    HALL_SLUG: ((17008, 0), (1280, 576)),
     MOUNTAIN_ASCENT: ((-2400, 1344), (2080, 1024)),
     MOUNTAIN_PASS: ((-4448, 1024), (2048, 640)),
     MOUNTAIN_SHELTER: ((-3904, 1664), (1152, 480)),
@@ -2398,6 +2407,57 @@ def salt_adit():
                  extra=MINE_LIGHT)
 
 
+def slug_boss(encounter, x, floor, **fields):
+    return entity("BossSpawn", x - SLUG_W // 2, floor - SLUG_H, SLUG_W, SLUG_H, name="Great Puppy Slug",
+                  brain="PhaseScript:great_puppy_slug", encounter_id=encounter, **fields)
+
+
+def hall_slug_cavern():
+    """The brine cavern of the hall: its own slug and a door back."""
+    at, (w, h) = ROOMS_AT[HALL_SLUG]
+    g = 496
+    e = chamber_shell(w, h, None, None, None) + [
+        solid("cavern_floor", 0, g, w, h - g),
+        slug_boss(HALL_SLUG_BOSS, 780, g),
+        *[entity("BreakablePogoOrb", x, g - 62, 64, 54, name=f"hall salt crystal {n}", max_hp=2,
+                 respawn="AfterSeconds:4.0", look="noodle_terrain_sugar_crystal_cluster")
+          for n, x in enumerate((360, 1100), start=1)],
+        *[house_prop("history_salt_slabs", x, g, 60, 32, name=f"hall cut salt {n}") for n, x in enumerate((240, 1180))],
+        torch("hall_slug_door_lamp", 80, g - 150),
+        torch("hall_slug_cavern_light", 620, g - 190, 380),
+        torch("hall_slug_east_light", 1060, g - 160, 300),
+        door(HALL_SLUG_ENTRY, "back to the hall", 48, g, HALL, HALL_SLUG_DOOR),
+        start(HALL_SLUG, 150, g),
+    ]
+    return HALL_SLUG, room(HALL_SLUG, e, at=at, size=(w, h), biome="cave", music="vault_in_the_dark",
+                           bg="#0c0a08", title="THE GREAT PUPPY SLUG (PRACTICE)", generator=GENERATOR,
+                           extra=TOMB_LIGHT + "\n    practice: true,")
+
+
+HALL_SLUG_YAML = f"""level_id: {HALL}
+entities:
+  - type: LoadingZone
+    px: [498, 240]
+    size: [48, 96]
+    fields:
+      id: {HALL_SLUG_DOOR}
+      name: "to the Great Puppy Slug"
+      activation: Door
+      target_room: {HALL_SLUG}
+      target_zone: {HALL_SLUG_ENTRY}
+      bidirectional: true
+  - type: Switch
+    px: [547, 304]
+    size: [24, 32]
+    fields:
+      id: hall_great_puppy_slug_life_switch
+      name: "Great Puppy Slug life switch"
+      prompt: "Revive or defeat the Great Puppy Slug"
+      target_encounter: {HALL_SLUG_BOSS}
+      action: BossLife
+"""
+
+
 def salt_run():
     """The salt workings under the foothills, with an old miners' way out."""
     rid = SALT_RUN
@@ -2466,11 +2526,12 @@ def salt_run():
         *[part for n, (x, y) in enumerate(LAMPS) for part in lamp(n, x, y, next(top for a, b, top in RUN_FLOOR if a <= x < b))],
         entity("PickupSpawn", 3920, 400 - 28, 24, 24, name="a lost wage packet", kind="currency:30"),
         *[ledge(f"root_board_{n}", a, top, b - a) for n, (a, b, top) in enumerate(ROOTS)],
-        # The brine cavern. Its slug is the mine's big beast: it crawls the
-        # floor, the walls and the roof, and a hit knocks it off them.
+        # The brine cavern. Its slug is the mine's boss: it crawls to and fro
+        # on the cavern's floor, and it is back when Scout rests, as the
+        # strongbox behind it is. No wall shuts for the fight: the adventurers
+        # come through here too, and a wall could shut someone out.
         torch("salt_run_cavern_light", BRINE_CAVERN[0] + 40, 400 - 150, 300),
-        entity("EnemySpawn", 4290, 400 - 64, 144, 64, name="salt_run_great_slug", character_id="great_puppy_slug",
-               respawn="OnRoomReenter"),
+        slug_boss(SLUG_ENCOUNTER, 4450, 400, respawn="OnRest"),
         # Up the crystals to the shelf under the roof: the salt-cutters'
         # cache, a health cell in a brine jar.
         *[entity("BreakablePogoOrb", x, top, 64, 54, name=f"salt crystal {n}", max_hp=2,
@@ -4285,7 +4346,7 @@ ROOMS = {
     VIADUCT: viaduct, MEADOW: meadow, LOW_MEADOW: lower_meadow, WOODS: woods, VILLAGE: village, GUILD: guild_room,
     MILLSTREAM: millstream, DOWNTOWN: downtown, FALLS: headwaters,
     **{rid: lambda rid=rid: river_reach(rid) for rid in (UPPER_RIVER, MILL_RACE, LOWER_RIVER)},
-    SALT_ADIT: salt_adit, IRON_MINE: iron_mine, WORKSHOP: workshop, MARKET: market, UNDER_TOWN: culvert, SALT_RUN: salt_run,
+    SALT_ADIT: salt_adit, IRON_MINE: iron_mine, WORKSHOP: workshop, MARKET: market, UNDER_TOWN: culvert, SALT_RUN: salt_run, HALL_SLUG: hall_slug_cavern,
 }
 
 
@@ -4318,9 +4379,13 @@ def main(argv):
         raise SystemExit(f"--relayout names no room of this generator: {sorted(unknown)}")
     # A room can move to a different world between generator runs.
     owners = worlds_for_levels((path.stem for path in made), sorted(WORLDS.glob("*.ldtk")))
+    # The hall's door goes in first: the check of its cavern asks for it.
+    if not selected or HALL_SLUG in selected:
+        if code := add_entities(HALL_SLUG_YAML, HALL_OF_BOSSES_LDTK, SPEC_OUT / "hall_great_puppy_slug.yaml", unless="hall_great_puppy_slug_life_switch"):
+            return code
     batches = {}
     for path in made:
-        default = HALL_OF_BOSSES_LDTK if path.stem == HALL_TOMB else WORLD_LDTK
+        default = HALL_OF_BOSSES_LDTK if path.stem in (HALL_TOMB, HALL_SLUG) else WORLD_LDTK
         world = owners.setdefault(path.stem, default)
         batches.setdefault(world, []).append(path)
     for world, paths in batches.items():
