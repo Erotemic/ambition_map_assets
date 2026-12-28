@@ -197,7 +197,7 @@ KEEPERS = {
 FLATS = {
     "arcade_lodging": (1, "blue", "paper", ("landlady", "nell", "rima"), (("tall_clock", 470, 0, 28, 92),)),
     "cliff_block_0_0": (-1, "red", "public", ("clothier", "tare"), (("dress_form", 330, 0, 32, 70), ("sacks", 392, 0, 62, 36))),
-    "cliff_block_0_1": (1, "green", "clay", ("tinsmith",), (("work_bench", 200, 0, 112, 44), ("pans", 210, 96, 104, 62), ("palm", 360, 0, 44, 84))),
+    "cliff_block_0_1": (1, "green", "clay", ("tinsmith",), (("work_bench", 200, 0, 112, 44), ("pans", 176, 96, 104, 62), ("palm", 360, 0, 44, 84))),
     "cliff_block_0_2": (-1, "green", "paper", ("shopkeeper",), (("papers", 200, 0, 44, 60), ("bench", 280, 0, 96, 36), ("palm", 420, 0, 44, 84))),
     "cliff_block_1_0": (-1, "blue", "public", ("merritt",), (("tack_box", 200, 0, 48, 64), ("tack_box", 254, 0, 48, 64), ("bench", 340, 0, 96, 36))),
     "ward_1_upper_house": (-1, "red", "paper", ("bookseller",), (("papers", 200, 0, 44, 60), ("papers", 252, 0, 44, 60), ("papers", 304, 0, 44, 60), ("desk", 370, 0, 128, 44))),

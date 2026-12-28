@@ -375,13 +375,14 @@ def stock(key):
     if key in ("hobford_plough", "brackenford_inn"):
         is_plough = key == "hobford_plough"
         table = g - 46
-        bar = g - 58
+        bar = g - 36
         hearth_x = 889 if is_plough else 985
         table_x = 283 if is_plough else 327
         stool_height = 24 if is_plough else 38
         rooms = [
             *hearth(key, hearth_x, 156 if is_plough else 115, 172 if is_plough else 126),
-            furniture(f"{key}_bar", 667, 163, bar, counter=True),
+            # The Plough's bar begins where the party's stools end.
+            furniture(f"{key}_bar", *((728, 104) if is_plough else (667, 163)), bar, counter=True),
             furniture(f"{key}_table", table_x, 118, table),
             prop("port_tavern_stool", table_x - 30, g, 31, stool_height,
                  name="inn_common_stool_left" if is_plough else None, structure=is_plough),
@@ -389,7 +390,7 @@ def stock(key):
                  name="inn_common_stool_right" if is_plough else None, structure=is_plough),
             prop("port_tavern_meal", table_x + 24, table, 65, 19),
             furnishing(f"{key}_cask", "moor_inn_cask", 839, 43, 43),
-            furnishing(f"{key}_beer_mug", "port_tavern_mug", 690, 19, 20, bar),
+            furnishing(f"{key}_beer_mug", "port_tavern_mug", 734 if is_plough else 690, 19, 20, bar),
             lamp(f"{key}_fire", hearth_x + (78 if is_plough else 57), 303),
         ]
         if is_plough:
@@ -420,7 +421,7 @@ def stock(key):
                 # The adventurers meet at the table during the day and in the evening.
                 *inn_adventurer("one", "npc_fantasy_knight", "fantasy_knight", "Talk to Sir Cumference", 930),
                 *inn_adventurer("two", "npc_hobford_gordon", "hobford_gordon", "Talk to Gordon", 232, h=48),
-                *inn_adventurer("three", "npc_hobford_duckworth", "hobford_duckworth", "Talk to Duckworth", 735, w=36, h=58),
+                *inn_adventurer("three", "npc_hobford_duckworth", "hobford_duckworth", "Talk to Duckworth", 700, w=36, h=58),
                 *inn_adventurer("four", "npc_hobford_cricket", "hobford_cricket", "Talk to Cricket", 874),
                 *inn_adventurer("five", "npc_hobford_jean_claude", "hobford_jean_claude", "Talk to Jean-Claude", 1004),
                 resident("dwarf_wayfarer", "fantasy_plough_visitor", "Talk to the wayfarer", 337, h=51),
@@ -458,7 +459,7 @@ def stock(key):
             lamp("weather_desk_lamp", 485, 247),
         ]
     if key == "hobford_guild_reception":
-        desk = g - 48
+        desk = g - 36
         return [
             prop("hill_guild_banner_blue", 278, 243, 41, 112, flip_y=True),
             prop("hill_guild_banner_red", 795, 243, 41, 112, flip_y=True),
@@ -539,7 +540,7 @@ def stock(key):
             lamp("barracks_stove_light", 928, 300), lamp("barracks_bunk_light", 360, 180), lamp("barracks_radio_light", 1050, 250),
         ]
     if key == "clearing_gate_office":
-        desk = g - 48
+        desk = g - 36
         return [
             furniture("gate_office_counter", 420, 222, desk, counter=True),
             prop("hill_guild_register", 483, desk, 61, 28),
@@ -547,10 +548,10 @@ def stock(key):
             prop("hill_oil_crate", 778, g, 45, 45),
             prop("hill_battery_crate", 825, g, 42, 42),
             furnishing("office_green_jar", "ceramic_green_stoneware_jar", 221, 36, 39),
-            resident("dwarf_guard", "fantasy_customs_clerk", "Talk to the freight clerk", 674, w=38, h=55),
+            resident("dwarf_guard", "fantasy_customs_clerk", "Talk to the freight clerk", 596, w=38, h=55),
         ]
     if key == "brackenford_cottage":
-        counter = g - 48
+        counter = g - 36
         return [
             prop("fantasy_textile_rack", 351, g, 177, 116),
             furniture("nell_sales_counter", 608, 203, counter, counter=True),

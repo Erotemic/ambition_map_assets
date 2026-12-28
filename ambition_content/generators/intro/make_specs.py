@@ -4019,7 +4019,7 @@ def slatewater():
         object_art("fantasy_trestle", 929, g, 106, 58),
         object_art("fantasy_strata", 1010, g, 95, 74),
         object_art("fantasy_strata", 1144, g, 112, 86),
-        object_art("fantasy_service_counter", 1280, g, 168, 54),
+        object_art("fantasy_service_counter", 1280, g, 168, 26),
         object_art("fantasy_strata", 1584, g, 160, 124),
         *grass("quarry", ((245, g), (514, g), (1056, g), (1720, g))),
         npc("kobold_miner", "fantasy_slatewater_miner", "Talk to the miner", 1104, g, w=35, h=42),

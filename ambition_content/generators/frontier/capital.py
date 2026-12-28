@@ -117,7 +117,7 @@ def market():
         resident("npc_capital_vendor", "capital_vendor", 632, FLOOR, brain="walks_to_town", w=32, h=62),
         mark("market_rima", 632),
         mark("market_rima_oven", 545),
-        mark("market_rima_counter", 690),
+        mark("market_rima_counter", 724),
         resident("npc_galwah", "capital_galwah", 970, WALK, w=32, h=65),
         entity("DebugLabel", 970, WALK - 24, 1, 1, name="market_galwah", text=""),
         resident("npc_capital_doctor", "capital_doctor", 2300, FLOOR, w=36, h=65, present_when="not world.flag_set west_doctor_out"),
