@@ -115,6 +115,8 @@ BALCONY, BRACKET, ROOF = 128, 224, 288
 CLOCK_WALKS = (128, 256, 384)
 CLOCK_EAVE = 560
 TAVERN_HOUSE = 2
+#: Voss of the clocks, at the gate with the Warden.
+GATE_VOSS = 400
 #: The Light.
 LIGHT_CLIFF = 1200
 LIGHT_GALLERY = 832
@@ -301,21 +303,22 @@ def mara_town():
         ledge("works_step", x0 - 96, g - 112, 80),
         ledge("works_deck", x0, g - 224, x1 - x0),
         door("mara_town_tavern_door", "into the Copper Cog", HOUSES[TAVERN_HOUSE] - 116, g, TAVERN, "mara_tavern_door"),
-        # Everyone who lives here.
+        # Everyone who lives here. Two who talk stand 56 to 110 apart and look
+        # at each other (`overheard.ron`).
         resident("npc_mara_warden", "mara_warden", 320, g),
-        resident("npc_mara_voss", "mara_voss", HOUSES[0] + 60, g),
-        resident("npc_mara_vance", "mara_vance", HOUSES[1] + 60, g),
-        resident("npc_mara_subclause", "mara_subclause", clock + 70, g, w=28, h=40),
+        resident("npc_mara_voss", "mara_voss", GATE_VOSS, g, facing="Left"),
+        resident("npc_mara_vance", "mara_vance", HOUSES[1] + 60, g, facing="Left"),
+        resident("npc_mara_subclause", "mara_subclause", HOUSES[1] - 24, g, w=28, h=40),
         resident("npc_mara_voss", "mara_voss_other", HOUSES[3] + 60, g),
         resident("npc_mara_voss", "mara_voss_pencils", HOUSES[4] + 60, g),
-        *mayor("gate", 320, g, 372),
-        *mayor("clocks", HOUSES[0] + 60, g, HOUSES[0] + 8),
-        *mayor("library", HOUSES[1] + 60, g, HOUSES[1] + 8),
+        *mayor("gate", 320, g, 268),
+        *mayor("clocks", GATE_VOSS, g, GATE_VOSS - 52),
+        *mayor("library", HOUSES[1] + 60, g, HOUSES[1] + 108),
         *mayor("gears", HOUSES[3] + 60, g, HOUSES[3] + 8),
         # The three agents visit, each on a day of their own and all on the sixth.
-        resident("npc_clause", "mara_visit_clause", clock + 160, g, present_when=on_days(1, 6)),
-        resident("npc_geppetto", "mara_visit_geppetto", HOUSES[1] + 150, g, present_when=on_days(3, 6)),
-        resident("npc_unfinished_wren", "mara_visit_wren", HOUSES[3] + 150, g, present_when=on_days(*WREN_VISITS)),
+        resident("npc_clause", "mara_visit_clause", HOUSES[1] - 112, g, present_when=on_days(1, 6)),
+        resident("npc_geppetto", "mara_visit_geppetto", HOUSES[1] + 150, g, facing="Left", present_when=on_days(3, 6)),
+        resident("npc_unfinished_wren", "mara_visit_wren", HOUSES[3] + 150, g, facing="Left", present_when=on_days(*WREN_VISITS)),
         sign("mara_sign_gate", 200, g - 264, "MARA TOWN", 160),
         sign("mara_sign_population", 200, g - 211, "POP.: MARA", 150),
         sign("mara_sign_0", HOUSES[0], g - 154, "VOSS & VANCE. CLOCKS AND GEARS.", 340),
@@ -349,11 +352,11 @@ def mara_tavern():
         start(rid, 150, g),
         *[covered(f"tavern_table_{n}", x - 70, x + 70, g - 48) for n, x in enumerate((300, 560))],
         covered("tavern_bar", 748, 1212, g - 48),
-        resident("npc_mara_elara", "mara_elara", 700, g),
-        *mayor("tavern", 700, g, 648),
+        resident("npc_mara_elara", "mara_elara", 610, g, facing="Left"),
+        *mayor("tavern", 610, g, 662),
         # The regulars: two more of Mara Voss, and one more of Mara Vance.
         resident("npc_mara_voss", "mara_voss", 250, g),
-        resident("npc_mara_voss", "mara_voss_other", 400, g),
+        resident("npc_mara_voss", "mara_voss_other", 400, g, facing="Left"),
         resident("npc_mara_vance", "mara_vance", 520, g),
         sign("tavern_sign_menu", 900, 226, "TODAY: STEW. TOMORROW: STEW (RESILIENT).", 400),
     ]
@@ -374,7 +377,7 @@ def mara_light():
         *[ledge(f"light_climb_{n}", left, top, 100) for n, (left, top) in enumerate(LIGHT_CLIMB)],
         covered("light_gallery", x - 104, x + 104, g - LIGHT_GALLERY),
         chest("the oil money", "currency:60", x + 22, g - LIGHT_GALLERY),
-        resident("npc_mara_elias", "mara_elias", 470, g),
+        resident("npc_mara_elias", "mara_elias", 470, g, facing="Left"),
         *mayor("light", 470, g, 522),
         resident("npc_mara_warden", "mara_warden_of_the_light", 390, g),
         sign("light_sign_keeper", 860, g - 124, "THE KEEPER IS IN", 200),
@@ -400,7 +403,11 @@ def main(argv):
         return 0
     if code := ensure_world(WORLD, UID_OFFSET):
         return code
-    # A world made from the sandbox's defs has no `dangerous` level field.
+    # A world made from the sandbox's defs has no `facing` on its people and no
+    # `dangerous` level field.
+    code, out = run("def", "update-entity", "NpcSpawn", str(WORLD), "--add-field", "facing:String:", "--in-place")
+    if code and "already" not in out:
+        return code
     code, out = run("level", "add-field-def", "dangerous", "--type", "Bool", "--default", "false", "--doc",
                     "Out of town: an NPC on the player's side joins the player's fights here (RoomMetadata::dangerous).",
                     str(WORLD), "--in-place")
