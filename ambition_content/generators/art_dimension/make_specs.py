@@ -564,7 +564,7 @@ def stacks():
         enemy(rid, 2, "red_herring", 2200, FLOOR - 260),
         enemy(rid, 3, "bookworm", 2300, FLOOR),
         sign("stacks_sign_gun", 2300, FLOOR - 240, "CHEKHOV'S HOOK: a gun goes here in act one", 420),
-        resident("npc_art_agatha_christly", "art_agatha_christly", 2480, FLOOR, h=62),
+        resident("npc_art_agatha_grizzly", "art_agatha_grizzly", 2480, FLOOR, h=62),
         prop_at("quill_lamp_2", "art_quill_lamp", 2620, FLOOR, 48, 192),
     ]
     return build(rid, e, "THE STORY STACKS: it was a dark and stormy night", music=STACKS_MUSIC, biome="art_stacks",
