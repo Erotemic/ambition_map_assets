@@ -60,12 +60,19 @@ LOCO = (
     ("loco_head", 2727, 527, 101, "none"),
 )
 #: The one at the west end is the same machine, in a mirror about the middle of
-#: the cars.
+#: the cars. On a line with one locomotive (`turning`), it is the same person,
+#: who has gone round to that end.
 CARS = 2224
 LOCO_WEST = tuple((name.replace("loco", "west_loco"), CARS - x - w, top, w, visual) for name, x, top, w, visual in LOCO)
 LOCO_RIDERS = "wait"
 #: The seconds of a stop that one needs, to stand up and to fold.
 STANDS_FROM = 9.5
+#: How long the one locomotive of a train is at a stop before it goes to the
+#: other end: it stands up, and there is time for a word. Those who are still
+#: on it when it must go fall off.
+TURNS_AFTER = 6.5
+#: What it needs at the other end, to fold and make steam.
+TURNED_BEFORE = 5.0
 
 #: Anthony Thracite's cars, from the west end of the first, and his own place.
 #: His train goes round the High Belt (`high_belt.py`).
@@ -83,7 +90,10 @@ SHORTER = 80
 
 
 def surfaces(line):
-    """The surfaces of the line's train."""
+    """The surfaces of the line's train, without a locomotive that goes round it
+    (`turning`)."""
+    if line.engine_west is None:
+        return SURFACES
     return (*pulled_by(line.engine_west, LOCO_WEST), *SURFACES, *pulled_by(line.engine, LOCO))
 
 
@@ -136,8 +146,10 @@ class Line:
     speed: int
     stops: tuple
     #: Who pulls it east, and who pulls it west (`_locomotive_liveries.py`).
+    #: With nobody for the west, the one gets up at each end of the line and
+    #: walks to the other end of the train.
     engine: str
-    engine_west: str
+    engine_west: str | None = None
 
     @property
     def begins(self):
@@ -158,7 +170,7 @@ class Line:
 
 
 LINES = (
-    Line("frontier_siding_line", 420, ((SIDING, None), (CINDER, 8), (DRY_DOCK, 14)), "tomas", "miss_muffler"),
+    Line("frontier_siding_line", 420, ((SIDING, None), (CINDER, 8), (DRY_DOCK, 24)), "tomas"),
     Line("frontier_mesa_line", 600, ((DRY_DOCK, None), (RED_MESA, 8), (CAPITAL, 14)), "jack_nimble", "georgie_porter"),
     Line("frontier_salt_line", 660, ((CAPITAL, None), (COPPER, 8), (SIDING_WEST, 6)), "contrary_mary", "humpty_dumper"),
 )
@@ -228,10 +240,42 @@ def train(name, parts, places, speed, down=0):
     return made
 
 
+def turning(line):
+    """The one locomotive of the line's train, which goes round it at each end of
+    the line. Its way is a loop: out at the east end of the cars, on foot along
+    them, and back at the west end. The loop takes as long as the way of the
+    cars, so they leave together."""
+    made, places = [], line.places()
+    for part, x, top, w, visual in pulled_by(line.engine, LOCO):
+        car, y = f"{line.name}_{part}", top + 8
+        other = CARS - x - w
+        walk = (x - other) / line.speed + line.speed / ACCELERATION
+
+        def end(at, wait, first, then):
+            rest = wait - TURNS_AFTER - walk
+            if rest < TURNED_BEFORE:
+                raise SystemExit(f"{line.name}: {line.engine} has {rest:.1f} s to fold after the walk, and needs {TURNED_BEFORE}")
+            return [(at + first, TURNS_AFTER), (at + then, round(rest, 6))]
+
+        middle = places[1:-1]
+        legs = [*end(*places[0], other, x), *((at + x, wait) for at, wait in middle),
+                *end(*places[-1], x, other), *((at + other, wait) for at, wait in reversed(middle))]
+        walks = (0, len(middle) + 2)
+        shown = places[0][0] + x
+        made += [
+            entity("KinematicPath", shown, top, 16, 16, name=f"{line.name} {part} path", id=f"{car}_path",
+                   points=";".join(f"{at + w // 2},{y},{wait}" for at, wait in legs), speed=line.speed, mode="Timetable"),
+            entity("MovingPlatform", shown, top, w, 16, id=car, name=f"{line.name} {part}", path_id=f"{car}_path", one_way=True,
+                   visual=visual, stands_up=f"{stands_up(line.name, part)['stands_up']} robot_walk {','.join(map(str, walks))}"),
+        ]
+    return made
+
+
 def trains(rid):
     """The trains of the lines that begin in the stretch."""
     return [part for line in LINES if line.begins == rid
-            for part in train(line.name, surfaces(line), line.places(), line.speed)]
+            for part in (*train(line.name, surfaces(line), line.places(), line.speed),
+                         *(turning(line) if line.engine_west is None else ()))]
 
 
 def stands_up(line, part):
@@ -296,7 +340,8 @@ def loco_views_west(rid):
     ends = {STRETCHES.index(line.begins) * WIDTH + x for line in LINES for x, wait in line.places() if wait >= STANDS_FROM}
     for at in sorted(ends):
         x0, x1 = max(at - 740, here), min(at - 100, here + WIDTH)
-        if x1 - x0 > 200:
+        # The end of the platform sees it too, from the next stretch.
+        if x1 - x0 > 60:
             made.append(loco_view(f"{rid}_west", x0 - here + 160, RAIL, x1 - x0))
     return made
 
@@ -328,7 +373,9 @@ def passengers(rid):
         for who, along, facing in PASSENGERS[line.name]:
             made.append(person(who, f"{line.name}_coach_1", coach + along, FLOOR, facing, pose="chair_sit_idle"))
         made.append(person(CONDUCTORS[line.name], f"{line.name}_coach_2", coach + 608 + 110, FLOOR, "Left"))
-        made += [voice(line.engine, line.name, LOCO, coach, RAIL), voice(line.engine_west, line.name, LOCO_WEST, coach, RAIL)]
+        made.append(voice(line.engine, line.name, LOCO, coach, RAIL))
+        if line.engine_west is not None:
+            made.append(voice(line.engine_west, line.name, LOCO_WEST, coach, RAIL))
     return made
 
 
