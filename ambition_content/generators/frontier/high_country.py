@@ -53,8 +53,11 @@ TUNNEL = (CANYON[1], 1280, 3760, LOW)
 CHAMBER = (3760, 1008, 4720, LOW)
 CHIMNEY = (4176, 448, 4304, CHAMBER[1])
 HOLE = (4176, LOW, 4304, HEIGHT)
-STILL = (5040, 1184, 5632, LOW)
+#: The Void Cave: the tear goes up its wall from the outcrop.
+STILL = (5040, 832, 5632, LOW)
 CACHE = (544, 1296, CANYON[0], LOW)
+#: Until Fia takes it, the void is here.
+UNTOUCHED = "not world.flag_set west_fia_touched"
 HOLLOWS = (
     TUNNEL, CHAMBER, CHIMNEY, HOLE, (CHAMBER[2], 1296, STILL[0], LOW), STILL, (STILL[2], 1280, 5760, LOW), CACHE,
     # The spring.
@@ -147,7 +150,12 @@ def flume():
 def place():
     return [
         prop("table_arch", "frontier_high_arch", 3264, TABLE - 384, 640, 384),
-        prop("still_outcrop", "frontier_high_outcrop", 5264, LOW - 168, 176, 168, present_when="not world.flag_set west_fia_touched"),
+        # Behind the outcrop, the tear; in front of it, and on each way in, a few loose quads.
+        prop("void_tear", "void.tear", STILL[0], STILL[1], STILL[2] - STILL[0], LOW - STILL[1], present_when=UNTOUCHED),
+        prop("still_outcrop", "frontier_high_outcrop", 5264, LOW - 168, 176, 168, present_when=UNTOUCHED),
+        prop("void_motes_west", "void.motes", 4736, 1300, 288, 116, present_when=UNTOUCHED),
+        prop("void_motes_east", "void.motes", STILL[2] - 32, 1284, 150, 132, present_when=UNTOUCHED),
+        prop("void_motes_front", "void.motes", 5180, 1180, 340, 236, present_when=UNTOUCHED),
         prop("empty_outcrop", "frontier_high_outcrop_empty", 5264, LOW - 168, 176, 168, present_when="world.flag_set west_fia_touched"),
         entity("WaterVolume", 4432, 1432, 192, 24, id="high_spring", name="the spring"),
         entity("WaterVolume", 8304, 984, 400, 24, id="high_tinaja", name="a pool that the rain left"),
@@ -169,6 +177,8 @@ def place():
         entity("NpcSpawn", 7200, 1232 - 100, 128, 100, character_id="strandbeest", brain_override="townsfolk_roam"),
         # In the dry bed, between the road and the railway, where no one looks.
         resident("sasquatch", "frontier_sasquatch", 6900, 1296, w=66, h=116),
+        entity("CameraZone", STILL[0] - 16, STILL[1], STILL[2] - STILL[0] + 32, LOW - STILL[1], id="void_cave_view", name="the tear, to its top",
+               mode="Default", priority=1, easing_hz=1.2, zoom=1.9, target_offset_y=-150.0),
         sign("high_sign_canyon", 330, WEST - 190, "HIGH ROAD TO THE CAPITAL. HOLD YOUR HAT.", 400),
         sign("high_sign_table", 4240, 448 - 190, "CHIMNEY. RED MESA IS AT THE BOTTOM OF IT.", 400),
         sign("high_sign_flume", 5560, TABLE - 280, "CITY WATER. WALK ON THE BOARDS, NOT IN IT.", 420),
