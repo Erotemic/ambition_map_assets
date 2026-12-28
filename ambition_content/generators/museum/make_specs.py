@@ -196,7 +196,7 @@ def procession(w, floor):
         ("tailors", "II. Coat and tool belt", puppet, puppet),
         ("satchels", "III. Satchels", "2026-07-12  GPT-5.6", "2026-07-12  GPT-5.6"),
         ("ivory", "IV. White coat and wrench", "2026-09-05  GPT-6 Astra", "2026-10-05  Opus 5.5"),
-        ("stride", "V. In step", "2026-10-25  Opus 5.5", "2026-12-19  GPT-6"),
+        ("stride", "V. In step", "2026-12-27  One line, by hand", "2026-12-27  One line, by hand"),
     ]):
         x = 160 + index * 256
         entities.append(prop(title, f"museum_{key}", x - 1, floor - 352, 258, 248))
