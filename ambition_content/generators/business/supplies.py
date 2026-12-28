@@ -101,7 +101,7 @@ def shop():
         entity("LockWall", w - 48, G - 96, 32, 96, id="shop_dock_shutter", name="the dock's shutter", gated_by="world.flag_set business_vacancy_filled"),
         edge("shop_to_dock", "the loading dock", w - WALL, G, DOCK, "dock_to_shop"),
         behind("npc_business_rhea_ream", "business_rhea", 430, G), on("supply_counter", 330, G),
-        resident("npc_ninja_shadow_oni_leader", "business_zorlack_supplies", 1716, G, w=34, h=71, present_when=HIRED),
+        resident("npc_ninja_shadow_oni_leader_business", "business_zorlack_supplies", 1716, G, w=34, h=71, present_when=HIRED),
         resident("npc_business_janet", "business_janet", 330, OFFICE, present_when=f"not {MERGED}"), on("supply_janet_desk", 350, OFFICE),
         # Loose over the racks, before the player finds the closet.
         foe(SHOP, 0, "surprise_elemental", 1290, 560, 44, 48),
