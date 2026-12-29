@@ -527,7 +527,9 @@ def bamboo_pass():
         solid("gorge_bed", g0, PASS_BED, g1 - g0, h - PASS_BED),
         solid("ground_east", g1, g, w - g1, h - g),
         solid("west_wall", 0, 0, WALL, g - 112),
-        solid("east_wall", w - WALL, 0, WALL, g),
+        solid("east_wall", w - WALL, 0, WALL, g - 96),
+        # The road goes on to the crag of Dr. Tad Small (the `tad_lab` generator).
+        edge("pass_east", "to a crag with a face", w - WALL, g, "tad_crag", "crag_west"),
         edge("pass_west", "back to the cedar forest", 0, g, FOREST, "forest_east"),
         start(rid, 120, g),
         walk("rope_bridge", g0, g, g1 - g0),

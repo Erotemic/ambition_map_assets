@@ -1,0 +1,19 @@
+# Dr. Tad Small's laboratory
+
+Rooms of the Pirate-Ninja dimension (`pirates_and_ninjas.ldtk`), past the
+Bamboo Pass. The art is the sprite tools' `targets/props/tad_lab_props.py`, and
+the robot is `targets/characters/tad_large.py`.
+
+    uv run --project tools/ambition_ldtk_tools python game/ambition_map_assets/ambition_content/generators/tad_lab/make_specs.py --apply
+
+- `tad_crag`: the crag at the end of the Bamboo Pass. The front of the
+  laboratory is his face. A person can climb it: the moustache, the strap of the
+  goggles, the top of the dome.
+- `tad_laboratory`: the laboratory. The low road is his floor; the high road goes
+  over the coils to the hangar's gantry.
+- `tad_hangar`: Tad Large stands in its cradle, switched off. Tad is on the gantry
+  at the height of its head, with the remote control. The scrap chute goes back
+  out to the crag, so the three rooms are a loop.
+
+The two edge exits between the laboratory and the hangar are level in the world.
+The bottom of the hangar is empty: it is the floor of a later fight.
