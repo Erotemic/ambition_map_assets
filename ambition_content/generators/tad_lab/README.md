@@ -16,4 +16,7 @@ the robot is `targets/characters/tad_large.py`.
   out to the crag, so the three rooms are a loop.
 
 The two edge exits between the laboratory and the hangar are level in the world.
-The bottom of the hangar is empty: it is the floor of a later fight.
+Keep the floor clear for the fight. The resident and the boss use the same
+box in the cradle. The challenge changes which one is present. At takeoff,
+the remote becomes a breakable prop on the east gantry. Leave room to
+strike it from the left.

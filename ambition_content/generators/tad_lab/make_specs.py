@@ -19,7 +19,7 @@ SPEC_OUT = Path(tempfile.gettempdir()) / "ambition_tad_lab_specs"
 SPEC_OUT.mkdir(exist_ok=True)
 sys.path.insert(0, str(TOOL_SPECS))
 
-from district_kit import WALL, WORLDS, door, edge, entity, ledge, make_rooms, resident, room, run, sign, solid, start  # noqa: E402
+from district_kit import WALL, WORLDS, breakable_prop, door, edge, entity, ledge, make_rooms, resident, room, run, sign, solid, start  # noqa: E402
 from district_scenery import foot, piece  # noqa: E402
 
 WORLD = WORLDS / "pirates_and_ninjas.ldtk"
@@ -198,7 +198,14 @@ def hangar():
         # Over its head, behind its sign: the crane's beam.
         *walk("beam_west_low", 448, 640, 96), *walk("beam_west", 576, 576, 64), *walk("beam", 672, 512, 416), *walk("beam_east", 1120, 576, 64), *walk("beam_east_low", 1200, 640, 96),
         *lift("east_plate", ((1580, g - 8), (1580, high + 8))),
-        resident("npc_tad_large", "tad_large_asleep", x, g - 26, w=120, h=368),
+        resident("npc_tad_large", "tad_large_asleep", x, g - 26, w=120, h=368,
+                 present_when="not world.flag_set tad_fight_started"),
+        entity("BossSpawn", x - 60, g - 26 - 368, 120, 368, name="Tad Large",
+               brain="PhaseScript:tad_large", encounter_id="tad.large",
+               present_when="world.flag_set tad_fight_started"),
+        # The remote docks on the near side of the console, in reach of a ground attack.
+        breakable_prop("tad_remote", "robot_remote", 1400, high - 18, 68, 22, max_hp=3.0,
+                       respawn="OnRoomReload", present_when="world.flag_set tad_remote_docked and not world.flag_set tad_fight_over"),
         resident("npc_pirate_tad_small", "tad_hangar", 1340, high, w=26, h=48, facing="Left"),
         painted(door("hangar_chute", "down the scrap chute", 1686, g, CRAG, "crag_chute")),
         sign("hangar_sign_chute", 1710, g - 142, "SCRAP", 90),
