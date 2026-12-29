@@ -753,7 +753,7 @@ LOOKOUT_LIFT = -95
 def slate(name, cx, top, text, width):
     """A slate `width` wide (a published `workshop_slate_<width>`) with its
     middle at `cx` and its top at `top`, and its line of chalk on it."""
-    return [piece(f"workshop_slate_{width}", cx - width // 2, top, name=f"{name} slate"),
+    return [piece(f"workshop_slate_{width}", cx - width // 2, top, px=4.0, name=f"{name} slate"),
             sign(name, cx, top + 4, text, width - 16)]
 
 
@@ -861,7 +861,7 @@ def lane():
         *[entity("LightSource", x - 16, lo - 118, 32, 32, name=f"mine approach {x}", radius=126.,
                  color="#ffb25b", intensity=.8) for x in (93, 293, 493, 693, 893, 1093)],
         sign("lane_mine_board", BANK_TOP + 98, lo - 60, "SALT MINE", 94),
-        *[mark(f"salt_mine_rally_{n}", 1360 + n * 76, lo - 1) for n in range(5)],
+        *[mark(f"salt_mine_rally_{n}", -440 + n * 76, lo - 1) for n in range(5)],
         *[part for n, (x, top) in enumerate(CLIFF_STEPS)
           for part in shelf(f"cliff_step_{n}", x, top, (144, 128, 176, 144, 160, 128, 144, 128, 176)[n])],
         *grass("cliff", [(1250, 736), (1524, 928), (1810, 1120), (1752, lo), (1930, lo)]),
