@@ -155,6 +155,11 @@ def laboratory():
         edge("lab_low", "to the hangar", w - WALL, g, HANGAR, "hangar_low"),
         edge("lab_high", "to the gantry", w - WALL, high, HANGAR, "hangar_high"),
         start(rid, 132, g),
+        # Both roads pass a control for the robot before the hangar.
+        resident("npc_ninja_shadow_oni_leader", "tad_upper_relay", 1990, high, w=36, h=76, facing="Left",
+                 present_when="not world.flag_set zorlack_clan_story_done"),
+        resident("npc_pirate_admiral", "tad_lower_relay", 1990, g, w=38, h=88, facing="Left",
+                 present_when="not world.flag_set zorlack_clan_story_done"),
         # Up to the high road: the bench, the rack of horns, a shelf.
         ledge("bench_top", 526, g - 70, 246, drawn=False), ledge("rack_top", 812, g - 140, 196, drawn=False), *walk("shelf_low", 880, 564, 128), *walk("shelf_high", 1020, 506, 64),
         *walk("high_west", 832, high, 640), *walk("coil_bridge", 1536, high, 192), *walk("high_east", 1792, high, w - 1792),
