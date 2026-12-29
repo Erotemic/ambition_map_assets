@@ -213,6 +213,9 @@ def hangar():
         ledge("cradle_step", x - 226, g - 26, 452, drawn=False),
         # Over its head, behind its sign: the crane's beam.
         *walk("beam_west_low", 448, 640, 96), *walk("beam_west", 576, 576, 64), *walk("beam", 672, 512, 416), *walk("beam_east", 1120, 576, 64), *walk("beam_east_low", 1200, 640, 96),
+        # Scout can reach the remote while the lift is at the top.
+        *walk("console_step_1", 1104, g - 64, 96), *walk("console_step_2", 1200, g - 128, 96),
+        *walk("console_step_3", 1296, g - 192, 96), *walk("console_step_4", 1392, g - 256, 96),
         *lift("east_plate", ((1580, g - 8), (1580, high + 8))),
         entity("NpcSpawn", x - 60, g - 26 - 368, 120, 368, character_id="npc_tad_large",
                dialogue_id="tad_large_asleep", prompt="Look", brain_override="stand_still", pose="dormant",

@@ -24,4 +24,5 @@ box in the cradle. Only the resident has the dormant pose. The launch
 scene activates the boss. Keep the two exits and the chute in the door
 lock table. All three must stay shut during the fight. At takeoff,
 the remote becomes a breakable prop on the east gantry. Leave room to
-strike it from the left.
+strike it from the left. Keep a route up the steps for a body with only the
+basic jump.
