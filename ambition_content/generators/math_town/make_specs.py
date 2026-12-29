@@ -741,7 +741,10 @@ def street():
     # the landing on down flight 1.
     e.append(framed("switchback_stair", "math_switchback_stair", STAIR_X, T1))
     landing_y = T1 + 128
-    e.append(line("stair_flight_1", [(STAIR_X, landing_y), (STAIR_X + LANDING_W, landing_y), (CLIFF1, STREET_Y)], "up"))
+    # Leave room to turn at the foot. A tall walker cannot start the
+    # climb from inside the low passage under the terrace.
+    e.append(line("stair_flight_1", [(STAIR_X, landing_y), (STAIR_X + LANDING_W, landing_y),
+                                     (CLIFF1 - 64, STREET_Y - 32), (CLIFF1 - 32, STREET_Y)], "up"))
     e.append(line("stair_flight_2", [(STAIR_X + F2_X0, landing_y), (CLIFF1, T1)], "up"))
     # The parapet at the open end of the landing (the art's).
     e.append(solid("stair_parapet", STAIR_X, landing_y - 48, 16, 48))
