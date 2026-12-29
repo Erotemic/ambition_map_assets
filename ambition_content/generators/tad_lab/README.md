@@ -8,15 +8,20 @@ the robot is `targets/characters/tad_large.py`.
 
 - `tad_crag`: the crag at the end of the Bamboo Pass. The front of the
   laboratory is his face. A person can climb it: the moustache, the strap of the
-  goggles, the top of the dome.
+  goggles, the top of the dome. Meet Zorlack below the rocks. The vent on
+  the dome goes to the loft.
 - `tad_laboratory`: the laboratory. The low road is his floor; the high road goes
-  over the coils to the hangar's gantry.
+  over the coils to the hangar's gantry. Keep the short bridge and its
+  switch above the range of the watch. Leave the shelves accessible
+  from the floor so Scout can get back up after a fall.
 - `tad_hangar`: Tad Large stands in its cradle, switched off. Tad is on the gantry
   at the height of its head, with the remote control. The scrap chute goes back
   out to the crag, so the three rooms are a loop.
 
 The two edge exits between the laboratory and the hangar are level in the world.
 Keep the floor clear for the fight. The resident and the boss use the same
-box in the cradle. The challenge changes which one is present. At takeoff,
+box in the cradle. Only the resident has the dormant pose. The launch
+scene activates the boss. Keep the two exits and the chute in the door
+lock table. All three must stay shut during the fight. At takeoff,
 the remote becomes a breakable prop on the east gantry. Leave room to
 strike it from the left.

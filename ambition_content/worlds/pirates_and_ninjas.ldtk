@@ -11,7 +11,7 @@
 	"iid": "ambition-pvn-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 902871,
+	"nextUid": 903174,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -1644,6 +1644,43 @@
 					"doc": null,
 					"__type": "String",
 					"uid": 902516,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
+				},
+				{
+					"identifier": "pose",
+					"doc": null,
+					"__type": "String",
+					"uid": 903075,
 					"type": "F_String",
 					"isArray": false,
 					"canBeNull": true,
@@ -6204,6 +6241,43 @@
 					"allowedRefsEntityUid": null,
 					"allowedRefTags": [],
 					"tilesetUid": null
+				},
+				{
+					"identifier": "requires",
+					"doc": null,
+					"__type": "String",
+					"uid": 903076,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
 				}
 			]
 		},
@@ -54512,7 +54586,10 @@
 									"id": "V_String",
 									"params": ["npc_tad_large"]
 								}] },
-								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Look", "__tile": null, "defUid": 3013, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Look"]
+								}] },
 								{ "__identifier": "dialogue_id", "__type": "String", "__value": "tad_large_asleep", "__tile": null, "defUid": 3014, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["tad_large_asleep"]
@@ -54524,6 +54601,10 @@
 								{ "__identifier": "present_when", "__type": "String", "__value": "not world.flag_set tad_fight_started", "__tile": null, "defUid": 901083, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["not world.flag_set tad_fight_started"]
+								}] },
+								{ "__identifier": "pose", "__type": "String", "__value": "dormant", "__tile": null, "defUid": 903075, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["dormant"]
 								}] }
 							]
 						},
@@ -54589,6 +54670,74 @@
 								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set tad_remote_docked and not world.flag_set tad_fight_over", "__tile": null, "defUid": 902151, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["world.flag_set tad_remote_docked and not world.flag_set tad_fight_over"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [24,39],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 8070,
+							"__worldY": 12164,
+							"iid": "NpcSpawn-902948",
+							"width": 36,
+							"height": 76,
+							"defUid": 2006,
+							"px": [390,628],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_ninja_shadow_oni_leader", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_ninja_shadow_oni_leader"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "tad_cover", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["tad_cover"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set tad_entered_hangar", "__tile": null, "defUid": 901083, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set tad_entered_hangar"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [15,38],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 7925,
+							"__worldY": 12152,
+							"iid": "NpcSpawn-902949",
+							"width": 38,
+							"height": 88,
+							"defUid": 2006,
+							"px": [245,616],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_pirate_admiral", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_pirate_admiral"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "tad_escape", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["tad_escape"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set tad_entered_hangar", "__tile": null, "defUid": 901083, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set tad_entered_hangar"]
 								}] }
 							]
 						},
@@ -55816,6 +55965,32 @@
 					"entityInstances": [
 						{
 							"__identifier": "DebugLabel",
+							"__grid": [97,22],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 6672,
+							"__worldY": 12148,
+							"iid": "DebugLabel-903173",
+							"width": 160,
+							"height": 24,
+							"defUid": 2007,
+							"px": [1552,356],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "watch_label", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["watch_label"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "NIGHT WATCH", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["NIGHT WATCH"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
 							"__grid": [5,40],
 							"__pivot": [0,0],
 							"__tags": [],
@@ -57026,6 +57201,110 @@
 							}] }]
 						},
 						{
+							"__identifier": "EncounterTrigger",
+							"__grid": [156,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF7AB6",
+							"__worldX": 7616,
+							"__worldY": 11824,
+							"iid": "EncounterTrigger-903121",
+							"width": 32,
+							"height": 32,
+							"defUid": 4045,
+							"px": [2496,32],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "tad.watch", "__tile": null, "defUid": 4042, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["tad.watch"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "the night watch", "__tile": null, "defUid": 4043, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["the night watch"]
+								}] },
+								{ "__identifier": "camera_zoom", "__type": "Float", "__value": 1.15, "__tile": null, "defUid": 4044, "realEditorValues": [{ "id": "V_Float", "params": [1.15] }] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [80,43],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 6403,
+							"__worldY": 12492,
+							"iid": "NpcSpawn-902994",
+							"width": 34,
+							"height": 68,
+							"defUid": 2006,
+							"px": [1283,700],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_robot_guardian", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_robot_guardian"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "tad_watch", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["tad_watch"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set tad_joined and not world.flag_set tad_grid_off and not world.flag_set tad_alarm", "__tile": null, "defUid": 901083, "realEditorValues": [{
+									"id": "V_String",
+									"params": [
+										"world.flag_set tad_joined and not world.flag_set tad_grid_off and not world.flag_set tad_alarm"
+									]
+								}] },
+								{ "__identifier": "facing", "__type": "String", "__value": "Left", "__tile": null, "defUid": 902516, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Left"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [27,44],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 5565,
+							"__worldY": 12496,
+							"iid": "NpcSpawn-902995",
+							"width": 32,
+							"height": 64,
+							"defUid": 2006,
+							"px": [445,704],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_ninja_shadow_duelist_blue_scarf", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_ninja_shadow_duelist_blue_scarf"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "tad_scout", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["tad_scout"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set tad_joined and not world.flag_set tad_fight_started", "__tile": null, "defUid": 901083, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set tad_joined and not world.flag_set tad_fight_started"]
+								}] },
+								{ "__identifier": "facing", "__type": "String", "__value": "Left", "__tile": null, "defUid": 902516, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Left"]
+								}] }
+							]
+						},
+						{
 							"__identifier": "NpcSpawn",
 							"__grid": [123,23],
 							"__pivot": [0,0],
@@ -57053,9 +57332,9 @@
 									"id": "V_String",
 									"params": ["stand_still"]
 								}] },
-								{ "__identifier": "present_when", "__type": "String", "__value": "not world.flag_set zorlack_clan_story_done", "__tile": null, "defUid": 901083, "realEditorValues": [{
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set tad_joined and not world.flag_set tad_entered_hangar", "__tile": null, "defUid": 901083, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["not world.flag_set zorlack_clan_story_done"]
+									"params": ["world.flag_set tad_joined and not world.flag_set tad_entered_hangar"]
 								}] },
 								{ "__identifier": "facing", "__type": "String", "__value": "Left", "__tile": null, "defUid": 902516, "realEditorValues": [{
 									"id": "V_String",
@@ -57065,18 +57344,18 @@
 						},
 						{
 							"__identifier": "NpcSpawn",
-							"__grid": [123,42],
+							"__grid": [127,42],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#FF9EEA",
-							"__worldX": 7091,
+							"__worldX": 7161,
 							"__worldY": 12472,
-							"iid": "NpcSpawn-902793",
+							"iid": "NpcSpawn-902997",
 							"width": 38,
 							"height": 88,
 							"defUid": 2006,
-							"px": [1971,680],
+							"px": [2041,680],
 							"fieldInstances": [
 								{ "__identifier": "character_id", "__type": "String", "__value": "npc_pirate_admiral", "__tile": null, "defUid": 3012, "realEditorValues": [{
 									"id": "V_String",
@@ -57091,13 +57370,93 @@
 									"id": "V_String",
 									"params": ["stand_still"]
 								}] },
-								{ "__identifier": "present_when", "__type": "String", "__value": "not world.flag_set zorlack_clan_story_done", "__tile": null, "defUid": 901083, "realEditorValues": [{
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set tad_joined and world.flag_set tad_grid_off and not world.flag_set tad_watch_busy and not world.flag_set tad_entered_hangar", "__tile": null, "defUid": 901083, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["not world.flag_set zorlack_clan_story_done"]
+									"params": [
+										"world.flag_set tad_joined and world.flag_set tad_grid_off and not world.flag_set tad_watch_busy and not world.flag_set tad_entered_hangar"
+									]
 								}] },
 								{ "__identifier": "facing", "__type": "String", "__value": "Left", "__tile": null, "defUid": 902516, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Left"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "LoadingZone",
+							"__grid": [69,14],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFD166",
+							"__worldX": 6232,
+							"__worldY": 12016,
+							"iid": "LoadingZone-902998",
+							"width": 48,
+							"height": 96,
+							"defUid": 2002,
+							"px": [1112,224],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "lab_vent", "__tile": null, "defUid": 3002, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["lab_vent"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "up the air shaft", "__tile": null, "defUid": 3003, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["up the air shaft"]
+								}] },
+								{ "__identifier": "activation", "__type": "String", "__value": "Door", "__tile": null, "defUid": 3004, "realEditorValues": [] },
+								{ "__identifier": "target_room", "__type": "String", "__value": "tad_crag", "__tile": null, "defUid": 3005, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["tad_crag"]
+								}] },
+								{ "__identifier": "target_zone", "__type": "String", "__value": "crag_vent", "__tile": null, "defUid": 3006, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["crag_vent"]
+								}] },
+								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "Switch",
+							"__grid": [101,25],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFC857",
+							"__worldX": 6736,
+							"__worldY": 12204,
+							"iid": "Switch-903172",
+							"width": 32,
+							"height": 36,
+							"defUid": 4051,
+							"px": [1616,412],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "tad_watch_cutout", "__tile": null, "defUid": 4046, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["tad_watch_cutout"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "the watch cutout", "__tile": null, "defUid": 4047, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["the watch cutout"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Cut the alarm circuit", "__tile": null, "defUid": 4048, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Cut the alarm circuit"]
+								}] },
+								{ "__identifier": "action", "__type": "String", "__value": "Activate", "__tile": null, "defUid": 4050, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Activate"]
+								}] },
+								{ "__identifier": "on_activate", "__type": "String", "__value": "world.set_flag tad_grid_off true", "__tile": null, "defUid": 6861, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.set_flag tad_grid_off true"]
+								}] },
+								{ "__identifier": "requires", "__type": "String", "__value": "world.flag_set tad_joined and not world.flag_set tad_grid_off and not world.flag_set tad_watch_busy", "__tile": null, "defUid": 903076, "realEditorValues": [{
+									"id": "V_String",
+									"params": [
+										"world.flag_set tad_joined and not world.flag_set tad_grid_off and not world.flag_set tad_watch_busy"
+									]
 								}] }
 							]
 						},
@@ -58178,18 +58537,18 @@
 						},
 						{
 							"__identifier": "ChestSpawn",
-							"__grid": [74,18],
+							"__grid": [143,26],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#F6C85F",
-							"__worldX": 6310,
-							"__worldY": 12084,
-							"iid": "ChestSpawn-902691",
+							"__worldX": 7420,
+							"__worldY": 12212,
+							"iid": "ChestSpawn-903044",
 							"width": 36,
 							"height": 28,
 							"defUid": 2016,
-							"px": [1190,292],
+							"px": [2300,420],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "one of forty lamps that nobody needs", "__tile": null, "defUid": 3041, "realEditorValues": [{
 									"id": "V_String",
@@ -59334,6 +59693,32 @@
 					"entityInstances": [
 						{
 							"__identifier": "DebugLabel",
+							"__grid": [64,16],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 10659,
+							"__worldY": 10136,
+							"iid": "DebugLabel-903073",
+							"width": 146,
+							"height": 24,
+							"defUid": 2007,
+							"px": [1027,264],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "vent_sign", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["vent_sign"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "AIR INTAKE", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["AIR INTAKE"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
 							"__grid": [97,43],
 							"__pivot": [0,0],
 							"__tags": [],
@@ -59667,6 +60052,82 @@
 								"id": "V_String",
 								"params": ["tad_crag_spawn"]
 							}] }]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [32,47],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 10148,
+							"__worldY": 10628,
+							"iid": "NpcSpawn-903057",
+							"width": 36,
+							"height": 76,
+							"defUid": 2006,
+							"px": [516,756],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_ninja_shadow_oni_leader", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_ninja_shadow_oni_leader"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "tad_briefing", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["tad_briefing"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "not world.flag_set tad_inside and not world.flag_set zorlack_clan_story_done", "__tile": null, "defUid": 901083, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["not world.flag_set tad_inside and not world.flag_set zorlack_clan_story_done"]
+								}] },
+								{ "__identifier": "facing", "__type": "String", "__value": "Left", "__tile": null, "defUid": 902516, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Left"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [47,43],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 10396,
+							"__worldY": 10572,
+							"iid": "NpcSpawn-903058",
+							"width": 32,
+							"height": 64,
+							"defUid": 2006,
+							"px": [764,700],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_ninja_shadow_duelist_blue_scarf", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_ninja_shadow_duelist_blue_scarf"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "tad_scout", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["tad_scout"]
+								}] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "not world.flag_set tad_inside and not world.flag_set zorlack_clan_story_done", "__tile": null, "defUid": 901083, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["not world.flag_set tad_inside and not world.flag_set zorlack_clan_story_done"]
+								}] },
+								{ "__identifier": "facing", "__type": "String", "__value": "Left", "__tile": null, "defUid": 902516, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Left"]
+								}] }
+							]
 						},
 						{
 							"__identifier": "LoadingZone",
@@ -60008,19 +60469,54 @@
 							]
 						},
 						{
+							"__identifier": "LoadingZone",
+							"__grid": [67,17],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFD166",
+							"__worldX": 10708,
+							"__worldY": 10148,
+							"iid": "LoadingZone-903072",
+							"width": 48,
+							"height": 96,
+							"defUid": 2002,
+							"px": [1076,276],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "crag_vent", "__tile": null, "defUid": 3002, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["crag_vent"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "down the air shaft", "__tile": null, "defUid": 3003, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["down the air shaft"]
+								}] },
+								{ "__identifier": "activation", "__type": "String", "__value": "Door", "__tile": null, "defUid": 3004, "realEditorValues": [] },
+								{ "__identifier": "target_room", "__type": "String", "__value": "tad_laboratory", "__tile": null, "defUid": 3005, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["tad_laboratory"]
+								}] },
+								{ "__identifier": "target_zone", "__type": "String", "__value": "lab_vent", "__tile": null, "defUid": 3006, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["lab_vent"]
+								}] },
+								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
+							]
+						},
+						{
 							"__identifier": "ChestSpawn",
-							"__grid": [67,21],
+							"__grid": [71,21],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#F6C85F",
-							"__worldX": 10714,
+							"__worldX": 10782,
 							"__worldY": 10216,
-							"iid": "ChestSpawn-902728",
+							"iid": "ChestSpawn-903074",
 							"width": 36,
 							"height": 28,
 							"defUid": 2016,
-							"px": [1082,344],
+							"px": [1150,344],
 							"fieldInstances": [
 								{ "__identifier": "name", "__type": "String", "__value": "a hat, returned unopened", "__tile": null, "defUid": 3041, "realEditorValues": [{
 									"id": "V_String",
