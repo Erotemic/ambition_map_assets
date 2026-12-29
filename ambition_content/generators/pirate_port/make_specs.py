@@ -375,10 +375,11 @@ def docks():
     for i, (x0, x1) in enumerate(SPANS):
         e.append(solid(f"pier_span_{i}", x0, DECK, x1 - x0, 32))
     e.append(ledge("sea_exit_hatch", SEA_EXIT_HATCH[0], DECK, SEA_EXIT_HATCH[1] - SEA_EXIT_HATCH[0]))
-    # The brig: her hull stands on the pier; a gangway to her deck.
+    # The brig: a gangway at each end gives access to the deck.
     e += [
         solid("brig_hull", HULL_X0, SHIP_DECK, HULL_X1 - HULL_X0, DECK - SHIP_DECK),
         ledge("gangway", HULL_X0 - 80, DECK - 64, 80),
+        ledge("east_gangway", HULL_X1, DECK - 64, 80),
         *[ledge(name, x0, y, x1 - x0) for name, x0, x1, y in YARDS],
         entity("PickupSpawn", 2244, 304 - 32, 24, 24, name="the clerk's page", kind=f"flag:{PAGE_FLAG}", respawn="Never",
                sprite="port_manifest_page"),
