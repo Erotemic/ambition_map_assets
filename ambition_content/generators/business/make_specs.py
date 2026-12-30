@@ -186,7 +186,7 @@ def founders_plaza():
         sign("plaza_sign_picket_2", 1860, floor - 172, "PAID BY THE FORM. THE FORM GOT LONGER.", 420),
         # He claims the road to Records. He fights whoever does not pay.
         resident("patent_troll", "business_patent_troll", 2076, floor, h=106),
-        sign("plaza_sign_patent", 2076, floor - 172, "ARRIVING ON FOOT: PATENTED", 280),
+        sign("plaza_sign_patent", 2076, floor - 138, "ARRIVING ON FOOT: PATENTED", 280),
         # The Business College: a building, so a door.
         sign("plaza_sign_college", 2304, 112, "CAPITAL BUSINESS COLLEGE", 300),
         door("plaza_college_door", "into the Business College", COLLEGE_DOOR_X, floor, COLLEGE, "college_door"),

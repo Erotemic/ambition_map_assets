@@ -1336,8 +1336,8 @@ def clearing():
         front("clearing_gate_office", 1100, hi),
         # On the office's front, between the eaves and the window: a line
         # does not wrap, so two short ones over the office's middle.
-        entity("DebugLabel", 996, hi - 178, 120, 16, name="clearing_sign_post", text="GATE OFFICE", category="Custom"),
-        entity("DebugLabel", 996, hi - 162, 120, 16, name="clearing_sign_hours", text="BY APPOINTMENT", category="Custom"),
+        entity("DebugLabel", 996, hi - 181, 120, 16, name="clearing_sign_post", text="GATE OFFICE", category="Custom"),
+        entity("DebugLabel", 996, hi - 159, 120, 16, name="clearing_sign_hours", text="BY APPOINTMENT", category="Custom"),
         # The gatekeeper, at the office door on the road's side of the barrier.
         npc("npc_valley_gatekeeper", "valley_gatekeeper", "Talk to the gatekeeper", 1010, hi),
         # Alice and Bob wait at the gate from when Bob is free until they

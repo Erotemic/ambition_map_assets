@@ -9,8 +9,9 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[5]
 sys.path.insert(0, str(ROOT / "tools/ambition_ldtk_tools/specs"))
 
+from gate_network import gates
 from district_kit import (
-    WALL, WORLDS, door, edge, ensure_world, entity, ledge, make_rooms, prop, resident, room, run, sign, solid, start,
+    WALL, WORLDS, door, edge, pad, ensure_world, entity, ledge, make_rooms, prop, resident, room, run, sign, solid, start,
 )
 
 WORLD = WORLDS / "museum.ldtk"
@@ -134,6 +135,32 @@ def matinee(w, floor):
     yield prop("Projection booth", "museum_projector", 74, floor - 144, 144, 144)
 
 
+def old_gates(w, floor):
+    yield from gates.as_ron(gates.ring("Museum Old Gate", "museum_old_gate_zone", 96, floor, "the gate", shape="steel"))
+    yield from gates.as_ron(gates.terminal("Museum Old Gate", "museum_gate_terminal", 400, floor, "steel"))
+    yield from gates.as_ron(gates.ring("Museum Bronze Gate", "museum_bronze_gate_zone", 560, floor, "the gate", shape="round"))
+    yield from gates.as_ron(gates.terminal("Museum Bronze Gate", "museum_bronze_terminal", 864, floor, "round"))
+    yield from plaque("old_gate", 240, 180, 260, [
+        ("title", "THE STEEL RING"), ("credit", "2026-09-28   Claude Opus 5.5"),
+        ("status", "STALE   /   Pass required"),
+    ])
+    yield from plaque("old_arch", 704, 180, 260, [
+        ("title", "THE BRONZE ARCH"), ("credit", "2026-10-24   Claude Opus 5.5"),
+        ("status", "GILT   /   Pass required"),
+    ])
+
+
+def recovery(w, floor):
+    yield pad("lounge_arrival", "from the old gates", 64, floor)
+    yield from plaque("recovery", w // 2, floor - 248, 308, [
+        ("title", "RECOVERY LOUNGE"), ("note", "Please sit until the room stops moving."),
+    ])
+    yield prop("Fern", "jean_parlour_fern", 144, floor - 104, 80, 104)
+    yield prop("Sofa", "jean_parlour_sofa", w // 2 - 104, floor - 96, 208, 96)
+    yield prop("Reading lamp", "household_floor_lamp", w // 2 + 128, floor - 132, 64, 132)
+    yield prop("Clock", "jean_parlour_regulator", w - 168, floor - 168, 80, 168)
+
+
 def orrery(w, floor):
     yield wall_card("museum_orrery", w, floor)
     mid = w // 2
@@ -185,22 +212,23 @@ def early_works(w, floor):
 
 
 def procession(w, floor):
-    entities = [tour_stop(416, floor), prop("Exhibit title", "village_dojo_sign_board", w // 2 - 148, 184, 296, 36)]
-    entities.append(sign("pairs_title", w // 2, 190, "THE ASCENT OF SPRITE", 296))
-    entities.append(sign("row_a", 110, 266, "A", 32))
-    entities.append(sign("row_b", 110, 390, "B", 32))
+    entities = [tour_stop(128, floor), prop("Exhibit title", "village_dojo_sign_board", w // 2 - 148, 108, 296, 36)]
+    entities.append(sign("pairs_title", w // 2, 114, "THE ASCENT OF SPRITE", 296))
+    entities.append(sign("row_a", 110, 214, "A", 32))
+    entities.append(sign("row_b", 110, 376, "B", 32))
     # Use the date of the design. Each credit follows its row in the picture.
     puppet = "2026-05-21  Opus 4.7"
     for index, (key, title, alice, bob) in enumerate([
         ("puppets", "I. Jointed puppets", puppet, puppet),
         ("tailors", "II. Coat and tool belt", puppet, puppet),
         ("satchels", "III. Satchels", "2026-07-12  GPT-5.6", "2026-07-12  GPT-5.6"),
-        ("ivory", "IV. White coat and wrench", "2026-09-05  GPT-6 Astra", "2026-10-05  Opus 5.5"),
-        ("stride", "V. In step", "2026-12-27  One line, by hand", "2026-12-27  One line, by hand"),
+        ("ivory", "IV. Coat and wrench", "2026-09-05  GPT-6 Astra", "2026-10-05  Opus 5.5"),
+        ("courier", "V. Long coat and scarf", "2026-10-25  Opus 5.5", "2026-12-19  GPT-6"),
+        ("stride", "VI. In step", "2026-12-27  One line, by hand", "2026-12-27  One line, by hand"),
     ]):
-        x = 160 + index * 256
-        entities.append(prop(title, f"museum_{key}", x - 1, floor - 352, 258, 248))
-        entities.extend(plaque(key, x + 128, floor - 96, 222, [
+        x = 176 + index * 208
+        entities.append(prop(title, f"museum_{key}", x - 1, floor - 430, 210, 326))
+        entities.extend(plaque(key, x + 104, floor - 96, 200, [
             ("label", title), ("alice", f"A   {alice}"), ("bob", f"B   {bob}"),
         ]))
     return entities
@@ -245,6 +273,8 @@ class Gallery:
 STORES = Gallery(STORE, "Open Stores", 160 + 480 * (len(COLLECTION) - 1), storeroom,
                  scene="interior_vaulted_library")
 WEST = [
+    Gallery("museum_old_gates", "Old Gates (pass)", 1088, old_gates, scene="interior_vaulted_library", spawn=496),
+    Gallery("museum_recovery", "Recovery Lounge", 832, recovery, scene="interior_lancet_gallery"),
     Gallery("museum_orrery", "The Missing Model", 1536, orrery, scene="", height=1024,
             floor=960, spawn=1352, zoom=1.1, view_lift=88),
     Gallery("museum_matinee", "The Matinee", 1280, matinee, scene="", zoom=1.35, view_lift=140),
@@ -276,7 +306,13 @@ def galleries():
         for side, step, opposite in [("west", -1, "east"), ("east", 1, "west")]:
             neighbor = index + step
             opening = 0
-            if 0 <= neighbor < len(ROOMS):
+            # A visitor can leave the collection without a pass. There is no way in from the lounge.
+            if rid == "museum_old_gates" and side == "east":
+                opening = 160
+                entities.append(entity("LoadingZone", w - WALL, floor - opening, WALL, opening,
+                                       id="museum_old_gates_east", name="Recovery Lounge", activation="EdgeExit",
+                                       target_room="museum_recovery", target_zone="lounge_arrival", bidirectional=False))
+            elif 0 <= neighbor < len(ROOMS) and ROOMS[neighbor].id != "museum_old_gates":
                 target = ROOMS[neighbor]
                 opening = 160
                 entities.append(edge(f"{rid}_{side}", target.title, 0 if step < 0 else w - WALL, floor,

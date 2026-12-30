@@ -19,7 +19,7 @@ SPEC_OUT = Path(tempfile.gettempdir()) / "ambition_tad_lab_specs"
 SPEC_OUT.mkdir(exist_ok=True)
 sys.path.insert(0, str(TOOL_SPECS))
 
-from district_kit import WALL, WORLDS, door, edge, entity, ledge, make_rooms, resident, room, run, sign, solid, start  # noqa: E402
+from district_kit import WALL, WORLDS, breakable_prop, door, edge, entity, ledge, make_rooms, resident, room, run, sign, solid, start  # noqa: E402
 from district_scenery import foot, piece  # noqa: E402
 
 WORLD = WORLDS / "pirates_and_ninjas.ldtk"
@@ -116,6 +116,10 @@ def crag():
         solid("east_wall", w - WALL, 0, WALL, g),
         edge("crag_west", "back to the bamboo pass", 0, g, PASS, "pass_east"),
         start(rid, 120, g),
+        resident("npc_ninja_shadow_oni_leader", "tad_briefing", 534, g, w=36, h=76, facing="Left",
+                 present_when="not world.flag_set tad_inside and not world.flag_set zorlack_clan_story_done"),
+        resident("npc_ninja_shadow_duelist_blue_scarf", "tad_scout", 780, 764, w=32, h=64, facing="Left",
+                 present_when="not world.flag_set tad_inside and not world.flag_set zorlack_clan_story_done"),
         painted(door("crag_front_door", "into the laboratory", DOOR_X, g, LAB, "lab_door")),
         # Up a rock and two steps to the moustache, by the nose to the strap, and by
         # a rim to the top of the head. No step is more than 70 high.
@@ -124,7 +128,9 @@ def crag():
         ledge("goggle_strap", s0, strap, s1 - s0, drawn=False),
         ledge("goggle_west", 956, 434, 88, drawn=False), ledge("goggle_east", 1156, 434, 88, drawn=False),
         ledge("dome", d0, dome, d1 - d0, drawn=False),
-        chest("a hat, returned unopened", "currency:70", 1082, dome),
+        door("crag_vent", "down the air shaft", 1076, dome, LAB, "lab_vent"),
+        sign("vent_sign", 1100, dome - 108, "AIR INTAKE", 146),
+        chest("a hat, returned unopened", "currency:70", 1150, dome),
         painted(door("crag_chute", "up the scrap chute", 1610, g, HANGAR, "hangar_chute")),
         sign("crag_sign_chute", 1634, g - 142, "SCRAP ONLY", 140),
         sign("crag_sign_slot", 992, g - 82, "DOOMS AND PARCELS", 170),
@@ -155,11 +161,26 @@ def laboratory():
         edge("lab_low", "to the hangar", w - WALL, g, HANGAR, "hangar_low"),
         edge("lab_high", "to the gantry", w - WALL, high, HANGAR, "hangar_high"),
         start(rid, 132, g),
+        entity("EncounterTrigger", w - 64, 32, 32, 32, id="tad.watch", name="the night watch", camera_zoom=1.15),
+        # A body on the upper walk clears the watch by more than 240 px.
+        resident("npc_robot_guardian", "tad_watch", 1300, g, w=34, h=68, facing="Left",
+                 present_when="world.flag_set tad_joined and not world.flag_set tad_grid_off and not world.flag_set tad_alarm"),
+        resident("npc_ninja_shadow_duelist_blue_scarf", "tad_scout", 461, g, w=32, h=64, facing="Left",
+                 present_when="world.flag_set tad_joined and not world.flag_set tad_fight_started"),
+        resident("npc_ninja_shadow_oni_leader", "tad_upper_relay", 1990, high, w=36, h=76, facing="Left",
+                 present_when="world.flag_set tad_joined and not world.flag_set tad_entered_hangar"),
+        resident("npc_pirate_admiral", "tad_lower_relay", 2060, g, w=38, h=88, facing="Left",
+                 present_when="world.flag_set tad_joined and world.flag_set tad_grid_off and not world.flag_set tad_watch_busy and not world.flag_set tad_entered_hangar"),
+        door("lab_vent", "up the air shaft", 1112, 320, CRAG, "crag_vent"),
+        entity("Switch", 1616, high - 36, 32, 36, id="tad_watch_cutout", name="the watch cutout",
+               prompt="Cut the alarm circuit", action="Activate", requires="world.flag_set tad_joined and not world.flag_set tad_grid_off and not world.flag_set tad_watch_busy",
+               on_activate="world.set_flag tad_grid_off true"),
+        sign("watch_label", 1632, high - 92, "NIGHT WATCH", 160),
         # Up to the high road: the bench, the rack of horns, a shelf.
         ledge("bench_top", 526, g - 70, 246, drawn=False), ledge("rack_top", 812, g - 140, 196, drawn=False), *walk("shelf_low", 880, 564, 128), *walk("shelf_high", 1020, 506, 64),
         *walk("high_west", 832, high, 640), *walk("coil_bridge", 1536, high, 192), *walk("high_east", 1792, high, w - 1792),
         *walk("loft", 1088, 320, 256), *walk("loft_step", 960, 384, 96),
-        chest("one of forty lamps that nobody needs", "currency:60", 1190, 320),
+        chest("one of forty lamps that nobody needs", "currency:60", 2300, high),
         sign("lab_sign_boots", 252, g - 128, "WORK / FORMAL / VISITORS / HISTORY", 320),
         sign("lab_sign_tank", 1372, g - 268, "FIRST HEART. STILL ANGRY.", 240),
         sign("lab_sign_fist", 1806, g - 206, "FIST (SPARE)", 150),
@@ -192,8 +213,23 @@ def hangar():
         ledge("cradle_step", x - 226, g - 26, 452, drawn=False),
         # Over its head, behind its sign: the crane's beam.
         *walk("beam_west_low", 448, 640, 96), *walk("beam_west", 576, 576, 64), *walk("beam", 672, 512, 416), *walk("beam_east", 1120, 576, 64), *walk("beam_east_low", 1200, 640, 96),
+        # Scout can reach the remote while the lift is at the top.
+        *walk("console_step_1", 1104, g - 64, 96), *walk("console_step_2", 1200, g - 128, 96),
+        *walk("console_step_3", 1296, g - 192, 96), *walk("console_step_4", 1392, g - 256, 96),
         *lift("east_plate", ((1580, g - 8), (1580, high + 8))),
-        resident("npc_tad_large", "tad_large_asleep", x, g - 26, w=120, h=368),
+        entity("NpcSpawn", x - 60, g - 26 - 368, 120, 368, character_id="npc_tad_large",
+               dialogue_id="tad_large_asleep", prompt="Look", brain_override="stand_still", pose="dormant",
+               present_when="not world.flag_set tad_fight_started"),
+        entity("BossSpawn", x - 60, g - 26 - 368, 120, 368, name="Tad Large",
+               brain="PhaseScript:tad_large", encounter_id="tad.large",
+               present_when="world.flag_set tad_fight_started"),
+        # The remote docks on the near side of the console, in reach of a ground attack.
+        breakable_prop("tad_remote", "robot_remote", 1400, high - 18, 68, 22, max_hp=3.0,
+                       respawn="OnRoomReload", present_when="world.flag_set tad_remote_docked and not world.flag_set tad_fight_over"),
+        resident("npc_ninja_shadow_oni_leader", "tad_cover", 408, high, w=36, h=76,
+                 present_when="world.flag_set tad_entered_hangar"),
+        resident("npc_pirate_admiral", "tad_escape", 264, high, w=38, h=88,
+                 present_when="world.flag_set tad_entered_hangar"),
         resident("npc_pirate_tad_small", "tad_hangar", 1340, high, w=26, h=48, facing="Left"),
         painted(door("hangar_chute", "down the scrap chute", 1686, g, CRAG, "crag_chute")),
         sign("hangar_sign_chute", 1710, g - 142, "SCRAP", 90),
@@ -220,10 +256,10 @@ def main(argv):
         paths.append(path)
     if "--apply" not in argv:
         return 0
-    # Which way Tad looks: at his robot.
-    code, out = run("def", "update-entity", "NpcSpawn", str(WORLD), "--add-field", "facing:String:", "--in-place")
-    if code and "already" not in out and "duplicate" not in out.lower():
-        return code
+    for kind, field in [("NpcSpawn", "facing"), ("NpcSpawn", "pose"), ("Switch", "requires")]:
+        code, out = run("def", "update-entity", kind, str(WORLD), "--add-field", f"{field}:String:", "--in-place")
+        if code and "already" not in out and "duplicate" not in out.lower():
+            return code
     if code := make_rooms(WORLD, paths, keep_position="--relayout" not in argv):
         return code
     code, _ = run("validate", str(WORLD))
