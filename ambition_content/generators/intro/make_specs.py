@@ -2394,22 +2394,33 @@ def slug_boss(encounter, x, floor, **fields):
                   brain="PhaseScript:great_puppy_slug", encounter_id=encounter, **fields)
 
 
-def hall_slug_cavern():
-    """The brine cavern of the hall: its own slug and a door back."""
-    at, (w, h) = ROOMS_AT[HALL_SLUG]
-    g = 496
-    e = chamber_shell(w, h, None, None, None) + [
-        solid("cavern_floor", 0, g, w, h - g),
-        slug_boss(HALL_SLUG_BOSS, 780, g),
-        *[entity("BreakablePogoOrb", x, g - 62, 64, 54, name=f"hall salt crystal {n}", max_hp=2,
+def salt_pit():
+    """The lower part of each root is a loose object that the slug can eat."""
+    return [
+        solid("gallery", WALL, 304, 176 - WALL, 224),
+        *[entity("BreakablePogoOrb", x, top, 64, 54, name=f"salt crystal {n}", max_hp=2,
                  respawn="AfterSeconds:4.0", look="noodle_terrain_sugar_crystal_cluster")
-          for n, x in enumerate((360, 1100), start=1)],
-        *[house_prop("history_salt_slabs", x, g, 60, 32, name=f"hall cut salt {n}") for n, x in enumerate((240, 1180))],
-        torch("hall_slug_door_lamp", 80, g - 150),
-        torch("hall_slug_cavern_light", 620, g - 190, 380),
-        torch("hall_slug_east_light", 1060, g - 160, 300),
-        door(HALL_SLUG_ENTRY, "back to the hall", 48, g, HALL, HALL_SLUG_DOOR),
-        start(HALL_SLUG, 150, g),
+          for n, (x, top) in enumerate(BRINE_CRYSTALS, start=1)],
+        *[object_art("salt_carrot_root", x - 15, 310, 30, 262, name=f"deep root {x}")
+          for x in (300, 480, 660)],
+        object_art("salt_carrot_tip", 148, 138, 30, 90, name="a short root"),
+    ]
+
+
+def hall_slug_cavern():
+    """Use the same gallery, pit and roots as the mine."""
+    at, (w, h) = ROOMS_AT[HALL_SLUG]
+    e = [
+        solid("west_end", 0, 0, WALL, h),
+        solid("roof", WALL, 0, w - WALL, 48),
+        solid("east_end", 784, 48, w - 784, 480),
+        solid("pit_floor", 0, 528, w, h - 528),
+        *salt_pit(),
+        slug_boss(HALL_SLUG_BOSS, 480, 528),
+        torch("hall_slug_door_lamp", 84, 148, 230),
+        torch("hall_slug_cavern_light", 480, 332, 340),
+        door(HALL_SLUG_ENTRY, "back to the hall", 48, 304, HALL, HALL_SLUG_DOOR),
+        start(HALL_SLUG, 108, 304),
     ]
     return HALL_SLUG, room(HALL_SLUG, e, at=at, size=(w, h), biome="cave", music="vault_in_the_dark",
                            bg="#0c0a08", title="THE GREAT PUPPY SLUG (PRACTICE)", generator=GENERATOR,
@@ -2500,6 +2511,7 @@ def salt_run():
         mark("salt_mine_boss_approach", 3850, 399),
         entity("ChestSpawn", 3879, 313, 114, 87, name="the salt mine key chest",
                reward="item:saltminekey", look="boss_chest", renews=False),
+        object_art("boss_door_frame", 4016, 400, 80, 140),
         door("salt_run_boss_door", "The chained door", 4032, 400, SALT_CAVERN, "salt_cavern_west"),
         start(rid, 238, RUN_FLOOR[0][2]),
     ]
@@ -2515,7 +2527,7 @@ def salt_cavern():
         solid("west_end", 0, 0, WALL, h),
         solid("east_end", w - WALL, 0, WALL, h),
         solid("roof", WALL, 0, 784 - WALL, 48),
-        solid("gallery", WALL, 304, 176 - WALL, 224),
+        *salt_pit(),
         solid("pit_floor", 0, 528, w, h - 528),
         solid("vault_roof", 784, 0, w - 784, 304),
         entity("LockWall", 784, 304, 16, 224, id="salt_cavern_bars", name="the cutters bars",
@@ -2527,9 +2539,6 @@ def salt_cavern():
         torch("salt_run_cavern_light", 480, 332, 340),
         torch("vault_light", 836, 358, 180),
         slug_boss(SLUG_ENCOUNTER, 480, 528, respawn="OnRest"),
-        *[entity("BreakablePogoOrb", x, top, 64, 54, name=f"salt crystal {n}", max_hp=2,
-                 respawn="AfterSeconds:4.0", look="noodle_terrain_sugar_crystal_cluster")
-          for n, (x, top) in enumerate(BRINE_CRYSTALS, start=1)],
         ledge("salt_cutters_shelf", BRINE_SHELF[0], BRINE_SHELF[2], BRINE_SHELF[1] - BRINE_SHELF[0]),
         entity("PickupSpawn", (BRINE_SHELF[0] + BRINE_SHELF[1]) // 2 - 12, BRINE_SHELF[2] - 28, 24, 24,
                name="a health cell in a brine jar", kind="item:healthcell", respawn="Persistent"),
