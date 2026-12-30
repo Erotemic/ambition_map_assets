@@ -76,7 +76,10 @@ TURNED_BEFORE = 5.0
 #: Those who go over their train on the jets in their shoes (`robot_fly`, and
 #: `flies` in the game's `platform_looks.ron`), and how long each is at a stop before
 #: it goes, and after it has landed. The others walk.
-FLIES = {"jack_nimble": (5.0, 4.6)}
+FLIES = {
+    "jack_nimble": (5.0, 4.6, "robot_fly"),
+    "tomas": (TURNS_AFTER, TURNED_BEFORE, "jet_fly"),
+}
 
 #: Anthony Thracite's cars, from the west end of the first, and his own place.
 #: His train goes round the High Belt (`high_belt.py`).
@@ -250,8 +253,7 @@ def turning(line):
     them, and back at the west end. The loop takes as long as the way of the
     cars, so they leave together."""
     made, places = [], line.places()
-    after, before = FLIES.get(line.engine, (TURNS_AFTER, TURNED_BEFORE))
-    row = "robot_fly" if line.engine in FLIES else "robot_walk"
+    after, before, row = FLIES.get(line.engine, (TURNS_AFTER, TURNED_BEFORE, "robot_walk"))
     for part, x, top, w, visual in pulled_by(line.engine, LOCO):
         car, y = f"{line.name}_{part}", top + 8
         other = CARS - x - w
