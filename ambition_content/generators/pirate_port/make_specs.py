@@ -285,7 +285,7 @@ def tavern():
         resident("npc_port_wren", "pirate_port_wren", 680, floor),
         resident("npc_pirate_heavy_broadside_bess", "pirate_port_bess", 400, floor, w=64, h=96),
         # The television on the end of the counter shows Charlie's film.
-        entity("Prop", TAVERN_TV_X - 22, floor - 76, 44, 36, name="Tavern TV", kind="household_crt_tv_front"),
+        entity("Prop", TAVERN_TV_X - 22, floor - 76, 44, 36, name="Tavern TV", kind="household_crt_tv_front", breakable=False),
         entity("Switch", TAVERN_TV_X - 22, floor - 76, 44, 36, id="tavern_tv", name="The Compass's Television",
                prop="Tavern TV", prompt="Watch the television", dialogue_id="voyage_film"),
         sign("tavern_sign_rules", 520, ceiling + 40, "No duels. No gate talk before noon.", 360),

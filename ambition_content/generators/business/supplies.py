@@ -73,7 +73,7 @@ def row(lane, lane_zone, campus, campus_zone):
         painted(door("supply_shop_door", "into Surprise Supplies", 1561, G, SHOP, "shop_door")),
         ledge("awning", 1418, 960, 524), ledge("sign_rail", 1416, 882, 528), ledge("sign_top", 1416, 798, 528), ledge("shop_roof", 1400, SHOP_ROOF, 568),
         ledge("carton", 1572, 590, 236), chest("a free sample", "currency:35", 1652, 590),
-        entity("Prop", 1648, G - 60, 44, 60, kind="help_wanted_sign", name="Vacancy sign", present_when=VACANCY),
+        entity("Prop", 1648, G - 60, 44, 60, kind="help_wanted_sign", breakable=False, name="Vacancy sign", present_when=VACANCY),
         entity("Switch", 1648, G - 60, 44, 60, id="vacancy", name="Help Wanted", prop="Vacancy sign",
                prompt="Read the sign", dialogue_id="business_help_wanted", present_when=VACANCY),
         foe(ROW, 0, "paper_tiger", 1120, G, 64, 64), foe(ROW, 1, "hostile_takeover", 860, G, 56, 64),
