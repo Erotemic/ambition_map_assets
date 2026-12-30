@@ -45,7 +45,7 @@ SPEC_OUT = Path(tempfile.gettempdir()) / "ambition_castle_kitchens_specs"
 SPEC_OUT.mkdir(exist_ok=True)
 sys.path.insert(0, str(TOOL_SPECS))
 
-from district_kit import WALL, WORLDS, edge, entity, ledge, make_rooms, paint, resident, room, run, sign, solid, start  # noqa: E402
+from district_kit import WALL, WORLDS, breakable_prop, edge, entity, ledge, make_rooms, paint, resident, room, run, sign, solid, start  # noqa: E402
 from district_scenery import piece  # noqa: E402
 
 WORLD = WORLDS / "evil.ldtk"
@@ -113,6 +113,8 @@ def kitchens():
         piece("castle_kitchen_table", 858, FLOOR - 33),
         piece("castle_kitchen_benches", 848, FLOOR - 20),
         piece("castle_kitchen_mugs", 892, FLOOR - 44),
+        breakable_prop("kitchens_cream_jug", "ceramic_water_pitcher", 979, FLOOR - 32, 24, 33,
+                       max_hp=1.0, respawn="OnRoomReload", draw="Structure"),
         piece("castle_kitchen_notice", 866, 395),
         solid("floor", 0, FLOOR, W, H - FLOOR),
         solid("ceiling_west", 0, 0, s0, CEILING),
