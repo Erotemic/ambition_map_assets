@@ -103,6 +103,11 @@ def builders(kit):
         return (f'( type: "PickupSpawn", px: [{x}, {floor - 28}], size: [24, 24], '
                 f'fields: ( name: "{name}", kind: "health:2", respawn: "Never" ) ),')
 
+    def packed_case(name, hinge, floor, packing, opened):
+        state = "open" if opened else "closed"
+        return kit.breakable_prop(name, f"math_luggage_{packing}_{state}", hinge - 50, floor + 4, 128, 104,
+                                  max_hp=1.0, respawn="OnRoomReload")
+
     # The luggage on a cart's deck, each a thing that breaks. The deck is 25
     # over the cart's feet (`hylbert_haunt_fittings.py`, `CART_DECK`).
     def loaded_cart(key, x, floor):
@@ -239,6 +244,7 @@ def builders(kit):
               kit.lock_wall(f"{rid}_lift_lock", "the service lift gate", 348, floor - 286, 72, 126,
                             f"world.switch_on {SHORTCUT}", "hylbert_lift_gate"),
               *loaded_cart("abandoned_luggage", 560, floor),
+              packed_case("landing_packing", 760, floor, "bidwell17", True),
               enemy(rid, 1, "eigenghost", 900, floor - 48, 48, 60),
               join(rid, "east", GALLERY),
               kit.label("wing_notice", 80, 240, "THE SPECTRAL WING / Service lift: locked from below", 680)]
@@ -352,6 +358,8 @@ def builders(kit):
               kit.lock_wall(f"{rid}_grille", "the grille of the suites", 1396, floor - 126, 72, 126,
                             f"encounter.cleared {TURNDOWN}", "hylbert_lift_gate"),
               *loaded_cart("suite_luggage", 700, floor),
+              packed_case("suite_fallen_case", 850, floor, "gobel10", False),
+              packed_case("suite_open_case", 1000, floor, "trump11", True),
               chest("the room n plus one gratuity", 906, 512, 55),
               enemy(rid, 1, "shift_operator", 1980, 460, 48, 78),
               *lens_gate(rid, 2100, floor, 208, SUITES_LIT, EITHER_BRANCH, (1540, 440, 2040, 680)),
@@ -365,6 +373,7 @@ def builders(kit):
         rid, floor = CHUTE, FLOORS[CHUTE]
         _, w, h = ROOMS_AT[rid]
         e = storeys(rid, (CHUTE_UPPER, floor))
+        e.append(packed_case("chute_packing", 408, floor, "gobel5", True))
         e += [kit.solid("ceiling", 0, 0, w, 32), kit.solid("floor_0", 0, floor + 32, w, h - floor - 32),
               *marble(f"{rid}_floor", 0, floor, w), *marble(f"{rid}_upper", 16, CHUTE_UPPER, 240),
               *side_wall("west_wall", 0, floor, [CHUTE_UPPER, floor]), *side_wall("east_wall", w - 16, floor, []),
@@ -423,7 +432,9 @@ def builders(kit):
         e = shell(rid)
         e += [join(rid, "west", ARENA), kit.solid("vault_east_wall", 784, floor - 96, 16, 96),
               chest("the spectral wing's unclaimed deposits", 420, floor, 250),
-              health("treasury_first_aid", 580, floor)]
+              health("treasury_first_aid", 580, floor),
+              packed_case("treasury_closed_case", 290, floor, "bidwell17", False),
+              packed_case("treasury_open_case", 660, floor, "gobel10", True)]
         e += painted_door(f"{rid}_return", "staff lift to the lobby", 160, floor,
                           kit.LOBBY, f"{kit.LOBBY}_staff")
         # The staff door in the lobby is for arrivals.
