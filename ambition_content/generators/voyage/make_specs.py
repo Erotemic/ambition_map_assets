@@ -93,6 +93,8 @@ FILMING = SIGNED_ON + " and not world.flag_set beagle_wrapped"
 
 DOCKS = "pirate_port_docks"
 BOARDERS, CAPTAIN = "beagle.boarders", "beagle.rival_captain"
+#: The rivals of Roo who come aboard (`cutscenes/roo_rivals.ron`): one encounter each.
+RIVALS = ("musgrave", "caddick", "bight", "neap", "cornett", "holdfast")
 
 #: Drawn by a prop: the block itself is clear.
 CLEAR = "#00000000"
@@ -186,6 +188,11 @@ def ship():
                target_room="", target_zone="", bidirectional=False, presentation="SceneArt"),
         start(rid, 980, DECK),
         entity("EncounterTrigger", w - 64, 32, 32, 32, id=BOARDERS, name="the boarders", camera_zoom=1.15),
+        # Roo comes down to the main deck to meet a rival, and goes back to the wheel.
+        entity("DebugLabel", 832, DECK - 48, 16, 16, name="roo_meets_a_rival", text=""),
+        entity("DebugLabel", 272, QUARTERDECK - 48, 16, 16, name="roo_at_the_wheel", text=""),
+        *[entity("EncounterTrigger", w - 64, 32, 32, 32, id=f"roo.{who}", name=f"the visit of Captain {who.title()}", camera_zoom=1.15)
+          for who in RIVALS],
         resident("npc_pirate_admiral", "voyage_roo_ship", 280, QUARTERDECK, h=88, **here),
         resident("npc_carmen_canary", "voyage_cam_ship", 490, QUARTERDECK, h=72, present_when=FILMING),
         resident("npc_charley_beagle_svg", "voyage_charlie_ship", 600, QUARTERDECK, h=80, present_when=FILMING),

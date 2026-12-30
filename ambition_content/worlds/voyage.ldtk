@@ -11,7 +11,7 @@
 	"iid": "ambition-voyage-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 2511559,
+	"nextUid": 2511666,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -12586,6 +12586,82 @@
 					]
 				},
 				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"iid": "AmbitionLabels-2511665",
+					"layerDefUid": 6802,
+					"intGridCsv": [],
+					"__cWid": 170,
+					"__cHei": 76,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"levelId": 2510990,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"autoLayerTiles": [],
+					"seed": 2511604,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [52,49],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 832,
+							"__worldY": 784,
+							"iid": "DebugLabel-2511643",
+							"width": 16,
+							"height": 16,
+							"defUid": 2007,
+							"px": [832,784],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "roo_meets_a_rival", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["roo_meets_a_rival"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [""]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [17,40],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 272,
+							"__worldY": 640,
+							"iid": "DebugLabel-2511644",
+							"width": 16,
+							"height": 16,
+							"defUid": 2007,
+							"px": [272,640],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "roo_at_the_wheel", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["roo_at_the_wheel"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [""]
+								}] }
+							]
+						}
+					]
+				},
+				{
 					"__identifier": "Ambition",
 					"__type": "Entities",
 					"iid": "Ambition-2510992",
@@ -13578,6 +13654,162 @@
 								{ "__identifier": "name", "__type": "String", "__value": "the boarders", "__tile": null, "defUid": 4043, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["the boarders"]
+								}] },
+								{ "__identifier": "camera_zoom", "__type": "Float", "__value": 1.15, "__tile": null, "defUid": 4044, "realEditorValues": [{ "id": "V_Float", "params": [1.15] }] }
+							]
+						},
+						{
+							"__identifier": "EncounterTrigger",
+							"__grid": [166,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF7AB6",
+							"__worldX": 2656,
+							"__worldY": 32,
+							"iid": "EncounterTrigger-2511598",
+							"width": 32,
+							"height": 32,
+							"defUid": 4045,
+							"px": [2656,32],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "roo.musgrave", "__tile": null, "defUid": 4042, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["roo.musgrave"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "the visit of Captain Musgrave", "__tile": null, "defUid": 4043, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["the visit of Captain Musgrave"]
+								}] },
+								{ "__identifier": "camera_zoom", "__type": "Float", "__value": 1.15, "__tile": null, "defUid": 4044, "realEditorValues": [{ "id": "V_Float", "params": [1.15] }] }
+							]
+						},
+						{
+							"__identifier": "EncounterTrigger",
+							"__grid": [166,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF7AB6",
+							"__worldX": 2656,
+							"__worldY": 32,
+							"iid": "EncounterTrigger-2511599",
+							"width": 32,
+							"height": 32,
+							"defUid": 4045,
+							"px": [2656,32],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "roo.caddick", "__tile": null, "defUid": 4042, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["roo.caddick"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "the visit of Captain Caddick", "__tile": null, "defUid": 4043, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["the visit of Captain Caddick"]
+								}] },
+								{ "__identifier": "camera_zoom", "__type": "Float", "__value": 1.15, "__tile": null, "defUid": 4044, "realEditorValues": [{ "id": "V_Float", "params": [1.15] }] }
+							]
+						},
+						{
+							"__identifier": "EncounterTrigger",
+							"__grid": [166,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF7AB6",
+							"__worldX": 2656,
+							"__worldY": 32,
+							"iid": "EncounterTrigger-2511600",
+							"width": 32,
+							"height": 32,
+							"defUid": 4045,
+							"px": [2656,32],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "roo.bight", "__tile": null, "defUid": 4042, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["roo.bight"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "the visit of Captain Bight", "__tile": null, "defUid": 4043, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["the visit of Captain Bight"]
+								}] },
+								{ "__identifier": "camera_zoom", "__type": "Float", "__value": 1.15, "__tile": null, "defUid": 4044, "realEditorValues": [{ "id": "V_Float", "params": [1.15] }] }
+							]
+						},
+						{
+							"__identifier": "EncounterTrigger",
+							"__grid": [166,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF7AB6",
+							"__worldX": 2656,
+							"__worldY": 32,
+							"iid": "EncounterTrigger-2511601",
+							"width": 32,
+							"height": 32,
+							"defUid": 4045,
+							"px": [2656,32],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "roo.neap", "__tile": null, "defUid": 4042, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["roo.neap"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "the visit of Captain Neap", "__tile": null, "defUid": 4043, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["the visit of Captain Neap"]
+								}] },
+								{ "__identifier": "camera_zoom", "__type": "Float", "__value": 1.15, "__tile": null, "defUid": 4044, "realEditorValues": [{ "id": "V_Float", "params": [1.15] }] }
+							]
+						},
+						{
+							"__identifier": "EncounterTrigger",
+							"__grid": [166,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF7AB6",
+							"__worldX": 2656,
+							"__worldY": 32,
+							"iid": "EncounterTrigger-2511602",
+							"width": 32,
+							"height": 32,
+							"defUid": 4045,
+							"px": [2656,32],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "roo.cornett", "__tile": null, "defUid": 4042, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["roo.cornett"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "the visit of Captain Cornett", "__tile": null, "defUid": 4043, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["the visit of Captain Cornett"]
+								}] },
+								{ "__identifier": "camera_zoom", "__type": "Float", "__value": 1.15, "__tile": null, "defUid": 4044, "realEditorValues": [{ "id": "V_Float", "params": [1.15] }] }
+							]
+						},
+						{
+							"__identifier": "EncounterTrigger",
+							"__grid": [166,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF7AB6",
+							"__worldX": 2656,
+							"__worldY": 32,
+							"iid": "EncounterTrigger-2511603",
+							"width": 32,
+							"height": 32,
+							"defUid": 4045,
+							"px": [2656,32],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "roo.holdfast", "__tile": null, "defUid": 4042, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["roo.holdfast"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "the visit of Captain Holdfast", "__tile": null, "defUid": 4043, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["the visit of Captain Holdfast"]
 								}] },
 								{ "__identifier": "camera_zoom", "__type": "Float", "__value": 1.15, "__tile": null, "defUid": 4044, "realEditorValues": [{ "id": "V_Float", "params": [1.15] }] }
 							]

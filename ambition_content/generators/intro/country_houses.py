@@ -420,7 +420,7 @@ def stock(key):
                 *inn_seat("guest", 710),
                 # The adventurers meet at the table during the day and in the evening.
                 *inn_adventurer("one", "npc_fantasy_knight", "fantasy_knight", "Talk to Sir Cumference", 930),
-                *inn_adventurer("two", "npc_hobford_gordon", "hobford_gordon", "Talk to Gordon", 232, h=48),
+                *inn_adventurer("two", "npc_hobford_caper", "hobford_caper", "Talk to Caper", 232, h=48),
                 *inn_adventurer("three", "npc_hobford_duckworth", "hobford_duckworth", "Talk to Duckworth", 700, w=36, h=58),
                 *inn_adventurer("four", "npc_hobford_cricket", "hobford_cricket", "Talk to Cricket", 874),
                 *inn_adventurer("five", "npc_hobford_jean_claude", "hobford_jean_claude", "Talk to Jean-Claude", 1004),
