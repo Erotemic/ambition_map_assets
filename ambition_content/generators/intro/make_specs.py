@@ -83,6 +83,8 @@ UPPER_RIVER = "hobford_narrows"
 MILL_RACE = "hobford_mill_race"
 LOWER_RIVER = "hobford_clam_banks"
 SALT_RUN = "intro_salt_run"
+SALT_CAVERN = "intro_salt_cavern"
+SALT_ROOTS = "intro_salt_roots"
 IRON_MINE = "hobford_iron_mine"
 MOOR = "intro_moor"
 BARROW = "intro_barrow"
@@ -215,7 +217,9 @@ MINE_SHAFT = (1248, 1408)
 #: The old iron mine's way down, in the meadow's low road.
 IRON_SHAFT = (2640, 2800)
 SALT_RUN_X = COUNTRY_X
-SALT_RUN_W = 3 * COUNTRY_W - 400 - (COUNTRY_W - 1840)
+SALT_RUN_W = 4096
+CAVERN_W = 960
+ROOTS_W = 1184
 
 
 def _line(x, *rooms):
@@ -332,6 +336,8 @@ ROOMS_AT = {
     LOWER_RIVER: ((15200, RIVER_Y), (5440, 512)),
     SALT_ADIT: ((COUNTRY_X - ADIT_W, LOWER_Y + LOW_H), (ADIT_W, LOW_H)),
     SALT_RUN: ((SALT_RUN_X, LOWER_Y + LOW_H), (SALT_RUN_W, LOW_H)),
+    SALT_CAVERN: ((SALT_RUN_X + SALT_RUN_W, LOWER_Y + LOW_H), (CAVERN_W, LOW_H)),
+    SALT_ROOTS: ((SALT_RUN_X + SALT_RUN_W + CAVERN_W, LOWER_Y + LOW_H), (ROOTS_W, LOW_H)),
     # Under the meadow's low road.
     IRON_MINE: ((MEADOW_X + 1952, LOWER_Y + LOW_H), (2016, LOW_H)),
     # The town under the gate stack (not level 1).
@@ -983,7 +989,7 @@ def viaduct():
         object_art("fantasy_forest_crag", c0 - 16, g, c1 - c0 + 32, g - cliff, name="the crag"),
         piece("hill_woods_hollow_oak", c0 + 8, cliff - 492, name="the hollow oak"),
         entity("LoadingZone", c0 + 208, cliff - 96, 48, 96, id="ridge_to_salt_run", name="Down to the salt mine",
-               activation="Door", target_room=SALT_RUN, target_zone="salt_run_to_ridge",
+               activation="Door", target_room=SALT_ROOTS, target_zone="salt_run_to_ridge",
                bidirectional=True, presentation="SceneArt"),
         *[part for n, (x0, x1, top) in enumerate(CLIFF_DROP) for part in shelf(f"cliff_drop_{n}", x0, top, x1 - x0)],
         *[part for name, x0, x1, top in (*RIDGE_CROWNS, *RIDGE_EAST) for part in bough(name, x0, x1, top)],
@@ -2303,34 +2309,17 @@ def woods():
 
 # --------------------------------------------------------- the salt run
 
-#: The run's floor, west to east: (x0, x1, top). From the arch the old mill
-#: race steps down to the channel, climbs out under the village, passes the
-#: foot of the well, and runs on to the oak's roots, which climb to a shelf
-#: under the oak. Each step is a walk down or one jump up, both ways.
+#: The way from the arch across the channel to the boss door.
 RUN_FLOOR = [
     (0, 320, 192), (320, 480, 240), (480, 640, 288), (640, 800, 336),
     (800, 1504, 400),
     (1504, 1696, 352), (1696, 2400, 352), (2400, 3104, 400), (3104, 3456, 448), (3456, 4096, 400),
-    (4096, 4544, 400), (4544, 4880, 400),
-    (4880, 5056, 352), (5056, 5232, 304), (5232, 5408, 256),
-    (5408, SALT_RUN_W, 192),
 ]
 #: Headroom over the run's floor: a jump and a body under the roof.
 RUN_HEADROOM = 192
-#: The brine cavern, where the run widens past the plague rat: (x0, x1) of
-#: the floor stretch whose roof is high, and its headroom. The Great Puppy
-#: Slug lives in it, on its floor, walls and roof; two salt crystals hang in
-#: it that a down strike bounces from (the pogo is in the starting kit), up
-#: to the salt-cutters' shelf under its roof.
-BRINE_CAVERN = (4096, 4544, 352)
-#: The salt crystals' boxes, (x, top), 64 x 54 (the crystal cluster's
-#: shape): each is a pogo bounce up from the one before. Measured
-#: (`the_brine_cavern_is_climbed_by_pogo`): a jump's feet reach 317, a pogo
-#: off the first crystal 157, off the second 96; the first sat at 322 and
-#: a full jump cleared it by 5.
-BRINE_CRYSTALS = [(4164, 338), (4264, 206)]
-#: The salt-cutters' shelf: (x0, x1, top), a ledge under the cavern's roof.
-BRINE_SHELF = (4340, 4460, 160)
+#: The first crystal is 62 px above the floor. Each bounce reaches the next step.
+BRINE_CRYSTALS = [(198, 466), (268, 334)]
+BRINE_SHELF = (344, 464, 288)
 #: The channel's water: ankle deep.
 RACE = (800, 1504, 32)
 #: The surveyors' chimney (story: the salt mine's hidden pogo challenge for
@@ -2345,9 +2334,6 @@ CHIMNEY_FUNNEL = (3168, 3328, 128)
 CHIMNEY = (3232, 3328, 16)
 CHIMNEY_CRYSTALS = [(3176, 384), (3248, 250)]
 CHIMNEY_NICHE = (3232, 3328, 112)
-#: Up to the shelf under the oak: boards the smugglers wedged between the
-#: roots, (x0, x1, top).
-ROOTS = [(4704, 4832, 336), (4560, 4688, 272), (4704, 4832, 208)]
 #: The smugglers' lamps, west of the well and none past it (the hatch's
 #: sign says so): (x, y of the bracket's top). Each is a lantern on its
 #: bracket and the light it gives (`LightSource`, DR2). Each hangs on the
@@ -2458,17 +2444,14 @@ def salt_run():
     """The salt workings under the foothills, with an old miners' way out."""
     rid = SALT_RUN
     _, (w, h) = ROOMS_AT[rid]
-    floors = [("arch", RUN_FLOOR[0][2])] + [(f"floor {n}", top) for n, (_, _, top) in enumerate(RUN_FLOOR[1:-1])]
-    check_reach(rid, floors + [("shelf", RUN_FLOOR[-1][2])])
+    floors = [("arch", RUN_FLOOR[0][2])] + [(f"floor {n}", top) for n, (_, _, top) in enumerate(RUN_FLOOR[1:])]
+    check_reach(rid, floors)
     # And back: west from the channel up the steps to the arch.
     check_reach(rid, [(n, top) for n, top in reversed(floors)])
     e = [solid("east_end", w - WALL, 0, WALL, h)]
     for n, (x0, x1, top) in enumerate(RUN_FLOOR):
         e.append(solid(f"floor_{n}", x0, top, x1 - x0, h - top))
-        roof = top - (BRINE_CAVERN[2] if (x0, x1) == BRINE_CAVERN[:2] else RUN_HEADROOM)
-        # The root chamber and the shelf are open to the oak.
-        if x0 >= ROOTS[1][0] - 16:
-            continue
+        roof = top - RUN_HEADROOM
         if (x0, x1, top) == CHIMNEY_DIP:
             # The roof with the surveyors' chimney in it.
             fx0, fx1, ftop = CHIMNEY_FUNNEL
@@ -2486,15 +2469,8 @@ def salt_run():
         edge("salt_run_from_adit", "Back up to the cliff", 0, 192, SALT_ADIT, "adit_to_run", h=192),
         *lamp("adit", 112, 32, 192),
         *stake_board("mine_direction", 400, 240, "BRINE CHANNEL", "FOREST EXIT EAST"),
-        mark("salt_mine_entry_watch", 5496, 191),
-        mark("salt_mine_supply_stop", 5576, 191),
-        mark("salt_mine_sample", 5656, 191),
-        mark("salt_mine_middle_watch", 5736, 191),
-        mark("salt_mine_forward_watch", 5816, 191),
-        *lamp("survey", 5630, 72, 192),
-        house_prop("history_salt_slabs", 5670, 192, 78, 41, name="A freshly cut salt seam"),
         *[house_prop("history_salt_slabs", x, top, 60, 32, name=f"cut salt {n}")
-          for n, (x, top) in enumerate(((532, 288), (1548, 352), (2496, 400), (5130, 304)))],
+          for n, (x, top) in enumerate(((532, 288), (1548, 352), (2496, 400)))],
         ledge("brine_walk", x0, 352, x1 - x0),
         supports(x0, 352, x1 - x0, 48, rails=False),
         # Past the well the light is the one you carry: a lantern from
@@ -2521,15 +2497,31 @@ def salt_run():
                sprite="barrow_salvage_receiver"),
         *[part for n, (x, y) in enumerate(LAMPS) for part in lamp(n, x, y, next(top for a, b, top in RUN_FLOOR if a <= x < b))],
         entity("PickupSpawn", 3920, 400 - 28, 24, 24, name="a lost wage packet", kind="currency:30"),
-        *[ledge(f"root_board_{n}", a, top, b - a) for n, (a, b, top) in enumerate(ROOTS)],
-        # The brine cavern. Its slug is the mine's boss: it crawls to and fro
-        # on the cavern's floor, and it is back when Scout rests, as the
-        # strongbox behind it is. No wall shuts for the fight: the adventurers
-        # come through here too, and a wall could shut someone out.
-        torch("salt_run_cavern_light", BRINE_CAVERN[0] + 40, 400 - 150, 300),
-        slug_boss(SLUG_ENCOUNTER, 4450, 400, respawn="OnRest"),
-        # Up the crystals to the shelf under the roof: the salt-cutters'
-        # cache, a health cell in a brine jar.
+        door("salt_run_boss_door", "The chained door", 4032, 400, SALT_CAVERN, "salt_cavern_west"),
+        start(rid, 238, RUN_FLOOR[0][2]),
+    ]
+    return build(rid, e, "THE SALT MINE", "vault_in_the_dark", look="cave", bg="#0c0a08", dangerous=True,
+                 extra=MINE_LIGHT)
+
+
+def salt_cavern():
+    """The gallery lets the party drop in even during the fight."""
+    rid = SALT_CAVERN
+    _, (w, h) = ROOMS_AT[rid]
+    e = [
+        solid("west_end", 0, 0, WALL, h),
+        solid("east_end", w - WALL, 0, WALL, h),
+        solid("roof", WALL, 0, 784 - WALL, 48),
+        solid("gallery", WALL, 304, 176 - WALL, 224),
+        solid("pit_floor", 0, 528, w, h - 528),
+        solid("vault_roof", 784, 0, w - 784, 304),
+        door("salt_cavern_west", "The mine", 48, 304, SALT_RUN, "salt_run_boss_door"),
+        door("salt_cavern_east", "The roots", 896, 528, SALT_ROOTS, "salt_roots_west"),
+        start(rid, 108, 304),
+        torch("gallery_light", 84, 148, 230),
+        torch("salt_run_cavern_light", 480, 332, 340),
+        torch("vault_light", 836, 358, 180),
+        slug_boss(SLUG_ENCOUNTER, 480, 528, respawn="OnRest"),
         *[entity("BreakablePogoOrb", x, top, 64, 54, name=f"salt crystal {n}", max_hp=2,
                  respawn="AfterSeconds:4.0", look="noodle_terrain_sugar_crystal_cluster")
           for n, (x, top) in enumerate(BRINE_CRYSTALS, start=1)],
@@ -2538,18 +2530,43 @@ def salt_run():
                name="a health cell in a brine jar", kind="item:healthcell", respawn="Persistent"),
         # Renewable treasure (story: the salt mine): the cutters restock
         # their strongbox, so it is full again after Scout rests.
-        entity("ChestSpawn", BRINE_CAVERN[1] - 110, 400 - 58, 76, 58, name="the salt-cutters' strongbox",
+        entity("ChestSpawn", 800, 470, 76, 58, name="the salt-cutters' strongbox",
                reward="currency:25", renews=True),
-        sign("salt_run_sign_strongbox", BRINE_CAVERN[1] - 72, 400 - 120, "CUTTERS' SHARE. RESTOCKED EACH REST.", 300),
-        *lamp("roots", 5120, 172, 304),
-        *stake_board("mine_ascent", 4970, 352, "TO THE FOREST", "UP THE STEPS"),
+        sign("salt_run_sign_strongbox", 826, 384, "CUTTERS' SHARE. RESTOCKED EACH REST.", 256),
+    ]
+    return build(rid, e, "THE BRINE CAVERN", "vault_in_the_dark", look="cave", bg="#0c0a08", dangerous=True,
+                 extra=MINE_LIGHT)
+
+
+def salt_roots():
+    """The steps lead to the survey seam and the forest."""
+    rid = SALT_ROOTS
+    check_reach(rid, [("door", 304), ("step", 256), ("seam", 192)])
+    _, (w, h) = ROOMS_AT[rid]
+    e = [
+        solid("west_end", 0, 0, WALL, h),
+        solid("east_end", w - WALL, 0, WALL, h),
+        solid("lower_step", 0, 304, 176, h - 304),
+        solid("upper_step", 176, 256, 176, h - 256),
+        solid("survey_floor", 352, 192, w - 352, h - 192),
+        door("salt_roots_west", "The brine cavern", 48, 304, SALT_CAVERN, "salt_cavern_east"),
+        start(rid, 104, 304),
+        *lamp("roots", 24, 152, 304),
+        house_prop("history_salt_slabs", 212, 256, 60, 32, name="cut salt 3"),
+        *stake_board("mine_ascent", 284, 256, "TO THE FOREST", "UP THE STEPS"),
+        mark("salt_mine_entry_watch", 440, 191),
+        mark("salt_mine_supply_stop", 520, 191),
+        mark("salt_mine_sample", 600, 191),
+        mark("salt_mine_middle_watch", 680, 191),
+        mark("salt_mine_forward_watch", 760, 191),
+        *lamp("survey", 574, 72, 192),
+        house_prop("history_salt_slabs", 614, 192, 78, 41, name="A freshly cut salt seam"),
         piece("hill_salt_run_ladder", w - WALL - 112, 0, name="the roots ladder"),
         torch("salt_run_roots_light", w - WALL - 130, 96, 176),
         entity("LoadingZone", w - WALL - 112, 96, 48, 96, id="salt_run_to_ridge", name="Up to the raised forest",
                activation="Door", target_room=VIADUCT, target_zone="ridge_to_salt_run",
                bidirectional=True, presentation="SceneArt"),
         *stake_board("mine_oak_exit", w - 232, 192, "FOREST EXIT", "INTERACT"),
-        start(rid, 238, RUN_FLOOR[0][2]),
     ]
     return build(rid, e, "THE SALT MINE", "vault_in_the_dark", look="cave", bg="#0c0a08", dangerous=True,
                  extra=MINE_LIGHT)
@@ -4344,7 +4361,8 @@ ROOMS = {
     VIADUCT: viaduct, MEADOW: meadow, LOW_MEADOW: lower_meadow, WOODS: woods, VILLAGE: village, GUILD: guild_room,
     MILLSTREAM: millstream, DOWNTOWN: downtown, FALLS: headwaters,
     **{rid: lambda rid=rid: river_reach(rid) for rid in (UPPER_RIVER, MILL_RACE, LOWER_RIVER)},
-    SALT_ADIT: salt_adit, IRON_MINE: iron_mine, WORKSHOP: workshop, MARKET: market, UNDER_TOWN: culvert, SALT_RUN: salt_run, HALL_SLUG: hall_slug_cavern,
+    SALT_ADIT: salt_adit, IRON_MINE: iron_mine, WORKSHOP: workshop, MARKET: market, UNDER_TOWN: culvert, SALT_RUN: salt_run,
+    SALT_CAVERN: salt_cavern, SALT_ROOTS: salt_roots, HALL_SLUG: hall_slug_cavern,
 }
 
 
