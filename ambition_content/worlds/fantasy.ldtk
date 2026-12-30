@@ -11,7 +11,7 @@
 	"iid": "ambition-intro-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 129705,
+	"nextUid": 129706,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "GridVania",
@@ -9806,6 +9806,43 @@
 					"allowedRefsEntityUid": null,
 					"allowedRefTags": [],
 					"tilesetUid": null
+				},
+				{
+					"identifier": "after_rest",
+					"doc": null,
+					"__type": "String",
+					"uid": 129705,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
 				}
 			]
 		},
@@ -15339,6 +15376,10 @@
 								{ "__identifier": "name", "__type": "String", "__value": "Workshop charger", "__tile": null, "defUid": 104956, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Workshop charger"]
+								}] },
+								{ "__identifier": "after_rest", "__type": "String", "__value": "intro_charger", "__tile": null, "defUid": 129705, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["intro_charger"]
 								}] }
 							]
 						},
@@ -15368,51 +15409,6 @@
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 109698, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "Switch",
-							"__grid": [3,65],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFC857",
-							"__worldX": -272,
-							"__worldY": 2644,
-							"iid": "Switch-128422",
-							"width": 160,
-							"height": 76,
-							"defUid": 4051,
-							"px": [48,1044],
-							"fieldInstances": [
-								{ "__identifier": "id", "__type": "String", "__value": "workshop_overnight_rest", "__tile": null, "defUid": 4046, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["workshop_overnight_rest"]
-								}] },
-								{ "__identifier": "name", "__type": "String", "__value": "Overnight rest control", "__tile": null, "defUid": 4047, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Overnight rest control"]
-								}] },
-								{ "__identifier": "prompt", "__type": "String", "__value": "Charge", "__tile": null, "defUid": 4048, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Charge"]
-								}] },
-								{ "__identifier": "action", "__type": "String", "__value": "Activate", "__tile": null, "defUid": 4050, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Activate"]
-								}] },
-								{ "__identifier": "on_activate", "__type": "String", "__value": "world.set_flag intro_charger_used true", "__tile": null, "defUid": 104935, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["world.set_flag intro_charger_used true"]
-								}] },
-								{ "__identifier": "prop", "__type": "String", "__value": "Charger rest controls", "__tile": null, "defUid": 126892, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Charger rest controls"]
-								}] },
-								{ "__identifier": "requires", "__type": "String", "__value": "story.now act0.day", "__tile": null, "defUid": 127596, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["story.now act0.day"]
 								}] }
 							]
 						},
@@ -97207,6 +97203,10 @@
 								{ "__identifier": "name", "__type": "String", "__value": "The quarry bench", "__tile": null, "defUid": 104956, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["The quarry bench"]
+								}] },
+								{ "__identifier": "after_rest", "__type": "String", "__value": "bench_rest", "__tile": null, "defUid": 129705, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["bench_rest"]
 								}] }
 							]
 						},
@@ -103260,6 +103260,10 @@
 								{ "__identifier": "name", "__type": "String", "__value": "The ferry bench", "__tile": null, "defUid": 104956, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["The ferry bench"]
+								}] },
+								{ "__identifier": "after_rest", "__type": "String", "__value": "bench_rest", "__tile": null, "defUid": 129705, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["bench_rest"]
 								}] }
 							]
 						},

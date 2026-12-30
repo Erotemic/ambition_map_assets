@@ -645,13 +645,8 @@ def workshop():
         entity("PickupSpawn", 328, LOFT[2] - 28, 24, 24, name="a can of oil", kind="health:2"),
         breakable_prop("workshop_loft_pot", "ceramic_wide_bowl", 272, LOFT[2], 44, 26,
                        respawn="OnRoomReload"),
-        # One dock, one press: the charge and the end of the first day answer
-        # the same button over the whole dock.
-        entity("ShrineSpawn", 48, g - 76, 160, 76, id="workshop_recharge", name="Workshop charger"),
+        entity("ShrineSpawn", 48, g - 76, 160, 76, id="workshop_recharge", name="Workshop charger", after_rest="intro_charger"),
         house_prop("workshop_charge_station", 123, g, 180, 96, name="Charger rest controls", structure=True),
-        entity("Switch", 48, g - 76, 160, 76, id="workshop_overnight_rest", name="Overnight rest control",
-               prompt="Charge", action="Activate", prop="Charger rest controls",
-               requires="story.now act0.day", on_activate="world.set_flag intro_charger_used true"),
         *slate("workshop_sign_charger", 68, g - 95, "CHARGER", 96),
         npc("npc_creator", "creator_intro", "Talk to Garrett", CREATOR_X, bed),
         mark("alice_visit", ALICE_VISIT_X, g - 24),
@@ -4020,7 +4015,7 @@ def slatewater():
         npc("kobold_miner", "fantasy_slatewater_miner", "Talk to the miner", 1104, g, w=35, h=42),
         npc("kobold_merchant", "fantasy_slatewater_merchant", "Talk at the stall", 1350, g, w=35, h=42),
         npc("kobold_inventor", "fantasy_slatewater_inventor", "Talk to the toolmaker", 820, g, w=35, h=43),
-        entity("ShrineSpawn", 520, g - 80, 44, 80, id="slatewater_bench", name="The quarry bench"),
+        entity("ShrineSpawn", 520, g - 80, 44, 80, id="slatewater_bench", name="The quarry bench", after_rest="bench_rest"),
         object_art("fantasy_shelter_face", 1520, g, 192, 144),
         threshold("slatewater_to_adit", "Enter the quarry adit", 1622, g, ADIT,
                   "adit_to_slatewater", "hobford_iron"),
@@ -4154,7 +4149,7 @@ def reed_ferry():
                   "undercroft_to_ferry", "hobford_iron"),
         npc("centaur_ranger", "fantasy_reed_ferry_keeper", "Talk to the ferryman", 1080, g, w=84, h=84),
         npc("kobold_merchant", "fantasy_reed_ferry_trader", "Talk to the boatwright", 906, g, w=35, h=42),
-        entity("ShrineSpawn", 644, g - 80, 44, 80, id="reed_ferry_bench", name="The ferry bench"),
+        entity("ShrineSpawn", 644, g - 80, 44, 80, id="reed_ferry_bench", name="The ferry bench", after_rest="bench_rest"),
         *stake_board("reed_ferry_waymark", 1640, g, "REED FERRY", "CHAPEL STAIRS"),
         object_art("fantasy_moor_sedge", 398, g, 137, 80),
     ]
