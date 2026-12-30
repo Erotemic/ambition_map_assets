@@ -1,4 +1,4 @@
-"""The scenery of the Neural dimension's rooms: `Prop` entities (art, no
+"""The scenery of the Mind in Automaton: `Prop` entities (art, no
 collision) that `make_specs.py` lists before each room's other entities, so
 they draw behind.
 
@@ -19,7 +19,7 @@ from district_kit import prop, supports
 SCENERY = {
     "neural_callosum": [
         ("neural_callosum_caps", 1076, 312),
-        ("neural_signpost", 640, 440),
+        ("neural_signpost", 640, 440, 4),
     ],
     "neural_cathedral": [
         ("neural_cathedral_lift_fibres", 460, 510),
@@ -28,8 +28,8 @@ SCENERY = {
     ],
     "neural_weights": [
         ("neural_training_bypass", 866, 934),
-        ("neural_red_herring_board", 1540, 580),
-        ("neural_weights_racks", 1950, 600),
+        ("neural_red_herring_board", 1540, 580, 4),
+        ("neural_weights_racks", 1950, 600, 3),
         ("neural_and_gate", 1040, 920),
         ("neural_or_gate", 1200, 840),
         ("neural_weights_circuit_walk", 1392, 675),

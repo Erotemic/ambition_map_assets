@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Write the rooms of the Neural dimension: the Cortex, the living half, and
-the Weights, the built half (`docs/planning/game/neural-dimension.md`).
+"""Write the rooms of the Mind in Automaton: the Cortex, the living half, and
+the Weights, the built half (`docs/planning/game/automaton-dimension.md`).
 
     uv run --project tools/ambition_ldtk_tools python game/ambition_map_assets/ambition_content/generators/neural/make_specs.py          # writes the specs
     uv run --project tools/ambition_ldtk_tools python game/ambition_map_assets/ambition_content/generators/neural/make_specs.py --apply  # and makes the rooms
 
 Run it from the repository root. Change the script, not the rooms.
 
-The world file is `neural.ldtk`. The gate (address LATENT) stands on the
+The world file is `automaton.ldtk`. The gate (address LATENT) stands on the
 Callosum, the bridge between the two halves. The three outdoor rooms join
 by edges; the Echo Chamber and the Register are rooms you go into, so their
 ways in are doors:
@@ -46,17 +46,17 @@ SPEC_OUT = Path(tempfile.gettempdir()) / "ambition_neural_specs"
 SPEC_OUT.mkdir(exist_ok=True)
 sys.path.insert(0, str(TOOL_SPECS))
 sys.path.insert(0, str(TOOL_SPECS / "gate_network"))
-sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent))
 
 from district_kit import WALL, WORLDS, door, edge, ensure_world, entity, ledge, make_rooms, resident, room, run, sign, solid, start, water  # noqa: E402
 
 import gates  # noqa: E402
-from blurbs import BLURB  # noqa: E402
-from props import scenery  # noqa: E402
+from neural.blurbs import BLURB  # noqa: E402
+from neural.props import scenery  # noqa: E402
 
-WORLD = WORLDS / "neural.ldtk"
+WORLD = WORLDS / "automaton.ldtk"
 GENERATOR = "game/ambition_map_assets/ambition_content/generators/neural/make_specs.py"
-UID_OFFSET = 1700000
+UID_OFFSET = 2000000
 
 CALLOSUM = "neural_callosum"
 CATHEDRAL = "neural_cathedral"
@@ -73,11 +73,11 @@ MUSIC = "the_algorithm_knows_youre_lonely"
 #: rooms are side by side, their floors at one height where they join; the
 #: Echo Chamber and the Register are above the Weights.
 ROOMS_AT = {
-    CALLOSUM: ((0, 0), (2400, 768)),
-    CATHEDRAL: ((-2400, -384), (2400, 1152)),
-    WEIGHTS: ((2400, -384), (2400, 1152)),
-    ECHO: ((3200, -1104), (1280, 576)),
-    REGISTER: ((4640, -1168), (1136, 640)),
+    CALLOSUM: ((-4800, 256), (2400, 768)),
+    CATHEDRAL: ((-7200, -128), (2400, 1152)),
+    WEIGHTS: ((-2400, -128), (2400, 1152)),
+    ECHO: ((-1680, -848), (1280, 576)),
+    REGISTER: ((-376, -912), (1136, 640)),
 }
 
 #: The Callosum (`targets/props/neural_props.py` draws to these).
@@ -245,6 +245,7 @@ def weights():
     s0, s1 = SPIKES
     d0, d1, deck = DECK
     (west, roof_start), (roof_end, east) = WEIGHTS_SHAFTS
+    _, rack_end, landing = RACKS[-1]
     tunnel_floor = WEIGHTS_TUNNEL_FLOOR
     e = [
         solid("floor_west", 0, floor, west, h - floor),
@@ -252,7 +253,9 @@ def weights():
         solid("floor_east", east, floor, w - east, h - floor),
         solid("maintenance_floor", west, tunnel_floor, east - west, h - tunnel_floor),
         solid("ceiling", 0, 0, w, 32),
-        *side_walls(w, h, floor, None),
+        *side_walls(w, h, floor, landing),
+        solid("works_landing", rack_end, landing, w - rack_end, floor - landing),
+        edge("weights_to_works", "east, to the Works", w - WALL, landing, "automaton_works", "works_to_weights"),
         edge("weights_to_callosum", "west, to the Callosum", 0, floor, CALLOSUM, "callosum_to_weights"),
         start(rid, 120, floor),
         resident("npc_neural_perceptron", "neural_perceptron", 420, floor, w=56, h=96),
@@ -340,8 +343,11 @@ ROOMS = (callosum, cathedral, weights, echo_chamber, register)
 
 
 def main(argv):
+    # Build both ends of the passage before the world checks its exits.
+    from automaton.make_specs import ROOMS as other_rooms
+
     paths = []
-    for make in ROOMS:
+    for make in (*ROOMS, *other_rooms):
         rid, text = make()
         path = SPEC_OUT / f"{rid}.ron"
         path.write_text(text)

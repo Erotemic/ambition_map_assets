@@ -36,7 +36,7 @@ SCENERY = {
         ("art_easel_block", 1010, 808),
     ],
     "automaton_tape_room": [
-        ("automaton_state_table", 1050, 100),
+        ("automaton_state_table", 1050, 100, 4),
         ("automaton_tape", 60, 250),
         ("automaton_tape_landings", 208, 257),
     ],

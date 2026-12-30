@@ -56,13 +56,13 @@ SPEC_OUT = Path(tempfile.gettempdir()) / "ambition_automaton_specs"
 SPEC_OUT.mkdir(exist_ok=True)
 sys.path.insert(0, str(TOOL_SPECS))
 sys.path.insert(0, str(TOOL_SPECS / "gate_network"))
-sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent))
 
 from district_kit import WALL, WORLDS, door, edge, ensure_world, entity, ledge, make_rooms, resident, room, run, sign, solid, start  # noqa: E402
 
 import gates  # noqa: E402
-from blurbs import BLURB  # noqa: E402
-from props import scenery  # noqa: E402
+from automaton.blurbs import BLURB  # noqa: E402
+from automaton.props import scenery  # noqa: E402
 
 WORLD = WORLDS / "automaton.ldtk"
 GENERATOR = "game/ambition_map_assets/ambition_content/generators/automaton/make_specs.py"
@@ -163,7 +163,9 @@ def works():
     w, h = ROOMS_AT[rid][1]
     e = [
         solid("ground", 0, FLOOR, w, h - FLOOR),
-        solid("west_wall", 0, 0, WALL, FLOOR),
+        solid("west_wall", 0, 0, WALL, FLOOR - 96),
+        edge("works_to_weights", "west, to the Weights", 0, FLOOR, "neural_weights", "weights_to_works"),
+        sign("works_sign_west", 304, FLOOR - 288, "WEST: THE WEIGHTS. EAST: THE CELLS.", 432),
         solid("east_wall", w - WALL, 0, WALL, FLOOR - 96),
         edge("works_to_life", "east, to the Life field", w - WALL, FLOOR, LIFE, "life_to_works"),
         # The gate (CELLS) and its terminal.
@@ -293,8 +295,11 @@ ROOMS = (works, life, tape_room, arena)
 
 
 def main(argv):
+    # Build both ends of the passage before the world checks its exits.
+    from neural.make_specs import ROOMS as other_rooms
+
     paths = []
-    for make in ROOMS:
+    for make in (*ROOMS, *other_rooms):
         rid, text = make()
         path = SPEC_OUT / f"{rid}.ron"
         path.write_text(text)
