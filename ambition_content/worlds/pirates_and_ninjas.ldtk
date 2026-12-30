@@ -11,7 +11,7 @@
 	"iid": "ambition-pvn-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 903258,
+	"nextUid": 903262,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -6247,6 +6247,80 @@
 					"doc": null,
 					"__type": "String",
 					"uid": 903076,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
+				},
+				{
+					"identifier": "dialogue_id",
+					"doc": null,
+					"__type": "String",
+					"uid": 903258,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
+				},
+				{
+					"identifier": "prop",
+					"doc": null,
+					"__type": "String",
+					"uid": 903259,
 					"type": "F_String",
 					"isArray": false,
 					"canBeNull": true,
@@ -20421,39 +20495,6 @@
 							]
 						},
 						{
-							"__identifier": "NpcSpawn",
-							"__grid": [56,19],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FF9EEA",
-							"__worldX": 2764,
-							"__worldY": 1908,
-							"iid": "NpcSpawn-902002",
-							"width": 44,
-							"height": 36,
-							"defUid": 2006,
-							"px": [908,308],
-							"fieldInstances": [
-								{ "__identifier": "character_id", "__type": "String", "__value": "npc_tavern_television", "__tile": null, "defUid": 3012, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["npc_tavern_television"]
-								}] },
-								{ "__identifier": "prompt", "__type": "String", "__value": "Watch the television", "__tile": null, "defUid": 3013, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Watch the television"]
-								}] },
-								{ "__identifier": "dialogue_id", "__type": "String", "__value": "voyage_film", "__tile": null, "defUid": 3014, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["voyage_film"]
-								}] },
-								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["stand_still"]
-								}] }
-							]
-						},
-						{
 							"__identifier": "Prop",
 							"__grid": [36,21],
 							"__pivot": [0,0],
@@ -20504,6 +20545,95 @@
 								{ "__identifier": "blast_only", "__type": "Bool", "__value": false, "__tile": null, "defUid": 901724, "realEditorValues": [] },
 								{ "__identifier": "flip_x", "__type": "Bool", "__value": false, "__tile": null, "defUid": 901726, "realEditorValues": [] },
 								{ "__identifier": "present_when", "__type": "String", "__value": null, "__tile": null, "defUid": 902151, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [56,19],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 2764,
+							"__worldY": 1908,
+							"iid": "Prop-903260",
+							"width": 44,
+							"height": 36,
+							"defUid": 4351,
+							"px": [908,308],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "Tavern TV", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Tavern TV"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "household_crt_tv_front", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["household_crt_tv_front"]
+								}] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
+								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
+								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
+								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 901711, "realEditorValues": [] },
+								{ "__identifier": "support_base", "__type": "String", "__value": null, "__tile": null, "defUid": 901712, "realEditorValues": [] },
+								{ "__identifier": "flip_y", "__type": "Bool", "__value": false, "__tile": null, "defUid": 901713, "realEditorValues": [] },
+								{ "__identifier": "max_hp", "__type": "Int", "__value": null, "__tile": null, "defUid": 901714, "realEditorValues": [] },
+								{ "__identifier": "respawn_seconds", "__type": "Float", "__value": null, "__tile": null, "defUid": 901715, "realEditorValues": [] },
+								{ "__identifier": "fracture_style", "__type": "String", "__value": null, "__tile": null, "defUid": 901716, "realEditorValues": [] },
+								{ "__identifier": "fracture_progress", "__type": "String", "__value": null, "__tile": null, "defUid": 901717, "realEditorValues": [] },
+								{ "__identifier": "material", "__type": "String", "__value": null, "__tile": null, "defUid": 901718, "realEditorValues": [] },
+								{ "__identifier": "reward", "__type": "String", "__value": null, "__tile": null, "defUid": 901719, "realEditorValues": [] },
+								{ "__identifier": "reward_amount", "__type": "Int", "__value": null, "__tile": null, "defUid": 901720, "realEditorValues": [] },
+								{ "__identifier": "reward_item", "__type": "String", "__value": null, "__tile": null, "defUid": 901721, "realEditorValues": [] },
+								{ "__identifier": "reward_trigger", "__type": "String", "__value": null, "__tile": null, "defUid": 901722, "realEditorValues": [] },
+								{ "__identifier": "break_banner", "__type": "Bool", "__value": false, "__tile": null, "defUid": 901723, "realEditorValues": [] },
+								{ "__identifier": "blast_only", "__type": "Bool", "__value": false, "__tile": null, "defUid": 901724, "realEditorValues": [] },
+								{ "__identifier": "flip_x", "__type": "Bool", "__value": false, "__tile": null, "defUid": 901726, "realEditorValues": [] },
+								{ "__identifier": "present_when", "__type": "String", "__value": null, "__tile": null, "defUid": 902151, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "Switch",
+							"__grid": [56,19],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFC857",
+							"__worldX": 2764,
+							"__worldY": 1908,
+							"iid": "Switch-903261",
+							"width": 44,
+							"height": 36,
+							"defUid": 4051,
+							"px": [908,308],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "tavern_tv", "__tile": null, "defUid": 4046, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["tavern_tv"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "The Compass's Television", "__tile": null, "defUid": 4047, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["The Compass's Television"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Watch the television", "__tile": null, "defUid": 4048, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Watch the television"]
+								}] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "voyage_film", "__tile": null, "defUid": 903258, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_film"]
+								}] },
+								{ "__identifier": "prop", "__type": "String", "__value": "Tavern TV", "__tile": null, "defUid": 903259, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Tavern TV"]
+								}] },
+								{ "__identifier": "target_encounter", "__type": "String", "__value": "", "__tile": null, "defUid": 4049, "realEditorValues": [] },
+								{ "__identifier": "action", "__type": "String", "__value": "ResetEncounter", "__tile": null, "defUid": 4050, "realEditorValues": [] },
+								{ "__identifier": "on_activate", "__type": "String", "__value": null, "__tile": null, "defUid": 6861, "realEditorValues": [] },
+								{ "__identifier": "requires_facing", "__type": "Bool", "__value": false, "__tile": null, "defUid": 7040, "realEditorValues": [] },
+								{ "__identifier": "requires", "__type": "String", "__value": null, "__tile": null, "defUid": 903076, "realEditorValues": [] }
 							]
 						}
 					]

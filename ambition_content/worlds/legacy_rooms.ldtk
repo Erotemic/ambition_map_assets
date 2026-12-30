@@ -11,7 +11,7 @@
 	"iid": "ambition-legacy-rooms",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 5000007,
+	"nextUid": 5000016,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "GridVania",
@@ -6161,6 +6161,80 @@
 						"id": "V_Bool",
 						"params": [ false ]
 					},
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
+				},
+				{
+					"identifier": "dialogue_id",
+					"doc": null,
+					"__type": "String",
+					"uid": 5000007,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
+				},
+				{
+					"identifier": "prop",
+					"doc": null,
+					"__type": "String",
+					"uid": 5000008,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": null,
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -15078,35 +15152,64 @@
 							}] }]
 						},
 						{
-							"__identifier": "NpcSpawn",
-							"__grid": [17,35],
+							"__identifier": "Prop",
+							"__grid": [16,33],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
-							"__smartColor": "#FF9EEA",
-							"__worldX": 3804,
-							"__worldY": 688,
-							"iid": "NpcSpawn-105088",
-							"width": 32,
-							"height": 48,
-							"defUid": 2006,
-							"px": [284,560],
+							"__smartColor": "#9966CC",
+							"__worldX": 3780,
+							"__worldY": 656,
+							"iid": "Prop-5000014",
+							"width": 80,
+							"height": 80,
+							"defUid": 104426,
+							"px": [260,528],
 							"fieldInstances": [
-								{ "__identifier": "character_id", "__type": "String", "__value": "npc_news_board", "__tile": null, "defUid": 3012, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "Market board", "__tile": null, "defUid": 104424, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["npc_news_board"]
+									"params": ["Market board"]
 								}] },
-								{ "__identifier": "prompt", "__type": "String", "__value": "Read the news board", "__tile": null, "defUid": 3013, "realEditorValues": [{
+								{ "__identifier": "kind", "__type": "String", "__value": "news_board_v2", "__tile": null, "defUid": 104425, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["news_board_v2"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Switch",
+							"__grid": [16,33],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFC857",
+							"__worldX": 3780,
+							"__worldY": 656,
+							"iid": "Switch-5000015",
+							"width": 80,
+							"height": 80,
+							"defUid": 4051,
+							"px": [260,528],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "market_news", "__tile": null, "defUid": 4046, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["market_news"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "News Board", "__tile": null, "defUid": 4047, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["News Board"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Read the news board", "__tile": null, "defUid": 4048, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Read the news board"]
 								}] },
-								{ "__identifier": "dialogue_id", "__type": "String", "__value": "news_board_lab_incident", "__tile": null, "defUid": 3014, "realEditorValues": [{
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "news_board_lab_incident", "__tile": null, "defUid": 5000007, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["news_board_lab_incident"]
 								}] },
-								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 1507, "y": 2451, "w": 82, "h": 128 }, "__tile": { "tilesetUid": 6803, "x": 1507, "y": 2451, "w": 82, "h": 128 }, "defUid": 6804, "realEditorValues": [{
+								{ "__identifier": "prop", "__type": "String", "__value": "Market board", "__tile": null, "defUid": 5000008, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["1507,2451,82,128"]
+									"params": ["Market board"]
 								}] }
 							]
 						},
