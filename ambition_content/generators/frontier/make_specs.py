@@ -313,6 +313,11 @@ def main_street():
         edge("street_from_pad", "to Pad Three", 0, floor, PAD, "pad_to_street"),
         edge("street_to_refinery", "to the refinery", w - WALL, floor, REFINERY, "refinery_from_street"),
         start(rid, 100, floor),
+        resident("npc_frontier_deputy", "frontier_deputy", 1148, floor,
+                 id="street_deputy", facing="Right"),
+        breakable_prop("street_fire_bucket", "western_bucket", 1244, floor, 28, 32,
+                       max_hp=1.0, respawn="OnRoomReload", draw="Structure"),
+        sign("ordinance_7", 1320, floor - 100, "7. DAMAGE TO THE FIRE BUCKET COSTS THREE COINS.", 520),
         # The boardwalks in front of the shops, and the porch roofs over them.
         solid("boardwalk_west", 160, BOARDWALK, 960, floor - BOARDWALK),
         solid("boardwalk_east", 1616, BOARDWALK, 1040, floor - BOARDWALK),
