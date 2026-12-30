@@ -311,7 +311,9 @@ def mara_town():
         resident("npc_mara_vance", "mara_vance", HOUSES[1] + 60, g, facing="Left"),
         resident("npc_mara_subclause", "mara_subclause", HOUSES[1] - 24, g, w=28, h=40),
         resident("npc_mara_voss", "mara_voss_other", HOUSES[3] + 60, g),
-        resident("npc_mara_voss", "mara_voss_pencils", HOUSES[4] + 60, g),
+        resident("npc_mara_voss", "mara_voss_pencils", HOUSES[4] + 60, g, id="mara_voss_pencils"),
+        resident("npc_smart_house", "mara_house_that_moves", 2990, g, w=96, h=84,
+                 brain="patrol_peaceful", patrol_radius=60),
         *mayor("gate", 320, g, 268),
         *mayor("clocks", GATE_VOSS, g, GATE_VOSS - 52),
         *mayor("library", HOUSES[1] + 60, g, HOUSES[1] + 108),
@@ -327,6 +329,7 @@ def mara_town():
         sign("mara_sign_2", HOUSES[2], g - 154, "THE COPPER COG. ALE AND GEARS.", 340),
         sign("mara_sign_3", HOUSES[3], g - 154, "VOSS & VOSS. GEARS AND GEARS.", 340),
         sign("mara_sign_4", HOUSES[4], g - 154, "MARA & MARA PENCILS. 1 MADE SO FAR.", 340),
+        sign("mara_sign_movers", 2990, g - 154, "MARA & MARA, MOVERS", 176),
         sign("mara_sign_works", (x0 + x1) // 2, g - 298, "THE WORKS. DO NOT STOP IT.", 400),
         sign("mara_sign_works_why", (x0 + x1) // 2, g - 272, "WE DO NOT KNOW WHAT IT DOES.", 400),
     ]

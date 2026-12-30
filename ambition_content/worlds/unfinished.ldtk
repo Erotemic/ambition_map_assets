@@ -11,7 +11,7 @@
 	"iid": "ambition-unfinished-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 1909356,
+	"nextUid": 1909412,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -18023,6 +18023,32 @@
 						},
 						{
 							"__identifier": "DebugLabel",
+							"__grid": [181,54],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 7702,
+							"__worldY": 486,
+							"iid": "DebugLabel-1909411",
+							"width": 176,
+							"height": 24,
+							"defUid": 2007,
+							"px": [2902,870],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "mara_sign_movers", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["mara_sign_movers"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "MARA & MARA, MOVERS", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["MARA & MARA, MOVERS"]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
 							"__grid": [192,45],
 							"__pivot": [0,0],
 							"__tags": [],
@@ -19050,6 +19076,41 @@
 								{ "__identifier": "brain_override", "__type": "String", "__value": "stand_still", "__tile": null, "defUid": 6842, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["stand_still"]
+								}] },
+								{ "__identifier": "id", "__type": "String", "__value": "mara_voss_pencils", "__tile": null, "defUid": 1909329, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["mara_voss_pencils"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "NpcSpawn",
+							"__grid": [183,58],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF9EEA",
+							"__worldX": 7742,
+							"__worldY": 556,
+							"iid": "NpcSpawn-1909392",
+							"width": 96,
+							"height": 84,
+							"defUid": 2006,
+							"px": [2942,940],
+							"fieldInstances": [
+								{ "__identifier": "character_id", "__type": "String", "__value": "npc_smart_house", "__tile": null, "defUid": 3012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["npc_smart_house"]
+								}] },
+								{ "__identifier": "prompt", "__type": "String", "__value": "Talk", "__tile": null, "defUid": 3013, "realEditorValues": [] },
+								{ "__identifier": "dialogue_id", "__type": "String", "__value": "mara_house_that_moves", "__tile": null, "defUid": 3014, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["mara_house_that_moves"]
+								}] },
+								{ "__identifier": "patrol_radius", "__type": "Float", "__value": 60.0, "__tile": null, "defUid": 4123, "realEditorValues": [{ "id": "V_Float", "params": [60.0] }] },
+								{ "__identifier": "brain_override", "__type": "String", "__value": "patrol_peaceful", "__tile": null, "defUid": 6842, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["patrol_peaceful"]
 								}] }
 							]
 						},
