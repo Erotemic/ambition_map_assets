@@ -1394,7 +1394,7 @@ def main(argv):
     if code and "already" not in out and "duplicate" not in out.lower():
         return code
     # The yard bell and the blasting box light their picture, and act once.
-    for field in ("prop", "requires", "otherwise"):
+    for field in ("prop", "requires", "otherwise", "dialogue_id"):
         code, out = run("def", "update-entity", "Switch", str(WORLD), "--add-field", f"{field}:String:", "--in-place")
         if code and "already" not in out and "duplicate" not in out.lower():
             return code

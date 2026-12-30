@@ -15,6 +15,7 @@ SALVAGE = "frontier_capital_salvage"
 WORKSHOP = capital_home.ROOM
 WATERWORKS = "frontier_capital_waterworks"
 CIVIC = "frontier_capital_civic"
+LOCKUP = "frontier_capital_lockup"
 COPPER_WARD = "frontier_capital_copper_ward"
 HEIGHTS = "frontier_capital_heights"
 
@@ -28,6 +29,7 @@ ROOMS = {
     MARKET: ((CITY_X + TERMINUS_W, -1536), (MARKET_W, 768)),
     SALVAGE: ((27360, -1536), (SALVAGE_W, 768)),
     WATERWORKS: ((29664, -1536), (WATERWORKS_W, 768)),
+    LOCKUP: ((31776, -3008), (1200, 768)),
     CIVIC: ((31776, -1536), (CIVIC_W, 768)),
     COPPER_WARD: ((rail_belt.POSITIONS[rail_belt.COPPER][0], -1536), (COPPER_W, 768)),
     HEIGHTS: ((31776, -2176), (1984, 640)),
@@ -240,6 +242,25 @@ def checkpoint():
     ]
 
 
+def lockup():
+    w, h = ROOMS[LOCKUP][1]
+    return [
+        solid("floor", 0, FLOOR, w, h - FLOOR),
+        solid("west_wall", 0, 0, WALL, FLOOR),
+        solid("east_wall", w - WALL, 0, WALL, FLOOR),
+        door("lockup_out", "to the Civic Concourse", 96, FLOOR, CIVIC, "civic_lockup"),
+        start(LOCKUP, 774, FLOOR),
+        prop("spare cot", "ranger_station_cot", 248, FLOOR - 48, 142, 48),
+        sign("lockup_notice", 186, FLOOR - 182, "CIVIC HALL · ORDINANCE ELEVEN", 400),
+        solid("door_header", 592, 0, 32, FLOOR - 152),
+        prop("open cell door", "temple_gate_iron", 592, FLOOR - 304, 32, 152),
+        sign("lockup_honor", 656, FLOOR - 184, "THE DOOR IS OPEN. IT IS RUDE TO LEAVE.", 460),
+        prop("lockup cot", "ranger_station_cot", 900, FLOOR - 48, 142, 48),
+        entity("Switch", 900, FLOOR - 48, 142, 48, id="lockup_cot", name="lockup cot",
+               prop="lockup cot", prompt="Sit on the cot", dialogue_id="law_capital_cot"),
+    ]
+
+
 def civic():
     return [
         fixture("civic_hall", 144, FLOOR, 1536, 528),
@@ -249,6 +270,7 @@ def civic():
         *gates.as_ron(gates.ring("Iron Road Gate", "frontier_capital_gate", 1000, FLOOR, "Iron Road Gate")),
         *gates.as_ron(gates.terminal("Iron Road Gate", "frontier_capital_terminal", 1336, FLOOR)),
         *rail_belt.stairs("capital_civic_heights", "up to the Civic Heights", 356, FLOOR, HEIGHTS, "heights_to_civic"),
+        door("civic_lockup", "into the Civic Hall lockup", 724, FLOOR, LOCKUP, "lockup_out"),
         *steps("civic_steps", [(464, 576, 144), (600, 512, 144)]),
         resident("npc_frontier_sheriff", "civic_sheriff", 1560, FLOOR, w=36, h=66,
                  present_when="world.flag_set west_bear_in_custody and not world.flag_set west_rode_the_mary"),
@@ -297,12 +319,13 @@ def rooms(generator):
         # small shop where you can see the two who work in it.
         (WORKSHOP, lambda: capital_home.workshop(threshold, MARKET, SALVAGE), "Oiler’s Workshop", "frontier_capital", "halfway_siding", 1.1),
         (WATERWORKS, waterworks, "Capital Waterworks", "frontier_capital", "clinker_flats", 2.15),
+        (LOCKUP, lockup, "Civic Hall · Lockup", "frontier_capital", "leaden_saddle", 1.1),
         (CIVIC, civic, "Civic Concourse", "frontier_capital", "leaden_saddle", 2.22),
         (COPPER_WARD, copper_ward, "Copper Ward", "frontier_capital", "leaden_saddle", 2.12),
         (HEIGHTS, heights, "Civic Heights", "frontier_capital", "leaden_saddle", 2.15),
     ):
         at, size = ROOMS[rid]
-        theme = "frontier_interior" if rid == WORKSHOP else "frontier"
+        theme = "frontier_interior" if rid in (WORKSHOP, LOCKUP) else "frontier"
         yield rid, room(rid, make(), at=at, size=size,
-                        biome=theme, music=cue, bg="#261e20" if rid == WORKSHOP else "#634852",
+                        biome=theme, music=cue, bg="#261e20" if rid in (WORKSHOP, LOCKUP) else "#634852",
                         title=title, generator=generator, zoom=zoom, extra=f'backdrop: "{backdrop}",')
