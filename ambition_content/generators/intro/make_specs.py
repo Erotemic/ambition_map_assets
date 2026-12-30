@@ -530,7 +530,7 @@ CART_RAMP_FOOT = 998
 #: Up to the loft at the west end: a crate (48), then the loft boards (64
 #: more). The gauge is at the far end of the boards.
 LOFT_CRATE = (380, 460, WORKSHOP_FLOOR - 48)
-LOFT = (112, 432, WORKSHOP_FLOOR - 112)
+LOFT = (112, 364, WORKSHOP_FLOOR - 112)
 #: The Creator, and his bench between him and the barn door.
 CREATOR_X = 748
 BENCH = (1100, 1220, WORKSHOP_FLOOR - 48)
@@ -642,7 +642,7 @@ def workshop():
         # On the loft: the torque gauge he sends Scout for, at the far end of
         # the boards, and an oil can by the crate.
         entity("PickupSpawn", 148, LOFT[2] - 28, 24, 24, name="the torque gauge", kind="flag:intro_torque_gauge_found"),
-        entity("PickupSpawn", 372, LOFT[2] - 28, 24, 24, name="a can of oil", kind="health:2"),
+        entity("PickupSpawn", 328, LOFT[2] - 28, 24, 24, name="a can of oil", kind="health:2"),
         breakable_prop("workshop_loft_pot", "ceramic_wide_bowl", 272, LOFT[2], 44, 26,
                        respawn="OnRoomReload"),
         # One dock, one press: the charge and the end of the first day answer
