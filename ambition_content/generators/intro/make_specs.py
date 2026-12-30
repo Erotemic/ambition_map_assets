@@ -2402,7 +2402,7 @@ def salt_pit():
                  respawn="AfterSeconds:4.0", look="noodle_terrain_sugar_crystal_cluster")
           for n, (x, top) in enumerate(BRINE_CRYSTALS, start=1)],
         *[object_art("salt_carrot_root", x - 15, 310, 30, 262, name=f"deep root {x}")
-          for x in (300, 480, 660)],
+          for x in (360, 480, 660)],
         object_art("salt_carrot_tip", 148, 138, 30, 90, name="a short root"),
     ]
 
