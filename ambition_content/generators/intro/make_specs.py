@@ -2518,6 +2518,8 @@ def salt_cavern():
         solid("gallery", WALL, 304, 176 - WALL, 224),
         solid("pit_floor", 0, 528, w, h - 528),
         solid("vault_roof", 784, 0, w - 784, 304),
+        entity("LockWall", 784, 304, 16, 224, id="salt_cavern_bars", name="the cutters bars",
+               gated_by=f"boss.cleared {SLUG_ENCOUNTER}", look="temple_gate_iron"),
         door("salt_cavern_west", "The mine", 48, 304, SALT_RUN, "salt_run_boss_door"),
         door("salt_cavern_east", "The roots", 896, 528, SALT_ROOTS, "salt_roots_west"),
         start(rid, 108, 304),
@@ -2534,7 +2536,7 @@ def salt_cavern():
         # Renewable treasure (story: the salt mine): the cutters restock
         # their strongbox, so it is full again after Scout rests.
         entity("ChestSpawn", 800, 470, 76, 58, name="the salt-cutters' strongbox",
-               reward="currency:25", renews=True),
+               reward="currency:40", renews=True),
         sign("salt_run_sign_strongbox", 826, 384, "CUTTERS' SHARE. RESTOCKED EACH REST.", 256),
     ]
     return build(rid, e, "THE BRINE CAVERN", "vault_in_the_dark", look="cave", bg="#0c0a08", dangerous=True,
