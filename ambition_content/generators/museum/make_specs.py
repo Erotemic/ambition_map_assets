@@ -212,7 +212,7 @@ def early_works(w, floor):
 
 
 def procession(w, floor):
-    entities = [tour_stop(416, floor), prop("Exhibit title", "village_dojo_sign_board", w // 2 - 148, 108, 296, 36)]
+    entities = [tour_stop(128, floor), prop("Exhibit title", "village_dojo_sign_board", w // 2 - 148, 108, 296, 36)]
     entities.append(sign("pairs_title", w // 2, 114, "THE ASCENT OF SPRITE", 296))
     entities.append(sign("row_a", 110, 214, "A", 32))
     entities.append(sign("row_b", 110, 376, "B", 32))
