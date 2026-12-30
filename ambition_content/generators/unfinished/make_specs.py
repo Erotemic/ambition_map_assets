@@ -311,7 +311,7 @@ def mara_town():
         resident("npc_mara_vance", "mara_vance", HOUSES[1] + 60, g, facing="Left"),
         resident("npc_mara_subclause", "mara_subclause", HOUSES[1] - 24, g, w=28, h=40),
         resident("npc_mara_voss", "mara_voss_other", HOUSES[3] + 60, g),
-        resident("npc_mara_voss", "mara_voss_pencils", HOUSES[4] + 60, g, id="mara_voss_pencils"),
+        resident("npc_mara_voss", "mara_voss_pencils", 2882, g, id="mara_voss_pencils"),
         resident("npc_smart_house", "mara_house_that_moves", 2990, g, w=96, h=84,
                  brain="patrol_peaceful", patrol_radius=60),
         *mayor("gate", 320, g, 268),
