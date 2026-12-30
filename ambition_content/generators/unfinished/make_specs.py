@@ -284,6 +284,7 @@ def mara_town():
         solid("ground", 0, g, w, h - g),
         solid("west_wall", 0, 0, WALL, g - 96),
         solid("east_wall", w - WALL, 0, WALL, g - 96),
+        entity("DebugLabel", 464, g - 1, 1, 1, name="mara_arrivals", text=""),
         edge("mara_town_to_draft", "west, to the Draft", 0, g, DRAFT, "draft_to_mara_town"),
         edge("mara_town_to_light", "east, to the Light", w - WALL, g, LIGHT, "mara_light_to_town"),
         start(rid, 90, g),
