@@ -73,6 +73,10 @@ STANDS_FROM = 9.5
 TURNS_AFTER = 6.5
 #: What it needs at the other end, to fold and make steam.
 TURNED_BEFORE = 5.0
+#: Those who go over their train on the jets in their shoes (`robot_fly`, and
+#: `flies` in the game's `platform_looks.ron`), and how long each is at a stop before
+#: it goes, and after it has landed. The others walk.
+FLIES = {"jack_nimble": (5.0, 4.6)}
 
 #: Anthony Thracite's cars, from the west end of the first, and his own place.
 #: His train goes round the High Belt (`high_belt.py`).
@@ -134,7 +138,7 @@ STATIONS = {
 
 ACCELERATION = timetable.ACCELERATION
 #: The seconds between two times that a train leaves the same end of its line.
-PERIOD = 128
+PERIOD = 138
 
 
 @dataclass(frozen=True)
@@ -147,7 +151,7 @@ class Line:
     stops: tuple
     #: Who pulls it east, and who pulls it west (`_locomotive_liveries.py`).
     #: With nobody for the west, the one gets up at each end of the line and
-    #: walks to the other end of the train.
+    #: walks to the other end of the train, or flies there (`FLIES`).
     engine: str
     engine_west: str | None = None
 
@@ -170,9 +174,9 @@ class Line:
 
 
 LINES = (
-    Line("frontier_siding_line", 420, ((SIDING, None), (CINDER, 8), (DRY_DOCK, 24)), "tomas"),
-    Line("frontier_mesa_line", 600, ((DRY_DOCK, None), (RED_MESA, 8), (CAPITAL, 14)), "jack_nimble", "georgie_porter"),
-    Line("frontier_salt_line", 660, ((CAPITAL, None), (COPPER, 8), (SIDING_WEST, 6)), "contrary_mary", "humpty_dumper"),
+    Line("frontier_siding_line", 420, ((SIDING, None), (CINDER, 8), (DRY_DOCK, 29)), "tomas"),
+    Line("frontier_mesa_line", 600, ((DRY_DOCK, None), (RED_MESA, 8), (CAPITAL, 19.4)), "jack_nimble"),
+    Line("frontier_salt_line", 660, ((CAPITAL, None), (COPPER, 8), (SIDING_WEST, 10)), "contrary_mary", "humpty_dumper"),
 )
 
 #: The Contrary Mary's box car hums (`mary_ride.py`).
@@ -246,16 +250,18 @@ def turning(line):
     them, and back at the west end. The loop takes as long as the way of the
     cars, so they leave together."""
     made, places = [], line.places()
+    after, before = FLIES.get(line.engine, (TURNS_AFTER, TURNED_BEFORE))
+    row = "robot_fly" if line.engine in FLIES else "robot_walk"
     for part, x, top, w, visual in pulled_by(line.engine, LOCO):
         car, y = f"{line.name}_{part}", top + 8
         other = CARS - x - w
         walk = (x - other) / line.speed + line.speed / ACCELERATION
 
         def end(at, wait, first, then):
-            rest = wait - TURNS_AFTER - walk
-            if rest < TURNED_BEFORE:
-                raise SystemExit(f"{line.name}: {line.engine} has {rest:.1f} s to fold after the walk, and needs {TURNED_BEFORE}")
-            return [(at + first, TURNS_AFTER), (at + then, round(rest, 6))]
+            rest = wait - after - walk
+            if rest < before:
+                raise SystemExit(f"{line.name}: {line.engine} has {rest:.1f} s to fold at the other end, and needs {before}")
+            return [(at + first, after), (at + then, round(rest, 6))]
 
         middle = places[1:-1]
         legs = [*end(*places[0], other, x), *((at + x, wait) for at, wait in middle),
@@ -266,7 +272,7 @@ def turning(line):
             entity("KinematicPath", shown, top, 16, 16, name=f"{line.name} {part} path", id=f"{car}_path",
                    points=";".join(f"{at + w // 2},{y},{wait}" for at, wait in legs), speed=line.speed, mode="Timetable"),
             entity("MovingPlatform", shown, top, w, 16, id=car, name=f"{line.name} {part}", path_id=f"{car}_path", one_way=True,
-                   visual=visual, stands_up=f"{stands_up(line.name, part)['stands_up']} robot_walk {','.join(map(str, walks))}"),
+                   visual=visual, stands_up=f"{stands_up(line.name, part)['stands_up']} {row} {','.join(map(str, walks))}"),
         ]
     return made
 
