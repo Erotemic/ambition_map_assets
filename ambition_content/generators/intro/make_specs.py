@@ -218,7 +218,14 @@ MINE_SHAFT = (1248, 1408)
 IRON_SHAFT = (2640, 2800)
 SALT_RUN_X = COUNTRY_X
 SALT_RUN_W = 4096
-CAVERN_W = 960
+CAVERN_W = 1664
+#: The bars at the east end of the slug's pit, and the slug's own place. The
+#: pit is wide: the party of five and Scout fight in it at the same time.
+PIT_BARS = 1488
+SLUG_X = 848
+#: The three deep roots hang this far from the slug's place. Its script
+#: (`great_puppy_slug.rhai`, `ROOTS`) hangs their tips at the same offsets.
+ROOT_OFFSETS = (-344, 0, 344)
 ROOTS_W = 1184
 
 
@@ -308,7 +315,7 @@ ROOMS_AT = {
             (CHOIR_W, CHOIR_H)),
     CISTERN: ((TALLY_X + TALLY_W + ROYAL_W, TALLY_Y + TALLY_FLOOR - ROYAL_FLOOR), (CISTERN_W, CISTERN_H)),
     HALL_TOMB: ((1792, 0), (ROYAL_W, ROYAL_H)),
-    HALL_SLUG: ((17008, 0), (1280, 576)),
+    HALL_SLUG: ((17008, 0), (CAVERN_W, 576)),
     MOUNTAIN_ASCENT: ((-2400, 1344), (2080, 1024)),
     MOUNTAIN_PASS: ((-4448, 1024), (2048, 640)),
     MOUNTAIN_SHELTER: ((-3904, 1664), (1152, 480)),
@@ -2359,6 +2366,9 @@ def lamp(n, x, y, ground):
 UNDERGROUND_DARK = '\n    darkness: 75,\n    ambient: "#0a0806",'
 MINE_LIGHT = '\n    darkness: 72,\n    ambient: "#181421",'
 BARROW_LIGHT = '\n    darkness: 55,\n    ambient: "#291e19",'
+#: The slug's cavern: dim, and light enough to read a wide fight by, also at a
+#: quality with no lamps.
+CAVERN_LIGHT = '\n    darkness: 34,\n    ambient: "#1d2a33",'
 TOMB_LIGHT = '\n    darkness: 44,\n    ambient: "#26212c",'
 
 
@@ -2389,6 +2399,12 @@ def salt_adit():
                  extra=MINE_LIGHT)
 
 
+#: Lights over the pit, one at each root.
+PIT_LIGHTS = tuple(SLUG_X + dx for dx in ROOT_OFFSETS)
+#: Where the party stands in the pit, west of the slug: the first wakes it.
+PIT_MARKS = (648, 588, 528, 468, 408)
+
+
 def slug_boss(encounter, x, floor, **fields):
     return entity("BossSpawn", x - SLUG_W // 2, floor - SLUG_H, SLUG_W, SLUG_H, name="Great Puppy Slug",
                   brain="PhaseScript:great_puppy_slug", encounter_id=encounter, **fields)
@@ -2402,7 +2418,10 @@ def salt_pit():
                  respawn="AfterSeconds:4.0", look="noodle_terrain_sugar_crystal_cluster")
           for n, (x, top) in enumerate(BRINE_CRYSTALS, start=1)],
         *[object_art("salt_carrot_root", x - 15, 310, 30, 262, name=f"deep root {x}")
-          for x in (360, 480, 660)],
+          for x in (SLUG_X + dx for dx in ROOT_OFFSETS)],
+        # Cut salt at the walls and under the roots, for a floor this long.
+        *[house_prop("history_salt_slabs", x, 528, 60, 32, name=f"pit salt {n}")
+          for n, x in enumerate((592, 1090, 1400), start=1)],
         object_art("salt_chalk_lunch", 24, 114, 118, 36),
         object_art("salt_carrot_tip", 148, 138, 30, 90, name="a short root"),
     ]
@@ -2414,12 +2433,12 @@ def hall_slug_cavern():
     e = [
         solid("west_end", 0, 0, WALL, h),
         solid("roof", WALL, 0, w - WALL, 48),
-        solid("east_end", 784, 48, w - 784, 480),
+        solid("east_end", PIT_BARS, 48, w - PIT_BARS, 480),
         solid("pit_floor", 0, 528, w, h - 528),
         *salt_pit(),
-        slug_boss(HALL_SLUG_BOSS, 480, 528),
+        slug_boss(HALL_SLUG_BOSS, SLUG_X, 528),
         torch("hall_slug_door_lamp", 84, 148, 230),
-        torch("hall_slug_cavern_light", 480, 332, 340),
+        *[torch(f"hall_slug_cavern_light_{n}", x, 332, 340) for n, x in enumerate(PIT_LIGHTS)],
         door(HALL_SLUG_ENTRY, "back to the hall", 48, 304, HALL, HALL_SLUG_DOOR),
         start(HALL_SLUG, 108, 304),
     ]
@@ -2513,6 +2532,9 @@ def salt_run():
         *[part for n, (x, y) in enumerate(LAMPS) for part in lamp(n, x, y, next(top for a, b, top in RUN_FLOOR if a <= x < b))],
         entity("PickupSpawn", 3820, 400 - 28, 24, 24, name="a lost wage packet", kind="currency:30"),
         mark("salt_mine_boss_approach", 3850, 399),
+        # Where the party takes the key and opens the door when nobody is with it.
+        mark("salt_mine_key_side", 3916, 399),
+        mark("salt_mine_door_side", 4048, 399),
         entity("ChestSpawn", 3879, 313, 114, 87, name="the salt mine key chest",
                reward="item:saltminekey", look="boss_chest", renews=False),
         object_art("boss_door_frame", 4016, 400, 80, 140),
@@ -2530,30 +2552,31 @@ def salt_cavern():
     e = [
         solid("west_end", 0, 0, WALL, h),
         solid("east_end", w - WALL, 0, WALL, h),
-        solid("roof", WALL, 0, 784 - WALL, 48),
+        solid("roof", WALL, 0, PIT_BARS - WALL, 48),
         *salt_pit(),
         solid("pit_floor", 0, 528, w, h - 528),
-        solid("vault_roof", 784, 0, w - 784, 304),
-        entity("LockWall", 784, 304, 16, 224, id="salt_cavern_bars", name="the cutters bars",
+        solid("vault_roof", PIT_BARS, 0, w - PIT_BARS, 304),
+        entity("LockWall", PIT_BARS, 304, 16, 224, id="salt_cavern_bars", name="the cutters bars",
                gated_by=f"boss.cleared {SLUG_ENCOUNTER}", look="temple_gate_iron"),
         door("salt_cavern_west", "The mine", 48, 304, SALT_RUN, "salt_run_boss_door"),
-        door("salt_cavern_east", "The roots", 896, 528, SALT_ROOTS, "salt_roots_west"),
+        door("salt_cavern_east", "The roots", PIT_BARS + 112, 528, SALT_ROOTS, "salt_roots_west"),
+        *[mark(f"salt_mine_slug_{n}", x, 527) for n, x in enumerate(PIT_MARKS)],
         start(rid, 108, 304),
         torch("gallery_light", 84, 148, 230),
-        torch("salt_run_cavern_light", 480, 332, 340),
-        torch("vault_light", 836, 358, 180),
-        slug_boss(SLUG_ENCOUNTER, 480, 528, respawn="OnRest"),
+        *[torch(f"salt_run_cavern_light_{n}", x, 332, 340) for n, x in enumerate(PIT_LIGHTS)],
+        torch("vault_light", PIT_BARS + 52, 358, 180),
+        slug_boss(SLUG_ENCOUNTER, SLUG_X, 528, respawn="OnRest"),
         ledge("salt_cutters_shelf", BRINE_SHELF[0], BRINE_SHELF[2], BRINE_SHELF[1] - BRINE_SHELF[0]),
         entity("PickupSpawn", (BRINE_SHELF[0] + BRINE_SHELF[1]) // 2 - 12, BRINE_SHELF[2] - 28, 24, 24,
                name="a health cell in a brine jar", kind="item:healthcell", respawn="Persistent"),
         # Renewable treasure (story: the salt mine): the cutters restock
         # their strongbox, so it is full again after Scout rests.
-        entity("ChestSpawn", 800, 470, 76, 58, name="the salt-cutters' strongbox",
+        entity("ChestSpawn", PIT_BARS + 16, 470, 76, 58, name="the salt-cutters' strongbox",
                reward="currency:40", renews=True),
-        sign("salt_run_sign_strongbox", 826, 384, "CUTTERS' SHARE. RESTOCKED EACH REST.", 256),
+        sign("salt_run_sign_strongbox", PIT_BARS + 42, 384, "CUTTERS' SHARE. RESTOCKED EACH REST.", 256),
     ]
     return build(rid, e, "THE BRINE CAVERN", "vault_in_the_dark", look="cave", bg="#0c0a08", dangerous=True,
-                 extra=MINE_LIGHT)
+                 extra=CAVERN_LIGHT)
 
 
 def salt_roots():
