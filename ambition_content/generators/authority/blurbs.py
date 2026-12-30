@@ -10,6 +10,9 @@ fiction's, and each one is something a player can see in the room.
 
 #: Room id -> (where and when, a fact).
 BLURB = {
+    "authority_holding": (
+        "WHERE: the holding room off Authority Plaza. WHEN: the morning shift.",
+        "FACT: the air vent leads to the baggage hall."),
     "authority_concourse": (
         "WHERE: the Concourse, the arrival hall of the Central Hub. WHEN: a weekday, the morning rush.",
         "FACT: the Authority's own gate is LEGAL, the one address posted on every terminal; bags from every dimension come back through it, some of them changed."),
