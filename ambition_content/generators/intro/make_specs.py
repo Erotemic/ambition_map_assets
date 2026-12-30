@@ -527,11 +527,9 @@ def undertown(rid, entities, title, *, dangerous=False, extra=""):
 #: the Creator, so the first view holds Scout waking and him at his bench.
 CART_BED = (720, 896, BARN_TOP + 294)
 CART_RAMP_FOOT = 998
-#: The test plinth: the first jump, a step of 48, west of the cart.
-PLINTH = (540, 620, WORKSHOP_FLOOR - 48)
 #: Up to the loft at the west end: a crate (48), then the loft boards (64
 #: more). The gauge is at the far end of the boards.
-LOFT_CRATE = (396, 460, WORKSHOP_FLOOR - 48)
+LOFT_CRATE = (380, 460, WORKSHOP_FLOOR - 48)
 LOFT = (112, 432, WORKSHOP_FLOOR - 112)
 #: The Creator, and his bench between him and the barn door.
 CREATOR_X = 748
@@ -602,8 +600,8 @@ def workshop():
     """THE WORKSHOP and its grounds: the barn and its yard, the ridge over
     them (`workshop_ridge`), the lane east of the yard and the cliff down to
     the valley (`lane`), and the mine's gallery under the hill
-    (`mine_gallery`). Garrett's barn outside Hobford: the loft, the test
-    plinth, the charging cart, his bench, the barred barn door, and the yard
+    (`mine_gallery`). Garrett's barn outside Hobford: the loft, the practice
+    floor, the charging cart, his bench, the barred barn door, and the yard
     outside. In the morning Alice visits about the survey. In the evening
     Garrett writes at his desk. The raid comes at first light, after Scout
     rests (`intro_raid_ready`, set by the nightfall scene); the room's line
@@ -612,7 +610,7 @@ def workshop():
     rid = WORKSHOP
     w, h, g, top = WORKSHOP_W, YARD_BOTTOM, WORKSHOP_FLOOR, BARN_TOP
     x0, x1, bed = CART_BED
-    check_reach(rid, [("floor", g), ("plinth", PLINTH[2]), ("floor", g), ("crate", LOFT_CRATE[2]), ("loft", LOFT[2]),
+    check_reach(rid, [("floor", g), ("crate", LOFT_CRATE[2]), ("loft", LOFT[2]),
                       ("floor", g), ("bench", BENCH[2]), ("floor", g)])
     front = BARN_DOOR_X + 24
     e = [
@@ -638,8 +636,7 @@ def workshop():
         entity("LoadingZone", x0 + 64, top + 198, 48, 96, id="wake_room_arrival", name="wake room arrival", activation="Door",
                presentation="SceneArt"),
         house_prop("workshop_assembly_plan", x0 + 10, top + 182, 140, 88, name="Scout assembly drawing", structure=True),
-        solid("test_plinth", PLINTH[0], PLINTH[2], PLINTH[1] - PLINTH[0], g - PLINTH[2]),
-        sign("intro_training_landing", (PLINTH[0] + PLINTH[1]) // 2, PLINTH[2] - 12, "▼", 24),
+        sign("intro_training_landing", (LOFT_CRATE[0] + LOFT_CRATE[1]) // 2, LOFT_CRATE[2] - 12, "▼", 24),
         solid("loft_crate", LOFT_CRATE[0], LOFT_CRATE[2], LOFT_CRATE[1] - LOFT_CRATE[0], g - LOFT_CRATE[2]),
         *barn_walk("parts_loft", LOFT[0], LOFT[2], LOFT[1] - LOFT[0]),
         # On the loft: the torque gauge he sends Scout for, at the far end of
@@ -662,10 +659,10 @@ def workshop():
         house_prop("workshop_manuscript_desk", 1008, g, 68, 74, name="Garrett's writing desk", structure=True),
         house_prop("port_tavern_stool", 991, g, 26, 19, name="Garrett's seat", structure=True),
         house_prop("port_tavern_stool", ALICE_VISIT_X - 5, g, 26, 19, name="Alice's seat", structure=True),
-        mark("intro_practice_station", 700, g - 32),
-        entity("EnemySpawn", 463, g - 56, 34, 56, name="workshop_practice_bag",
-               brain="sandbag_infinite", character_id="practice_sandbag", respawn="OnRoomReenter"),
-        breakable_prop("workshop_practice_jar", "ceramic_green_stoneware_jar", 636, g, 35, 44,
+        mark("intro_practice_station", CREATOR_X, bed - 24),
+        entity("EnemySpawn", 563, g - 56, 34, 56, name="workshop_practice_bag",
+               brain="sandbag_infinite", character_id="practice_sandbag", respawn="InPlace(1.5)"),
+        breakable_prop("workshop_practice_jar", "ceramic_green_stoneware_jar", 210, LOFT[2], 35, 44,
                        respawn="OnRoomReload"),
         mark("intro_bench_station", 1060, g - 32),
         # Where the raiders form up when the door is down: on the floor
