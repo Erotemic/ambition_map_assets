@@ -140,7 +140,6 @@ def old_gates(w, floor):
     yield from gates.as_ron(gates.terminal("Museum Old Gate", "museum_gate_terminal", 400, floor, "steel"))
     yield from gates.as_ron(gates.ring("Museum Bronze Gate", "museum_bronze_gate_zone", 560, floor, "the gate", shape="round"))
     yield from gates.as_ron(gates.terminal("Museum Bronze Gate", "museum_bronze_terminal", 864, floor, "round"))
-    yield sign("lounge_exit", w - 96, floor - 175, "Lounge  >", 128)
     yield from plaque("old_gate", 240, 180, 260, [
         ("title", "THE STEEL RING"), ("credit", "2026-09-28   Claude Opus 5.5"),
         ("status", "STALE   /   Pass required"),
