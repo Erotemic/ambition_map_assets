@@ -2483,7 +2483,7 @@ def salt_run():
         enemy("salt_run_rat", "giant_rat", 1820, 352, 40, 32),
         entity("EnemySpawn", 2714, 209, 78, 45, name="salt_run_ceiling_spider",
                character_id="giant_spider", grounding="Ceiling", respawn="OnRoomReenter"),
-        enemy("salt_run_plague_rat", "plague_rat", 3950, 400, 60, 50),
+        enemy("salt_run_plague_rat", "plague_rat", 3740, 400, 60, 50),
         # Under the inn, the smugglers' tally on the wall.
         sign("salt_run_sign_tally", 2100, 352 - 150, "IN CHALK: 112 SACKS. 0 TOLLS.", 360),
         # The surveyors' chimney: in the dark, a chalk arrow is all that says so.
@@ -2496,9 +2496,9 @@ def salt_run():
                name="a gate authorization device", kind=f"item:{GATE_DEVICE}", respawn="Never",
                sprite="barrow_salvage_receiver"),
         *[part for n, (x, y) in enumerate(LAMPS) for part in lamp(n, x, y, next(top for a, b, top in RUN_FLOOR if a <= x < b))],
-        entity("PickupSpawn", 3920, 400 - 28, 24, 24, name="a lost wage packet", kind="currency:30"),
+        entity("PickupSpawn", 3820, 400 - 28, 24, 24, name="a lost wage packet", kind="currency:30"),
         mark("salt_mine_boss_approach", 3850, 399),
-        entity("ChestSpawn", 3933, 313, 114, 87, name="the salt mine key chest",
+        entity("ChestSpawn", 3879, 313, 114, 87, name="the salt mine key chest",
                reward="item:saltminekey", look="boss_chest", renews=False),
         door("salt_run_boss_door", "The chained door", 4032, 400, SALT_CAVERN, "salt_cavern_west"),
         start(rid, 238, RUN_FLOOR[0][2]),
