@@ -57,7 +57,7 @@ from ambition_ldtk_tools.area.structure import intgrid_ron, post  # noqa: E402
 
 from country_houses import (  # noqa: E402
     HOUSES as COUNTRY_HOUSES,
-    build_house, framed_walk, front, prop as house_prop, threshold,
+    build_house, watch_cellar, framed_walk, front, prop as house_prop, threshold,
 )
 
 WORLD_LDTK = WORLDS / "fantasy.ldtk"
@@ -4407,6 +4407,7 @@ ROOMS = {
 }
 
 
+ROOMS["brackenford_inn_cellar"] = lambda: watch_cellar(GENERATOR)
 for house in COUNTRY_HOUSES:
     ROOMS[house] = lambda house=house: build_house(house, GENERATOR)
 

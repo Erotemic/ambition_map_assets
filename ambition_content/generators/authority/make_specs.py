@@ -49,7 +49,7 @@ sys.path.insert(0, str(TOOL_SPECS))
 sys.path.insert(0, str(TOOL_SPECS / "gate_network"))
 sys.path.insert(0, str(HERE))
 
-from district_kit import WALL, WORLDS, door, edge, ensure_world, entity, ledge, make_rooms, resident, room, run, sign, solid, start  # noqa: E402
+from district_kit import WALL, WORLDS, pad, door, edge, ensure_world, entity, ledge, make_rooms, resident, room, run, sign, solid, start  # noqa: E402
 
 import gates  # noqa: E402
 from blurbs import BLURB  # noqa: E402
@@ -63,6 +63,7 @@ UID_OFFSET = 1800000
 CONCOURSE = "authority_concourse"
 PLAZA = "authority_plaza"
 OFFICE = "authority_manifest_office"
+HOLDING = "authority_holding"
 
 BG = "#AFC6EA"
 MUSIC = "terms_and_conditions"
@@ -71,6 +72,7 @@ MUSIC = "terms_and_conditions"
 #: the Plaza are side by side, their floors at one height where they join;
 #: the Manifest Office is above the Plaza.
 ROOMS_AT = {
+    HOLDING: ((5008, -1600), (1200, 768)),
     CONCOURSE: ((0, 0), (2400, 1088)),
     PLAZA: ((2400, 0), (3040, 768)),
     OFFICE: ((3200, -800), (1600, 768)),
@@ -143,6 +145,7 @@ def concourse():
         solid("west_wall", 0, 0, WALL, HALL_FLOOR),
         solid("east_wall", w - WALL, 0, WALL, FLOOR - 96),
         solid("east_wall_low", w - WALL, FLOOR + SLAB, WALL, HALL_FLOOR - FLOOR - SLAB),
+        pad("baggage_vent", "from the holding room", 1720, HALL_FLOOR),
         edge("concourse_to_plaza", "east, to Authority Plaza", w - WALL, FLOOR, PLAZA, "plaza_to_concourse"),
         # The gate (LEGAL) and its terminal.
         *gates.as_ron(gates.ring("Concourse Gate", "authority_concourse_gate", 96, FLOOR, "the gate")),
@@ -211,6 +214,8 @@ def plaza():
         # The Manifest Office's door.
         door("plaza_office_door", "into the Manifest Office", OFFICE_DOOR_X, FLOOR, OFFICE, "office_door"),
         sign("plaza_sign_office", 2230, 316, "THE MANIFEST OFFICE", 240),
+        door("plaza_holding_door", "into the holding room", 2440, FLOOR, HOLDING, "holding_door"),
+        sign("plaza_sign_holding", 2464, FLOOR - 142, "HOLDING", 128),
         # The Iron Bastion, the foot of the Military Tower: its own door.
         entity("LoadingZone", TOWER_DOOR_X, FLOOR - 96, 48, 96, id="plaza_tower_door",
                name="into the Military Tower", activation="Door", target_room=TOWER,
@@ -250,7 +255,35 @@ def manifest_office():
     return build(rid, e, "THE MANIFEST OFFICE", "authority_hall")
 
 
-ROOMS = (concourse, plaza, manifest_office)
+def holding():
+    w, h = ROOMS_AT[HOLDING][1]
+    e = [
+        solid("floor", 0, FLOOR, w, h - FLOOR),
+        solid("west_wall", 0, 0, WALL, FLOOR),
+        solid("east_wall", w - WALL, 0, WALL, FLOOR - 64),
+        door("holding_door", "out to the Plaza", 64, FLOOR, PLAZA, "plaza_holding_door"),
+        resident("npc_authority_soldier", "law_authority_desk", 330, FLOOR),
+        entity("DebugLabel", 600, FLOOR - 32, 1, 1, name="holding_desk_bars", text=""),
+        sign("holding_fines", 128, FLOOR - 180, "FINES · CONFESSIONS · LOST PROPERTY (SEE BAGGAGE)", 470),
+        solid("holding_lintel", 640, 0, 16, FLOOR - 144),
+        entity("Solid", 640, FLOOR - 144, 16, 144, name="holding_bars", color="#00000000"),
+        entity("Prop", 640, FLOOR - 144, 16, 144, name="cell bars", kind="temple_gate_iron"),
+        sign("holding_property", 680, FLOOR - 180, "PROPERTY: PLEASE KEEP IT. WE HAVE NO FORM FOR IT.", 456),
+        start(HOLDING, 800, FLOOR),
+        entity("Prop", 900, FLOOR - 48, 142, 48, kind="ranger_station_cot", name="Cell cot"),
+        entity("Switch", 900, FLOOR - 48, 142, 48, id="holding_cot", name="Cell cot",
+               prop="Cell cot", prompt="Sit on the cot", dialogue_id="law_authority_cot"),
+        # A breakable prop has no collision. The grate must block the full vent.
+        solid("vent_lintel", 1090, 0, 94, FLOOR - 96),
+        entity("BreakablePlatform", 1090, FLOOR - 96, 24, 96, id="holding_grate", name="loose grate",
+               max_hp=1.0, respawn="OnRoomReload", collision="Solid", trigger="OnHit", look="port_drain_grate"),
+        entity("LoadingZone", 1184, FLOOR - 64, 16, 64, id="holding_vent", name="to the baggage hall",
+               activation="EdgeExit", target_room=CONCOURSE, target_zone="baggage_vent", bidirectional=False),
+    ]
+    return build(HOLDING, e, "THE HOLDING ROOM", "authority_hall")
+
+
+ROOMS = (concourse, plaza, manifest_office, holding)
 
 
 def main(argv):

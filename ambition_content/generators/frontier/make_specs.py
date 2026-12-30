@@ -313,6 +313,11 @@ def main_street():
         edge("street_from_pad", "to Pad Three", 0, floor, PAD, "pad_to_street"),
         edge("street_to_refinery", "to the refinery", w - WALL, floor, REFINERY, "refinery_from_street"),
         start(rid, 100, floor),
+        resident("npc_frontier_deputy", "frontier_deputy", 1148, floor,
+                 id="street_deputy", facing="Right"),
+        breakable_prop("street_fire_bucket", "western_bucket", 1244, floor, 28, 32,
+                       max_hp=1.0, respawn="OnRoomReload", draw="Structure"),
+        sign("ordinance_7", 1320, floor - 100, "7. DAMAGE TO THE FIRE BUCKET COSTS THREE COINS.", 520),
         # The boardwalks in front of the shops, and the porch roofs over them.
         solid("boardwalk_west", 160, BOARDWALK, 960, floor - BOARDWALK),
         solid("boardwalk_east", 1616, BOARDWALK, 1040, floor - BOARDWALK),
@@ -1194,7 +1199,9 @@ def clinker_yard():
         solid("tipple_floor", road_x1, FLATS_HIGH, w - road_x1, 16),
         ledge("tipple_inspection_landing", 1456, 1088, 144),
         # Lou Shunter, the yardmaster, on the dock.
-        resident("npc_frontier_yardmaster", "frontier_yardmaster", 330, dock),
+        resident("npc_frontier_yardmaster", "frontier_yardmaster", 330, dock, brain="walks_to_town"),
+        entity("DebugLabel", 330, dock - 1, 1, 1, name="west_yardmaster_post", text="", category="Custom"),
+        entity("DebugLabel", 430, dock - 1, 1, 1, name="west_yardmaster_round", text="", category="Custom"),
         sign("yard_sign_name", 300, dock - 300, "CLINKER FLATS. YARD LIMIT.", 320),
         sign("yard_sign_tipple", 1500, 900, "TIPPLE ROAD: TO THE WORKS", 300),
     ]
@@ -1392,7 +1399,7 @@ def main(argv):
     if code and "already" not in out and "duplicate" not in out.lower():
         return code
     # The yard bell and the blasting box light their picture, and act once.
-    for field in ("prop", "requires", "otherwise"):
+    for field in ("prop", "requires", "otherwise", "dialogue_id"):
         code, out = run("def", "update-entity", "Switch", str(WORLD), "--add-field", f"{field}:String:", "--in-place")
         if code and "already" not in out and "duplicate" not in out.lower():
             return code
