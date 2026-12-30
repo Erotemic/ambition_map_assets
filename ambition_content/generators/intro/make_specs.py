@@ -2497,6 +2497,9 @@ def salt_run():
                sprite="barrow_salvage_receiver"),
         *[part for n, (x, y) in enumerate(LAMPS) for part in lamp(n, x, y, next(top for a, b, top in RUN_FLOOR if a <= x < b))],
         entity("PickupSpawn", 3920, 400 - 28, 24, 24, name="a lost wage packet", kind="currency:30"),
+        mark("salt_mine_boss_approach", 3850, 399),
+        entity("ChestSpawn", 3933, 313, 114, 87, name="the salt mine key chest",
+               reward="item:saltminekey", look="boss_chest", renews=False),
         door("salt_run_boss_door", "The chained door", 4032, 400, SALT_CAVERN, "salt_cavern_west"),
         start(rid, 238, RUN_FLOOR[0][2]),
     ]
