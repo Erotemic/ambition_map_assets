@@ -2492,8 +2492,11 @@ def salt_run():
         *[entity("NpcSpawn", x - 10, race_top - 14, 20, 14, patrol_radius=48, character_id="wild_toad",
                  brain_override="patrol_peaceful") for n, x in enumerate((1000, 1300), start=1)],
         enemy("salt_run_rat", "giant_rat", 1820, 352, 40, 32),
+        enemy("salt_run_elemental_first", "salt_elemental", 2200, 352, 40, 64),
         entity("EnemySpawn", 2714, 209, 78, 45, name="salt_run_ceiling_spider",
                character_id="giant_spider", grounding="Ceiling", respawn="OnRoomReenter"),
+        enemy("salt_run_elemental_pair_a", "salt_elemental", 3520, 400, 40, 64),
+        enemy("salt_run_elemental_pair_b", "salt_elemental", 3680, 400, 40, 64),
         enemy("salt_run_plague_rat", "plague_rat", 3740, 400, 60, 50),
         # Under the inn, the smugglers' tally on the wall.
         sign("salt_run_sign_tally", 2100, 352 - 150, "IN CHALK: 112 SACKS. 0 TOLLS.", 360),
