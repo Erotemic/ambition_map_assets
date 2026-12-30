@@ -442,7 +442,7 @@ def kitchen_arena():
         resident("npc_quison", "noodle_quison", 208, g - 48, h=98),
         *[resident(who, talk, x, deck, h=tall) for who, talk, x, tall in ARENA_SEATS],
         *arena_rounds(g),
-        sign("arena_sign", 788, 44, "THE KITCHEN ARENA. TODAY'S SECRET INGREDIENT: NOODLES.", 560),
+        sign("arena_sign", 680, 78, "TODAY'S SECRET INGREDIENT: NOODLES.", 560),
     ]
     # The whole of the contest is in one view.
     return build(rid, e, "THE KITCHEN ARENA", ARENA_MUSIC, zoom=2.0)
