@@ -25,16 +25,16 @@ EARLY = "museum_early_works"
 PAIRS = "museum_alice_and_bob"
 MORNING = "museum_first_morning"
 
-# The May session at 54bf91b54f identifies the model. The art commits do not.
-MAY_ATTRIBUTION = "Likely GPT-5.5"
+# The maintainer assigns unsigned designs to the newest GPT of the month.
+MAY_ATTRIBUTION = "GPT 5.5"
 
 # Select the work for this release. The other works go to the open stores.
 FEATURED = "shark"
 COLLECTION = {
-    "shark": ("Burning Flying Shark", "2026-05-16", MAY_ATTRIBUTION, (216, 152)),
-    "watch": ("Lookout and Navigator", "2026-05-21", "Claude Opus 4.7", (280, 152)),
-    "command": ("Admiral and Quartermaster", "2026-05-21", "Claude Opus 4.7", (280, 152)),
-    "galwah": ("Galwah at the Lectern", "2026-05-23", "Artist unknown", (96, 120)),
+    "shark": ("Burning Flying Shark", "2026-05", MAY_ATTRIBUTION, (216, 152)),
+    "watch": ("Lookout and Navigator", "2026-05", "Opus 4.7", (280, 152)),
+    "command": ("Admiral and Quartermaster", "2026-05", "Opus 4.7", (280, 152)),
+    "galwah": ("Galwah at the Lectern", "2026-05", MAY_ATTRIBUTION, (96, 120)),
 }
 
 
@@ -60,38 +60,57 @@ def tour_stop(x, floor):
     return entity("DebugLabel", x, floor - 35, 1, 1, name="tour_stop", text="")
 
 
+def mezzanine(w, floor):
+    """The upper walk has a stair at each end. The ground floor stays clear."""
+    top = floor - 448
+    yield entity("SceneryCard", 0, 0, w, top, id="balcony", kind="museum_balcony",
+                 depth=-10.0, foot=1.0, repeat_x=round(w / 320))
+    yield ledge("Upper walk", 0, top, w, drawn=False)
+    for x in range(0, w, 128):
+        yield prop(f"Balcony rail {x}", "museum_shelf", min(x, w - 128), top, 128, 20)
+    for side in ("west", "east"):
+        for i in range(1, 7):
+            offset = 24 if i % 2 else 120
+            x = offset if side == "west" else w - offset - 112
+            y = floor - i * 64
+            name = f"{side} step {i}"
+            yield ledge(name, x, y, 112, drawn=False)
+            yield prop(name, "museum_shelf", x, y, 112, 18)
+
+
 def grand_hall(w, floor):
     mid = w // 2
-    yield wall_card("museum_vestibule", w, floor)
+    yield entity("SceneryCard", 0, floor - 448, w, 448, id="museum_vestibule",
+                 kind="museum_vestibule", depth=-12.0, foot=1.0)
     yield door("museum_studio_door", "Curator's studio", mid - 24, floor,
                "art_curators_studio", "studio_museum_door")
     yield tour_stop(mid + 104, floor)
     yield resident("npc_geppetto", "art_museum_geppetto", mid + 104, floor, h=70)
     yield prop("Director's register", "art_lectern", mid + 138, floor - 88, 64, 88)
-    yield prop("Museum cornice", "village_dojo_sign_board", mid - 240, 214, 480, 40)
-    yield sign("museum_title", mid, 222, "THE MUSEUM OF SUPERSEDED THINGS", 480)
-    yield from hang(FEATURED, mid, 416, 1.0)
-    west = [gallery.title for gallery in reversed(WEST)]
+    yield prop("Museum cornice", "village_dojo_sign_board", mid - 210, floor - 388, 420, 40)
+    yield sign("museum_title", mid, floor - 378, "THE MUSEUM OF SUPERSEDED THINGS", 480)
+    yield from hang(FEATURED, mid, floor - 192, 1.0)
+    west = [gallery.title for gallery in reversed(WEST) if gallery.id != "museum_old_gates"]
     east = [gallery.title for gallery in EAST]
     for side, direction, lines in [
         ("west", -1, ["<  WEST WING", *west]),
         ("east", 1, ["EAST WING  >", *east]),
     ]:
         x = mid + direction * 414
-        yield prop(f"{side} chandelier", "hylbert_chandelier", x - 80, 32, 160, 128)
+        yield prop(f"{side} chandelier", "hylbert_chandelier", x - 60, floor - 448, 120, 96)
         for i, offset in enumerate((-158, 158)):
             yield prop(f"{side} column {i}", "history_marble_column", x + offset - 48, floor - 384, 96, 384)
-        yield from plaque(side, x, 280, 212, [(str(i), text) for i, text in enumerate(lines)])
+        yield from plaque(side, x, floor - 322, 212, [(str(i), text) for i, text in enumerate(lines)])
         yield prop(f"{side} bust", "history_bust", x - 48, floor - 120, 96, 120)
 
 
 def storeroom(w, floor):
     yield tour_stop(w - 416, floor)
-    yield from plaque("stores", w // 2, 224, 320, [("title", "OPEN STORES   |   Reserve collection")])
+    yield from plaque("stores", w // 2, floor - 352, 320, [("title", "OPEN STORES   |   Reserve collection")])
     for i, key in enumerate(k for k in COLLECTION if k != FEATURED):
         x = 320 + i * 480
         if x != w // 2:
-            yield prop(f"lamp {i}", "art_palace_catwalk_lamp_amber", x - 40, 140, 80, 100)
+            yield prop(f"lamp {i}", "art_palace_catwalk_lamp_amber", x - 34, floor - 426, 68, 84)
         yield from hang(key, x, floor - 160, 1.1)
         yield prop(f"packing case {i}", "unfinished_shipping_crate", x - 74, floor - 72, 88, 72)
         yield prop(f"sea chest {i}", "unfinished_small_crate", x + 14, floor - 48, 60, 48)
@@ -108,7 +127,7 @@ def steps(w, floor):
     yield wall_card("museum_light_table", w, floor)
     yield from plaque("strip", 284, 423, 280, [
         ("title", "EIGHT STEPS"),
-        ("credit", "Goblin   2026-05-03   Claude Opus 4.7"),
+        ("credit", "Goblin   2026-05   Opus 4.7"),
     ])
     yield prop("Take one", "museum_projector", 490, floor - 144, 144, 144)
     yield prop("The whole walk", "museum_goblin", 668, floor - 184, 184, 184)
@@ -126,10 +145,10 @@ def matinee(w, floor):
     yield prop("The challenger", "museum_goblin", 263, 230, 272, 272)
     yield prop("The last boss", "museum_zeta", 630, 224, 272, 272)
     yield from plaque("challenger", 322, 204, 232, [
-        ("label", "Goblin"), ("credit", "2026-05-03   Claude Opus 4.7"),
+        ("label", "Goblin"), ("credit", "2026-05   Opus 4.7"),
     ])
     yield from plaque("phantom", 1020, 204, 208, [
-        ("label", "AI Slop Zeta"), ("credit", f"2026-05-03   {MAY_ATTRIBUTION}"),
+        ("label", "AI Slop Zeta"), ("credit", f"2026-05   {MAY_ATTRIBUTION}"),
     ])
     yield ledge("Footlights", 176, 496, 928)
     yield prop("Projection booth", "museum_projector", 74, floor - 144, 144, 144)
@@ -141,11 +160,11 @@ def old_gates(w, floor):
     yield from gates.as_ron(gates.ring("Museum Bronze Gate", "museum_bronze_gate_zone", 560, floor, "the gate", shape="round"))
     yield from gates.as_ron(gates.terminal("Museum Bronze Gate", "museum_bronze_terminal", 864, floor, "round"))
     yield from plaque("old_gate", 240, 180, 260, [
-        ("title", "THE STEEL RING"), ("credit", "2026-09-28   Claude Opus 5.5"),
+        ("title", "THE STEEL RING"), ("credit", "2026-09   Opus 5.5"),
         ("status", "STALE   /   Pass required"),
     ])
     yield from plaque("old_arch", 704, 180, 260, [
-        ("title", "THE BRONZE ARCH"), ("credit", "2026-10-24   Claude Opus 5.5"),
+        ("title", "THE BRONZE ARCH"), ("credit", "2026-10   Opus 5.5"),
         ("status", "GILT   /   Pass required"),
     ])
 
@@ -170,8 +189,8 @@ def orrery(w, floor):
     ])
     yield tour_stop(mid, floor)
     for number, x, key, date, credit in [
-        (0, 496, "zero", "2026-05-03", "Claude Opus 4.7"),
-        (2, w - 496, "two", "2026-05-13", MAY_ATTRIBUTION),
+        (0, 496, "zero", "2026-05", "Opus 4.7"),
+        (2, w - 496, "two", "2026-05", MAY_ATTRIBUTION),
     ]:
         yield entity("SceneryCard", x-104, floor-268, 208, 200, id=key, kind="museum_case", depth=-8.0)
         yield prop(key, f"museum_{key}", x-64, floor-235, 128, 128)
@@ -196,14 +215,14 @@ def orrery(w, floor):
 
 
 def early_works(w, floor):
-    yield from plaque("early", w // 2, 226, 300, [("title", "I. EARLY WORKS")])
+    yield from plaque("early", w // 2, floor - 370, 300, [("title", "I. EARLY WORKS")])
     yield tour_stop(516, floor)
     # Keep the bottom rail of each picture above the visitors.
     for key, title, x, width, height, date, credit in [
-        ("cart", "I. The first cart", 384, 270, 180, "2026-05-16", "Claude Opus 4.7"),
-        ("creator", "II. The Creator", 664, 144, 192, "2026-05-16", "Claude Opus 4.7"),
-        ("puppy_slug", "III. Puppy slug", 940, 228, 120, "2026-05-23", "Claude Opus 4.7"),
-        ("gnu_ton", "IV. GNU-ton", 1356, 288, 219, "2026-05-18", "Claude Sonnet 4.6"),
+        ("cart", "I. The first cart", 384, 270, 180, "2026-05", "Opus 4.7"),
+        ("creator", "II. The Creator", 664, 144, 192, "2026-05", "Opus 4.7"),
+        ("puppy_slug", "III. Puppy slug", 940, 228, 120, "2026-05", "Opus 4.7"),
+        ("gnu_ton", "IV. GNU-ton", 1356, 288, 219, "2026-05", "Sonnet 4.6"),
     ]:
         yield prop(title, f"museum_{key}", x - width // 2, floor - 136 - height, width, height)
         yield from plaque(key, x, floor - 126, 224, [
@@ -214,17 +233,20 @@ def early_works(w, floor):
 def procession(w, floor):
     entities = [tour_stop(128, floor), prop("Exhibit title", "village_dojo_sign_board", w // 2 - 148, 108, 296, 36)]
     entities.append(sign("pairs_title", w // 2, 114, "THE ASCENT OF SPRITE", 296))
+    entities.extend(plaque("procession_credit", 1260, 126, 368, [
+        ("source", "VI. Trace: Opus 4.6   /   Art: GPT 6.3-astra?"),
+    ]))
     entities.append(sign("row_a", 110, 214, "A", 32))
     entities.append(sign("row_b", 110, 376, "B", 32))
     # Use the date of the design. Each credit follows its row in the picture.
-    puppet = "2026-05-21  Opus 4.7"
+    puppet = "2026-05  Opus 4.7"
     for index, (key, title, alice, bob) in enumerate([
         ("puppets", "I. Jointed puppets", puppet, puppet),
         ("tailors", "II. Coat and tool belt", puppet, puppet),
-        ("satchels", "III. Satchels", "2026-07-12  GPT-5.6", "2026-07-12  GPT-5.6"),
-        ("ivory", "IV. Coat and wrench", "2026-09-05  GPT-6 Astra", "2026-10-05  Opus 5.5"),
-        ("courier", "V. Long coat and scarf", "2026-10-25  Opus 5.5", "2026-12-19  GPT-6"),
-        ("stride", "VI. In step", "2026-12-27  One line, by hand", "2026-12-27  One line, by hand"),
+        ("satchels", "III. Satchels", "2026-07  GPT 5.6", "2026-07  GPT 5.6"),
+        ("ivory", "IV. Coat and wrench", "2026-09  GPT 6-astra", "2026-10  Opus 5.5"),
+        ("courier", "V. Long coat and scarf", "2026-10  Opus 5.5", "2026-12  GPT 6"),
+        ("stride", "VI. In step", "2026-12  Opus 4.6", "2026-12  Opus 4.6"),
     ]):
         x = 176 + index * 208
         entities.append(prop(title, f"museum_{key}", x - 1, floor - 430, 210, 326))
@@ -246,7 +268,7 @@ def first_morning(w, floor):
         prop("Power core", "lab_power_core", 744, 238, 128, 128),
         tour_stop(660, floor),
         prop("Exhibit title", "village_dojo_sign_board", 302, 84, 420, 46),
-        sign("morning_title", 512, 92, "THE FIRST MORNING   |   2026-05-16   Claude Opus 4.7", 420),
+        sign("morning_title", 512, 92, "THE FIRST MORNING   |   2026-05   Opus 4.7", 420),
     ]
 
 
@@ -268,10 +290,14 @@ class Gallery:
     colour: str = "#2A1E44"
     spawn: int = 120
 
+    @property
+    def balcony(self):
+        return self.id in (HALL, STORE, EARLY)
+
 
 # Keep the hall at x=0 when the reserve collection grows to the west.
 STORES = Gallery(STORE, "Open Stores", 160 + 480 * (len(COLLECTION) - 1), storeroom,
-                 scene="interior_vaulted_library")
+                 scene="interior_vaulted_library", height=832, floor=768, zoom=1.22, view_lift=114)
 WEST = [
     Gallery("museum_old_gates", "Old Gates (pass)", 1088, old_gates, scene="interior_vaulted_library", spawn=496),
     Gallery("museum_recovery", "Recovery Lounge", 832, recovery, scene="interior_lancet_gallery"),
@@ -282,7 +308,8 @@ WEST = [
     STORES,
 ]
 EAST = [
-    Gallery(EARLY, "Early Works", 1728, early_works, scene="interior_lancet_gallery"),
+    Gallery(EARLY, "Early Works", 1728, early_works, scene="interior_lancet_gallery",
+            height=832, floor=768, zoom=1.24, view_lift=126),
     Gallery(PAIRS, "The Ascent of Sprite", 1600, procession, zoom=1.4, view_lift=150),
     Gallery(MORNING, "The First Morning", 1024, first_morning, scene="", height=384, floor=352,
             zoom=1.0, view_lift=84, biome="lab", music="tech_bros_disruption", trim=32, theme=MORNING,
@@ -290,7 +317,8 @@ EAST = [
 ]
 
 
-ROOMS = [*WEST, Gallery(HALL, "Grand Hall", 1728, grand_hall, scene="", spawn=864), *EAST]
+ROOMS = [*WEST, Gallery(HALL, "Grand Hall", 1728, grand_hall, scene="", spawn=864,
+                      height=832, floor=768, zoom=1.26, view_lift=144), *EAST]
 
 
 def galleries():
@@ -303,6 +331,8 @@ def galleries():
             solid("ceiling", 0, 0, w, 32),
             start(rid, gallery.spawn, floor),
         ]
+        if gallery.balcony:
+            entities.extend(mezzanine(w, floor))
         for side, step, opposite in [("west", -1, "east"), ("east", 1, "west")]:
             neighbor = index + step
             opening = 0
@@ -317,7 +347,15 @@ def galleries():
                 opening = 160
                 entities.append(edge(f"{rid}_{side}", target.title, 0 if step < 0 else w - WALL, floor,
                                      target.id, f"{target.id}_{opposite}", h=opening))
-            entities.append(solid(f"{side}_wall", 0 if step < 0 else w - trim, 32, trim, floor - 32 - opening))
+            x = 0 if step < 0 else w - trim
+            wall_top = 32
+            if gallery.balcony and ROOMS[neighbor].balcony:
+                upper = floor - 448
+                entities.append(edge(f"{rid}_{side}_upper", target.title, x, upper,
+                                     target.id, f"{target.id}_{opposite}_upper", h=160))
+                entities.append(solid(f"{side}_arch", x, 32, trim, upper - 160 - 32))
+                wall_top = upper
+            entities.append(solid(f"{side}_wall", x, wall_top, trim, floor - opening - wall_top))
         if gallery.biome == "art":
             entities.append(entity("SceneryCard", 0, floor, w, h - floor, id="inlay",
                                    kind="museum_inlay", depth=3.0, repeat_x=round(w / 192)))
