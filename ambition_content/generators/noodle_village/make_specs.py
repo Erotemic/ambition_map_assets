@@ -293,7 +293,7 @@ def market():
         edge("market_west_high", "over the racks to the roofs", 0, VILLAGE_HIGH, SQUARE, "square_east_high"),
         edge("market_east", "out of town, to the soda springs", w - WALL, g, FLATS, "flats_west"),
         start(rid, 120, g),
-        piece("noodle_market_curry_entrance", 1264, 382),
+        piece("noodle_market_curry_entrance", 1264, 382, px=4),
         *[piece("noodle_crate", x0 + (x1 - x0 - 96) // 2, y, px=4, name=name + "_art")
           for name, x0, x1, y in RACKS if "crate" in name],
         # The racks are cells; the noodles hang from their rails.
@@ -307,7 +307,12 @@ def market():
         chest("the racks' best", "currency:60", 1400, 256),
         # Dill sells for the pickle factory on market days.
         piece("dill_pickle_cart", 1050, g - 124),
-        resident("npc_dill", "noodle_dill", 1228, g),
+        resident("npc_dill", "noodle_dill", 1228, g, present_when="not party.has player_dill"),
+        entity("Prop", 1198, g - 72, 60, 72, kind="noodle_civic_public_notice_board",
+               name="Dill's note", present_when="party.has player_dill"),
+        entity("Switch", 1198, g - 72, 60, 72, id="noodle_dill_away", name="Dill's message",
+               prop="Dill's note", prompt="Read the note", dialogue_id="noodle_dill_away",
+               present_when="party.has player_dill"),
         sign("market_sign_pickles", 1112, g - 150, "PARADISE LOST PICKLES", 200),
         # Chairman Quison's arena is behind the red arch, under the racks.
         piece("noodle_arena_entrance", ARENA_DOOR_X - 56, g - 224),
