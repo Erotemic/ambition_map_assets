@@ -63,8 +63,8 @@ def tour_stop(x, floor):
 def mezzanine(w, floor):
     """The upper walk has a stair at each end. The ground floor stays clear."""
     top = floor - 448
-    yield entity("SceneryCard", 0, 0, w, top, id="balcony", kind="museum_balcony",
-                 depth=-10.0, foot=1.0, repeat_x=round(w / 320))
+    yield wall_card("museum_balcony", w, top, depth=-16, repeat=round(w / 320))
+    yield floor_surface("upper_walk", w, top, -16, 0)
     yield ledge("Upper walk", 0, top, w, drawn=False)
     for x in range(0, w, 128):
         yield prop(f"Balcony rail {x}", "museum_shelf", min(x, w - 128), top, 128, 20)
@@ -80,8 +80,8 @@ def mezzanine(w, floor):
 
 def grand_hall(w, floor):
     mid = w // 2
-    yield entity("SceneryCard", 0, floor - 448, w, 448, id="museum_vestibule",
-                 kind="museum_vestibule", depth=-12.0, foot=1.0)
+    yield wall_card("museum_vestibule", w, floor, top=floor - 448, depth=-12)
+    yield prop("Studio threshold", "museum_shelf", mid - 40, floor - 12, 80, 12)
     yield door("museum_studio_door", "Curator's studio", mid - 24, floor,
                "art_curators_studio", "studio_museum_door")
     yield tour_stop(mid + 104, floor)
@@ -119,8 +119,22 @@ def storeroom(w, floor):
     yield prop("Shipping papers", "art_lectern", w - 158, floor - 88, 64, 88)
 
 
-def wall_card(kind, width, floor):
-    return entity("SceneryCard", 0, 0, width, floor, id=kind, kind=kind, depth=-32.0, foot=0.99)
+FLOOR_FRONT = 3
+WALL_BACK = -32
+
+
+def wall_card(kind, width, floor, *, top=0, depth=WALL_BACK, repeat=1):
+    """Cover the sides and the joints when the camera looks along the wall."""
+    bleed = -depth * 2
+    return entity("SceneryCard", -bleed, top - bleed, width + 2 * bleed, floor - top + bleed,
+                  id=kind, kind=kind, depth=float(depth), repeat_x=repeat,
+                  skirt=float(bleed), foot=0.998)
+
+
+def floor_surface(name, width, floor, back, front):
+    """Join the recessed wall to the front trim at the height of the feet."""
+    return entity("SceneryCard", 0, floor, width, front - back, id=name, plane="xz",
+                  kind="museum_inlay", depth=float(front), repeat_x=round(width / 192))
 
 
 def steps(w, floor):
@@ -327,7 +341,8 @@ def galleries():
         rid, w, h, floor = gallery.id, gallery.width, gallery.height, gallery.floor
         trim = gallery.trim
         entities = [
-            solid("floor", 0, floor, w, h - floor),
+            entity("Solid", 0, floor, w, h - floor, name="floor", color="#00000000")
+            if gallery.biome == "art" else solid("floor", 0, floor, w, h - floor),
             solid("ceiling", 0, 0, w, 32),
             start(rid, gallery.spawn, floor),
         ]
@@ -357,8 +372,9 @@ def galleries():
                 wall_top = upper
             entities.append(solid(f"{side}_wall", x, wall_top, trim, floor - opening - wall_top))
         if gallery.biome == "art":
+            entities.append(floor_surface("floor_surface", w, floor, WALL_BACK, FLOOR_FRONT))
             entities.append(entity("SceneryCard", 0, floor, w, h - floor, id="inlay",
-                                   kind="museum_inlay", depth=3.0, repeat_x=round(w / 192)))
+                                   kind="museum_inlay", depth=float(FLOOR_FRONT), repeat_x=round(w / 192)))
         entities.extend(gallery.contents(w, floor))
         yield rid, room(rid, entities, at=(left, 576 - floor), size=(w, h),
                         biome=gallery.biome, bg=gallery.colour, music=gallery.music,
