@@ -2403,6 +2403,7 @@ def salt_pit():
           for n, (x, top) in enumerate(BRINE_CRYSTALS, start=1)],
         *[object_art("salt_carrot_root", x - 15, 310, 30, 262, name=f"deep root {x}")
           for x in (360, 480, 660)],
+        object_art("salt_chalk_lunch", 24, 114, 118, 36),
         object_art("salt_carrot_tip", 148, 138, 30, 90, name="a short root"),
     ]
 
