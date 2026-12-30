@@ -1194,7 +1194,9 @@ def clinker_yard():
         solid("tipple_floor", road_x1, FLATS_HIGH, w - road_x1, 16),
         ledge("tipple_inspection_landing", 1456, 1088, 144),
         # Lou Shunter, the yardmaster, on the dock.
-        resident("npc_frontier_yardmaster", "frontier_yardmaster", 330, dock),
+        resident("npc_frontier_yardmaster", "frontier_yardmaster", 330, dock, brain="walks_to_town"),
+        entity("DebugLabel", 330, dock - 1, 1, 1, name="west_yardmaster_post", text="", category="Custom"),
+        entity("DebugLabel", 430, dock - 1, 1, 1, name="west_yardmaster_round", text="", category="Custom"),
         sign("yard_sign_name", 300, dock - 300, "CLINKER FLATS. YARD LIMIT.", 320),
         sign("yard_sign_tipple", 1500, 900, "TIPPLE ROAD: TO THE WORKS", 300),
     ]
