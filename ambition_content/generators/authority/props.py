@@ -14,7 +14,7 @@ names the top left of its frame in its room: the numbers are the art's (its
 from __future__ import annotations
 
 from district_scenery import piece
-from district_kit import entity, ledge, prop, solid, supports
+from district_kit import breakable_prop, entity, ledge, prop, solid, supports
 
 #: Room -> [(kind, frame x, frame y)], furthest back first.
 SCENERY = {
@@ -217,8 +217,8 @@ def math_packing_case(name, hinge_x, bottom, *, packing="bidwell17", opened=True
     both appearances. These offsets match math_packing_luggage.py's frame.
     """
     state = "open" if opened else "closed"
-    return piece(f"math_luggage_{packing}_{state}", hinge_x - 50,
-                 bottom - 100, name=name)
+    return breakable_prop(name, f"math_luggage_{packing}_{state}", hinge_x - 50,
+                          bottom + 4, 128, 104, max_hp=1.0, respawn="OnRoomReload")
 
 
 def baggage_cart(name, x, floor, *, loads=()):
