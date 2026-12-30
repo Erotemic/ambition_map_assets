@@ -436,8 +436,17 @@ def stock(key):
                 entity("DebugLabel", 941, g - 24, 1, 1, name="bob_packing_place", text=""),
             ]
         return rooms + [
+            threshold("alder_cellar_entry", "Down to the watch cellar", 216, g,
+                      "brackenford_inn_cellar", "alder_cellar_return", "hobford_iron"),
+            resident("dwarf_guard", "alder_watch_warden", "Talk to the watch warden",
+                     640, g, h=51, brain="stand_still"),
             prop("fantasy_wall_textile", 883, 169, 57, 67),
-            resident("dwarf_innkeeper", "fantasy_alder_innkeeper", "Talk to the innkeeper", 910, h=51),
+            resident("dwarf_innkeeper", "fantasy_alder_innkeeper", "Talk to the innkeeper",
+                     910, h=51, brain="walks_to_town"),
+            *[entity("DebugLabel", x, g - 1, 1, 1, name=mark, text="", category="Custom")
+              for x, mark in ((400, "fantasy_cooper_evening"), (470, "gnome_tinker_evening"),
+                              (540, "fantasy_broker_evening"), (610, "gnome_forager_evening"),
+                              (910, "dwarf_innkeeper_post"), (1000, "dwarf_innkeeper_round"))],
             *framed_walk("alder_stair_foot", 480, g - 48, 112),
             *framed_walk("alder_stair_head", 576, g - 96, 112),
             *framed_walk("alder_loft_floor", 656, INN_LOFT, 416),
@@ -630,3 +639,34 @@ def build_house(key, generator):
     return key, room(key, e, at=at, size=(width, HEIGHT), biome="barrow_vault",
                      music="doves_of_the_commons", bg="#342721", title=title, parallax_theme="fantasy_timber_interior",
                      generator=generator, backdrop=OUTSIDE[street] if key in WINDOWS else None, extra=f'\n    darkness: 20,\n    ambient: "#51433d",\n    map_path: "{map_path}",{identities}')
+
+
+def watch_cellar(generator):
+    """The Alder Arms keeps the watch below the common room."""
+    key, width, g = "brackenford_inn_cellar", 896, FLOOR
+    parts = [
+        solid("ceiling", 0, 0, width, CEILING),
+        solid("floor", 0, g, width, HEIGHT - g),
+        solid("west_wall", 0, CEILING, WALL, g - CEILING),
+        solid("east_wall", width - WALL, CEILING, WALL, g - CEILING),
+        *back_wall(key, width, g, CEILING),
+        threshold("alder_cellar_return", "Up to the common room", 112, g,
+                  "brackenford_inn", "alder_cellar_entry", "hobford_iron"),
+        prop("moor_inn_cask", 48, g, 43, 43),
+        prop("moor_inn_cask", 190, g, 43, 43),
+        prop("port_tavern_stool", 325, g, 31, 38),
+        resident("dwarf_guard", "alder_old_watch", "Talk to Old Watch",
+                 305, g, h=51, brain="stand_still"),
+        solid("cell_header", 448, CEILING, 32, g - 144 - CEILING),
+        prop("temple_gate_iron", 448, g - 144, 32, g - 144 - CEILING, name="raised bars"),
+        prop("ranger_station_cot", 694, g, 142, 48, name="watch cot"),
+        entity("Switch", 694, g - 48, 142, 48, id="alder_cot", name="watch cot",
+               prop="watch cot", prompt="Rest on the cot", dialogue_id="law_alder_cot"),
+        lamp("cellar_lantern", 545, 183),
+        sign("cellar_notice", 230, 186, "PLEASE SHUT THE GATE", 270),
+        start(key, 622, g),
+    ]
+    return key, room(key, parts, at=(39680, 512), size=(width, HEIGHT), biome="barrow_vault",
+                     music="doves_of_the_commons", bg="#342721", title="Alder Arms Cellar",
+                     parallax_theme="fantasy_timber_interior", generator=generator,
+                     extra='\n    darkness: 36,\n    ambient: "#51433d",\n    map_path: "Brackenford",')
