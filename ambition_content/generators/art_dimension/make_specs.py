@@ -42,17 +42,18 @@ the garden are a loop.
 The four quarters (the arts that are not paint), each a room out in the
 world and a building by a door in it:
 
-- fiction: `art_story_stacks` west of the plaza, and the library of endings,
+- fiction: `art_story_stacks`, in the town of Off-White, and the library of endings,
   where a choice in the Author's dialogue opens one of two doors;
-- performance: `art_amphitheatre` west of the cliffs, over the stacks (a gap
-  drops into them), its stage an audition (`art_audition`) and backstage
+- performance: `art_amphitheatre`, over the stacks (a gap drops into them), its stage an audition (`art_audition`) and backstage
   behind the curtain;
 - music: `art_resonant_reach` east of the cliffs, three chimes on its staves,
   and the concert hall whose stage the chord opens;
 - teknis: `art_workshop_deeps` east of the caverns, a pit of kiln fire that
   the crane's lever bridges, and the loom hall.
 
-The stacks, the amphitheatre, the cliffs and the plaza are a third loop.
+The rooms of `art.ldtk` are edited in LDtk, and the map there is the truth:
+the towns and roads between these rooms come from `generators/art_country/`,
+which also says where each room is.
 
 The art is the sprite tools' `targets/props/art_props.py` (the pigments, the
 colour gates, the grate, the palette lift, the easel, the crayon, the pots)
