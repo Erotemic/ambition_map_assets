@@ -282,7 +282,7 @@ def raid():
         entity("LockWall", PLANK_X - 64, 0, 64, h, look="voyage_rival_shields", id="beagle_shields", name="the shield wall",
                gated_by="encounter.cleared beagle.boarders"),
         entity("CameraZone", 1840, 224, 1152, 688, id="beagle_plank_view", name="both decks",
-               mode="Default", priority=1, easing_hz=2.5, zoom=1.45),
+               mode="Default", priority=1, easing_hz=2.5, zoom=1.94),
         entity("EncounterTrigger", w - 64, 32, 32, 32, id=BOARDERS, name="the boarders", camera_zoom=1.15),
         entity("EncounterTrigger", 48, 32, 32, 32, id=CAPTAIN, name="the rival captain", camera_zoom=1.15),
         entity("CutsceneTrigger", 0, 0, PLANK_X - 80, h, cutscene="beagle_thermidor", after_encounter=BOARDERS),
