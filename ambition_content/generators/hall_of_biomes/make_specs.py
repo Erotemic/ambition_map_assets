@@ -68,6 +68,7 @@ BIOMES = [
     ("skybridge", "Skybridge", "hub", "skybridge", None),
     ("open_sky", "Open sky", "cove", "open_sky", None),
     ("eclipse", "Eclipse", "lab", "eclipse", None),
+    ("noodly", "Noodly Temple", "noodly", "noodly", None),
 ]
 
 #: A look that has states: the room gets a switch that goes round them
@@ -79,7 +80,7 @@ HALL = "hall_of_biomes"
 WORLD_X, WORLD_Y = 0, 8704
 ROOM_W, ROOM_H = 1280, 720
 DOOR_STEP = 128
-HALL_W = 160 + DOOR_STEP * len(BIOMES) + 96
+HALL_W = 192 + DOOR_STEP * (len(BIOMES) - 1) + 48 + 16
 HALL_H = 416
 FLOOR = HALL_H - 32
 WALKWAY_Y = 224
