@@ -647,7 +647,8 @@ def hall_box_car():
     rid = HALL_BOX_CAR
     at, size = ROOMS_AT[rid]
     w, h = size
-    e = scenery(TAIL) + tail_cars(w) + [
+    e = scenery(TAIL) + [clear(line) for line in tail_cars(w)] + [
+        clear(solid("boarding_step", WALL, FLAT, 32 - WALL, 16)),
         solid("west_wall", 0, 0, WALL, h), solid("east_wall", w - WALL, 0, WALL, h),
         solid("trackbed", WALL, 720, w - 2 * WALL, h - 720),
         entity("BossSpawn", 1256 - 48, 480 - 140, 96, 140, name="Rocq", brain="PhaseScript:rocq", encounter_id="hall.rocq"),
@@ -1055,7 +1056,8 @@ FLAT = 608
 def tail_cars(w):
     """What can be stood on of the freight's tail: its caboose, two loading cars and a flat car."""
     return [
-        car("caboose", 32, 480, 512),
+        car("caboose_rear_deck", 32, 128, FLAT),
+        car("caboose", 128, 480, 512),
         solid("cupola", 160, 448, 140, 64),
         solid("caboose_gangway", 480, FLAT, 64, 16),
         solid("box_car_1_roof", 544, 480, 480, 16),
@@ -1083,7 +1085,7 @@ def freight_tail():
     rid = TAIL
     w, h = ROOMS_AT[rid][1]
     e = rail_belt.desert(rid, w) + [
-        solid("caboose_boarding_step", 0, FLAT, 112, 16),
+        solid("caboose_boarding_step", 0, FLAT, 32, 16),
         rail_belt.seam(rid, "rail", "west", 0, FLAT),
         vertical_edge("freight_from_trestle", "up to the trestle", WALL, w - WALL, 0, TRESTLE, "trestle_to_freight"),
         *tail_cars(w),
