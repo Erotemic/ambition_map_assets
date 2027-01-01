@@ -904,7 +904,7 @@ def mine_gallery():
     a, b = MINE_SHAFT
     return [
         # The mine's own rock, to its mouth.
-        look_zone("the mine gallery", 0, lo - GALLERY_H, WORKSHOP_W + BANK_TOP - 16, GROUNDS_H, "cave", bare=True),
+        look_zone("the mine gallery", 0, lo - GALLERY_H, WORKSHOP_W + BANK_TOP - 16, GROUNDS_H, "cave", bare=True, darkness=56),
         solid("mine_end", 0, lo - GALLERY_H, west, GROUNDS_H - lo + GALLERY_H),
         solid("mine_floor_west", west, lo, a - west, GROUNDS_H - lo),
         solid("mine_floor", b, lo, WORKSHOP_W + BANK_TOP - b, GROUNDS_H - lo),
