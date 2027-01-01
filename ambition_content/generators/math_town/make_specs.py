@@ -686,14 +686,9 @@ def street():
         solid("terrace_1", CLIFF1, T1, w - CLIFF1, TUNNEL_TOP - T1),
         solid("terrace_2", CLIFF2, T2, w - CLIFF2, T1 - T2),
         solid("summit", CLIFF3, SUMMIT, w - CLIFF3, T2 - SUMMIT),
-        # The west wall, open where the aqueduct's deck leaves town and on
-        # the street into the gate hall.
-        solid("west_wall_high", 0, 0, WALL, DECK - 112),
-        solid("west_wall_low", 0, DECK + 16, WALL, STREET_Y - 112 - DECK - 16),
-        edge(f"{rid}_aqueduct_west", "over Hotel Square", 0, DECK - 96, 96, HOTEL_SQUARE, f"{HOTEL_SQUARE}_deck_east"),
-        edge(f"{rid}_west", "back to Hotel Square", 0, STREET_Y - 96, 96, HOTEL_SQUARE, f"{HOTEL_SQUARE}_east"),
-        solid("east_wall", w - WALL, 0, WALL, SUMMIT - 112),
-        edge(f"{rid}_summit_east", "to Tessellation Commons", w - WALL, SUMMIT - 96, 96, COMMONS, f"{COMMONS}_west"),
+        edge(f"{rid}_aqueduct_west", "over Hotel Square", 0, 0, DECK, HOTEL_SQUARE, f"{HOTEL_SQUARE}_deck_east", continuous=True),
+        edge(f"{rid}_west", "back to Hotel Square", 0, DECK + 4, STREET_Y - DECK - 4, HOTEL_SQUARE, f"{HOTEL_SQUARE}_east", continuous=True),
+        edge(f"{rid}_summit_east", "to Tessellation Commons", w - WALL, 0, SUMMIT, COMMONS, f"{COMMONS}_west", continuous=True),
         solid("passage_end", w - WALL - 48, TUNNEL_TOP, WALL + 48, STREET_Y - TUNNEL_TOP),
         f'( type: "PlayerStart", px: [160, {STREET_Y - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
         label("street_sign_hall", 40, STREET_Y - 116, "← Gate Hall", 144),
@@ -805,10 +800,8 @@ def east_district(rid, west, west_zone, east, east_zone):
     _, w, h = ROOMS_AT[rid]
     return [
         solid("district_ground", 0, SUMMIT, w, h - SUMMIT),
-        solid("west_wall", 0, 0, WALL, SUMMIT - 112),
-        solid("east_wall", w - WALL, 0, WALL, SUMMIT - 112),
-        edge(f"{rid}_west", "west along the high road", 0, SUMMIT - 96, 96, west, west_zone),
-        edge(f"{rid}_east", "east along the high road", w - WALL, SUMMIT - 96, 96, east, east_zone),
+        edge(f"{rid}_west", "west along the high road", 0, 0, SUMMIT, west, west_zone, continuous=True),
+        edge(f"{rid}_east", "east along the high road", w - WALL, 0, SUMMIT, east, east_zone, continuous=True),
         f'( type: "PlayerStart", px: [130, {SUMMIT - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
     ]
 
@@ -1038,9 +1031,8 @@ def zeno_aqueduct():
         solid("valley", ZENO_DAM_X, g, w - ZENO_DAM_X, h - g),
         solid("reservoir_bed", 0, g, ZENO_DAM_X, h - g),
         solid("west_wall", 0, 0, WALL, g),
-        solid("east_wall_high", w - WALL, 0, WALL, DECK - 112),
         solid("east_wall_low", w - WALL, DECK + 16, WALL, g - DECK - 16),
-        edge(f"{rid}_east", "along the aqueduct, back to town", w - WALL, DECK - 96, 96, AQUEDUCT_END, f"{AQUEDUCT_END}_west"),
+        edge(f"{rid}_east", "along the aqueduct, back to town", w - WALL, 0, DECK, AQUEDUCT_END, f"{AQUEDUCT_END}_west", continuous=True),
         ledge("deck", ZENO_DAM_X, DECK, w - ZENO_DAM_X - WALL),
         f'( type: "PlayerStart", px: [{w - 200}, {DECK - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
         solid("dam", ZENO_DAM_X - 64, DECK, 64, g - DECK),
@@ -2022,6 +2014,7 @@ def fractal_woods():
     rid = WOODS
     _, w, h = ROOMS_AT[rid]
     g = WOODS_FLOOR
+    west_top = ROOMS_Y.get(GARDENS, 0) - ROOMS_Y[rid]
     e = [
         # The far forest is the room's scenery (`math_fractal_woods_layered`,
         # `tools/ambition_editor/scenes/room_scenery.json`): its trees stand
@@ -2043,10 +2036,9 @@ def fractal_woods():
         (f'( type: "LoadingZone", px: [{WOODS_HOLE[0]}, {h - 16}], size: [{WOODS_HOLE[1] - WOODS_HOLE[0]}, 16], fields: ( id: "{rid}_shaft", '
          f'name: "down the mine shaft", activation: "EdgeExit", target_room: "{MINE}", target_zone: "{MINE}_shaft", bidirectional: true ) ),'),
         label("woods_sign_mine", WOODS_HOLE[0] - 180, g - 120, "THE MOBIUS MINE: one side only", 260),
-        solid("west_wall", 0, 0, WALL, g - 112),
-        solid("east_wall", w - WALL, 0, WALL, g - 112),
-        edge(f"{rid}_west", "back to Counting Gardens", 0, g - 96, 96, GARDENS, f"{GARDENS}_east"),
-        edge(f"{rid}_east", "on to the Fibonacci Meadow", w - WALL, g - 96, 96, MEADOW, f"{MEADOW}_west"),
+        solid("west_wall", 0, 0, WALL, west_top),
+        edge(f"{rid}_west", "back to Counting Gardens", 0, west_top, g - west_top, GARDENS, f"{GARDENS}_east", continuous=True),
+        edge(f"{rid}_east", "on to the Fibonacci Meadow", w - WALL, 0, g, MEADOW, f"{MEADOW}_west", continuous=True),
         f'( type: "PlayerStart", px: [100, {g - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
         *[ledge(f"limb_{i}", x0, y, x1 - x0) for i, (x0, x1, y) in enumerate(WOODS_LIMBS)],
         # Ivo, the groundskeeper, by the way in (`math.yarn` `woods_ivo`).
@@ -2206,10 +2198,10 @@ def hotel_square():
         solid("square_ground", 0, STREET_Y, w, h - STREET_Y),
         still("square_aqueduct_walk", 0, DECK, w, 4),
         edge(f"{rid}_west", "back to the Gate Hall", 0, STREET_Y - 96, 96, HALL, f"{HALL}_east"),
-        edge(f"{rid}_east", "to Euclid Street", w - WALL, STREET_Y - 96, 96, STREET, f"{STREET}_west"),
-        edge(f"{rid}_deck_west", "along the aqueduct to Zeno", 0, DECK - 96, 96, AQUEDUCT_END, f"{AQUEDUCT_END}_east"),
-        edge(f"{rid}_deck_east", "along the aqueduct to Euclid Street", w - WALL, DECK - 96, 96,
-             STREET, f"{STREET}_aqueduct_west"),
+        edge(f"{rid}_east", "to Euclid Street", w - WALL, DECK + 4, STREET_Y - DECK - 4, STREET, f"{STREET}_west", continuous=True),
+        edge(f"{rid}_deck_west", "along the aqueduct to Zeno", 0, 0, DECK, AQUEDUCT_END, f"{AQUEDUCT_END}_east", continuous=True),
+        edge(f"{rid}_deck_east", "along the aqueduct to Euclid Street", w - WALL, 0, DECK,
+             STREET, f"{STREET}_aqueduct_west", continuous=True),
         f'( type: "PlayerStart", px: [80, {STREET_Y - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
         f'( type: "CameraZone", px: [0, {STREET_Y - 176}], size: [377, 176], fields: ( '
         f'id: "{rid}_vista", name: "Hotel Square approach", mode: "Default", priority: 12, zoom: 3.68, '
@@ -2241,10 +2233,8 @@ def aqueduct_end():
     _, w, h = ROOMS_AT[rid]
     e = [
         solid("deck", 0, DECK, w, h - DECK),
-        solid("west_wall", 0, 0, WALL, DECK - 112),
-        edge(f"{rid}_west", "along the aqueduct to Zeno", 0, DECK - 96, 96, ZENO, f"{ZENO}_east"),
-        solid("east_wall", w - WALL, 0, WALL, DECK - 112),
-        edge(f"{rid}_east", "over Hotel Square", w - WALL, DECK - 96, 96, HOTEL_SQUARE, f"{HOTEL_SQUARE}_deck_west"),
+        edge(f"{rid}_west", "along the aqueduct to Zeno", 0, 0, DECK, ZENO, f"{ZENO}_east", continuous=True),
+        edge(f"{rid}_east", "over Hotel Square", w - WALL, 0, DECK, HOTEL_SQUARE, f"{HOTEL_SQUARE}_deck_west", continuous=True),
         f'( type: "PlayerStart", px: [{w // 2}, {DECK - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
         label(f"{rid}_sign", 180, DECK - 132, "← Zeno’s Aqueduct", 280),
     ]
@@ -2348,10 +2338,8 @@ def fibonacci_meadow():
         framed("meadow_squares", "meadow_squares", 890, 440),
         framed("meadow_field", "meadow_field", 1590, 380),
         solid("ground", 0, g, w, h - g),
-        solid("west_wall", 0, 0, WALL, g - 112),
-        solid("east_wall", w - WALL, 0, WALL, g - 112),
-        edge(f"{rid}_west", "back to the Fractal Woods", 0, g - 96, 96, WOODS, f"{WOODS}_east"),
-        edge(f"{rid}_east", "to the Takagi Mountains", w - WALL, g - 96, 96, TAKAGI_ASCENT, f"{TAKAGI_ASCENT}_west"),
+        edge(f"{rid}_west", "back to the Fractal Woods", 0, 0, g, WOODS, f"{WOODS}_east", continuous=True),
+        edge(f"{rid}_east", "to the Takagi Mountains", w - WALL, 0, g, TAKAGI_ASCENT, f"{TAKAGI_ASCENT}_west", continuous=True),
         f'( type: "PlayerStart", px: [260, {g - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
         *[walk(f"square_{i}", x0, g - side, side) for i, (x0, side) in enumerate(MEADOW_SQUARES)],
         walk("square_ledge", MEADOW_LEDGE[0], MEADOW_LEDGE[2], MEADOW_LEDGE[1] - MEADOW_LEDGE[0]),
@@ -2389,17 +2377,19 @@ def mountain_room(rid, spans, zero_y, spawn_x, spawn_y, exits):
     entities = [
         f'( type: "PlayerStart", px: [{spawn_x}, {zero_y - spawn_y - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
     ]
-    for side, title, landing_y, target, continuous in exits:
+    for side, title, landing_y, target, open_sky in exits:
         x = 0 if side == "west" else width - WALL
         target_side = "east" if side == "west" else "west"
-        entities.append(edge(f"{rid}_{side}", title, x, zero_y - landing_y - 96, 96, target,
-                             f"{target}_{target_side}", continuous=continuous))
+        floor = zero_y - landing_y
+        top = max(0, ROOMS_Y[target] - ROOMS_Y[rid]) if open_sky else floor - 96
+        entities.append(edge(f"{rid}_{side}", title, x, top, floor - top, target,
+                             f"{target}_{target_side}", continuous=True))
     return rid, room(rid, entities, "", paint=paint, backdrop=f"scenery_{rid}")
 
 
 def takagi_ascent():
     return mountain_room(TAKAGI_ASCENT, [("takagi", TAKAGI_WEST, TAKAGI_CREST)], TAKAGI_ZERO_Y, 144, 0, (
-        ("west", "back to the Fibonacci Meadow", 0, MEADOW, False),
+        ("west", "back to the Fibonacci Meadow", 0, MEADOW, True),
         ("east", "across the Takagi summit", TAKAGI_SUMMIT, TAKAGI_SADDLE, True),
     ))
 
@@ -2408,13 +2398,13 @@ def takagi_saddle():
     spans = [("takagi", TAKAGI_CREST, TAKAGI_EAST), ("cantor", CANTOR_MOUTH, CANTOR_SEAM)]
     return mountain_room(TAKAGI_SADDLE, spans, TAKAGI_ZERO_Y, 48, TAKAGI_SUMMIT, (
         ("west", "back across the Takagi summit", TAKAGI_SUMMIT, TAKAGI_ASCENT, True),
-        ("east", "to Cantor Gorge", 0, CANTOR_GORGE, True),
+        ("east", "to Cantor Gorge", 0, CANTOR_GORGE, False),
     ))
 
 
 def cantor_gorge():
     return mountain_room(CANTOR_GORGE, [("cantor", CANTOR_SEAM, CANTOR_EAST)], CANTOR_ZERO_Y, 80, 0, (
-        ("west", "back to the Takagi Mountains", 0, TAKAGI_SADDLE, True),
+        ("west", "back to the Takagi Mountains", 0, TAKAGI_SADDLE, False),
     ))
 
 
