@@ -155,6 +155,8 @@ CANTOR_GORGE = "math_cantor_gorge"
 MOUNTAIN_COLLISION = HERE.parents[4] / "tools" / "ambition_editor" / "authoring" / "math_mountains_v12_collision.json"
 #: Under the gate hall, down a hole in its floor (a ladder down it).
 HANOI = "math_tower_of_hanoi"
+DOWNTOWN = "math_downtown"
+DOWNTOWN_WIDTH = 1984
 #: The aqueduct's deck over the gate hall's roof, from the street to Zeno's.
 AQUEDUCT_END = "math_aqueduct_end"
 CAFE, OFFICE, OBSERVATORY = "math_cafe", "math_surveyors_office", "math_observatory"
@@ -251,6 +253,7 @@ ROOMS_AT = {
     # Under the woods' east end: its shaft (x 96..160) under their hole.
     MINE: (WOODS_X + 2288 - 96, 1600, 640),
     HANOI: (HALL_X + HANOI_SHAFT[0] - HANOI_SHAFT_BELOW[0], 1600, 768),
+    DOWNTOWN: (HALL_X + HANOI_SHAFT[0] - HANOI_SHAFT_BELOW[0] - DOWNTOWN_WIDTH, DOWNTOWN_WIDTH, 768),
     # West of the mine, its floor the mine's.
     ROOTS: (WOODS_X + 2288 - 96 - 1600, 1600, 640),
     # At the west end of the woods, west of the roots.
@@ -280,6 +283,7 @@ ROOMS_Y = {
     CONJECTURES: 560 - 704 + 768,
     # Right under the gate hall.
     HANOI: ROOMS_AT[STREET][2],
+    DOWNTOWN: ROOMS_AT[STREET][2],
     # Level with the woods, east of them.
     MEADOW: MOUNTAIN_FLOOR_Y - MEADOW_FLOOR,
     TAKAGI_ASCENT: MOUNTAIN_FLOOR_Y - TAKAGI_ZERO_Y,
@@ -2258,6 +2262,43 @@ def hanoi_stacks(moves, disks=HANOI_DISKS):
     return stacks
 
 
+def downtown():
+    """The exchange doubles the return on each step to the west."""
+    rid = DOWNTOWN
+    _, w, h = ROOMS_AT[rid]
+    floor = h - 64
+    roof = floor - 338
+    gallery = floor - 164
+    e = [
+        solid("paving", 0, floor, w, h - floor),
+        solid("west_wall", 0, 0, WALL, floor),
+        solid("east_wall", w - WALL, 0, WALL, floor - 112),
+        edge(f"{rid}_east", "to the Tower of Hanoi", w - WALL, floor - 112, 112, HANOI, f"{HANOI}_west"),
+        f'( type: "PlayerStart", px: [{w - 110}, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
+        *house("exchange_arcade", "math_house_arcade", 72, floor),
+        *house("exchange_bank", "math_house_rose", 440, floor),
+        *house("exchange_clock", "math_house_tower", 675, floor),
+        *house("exchange_till", "math_house_flat", 850, floor),
+        *house("exchange_shop", "math_house_shop", 1070, floor),
+        *house("exchange_brokers", "math_house_gable", 1330, floor),
+        standing("exchange_olive_west", "math_olive", 316, floor)[0],
+        standing("exchange_olive_east", "math_olive", 1820, floor)[0],
+        framed("exchange_walk", "math_commons_walkway", 858, floor - 196),
+        line("exchange_gallery", [(858, floor), (1036, gallery), (1640, gallery), (1788, floor)]),
+        still("exchange_step_west", 980, floor - 83, 75, 4),
+        still("exchange_step_east", 1636, floor - 83, 80, 4),
+        label("exchange_sign", 1230, floor - 268, "The Doubling Exchange", 248),
+        label("exchange_return", 1730, floor - 120, "Tower of Hanoi →", 218),
+        f'( type: "ChestSpawn", px: [490, {roof - 58}], size: [76, 58], fields: ( name: "compound interest", reward: "currency:64" ) ),',
+    ]
+    # Each coin marks the next place to put the feet.
+    for i, (x, y) in enumerate(((1760, floor - 31), (1600, gallery), (1328, gallery),
+                                 (1064, gallery), (903, floor - 228), (743, floor - 260))):
+        e.append(f'( type: "PickupSpawn", px: [{x - 12}, {y - 42}], size: [24, 24], fields: ( '
+                 f'name: "exchange_coin_{i}", kind: "currency:{2 ** i}" ) ),')
+    return rid, room(rid, e, "Downtown, the Doubling Exchange", zoom=1.0)
+
+
 def tower_of_hanoi():
     """Under the gate hall: the Tower of Hanoi. Three diamond needles and
     the 64 golden disks on them, each needle and each disk a prop; the
@@ -2273,7 +2314,9 @@ def tower_of_hanoi():
         solid("vault_west", 0, 0, HANOI_SHAFT_BELOW[0], 48),
         solid("vault_east", HANOI_SHAFT_BELOW[1], 0, w - HANOI_SHAFT_BELOW[1], 48),
         shaft_exit(f"{rid}_up", "up to the gate hall", HANOI_SHAFT_BELOW, 0, HALL, f"{HALL}_down"),
-        solid("west_wall", 0, 48, WALL, floor - 48),
+        solid("west_wall", 0, 48, WALL, floor - 48 - 112),
+        edge(f"{rid}_west", "to downtown", 0, floor - 112, 112, DOWNTOWN, f"{DOWNTOWN}_east"),
+        label("hanoi_downtown", 32, floor - 144, "← Downtown", 172),
         solid("east_wall", w - WALL, 48, WALL, floor - 48),
         f'( type: "PlayerStart", px: [{w - 200}, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
     ]
@@ -2289,7 +2332,8 @@ def tower_of_hanoi():
             # A disk's top is a hidden walkable line, not a OneWayPlatform:
             # that is painted on the 16-unit collision grid, and the disks
             # are 8 high.
-            e += [framed(kind, kind, nx - dw // 2, top), line(f"{kind}_top", [(nx - dw // 2, top), (nx + dw // 2, top)])]
+            e += [entity("Prop", nx - dw // 2, top, dw, HANOI_DISK_H, name=kind, kind=kind),
+                  line(f"{kind}_top", [(nx - dw // 2, top), (nx + dw // 2, top)])]
     # The chest on the top disk of the tallest stack, beside its needle.
     top = floor - HANOI_DISK_H * len(stacks[0])
     e += [
@@ -2413,7 +2457,7 @@ ROOMS = (cantor_gorge, takagi_saddle, takagi_ascent, fibonacci_meadow, fractal_w
          counting_gardens, tessellation_commons, street, hotel_square, aqueduct_end, zeno_aqueduct, gate_hall,
          cafe, surveyors_office, observatory, hotel_lobby, hotel_corridor, hotel_lift,
          hotel_ballroom, hotel_floor, guest_room, guest_room_twin, guest_suite, girdle_apartment, courtyard,
-         room_barber, room_furrier, room_goras, room_twin_primes, *KNOWN_NUMBER_ROOMS, hall_stage, tower_of_hanoi)
+         room_barber, room_furrier, room_goras, room_twin_primes, *KNOWN_NUMBER_ROOMS, hall_stage, tower_of_hanoi, downtown)
 ROOMS += haunted_wing.builders(sys.modules[__name__])
 ROOMS += shifting_wing.builders(sys.modules[__name__])
 
