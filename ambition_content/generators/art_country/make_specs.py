@@ -69,8 +69,9 @@ AT = {
     "art_sap_green_forest": (12400, 5, 2000, 2),
     "art_sap_green_deep": (9600, 6, 2800, 1),
 }
-#: The rooms inside the buildings, out of the way of the map.
-INSIDE = {"art_ultramarine_bar": (-2800, 9100), "art_press_hall": (-1100, 9100), "art_sad_purple_clinic": (600, 9100)}
+#: The rooms inside the buildings. They are in the empty places of the map: a
+#: row under it makes each town smaller on the map page.
+INSIDE = {"art_ultramarine_bar": (-5000, 400), "art_press_hall": (-1500, 6450), "art_sad_purple_clinic": (6300, 6450)}
 IN_W, IN_H, IN_G = 1600, 640, 576
 
 CITY, LAWN, STONE, VIOLET, BRICK, LEAF = "art_city", "art_lawn", "art_marble", "art_violet", "art_crimson", "art_umber"
