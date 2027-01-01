@@ -2021,7 +2021,7 @@ def fractal_woods():
     west_top = ROOMS_Y.get(GARDENS, 0) - ROOMS_Y[rid]
     e = [
         # The far forest is the room's scenery (`math_fractal_woods_layered`,
-        # `tools/ambition_editor/scenes/room_scenery.json`): its trees stand
+        # `ambition_content/room_scenery.json`): its trees stand
         # at their own depths, so the old painted far-tree strips are gone.
         framed("woods_tree", "woods_great_tree", 420, 20),
         framed("woods_things", "woods_curiosities", 1080, 400),
