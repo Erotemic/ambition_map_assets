@@ -92,7 +92,8 @@ def build(rid, entities, title, music, *, extra="", **kw):
     at, size = ROOMS_AT[rid]
     # The room's scenery (`props.py`) is listed first: it draws behind.
     if rid == RAID:
-        entities = [*props.scenery(RAID, dy=RIVAL_Y), *props.scenery(SHIP, dx=SHIP_X), *entities]
+        frost = props.row("voyage_ship_frost", "frost", SHIP_X + 520, 430, present_when="world.flag_set voyage_frost")
+        entities = [*props.scenery(RAID, dy=RIVAL_Y), *props.scenery(SHIP, dx=SHIP_X), frost, *entities]
     elif rid == SHIP:
         entities = [*props.approach(), *props.scenery(rid), *entities]
     else:
