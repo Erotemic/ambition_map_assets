@@ -30,7 +30,7 @@ PARLOUR, BEDROOM = "primeval_jeans_parlour", "primeval_jeans_bedroom"
 #: The quiet track of the ranger station: no layer of the trail's song. The
 #: camera stands back, so that it shows all of her.
 ZOOM = 1.65
-COMMON = dict(biome="primeval", music="liberated_dinosaur_libertarians", generator=GENERATOR, zoom=ZOOM)
+COMMON = dict(biome="primeval", music="liberated_dinosaur_stomp", generator=GENERATOR, zoom=ZOOM)
 INSIDE = dict(COMMON, parallax_theme="fantasy_timber_interior", bg="#342721",
               # The jungle stands behind her windows.
               backdrop="window_jungle")
