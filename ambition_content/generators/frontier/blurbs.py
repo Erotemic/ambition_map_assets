@@ -40,7 +40,7 @@ BLURB = {
     "frontier_brine_mills": (
         "WHERE: the lagoon between the Capital and Halfway Siding. WHEN: a dry afternoon with a good wind.",
         "FACT: brine mills do not grind: they turn screws that lift the brine to the pans, and the sun does the rest."),
-    # The first slice west of Dry Dock (`docs/planning/game/techno-western-frontier-first-slice.md`).
+    # The first slice west of Dry Dock (`docs/planning/game/leadensaddle.md`).
     "frontier_siding_station": (
         "WHERE: Halfway Siding, the auxiliary gate terminal on the gulch rim. WHEN: a gate arrives mid-morning.",
         "FACT: the gate shares a platform with the rail halt; the agent sells tickets for both."),

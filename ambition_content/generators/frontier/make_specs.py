@@ -97,7 +97,7 @@ HALL_BOX_CAR = "hall_rocq_box_car"
 HALL_ROOMS = (HALL_CORRAL, HALL_BOX_CAR)
 
 # The first slice west of Dry Dock
-# (`docs/planning/game/techno-western-frontier-first-slice.md`): Halfway
+# (`docs/planning/game/leadensaddle.md`): Halfway
 # Siding, the auxiliary gate town on the gulch rim; the Number 9 ore freight
 # on the gulch floor, robbed by the Rustler; Clinker Flats down the line,
 # which joins Dry Dock's Pad Three by the railhead.

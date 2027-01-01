@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Write the Elemental Mine and its Hall of Bosses practice arena."""
+"""Write the Elemental Mine and its Hall of Bosses practice arena.
+
+The Test Range has the way in. Its own generator writes that room: run it with
+`--rooms=eureka_test_range`, because a full run writes the other rooms of Eureka too.
+"""
 from __future__ import annotations
 
 from pathlib import Path
