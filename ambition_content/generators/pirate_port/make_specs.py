@@ -750,6 +750,25 @@ entities:
 GATE_INTERFACE = HERE / "gate_interface.yaml"
 
 
+def add_distant_ships():
+    """Add the ship without a new build of the street or the cove."""
+    for rid, x in ((WATERFRONT, 1216), (COVE, 600)):
+        name = f"voyage_passage_{rid}"
+        source = f"""level_id: {rid}
+entities:
+  - type: Prop
+    px: [{x}, 96]
+    size: [144, 66]
+    fields:
+      name: {name}
+      kind: port_sky_ship
+      draw: Structure
+"""
+        if code := add_entities(source, WORLD_LDTK, HERE / "distant_ship.yaml", unless=f'"{name}"'):
+            return code
+    return 0
+
+
 def main(argv):
     made = []
     for make in ROOMS:
@@ -771,6 +790,8 @@ def main(argv):
     if code := add_entities(COVE_DOOR_YAML, WORLD_LDTK, HERE / "cove_door.yaml", unless=f'"{COVE_DOOR}"'):
         return code
     if code := add_entities(props.cove_scenery_yaml(GENERATOR), WORLD_LDTK, HERE / "cove_scenery.yaml", unless='"cove_cave_0"'):
+        return code
+    if code := add_distant_ships():
         return code
     # The gate interface is added once: re-adding it would duplicate the
     # arrival zone, and the game refuses two zones of one id in an area.
