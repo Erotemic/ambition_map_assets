@@ -750,9 +750,11 @@ def grid_room(rid, title, entities, gaps=(), blurb_x=None, *, extra=""):
             if other is None or other == rid:
                 continue
             walk = i * H + FLOOR
-            openings.append((walk - 112, walk))
+            # Keep the ceiling of each row and the rock between two exits.
+            top = i * H + CEILING
+            openings.append((top, walk))
             word = "back in time" if side == "west" else "forward in time"
-            e.append(edge(side_zone(rid, side, r), word, x, walk, other, side_zone(other, after, r)))
+            e.append(edge(side_zone(rid, side, r), word, x, walk, other, side_zone(other, after, r), open_from=top))
         e += [solid(f"{side}_wall_{n}", x, y0, WALL, y1 - y0)
               for n, (y0, y1) in enumerate(_beside(CEILING, ground, openings)) if y1 > y0]
     e += blurb(rid, w // 2 if blurb_x is None else blurb_x)

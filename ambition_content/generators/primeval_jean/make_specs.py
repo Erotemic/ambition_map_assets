@@ -75,12 +75,11 @@ BEDROOM_ART = (
 def garden():
     return room(GARDEN, [
         solid("ground", 0, GROUND, W, H - GROUND), solid("sky", 0, 0, W, 16), solid("west", 0, 16, 16, GROUND - 16),
-        solid("east", W - 16, 16, 16, GROUND - 112),
         *(piece(kind, x + HOUSE, y) for kind, x, y in GARDEN_ART), piece("jean_garden_fence", 150, 326),
         *(ledge(f"cabbage {i}", x + HOUSE, y, w) for i, (x, y, w) in enumerate(CABBAGES)), ledge("window sill", SILL[0] + HOUSE, *SILL[1:]),
         start(GARDEN, W - 120, GROUND),
         scene_art(door("jeans_garden_door", "the small door in the great one", SMALL_DOOR, GROUND, KITCHEN, "jeans_house_door")),
-        edge("jeans_garden_east", "to the trailhead", W - 16, GROUND, TRAILHEAD, "primeval_trailhead_west"),
+        edge("jeans_garden_east", "to the trailhead", W - 16, GROUND, TRAILHEAD, "primeval_trailhead_west", open_from=16),
     ], at=(20000 - W, 0), size=(W, H), title="JEAN'S HOUSE", bg="#16200F", **COMMON)
 
 
@@ -147,15 +146,15 @@ def main():
             # The two exits name each other, so the first check refuses the
             # garden that is alone. The last run is the one that counts.
             make_rooms(WORLD, paths, overwrite_hand_edits=True)
-        if code := add_entities(json.dumps({"level_id": TRAILHEAD, "entities": [{"type": "LoadingZone", "px": [0, GROUND - 96], "size": [16, 96], "fields": {
-            "id": "primeval_trailhead_west", "name": "to Jean's house", "activation": "EdgeExit",
+        if code := add_entities(json.dumps({"level_id": TRAILHEAD, "entities": [{"type": "LoadingZone", "px": [0, 16], "size": [16, GROUND - 16], "fields": {
+            "id": "primeval_trailhead_west", "name": "to Jean's house", "activation": "EdgeExit", "presentation": "Continuous",
             "target_room": GARDEN, "target_zone": "jeans_garden_east", "bidirectional": True}}]}), WORLD, out / "west.json",
                                   unless="\"to Jean's house\""):
             return code
         if code := make_rooms(WORLD, paths):
             return code
         code, _ = run("intgrid", "paint", "--ldtk", str(WORLD), "--level", TRAILHEAD, "--layer", "Collision", "--value", "0",
-                      "--px", f"0,{GROUND - 96}", "--size", "16,96")
+                      "--px", "0,16", "--size", f"16,{GROUND - 16}")
         return code or run("validate", str(WORLD))[0]
 
 
