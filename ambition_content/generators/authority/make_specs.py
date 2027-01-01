@@ -84,7 +84,7 @@ SLAB = 64
 HALL_FLOOR = 1024
 CATWALK = (960, 1720, 512)
 STAIR_GAP = (1800, 2140)
-STEPS = ((2040, 2140, 768), (1940, 2040, 832), (1840, 1940, 896), (1740, 1840, 960))
+STEPS = ((1936, 2048, 704), (2040, 2140, 768), (1940, 2040, 832), (1840, 1940, 896), (1740, 1840, 960))
 LIFT_SHAFT = (1120, 1280)
 CONVEYOR = (300, LIFT_SHAFT[0], 984)
 #: Authority Plaza.
@@ -156,7 +156,8 @@ def concourse():
         # The gate specialist minds the dialer, clear of the ring's way out.
         resident("npc_authority_gate_specialist", "concourse_gate_specialist", 485, FLOOR),
         resident("npc_authority_soldier_female", "concourse_trooper", 600, FLOOR),
-        resident("npc_authority_information", "authority_information", 760, FLOOR),
+        resident("npc_authority_information", "authority_information", 760, FLOOR, brain="goes_on_its_way"),
+        entity("DebugLabel", 760, FLOOR - 1, 1, 1, name="concourse_information_desk", text=""),
         sign("concourse_sign_information", 760, 380, "INFORMATION", 200),
         # The catwalk of freight.
         ledge("catwalk", c0, walk, c1 - c0),
