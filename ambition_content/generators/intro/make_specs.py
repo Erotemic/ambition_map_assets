@@ -256,10 +256,10 @@ TALLY_W, TALLY_H, TALLY_FLOOR = 1968, 592, 448
 WHEEL_W, WHEEL_H, WHEEL_FLOOR = 1856, 640, 512
 RELIQUARY_W, RELIQUARY_H, RELIQUARY_FLOOR = 1728, 608, 464
 ROYAL_W, ROYAL_H, ROYAL_FLOOR = 1536, 576, 432
-#: The king's gaol: an interior off the tally vault, its door past the crown seal.
+#: The king's gaol: an interior off the tally vault, its door before both seals.
 GAOL_W, GAOL_H, GAOL_FLOOR = 1024, 480, 416
 #: The bars of Bob's cell (west face) and the door in the tally vault.
-GAOL_BARS_X, TALLY_GAOL_DOOR_X = 736, 1816
+GAOL_BARS_X, TALLY_GAOL_DOOR_X = 736, 80
 #: Bob waits by his cot, and comes to the bars when Scout is past this x.
 GAOL_BOB_COT_X = 900
 CHOIR_W, CHOIR_H = 1856, VOTIVE_H
