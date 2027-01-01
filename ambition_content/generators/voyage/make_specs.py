@@ -1,54 +1,10 @@
-#!/usr/bin/env python3
-"""Write the three rooms of the Voyage of the Beagle, the pirates' side of the
-PvN dimension in the air (`docs/planning/game/voyage-of-the-beagle.md`).
+"""Make the voyage rooms. Run with --apply to update the map.
 
-    uv run --project tools/ambition_ldtk_tools python game/ambition_map_assets/ambition_content/generators/voyage/make_specs.py          # writes the specs
-    uv run --project tools/ambition_ldtk_tools python game/ambition_map_assets/ambition_content/generators/voyage/make_specs.py --apply  # and makes the rooms
-
-Run it from the repository root. The world file is `voyage.ldtk`.
-
-- `pvn_voyage_ship`: the deck of Captain Badely's ship, high over the sea.
-  She flies east. The main deck is at y 832, the quarterdeck at 688 (the
-  great cabin is under it) and the forecastle at 736. Ladders and ropes go up
-  the three masts to the crow's nest at y 288.
-- `pvn_voyage_isle`: the parrots' island under her. The ship's rope ladder
-  comes down on the lookout rock. The low road goes down past the pool to the
-  beach. The high road goes over the palms and up the great tree. Both come
-  to the wreck. A cracked rock face on the beach shuts the parrots' store.
-- `pvn_voyage_rival`: the rival's ship, which holds on to the stern of the
-  captain's ship from the west. The deck is at y 624, and the hold under it
-  has a chest.
-
-A body that falls from a ship is caught by a burning flying shark, which
-carries it back over the deck (the level field `fall_rescue`).
-
-# What the story needs from here
-
-Gates, by loading zone:
-
-- `voyage_ship_gangway` (a door) <-> `docks_voyage_gangway` in
-  `pirate_port_docks`.
-- `voyage_ship_ladder` -> `voyage_isle_landing`, which leads back to the
-  arrival `voyage_ship_rail` on the forecastle.
-- `voyage_ship_plank` <-> `voyage_rival_plank`. `door_locks.ron` bars the
-  ship's side until `encounter.cleared beagle.boarders`.
-
-`beagle.boarders` (`pvn_voyage_ship`): its trigger is in a corner of the sky
-that no body reaches, so that it does not start before the island is filmed.
-Start it with the command `encounter.start encounter:beagle.boarders`, as the
-workshop raid of the intro starts. Body centres stand at y = floor - half of
-the body's height. Good places, by x: main deck (floor 832) 800, 960, 1120,
-1280, 1440, 1600, 1760; quarterdeck (floor 688) 80, 160; the lower main yard
-(floor 640) 1080, 1330; the lower fore yard (floor 608) 1660, 1890.
-
-`beagle.rival_captain` (`pvn_voyage_rival`): its trigger is out of reach in the
-same way, and the scene of the captain's speech starts it. A trigger on the
-deck started the won fight again when the player went back to the plank.
-The main deck (floor 624) is
-clear from x 420 to 1540. Good places: the captain at x 620; deckhands at
-x 480, 800, 960, 1120, 1280; the stern deck (floor 528) x 120, 240.
-
-`beagle_took_booty` is the reward of the chest in the hold.
+The two ships share one walk line at y 688. The rival carries the plank
+on a claw. Its last 160 pixels cross the gap to the quarterdeck. The gate
+covers the full height at the claw. A jump or a drop cannot skip the fight.
+The triggers for the two fights stay above the rigging. The scenes start
+them. The player can enter the hold through the hatch after the fight.
 """
 from __future__ import annotations
 
@@ -73,13 +29,14 @@ WORLD = WORLDS / "voyage.ldtk"
 GENERATOR = "game/ambition_map_assets/ambition_content/generators/voyage/make_specs.py"
 UID_OFFSET = 2500000
 
-SHIP, ISLE, RIVAL = "pvn_voyage_ship", "pvn_voyage_isle", "pvn_voyage_rival"
-#: The rival lies west of the ship with the plank level; the island is under
-#: the ship with the ladder in one line.
+SHIP, ISLE, RAID = "pvn_voyage_ship", "pvn_voyage_isle", "pvn_voyage_raid"
+SHIP_X = 2304
+RIVAL_Y = 128
+PLANK_X = SHIP_X - 160
 ROOMS_AT = {
     SHIP: ((0, 0), (2720, 1216)),
     ISLE: ((0, 1216), (2720, 1280)),
-    RIVAL: ((-2304, 128), (2304, 1088)),
+    RAID: ((-5024, 0), (5024, 1216)),
 }
 BIOME = "pirate_port"
 BG = "#8fc0dc"
@@ -133,7 +90,10 @@ def ladder(x, top, bottom):
 def build(rid, entities, title, music, *, extra="", **kw):
     at, size = ROOMS_AT[rid]
     # The room's scenery (`props.py`) is listed first: it draws behind.
-    entities = [*props.scenery(rid), *entities]
+    if rid == RAID:
+        entities = [*props.scenery(RAID, dy=RIVAL_Y), *props.scenery(SHIP, dx=SHIP_X), *entities]
+    else:
+        entities = [*props.scenery(rid), *entities]
     return rid, room(rid, entities, at=at, size=size, biome=BIOME, music=music, bg=BG, title=title,
                      generator=GENERATOR, extra=extra, **kw)
 
@@ -161,23 +121,41 @@ STAYS = (
 )
 
 
-def ship():
-    rid = SHIP
-    _, (w, h) = ROOMS_AT[rid]
-    here = {"present_when": SIGNED_ON}
+def ship(dx, alongside):
+    w, h = ROOMS_AT[SHIP][1]
+    location = ("world.flag_set beagle_alongside" if alongside else "not world.flag_set beagle_alongside")
+    here = {"present_when": SIGNED_ON + " and " + location}
+    filming = FILMING + " and " + location
     e = [
-        hull("hull", 0, DECK, BOW, 1040 - DECK),
-        hull("forecastle", FC_START, FORECASTLE, BOW - FC_START, DECK - FORECASTLE),
-        hull("cabin_stern", 0, QUARTERDECK + 16, WALL, DECK - QUARTERDECK - 16),
-        hull("sky_west", 0, 0, WALL, QUARTERDECK - 128),
-        hull("sky_east", w - WALL, 0, WALL, h),
-        ledge("quarterdeck", 0, QUARTERDECK, QD_END),
-        ledge("quarterdeck_step_low", 760, DECK - 48, 48),
-        ledge("quarterdeck_step_high", 712, DECK - 96, 48),
-        ledge("forecastle_step", FC_START - 64, DECK - 48, 64),
-        *[ledge(name, x0, y, x1 - x0) for name, x0, x1, y in YARDS],
-        *[rope(name, points) for name, points in STAYS],
-        edge("voyage_ship_plank", "over the plank", 0, QUARTERDECK, RIVAL, "voyage_rival_plank", h=128),
+        hull("hull", dx, DECK, BOW, 1040 - DECK),
+        hull("forecastle", dx + FC_START, FORECASTLE, BOW - FC_START, DECK - FORECASTLE),
+        hull("cabin_stern", dx, QUARTERDECK + 16, WALL, DECK - QUARTERDECK - 16),
+        hull("sky_east", dx + w - WALL, 0, WALL, h),
+        ledge("quarterdeck", dx, QUARTERDECK, QD_END),
+        ledge("quarterdeck_step_low", dx + 760, DECK - 48, 48),
+        ledge("quarterdeck_step_high", dx + 712, DECK - 96, 48),
+        ledge("forecastle_step", dx + FC_START - 64, DECK - 48, 64),
+        *[ledge(name, dx + x0, y, x1 - x0) for name, x0, x1, y in YARDS],
+        *[rope(name, [(dx + x, y) for x, y in points]) for name, points in STAYS],
+        resident("npc_pirate_admiral", "voyage_roo_ship", dx + 280, QUARTERDECK, h=88, **here),
+        resident("npc_carmen_canary", "voyage_cam_ship", dx + 490, QUARTERDECK, h=72, present_when=filming),
+        resident("npc_charley_beagle_svg", "voyage_charlie_ship", dx + 600, QUARTERDECK, h=80, present_when=filming),
+        resident("npc_pirate_heavy_broadside_bess", "voyage_bess", dx + 1060, DECK, w=64, h=100, **here),
+        resident("npc_pirate_heavy_iron_mary", "voyage_mary", dx + 1500, DECK, w=64, h=100, **here),
+        resident("npc_pirate_heavy_salt_annet", "voyage_annet", dx + 2100, FORECASTLE, w=64, h=100, **here),
+        resident("stochastic_parrot", "voyage_parrot_ship", dx + 180, QUARTERDECK - 60, w=48, h=40),
+    ]
+    paint = [ladder(dx + MIZZEN - 16, 528, QUARTERDECK), ladder(dx + MAINMAST - 16, 272, DECK),
+             ladder(dx + FOREMAST - 16, 432, DECK)]
+    return e, paint
+
+
+def passage():
+    rid = SHIP
+    w, h = ROOMS_AT[SHIP][1]
+    e, paint = ship(0, False)
+    e.extend([
+        hull("sky_west", 0, 0, WALL, QUARTERDECK),
         door("voyage_ship_gangway", "down the gangway to the docks", 880, DECK, DOCKS, "docks_voyage_gangway"),
         # Tall, so that a body on the ladder leaves before the shark comes, and
         # wider than tall, so that it is an exit down.
@@ -186,29 +164,19 @@ def ship():
         # foot of the ladder falls back out of the room. Nothing marks the place.
         entity("LoadingZone", BOW - 72, FORECASTLE - 96, 48, 96, id="voyage_ship_rail", name="over the rail", activation="Door",
                target_room="", target_zone="", bidirectional=False, presentation="SceneArt"),
+        chest(1198, YARDS[3][3], "the lookout's lunch money", "currency:40"),
         start(rid, 980, DECK),
-        entity("EncounterTrigger", w - 64, 32, 32, 32, id=BOARDERS, name="the boarders", camera_zoom=1.15),
         # Roo comes down to the main deck to meet a rival, and goes back to the wheel.
         entity("DebugLabel", 832, DECK - 48, 16, 16, name="roo_meets_a_rival", text=""),
         entity("DebugLabel", 272, QUARTERDECK - 48, 16, 16, name="roo_at_the_wheel", text=""),
         *[entity("EncounterTrigger", w - 64, 32, 32, 32, id=f"roo.{who}", name=f"the visit of Captain {who.title()}", camera_zoom=1.15)
           for who in RIVALS],
-        resident("npc_pirate_admiral", "voyage_roo_ship", 280, QUARTERDECK, h=88, **here),
-        resident("npc_carmen_canary", "voyage_cam_ship", 490, QUARTERDECK, h=72, present_when=FILMING),
-        resident("npc_charley_beagle_svg", "voyage_charlie_ship", 600, QUARTERDECK, h=80, present_when=FILMING),
-        resident("npc_pirate_heavy_broadside_bess", "voyage_bess", 1060, DECK, w=64, h=100, **here),
-        resident("npc_pirate_heavy_iron_mary", "voyage_mary", 1500, DECK, w=64, h=100, **here),
-        resident("npc_pirate_heavy_salt_annet", "voyage_annet", 2100, FORECASTLE, w=64, h=100, **here),
-        chest(1198, YARDS[3][3], "the lookout's lunch money", "currency:40"),
         *[entity("MovingPlatform", x, y, 120, 22, id=f"voyage_shark_{n}", name="a burning shark on its way home", speed=speed,
                  loop_dx=-(w + 280), loop_min_x=-140, bob=7.0, visual=SHARK, one_way=True)
           for n, (x, y, speed) in enumerate(((2100, 200, 75.0), (900, 128, 92.0)))],
-        resident("stochastic_parrot", "voyage_parrot_ship", 180, QUARTERDECK - 60, w=48, h=40),
-    ]
-    return build(rid, e, None, "pirates_guild_black_flag_jig", dangerous=True, paint=(
-        ladder(MIZZEN - 16, 528, QUARTERDECK), ladder(MAINMAST - 16, 272, DECK), ladder(FOREMAST - 16, 432, DECK),
-        ladder(OVERSIDE, FORECASTLE - 16, h)),
-        extra=FLYING)
+    ])
+    paint.append(ladder(OVERSIDE, FORECASTLE - 16, h))
+    return build(rid, e, None, "pirates_guild_black_flag_jig", dangerous=True, paint=paint, extra=FLYING)
 
 
 # --- the parrots' island ----------------------------------------------------
@@ -277,39 +245,52 @@ HATCH = (1360, 1440)
 HOLD_X = (640, 1680)
 
 
-def rival():
-    rid = RIVAL
-    _, (w, h) = ROOMS_AT[rid]
+def rival(dy):
     h0, h1 = HOLD_X
     a, b = HATCH
     slab = 24
     e = [
-        hull("stern_block", 0, R_DECK, h0, 944 - R_DECK),
-        hull("bow_block", h1, R_DECK, R_BOW - h1, 944 - R_DECK),
-        hull("hold_floor", h0, HOLD, h1 - h0, 944 - HOLD),
-        hull("deck_west", h0, R_DECK, a - h0, slab),
-        hull("deck_east", b, R_DECK, h1 - b, slab),
-        hull("stern_deck", 0, R_STERN, 336, R_DECK - R_STERN),
-        ledge("stern_step", 336, R_DECK - 48, 80),
-        ledge("hatch", a, R_DECK, b - a),
-        ledge("plank", R_BOW - 64, R_PLANK, w - R_BOW + 64),
-        ledge("yard", 960, 432, 320),
-        hull("sky_west", 0, 0, WALL, R_STERN),
-        hull("sky_east", w - WALL, 0, WALL, R_PLANK - 128),
-        hull("sky_east_low", w - WALL, R_PLANK, WALL, h - R_PLANK),
-        edge("voyage_rival_plank", "back over the plank", w - WALL, R_PLANK, SHIP, "voyage_ship_plank", h=128),
-        start(rid, 1900, R_DECK),
-        entity("EncounterTrigger", w - 64, 32, 32, 32, id=CAPTAIN, name="the rival captain", camera_zoom=1.15),
-        chest(758, HOLD, "the booty", "flag:beagle_took_booty"),
+        hull("stern_block", 0, dy + R_DECK, h0, 944 + dy - R_DECK),
+        hull("bow_block", h1, dy + R_DECK, R_BOW - h1, 944 + dy - R_DECK),
+        hull("hold_floor", h0, dy + HOLD, h1 - h0, 944 + dy - HOLD),
+        hull("deck_west", h0, dy + R_DECK, a - h0, slab),
+        hull("deck_east", b, dy + R_DECK, h1 - b, slab),
+        hull("stern_deck", 0, dy + R_STERN, 336, R_DECK - R_STERN),
+        ledge("stern_step", 336, dy + R_DECK - 48, 80),
+        ledge("hatch", a, dy + R_DECK, b - a),
+        ledge("claw", R_BOW - 64, dy + R_PLANK, PLANK_X - R_BOW + 64, drawn=False),
+        ledge("yard", 960, dy + 432, 320),
+        hull("sky_west", 0, 0, WALL, dy + R_STERN),
+        chest(758, dy + HOLD, "the booty", "flag:beagle_took_booty"),
     ]
-    return build(rid, e, None, "ten_fathoms_and_a_grudge", dangerous=True, paint=(
-        ladder((a + b) // 2 - 16, R_DECK - 16, HOLD), ladder(1104, 416, R_DECK)),
-        extra=FLYING)
+    return e, [ladder((a + b) // 2 - 16, dy + R_DECK - 16, dy + HOLD),
+               ladder(1104, dy + 416, dy + R_DECK)]
+
+
+def raid():
+    east, paint = ship(SHIP_X, True)
+    west, rig = rival(RIVAL_Y)
+    w, h = ROOMS_AT[RAID][1]
+    assert R_PLANK + RIVAL_Y == QUARTERDECK
+    e = [
+        *east, *west,
+        start(RAID, SHIP_X + 980, DECK),
+        ledge("plank", PLANK_X, QUARTERDECK, SHIP_X - PLANK_X, drawn=False),
+        entity("LockWall", PLANK_X - 64, 0, 64, h, look="voyage_rival_shields", id="beagle_shields", name="the shield wall",
+               gated_by="encounter.cleared beagle.boarders"),
+        entity("CameraZone", 1840, 224, 1152, 688, id="beagle_plank_view", name="both decks",
+               mode="Default", priority=1, easing_hz=2.5, zoom=1.45),
+        entity("EncounterTrigger", w - 64, 32, 32, 32, id=BOARDERS, name="the boarders", camera_zoom=1.15),
+        entity("EncounterTrigger", 48, 32, 32, 32, id=CAPTAIN, name="the rival captain", camera_zoom=1.15),
+        entity("CutsceneTrigger", 0, 0, PLANK_X - 80, h, cutscene="beagle_thermidor", after_encounter=BOARDERS),
+        entity("CutsceneTrigger", SHIP_X + 64, 0, w - SHIP_X - 64, h, cutscene="beagle_part", after_encounter=CAPTAIN),
+    ]
+    return build(RAID, e, None, "ten_fathoms_and_a_grudge", dangerous=True, paint=paint + rig, extra=FLYING)
 
 
 def main(argv):
     paths = []
-    for rid, text in (ship(), isle(), rival()):
+    for rid, text in (passage(), isle(), raid()):
         path = SPEC_OUT / f"{rid}.ron"
         path.write_text(text)
         print(path)
@@ -318,6 +299,21 @@ def main(argv):
         return 0
     if code := ensure_world(WORLD, UID_OFFSET):
         return code
+    if '"identifier": "CutsceneTrigger"' not in WORLD.read_text():
+        spec = SPEC_OUT / "cutscene_trigger.yaml"
+        spec.write_text("""entities:
+  - identifier: CutsceneTrigger
+    color: "#B07AFF"
+    width: 64
+    height: 64
+    docs: "Start the scene when a participant enters after the fight."
+    fields:
+      - { name: cutscene, type: String, default: "" }
+      - { name: after_encounter, type: String, default: "" }
+""")
+        code, _ = run("def", "register-entity", str(spec), "--ldtk", str(WORLD), "--in-place", "--no-source-patch")
+        if code:
+            return code
     # Fields that the sandbox's definitions do not have.
     for step in (
         ("level", "add-field-def", "dangerous", "--type", "Bool", "--default", "false", "--doc",

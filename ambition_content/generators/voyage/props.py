@@ -12,9 +12,6 @@ from __future__ import annotations
 from district_kit import prop
 from district_scenery import piece
 
-#: The rival comes when the last parrot is on tape.
-ATTACKED = "world.flag_set beagle_filmed_all"
-
 #: Windows on one drawing: the size of each frame. Such a prop fills its box,
 #: so that the parts of a hull or of the land meet with no step.
 WINDOWS = {
@@ -47,7 +44,6 @@ SCENERY = {
         ("voyage_ship_shot_rack", 1800, 788),
         ("voyage_ship_capstan", 1970, 674),
         ("voyage_ship_wing_near", 536, 940),
-        ("voyage_rival_grapple", 0, 742, {"present_when": ATTACKED}),
     ],
     "pvn_voyage_isle": [
         ("voyage_isle_grove_a", 1330, 634),
@@ -74,7 +70,7 @@ SCENERY = {
         ("voyage_isle_fern", 2580, 464),
         ("voyage_isle_fern", 60, 1040),
     ],
-    "pvn_voyage_rival": [
+    "pvn_voyage_raid": [
         ("voyage_rival_tail", 0, 60),
         ("voyage_rival_pot", 1488, 394),
         ("voyage_rival_rig", 680, 30),
@@ -101,7 +97,7 @@ def row(kind, name, x, y, **fields):
     return piece(kind, x, y, name=name, **fields)
 
 
-def scenery(room_id: str) -> list[str]:
+def scenery(room_id: str, dx=0, dy=0) -> list[str]:
     """The prop entity lines of `room_id`."""
-    return [row(kind, f"{kind}_{i}", x, y, **(fields[0] if fields else {}))
+    return [row(kind, f"{kind}_{i}", x + dx, y + dy, **(fields[0] if fields else {}))
             for i, (kind, x, y, *fields) in enumerate(SCENERY[room_id])]
