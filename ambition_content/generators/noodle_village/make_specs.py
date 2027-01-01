@@ -77,7 +77,7 @@ sys.path.insert(0, str(TOOL_SPECS))
 sys.path.insert(0, str(TOOL_SPECS / "gate_network"))
 
 from district_kit import (  # noqa: E402
-    WALL, WORLDS, breakable_prop, door, edge, entity, ledge, make_rooms, paint, prop, resident, room, run, sign, solid, start, supports,
+    WALL, WORLDS, breakable_prop, door, entity, ledge, make_rooms, paint, prop, resident, room, run, sign, solid, start, supports,
 )
 from district_scenery import body_box, piece, pixels_per_unit  # noqa: E402
 from ambition_ldtk_tools.area.structure import intgrid_ron, post  # noqa: E402
@@ -155,17 +155,14 @@ def ground(name, x0, x1, top, h):
     return solid(name, x0, top, x1 - x0, h - top)
 
 
-def walls(rid, side, h, openings):
-    """A side wall of the room, with an opening 96 high over each floor in
-    `openings` (the side exits)."""
-    _, (w, _) = ROOMS_AT[rid]
-    x = 0 if side == "west" else w - WALL
-    out, y = [], 0
-    for n, floor in enumerate(sorted(openings)):
-        if floor - 96 > y:
-            out.append(solid(f"{side}_wall_{n}", x, y, WALL, floor - 96 - y))
-        y = floor + 16
-    return out
+def passage(rid, zone, name, x, floor, other, arrival, *, above=0, roof=0):
+    """Open the shared height above the path. Keep rock beyond the next room."""
+    top = max(above, roof, local(rid, ROOMS_AT[other][0][1]))
+    if top > above:
+        yield solid(f"{zone}_wall", x, above, WALL, top - above)
+    yield entity("LoadingZone", x, top, WALL, floor - top, id=zone, name=name,
+                 activation="EdgeExit", presentation="Continuous", target_room=other,
+                 target_zone=arrival, bidirectional=True)
 
 
 #: The soda pools: (room, x0, y0, x1, y1) of each, filled in `apply` (the
@@ -236,11 +233,9 @@ def square():
     ring = gates.ring(RING_LABEL, RING_ZONE, 128, g, "the gate")
     e = [
         ground("street", 0, w, g, h),
-        *walls(rid, "west", h, [g]),
-        *walls(rid, "east", h, [g, VILLAGE_HIGH]),
-        edge("square_west", "out to the durum terraces", 0, g, TERRACES, "terraces_east_low"),
-        edge("square_east_low", "along the street to the market", w - WALL, g, MARKET, "market_west_low"),
-        edge("square_east_high", "over the roofs to the racks", w - WALL, VILLAGE_HIGH, MARKET, "market_west_high"),
+        *passage(rid, "square_west", "out to the durum terraces", 0, g, TERRACES, "terraces_east_low"),
+        *passage(rid, "square_east_low", "along the street to the market", w - WALL, g, MARKET, "market_west_low", above=VILLAGE_HIGH + 16),
+        *passage(rid, "square_east_high", "over the roofs to the racks", w - WALL, VILLAGE_HIGH, MARKET, "market_west_high"),
         start(rid, 560, g),
         *gates.as_ron(ring),
         *gates.as_ron(gates.terminal(RING_LABEL, RING_TERMINAL, 440, g)),
@@ -287,11 +282,9 @@ def market():
     g = local(rid, VALLEY)
     e = [
         ground("street", 0, w, g, h),
-        *walls(rid, "west", h, [g, VILLAGE_HIGH]),
-        *walls(rid, "east", h, [g]),
-        edge("market_west_low", "along the street to the square", 0, g, SQUARE, "square_east_low"),
-        edge("market_west_high", "over the racks to the roofs", 0, VILLAGE_HIGH, SQUARE, "square_east_high"),
-        edge("market_east", "out of town, to the soda springs", w - WALL, g, FLATS, "flats_west"),
+        *passage(rid, "market_west_low", "along the street to the square", 0, g, SQUARE, "square_east_low", above=VILLAGE_HIGH + 16),
+        *passage(rid, "market_west_high", "over the racks to the roofs", 0, VILLAGE_HIGH, SQUARE, "square_east_high"),
+        *passage(rid, "market_east", "out of town, to the soda springs", w - WALL, g, FLATS, "flats_west"),
         start(rid, 120, g),
         piece("noodle_market_curry_entrance", 1264, 382, px=4),
         *[piece("noodle_crate", x0 + (x1 - x0 - 96) // 2, y, px=4, name=name + "_art")
@@ -505,10 +498,9 @@ def terraces():
                          respawn="OnRoomReload")
           for x, floor in ((176, 960), (224, 960), (272, 960), (404, 1024), (701, 1024),
                            (1172, 1152), (1469, 1152), (1596, 1216), (1644, 1216))],
-        *walls(rid, "east", h, [low, TERRACES_HIGH_EDGE]),
         solid("west_wall", 0, 0, WALL, TERRACES_LOW[-1][2]),
-        edge("terraces_east_low", "down to Brothlehem", w - WALL, low, SQUARE, "square_west"),
-        edge("terraces_east_high", "up to the temple stair", w - WALL, TERRACES_HIGH_EDGE, STAIR, "stair_west"),
+        *passage(rid, "terraces_east_low", "down to Brothlehem", w - WALL, low, SQUARE, "square_west", above=TERRACES_HIGH_EDGE + 32),
+        *passage(rid, "terraces_east_high", "up to the temple stair", w - WALL, TERRACES_HIGH_EDGE, STAIR, "stair_west"),
         start(rid, 1800, low),
         sign("terraces_sign_paddy", 1344, 1040, "BROTH PADDIES. Wade if you must. Do not drink the irrigation.", 520),
         sign("terraces_sign_wheat", 560, 920, "DURUM WHEAT: hard, like the temple's doors", 420),
@@ -547,9 +539,8 @@ def stair():
     landing_x = STAIR_X0 + STAIR_RUN * STAIR_STEPS
     e += [
         ground("landing", landing_x, w, landing, h),
-        *walls(rid, "west", h, [foot]),
         solid("east_wall", w - WALL, 0, WALL, landing),
-        edge("stair_west", "down to the terraces", 0, foot, TERRACES, "terraces_east_high"),
+        *passage(rid, "stair_west", "down to the terraces", 0, foot, TERRACES, "terraces_east_high"),
         door("noodle_temple_stair_door", "into the Noodly Temple", STAIR_DOOR_X, landing, NARTHEX, NARTHEX_DOOR),
         start(rid, 200, foot),
         *[ledge(name, left, top, right - left) for name, left, right, top in STAIR_OVERLOOK],
@@ -590,10 +581,8 @@ def flats():
     e += [
         ground(f"crust_{len(SPRINGS)}", x, w, g, h),
         solid("candy_stone", 1084, g, 32, SPRING_BED - g),
-        *walls(rid, "west", h, [g]),
-        *walls(rid, "east", h, [g]),
-        edge("flats_west", "back to Brothlehem", 0, g, MARKET, "market_east"),
-        edge("flats_east", "up the mountain", w - WALL, g, SLOPES, "slopes_west"),
+        *passage(rid, "flats_west", "back to Brothlehem", 0, g, MARKET, "market_east"),
+        *passage(rid, "flats_east", "up the mountain", w - WALL, g, SLOPES, "slopes_west"),
         start(rid, 120, g),
         *[ledge(name, left, top, right - left) for name, left, right, top in FLATS_WALK],
         piece("noodle_fizzy_flats_fixtures", 16, 288, px=1.25),
@@ -660,11 +649,9 @@ def slopes():
     e += [ledge(f"slope_landing_{n}", x0, top, x1 - x0) for n, (x0, x1, top) in enumerate(SLOPE_LANDINGS)]
     e += [
         solid("rim_shelf", 1760, RIM, w - 1760, 32),
-        *walls(rid, "west", h, [SLOPE_SHELVES[0][2]]),
-        *walls(rid, "east", h, [RIM, TUBE]),
-        edge("slopes_west", "down to the springs", 0, SLOPE_SHELVES[0][2], FLATS, "flats_east"),
-        edge("slopes_east_tube", "into the soda tube", w - WALL, TUBE, CALDERA, "caldera_west_tube"),
-        edge("slopes_east_rim", "over the rim", w - WALL, RIM, CALDERA, "caldera_west_rim"),
+        *passage(rid, "slopes_west", "down to the springs", 0, SLOPE_SHELVES[0][2], FLATS, "flats_east"),
+        *passage(rid, "slopes_east_tube", "into the soda tube", w - WALL, TUBE, CALDERA, "caldera_west_tube", above=RIM + 32, roof=TUBE - 96),
+        *passage(rid, "slopes_east_rim", "over the rim", w - WALL, RIM, CALDERA, "caldera_west_rim"),
         start(rid, 120, SLOPE_SHELVES[0][2]),
         *candy_rocks("outcrop_rock", SLOPE_OUTCROPS),
         piece("noodle_candy_rock_144", 768, 704),
@@ -721,10 +708,9 @@ def caldera():
         ledge("east_rim", EAST_RIM_X0, RIM, w - WALL - EAST_RIM_X0),
         *[ledge(f"crust_{n}", x, y, 160) for n, (x, y) in enumerate(CRUST)],
         *[ledge(f"cork_stop_{n}", left, top, right - left) for n, (left, right, top) in enumerate(CORK_STOPS)],
-        *walls(rid, "west", h, [RIM, TUBE]),
         solid("east_wall", w - WALL, 0, WALL, TUBE),
-        edge("caldera_west_rim", "back over the rim", 0, RIM, SLOPES, "slopes_east_rim"),
-        edge("caldera_west_tube", "back through the soda tube", 0, TUBE, SLOPES, "slopes_east_tube"),
+        *passage(rid, "caldera_west_rim", "back over the rim", 0, RIM, SLOPES, "slopes_east_rim"),
+        *passage(rid, "caldera_west_tube", "back through the soda tube", 0, TUBE, SLOPES, "slopes_east_tube", above=RIM + 32, roof=TUBE - 96),
         start(rid, 160, TUBE),
         *candy_rocks("crust_rock", CRUST),
         *candy_rocks("cork_stop_rock", [(left, top) for left, _, top in CORK_STOPS], width=64),
