@@ -2415,7 +2415,7 @@ def salt_pit():
     return [
         solid("gallery", WALL, 304, 176 - WALL, 224),
         *[entity("BreakablePogoOrb", x, top, 64, 54, name=f"salt crystal {n}", max_hp=2,
-                 respawn="AfterSeconds:4.0", look="noodle_terrain_sugar_crystal_cluster")
+                 respawn="AfterSeconds:4.0", look="salt_spring")
           for n, (x, top) in enumerate(BRINE_CRYSTALS, start=1)],
         *[object_art("salt_carrot_root", x - 15, 310, 30, 262, name=f"deep root {x}")
           for x in (SLUG_X + dx for dx in ROOT_OFFSETS)],
@@ -2523,7 +2523,7 @@ def salt_run():
         # The surveyors' chimney: in the dark, a chalk arrow is all that says so.
         sign("salt_run_sign_chimney", CHIMNEY_FUNNEL[0] - 48, CHIMNEY_DIP[2] - 112, "IN CHALK: AN ARROW, UP.", 240),
         *[entity("BreakablePogoOrb", x, top, 64, 54, name=f"chimney crystal {n}", max_hp=2,
-                 respawn="AfterSeconds:4.0", look="noodle_terrain_sugar_crystal_cluster")
+                 respawn="AfterSeconds:4.0", look="salt_spring")
           for n, (x, top) in enumerate(CHIMNEY_CRYSTALS, start=1)],
         ledge("surveyors_niche", CHIMNEY_NICHE[0], CHIMNEY_NICHE[2], CHIMNEY_NICHE[1] - CHIMNEY_NICHE[0]),
         entity("PickupSpawn", (CHIMNEY_NICHE[0] + CHIMNEY_NICHE[1]) // 2 - 16, CHIMNEY_NICHE[2] - 28, 32, 28,
