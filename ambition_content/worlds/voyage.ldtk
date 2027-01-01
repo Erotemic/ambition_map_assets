@@ -11,7 +11,7 @@
 	"iid": "ambition-voyage-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 2511897,
+	"nextUid": 2511969,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -21645,9 +21645,9 @@
 									"id": "V_String",
 									"params": ["the shield wall"]
 								}] },
-								{ "__identifier": "gated_by", "__type": "String", "__value": "encounter.cleared beagle.boarders", "__tile": null, "defUid": 6860, "realEditorValues": [{
+								{ "__identifier": "gated_by", "__type": "String", "__value": "encounter.cleared beagle.boarders and not world.flag_set voyage_defending", "__tile": null, "defUid": 6860, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["encounter.cleared beagle.boarders"]
+									"params": ["encounter.cleared beagle.boarders and not world.flag_set voyage_defending"]
 								}] },
 								{ "__identifier": "look", "__type": "String", "__value": "voyage_rival_shields", "__tile": null, "defUid": 7407, "realEditorValues": [{
 									"id": "V_String",
@@ -21703,6 +21703,58 @@
 								{ "__identifier": "name", "__type": "String", "__value": "the rival captain", "__tile": null, "defUid": 4043, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["the rival captain"]
+								}] },
+								{ "__identifier": "camera_zoom", "__type": "Float", "__value": 1.15, "__tile": null, "defUid": 4044, "realEditorValues": [{ "id": "V_Float", "params": [1.15] }] }
+							]
+						},
+						{
+							"__identifier": "EncounterTrigger",
+							"__grid": [308,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF7AB6",
+							"__worldX": -96,
+							"__worldY": 32,
+							"iid": "EncounterTrigger-2511967",
+							"width": 32,
+							"height": 32,
+							"defUid": 4045,
+							"px": [4928,32],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "voyage.defend", "__tile": null, "defUid": 4042, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage.defend"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "defend the Thrasher", "__tile": null, "defUid": 4043, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["defend the Thrasher"]
+								}] },
+								{ "__identifier": "camera_zoom", "__type": "Float", "__value": 1.15, "__tile": null, "defUid": 4044, "realEditorValues": [{ "id": "V_Float", "params": [1.15] }] }
+							]
+						},
+						{
+							"__identifier": "EncounterTrigger",
+							"__grid": [5,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FF7AB6",
+							"__worldX": -4944,
+							"__worldY": 32,
+							"iid": "EncounterTrigger-2511968",
+							"width": 32,
+							"height": 32,
+							"defUid": 4045,
+							"px": [80,32],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "voyage.attack", "__tile": null, "defUid": 4042, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage.attack"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "take the prize", "__tile": null, "defUid": 4043, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["take the prize"]
 								}] },
 								{ "__identifier": "camera_zoom", "__type": "Float", "__value": 1.15, "__tile": null, "defUid": 4044, "realEditorValues": [{ "id": "V_Float", "params": [1.15] }] }
 							]
