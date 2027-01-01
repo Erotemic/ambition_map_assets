@@ -42,11 +42,11 @@ HATCH = 64
 SURFACES = (
     ("coach_1", 0, FLOOR, 560, "frontier_line_coach_1"),
     ("coach_1_gangway", 560, FLOOR, 48, "none"),
-    ("coach_1_brake", 572, 544, 24, "none"),
+    ("coach_1_brake", 572, 526, 24, "none"),
     ("coach_1_roof", 6, ROOF, 548, "none"),
     ("coach_2", 608, FLOOR, 560, "frontier_line_coach_2"),
     ("coach_2_gangway", 1168, FLOOR, 48, "none"),
-    ("coach_2_brake", 1180, 544, 24, "none"),
+    ("coach_2_brake", 1180, 526, 24, "none"),
     ("coach_2_roof", 614, ROOF, 548, "none"),
     ("flat", 1216, FLOOR, 528, "frontier_line_flat"),
     ("flat_trunk", 1232, 544, 96, "none"),
@@ -90,7 +90,7 @@ FLIES = {
 FREIGHT_CARS = (
     ("coach_1", 0, FLOOR, 560, "frontier_line_coach_1"),
     ("coach_1_gangway", 560, FLOOR, 48, "none"),
-    ("coach_1_brake", 572, 544, 24, "none"),
+    ("coach_1_brake", 572, 526, 24, "none"),
     ("coach_1_roof", 6, ROOF, 548, "none"),
     ("logs", 608, FLOOR, 528, "frontier_line_logs"),
     ("logs_top", 652, 544, 396, "none"),

@@ -35,7 +35,7 @@ CARS = (
     ("box_1", 400, ROOF, 480, "frontier_line_box"),
     ("coach", 952, DECK, 560, "frontier_line_coach_1"),
     ("coach_gangway", 1512, DECK, 48, "none"),
-    ("coach_brake", 1524, 544, 24, "none"),
+    ("coach_brake", 1524, 526, 24, "none"),
     ("coach_roof", 958, ROOF, 548, "none"),
     ("flat", 1632, DECK, 528, "frontier_line_flat"),
     ("flat_trunk", 1648, 544, 96, "none"),
