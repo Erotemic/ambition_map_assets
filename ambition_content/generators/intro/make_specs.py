@@ -2415,7 +2415,7 @@ def salt_pit():
     return [
         solid("gallery", WALL, 304, 176 - WALL, 224),
         *[entity("BreakablePogoOrb", x, top, 64, 54, name=f"salt crystal {n}", max_hp=2,
-                 respawn="AfterSeconds:4.0", look="salt_spring")
+                 respawn="AfterSeconds:8.0", look="salt_spring")
           for n, (x, top) in enumerate(BRINE_CRYSTALS, start=1)],
         *[object_art("salt_carrot_root", x - 15, 310, 30, 262, name=f"deep root {x}")
           for x in (SLUG_X + dx for dx in ROOT_OFFSETS)],
