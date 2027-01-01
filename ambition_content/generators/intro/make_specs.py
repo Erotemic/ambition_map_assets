@@ -582,7 +582,7 @@ def workshop_ridge(rid, w):
                                   round((b - a) * 26 / 146), name=f"{name} rock"))],
         open_edge("ridge_to_ascent", "up the mountain path", 0, RIDGE[0][2], MOUNTAIN_ASCENT, "ascent_to_ridge"),
         *stake_board("ridge_waymark", 240, RIDGE[0][2], "HIGH PASS", "KEEP TO THE STONE ROAD"),
-        *stake_board("ridge_workshop_overlook", 880, RIDGE[3][2], "DENNIS'S WORKSHOP BELOW", "BRACKENFORD UP THE RIDGE"),
+        *stake_board("ridge_workshop_overlook", 880, RIDGE[3][2], "GARRETT'S WORKSHOP BELOW", "BRACKENFORD UP THE RIDGE"),
         sheep(680, RIDGE[2][2]),
         *grass("ridge_road", ((90, RIDGE[0][2]), (620, RIDGE[2][2]))),
         # From the roof the view looks down toward the yard the drop leads to.
