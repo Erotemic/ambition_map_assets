@@ -1950,7 +1950,7 @@
 					"uid": 3019,
 					"type": "F_String",
 					"isArray": false,
-					"canBeNull": false,
+					"canBeNull": true,
 					"arrayMinLength": null,
 					"arrayMaxLength": null,
 					"editorDisplayMode": "NameAndValue",
@@ -1970,10 +1970,7 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": {
-						"id": "V_String",
-						"params": ["Passive"]
-					},
+					"defaultOverride": null,
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -3719,7 +3716,7 @@
 					"uid": 5012,
 					"type": "F_String",
 					"isArray": false,
-					"canBeNull": false,
+					"canBeNull": true,
 					"arrayMinLength": null,
 					"arrayMaxLength": null,
 					"editorDisplayMode": "NameAndValue",
@@ -3739,10 +3736,7 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": {
-						"id": "V_String",
-						"params": ["OnRoomReload"]
-					},
+					"defaultOverride": null,
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -6167,7 +6161,7 @@
 					"tilesetUid": null,
 					"defaultOverride": {
 						"id": "V_Bool",
-						"params": [ false ]
+						"params": [ true ]
 					},
 					"textLanguageMode": null,
 					"symmetricalRef": false,
@@ -7159,7 +7153,7 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": { "id": "V_Float", "params": [1.5] },
+					"defaultOverride": null,
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -8111,7 +8105,7 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": { "id": "V_Float", "params": [760] },
+					"defaultOverride": null,
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -8335,7 +8329,7 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": { "id": "V_Float", "params": [130] },
+					"defaultOverride": null,
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -11228,7 +11222,7 @@
 					"tilesetUid": null,
 					"defaultOverride": {
 						"id": "V_Bool",
-						"params": [ true ]
+						"params": [ false ]
 					},
 					"textLanguageMode": null,
 					"symmetricalRef": false,
@@ -12887,7 +12881,8 @@
 		{ "identifier": "LoadingZonePresentation", "uid": 8165, "values": [
 			{ "id": "Default", "tileRect": null, "color": 0 },
 			{ "id": "SceneArt", "tileRect": null, "color": 0 },
-			{ "id": "SceneLabel", "tileRect": null, "color": 0 }
+			{ "id": "SceneLabel", "tileRect": null, "color": 0 },
+			{ "id": "Continuous", "tileRect": null, "color": 0 }
 		], "iconTilesetUid": null, "externalRelPath": null, "externalFileChecksum": null, "tags": [] },
 		{ "identifier": "FractureProgress", "uid": 8584, "values": [
 			{ "id": "None", "tileRect": null, "color": 0 },
@@ -20724,7 +20719,7 @@
 								{ "__identifier": "name", "__type": "String", "__value": "Moving Platform", "__tile": null, "defUid": 4248, "realEditorValues": [] },
 								{ "__identifier": "path_id", "__type": "String", "__value": null, "__tile": null, "defUid": 4342, "realEditorValues": [] },
 								{ "__identifier": "sweep_dx", "__type": "Float", "__value": 240, "__tile": null, "defUid": 4249, "realEditorValues": [{ "id": "V_Float", "params": [240] }] },
-								{ "__identifier": "speed", "__type": "Float", "__value": 130, "__tile": null, "defUid": 4250, "realEditorValues": [] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 130, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [130] }] },
 								{ "__identifier": "loop_dy", "__type": "Float", "__value": null, "__tile": null, "defUid": 6855, "realEditorValues": [] },
 								{ "__identifier": "loop_min_y", "__type": "Float", "__value": null, "__tile": null, "defUid": 6856, "realEditorValues": [] },
 								{ "__identifier": "loop_dx", "__type": "Float", "__value": null, "__tile": null, "defUid": 6952, "realEditorValues": [] },
@@ -20764,7 +20759,7 @@
 								{ "__identifier": "name", "__type": "String", "__value": "Moving Platform", "__tile": null, "defUid": 4248, "realEditorValues": [] },
 								{ "__identifier": "path_id", "__type": "String", "__value": null, "__tile": null, "defUid": 4342, "realEditorValues": [] },
 								{ "__identifier": "sweep_dx", "__type": "Float", "__value": 240, "__tile": null, "defUid": 4249, "realEditorValues": [{ "id": "V_Float", "params": [240] }] },
-								{ "__identifier": "speed", "__type": "Float", "__value": 130, "__tile": null, "defUid": 4250, "realEditorValues": [] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 130, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [130] }] },
 								{ "__identifier": "loop_dy", "__type": "Float", "__value": null, "__tile": null, "defUid": 6855, "realEditorValues": [] },
 								{ "__identifier": "loop_min_y", "__type": "Float", "__value": null, "__tile": null, "defUid": 6856, "realEditorValues": [] },
 								{ "__identifier": "loop_dx", "__type": "Float", "__value": null, "__tile": null, "defUid": 6952, "realEditorValues": [] },
@@ -57919,7 +57914,7 @@
 								{ "__identifier": "gravity_scale", "__type": "Float", "__value": 0.3, "__tile": null, "defUid": 4126, "realEditorValues": [] },
 								{ "__identifier": "drag", "__type": "Float", "__value": 0.08, "__tile": null, "defUid": 4127, "realEditorValues": [] },
 								{ "__identifier": "max_fall_speed", "__type": "Float", "__value": 220, "__tile": null, "defUid": 4128, "realEditorValues": [] },
-								{ "__identifier": "swim_up_impulse", "__type": "Float", "__value": 760, "__tile": null, "defUid": 4129, "realEditorValues": [] }
+								{ "__identifier": "swim_up_impulse", "__type": "Float", "__value": 760, "__tile": null, "defUid": 4129, "realEditorValues": [{ "id": "V_Float", "params": [760] }] }
 							],
 							"__worldX": 992,
 							"__worldY": 9760
@@ -58579,7 +58574,7 @@
 								{ "__identifier": "gravity_scale", "__type": "Float", "__value": 0.3, "__tile": null, "defUid": 4126, "realEditorValues": [] },
 								{ "__identifier": "drag", "__type": "Float", "__value": 0.08, "__tile": null, "defUid": 4127, "realEditorValues": [] },
 								{ "__identifier": "max_fall_speed", "__type": "Float", "__value": 220, "__tile": null, "defUid": 4128, "realEditorValues": [] },
-								{ "__identifier": "swim_up_impulse", "__type": "Float", "__value": 760, "__tile": null, "defUid": 4129, "realEditorValues": [] }
+								{ "__identifier": "swim_up_impulse", "__type": "Float", "__value": 760, "__tile": null, "defUid": 4129, "realEditorValues": [{ "id": "V_Float", "params": [760] }] }
 							],
 							"__worldX": 2336,
 							"__worldY": 9760
@@ -59283,7 +59278,7 @@
 								{ "__identifier": "gravity_scale", "__type": "Float", "__value": 0.3, "__tile": null, "defUid": 4126, "realEditorValues": [] },
 								{ "__identifier": "drag", "__type": "Float", "__value": 0.08, "__tile": null, "defUid": 4127, "realEditorValues": [] },
 								{ "__identifier": "max_fall_speed", "__type": "Float", "__value": 220, "__tile": null, "defUid": 4128, "realEditorValues": [] },
-								{ "__identifier": "swim_up_impulse", "__type": "Float", "__value": 760, "__tile": null, "defUid": 4129, "realEditorValues": [] }
+								{ "__identifier": "swim_up_impulse", "__type": "Float", "__value": 760, "__tile": null, "defUid": 4129, "realEditorValues": [{ "id": "V_Float", "params": [760] }] }
 							],
 							"__worldX": 3680,
 							"__worldY": 9760
@@ -59940,7 +59935,7 @@
 								{ "__identifier": "gravity_scale", "__type": "Float", "__value": 0.3, "__tile": null, "defUid": 4126, "realEditorValues": [] },
 								{ "__identifier": "drag", "__type": "Float", "__value": 0.08, "__tile": null, "defUid": 4127, "realEditorValues": [] },
 								{ "__identifier": "max_fall_speed", "__type": "Float", "__value": 220, "__tile": null, "defUid": 4128, "realEditorValues": [] },
-								{ "__identifier": "swim_up_impulse", "__type": "Float", "__value": 760, "__tile": null, "defUid": 4129, "realEditorValues": [] }
+								{ "__identifier": "swim_up_impulse", "__type": "Float", "__value": 760, "__tile": null, "defUid": 4129, "realEditorValues": [{ "id": "V_Float", "params": [760] }] }
 							],
 							"__worldX": 5024,
 							"__worldY": 9760
@@ -60597,7 +60592,7 @@
 								{ "__identifier": "gravity_scale", "__type": "Float", "__value": 0.3, "__tile": null, "defUid": 4126, "realEditorValues": [] },
 								{ "__identifier": "drag", "__type": "Float", "__value": 0.08, "__tile": null, "defUid": 4127, "realEditorValues": [] },
 								{ "__identifier": "max_fall_speed", "__type": "Float", "__value": 220, "__tile": null, "defUid": 4128, "realEditorValues": [] },
-								{ "__identifier": "swim_up_impulse", "__type": "Float", "__value": 760, "__tile": null, "defUid": 4129, "realEditorValues": [] }
+								{ "__identifier": "swim_up_impulse", "__type": "Float", "__value": 760, "__tile": null, "defUid": 4129, "realEditorValues": [{ "id": "V_Float", "params": [760] }] }
 							],
 							"__worldX": 6368,
 							"__worldY": 9760
@@ -61254,7 +61249,7 @@
 								{ "__identifier": "gravity_scale", "__type": "Float", "__value": 0.3, "__tile": null, "defUid": 4126, "realEditorValues": [] },
 								{ "__identifier": "drag", "__type": "Float", "__value": 0.08, "__tile": null, "defUid": 4127, "realEditorValues": [] },
 								{ "__identifier": "max_fall_speed", "__type": "Float", "__value": 220, "__tile": null, "defUid": 4128, "realEditorValues": [] },
-								{ "__identifier": "swim_up_impulse", "__type": "Float", "__value": 760, "__tile": null, "defUid": 4129, "realEditorValues": [] }
+								{ "__identifier": "swim_up_impulse", "__type": "Float", "__value": 760, "__tile": null, "defUid": 4129, "realEditorValues": [{ "id": "V_Float", "params": [760] }] }
 							],
 							"__worldX": 7712,
 							"__worldY": 9760
@@ -61911,7 +61906,7 @@
 								{ "__identifier": "gravity_scale", "__type": "Float", "__value": 0.3, "__tile": null, "defUid": 4126, "realEditorValues": [] },
 								{ "__identifier": "drag", "__type": "Float", "__value": 0.08, "__tile": null, "defUid": 4127, "realEditorValues": [] },
 								{ "__identifier": "max_fall_speed", "__type": "Float", "__value": 220, "__tile": null, "defUid": 4128, "realEditorValues": [] },
-								{ "__identifier": "swim_up_impulse", "__type": "Float", "__value": 760, "__tile": null, "defUid": 4129, "realEditorValues": [] }
+								{ "__identifier": "swim_up_impulse", "__type": "Float", "__value": 760, "__tile": null, "defUid": 4129, "realEditorValues": [{ "id": "V_Float", "params": [760] }] }
 							],
 							"__worldX": 9056,
 							"__worldY": 9760
@@ -62568,7 +62563,7 @@
 								{ "__identifier": "gravity_scale", "__type": "Float", "__value": 0.3, "__tile": null, "defUid": 4126, "realEditorValues": [] },
 								{ "__identifier": "drag", "__type": "Float", "__value": 0.08, "__tile": null, "defUid": 4127, "realEditorValues": [] },
 								{ "__identifier": "max_fall_speed", "__type": "Float", "__value": 220, "__tile": null, "defUid": 4128, "realEditorValues": [] },
-								{ "__identifier": "swim_up_impulse", "__type": "Float", "__value": 760, "__tile": null, "defUid": 4129, "realEditorValues": [] }
+								{ "__identifier": "swim_up_impulse", "__type": "Float", "__value": 760, "__tile": null, "defUid": 4129, "realEditorValues": [{ "id": "V_Float", "params": [760] }] }
 							],
 							"__worldX": 10400,
 							"__worldY": 9760
@@ -63225,7 +63220,7 @@
 								{ "__identifier": "gravity_scale", "__type": "Float", "__value": 0.3, "__tile": null, "defUid": 4126, "realEditorValues": [] },
 								{ "__identifier": "drag", "__type": "Float", "__value": 0.08, "__tile": null, "defUid": 4127, "realEditorValues": [] },
 								{ "__identifier": "max_fall_speed", "__type": "Float", "__value": 220, "__tile": null, "defUid": 4128, "realEditorValues": [] },
-								{ "__identifier": "swim_up_impulse", "__type": "Float", "__value": 760, "__tile": null, "defUid": 4129, "realEditorValues": [] }
+								{ "__identifier": "swim_up_impulse", "__type": "Float", "__value": 760, "__tile": null, "defUid": 4129, "realEditorValues": [{ "id": "V_Float", "params": [760] }] }
 							],
 							"__worldX": 992,
 							"__worldY": 10544
@@ -63882,7 +63877,7 @@
 								{ "__identifier": "gravity_scale", "__type": "Float", "__value": 0.3, "__tile": null, "defUid": 4126, "realEditorValues": [] },
 								{ "__identifier": "drag", "__type": "Float", "__value": 0.08, "__tile": null, "defUid": 4127, "realEditorValues": [] },
 								{ "__identifier": "max_fall_speed", "__type": "Float", "__value": 220, "__tile": null, "defUid": 4128, "realEditorValues": [] },
-								{ "__identifier": "swim_up_impulse", "__type": "Float", "__value": 760, "__tile": null, "defUid": 4129, "realEditorValues": [] }
+								{ "__identifier": "swim_up_impulse", "__type": "Float", "__value": 760, "__tile": null, "defUid": 4129, "realEditorValues": [{ "id": "V_Float", "params": [760] }] }
 							],
 							"__worldX": 2336,
 							"__worldY": 10544
@@ -64539,7 +64534,7 @@
 								{ "__identifier": "gravity_scale", "__type": "Float", "__value": 0.3, "__tile": null, "defUid": 4126, "realEditorValues": [] },
 								{ "__identifier": "drag", "__type": "Float", "__value": 0.08, "__tile": null, "defUid": 4127, "realEditorValues": [] },
 								{ "__identifier": "max_fall_speed", "__type": "Float", "__value": 220, "__tile": null, "defUid": 4128, "realEditorValues": [] },
-								{ "__identifier": "swim_up_impulse", "__type": "Float", "__value": 760, "__tile": null, "defUid": 4129, "realEditorValues": [] }
+								{ "__identifier": "swim_up_impulse", "__type": "Float", "__value": 760, "__tile": null, "defUid": 4129, "realEditorValues": [{ "id": "V_Float", "params": [760] }] }
 							],
 							"__worldX": 3680,
 							"__worldY": 10544
@@ -65196,7 +65191,7 @@
 								{ "__identifier": "gravity_scale", "__type": "Float", "__value": 0.3, "__tile": null, "defUid": 4126, "realEditorValues": [] },
 								{ "__identifier": "drag", "__type": "Float", "__value": 0.08, "__tile": null, "defUid": 4127, "realEditorValues": [] },
 								{ "__identifier": "max_fall_speed", "__type": "Float", "__value": 220, "__tile": null, "defUid": 4128, "realEditorValues": [] },
-								{ "__identifier": "swim_up_impulse", "__type": "Float", "__value": 760, "__tile": null, "defUid": 4129, "realEditorValues": [] }
+								{ "__identifier": "swim_up_impulse", "__type": "Float", "__value": 760, "__tile": null, "defUid": 4129, "realEditorValues": [{ "id": "V_Float", "params": [760] }] }
 							],
 							"__worldX": 5024,
 							"__worldY": 10544
@@ -65853,7 +65848,7 @@
 								{ "__identifier": "gravity_scale", "__type": "Float", "__value": 0.3, "__tile": null, "defUid": 4126, "realEditorValues": [] },
 								{ "__identifier": "drag", "__type": "Float", "__value": 0.08, "__tile": null, "defUid": 4127, "realEditorValues": [] },
 								{ "__identifier": "max_fall_speed", "__type": "Float", "__value": 220, "__tile": null, "defUid": 4128, "realEditorValues": [] },
-								{ "__identifier": "swim_up_impulse", "__type": "Float", "__value": 760, "__tile": null, "defUid": 4129, "realEditorValues": [] }
+								{ "__identifier": "swim_up_impulse", "__type": "Float", "__value": 760, "__tile": null, "defUid": 4129, "realEditorValues": [{ "id": "V_Float", "params": [760] }] }
 							],
 							"__worldX": 6368,
 							"__worldY": 10544
@@ -66510,7 +66505,7 @@
 								{ "__identifier": "gravity_scale", "__type": "Float", "__value": 0.3, "__tile": null, "defUid": 4126, "realEditorValues": [] },
 								{ "__identifier": "drag", "__type": "Float", "__value": 0.08, "__tile": null, "defUid": 4127, "realEditorValues": [] },
 								{ "__identifier": "max_fall_speed", "__type": "Float", "__value": 220, "__tile": null, "defUid": 4128, "realEditorValues": [] },
-								{ "__identifier": "swim_up_impulse", "__type": "Float", "__value": 760, "__tile": null, "defUid": 4129, "realEditorValues": [] }
+								{ "__identifier": "swim_up_impulse", "__type": "Float", "__value": 760, "__tile": null, "defUid": 4129, "realEditorValues": [{ "id": "V_Float", "params": [760] }] }
 							],
 							"__worldX": 7712,
 							"__worldY": 10544
@@ -67167,7 +67162,7 @@
 								{ "__identifier": "gravity_scale", "__type": "Float", "__value": 0.3, "__tile": null, "defUid": 4126, "realEditorValues": [] },
 								{ "__identifier": "drag", "__type": "Float", "__value": 0.08, "__tile": null, "defUid": 4127, "realEditorValues": [] },
 								{ "__identifier": "max_fall_speed", "__type": "Float", "__value": 220, "__tile": null, "defUid": 4128, "realEditorValues": [] },
-								{ "__identifier": "swim_up_impulse", "__type": "Float", "__value": 760, "__tile": null, "defUid": 4129, "realEditorValues": [] }
+								{ "__identifier": "swim_up_impulse", "__type": "Float", "__value": 760, "__tile": null, "defUid": 4129, "realEditorValues": [{ "id": "V_Float", "params": [760] }] }
 							],
 							"__worldX": 9056,
 							"__worldY": 10544
@@ -72271,7 +72266,10 @@
 									"id": "V_String",
 									"params": ["400,224;416,224;512,192;544,192"]
 								}] },
-								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 8789, "realEditorValues": [] }
+								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 8789, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
 							]
 						},
 						{
@@ -73155,7 +73153,10 @@
 									"id": "V_String",
 									"params": ["J far target"]
 								}] },
-								{ "__identifier": "brain", "__type": "String", "__value": "Passive", "__tile": null, "defUid": 3019, "realEditorValues": [] },
+								{ "__identifier": "brain", "__type": "String", "__value": "Passive", "__tile": null, "defUid": 3019, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Passive"]
+								}] },
 								{ "__identifier": "character_id", "__type": "String", "__value": "sandbag_infinite", "__tile": null, "defUid": 6854, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["sandbag_infinite"]

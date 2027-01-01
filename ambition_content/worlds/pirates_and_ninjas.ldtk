@@ -2026,7 +2026,7 @@
 					"uid": 3019,
 					"type": "F_String",
 					"isArray": false,
-					"canBeNull": false,
+					"canBeNull": true,
 					"arrayMinLength": null,
 					"arrayMaxLength": null,
 					"editorDisplayMode": "NameAndValue",
@@ -2046,10 +2046,7 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": {
-						"id": "V_String",
-						"params": ["Passive"]
-					},
+					"defaultOverride": null,
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -3795,7 +3792,7 @@
 					"uid": 5012,
 					"type": "F_String",
 					"isArray": false,
-					"canBeNull": false,
+					"canBeNull": true,
 					"arrayMinLength": null,
 					"arrayMaxLength": null,
 					"editorDisplayMode": "NameAndValue",
@@ -3815,10 +3812,7 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": {
-						"id": "V_String",
-						"params": ["OnRoomReload"]
-					},
+					"defaultOverride": null,
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -6206,7 +6200,7 @@
 					"tilesetUid": null,
 					"defaultOverride": {
 						"id": "V_Bool",
-						"params": [ false ]
+						"params": [ true ]
 					},
 					"textLanguageMode": null,
 					"symmetricalRef": false,
@@ -7198,7 +7192,7 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": { "id": "V_Float", "params": [1.5] },
+					"defaultOverride": null,
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -8187,7 +8181,7 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": { "id": "V_Float", "params": [760] },
+					"defaultOverride": null,
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -8411,7 +8405,7 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": { "id": "V_Float", "params": [130] },
+					"defaultOverride": null,
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -9090,10 +9084,7 @@
 					"regex": null,
 					"acceptFileTypes": null,
 					"tilesetUid": null,
-					"defaultOverride": {
-						"id": "V_String",
-						"params": ["OnRoomReload"]
-					},
+					"defaultOverride": null,
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -9169,7 +9160,7 @@
 					"tilesetUid": null,
 					"defaultOverride": {
 						"id": "V_Bool",
-						"params": [ true ]
+						"params": [ false ]
 					},
 					"textLanguageMode": null,
 					"symmetricalRef": false,
@@ -16349,9 +16340,15 @@
 									"id": "V_String",
 									"params": ["cove_stair_passage"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -16395,9 +16392,15 @@
 									"id": "V_String",
 									"params": ["cove_docks_tunnel"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -16441,9 +16444,15 @@
 									"id": "V_String",
 									"params": ["cove_arena_mouth"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -16487,9 +16496,15 @@
 									"id": "V_String",
 									"params": ["cove_longboat"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -16533,9 +16548,15 @@
 									"id": "V_String",
 									"params": ["cove_treasure"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -16579,9 +16600,15 @@
 									"id": "V_String",
 									"params": ["cove_perch"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -16625,9 +16652,15 @@
 									"id": "V_String",
 									"params": ["cargo_barrel"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -16671,9 +16704,15 @@
 									"id": "V_String",
 									"params": ["cargo_barrel"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -16717,9 +16756,15 @@
 									"id": "V_String",
 									"params": ["cargo_rope_coil"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -16763,9 +16808,15 @@
 									"id": "V_String",
 									"params": ["cargo_crate_skull"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -16809,9 +16860,15 @@
 									"id": "V_String",
 									"params": ["cargo_crate"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -16884,9 +16941,15 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 901711, "realEditorValues": [] },
@@ -19410,9 +19473,15 @@
 									"id": "V_String",
 									"params": ["dojo_wall_bay"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -19456,9 +19525,15 @@
 									"id": "V_String",
 									"params": ["dojo_wall_bay"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -19502,9 +19577,15 @@
 									"id": "V_String",
 									"params": ["dojo_wall_bay"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -19548,9 +19629,15 @@
 									"id": "V_String",
 									"params": ["dojo_wall_bay"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -19594,9 +19681,15 @@
 									"id": "V_String",
 									"params": ["dojo_wall_bay"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -19640,9 +19733,15 @@
 									"id": "V_String",
 									"params": ["dojo_wall_bay"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -19686,9 +19785,15 @@
 									"id": "V_String",
 									"params": ["dojo_wall_bay"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -19732,9 +19837,15 @@
 									"id": "V_String",
 									"params": ["dojo_wall_bay"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -19778,9 +19889,15 @@
 									"id": "V_String",
 									"params": ["dojo_practice_floor"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -19824,9 +19941,15 @@
 									"id": "V_String",
 									"params": ["dojo_step_wide"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -19870,9 +19993,15 @@
 									"id": "V_String",
 									"params": ["dojo_step_narrow"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -19916,9 +20045,15 @@
 									"id": "V_String",
 									"params": ["dojo_sword_rack"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -19962,9 +20097,15 @@
 									"id": "V_String",
 									"params": ["dojo_staff_rack"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -20008,9 +20149,15 @@
 									"id": "V_String",
 									"params": ["dojo_shrine"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -20054,9 +20201,15 @@
 									"id": "V_String",
 									"params": ["dojo_bonsai"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -20100,9 +20253,15 @@
 									"id": "V_String",
 									"params": ["dojo_gong"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -20146,9 +20305,15 @@
 									"id": "V_String",
 									"params": ["dojo_kata_scroll"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -20192,9 +20357,15 @@
 									"id": "V_String",
 									"params": ["dojo_corrected_scroll"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -20238,9 +20409,15 @@
 									"id": "V_String",
 									"params": ["dojo_paper_lantern"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -20284,9 +20461,15 @@
 									"id": "V_String",
 									"params": ["dojo_paper_lantern"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -20330,9 +20513,15 @@
 									"id": "V_String",
 									"params": ["dojo_paper_lantern"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -20376,9 +20565,15 @@
 									"id": "V_String",
 									"params": ["dojo_paper_lantern"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -20422,9 +20617,15 @@
 									"id": "V_String",
 									"params": ["dojo_feathers"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -21893,12 +22094,18 @@
 									"id": "V_String",
 									"params": ["port_tavern_mug"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "tavern_bar_mug", "__tile": null, "defUid": 901359, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["tavern_bar_mug"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 104, "y": 3612, "w": 27, "h": 28 }, "__tile": { "tilesetUid": 6803, "x": 104, "y": 3612, "w": 27, "h": 28 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["104,3612,27,28"]
@@ -22076,7 +22283,10 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
 								{ "__identifier": "breakable", "__type": "Bool", "__value": false, "__tile": null, "defUid": 901360, "realEditorValues": [{
 									"id": "V_Bool",
@@ -22125,7 +22335,10 @@
 									"id": "V_String",
 									"params": ["household_crt_tv_front"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
 								{ "__identifier": "breakable", "__type": "Bool", "__value": false, "__tile": null, "defUid": 901360, "realEditorValues": [{
 									"id": "V_Bool",
@@ -23049,7 +23262,10 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
 								{ "__identifier": "breakable", "__type": "Bool", "__value": false, "__tile": null, "defUid": 901360, "realEditorValues": [{
 									"id": "V_Bool",
@@ -23102,7 +23318,10 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
 								{ "__identifier": "breakable", "__type": "Bool", "__value": false, "__tile": null, "defUid": 901360, "realEditorValues": [{
 									"id": "V_Bool",
@@ -23155,7 +23374,10 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
 								{ "__identifier": "breakable", "__type": "Bool", "__value": false, "__tile": null, "defUid": 901360, "realEditorValues": [{
 									"id": "V_Bool",
@@ -23208,7 +23430,10 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
 								{ "__identifier": "breakable", "__type": "Bool", "__value": false, "__tile": null, "defUid": 901360, "realEditorValues": [{
 									"id": "V_Bool",
@@ -23261,7 +23486,10 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
 								{ "__identifier": "breakable", "__type": "Bool", "__value": false, "__tile": null, "defUid": 901360, "realEditorValues": [{
 									"id": "V_Bool",
@@ -24994,12 +25222,18 @@
 									"id": "V_String",
 									"params": ["fracture_stave_barrel"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "tunnel_chute_barrel", "__tile": null, "defUid": 901359, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["tunnel_chute_barrel"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 878, "y": 3354, "w": 61, "h": 70 }, "__tile": { "tilesetUid": 6803, "x": 878, "y": 3354, "w": 61, "h": 70 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["878,3354,61,70"]
@@ -25025,12 +25259,18 @@
 									"id": "V_String",
 									"params": ["fracture_stave_barrel"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "tunnel_rum_barrel_1", "__tile": null, "defUid": 901359, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["tunnel_rum_barrel_1"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 878, "y": 3354, "w": 61, "h": 70 }, "__tile": { "tilesetUid": 6803, "x": 878, "y": 3354, "w": 61, "h": 70 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["878,3354,61,70"]
@@ -25056,12 +25296,18 @@
 									"id": "V_String",
 									"params": ["fracture_stave_barrel"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "tunnel_rum_barrel_2", "__tile": null, "defUid": 901359, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["tunnel_rum_barrel_2"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 878, "y": 3354, "w": 61, "h": 70 }, "__tile": { "tilesetUid": 6803, "x": 878, "y": 3354, "w": 61, "h": 70 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["878,3354,61,70"]
@@ -25087,12 +25333,18 @@
 									"id": "V_String",
 									"params": ["fracture_stave_barrel"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "tunnel_rum_barrel_3", "__tile": null, "defUid": 901359, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["tunnel_rum_barrel_3"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 878, "y": 3354, "w": 61, "h": 70 }, "__tile": { "tilesetUid": 6803, "x": 878, "y": 3354, "w": 61, "h": 70 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["878,3354,61,70"]
@@ -25118,12 +25370,18 @@
 									"id": "V_String",
 									"params": ["breakable_wood_crate"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "tunnel_freight_crate_1", "__tile": null, "defUid": 901359, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["tunnel_freight_crate_1"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 129, "y": 10813, "w": 123, "h": 123 }, "__tile": { "tilesetUid": 6803, "x": 129, "y": 10813, "w": 123, "h": 123 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["129,10813,123,123"]
@@ -25149,12 +25407,18 @@
 									"id": "V_String",
 									"params": ["breakable_wood_crate"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "tunnel_freight_crate_2", "__tile": null, "defUid": 901359, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["tunnel_freight_crate_2"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 129, "y": 10813, "w": 123, "h": 123 }, "__tile": { "tilesetUid": 6803, "x": 129, "y": 10813, "w": 123, "h": 123 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["129,10813,123,123"]
@@ -27953,9 +28217,15 @@
 									"id": "V_String",
 									"params": ["port_plaza_gantry"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": null, "__tile": null, "defUid": 901640, "realEditorValues": [] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
@@ -30157,9 +30427,15 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "scenery_depth", "__type": "Float", "__value": null, "__tile": null, "defUid": 901641, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 901711, "realEditorValues": [] },
@@ -32479,7 +32755,7 @@
 									"id": "V_String",
 									"params": ["the crane's sling"]
 								}] },
-								{ "__identifier": "speed", "__type": "Float", "__value": 130.0, "__tile": null, "defUid": 4250, "realEditorValues": [] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 130.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [130.0] }] },
 								{ "__identifier": "lift_dy", "__type": "Float", "__value": -320.0, "__tile": null, "defUid": 6955, "realEditorValues": [{ "id": "V_Float", "params": [-320.0] }] },
 								{ "__identifier": "visual", "__type": "String", "__value": "port_plaza_cargo_sling", "__tile": null, "defUid": 6956, "realEditorValues": [{
 									"id": "V_String",
@@ -39388,7 +39664,10 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
 								{ "__identifier": "breakable", "__type": "Bool", "__value": false, "__tile": null, "defUid": 901360, "realEditorValues": [{
 									"id": "V_Bool",
@@ -39441,7 +39720,10 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
 								{ "__identifier": "breakable", "__type": "Bool", "__value": false, "__tile": null, "defUid": 901360, "realEditorValues": [{
 									"id": "V_Bool",
@@ -39494,7 +39776,10 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
 								{ "__identifier": "breakable", "__type": "Bool", "__value": false, "__tile": null, "defUid": 901360, "realEditorValues": [{
 									"id": "V_Bool",
@@ -39547,7 +39832,10 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
 								{ "__identifier": "breakable", "__type": "Bool", "__value": false, "__tile": null, "defUid": 901360, "realEditorValues": [{
 									"id": "V_Bool",
@@ -39600,7 +39888,10 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
 								{ "__identifier": "breakable", "__type": "Bool", "__value": false, "__tile": null, "defUid": 901360, "realEditorValues": [{
 									"id": "V_Bool",
@@ -39653,7 +39944,10 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
 								{ "__identifier": "breakable", "__type": "Bool", "__value": false, "__tile": null, "defUid": 901360, "realEditorValues": [{
 									"id": "V_Bool",
@@ -41414,7 +41708,10 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 901359, "realEditorValues": [] },
 								{ "__identifier": "breakable", "__type": "Bool", "__value": false, "__tile": null, "defUid": 901360, "realEditorValues": [{
 									"id": "V_Bool",
@@ -56790,12 +57087,18 @@
 									"id": "V_String",
 									"params": ["robot_remote"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 901358, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "tad_remote", "__tile": null, "defUid": 901359, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["tad_remote"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 901360, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "max_hp", "__type": "Int", "__value": 3, "__tile": null, "defUid": 901714, "realEditorValues": [{ "id": "V_Int", "params": [3] }] },
 								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set tad_remote_docked and not world.flag_set tad_fight_over", "__tile": null, "defUid": 902151, "realEditorValues": [{
 									"id": "V_String",

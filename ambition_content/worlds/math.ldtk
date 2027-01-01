@@ -1950,7 +1950,7 @@
 					"uid": 3019,
 					"type": "F_String",
 					"isArray": false,
-					"canBeNull": false,
+					"canBeNull": true,
 					"arrayMinLength": null,
 					"arrayMaxLength": null,
 					"editorDisplayMode": "NameAndValue",
@@ -1970,10 +1970,7 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": {
-						"id": "V_String",
-						"params": ["Passive"]
-					},
+					"defaultOverride": null,
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -3719,7 +3716,7 @@
 					"uid": 5012,
 					"type": "F_String",
 					"isArray": false,
-					"canBeNull": false,
+					"canBeNull": true,
 					"arrayMinLength": null,
 					"arrayMaxLength": null,
 					"editorDisplayMode": "NameAndValue",
@@ -3739,10 +3736,7 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": {
-						"id": "V_String",
-						"params": ["OnRoomReload"]
-					},
+					"defaultOverride": null,
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -6130,7 +6124,7 @@
 					"tilesetUid": null,
 					"defaultOverride": {
 						"id": "V_Bool",
-						"params": [ false ]
+						"params": [ true ]
 					},
 					"textLanguageMode": null,
 					"symmetricalRef": false,
@@ -7122,7 +7116,7 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": { "id": "V_Float", "params": [1.5] },
+					"defaultOverride": null,
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -8074,7 +8068,7 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": { "id": "V_Float", "params": [760] },
+					"defaultOverride": null,
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -8261,7 +8255,7 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": { "id": "V_Float", "params": [240] },
+					"defaultOverride": null,
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -8298,7 +8292,7 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": { "id": "V_Float", "params": [130] },
+					"defaultOverride": null,
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -9090,7 +9084,7 @@
 					"tilesetUid": null,
 					"defaultOverride": {
 						"id": "V_Bool",
-						"params": [ true ]
+						"params": [ false ]
 					},
 					"textLanguageMode": null,
 					"symmetricalRef": false,
@@ -44013,7 +44007,10 @@
 									"id": "V_String",
 									"params": ["suite_luggage_trunk"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 216589, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 216589, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReload", "__tile": null, "defUid": 216591, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReload"]
@@ -44043,7 +44040,10 @@
 									"id": "V_String",
 									"params": ["suite_luggage_valise"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 216589, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 216589, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReload", "__tile": null, "defUid": 216591, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReload"]
@@ -44073,7 +44073,10 @@
 									"id": "V_String",
 									"params": ["suite_luggage_open"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 216589, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 216589, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReload", "__tile": null, "defUid": 216591, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReload"]
@@ -44103,7 +44106,10 @@
 									"id": "V_String",
 									"params": ["suite_fallen_case"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 216589, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 216589, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 216590, "realEditorValues": [{ "id": "V_Int", "params": [1] }] },
 								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReload", "__tile": null, "defUid": 216591, "realEditorValues": [{
 									"id": "V_String",
@@ -44134,7 +44140,10 @@
 									"id": "V_String",
 									"params": ["suite_open_case"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 216589, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 216589, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 216590, "realEditorValues": [{ "id": "V_Int", "params": [1] }] },
 								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReload", "__tile": null, "defUid": 216591, "realEditorValues": [{
 									"id": "V_String",
@@ -46762,7 +46771,10 @@
 									"id": "V_String",
 									"params": ["treasury_closed_case"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 216589, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 216589, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 216590, "realEditorValues": [{ "id": "V_Int", "params": [1] }] },
 								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReload", "__tile": null, "defUid": 216591, "realEditorValues": [{
 									"id": "V_String",
@@ -46793,7 +46805,10 @@
 									"id": "V_String",
 									"params": ["treasury_open_case"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 216589, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 216589, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 216590, "realEditorValues": [{ "id": "V_Int", "params": [1] }] },
 								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReload", "__tile": null, "defUid": 216591, "realEditorValues": [{
 									"id": "V_String",
@@ -48080,7 +48095,10 @@
 									"id": "V_String",
 									"params": ["abandoned_luggage_trunk"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 216589, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 216589, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReload", "__tile": null, "defUid": 216591, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReload"]
@@ -48110,7 +48128,10 @@
 									"id": "V_String",
 									"params": ["abandoned_luggage_valise"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 216589, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 216589, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReload", "__tile": null, "defUid": 216591, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReload"]
@@ -48140,7 +48161,10 @@
 									"id": "V_String",
 									"params": ["abandoned_luggage_open"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 216589, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 216589, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReload", "__tile": null, "defUid": 216591, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReload"]
@@ -48170,7 +48194,10 @@
 									"id": "V_String",
 									"params": ["landing_packing"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 216589, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 216589, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 216590, "realEditorValues": [{ "id": "V_Int", "params": [1] }] },
 								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReload", "__tile": null, "defUid": 216591, "realEditorValues": [{
 									"id": "V_String",
@@ -59476,7 +59503,10 @@
 									"id": "V_String",
 									"params": ["shifting_luggage_trunk"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 216589, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 216589, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReload", "__tile": null, "defUid": 216591, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReload"]
@@ -59506,7 +59536,10 @@
 									"id": "V_String",
 									"params": ["shifting_luggage_valise"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 216589, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 216589, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReload", "__tile": null, "defUid": 216591, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReload"]
@@ -59536,7 +59569,10 @@
 									"id": "V_String",
 									"params": ["shifting_luggage_open"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 216589, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 216589, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReload", "__tile": null, "defUid": 216591, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReload"]
@@ -89862,7 +89898,10 @@
 									"id": "V_String",
 									"params": ["chute_packing"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 216589, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 216589, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 216590, "realEditorValues": [{ "id": "V_Int", "params": [1] }] },
 								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReload", "__tile": null, "defUid": 216591, "realEditorValues": [{
 									"id": "V_String",

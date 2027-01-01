@@ -2063,7 +2063,7 @@
 					"uid": 3019,
 					"type": "F_String",
 					"isArray": false,
-					"canBeNull": false,
+					"canBeNull": true,
 					"arrayMinLength": null,
 					"arrayMaxLength": null,
 					"editorDisplayMode": "NameAndValue",
@@ -2083,10 +2083,7 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": {
-						"id": "V_String",
-						"params": ["Passive"]
-					},
+					"defaultOverride": null,
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -3906,7 +3903,7 @@
 					"uid": 5012,
 					"type": "F_String",
 					"isArray": false,
-					"canBeNull": false,
+					"canBeNull": true,
 					"arrayMinLength": null,
 					"arrayMaxLength": null,
 					"editorDisplayMode": "NameAndValue",
@@ -3926,10 +3923,7 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": {
-						"id": "V_String",
-						"params": ["OnRoomReload"]
-					},
+					"defaultOverride": null,
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -6505,7 +6499,7 @@
 					"tilesetUid": null,
 					"defaultOverride": {
 						"id": "V_Bool",
-						"params": [ false ]
+						"params": [ true ]
 					},
 					"textLanguageMode": null,
 					"symmetricalRef": false,
@@ -7309,7 +7303,7 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": { "id": "V_Float", "params": [1.5] },
+					"defaultOverride": null,
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -8298,7 +8292,7 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": { "id": "V_Float", "params": [760] },
+					"defaultOverride": null,
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -8522,7 +8516,7 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": { "id": "V_Float", "params": [130] },
+					"defaultOverride": null,
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -9201,10 +9195,7 @@
 					"regex": null,
 					"acceptFileTypes": null,
 					"tilesetUid": null,
-					"defaultOverride": {
-						"id": "V_String",
-						"params": ["OnRoomReload"]
-					},
+					"defaultOverride": null,
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -9280,7 +9271,7 @@
 					"tilesetUid": null,
 					"defaultOverride": {
 						"id": "V_Bool",
-						"params": [ true ]
+						"params": [ false ]
 					},
 					"textLanguageMode": null,
 					"symmetricalRef": false,
@@ -11381,7 +11372,7 @@
 					"tilesetUid": null,
 					"defaultOverride": {
 						"id": "V_Bool",
-						"params": [ true ]
+						"params": [ false ]
 					},
 					"textLanguageMode": null,
 					"symmetricalRef": false,
@@ -13055,7 +13046,8 @@
 		{ "identifier": "LoadingZonePresentation", "uid": 8165, "values": [
 			{ "id": "Default", "tileRect": null, "color": 0 },
 			{ "id": "SceneArt", "tileRect": null, "color": 0 },
-			{ "id": "SceneLabel", "tileRect": null, "color": 0 }
+			{ "id": "SceneLabel", "tileRect": null, "color": 0 },
+			{ "id": "Continuous", "tileRect": null, "color": 0 }
 		], "iconTilesetUid": null, "externalRelPath": null, "externalFileChecksum": null, "tags": [] },
 		{ "identifier": "PropRespawn", "uid": 1509865, "values": [
 			{ "id": "OnRoomReload", "tileRect": null, "color": 0 },
@@ -16856,12 +16848,18 @@
 									"id": "V_String",
 									"params": ["frontier_saloon_barrel"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_saloon_barrel", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_saloon_barrel"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": { "tilesetUid": 6803, "x": 129, "y": 3999, "w": 33, "h": 44 }, "__tile": { "tilesetUid": 6803, "x": 129, "y": 3999, "w": 33, "h": 44 }, "defUid": 6830, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["129,3999,33,44"]
@@ -17020,12 +17018,18 @@
 									"id": "V_String",
 									"params": ["western_bucket"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "street_fire_bucket", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["street_fire_bucket"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -18914,12 +18918,18 @@
 									"id": "V_String",
 									"params": ["saloon_pane"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "whistle_pane_6", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["whistle_pane_6"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -18975,12 +18985,18 @@
 									"id": "V_String",
 									"params": ["saloon_pane"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "whistle_pane_8", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["whistle_pane_8"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -19036,12 +19052,18 @@
 									"id": "V_String",
 									"params": ["saloon_pane"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "whistle_pane_10", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["whistle_pane_10"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -19271,12 +19293,18 @@
 									"id": "V_String",
 									"params": ["saloon_marshal_portrait"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "whistle_marshal_portrait_18", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["whistle_marshal_portrait_18"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -19332,12 +19360,18 @@
 									"id": "V_String",
 									"params": ["saloon_mirror"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "whistle_mirror", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["whistle_mirror"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -19393,12 +19427,18 @@
 									"id": "V_String",
 									"params": ["saloon_bottles_rye"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "whistle_bottles_rye_21", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["whistle_bottles_rye_21"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -19425,12 +19465,18 @@
 									"id": "V_String",
 									"params": ["saloon_bottles_gin"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "whistle_bottles_gin_22", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["whistle_bottles_gin_22"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -19457,12 +19503,18 @@
 									"id": "V_String",
 									"params": ["saloon_bottles_port"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "whistle_bottles_port_23", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["whistle_bottles_port_23"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -19489,12 +19541,18 @@
 									"id": "V_String",
 									"params": ["saloon_bottles_gin"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "whistle_bottles_gin_24", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["whistle_bottles_gin_24"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -19521,12 +19579,18 @@
 									"id": "V_String",
 									"params": ["saloon_bottles_rye"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "whistle_bottles_rye_25", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["whistle_bottles_rye_25"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -19553,12 +19617,18 @@
 									"id": "V_String",
 									"params": ["saloon_bottles_coolant"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "whistle_bottles_coolant_26", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["whistle_bottles_coolant_26"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -20024,12 +20094,18 @@
 									"id": "V_String",
 									"params": ["saloon_mug"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "whistle_mug_42", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["whistle_mug_42"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -20056,12 +20132,18 @@
 									"id": "V_String",
 									"params": ["saloon_mug"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "whistle_mug_43", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["whistle_mug_43"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -20088,12 +20170,18 @@
 									"id": "V_String",
 									"params": ["saloon_egg_jar"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "whistle_egg_jar_44", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["whistle_egg_jar_44"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -20120,12 +20208,18 @@
 									"id": "V_String",
 									"params": ["saloon_card_table"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "whistle_card_table_45", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["whistle_card_table_45"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -20152,12 +20246,18 @@
 									"id": "V_String",
 									"params": ["saloon_card_table"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "whistle_card_table_46", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["whistle_card_table_46"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -20184,12 +20284,18 @@
 									"id": "V_String",
 									"params": ["saloon_chair"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "whistle_chair_47", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["whistle_chair_47"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -20217,12 +20323,18 @@
 									"id": "V_String",
 									"params": ["saloon_chair"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "whistle_chair_48", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["whistle_chair_48"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -20253,12 +20365,18 @@
 									"id": "V_String",
 									"params": ["saloon_chair"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "whistle_chair_49", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["whistle_chair_49"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -20286,12 +20404,18 @@
 									"id": "V_String",
 									"params": ["saloon_chair"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "whistle_chair_50", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["whistle_chair_50"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -21103,7 +21227,10 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 1509867, "realEditorValues": [] },
 								{ "__identifier": "breakable", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1509868, "realEditorValues": [{
 									"id": "V_Bool",
@@ -23244,12 +23371,18 @@
 									"id": "V_String",
 									"params": ["western_bucket"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_livery_bucket_43", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_livery_bucket_43"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -23276,12 +23409,18 @@
 									"id": "V_String",
 									"params": ["western_bucket"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_livery_bucket_44", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_livery_bucket_44"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -23308,12 +23447,18 @@
 									"id": "V_String",
 									"params": ["western_lantern"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_livery_lantern_45", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_livery_lantern_45"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -23340,12 +23485,18 @@
 									"id": "V_String",
 									"params": ["western_lantern"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_livery_lantern_46", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_livery_lantern_46"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -23616,7 +23767,10 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 1509867, "realEditorValues": [] },
 								{ "__identifier": "breakable", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1509868, "realEditorValues": [{
 									"id": "V_Bool",
@@ -23668,7 +23822,10 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 1509867, "realEditorValues": [] },
 								{ "__identifier": "breakable", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1509868, "realEditorValues": [{
 									"id": "V_Bool",
@@ -23720,7 +23877,10 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 1509867, "realEditorValues": [] },
 								{ "__identifier": "breakable", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1509868, "realEditorValues": [{
 									"id": "V_Bool",
@@ -23772,7 +23932,10 @@
 									"id": "V_String",
 									"params": ["Structure"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 1509867, "realEditorValues": [] },
 								{ "__identifier": "breakable", "__type": "Bool", "__value": false, "__tile": null, "defUid": 1509868, "realEditorValues": [{
 									"id": "V_Bool",
@@ -25090,7 +25253,10 @@
 									"id": "V_String",
 									"params": ["368,832; 400,832; 800,704; 832,704"]
 								}] },
-								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [] }
+								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
 							]
 						},
 						{
@@ -25116,7 +25282,10 @@
 									"id": "V_String",
 									"params": ["1248,704; 1280,704; 1600,576; 1632,576"]
 								}] },
-								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [] }
+								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
 							]
 						},
 						{
@@ -28443,7 +28612,10 @@
 									"id": "V_String",
 									"params": ["448,512; 480,512; 800,384; 832,384"]
 								}] },
-								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [] }
+								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
 							]
 						},
 						{
@@ -29768,7 +29940,10 @@
 									"id": "V_String",
 									"params": ["512,640; 544,640; 640,608; 672,608"]
 								}] },
-								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [] }
+								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
 							]
 						},
 						{
@@ -29794,7 +29969,10 @@
 									"id": "V_String",
 									"params": ["1328,608; 1360,608; 1456,640; 1488,640"]
 								}] },
-								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [] }
+								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
 							]
 						},
 						{
@@ -31609,7 +31787,10 @@
 									"id": "V_String",
 									"params": ["96,640; 128,640; 208,608; 240,608"]
 								}] },
-								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [] }
+								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
 							]
 						},
 						{
@@ -31635,7 +31816,10 @@
 									"id": "V_String",
 									"params": ["1056,608; 1088,608; 1168,640; 1200,640"]
 								}] },
-								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [] }
+								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
 							]
 						},
 						{
@@ -31661,7 +31845,10 @@
 									"id": "V_String",
 									"params": ["1328,640; 1360,640; 1440,608; 1472,608"]
 								}] },
-								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [] }
+								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
 							]
 						},
 						{
@@ -31687,7 +31874,10 @@
 									"id": "V_String",
 									"params": ["2128,608; 2160,608; 2240,640; 2272,640"]
 								}] },
-								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [] }
+								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
 							]
 						},
 						{
@@ -34299,12 +34489,18 @@
 									"id": "V_String",
 									"params": ["western_bucket"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_lie_down_inn_bucket_43", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_lie_down_inn_bucket_43"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -34331,12 +34527,18 @@
 									"id": "V_String",
 									"params": ["western_bucket"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_lie_down_inn_bucket_44", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_lie_down_inn_bucket_44"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -34363,12 +34565,18 @@
 									"id": "V_String",
 									"params": ["western_bucket"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_lie_down_inn_bucket_45", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_lie_down_inn_bucket_45"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -34395,12 +34603,18 @@
 									"id": "V_String",
 									"params": ["western_bucket"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_lie_down_inn_bucket_46", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_lie_down_inn_bucket_46"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -54628,7 +54842,10 @@
 									"id": "V_String",
 									"params": ["864,640; 896,640; 1104,576; 1136,576"]
 								}] },
-								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [] }
+								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
 							]
 						},
 						{
@@ -54654,7 +54871,10 @@
 									"id": "V_String",
 									"params": ["1264,576; 1296,576; 1504,640; 1536,640"]
 								}] },
-								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [] }
+								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
 							]
 						},
 						{
@@ -59645,7 +59865,10 @@
 									"id": "V_String",
 									"params": ["2304,1664; 2336,1664; 2880,1408; 2912,1408"]
 								}] },
-								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [] }
+								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
 							]
 						},
 						{
@@ -59831,7 +60054,7 @@
 									"params": ["the crane's magnet"]
 								}] },
 								{ "__identifier": "sweep_dx", "__type": "Float", "__value": 1080.0, "__tile": null, "defUid": 4249, "realEditorValues": [{ "id": "V_Float", "params": [1080.0] }] },
-								{ "__identifier": "speed", "__type": "Float", "__value": 130.0, "__tile": null, "defUid": 4250, "realEditorValues": [] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 130.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [130.0] }] },
 								{ "__identifier": "visual", "__type": "String", "__value": "frontier_yard_magnet", "__tile": null, "defUid": 6956, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_yard_magnet"]
@@ -72626,12 +72849,18 @@
 									"id": "V_String",
 									"params": ["workshop_pane"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "shop_pane_13", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["shop_pane_13"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -72687,12 +72916,18 @@
 									"id": "V_String",
 									"params": ["workshop_pane"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "shop_pane_15", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["shop_pane_15"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -72748,12 +72983,18 @@
 									"id": "V_String",
 									"params": ["workshop_pane"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "shop_pane_17", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["shop_pane_17"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -72809,12 +73050,18 @@
 									"id": "V_String",
 									"params": ["workshop_pane"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "shop_pane_19", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["shop_pane_19"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -72870,12 +73117,18 @@
 									"id": "V_String",
 									"params": ["workshop_pane"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "shop_pane_21", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["shop_pane_21"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -73279,12 +73532,18 @@
 									"id": "V_String",
 									"params": ["workshop_home_pane"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "shop_home_pane_35", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["shop_home_pane_35"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -73402,12 +73661,18 @@
 									"id": "V_String",
 									"params": ["workshop_home_pane"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "shop_home_pane_39", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["shop_home_pane_39"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -74729,12 +74994,18 @@
 									"id": "V_String",
 									"params": ["saloon_chair"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "shop_chair_77", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["shop_chair_77"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -74819,12 +75090,18 @@
 									"id": "V_String",
 									"params": ["workshop_plates"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "shop_plates_80", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["shop_plates_80"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -74851,12 +75128,18 @@
 									"id": "V_String",
 									"params": ["workshop_mugs"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "shop_mugs_81", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["shop_mugs_81"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -137212,7 +137495,10 @@
 									"id": "V_String",
 									"params": ["512,1408; 544,1408; 944,1248; 976,1248"]
 								}] },
-								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [] }
+								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
 							]
 						},
 						{
@@ -137238,7 +137524,10 @@
 									"id": "V_String",
 									"params": ["3104,1248; 3136,1248; 3536,1408; 3568,1408"]
 								}] },
-								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [] }
+								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
 							]
 						},
 						{
@@ -153376,12 +153665,18 @@
 									"id": "V_String",
 									"params": ["frontier_post_fragile"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "fragile_1", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["fragile_1"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "max_hp", "__type": "Int", "__value": 2, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [2] }] }
 							]
 						},
@@ -153404,12 +153699,18 @@
 									"id": "V_String",
 									"params": ["frontier_post_fragile"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "fragile_2", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["fragile_2"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "max_hp", "__type": "Int", "__value": 2, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [2] }] }
 							]
 						},
@@ -153432,12 +153733,18 @@
 									"id": "V_String",
 									"params": ["frontier_post_fragile"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "fragile_3", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["fragile_3"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "max_hp", "__type": "Int", "__value": 2, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [2] }] }
 							]
 						},
@@ -153460,12 +153767,18 @@
 									"id": "V_String",
 									"params": ["frontier_post_fragile"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "fragile_4", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["fragile_4"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "max_hp", "__type": "Int", "__value": 2, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [2] }] }
 							]
 						},
@@ -153488,12 +153801,18 @@
 									"id": "V_String",
 									"params": ["frontier_post_fragile"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "fragile_5", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["fragile_5"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "max_hp", "__type": "Int", "__value": 2, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [2] }] }
 							]
 						},
@@ -153516,12 +153835,18 @@
 									"id": "V_String",
 									"params": ["frontier_post_fragile"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "fragile_6", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["fragile_6"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "max_hp", "__type": "Int", "__value": 2, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [2] }] }
 							]
 						},
@@ -153544,12 +153869,18 @@
 									"id": "V_String",
 									"params": ["frontier_post_fragile"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "fragile_7", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["fragile_7"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "max_hp", "__type": "Int", "__value": 2, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [2] }] }
 							]
 						},
@@ -159442,7 +159773,10 @@
 									"id": "V_String",
 									"params": ["192,1408; 224,1408; 416,1360; 1344,976; 1536,912; 1632,896; 1664,896"]
 								}] },
-								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [] }
+								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
 							]
 						},
 						{
@@ -159470,7 +159804,10 @@
 										"2912,1408; 2944,1408; 3104,1360; 3296,1280; 3392,1264; 3488,1280; 3680,1360; 3840,1408; 3872,1408"
 									]
 								}] },
-								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [] }
+								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
 							]
 						},
 						{
@@ -166162,12 +166499,18 @@
 									"id": "V_String",
 									"params": ["frontier_line_rust_collar"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "mary_rust_collar", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["mary_rust_collar"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "max_hp", "__type": "Int", "__value": 12, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [12] }] },
 								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set west_copper_quiet and not world.flag_set west_wagon_mended", "__tile": null, "defUid": 1515255, "realEditorValues": [{
 									"id": "V_String",
@@ -172512,7 +172855,10 @@
 									"id": "V_String",
 									"params": ["1792,1408; 1808,1408; 1920,1340; 1968,1328; 2016,1340; 2128,1408; 2144,1408"]
 								}] },
-								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [] }
+								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
 							]
 						},
 						{
@@ -172538,7 +172884,10 @@
 									"id": "V_String",
 									"params": ["3824,1408; 3840,1408; 3913,1364; 3944,1356; 3975,1364; 4048,1408; 4064,1408"]
 								}] },
-								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [] }
+								{ "__identifier": "fill", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1508487, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
 							]
 						},
 						{
@@ -191233,12 +191582,18 @@
 									"id": "V_String",
 									"params": ["western_crate_apples"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_capital_lobby_arcade_grocer_crate_apples_32", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_capital_lobby_arcade_grocer_crate_apples_32"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -191265,12 +191620,18 @@
 									"id": "V_String",
 									"params": ["western_crate_roots"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_capital_lobby_arcade_grocer_crate_roots_33", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_capital_lobby_arcade_grocer_crate_roots_33"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -191297,12 +191658,18 @@
 									"id": "V_String",
 									"params": ["western_crate_oranges"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_capital_lobby_arcade_grocer_crate_oranges_34", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_capital_lobby_arcade_grocer_crate_oranges_34"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -191329,12 +191696,18 @@
 									"id": "V_String",
 									"params": ["western_barrel"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_capital_lobby_arcade_grocer_barrel_35", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_capital_lobby_arcade_grocer_barrel_35"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -191361,12 +191734,18 @@
 									"id": "V_String",
 									"params": ["western_jars"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_capital_lobby_arcade_grocer_jars_36", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_capital_lobby_arcade_grocer_jars_36"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -193038,12 +193417,18 @@
 									"id": "V_String",
 									"params": ["western_looking_glass"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_capital_lobby_arcade_clothier_looking_glass_31", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_capital_lobby_arcade_clothier_looking_glass_31"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -193070,12 +193455,18 @@
 									"id": "V_String",
 									"params": ["western_dress_form"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_capital_lobby_arcade_clothier_dress_form_32", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_capital_lobby_arcade_clothier_dress_form_32"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -194960,12 +195351,18 @@
 									"id": "V_String",
 									"params": ["western_umbrellas"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_capital_lobby_arcade_lodging_umbrellas_36", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_capital_lobby_arcade_lodging_umbrellas_36"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -198305,12 +198702,18 @@
 									"id": "V_String",
 									"params": ["western_bucket"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_capital_lobby_arcade_metal_shop_bucket_31", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_capital_lobby_arcade_metal_shop_bucket_31"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -198337,12 +198740,18 @@
 									"id": "V_String",
 									"params": ["western_bucket"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_capital_lobby_arcade_metal_shop_bucket_32", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_capital_lobby_arcade_metal_shop_bucket_32"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -200043,12 +200452,18 @@
 									"id": "V_String",
 									"params": ["western_jars"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_capital_lobby_arcade_corner_store_jars_32", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_capital_lobby_arcade_corner_store_jars_32"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -200075,12 +200490,18 @@
 									"id": "V_String",
 									"params": ["western_barrel"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_capital_lobby_arcade_corner_store_barrel_33", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_capital_lobby_arcade_corner_store_barrel_33"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -200107,12 +200528,18 @@
 									"id": "V_String",
 									"params": ["western_crate_oranges"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_capital_lobby_arcade_corner_store_crate_oranges_34", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_capital_lobby_arcade_corner_store_crate_oranges_34"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -203664,12 +204091,18 @@
 									"id": "V_String",
 									"params": ["western_crate_roots"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_capital_lobby_cliff_block_0_1_crate_roots_36", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_capital_lobby_cliff_block_0_1_crate_roots_36"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -205380,12 +205813,18 @@
 									"id": "V_String",
 									"params": ["western_umbrellas"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_capital_lobby_cliff_block_0_2_umbrellas_34", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_capital_lobby_cliff_block_0_2_umbrellas_34"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -205412,12 +205851,18 @@
 									"id": "V_String",
 									"params": ["western_looking_glass"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_capital_lobby_cliff_block_0_2_looking_glass_35", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_capital_lobby_cliff_block_0_2_looking_glass_35"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -211505,12 +211950,18 @@
 									"id": "V_String",
 									"params": ["western_bucket"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_capital_lobby_cliff_block_1_0_bucket_36", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_capital_lobby_cliff_block_1_0_bucket_36"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -213250,12 +213701,18 @@
 									"id": "V_String",
 									"params": ["western_crate_apples"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_capital_lobby_cliff_block_1_1_crate_apples_35", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_capital_lobby_cliff_block_1_1_crate_apples_35"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -214865,12 +215322,18 @@
 									"id": "V_String",
 									"params": ["western_looking_glass"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_capital_lobby_cliff_block_1_2_looking_glass_32", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_capital_lobby_cliff_block_1_2_looking_glass_32"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -218432,12 +218895,18 @@
 									"id": "V_String",
 									"params": ["western_jars"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_capital_lobby_ward_1_upper_shop_jars_35", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_capital_lobby_ward_1_upper_shop_jars_35"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -220276,12 +220745,18 @@
 									"id": "V_String",
 									"params": ["western_lantern"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_capital_lobby_rail_workers_house_lantern_37", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_capital_lobby_rail_workers_house_lantern_37"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -221860,12 +222335,18 @@
 									"id": "V_String",
 									"params": ["western_bucket"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_capital_lobby_rail_workers_courtyard_bucket_32", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_capital_lobby_rail_workers_courtyard_bucket_32"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -221892,12 +222373,18 @@
 									"id": "V_String",
 									"params": ["western_bucket"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_capital_lobby_rail_workers_courtyard_bucket_33", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_capital_lobby_rail_workers_courtyard_bucket_33"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -223481,12 +223968,18 @@
 									"id": "V_String",
 									"params": ["western_pots"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_capital_lobby_rail_workers_artisan_pots_29", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_capital_lobby_rail_workers_artisan_pots_29"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -223513,12 +224006,18 @@
 									"id": "V_String",
 									"params": ["western_pots"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_capital_lobby_rail_workers_artisan_pots_30", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_capital_lobby_rail_workers_artisan_pots_30"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -231581,12 +232080,18 @@
 									"id": "V_String",
 									"params": ["western_umbrellas"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_capital_lobby_cliff_block_2_0_umbrellas_36", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_capital_lobby_cliff_block_2_0_umbrellas_36"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -233312,12 +233817,18 @@
 									"id": "V_String",
 									"params": ["western_bucket"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "frontier_capital_lobby_cliff_block_2_2_bucket_36", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["frontier_capital_lobby_cliff_block_2_2_bucket_36"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "draw", "__type": "String", "__value": "Structure", "__tile": null, "defUid": 1512212, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Structure"]
@@ -239663,12 +240174,18 @@
 									"id": "V_String",
 									"params": ["frontier_field_board"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "field_board", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["field_board"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [1] }] }
 							]
 						},
@@ -239691,12 +240208,18 @@
 									"id": "V_String",
 									"params": ["frontier_field_crate"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "field_crate", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["field_crate"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "max_hp", "__type": "Int", "__value": 2, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [2] }] }
 							]
 						},
@@ -248603,12 +249126,18 @@
 									"id": "V_String",
 									"params": ["frontier_mill_sack"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "cellar_sack_1", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["cellar_sack_1"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [1] }] }
 							]
 						},
@@ -248631,12 +249160,18 @@
 									"id": "V_String",
 									"params": ["frontier_mill_sack"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "cellar_sack_2", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["cellar_sack_2"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [1] }] }
 							]
 						},
@@ -248659,12 +249194,18 @@
 									"id": "V_String",
 									"params": ["frontier_mill_sack"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "cellar_sack_3", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["cellar_sack_3"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [1] }] }
 							]
 						},
@@ -250458,12 +250999,18 @@
 									"id": "V_String",
 									"params": ["frontier_mill_sack"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "shore_sack_1", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["shore_sack_1"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [1] }] }
 							]
 						},
@@ -250486,12 +251033,18 @@
 									"id": "V_String",
 									"params": ["frontier_mill_sack"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "shore_sack_2", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["shore_sack_2"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [1] }] }
 							]
 						},
@@ -250514,12 +251067,18 @@
 									"id": "V_String",
 									"params": ["frontier_mill_sack"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "shore_sack_3", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["shore_sack_3"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [1] }] }
 							]
 						},
@@ -250542,12 +251101,18 @@
 									"id": "V_String",
 									"params": ["frontier_mill_sack"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "shore_sack_4", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["shore_sack_4"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [1] }] }
 							]
 						},
@@ -250570,12 +251135,18 @@
 									"id": "V_String",
 									"params": ["frontier_mill_keg"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "shore_keg", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["shore_keg"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "max_hp", "__type": "Int", "__value": 2, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [2] }] }
 							]
 						},
@@ -265063,12 +265634,18 @@
 									"id": "V_String",
 									"params": ["frontier_ga_floodlight"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "gate_lamp_1", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["gate_lamp_1"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [1] }] }
 							]
 						},
@@ -265091,12 +265668,18 @@
 									"id": "V_String",
 									"params": ["frontier_ga_floodlight"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "gate_lamp_2", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["gate_lamp_2"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [1] }] }
 							]
 						},
@@ -265119,12 +265702,18 @@
 									"id": "V_String",
 									"params": ["frontier_ga_floodlight"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "gate_lamp_3", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["gate_lamp_3"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [1] }] }
 							]
 						},
@@ -265147,12 +265736,18 @@
 									"id": "V_String",
 									"params": ["frontier_ga_floodlight"]
 								}] },
-								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [] },
+								{ "__identifier": "respawn", "__type": "LocalEnum.PropRespawn", "__value": "OnRoomReload", "__tile": null, "defUid": 1509866, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["OnRoomReload"]
+								}] },
 								{ "__identifier": "id", "__type": "String", "__value": "gate_lamp_4", "__tile": null, "defUid": 1509867, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["gate_lamp_4"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 1509868, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "max_hp", "__type": "Int", "__value": 1, "__tile": null, "defUid": 1512213, "realEditorValues": [{ "id": "V_Int", "params": [1] }] }
 							]
 						},

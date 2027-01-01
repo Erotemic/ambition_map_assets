@@ -1989,7 +1989,7 @@
 					"uid": 3019,
 					"type": "F_String",
 					"isArray": false,
-					"canBeNull": false,
+					"canBeNull": true,
 					"arrayMinLength": null,
 					"arrayMaxLength": null,
 					"editorDisplayMode": "NameAndValue",
@@ -2009,10 +2009,7 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": {
-						"id": "V_String",
-						"params": ["Passive"]
-					},
+					"defaultOverride": null,
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -3758,7 +3755,7 @@
 					"uid": 5012,
 					"type": "F_String",
 					"isArray": false,
-					"canBeNull": false,
+					"canBeNull": true,
 					"arrayMinLength": null,
 					"arrayMaxLength": null,
 					"editorDisplayMode": "NameAndValue",
@@ -3778,10 +3775,7 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": {
-						"id": "V_String",
-						"params": ["OnRoomReload"]
-					},
+					"defaultOverride": null,
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -6095,7 +6089,7 @@
 					"tilesetUid": null,
 					"defaultOverride": {
 						"id": "V_Bool",
-						"params": [ false ]
+						"params": [ true ]
 					},
 					"textLanguageMode": null,
 					"symmetricalRef": false,
@@ -7087,7 +7081,7 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": { "id": "V_Float", "params": [1.5] },
+					"defaultOverride": null,
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -8113,7 +8107,7 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": { "id": "V_Float", "params": [760] },
+					"defaultOverride": null,
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -8337,7 +8331,7 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": { "id": "V_Float", "params": [130] },
+					"defaultOverride": null,
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -9055,7 +9049,7 @@
 					"tilesetUid": null,
 					"defaultOverride": {
 						"id": "V_Bool",
-						"params": [ true ]
+						"params": [ false ]
 					},
 					"textLanguageMode": null,
 					"symmetricalRef": false,
@@ -18317,7 +18311,10 @@
 									"params": ["noodly_pesto_niche"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -18362,7 +18359,10 @@
 									"params": ["noodly_pool_tiles"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -18407,7 +18407,10 @@
 									"params": ["noodly_pool_tiles"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -18452,7 +18455,10 @@
 									"params": ["noodly_pool_tiles"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -18497,7 +18503,10 @@
 									"params": ["noodly_pool_tiles"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -18546,7 +18555,10 @@
 									"params": ["Structure"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -18590,7 +18602,10 @@
 									"params": ["noodly_pipe_verdigris_clamp_upright"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -18635,7 +18650,10 @@
 									"params": ["noodly_pipe_verdigris_clamp_upright"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -18684,7 +18702,10 @@
 									"params": ["Structure"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -18728,7 +18749,10 @@
 									"params": ["noodly_pipe_verdigris_clamp_level"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -18777,7 +18801,10 @@
 									"params": ["Structure"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -18821,7 +18848,10 @@
 									"params": ["noodly_pipe_verdigris_clamp_upright"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -18866,7 +18896,10 @@
 									"params": ["noodly_pipe_verdigris_clamp_upright"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -18915,7 +18948,10 @@
 									"params": ["Structure"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -18959,7 +18995,10 @@
 									"params": ["noodly_pipe_verdigris_joint"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -19004,7 +19043,10 @@
 									"params": ["noodly_pipe_verdigris_joint"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -19049,7 +19091,10 @@
 									"params": ["noodly_pipe_verdigris_joint"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -19094,7 +19139,10 @@
 									"params": ["noodly_pipe_verdigris_joint"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -19139,7 +19187,10 @@
 									"params": ["noodly_pipe_verdigris_joint"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -19188,7 +19239,10 @@
 									"params": ["Structure"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -19236,7 +19290,10 @@
 									"params": ["Structure"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -19284,7 +19341,10 @@
 									"params": ["Structure"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -19328,7 +19388,10 @@
 									"params": ["noodly_pipe_iron_clamp_level"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -19377,7 +19440,10 @@
 									"params": ["Structure"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -19421,7 +19487,10 @@
 									"params": ["noodly_pipe_iron_clamp_upright"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -19466,7 +19535,10 @@
 									"params": ["noodly_pipe_iron_clamp_upright"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -19515,7 +19587,10 @@
 									"params": ["Structure"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -19559,7 +19634,10 @@
 									"params": ["noodly_pipe_iron_clamp_level"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -19608,7 +19686,10 @@
 									"params": ["Structure"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -19652,7 +19733,10 @@
 									"params": ["noodly_pipe_iron_clamp_upright"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -19697,7 +19781,10 @@
 									"params": ["noodly_pipe_iron_clamp_upright"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -19746,7 +19833,10 @@
 									"params": ["Structure"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -19790,7 +19880,10 @@
 									"params": ["noodly_pipe_iron_clamp_level"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -19835,7 +19928,10 @@
 									"params": ["noodly_pipe_iron_joint"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -19880,7 +19976,10 @@
 									"params": ["noodly_pipe_iron_joint"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -19925,7 +20024,10 @@
 									"params": ["noodly_pipe_iron_joint"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -19970,7 +20072,10 @@
 									"params": ["noodly_pipe_iron_joint"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -20015,7 +20120,10 @@
 									"params": ["noodly_pipe_iron_joint"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -20060,7 +20168,10 @@
 									"params": ["noodly_pipe_iron_joint"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -20105,7 +20216,10 @@
 									"params": ["noodly_pipe_iron_joint"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -20150,7 +20264,10 @@
 									"params": ["noodly_pipe_iron_joint"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -20199,7 +20316,10 @@
 									"params": ["Structure"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -20247,7 +20367,10 @@
 									"params": ["Structure"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -20291,7 +20414,10 @@
 									"params": ["noodly_pipe_copper_clamp_upright"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -20340,7 +20466,10 @@
 									"params": ["Structure"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -20384,7 +20513,10 @@
 									"params": ["noodly_pipe_copper_joint"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -20429,7 +20561,10 @@
 									"params": ["noodly_pipe_copper_joint"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -20474,7 +20609,10 @@
 									"params": ["noodly_pipe_copper_joint"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -20519,7 +20657,10 @@
 									"params": ["noodly_pipe_copper_joint"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -20568,7 +20709,10 @@
 									"params": ["Structure"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -20612,7 +20756,10 @@
 									"params": ["noodly_pipe_copper_clamp_upright"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -20661,7 +20808,10 @@
 									"params": ["Structure"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -20705,7 +20855,10 @@
 									"params": ["noodly_pipe_copper_clamp_level"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -20754,7 +20907,10 @@
 									"params": ["Structure"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -20798,7 +20954,10 @@
 									"params": ["noodly_pipe_copper_clamp_upright"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -20843,7 +21002,10 @@
 									"params": ["noodly_pipe_copper_clamp_upright"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -20892,7 +21054,10 @@
 									"params": ["Structure"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -20936,7 +21101,10 @@
 									"params": ["noodly_pipe_copper_joint"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -20981,7 +21149,10 @@
 									"params": ["noodly_pipe_copper_joint"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -21026,7 +21197,10 @@
 									"params": ["noodly_pipe_copper_joint"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -21071,7 +21245,10 @@
 									"params": ["noodly_pipe_copper_joint"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -21116,7 +21293,10 @@
 									"params": ["noodly_pipe_copper_joint"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -21165,7 +21345,10 @@
 									"params": ["Structure"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -21213,7 +21396,10 @@
 									"params": ["Structure"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -21257,7 +21443,10 @@
 									"params": ["noodly_pipe_copper_clamp_upright"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -21306,7 +21495,10 @@
 									"params": ["Structure"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -21354,7 +21546,10 @@
 									"params": ["Structure"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -21398,7 +21593,10 @@
 									"params": ["noodly_pipe_copper_clamp_upright"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -21443,7 +21641,10 @@
 									"params": ["noodly_pipe_copper_clamp_upright"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -21488,7 +21689,10 @@
 									"params": ["noodly_pipe_copper_clamp_upright"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -21533,7 +21737,10 @@
 									"params": ["noodly_pipe_copper_clamp_upright"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -21582,7 +21789,10 @@
 									"params": ["Structure"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -21626,7 +21836,10 @@
 									"params": ["noodly_pipe_copper_clamp_level"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -21671,7 +21884,10 @@
 									"params": ["noodly_pipe_copper_clamp_level"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -21716,7 +21932,10 @@
 									"params": ["noodly_pipe_copper_clamp_level"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -21761,7 +21980,10 @@
 									"params": ["noodly_pipe_copper_clamp_level"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -21810,7 +22032,10 @@
 									"params": ["Structure"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -21854,7 +22079,10 @@
 									"params": ["noodly_pipe_copper_clamp_upright"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -21903,7 +22131,10 @@
 									"params": ["Structure"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -21947,7 +22178,10 @@
 									"params": ["noodly_pipe_copper_joint"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -21992,7 +22226,10 @@
 									"params": ["noodly_pipe_copper_joint"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -22037,7 +22274,10 @@
 									"params": ["noodly_pipe_copper_joint"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -22082,7 +22322,10 @@
 									"params": ["noodly_pipe_copper_joint"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -22127,7 +22370,10 @@
 									"params": ["noodly_pipe_copper_joint"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -22172,7 +22418,10 @@
 									"params": ["noodly_pipe_copper_joint"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -22217,7 +22466,10 @@
 									"params": ["noodly_pipe_copper_joint"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -22262,7 +22514,10 @@
 									"params": ["noodly_pipe_copper_joint"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -22307,7 +22562,10 @@
 									"params": ["noodly_valve_1"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -22352,7 +22610,10 @@
 									"params": ["noodly_valve_2"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -22397,7 +22658,10 @@
 									"params": ["noodly_valve_3"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -22442,7 +22706,10 @@
 									"params": ["noodly_pipe_plate_2"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -22487,7 +22754,10 @@
 									"params": ["noodly_pipe_plate_1"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -22532,7 +22802,10 @@
 									"params": ["noodly_pipe_plate_1_shut"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -22577,7 +22850,10 @@
 									"params": ["noodly_pipe_plate_1_shut"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -22622,7 +22898,10 @@
 									"params": ["noodly_pipe_plate_3"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -24464,7 +24743,10 @@
 									"params": ["noodly_bell_1"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -24509,7 +24791,10 @@
 									"params": ["noodly_bell_2"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -24554,7 +24839,10 @@
 									"params": ["noodly_bell_3"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -24599,7 +24887,10 @@
 									"params": ["noodly_saw_rail"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -24644,7 +24935,10 @@
 									"params": ["noodly_saw_rail"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -24689,7 +24983,10 @@
 									"params": ["noodly_saw_rail"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -24734,7 +25031,10 @@
 									"params": ["noodly_seal_plaque_1"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -24779,7 +25079,10 @@
 									"params": ["noodly_seal_plaque_2"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -24824,7 +25127,10 @@
 									"params": ["noodly_seal_plaque_3"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -24869,7 +25175,10 @@
 									"params": ["noodly_ladder_end"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -24914,7 +25223,10 @@
 									"params": ["noodly_ladder_end"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -24959,7 +25271,10 @@
 									"params": ["noodly_ladder_end"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -25004,7 +25319,10 @@
 									"params": ["noodly_ladder_end"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -25049,7 +25367,10 @@
 									"params": ["noodly_gallery_lip"]
 								}] },
 								{ "__identifier": "id", "__type": "String", "__value": null, "__tile": null, "defUid": 800496, "realEditorValues": [] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": null, "__tile": null, "defUid": 800498, "realEditorValues": [] },
 								{ "__identifier": "picture", "__type": "Tile", "__value": null, "__tile": null, "defUid": 6830, "realEditorValues": [] },
 								{ "__identifier": "support_surface", "__type": "String", "__value": null, "__tile": null, "defUid": 800598, "realEditorValues": [] },
@@ -32839,7 +33160,10 @@
 									"id": "V_String",
 									"params": ["terraces_wheat_176"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReload", "__tile": null, "defUid": 800498, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReload"]
@@ -32873,7 +33197,10 @@
 									"id": "V_String",
 									"params": ["terraces_wheat_224"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReload", "__tile": null, "defUid": 800498, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReload"]
@@ -32907,7 +33234,10 @@
 									"id": "V_String",
 									"params": ["terraces_wheat_272"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReload", "__tile": null, "defUid": 800498, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReload"]
@@ -32941,7 +33271,10 @@
 									"id": "V_String",
 									"params": ["terraces_wheat_404"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReload", "__tile": null, "defUid": 800498, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReload"]
@@ -32975,7 +33308,10 @@
 									"id": "V_String",
 									"params": ["terraces_wheat_701"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReload", "__tile": null, "defUid": 800498, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReload"]
@@ -33009,7 +33345,10 @@
 									"id": "V_String",
 									"params": ["terraces_wheat_1172"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReload", "__tile": null, "defUid": 800498, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReload"]
@@ -33043,7 +33382,10 @@
 									"id": "V_String",
 									"params": ["terraces_wheat_1469"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReload", "__tile": null, "defUid": 800498, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReload"]
@@ -33077,7 +33419,10 @@
 									"id": "V_String",
 									"params": ["terraces_wheat_1596"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReload", "__tile": null, "defUid": 800498, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReload"]
@@ -33111,7 +33456,10 @@
 									"id": "V_String",
 									"params": ["terraces_wheat_1644"]
 								}] },
-								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [] },
+								{ "__identifier": "breakable", "__type": "Bool", "__value": true, "__tile": null, "defUid": 800497, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "respawn", "__type": "String", "__value": "OnRoomReload", "__tile": null, "defUid": 800498, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["OnRoomReload"]
