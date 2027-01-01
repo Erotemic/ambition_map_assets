@@ -187,8 +187,6 @@ def plaza():
                activation="EdgeExit", target_room=CELLARS, target_zone="cellars_shaft", bidirectional=True),
         sign("plaza_sign_well", 84, 566, "OLD WELL: dry", 136),
         solid("west_wall", 0, 0, WALL, h),
-        solid("east_wall_high", w - WALL, 0, WALL, balcony - 96),
-        solid("east_wall_mid", w - WALL, balcony + 16, WALL, floor - 96 - balcony - 16),
         # The arrival is the zone of the gate ring (`gate_interface.yaml`, written
         # by specs/gate_network/make_gates.py), added after the rooms are made.
         start(rid, 336, floor),
@@ -206,8 +204,8 @@ def plaza():
         ledge("stair_3", 1160, floor - 192, 96),
         ledge("harbour_balcony", 1232, balcony, w - 1232),
         sign("plaza_sign_balcony", 1400, balcony - 80, "Harbour balcony: no fishing from it", 300),
-        edge("plaza_east_low", "to the waterfront", w - WALL, floor, WATERFRONT, "waterfront_west_low"),
-        edge("plaza_east_high", "along the galleries", w - WALL, balcony, WATERFRONT, "waterfront_west_high"),
+        edge("plaza_east_low", "to the waterfront", w - WALL, floor, WATERFRONT, "waterfront_west_low", open_from=balcony + 16),
+        edge("plaza_east_high", "along the galleries", w - WALL, balcony, WATERFRONT, "waterfront_west_high", open_from=0),
     ]
     return build(rid, e, "THE PIRATE PORT: THE GATE PLAZA")
 
@@ -230,12 +228,9 @@ def waterfront():
                gated_by=f"world.switch_on {DRAIN_LEVER}", look="port_drain_grate"),
         entity("LoadingZone", d0, h - 16, d1 - d0, 16, id="waterfront_drain", name="down the drain",
                activation="EdgeExit", target_room=TUNNEL, target_zone="tunnel_drain", bidirectional=True),
-        solid("west_wall_high", 0, 0, WALL, gallery - 96),
-        solid("west_wall_mid", 0, gallery + 16, WALL, street - 96 - gallery - 16),
-        solid("east_wall_high", w - WALL, 0, WALL, roof_b - 96),
-        solid("east_wall_mid", w - WALL, roof_b + 16, WALL, street - 96 - roof_b - 16),
-        edge("waterfront_west_low", "to the gate plaza", 0, street, PLAZA, "plaza_east_low"),
-        edge("waterfront_west_high", "to the harbour balcony", 0, gallery, PLAZA, "plaza_east_high"),
+        solid("west_wall_high", 0, 0, WALL, ROOMS_AT[PLAZA][0][1] - ROOMS_AT[rid][0][1]),
+        edge("waterfront_west_low", "to the gate plaza", 0, street, PLAZA, "plaza_east_low", open_from=gallery + 16),
+        edge("waterfront_west_high", "to the harbour balcony", 0, gallery, PLAZA, "plaza_east_high", open_from=ROOMS_AT[PLAZA][0][1] - ROOMS_AT[rid][0][1]),
         start(rid, 120, street),
         # The galleries and the roofs.
         ledge("gallery", 16, gallery, 1600 - 16),
@@ -255,8 +250,8 @@ def waterfront():
         door("waterfront_loft_door", "into the sail loft", LOFT_DOOR_X, street, LOFT, "loft_door"),
         sign("loft_sign", LOFT_DOOR_X + 24, street - 140, "BOLT: SAILS & FLAGS", 240),
         *shark_line(rid, 392, 2, 62, phase=500),
-        edge("waterfront_east_low", "to the docks", w - WALL, street, DOCKS, "docks_west_low"),
-        edge("waterfront_east_high", "along the roofs to the gantry", w - WALL, roof_b, DOCKS, "docks_west_high"),
+        edge("waterfront_east_low", "to the docks", w - WALL, street, DOCKS, "docks_west_low", open_from=roof_b + 16),
+        edge("waterfront_east_high", "along the roofs to the gantry", w - WALL, roof_b, DOCKS, "docks_west_high", open_from=0),
     ]
     return build(rid, e, "THE WATERFRONT", **OUTDOORS)
 
@@ -363,14 +358,11 @@ def docks():
     e = [
         solid("sea_floor", 0, SEA_FLOOR, w, h - SEA_FLOOR),
         water("harbour", 0, DECK + 16, w, SEA_FLOOR - DECK - 16),
-        solid("west_wall_high", 0, 0, WALL, GANTRY - 96),
-        solid("west_wall_mid", 0, GANTRY + 16, WALL, DECK - 96 - GANTRY - 16),
-        solid("east_wall", w - WALL, 0, WALL, DECK - 112),
         solid("west_water_wall", 0, DECK + 32, WALL, SEA_FLOOR - DECK - 32),
         solid("east_water_wall", w - WALL, DECK + 32, WALL, SEA_FLOOR - DECK - 32),
-        edge("docks_east", "the reef", w - WALL, DECK, REEF, "reef_west"),
-        edge("docks_west_low", "to the waterfront", 0, DECK, WATERFRONT, "waterfront_east_low"),
-        edge("docks_west_high", "along the roofs to the waterfront", 0, GANTRY, WATERFRONT, "waterfront_east_high"),
+        edge("docks_east", "the reef", w - WALL, DECK, REEF, "reef_west", open_from=0),
+        edge("docks_west_low", "to the waterfront", 0, DECK, WATERFRONT, "waterfront_east_low", open_from=GANTRY + 16),
+        edge("docks_west_high", "along the roofs to the waterfront", 0, GANTRY, WATERFRONT, "waterfront_east_high", open_from=0),
         start(rid, 120, DECK),
     ]
     for i, (x0, x1) in enumerate(SPANS):
@@ -459,11 +451,9 @@ def reef():
                points="; ".join(f"{x},{y}" for x, y in REEF_SPAR), visual="none"),
         ledge("mast_stump", x0, top, x1 - x0),
         solid("east_rocks", REEF_EAST[0], REEF_EAST[2], REEF_EAST[1] - REEF_EAST[0], SEA_FLOOR - REEF_EAST[2]),
-        solid("west_wall", 0, 0, WALL, DECK - 112),
-        solid("east_wall", w - WALL, 0, WALL, REEF_EAST[2] - 112),
         solid("east_wall_low", w - WALL, REEF_EAST[2], WALL, SEA_FLOOR - REEF_EAST[2]),
-        edge("reef_east", "on to the lighthouse point", w - WALL, REEF_EAST[2], POINT, "point_west"),
-        edge("reef_west", "back along the shore to the docks", 0, DECK, DOCKS, "docks_east"),
+        edge("reef_east", "on to the lighthouse point", w - WALL, REEF_EAST[2], POINT, "point_west", open_from=0),
+        edge("reef_west", "back along the shore to the docks", 0, DECK, DOCKS, "docks_east", open_from=0),
         start(rid, 120, DECK),
         # Nell Brine, beachcombing the shore (`pirate_port.yarn`).
         resident("npc_port_brine", "pirate_port_brine", 240, DECK),
@@ -539,9 +529,9 @@ def point():
         solid("tower_rock", r0, g, r1 - r0, down - g),
         solid("east_rock", e0, east, w - WALL - e0, down - east),
         solid("sea_floor", POINT_BLUFF, down, w - POINT_BLUFF, h - down),
-        solid("west_wall", 0, 0, WALL, g - 112),
+        solid("west_wall_high", 0, 0, WALL, ROOMS_AT[REEF][0][1] - ROOMS_AT[rid][0][1]),
         solid("east_wall", w - WALL, 0, WALL, down),
-        edge("point_west", "back to the reef", 0, g, REEF, "reef_east"),
+        edge("point_west", "back to the reef", 0, g, REEF, "reef_east", open_from=ROOMS_AT[REEF][0][1] - ROOMS_AT[rid][0][1]),
         start(rid, 120, g),
         *[ledge(f"landing_{i}", x0, y, x1 - x0) for i, (x0, x1, y) in enumerate(POINT_LANDINGS)],
         ledge("gallery", gx0, gy, gx1 - gx0),

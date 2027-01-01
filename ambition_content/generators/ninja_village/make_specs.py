@@ -199,8 +199,6 @@ def shrine():
         entity("LoadingZone", s0, h - 16, s1 - s0, 16, id="shrine_slab", name="down under the slab",
                activation="EdgeExit", target_room=WAY, target_zone="way_shrine", bidirectional=True),
         solid("west_wall", 0, 0, WALL, floor),
-        solid("east_wall_high", w - WALL, 0, WALL, terrace - 96),
-        solid("east_wall_mid", w - WALL, terrace + 16, WALL, floor - 96 - terrace - 16),
         # The arrival is the zone of the gate ring (`gate_interface.yaml`, written
         # by specs/gate_network/make_gates.py), added after the rooms are made.
         start(rid, 336, floor),
@@ -215,8 +213,8 @@ def shrine():
         ledge("stone_stair_2", 1040, floor - 128, 96),
         ledge("stone_stair_3", 1120, floor - 192, 96),
         ledge("torii_terrace", 1192, terrace, w - 1192),
-        edge("shrine_east_low", "down to the village", w - WALL, floor, STREET, "street_west_low"),
-        edge("shrine_east_high", "over the roofs", w - WALL, terrace, STREET, "street_west_high"),
+        edge("shrine_east_low", "down to the village", w - WALL, floor, STREET, "street_west_low", open_from=terrace + 16),
+        edge("shrine_east_high", "over the roofs", w - WALL, terrace, STREET, "street_west_high", open_from=0),
     ]
     return build(rid, e, "THE NINJA VILLAGE: THE GATE SHRINE")
 
@@ -251,12 +249,9 @@ def street():
         ledge("loose_board", b0, ground, b1 - b0),
         entity("LoadingZone", b0, h - 16, b1 - b0, 16, id="secret_street_board", name="under the loose board",
                activation="EdgeExit", target_room=WAY, target_zone="secret_way_street", bidirectional=True),
-        solid("west_wall_high", 0, 0, WALL, west_roof - 96),
-        solid("west_wall_mid", 0, west_roof + 16, WALL, ground - 96 - west_roof - 16),
-        solid("east_wall_high", w - WALL, 0, WALL, east_roof - 96),
-        solid("east_wall_mid", w - WALL, east_roof + 16, WALL, ground - 96 - east_roof - 16),
-        edge("street_west_low", "to the gate shrine", 0, ground, SHRINE, "shrine_east_low"),
-        edge("street_west_high", "to the torii terrace", 0, west_roof, SHRINE, "shrine_east_high"),
+        solid("west_wall_high", 0, 0, WALL, ROOMS_AT[SHRINE][0][1] - ROOMS_AT[rid][0][1]),
+        edge("street_west_low", "to the gate shrine", 0, ground, SHRINE, "shrine_east_low", open_from=west_roof + 16),
+        edge("street_west_high", "to the torii terrace", 0, west_roof, SHRINE, "shrine_east_high", open_from=ROOMS_AT[SHRINE][0][1] - ROOMS_AT[rid][0][1]),
         start(rid, 120, ground),
         *[ledge(name, x0, y, x1 - x0) for name, x0, x1, y in ROOFS],
         *[ledge(f"practice_platform_{i}", left, top, right - left)
@@ -271,8 +266,8 @@ def street():
         door("street_morinu_house_door", "into Morinu's house", HOUSE_DOOR_X, ground, HOUSE, "morinu_house_door"),
         sign("morinu_house_sign", HOUSE_DOOR_X + 24, ground - 150, "The dogs are friendly. She is not.", 260),
         sign("notice_board", 2240, ground - 140, "NOTICE: rooftop running permitted after the rice is in", 440),
-        edge("street_east_low", "to the forest", w - WALL, ground, FOREST, "forest_west_low"),
-        edge("street_east_high", "into the branches", w - WALL, east_roof, FOREST, "forest_west_high"),
+        edge("street_east_low", "to the forest", w - WALL, ground, FOREST, "forest_west_low", open_from=east_roof + 16),
+        edge("street_east_high", "into the branches", w - WALL, east_roof, FOREST, "forest_west_high", open_from=0),
     ]
     return build(rid, e, "THE VILLAGE STREET", **OUTDOORS)
 
@@ -298,12 +293,10 @@ def forest():
     top = BRANCHES[0][2]
     e = [
         solid("forest_floor", 0, FOREST_FLOOR, w, h - FOREST_FLOOR),
-        solid("west_wall_high", 0, 0, WALL, top - 96),
-        solid("west_wall_mid", 0, top + 16, WALL, FOREST_FLOOR - 96 - top - 16),
-        solid("east_wall", w - WALL, 0, WALL, FOREST_FLOOR - 112),
-        edge("forest_east", "on to the bamboo pass", w - WALL, FOREST_FLOOR, PASS, "pass_west"),
-        edge("forest_west_low", "to the village", 0, FOREST_FLOOR, STREET, "street_east_low"),
-        edge("forest_west_high", "onto the roofs", 0, top, STREET, "street_east_high"),
+        solid("west_wall_high", 0, 0, WALL, ROOMS_AT[STREET][0][1] - ROOMS_AT[rid][0][1]),
+        edge("forest_east", "on to the bamboo pass", w - WALL, FOREST_FLOOR, PASS, "pass_west", open_from=0),
+        edge("forest_west_low", "to the village", 0, FOREST_FLOOR, STREET, "street_east_low", open_from=top + 16),
+        edge("forest_west_high", "onto the roofs", 0, top, STREET, "street_east_high", open_from=ROOMS_AT[STREET][0][1] - ROOMS_AT[rid][0][1]),
         start(rid, 120, FOREST_FLOOR),
         *[ledge(name, x, y, BRANCH_W) for name, x, y in BRANCHES],
         entity("SurfaceChain", 880, 624, 16, 16, name="fallen_cedar",
@@ -526,11 +519,9 @@ def bamboo_pass():
         solid("ground_west", 0, g, g0, h - g),
         solid("gorge_bed", g0, PASS_BED, g1 - g0, h - PASS_BED),
         solid("ground_east", g1, g, w - g1, h - g),
-        solid("west_wall", 0, 0, WALL, g - 112),
-        solid("east_wall", w - WALL, 0, WALL, g - 96),
         # The road goes on to the crag of Dr. Tad Small (the `tad_lab` generator).
-        edge("pass_east", "to a crag with a face", w - WALL, g, "tad_crag", "crag_west"),
-        edge("pass_west", "back to the cedar forest", 0, g, FOREST, "forest_east"),
+        edge("pass_east", "to a crag with a face", w - WALL, g, "tad_crag", "crag_west", open_from=0),
+        edge("pass_west", "back to the cedar forest", 0, g, FOREST, "forest_east", open_from=0),
         start(rid, 120, g),
         walk("rope_bridge", g0, g, g1 - g0),
         walk("stepping_stone", s0, sy, s1 - s0),
