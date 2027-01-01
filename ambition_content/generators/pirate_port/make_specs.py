@@ -761,7 +761,7 @@ entities:
     size: [144, 66]
     fields:
       name: {name}
-      kind: port_sky_ship
+      kind: port_sky_ship_distant
       draw: Structure
 """
         if code := add_entities(source, WORLD_LDTK, HERE / "distant_ship.yaml", unless=f'"{name}"'):
