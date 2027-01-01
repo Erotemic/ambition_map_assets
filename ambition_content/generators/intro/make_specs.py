@@ -1066,7 +1066,7 @@ def meadow():
         *grass("meadow_ground", ((242, lo), (570, lo), (920, lo), (1510, lo), (2000, lo), (2720, lo))),
         start(rid, 120, lo),
     ]
-    return build(rid, e, "THE MEADOW", COUNTRY_MUSIC, extra=spatial_backdrop(rid))
+    return build(rid, e, "THE MEADOW", COUNTRY_MUSIC, dangerous=True, extra=spatial_backdrop(rid))
 
 
 #: The pasture oak on the lower meadow: the lane oak's art and its climb
@@ -1205,7 +1205,7 @@ def lower_meadow():
         *grass("lower_meadow", [(370,g), (510,g-48), (656,g-112), (735,g-64), (1320,g), (1970,g-176), (2300,g), (2890,g)]),
         start(LOW_MEADOW, 120, g),
     ]
-    return build(LOW_MEADOW, e, "LOWER MEADOW", COUNTRY_MUSIC, extra=spatial_backdrop(LOW_MEADOW))
+    return build(LOW_MEADOW, e, "LOWER MEADOW", COUNTRY_MUSIC, dangerous=True, extra=spatial_backdrop(LOW_MEADOW))
 
 
 # ------------------------------------------------------ the gate clearing
@@ -1397,7 +1397,7 @@ def clearing():
              FREIGHT_STORE, "gate_freight_from_gate"),
         start(rid, 120, hi),
     ]
-    return build(rid, e, "GA GATE PRECINCT", COUNTRY_MUSIC, extra=spatial_backdrop(rid))
+    return build(rid, e, "GA GATE PRECINCT", COUNTRY_MUSIC, dangerous=True, extra=spatial_backdrop(rid))
 
 
 def freight_store():
@@ -2771,7 +2771,7 @@ def east_farm():
         mark("hobford_pond_east", 1720, bank - 1),
         start(FARM, 120, g),
     ]
-    return build(FARM, e, "THE EAST FARM", COUNTRY_MUSIC, extra=spatial_backdrop(FARM))
+    return build(FARM, e, "THE EAST FARM", COUNTRY_MUSIC, dangerous=True, extra=spatial_backdrop(FARM))
 
 
 #: The clam divers' store in the gorge's west bank: (x0 of its back wall,
@@ -2849,7 +2849,7 @@ def fell():
                  brain_override="patrol_peaceful") for n, x in enumerate((820, 1420), start=1)],
         start(FELL, 120, g),
     ]
-    return build(FELL, e, "THE GORGE BRIDGE", COUNTRY_MUSIC)
+    return build(FELL, e, "THE GORGE BRIDGE", COUNTRY_MUSIC, dangerous=True)
 
 
 # ---------------------------------------------------------- the moor
