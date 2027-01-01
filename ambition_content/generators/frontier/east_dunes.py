@@ -151,12 +151,15 @@ def far_dune():
 
 def life():
     verse = ((470, "THE ROAD WAS LONG"), (730, "THE SUN WAS HOT"), (990, "WE HAD A POOL"), (1250, "BUT NOW WE'VE NOT"))
-    boards = [*((x, height(WEST_DUNE, x), text) for x, text in verse), (1700, CREST, "CHECK IN AT THE ROOF")]
+    # The outer edges of the posts are 83 pixels from the center.
+    # Put both feet at least 6 pixels into the sand.
+    boards = [(x, max(height(WEST_DUNE, x + dx) for dx in (-83, 83)) + 6, text) for x, text in verse]
+    boards.append((1700, CREST + 24, "CHECK IN AT THE ROOF"))
     floor = CELLAR[3]
     return [
-        *(part for n, (x, floor, text) in enumerate(boards) for part in (
-            prop(f"dune_board_{n + 1}", "frontier_dunes_verse", x - 116, floor - 176, 232, 200),
-            sign(f"dune_verse_{n + 1}", x, floor - 158, text, 220))),
+        *(part for n, (x, foot, text) in enumerate(boards) for part in (
+            prop(f"dune_board_{n + 1}", "frontier_dunes_verse", x - 116, foot - 200, 232, 200),
+            sign(f"dune_verse_{n + 1}", x, foot - 182, text, 220))),
         sign("dune_lift", 2100, UPPER - 144, "LIFT TO ALL FLOORS THAT ARE LEFT", 280),
         sign("dune_checkout", 2184, 1244, "CHECK OUT BEFORE THE SAND DOES", 280),
         sign("dune_yacht", 2990, ROAD - 250, "YACHT CLUB. MEMBERS BRING SAND.", 300),
