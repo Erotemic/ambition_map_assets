@@ -15,7 +15,7 @@ clock is the scene `brakemen_run` in `cutscenes/west.ron`.
 from district_kit import entity, prop, sign
 
 import landforms
-from rail_line import hidden
+from rail_line import hidden, parked_car
 
 ROAD = 1408
 #: A box car's roof over the road, and how long it is.
@@ -63,6 +63,11 @@ def things():
         made.append(hidden(f"brake_crates_{n}", x, top, 64))
     for n, x in enumerate(CARS):
         made += [prop(f"brake_car_{n}", f"frontier_box_car_{4 + n}", x - 14, ROAD - 250, 508, 250), hidden(f"brake_car_{n}_roof", x, ROOF, CAR)]
+        made.extend(parked_car(f"brake_car_{n}", x, ROOF, CAR, ROOF + 128, f"brake_car_{n}_roof"))
+    made += [
+        prop("brake_car_step", "frontier_loose_crate", 1398, ROAD - 64, 64, 64),
+        hidden("brake_car_step_top", 1398, ROAD - 64, 64),
+    ]
     made.append(prop("signal_ladder", "frontier_signal_ladder", LADDER[0], LADDER[1] - 8, 176, 536))
     made += [hidden(f"signal_arm_{n}", x, top, 72) for n, (x, top) in enumerate(ARMS)]
     for n, (x, top) in enumerate(POLES):

@@ -11,7 +11,7 @@
 	"iid": "ambition-frontier-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 1529695,
+	"nextUid": 1529794,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -47359,27 +47359,168 @@
 							]
 						},
 						{
-							"__identifier": "Solid",
+							"__identifier": "MovingPlatform",
 							"__grid": [22,30],
 							"__pivot": [0,0],
 							"__tags": [],
 							"__tile": null,
-							"__smartColor": "#6B7280",
+							"__smartColor": "#5BA1FF",
 							"__worldX": 55708,
 							"__worldY": 480,
-							"iid": "Solid-1526554",
+							"iid": "MovingPlatform-1529789",
 							"width": 480,
-							"height": 192,
-							"defUid": 2001,
+							"height": 12,
+							"defUid": 4251,
 							"px": [364,480],
 							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "box_car_4", "__tile": null, "defUid": 3001, "realEditorValues": [{
+								{ "__identifier": "id", "__type": "String", "__value": "box_car_4_roof", "__tile": null, "defUid": 6853, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["box_car_4"]
+									"params": ["box_car_4_roof"]
 								}] },
-								{ "__identifier": "color", "__type": "String", "__value": "#00000000", "__tile": null, "defUid": 6896, "realEditorValues": [{
+								{ "__identifier": "name", "__type": "String", "__value": "box_car_4_roof", "__tile": null, "defUid": 4248, "realEditorValues": [{
 									"id": "V_String",
-									"params": ["#00000000"]
+									"params": ["box_car_4_roof"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [0.0] }] },
+								{ "__identifier": "visual", "__type": "String", "__value": "none", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["none"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [22,38],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": 55708,
+							"__worldY": 608,
+							"iid": "MovingPlatform-1529790",
+							"width": 40,
+							"height": 12,
+							"defUid": 4251,
+							"px": [364,608],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "frontier_box_car_4_west", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_box_car_4_west"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "frontier_box_car_4_west", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_box_car_4_west"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [0.0] }] },
+								{ "__identifier": "visual", "__type": "String", "__value": "none", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["none"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [25,38],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": 55748,
+							"__worldY": 608,
+							"iid": "MovingPlatform-1529791",
+							"width": 400,
+							"height": 12,
+							"defUid": 4251,
+							"px": [404,608],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "frontier_box_car_4_deck", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_box_car_4_deck"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "frontier_box_car_4_deck", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_box_car_4_deck"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [0.0] }] },
+								{ "__identifier": "visual", "__type": "String", "__value": "none", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["none"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [50,38],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": 56148,
+							"__worldY": 608,
+							"iid": "MovingPlatform-1529792",
+							"width": 40,
+							"height": 12,
+							"defUid": 4251,
+							"px": [804,608],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "frontier_box_car_4_east", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_box_car_4_east"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "frontier_box_car_4_east", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_box_car_4_east"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [0.0] }] },
+								{ "__identifier": "visual", "__type": "String", "__value": "none", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["none"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Cabin",
+							"__grid": [25,30],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#CF8E46",
+							"__worldX": 55748,
+							"__worldY": 492,
+							"iid": "Cabin-1529793",
+							"width": 400,
+							"height": 116,
+							"defUid": 1529013,
+							"px": [404,492],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "frontier_box_car_4", "__tile": null, "defUid": 1529008, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_box_car_4"]
+								}] },
+								{ "__identifier": "doors", "__type": "String", "__value": "Both", "__tile": null, "defUid": 1529010, "realEditorValues": [] },
+								{ "__identifier": "floor", "__type": "String", "__value": "frontier_box_car_4_deck", "__tile": null, "defUid": 1529011, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_box_car_4_deck"]
+								}] },
+								{ "__identifier": "roof", "__type": "String", "__value": "box_car_4_roof", "__tile": null, "defUid": 1529012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["box_car_4_roof"]
 								}] }
 							]
 						},
@@ -92602,6 +92743,138 @@
 							]
 						},
 						{
+							"__identifier": "MovingPlatform",
+							"__grid": [56,81],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": 46948,
+							"__worldY": 1296,
+							"iid": "MovingPlatform-1529729",
+							"width": 40,
+							"height": 12,
+							"defUid": 4251,
+							"px": [900,1296],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "brake_car_0_west", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_car_0_west"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "brake_car_0_west", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_car_0_west"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [0.0] }] },
+								{ "__identifier": "visual", "__type": "String", "__value": "none", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["none"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [58,81],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": 46988,
+							"__worldY": 1296,
+							"iid": "MovingPlatform-1529730",
+							"width": 400,
+							"height": 12,
+							"defUid": 4251,
+							"px": [940,1296],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "brake_car_0_deck", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_car_0_deck"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "brake_car_0_deck", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_car_0_deck"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [0.0] }] },
+								{ "__identifier": "visual", "__type": "String", "__value": "none", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["none"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [83,81],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": 47388,
+							"__worldY": 1296,
+							"iid": "MovingPlatform-1529731",
+							"width": 40,
+							"height": 12,
+							"defUid": 4251,
+							"px": [1340,1296],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "brake_car_0_east", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_car_0_east"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "brake_car_0_east", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_car_0_east"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [0.0] }] },
+								{ "__identifier": "visual", "__type": "String", "__value": "none", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["none"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Cabin",
+							"__grid": [58,73],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#CF8E46",
+							"__worldX": 46988,
+							"__worldY": 1180,
+							"iid": "Cabin-1529732",
+							"width": 400,
+							"height": 116,
+							"defUid": 1529013,
+							"px": [940,1180],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "brake_car_0", "__tile": null, "defUid": 1529008, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_car_0"]
+								}] },
+								{ "__identifier": "doors", "__type": "String", "__value": "Both", "__tile": null, "defUid": 1529010, "realEditorValues": [] },
+								{ "__identifier": "floor", "__type": "String", "__value": "brake_car_0_deck", "__tile": null, "defUid": 1529011, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_car_0_deck"]
+								}] },
+								{ "__identifier": "roof", "__type": "String", "__value": "brake_car_0_roof", "__tile": null, "defUid": 1529012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_car_0_roof"]
+								}] }
+							]
+						},
+						{
 							"__identifier": "Prop",
 							"__grid": [91,72],
 							"__pivot": [0,0],
@@ -92648,6 +92921,197 @@
 								{ "__identifier": "name", "__type": "String", "__value": "brake_car_1_roof", "__tile": null, "defUid": 4248, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["brake_car_1_roof"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [0.0] }] },
+								{ "__identifier": "visual", "__type": "String", "__value": "none", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["none"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [92,81],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": 47528,
+							"__worldY": 1296,
+							"iid": "MovingPlatform-1529735",
+							"width": 40,
+							"height": 12,
+							"defUid": 4251,
+							"px": [1480,1296],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "brake_car_1_west", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_car_1_west"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "brake_car_1_west", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_car_1_west"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [0.0] }] },
+								{ "__identifier": "visual", "__type": "String", "__value": "none", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["none"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [95,81],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": 47568,
+							"__worldY": 1296,
+							"iid": "MovingPlatform-1529736",
+							"width": 400,
+							"height": 12,
+							"defUid": 4251,
+							"px": [1520,1296],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "brake_car_1_deck", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_car_1_deck"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "brake_car_1_deck", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_car_1_deck"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [0.0] }] },
+								{ "__identifier": "visual", "__type": "String", "__value": "none", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["none"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [120,81],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": 47968,
+							"__worldY": 1296,
+							"iid": "MovingPlatform-1529737",
+							"width": 40,
+							"height": 12,
+							"defUid": 4251,
+							"px": [1920,1296],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "brake_car_1_east", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_car_1_east"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "brake_car_1_east", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_car_1_east"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [0.0] }] },
+								{ "__identifier": "visual", "__type": "String", "__value": "none", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["none"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Cabin",
+							"__grid": [95,73],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#CF8E46",
+							"__worldX": 47568,
+							"__worldY": 1180,
+							"iid": "Cabin-1529738",
+							"width": 400,
+							"height": 116,
+							"defUid": 1529013,
+							"px": [1520,1180],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "brake_car_1", "__tile": null, "defUid": 1529008, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_car_1"]
+								}] },
+								{ "__identifier": "doors", "__type": "String", "__value": "Both", "__tile": null, "defUid": 1529010, "realEditorValues": [] },
+								{ "__identifier": "floor", "__type": "String", "__value": "brake_car_1_deck", "__tile": null, "defUid": 1529011, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_car_1_deck"]
+								}] },
+								{ "__identifier": "roof", "__type": "String", "__value": "brake_car_1_roof", "__tile": null, "defUid": 1529012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_car_1_roof"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [87,84],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 47446,
+							"__worldY": 1344,
+							"iid": "Prop-1529739",
+							"width": 64,
+							"height": 64,
+							"defUid": 4351,
+							"px": [1398,1344],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "brake_car_step", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_car_step"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "frontier_loose_crate", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_loose_crate"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [87,84],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": 47446,
+							"__worldY": 1344,
+							"iid": "MovingPlatform-1529740",
+							"width": 64,
+							"height": 12,
+							"defUid": 4251,
+							"px": [1398,1344],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "brake_car_step_top", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_car_step_top"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "brake_car_step_top", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["brake_car_step_top"]
 								}] },
 								{ "__identifier": "speed", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [0.0] }] },
 								{ "__identifier": "visual", "__type": "String", "__value": "none", "__tile": null, "defUid": 6956, "realEditorValues": [{
@@ -93381,6 +93845,138 @@
 								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
 									"id": "V_Bool",
 									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [218,43],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": 49536,
+							"__worldY": 690,
+							"iid": "MovingPlatform-1529766",
+							"width": 40,
+							"height": 12,
+							"defUid": 4251,
+							"px": [3488,690],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "parked_coach_west", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["parked_coach_west"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "parked_coach_west", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["parked_coach_west"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [0.0] }] },
+								{ "__identifier": "visual", "__type": "String", "__value": "none", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["none"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [220,43],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": 49576,
+							"__worldY": 690,
+							"iid": "MovingPlatform-1529767",
+							"width": 528,
+							"height": 12,
+							"defUid": 4251,
+							"px": [3528,690],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "parked_coach_deck", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["parked_coach_deck"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "parked_coach_deck", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["parked_coach_deck"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [0.0] }] },
+								{ "__identifier": "visual", "__type": "String", "__value": "none", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["none"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "MovingPlatform",
+							"__grid": [253,43],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#5BA1FF",
+							"__worldX": 50104,
+							"__worldY": 690,
+							"iid": "MovingPlatform-1529768",
+							"width": 40,
+							"height": 12,
+							"defUid": 4251,
+							"px": [4056,690],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "parked_coach_east", "__tile": null, "defUid": 6853, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["parked_coach_east"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "parked_coach_east", "__tile": null, "defUid": 4248, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["parked_coach_east"]
+								}] },
+								{ "__identifier": "speed", "__type": "Float", "__value": 0.0, "__tile": null, "defUid": 4250, "realEditorValues": [{ "id": "V_Float", "params": [0.0] }] },
+								{ "__identifier": "visual", "__type": "String", "__value": "none", "__tile": null, "defUid": 6956, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["none"]
+								}] },
+								{ "__identifier": "one_way", "__type": "Bool", "__value": true, "__tile": null, "defUid": 6999, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Cabin",
+							"__grid": [220,38],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#CF8E46",
+							"__worldX": 49576,
+							"__worldY": 620,
+							"iid": "Cabin-1529769",
+							"width": 528,
+							"height": 70,
+							"defUid": 1529013,
+							"px": [3528,620],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "parked_coach", "__tile": null, "defUid": 1529008, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["parked_coach"]
+								}] },
+								{ "__identifier": "doors", "__type": "String", "__value": "Both", "__tile": null, "defUid": 1529010, "realEditorValues": [] },
+								{ "__identifier": "floor", "__type": "String", "__value": "parked_coach_deck", "__tile": null, "defUid": 1529011, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["parked_coach_deck"]
+								}] },
+								{ "__identifier": "roof", "__type": "String", "__value": "frontier_belt_siding_west_parked_coach_roof", "__tile": null, "defUid": 1529012, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["frontier_belt_siding_west_parked_coach_roof"]
 								}] }
 							]
 						},

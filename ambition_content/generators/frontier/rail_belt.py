@@ -168,6 +168,7 @@ def segment(rid):
         parts += [
             prop("parked_coach", "frontier_belt_passenger", x, DECK, 608, 112),
             hidden_deck(f"{rid}_parked_coach_roof", x, DECK, 608),
+            *rail_line.parked_car("parked_coach", x, DECK, 608, DECK + 82, f"{rid}_parked_coach_roof"),
             prop("parked_coach_step", "frontier_loose_crate", x - 72, rail_line.RAIL - 64, 64, 64),
             hidden_deck(f"{rid}_parked_coach_step_top", x - 72, rail_line.RAIL - 64, 64),
         ]

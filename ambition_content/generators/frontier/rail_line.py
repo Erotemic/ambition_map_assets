@@ -233,6 +233,17 @@ def hidden(name, x, y, w, h=12, one_way=True):
     return entity("MovingPlatform", x, y, w, h, id=name, name=name, visual="none", one_way=one_way, speed=0.0)
 
 
+def parked_car(name, x, top, width, deck, roof):
+    """The two end platforms and the cabin between them. The prop has the same name."""
+    return [
+        hidden(name + "_west", x, deck, 40),
+        hidden(name + "_deck", x + 40, deck, width - 80),
+        hidden(name + "_east", x + width - 40, deck, 40),
+        entity("Cabin", x + 40, top + 12, width - 80, deck - top - 12,
+               id=name, doors="Both", roof=roof, floor=name + "_deck"),
+    ]
+
+
 def train(name, parts, places, speed, down=0):
     """A train: its cars and their paths. `places` are the `(x, wait)` of the
     west end of its first car, and `down` is how far its rail is under `RAIL`.
