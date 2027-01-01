@@ -1,4 +1,4 @@
-"""The scenery of the Central Hub's rooms. `scenery()` lists the large
+"""The scenery of the rooms of Administration. `scenery()` lists the large
 background structures before the room's other entities. Independent street
 furniture is placed using `bench()` and `lamp()`, along with its associated
 collision or emitter. Freight is also independent scenery, placed by its

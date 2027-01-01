@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Write the rooms of the Central Hub, the Gate Authority's capital
-(`docs/planning/game/central-hub-dimension.md`).
+"""Write the rooms of Administration, the Gate Authority's capital
+(`docs/planning/game/administration-dimension.md`).
 
     uv run --project tools/ambition_ldtk_tools python game/ambition_map_assets/ambition_content/generators/authority/make_specs.py          # writes the specs
     uv run --project tools/ambition_ldtk_tools python game/ambition_map_assets/ambition_content/generators/authority/make_specs.py --apply  # and makes the rooms
