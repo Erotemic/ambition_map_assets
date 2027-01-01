@@ -42,6 +42,7 @@ BIOME = "pirate_port"
 BG = "#8fc0dc"
 SHARK = "burning_flying_shark"
 #: The sky goes by, and a shark catches who falls.
+SAILING = f'\n    backdrop: "pirate_island_passage",\n    sky_scroll: -60,\n    fall_rescue: "{SHARK}",'
 FLYING = f'\n    backdrop: "pirate_high_sea",\n    sky_scroll: -90,\n    fall_rescue: "{SHARK}",'
 SIGNED_ON = "world.flag_set beagle_signed_on"
 #: The film crew goes back to the pier when the film is made (`ON_THE_PIER` in
@@ -92,6 +93,8 @@ def build(rid, entities, title, music, *, extra="", **kw):
     # The room's scenery (`props.py`) is listed first: it draws behind.
     if rid == RAID:
         entities = [*props.scenery(RAID, dy=RIVAL_Y), *props.scenery(SHIP, dx=SHIP_X), *entities]
+    elif rid == SHIP:
+        entities = [*props.approach(), *props.scenery(rid), *entities]
     else:
         entities = [*props.scenery(rid), *entities]
     return rid, room(rid, entities, at=at, size=size, biome=BIOME, music=music, bg=BG, title=title,
@@ -176,7 +179,7 @@ def passage():
           for n, (x, y, speed) in enumerate(((2100, 200, 75.0), (900, 128, 92.0)))],
     ])
     paint.append(ladder(OVERSIDE, FORECASTLE - 16, h))
-    return build(rid, e, None, "pirates_guild_black_flag_jig", dangerous=True, paint=paint, extra=FLYING)
+    return build(rid, e, None, "pirates_guild_black_flag_jig", dangerous=True, paint=paint, extra=SAILING)
 
 
 # --- the parrots' island ----------------------------------------------------

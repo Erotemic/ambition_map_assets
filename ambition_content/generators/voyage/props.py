@@ -101,3 +101,21 @@ def scenery(room_id: str, dx=0, dy=0) -> list[str]:
     """The prop entity lines of `room_id`."""
     return [row(kind, f"{kind}_{i}", x + dx, y + dy, **(fields[0] if fields else {}))
             for i, (kind, x, y, *fields) in enumerate(SCENERY[room_id])]
+
+
+def approach():
+    """The arrival scene moves each group as one."""
+    yield prop("cast_off", "port_dock_gantry", 320, 356, 872, 572, draw="Structure", present_when="world.flag_set voyage_moored")
+    # Use the same hull windows at both distances. Scale each shared edge once.
+    for name, scale in (("rival_far", 8), ("rival_near", 4)):
+        for kind, x, y, w, h in (
+            ("tail", 0, 60, 420, 580),
+            ("rig", 680, 30, 900, 600),
+            ("legs", 300, 896, 1470, 168),
+            ("hull_aft", 0, 512, *WINDOWS["voyage_rival_hull_aft"]),
+            ("hull_mid", 640, 610, *WINDOWS["voyage_rival_hull_mid"]),
+            ("hull_bow", 1360, 230, *WINDOWS["voyage_rival_hull_bow"]),
+        ):
+            yield prop(name, "voyage_rival_" + kind, x // scale, 324 + y // scale,
+                       (x + w) // scale - x // scale, (y + h) // scale - y // scale,
+                       draw="Structure", present_when=f"world.flag_set {name}")

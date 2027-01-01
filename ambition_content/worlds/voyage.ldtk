@@ -11,7 +11,7 @@
 	"iid": "ambition-voyage-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 2511840,
+	"nextUid": 2511856,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -13293,11 +13293,11 @@
 					"id": "V_String",
 					"params": ["pirate_port"]
 				}] },
-				{ "__identifier": "backdrop", "__type": "String", "__value": "pirate_high_sea", "__tile": null, "defUid": 8264, "realEditorValues": [{
+				{ "__identifier": "backdrop", "__type": "String", "__value": "pirate_island_passage", "__tile": null, "defUid": 8264, "realEditorValues": [{
 					"id": "V_String",
-					"params": ["pirate_high_sea"]
+					"params": ["pirate_island_passage"]
 				}] },
-				{ "__identifier": "sky_scroll", "__type": "Int", "__value": -90, "__tile": null, "defUid": 6949, "realEditorValues": [{ "id": "V_Int", "params": [-90] }] },
+				{ "__identifier": "sky_scroll", "__type": "Int", "__value": -60, "__tile": null, "defUid": 6949, "realEditorValues": [{ "id": "V_Int", "params": [-60] }] },
 				{ "__identifier": "fall_rescue", "__type": "String", "__value": "burning_flying_shark", "__tile": null, "defUid": 6950, "realEditorValues": [{
 					"id": "V_String",
 					"params": ["burning_flying_shark"]
@@ -13859,6 +13859,435 @@
 					"overrideTilesetUid": null,
 					"gridTiles": [],
 					"entityInstances": [
+						{
+							"__identifier": "Prop",
+							"__grid": [20,22],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 320,
+							"__worldY": 356,
+							"iid": "Prop-2511843",
+							"width": 872,
+							"height": 572,
+							"defUid": 4351,
+							"px": [320,356],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "cast_off", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["cast_off"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "port_dock_gantry", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["port_dock_gantry"]
+								}] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 8610, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set voyage_moored", "__tile": null, "defUid": 2511047, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set voyage_moored"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [0,20],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 0,
+							"__worldY": 331,
+							"iid": "Prop-2511844",
+							"width": 52,
+							"height": 73,
+							"defUid": 4351,
+							"px": [0,331],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "rival_far", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["rival_far"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_rival_tail", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_tail"]
+								}] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 8610, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set rival_far", "__tile": null, "defUid": 2511047, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set rival_far"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [5,20],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 85,
+							"__worldY": 327,
+							"iid": "Prop-2511845",
+							"width": 112,
+							"height": 75,
+							"defUid": 4351,
+							"px": [85,327],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "rival_far", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["rival_far"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_rival_rig", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_rig"]
+								}] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 8610, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set rival_far", "__tile": null, "defUid": 2511047, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set rival_far"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [2,27],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 37,
+							"__worldY": 436,
+							"iid": "Prop-2511846",
+							"width": 184,
+							"height": 21,
+							"defUid": 4351,
+							"px": [37,436],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "rival_far", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["rival_far"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_rival_legs", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_legs"]
+								}] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 8610, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set rival_far", "__tile": null, "defUid": 2511047, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set rival_far"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [0,24],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 0,
+							"__worldY": 388,
+							"iid": "Prop-2511847",
+							"width": 80,
+							"height": 56,
+							"defUid": 4351,
+							"px": [0,388],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "rival_far", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["rival_far"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_rival_hull_aft", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_hull_aft"]
+								}] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 8610, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set rival_far", "__tile": null, "defUid": 2511047, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set rival_far"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [5,25],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 80,
+							"__worldY": 400,
+							"iid": "Prop-2511848",
+							"width": 90,
+							"height": 44,
+							"defUid": 4351,
+							"px": [80,400],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "rival_far", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["rival_far"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_rival_hull_mid", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_hull_mid"]
+								}] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 8610, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set rival_far", "__tile": null, "defUid": 2511047, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set rival_far"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [10,22],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 170,
+							"__worldY": 352,
+							"iid": "Prop-2511849",
+							"width": 106,
+							"height": 92,
+							"defUid": 4351,
+							"px": [170,352],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "rival_far", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["rival_far"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_rival_hull_bow", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_hull_bow"]
+								}] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 8610, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set rival_far", "__tile": null, "defUid": 2511047, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set rival_far"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [0,21],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 0,
+							"__worldY": 339,
+							"iid": "Prop-2511850",
+							"width": 105,
+							"height": 145,
+							"defUid": 4351,
+							"px": [0,339],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "rival_near", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["rival_near"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_rival_tail", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_tail"]
+								}] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 8610, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set rival_near", "__tile": null, "defUid": 2511047, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set rival_near"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [10,20],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 170,
+							"__worldY": 331,
+							"iid": "Prop-2511851",
+							"width": 225,
+							"height": 150,
+							"defUid": 4351,
+							"px": [170,331],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "rival_near", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["rival_near"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_rival_rig", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_rig"]
+								}] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 8610, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set rival_near", "__tile": null, "defUid": 2511047, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set rival_near"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [4,34],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 75,
+							"__worldY": 548,
+							"iid": "Prop-2511852",
+							"width": 367,
+							"height": 42,
+							"defUid": 4351,
+							"px": [75,548],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "rival_near", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["rival_near"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_rival_legs", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_legs"]
+								}] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 8610, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set rival_near", "__tile": null, "defUid": 2511047, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set rival_near"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [0,28],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 0,
+							"__worldY": 452,
+							"iid": "Prop-2511853",
+							"width": 160,
+							"height": 112,
+							"defUid": 4351,
+							"px": [0,452],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "rival_near", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["rival_near"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_rival_hull_aft", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_hull_aft"]
+								}] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 8610, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set rival_near", "__tile": null, "defUid": 2511047, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set rival_near"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [10,29],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 160,
+							"__worldY": 476,
+							"iid": "Prop-2511854",
+							"width": 180,
+							"height": 88,
+							"defUid": 4351,
+							"px": [160,476],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "rival_near", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["rival_near"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_rival_hull_mid", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_hull_mid"]
+								}] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 8610, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set rival_near", "__tile": null, "defUid": 2511047, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set rival_near"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Prop",
+							"__grid": [21,23],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#9966CC",
+							"__worldX": 340,
+							"__worldY": 381,
+							"iid": "Prop-2511855",
+							"width": 212,
+							"height": 183,
+							"defUid": 4351,
+							"px": [340,381],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "rival_near", "__tile": null, "defUid": 4349, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["rival_near"]
+								}] },
+								{ "__identifier": "kind", "__type": "String", "__value": "voyage_rival_hull_bow", "__tile": null, "defUid": 4350, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["voyage_rival_hull_bow"]
+								}] },
+								{ "__identifier": "draw", "__type": "LocalEnum.PropDraw", "__value": "Structure", "__tile": null, "defUid": 8610, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Structure"]
+								}] },
+								{ "__identifier": "present_when", "__type": "String", "__value": "world.flag_set rival_near", "__tile": null, "defUid": 2511047, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["world.flag_set rival_near"]
+								}] }
+							]
+						},
 						{
 							"__identifier": "Prop",
 							"__grid": [35,10],
