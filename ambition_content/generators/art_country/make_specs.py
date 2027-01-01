@@ -71,7 +71,7 @@ AT = {
 }
 #: The rooms inside the buildings. They are in the empty places of the map: a
 #: row under it makes each town smaller on the map page.
-INSIDE = {"art_ultramarine_bar": (-5000, 400), "art_press_hall": (-1500, 6450), "art_sad_purple_clinic": (6300, 6450)}
+INSIDE = {"art_ultramarine_cafe": (-5000, 400), "art_press_hall": (-1500, 6450), "art_sad_purple_clinic": (6300, 6450)}
 IN_W, IN_H, IN_G = 1600, 640, 576
 
 CITY, LAWN, STONE, VIOLET, BRICK, LEAF = "art_city", "art_lawn", "art_marble", "art_violet", "art_crimson", "art_umber"
@@ -229,9 +229,9 @@ def ultramarine_street():
         way("W", 0, "street_west", "out of the city, to the shore road", "art_phthalo_shore", "shore_street", w),
         way("E", 0, "street_east", "to the gate square", "art_painters_plaza", "plaza_west", w, old=True),
         hole("street_sky", "from the roofs", 2000, 2128, 0, "art_ultramarine_roofs", "roofs_gap"),
-        *house("ultramarine_a", 330, G), *house("ultramarine_bar", 740, G, "THE ARTISTS' BAR"),
+        *house("ultramarine_a", 330, G), *house("ultramarine_cafe", 740, G, "THE ARTISTS' CAFE"),
         *house("ultramarine_b", 1120, G), *house("ultramarine_salon", 1610, G, "SALON OF THE REJECTED"), *house("ultramarine_a", 2240, G),
-        door("street_bar_door", "into the artists' bar", 740 - 24, G, "art_ultramarine_bar", "bar_door"),
+        door("street_cafe_door", "into the artists' cafe", 740 - 24, G, "art_ultramarine_cafe", "cafe_door"),
         *[art("lamp", x, G) for x in (540, 960, 1310, 1930, 2500)], art("tree_blossom", 2040, G), art("bench", 1960, G), art("tree_blossom", 110, G),
         # Over the street, from roof to roof.
         ledge("line_a", 1296, G - 400, 112), ledge("line_b", 1904, G - 384, 96),
@@ -307,7 +307,7 @@ def phthalo_lake():
         enemy("origami_bird", 1060, G - 300), enemy("origami_bird", 1760, G - 340),
         words("lake_sign", 560, G, "PHTHALO LAKE: the colour is not our fault", 150),
         words("lake_east_sign", 2560, G, "DOWN TO THE INK", 170),
-        chest("a bottle of blue", "currency:70", 1248, G - 304),
+        chest("a tube of blue", "currency:70", 1248, G - 304),
     ]
     return build(rid, e, "PHTHALO LAKE", dangerous=True)
 
@@ -689,18 +689,18 @@ def scaled(kind, x, floor, high, n=0):
     return prop(f"{kind}_{n or round(x)}", kind, round(x - w / 2), floor - high, round(w), high)
 
 
-def bar():
+def cafe():
     g = IN_G
     e = [
         *[scaled("math_cafe_table", x, g, 40) for x in (440, 700)], *[scaled("math_cafe_chair", x, g, 48) for x in (380, 500, 640, 760)],
-        scaled("saloon_bar_counter", 1120, g, 60), scaled("saloon_back_bar", 1120, g - 64, 140),
+        scaled("math_cafe_shelf", 1120, g - 96, 80), scaled("math_cafe_counter", 1120, g, 60),
         scaled("art_easel", 300, g, 88), scaled("tavern_upright_piano", 1440, g, 76), *[scaled("household_floor_lamp", x, g, 90) for x in (570, 860)],
         ledge("balcony", 320, g - 128, 448), ledge("balcony_step", 800, g - 64, 96), scaled("art_easel_fruit", 420, g - 128, 88), scaled("art_easel_block", 560, g - 128, 88),
-        sign("bar_sign", 1120, g - 290, "WE TAKE PAINTINGS. WE PREFER MONEY.", 400),
-        sign("bar_wall", 560, g - 270, "TONIGHT: ANONYMOUS CARTOONS, SIGNED", 400),
-        chest("an unpaid tab", "currency:30", 700, g - 128),
+        sign("cafe_sign", 1120, g - 290, "WE TAKE PAINTINGS. WE PREFER MONEY.", 400),
+        sign("cafe_wall", 560, g - 270, "TONIGHT: ANONYMOUS CARTOONS, SIGNED", 400),
+        chest("an unpaid bill", "currency:30", 700, g - 128),
     ]
-    return _inside("art_ultramarine_bar", e, "THE ARTISTS' BAR", "bar_door", "out to the street", "art_ultramarine_street", "street_bar_door",
+    return _inside("art_ultramarine_cafe", e, "THE ARTISTS' CAFE", "cafe_door", "out to the street", "art_ultramarine_street", "street_cafe_door",
                    biome="art", backdrop="interior_timber_lodging", music="crooked_lantern", bg="#3A2A4C")
 
 
@@ -734,7 +734,7 @@ def clinic():
 
 
 ROOMS = (ultramarine_street, ultramarine_roofs, phthalo_shore, phthalo_lake, lawn_green, great_lawn, yellow_orchard, chartreuse, alabaster, marble_canyon,
-         silver_mountains, sad_purple, press_row, umber_road, umber, sap_green_forest, sap_green_deep, crimson_hills, crimson, midnight_black, bar, press_hall, clinic)
+         silver_mountains, sad_purple, press_row, umber_road, umber, sap_green_forest, sap_green_deep, crimson_hills, crimson, midnight_black, cafe, press_hall, clinic)
 
 
 def main(argv):
