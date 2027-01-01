@@ -16,7 +16,7 @@ from ambition_ldtk_tools.edit.set_field import find_ambition_layer, find_level
 WORLD = WORLDS / "sandbox.ldtk"
 GENERATOR = "game/ambition_map_assets/ambition_content/generators/rain_lab/make_specs.py"
 LAB = "rain_lab"
-W, H, FLOOR = 1088, 496, 432
+W, H, FLOOR = 1088, 576, 496
 
 
 def spec():
@@ -26,19 +26,23 @@ def spec():
         solid("east wall", W - 32, 0, 32, FLOOR),
         start(LAB, 536, FLOOR),
         door("rain_lab_entry", "Sandbox basement", 64, FLOOR, "central_hub_complex", "rain_lab_door"),
-        sign("instructions", 544, 74, "Start with drizzle. Clear the sky to draw again.", 740),
+        prop("Directions", "workshop_slate_300", 372, 76, 344, 36, draw="Structure"),
+        sign("instructions", 544, 82, "Start with drizzle. Clear the sky to draw again.", 340),
     ]
     # Leave the top open to the sky. Both pictures sit above the travellers.
     for x, kind, title in [(340, "chalk_sketch", "Open to the rain"), (748, "chalk_portrait", "Under glass")]:
-        pieces.append(prop(title, kind, x - 180, 118, 360, 208, id=kind, draw="Structure"))
-        pieces.append(sign(kind, x, 335, title, 300))
+        for post in (x - 140, x + 140):
+            pieces.append(prop("Slate support", "western_post", post - 11, 366, 22, FLOOR - 366, draw="Structure"))
+        pieces.append(prop(title, kind, x - 180, 164, 360, 208, id=kind, draw="Structure"))
+        pieces.append(sign(kind, x, 130, title, 300))
     for x, sky, label in [(310, "clear", "Clear and redraw"), (544, "drizzle", "Drizzle"), (778, "storm", "Storm")]:
+        pieces.append(sign(f"{sky} label", x, FLOOR - 100, label, 180))
         pieces.append(entity("Switch", x - 12, FLOOR - 32, 24, 32, id=f"rain_lab_{sky}",
                              name=label, prompt=label, action="ToggleFlag",
                              on_activate=f"world.set_region weather_rain_lab {sky}"))
     return room(LAB, pieces, at=(196000, 0), size=(W, H), biome="lab", parallax_theme=LAB,
                 backdrop="hobford", title="Rain Lab", music="tech_bros_disruption",
-                zoom=0.80, view_lift=116, bg="#29374a", generator=GENERATOR)
+                zoom=1.80, view_lift=184, bg="#29374a", generator=GENERATOR)
 
 
 def main():
