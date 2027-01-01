@@ -33,7 +33,9 @@ RUN = 6720
 #: between the cars are 72 px, a short jump.
 CARS = (
     ("box_1", 400, ROOF, 480, "frontier_line_box"),
-    ("coach", 952, DECK, 608, "frontier_line_coach_1"),
+    ("coach", 952, DECK, 560, "frontier_line_coach_1"),
+    ("coach_gangway", 1512, DECK, 48, "none"),
+    ("coach_brake", 1524, 544, 24, "none"),
     ("coach_roof", 958, ROOF, 548, "none"),
     ("flat", 1632, DECK, 528, "frontier_line_flat"),
     ("flat_trunk", 1648, 544, 96, "none"),
@@ -66,6 +68,8 @@ def the_train():
         # The signals of the line go by behind the cars: a player sees the speed.
         *(prop(f"wayside_{x}", "frontier_line_signal_clear", x, 300, 92, 240) for x in range(700, WIDTH - 200, 560)),
         *(car(*surface) for surface in CARS),
+        entity("Cabin", 952, DECK - 112, 560, 112, id=f"{TRAIN}_coach_inside", doors="Right",
+               rides=f"{TRAIN}_coach", floor=f"{TRAIN}_coach", roof=f"{TRAIN}_coach_roof"),
         outlaw(1, "one_armed_bandit", 1420, ROOF, 48, 70),
         outlaw(2, "one_armed_bandit", 1840, DECK, 48, 70),
         outlaw(3, "multi_armed_bandit", 2560, ROOF, 74, 96),

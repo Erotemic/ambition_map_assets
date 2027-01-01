@@ -40,9 +40,13 @@ HATCH = 64
 #: The first coach is at 0, and an engine is at each end (`LOCO`, `LOCO_WEST`):
 #: the one in front works, whichever way the train goes.
 SURFACES = (
-    ("coach_1", 0, FLOOR, 608, "frontier_line_coach_1"),
+    ("coach_1", 0, FLOOR, 560, "frontier_line_coach_1"),
+    ("coach_1_gangway", 560, FLOOR, 48, "none"),
+    ("coach_1_brake", 572, 544, 24, "none"),
     ("coach_1_roof", 6, ROOF, 548, "none"),
-    ("coach_2", 608, FLOOR, 608, "frontier_line_coach_2"),
+    ("coach_2", 608, FLOOR, 560, "frontier_line_coach_2"),
+    ("coach_2_gangway", 1168, FLOOR, 48, "none"),
+    ("coach_2_brake", 1180, 544, 24, "none"),
     ("coach_2_roof", 614, ROOF, 548, "none"),
     ("flat", 1216, FLOOR, 528, "frontier_line_flat"),
     ("flat_trunk", 1232, 544, 96, "none"),
@@ -84,7 +88,9 @@ FLIES = {
 #: Anthony Thracite's cars, from the west end of the first, and his own place.
 #: His train goes round the High Belt (`high_belt.py`).
 FREIGHT_CARS = (
-    ("coach_1", 0, FLOOR, 608, "frontier_line_coach_1"),
+    ("coach_1", 0, FLOOR, 560, "frontier_line_coach_1"),
+    ("coach_1_gangway", 560, FLOOR, 48, "none"),
+    ("coach_1_brake", 572, 544, 24, "none"),
     ("coach_1_roof", 6, ROOF, 548, "none"),
     ("logs", 608, FLOOR, 528, "frontier_line_logs"),
     ("logs_top", 652, 544, 396, "none"),
@@ -236,6 +242,10 @@ def train(name, parts, places, speed, down=0):
     for part, x, top, w, visual in parts:
         car, y = f"{name}_{part}", top + down
         points = ";".join(f"{at + x + w // 2},{y + 8},{wait}" for at, wait in places)
+        if part in ("coach_1", "coach_2"):
+            made.append(entity("Cabin", max(0, places[0][0] + x), y - 112, w, 112,
+                               id=car + "_inside", rides=car, floor=car, roof=car + "_roof",
+                               doors="Right" if part == "coach_1" else "Both"))
         # The box is where the editor shows the car; in play the clock says.
         shown = max(0, places[0][0] + x)
         made += [

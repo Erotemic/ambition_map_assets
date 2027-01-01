@@ -28,7 +28,9 @@ SPEED, RUN = 140.0, 6720
 #: Each surface: its name, its x, its top, its width and its art.
 CARS = (
     ("box_1", 400, ROOF, 480, "frontier_line_box"),
-    ("coach", 952, DECK, 608, "frontier_line_coach_1"),
+    ("coach", 952, DECK, 560, "frontier_line_coach_1"),
+    ("coach_gangway", 1512, DECK, 48, "none"),
+    ("coach_brake", 1524, 544, 24, "none"),
     ("coach_roof", 958, ROOF, 548, "none"),
     ("flat", 1632, DECK, 528, "frontier_line_flat"),
     ("flat_trunk", 1648, 544, 96, "none"),
@@ -53,6 +55,8 @@ def entities():
         # The signals go by behind the cars: a player sees the speed.
         *(prop(f"wayside_{x}", "frontier_line_signal_clear", x, RAIL - 240, 92, 240) for x in range(700, WIDTH - 200, 1120)),
         *(car(*surface) for surface in CARS),
+        entity("Cabin", IN + 952, DECK - 112, 560, 112, id=f"{RID}_coach_inside", doors="Right",
+               rides=f"{RID}_coach", floor=f"{RID}_coach", roof=f"{RID}_coach_roof"),
         *(outlaw(n, *one) for n, one in enumerate(OUTLAWS, 1)),
         start(RID, IN + 520, ROOF),
         entity("DebugLabel", IN + 450, ROOF - 24, 1, 1, name="mail_galwah", text=""),
