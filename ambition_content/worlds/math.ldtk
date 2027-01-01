@@ -15519,7 +15519,10 @@
 									"params": ["math_hotel_square_deck_east"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
-								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871 }
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Continuous"]
+								}] }
 							]
 						},
 						{
@@ -15558,7 +15561,10 @@
 									"params": ["math_hotel_square_east"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
-								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871 }
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Continuous"]
+								}] }
 							]
 						},
 						{
@@ -15597,7 +15603,10 @@
 									"params": ["math_tessellation_commons_west"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
-								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871 }
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Continuous"]
+								}] }
 							]
 						},
 						{
@@ -22063,6 +22072,83 @@
 					]
 				},
 				{
+					"__identifier": "AmbitionLabels",
+					"__type": "Entities",
+					"iid": "AmbitionLabels-216539",
+					"layerDefUid": 6802,
+					"intGridCsv": [],
+					"__cWid": 50,
+					"__cHei": 44,
+					"__gridSize": 16,
+					"__opacity": 1,
+					"__pxTotalOffsetX": 0,
+					"__pxTotalOffsetY": 0,
+					"__tilesetDefUid": null,
+					"__tilesetRelPath": null,
+					"levelId": 208308,
+					"pxOffsetX": 0,
+					"pxOffsetY": 0,
+					"visible": true,
+					"optionalRules": [],
+					"autoLayerTiles": [],
+					"seed": 208308,
+					"overrideTilesetUid": null,
+					"gridTiles": [],
+					"entityInstances": [
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [18,39],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 7800,
+							"__worldY": 3039,
+							"iid": "DebugLabel-218702",
+							"width": 1,
+							"height": 1,
+							"defUid": 2007,
+							"px": [300,639],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "hypatia_home", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["hypatia_home"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [""]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [4,2],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 7570,
+							"__worldY": 2440,
+							"iid": "DebugLabel-208321",
+							"width": 660,
+							"height": 24,
+							"defUid": 2007,
+							"px": [70,40],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "math_observatory_label", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["math_observatory_label"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "The Observatory on the summit.", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["The Observatory on the summit."]
+								}] },
+								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
+							]
+						}
+					]
+				},
+				{
 					"__identifier": "Ambition",
 					"__type": "Entities",
 					"iid": "Ambition-208310",
@@ -22151,7 +22237,7 @@
 							"__worldY": 2400,
 							"iid": "Prop-208313",
 							"width": 800,
-							"height": 260,
+							"height": 416,
 							"defUid": 4351,
 							"px": [0,0],
 							"fieldInstances": [
@@ -22532,83 +22618,6 @@
 					"overrideTilesetUid": null,
 					"gridTiles": [],
 					"entityInstances": []
-				},
-				{
-					"__identifier": "AmbitionLabels",
-					"__type": "Entities",
-					"iid": "AmbitionLabels-216539",
-					"layerDefUid": 6802,
-					"intGridCsv": [],
-					"__cWid": 50,
-					"__cHei": 44,
-					"__gridSize": 16,
-					"__opacity": 1,
-					"__pxTotalOffsetX": 0,
-					"__pxTotalOffsetY": 0,
-					"__tilesetDefUid": null,
-					"__tilesetRelPath": null,
-					"levelId": 208308,
-					"pxOffsetX": 0,
-					"pxOffsetY": 0,
-					"visible": true,
-					"optionalRules": [],
-					"autoLayerTiles": [],
-					"seed": 208308,
-					"overrideTilesetUid": null,
-					"gridTiles": [],
-					"entityInstances": [
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [4,2],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 7570,
-							"__worldY": 2440,
-							"iid": "DebugLabel-208321",
-							"width": 660,
-							"height": 24,
-							"defUid": 2007,
-							"px": [70,40],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "math_observatory_label", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["math_observatory_label"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "The Observatory on the summit.", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["The Observatory on the summit."]
-								}] },
-								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [18,39],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 7800,
-							"__worldY": 3039,
-							"iid": "DebugLabel-218702",
-							"width": 1,
-							"height": 1,
-							"defUid": 2007,
-							"px": [300,639],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "hypatia_home", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["hypatia_home"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": [""]
-								}] }
-							]
-						}
-					]
 				}
 			],
 			"__neighbours": []
@@ -23179,7 +23188,10 @@
 									"params": ["math_aqueduct_end_west"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
-								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871 }
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Continuous"]
+								}] }
 							]
 						},
 						{
@@ -28169,7 +28181,10 @@
 									"params": ["math_fractal_woods_east"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
-								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871 }
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Continuous"]
+								}] }
 							]
 						},
 						{
@@ -28208,7 +28223,10 @@
 									"params": ["math_takagi_ascent_west"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
-								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871 }
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Continuous"]
+								}] }
 							]
 						},
 						{
@@ -30156,7 +30174,10 @@
 									"params": ["math_counting_gardens_east"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
-								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871 }
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Continuous"]
+								}] }
 							]
 						},
 						{
@@ -30195,7 +30216,10 @@
 									"params": ["math_fibonacci_meadow_west"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
-								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871 }
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Continuous"]
+								}] }
 							]
 						},
 						{
@@ -52301,7 +52325,10 @@
 									"params": ["math_zeno_aqueduct_east"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
-								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871 }
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Continuous"]
+								}] }
 							]
 						},
 						{
@@ -52340,7 +52367,10 @@
 									"params": ["math_hotel_square_deck_west"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
-								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871 }
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Continuous"]
+								}] }
 							]
 						},
 						{
@@ -68925,7 +68955,10 @@
 									"params": ["math_town_street_summit_east"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
-								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871 }
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Continuous"]
+								}] }
 							]
 						},
 						{
@@ -68964,7 +68997,10 @@
 									"params": ["math_counting_gardens_west"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
-								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871 }
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Continuous"]
+								}] }
 							]
 						},
 						{
@@ -70198,7 +70234,10 @@
 									"params": ["math_tessellation_commons_east"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
-								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871 }
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Continuous"]
+								}] }
 							]
 						},
 						{
@@ -70237,7 +70276,10 @@
 									"params": ["math_fractal_woods_west"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
-								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871 }
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Continuous"]
+								}] }
 							]
 						},
 						{
@@ -71516,7 +71558,10 @@
 									"params": ["math_town_street_west"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
-								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871 }
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Continuous"]
+								}] }
 							]
 						},
 						{
@@ -71555,7 +71600,10 @@
 									"params": ["math_aqueduct_end_east"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
-								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871 }
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Continuous"]
+								}] }
 							]
 						},
 						{
@@ -71594,7 +71642,10 @@
 									"params": ["math_town_street_aqueduct_west"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
-								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871 }
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Continuous"]
+								}] }
 							]
 						},
 						{
@@ -74714,7 +74765,10 @@
 									"params": ["math_takagi_ascent_east"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
-								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871 }
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Continuous"]
+								}] }
 							]
 						},
 						{
@@ -76448,7 +76502,10 @@
 									"params": ["math_fibonacci_meadow_east"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
-								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871 }
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Continuous"]
+								}] }
 							]
 						},
 						{
@@ -76487,7 +76544,10 @@
 									"params": ["math_takagi_saddle_west"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] },
-								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871 }
+								{ "__identifier": "presentation", "__type": "LocalEnum.LoadingZonePresentation", "__value": "Continuous", "__tile": null, "defUid": 210871, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Continuous"]
+								}] }
 							]
 						}
 					]

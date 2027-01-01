@@ -972,7 +972,7 @@ def observatory():
         solid("east_wall", w - WALL, dome_h, WALL, floor - dome_h),
         door(f"{rid}_door", "out to the summit", 40, floor, STREET, f"{rid}_street"),
         f'( type: "PlayerStart", px: [96, {floor - 46}], size: [28, 46], fields: ( name: "{rid}_spawn" ) ),',
-        piece("obs_dome", "math_obs_dome", 0, dome_h),
+        piece("obs_dome", "math_obs_dome", 0, 416),
         piece("obs_chart", "math_obs_chart", 110, floor - 150),
         piece("obs_desk", "math_obs_desk", 100, floor),
         piece("obs_telescope", "math_obs_telescope", 250, floor),
