@@ -184,16 +184,10 @@ BROTH = []
 
 
 def soda(rid, n, x0, y0, x1, y1):
-    """A pool of soda: murky water (painted later), the sting of its acid, and
-    the waves that show both. The acid draws nothing of its own."""
+    """A pool of soda: murky water (painted later) and the sting of its acid.
+    The water shows the acid, so the acid draws nothing of its own."""
     SODA.append((rid, x0, y0, x1, y1))
-    # The art's water line is 18 under the top of the cap (`noodle_liquid_loops.py`).
-    cap, body = y0 - 18, y0 + 14
-    return [
-        entity("DamageVolume", x0, y0, x1 - x0, y1 - y0, name=f"{rid} soda acid {n}", damage=1.0, look="none"),
-        *([prop(f"soda_body_{n}", "noodle_soda_body", x0, body, x1 - x0, y1 - body)] if y1 > body else []),
-        prop(f"soda_waves_{n}", "noodle_soda_wave_cap", x0, cap, x1 - x0, 32),
-    ]
+    return entity("DamageVolume", x0, y0, x1 - x0, y1 - y0, name=f"{rid} soda acid {n}", damage=1.0, look="none")
 
 
 def broth(rid, x0, y0, x1, y1):
@@ -614,7 +608,7 @@ def flats():
     for n, (x0, x1) in enumerate(SPRINGS):
         e.append(ground(f"crust_{n}", x, x0, g, h))
         e.append(ground(f"spring_{n}_bed", x0, x1, SPRING_BED, h))
-        e += soda(rid, n, x0, g + 16, x1, SPRING_BED)
+        e.append(soda(rid, n, x0, g + 16, x1, SPRING_BED))
         x = x1
     e += [
         ground(f"crust_{len(SPRINGS)}", x, w, g, h),
@@ -682,7 +676,7 @@ def slopes():
     _, (w, h) = ROOMS_AT[rid]
     e = [ground(f"shelf_{n}", x0, x1, top, h) for n, (x0, x1, top) in enumerate(SLOPE_SHELVES)]
     for n, (x0, x1, surface, bed) in enumerate(SLOPE_CHANNELS):
-        e += [ground(f"channel_{n}_bed", x0, x1, bed, h), *soda(rid, n, x0, surface, x1, bed)]
+        e += [ground(f"channel_{n}_bed", x0, x1, bed, h), soda(rid, n, x0, surface, x1, bed)]
     e += [ledge(f"outcrop_{n}", x, y, 160) for n, (x, y) in enumerate(SLOPE_OUTCROPS)]
     e += [ledge(f"slope_landing_{n}", x0, top, x1 - x0) for n, (x0, x1, top) in enumerate(SLOPE_LANDINGS)]
     e += [
@@ -740,7 +734,7 @@ def caldera():
     e = [
         ground("west_shore", 0, x0, TUBE, h),
         ground("lake_bed", x0, x1, bed, h),
-        *soda(rid, 0, x0, surface, x1, bed),
+        soda(rid, 0, x0, surface, x1, bed),
         ground("east_shore", x1, w, TUBE, h),
         solid("west_rim", 0, RIM, 320, 32),
         ledge("east_rim", EAST_RIM_X0, RIM, w - WALL - EAST_RIM_X0),

@@ -24,6 +24,8 @@ One region, not a string of rooms (`docs/planning/game/world-composition.md`):
   loop.
 - `magical_stardune_road`: east of the square by a side exit, out of town,
   toward the castle; more AI Slop.
+- The Low Wood (`woods.py`): under the garden and the dell, three rooms of trees
+  with no sky. Down a hatch west of the gate, and up a root beside the pond.
 - `magical_starlight_heights`: the clouds over the square and the road's
   west end, the region's high route. Up the beanstalk beside the square's
   well (a climb, both ways); up off the star spring on the road and down
@@ -82,6 +84,7 @@ sys.path.insert(0, str(TOOL_SPECS / "gate_network"))
 from district_kit import WALL, WORLDS, breakable_wall, door, edge, ensure_world, entity, ledge, make_rooms, paint, prop, resident, room, run, sign, solid, start, water  # noqa: E402
 import gates  # noqa: E402
 from district_scenery import piece  # noqa: E402
+import woods  # noqa: E402
 
 WORLD = WORLDS / "magical.ldtk"
 GENERATOR = "game/ambition_map_assets/ambition_content/generators/magical/make_specs.py"
@@ -269,7 +272,7 @@ def garden():
     rid, w = GARDEN, GARDEN_W
     e = [
         # The garden's things (`targets/props/magical_props.py`), first.
-        piece("garden_beds", 56, FLOOR - 60),
+        piece("garden_beds", 214, FLOOR - 60),
         piece("garden_hill_low", 880, 508),
         piece("garden_hill_high", 1100, 412),
         piece("garden_hatch", HATCH[0] - 64, FLOOR - 92),
@@ -277,7 +280,10 @@ def garden():
         # Mary-O's front door (`garden_pipe`), and its plate.
         piece("garden_pipe", 1960 - 44, FLOOR - 100),
         sign("garden_pipe_sign", 1880, FLOOR - 140, "MARY-O (if out: the castle)", 280),
-        *ground(0, w, (HATCH,)),
+        piece("garden_hatch", woods.GARDEN_HATCH[0] - 64, FLOOR - 92, name="garden_wood_hatch_lid"),
+        *ground(0, w, (woods.GARDEN_HATCH, HATCH)),
+        *hole("garden_wood", *woods.GARDEN_HATCH, woods.LOW, "low_wood_hatch", "garden_wood_hatch", "down to the Low Wood"),
+        sign("garden_wood_sign", woods.GARDEN_HATCH[0] + 32, 500, "THE LOW WOOD (mind the trees)", 300),
         # West, by a side exit, the Lily Pad Dell.
         solid("west_wall", 0, 0, WALL, FLOOR - 96),
         edge("garden_west", "west to the Lily Pad Dell", 0, FLOOR, DELL, "dell_east"),
@@ -334,7 +340,11 @@ def dell():
         piece("magical_near_dell_step_low", STEP_LOW_X - 48, step_low_top - 10, px=1),
         piece("magical_near_dell_step_tall", STEP_TALL_X - 54, step_tall_top - 10, px=1),
         *(piece("dell_lily_pad", x, POND_WATER - 2, px=4, name=f"lily_pad_{n}") for n, x in enumerate(LILY_PADS)),
-        solid("ground_west", 0, FLOOR, x0, H - FLOOR),
+        solid("ground_west", 0, FLOOR, woods.DELL_ROOT[0], H - FLOOR),
+        solid("ground_bank", woods.DELL_ROOT[1], FLOOR, x0 - woods.DELL_ROOT[1], H - FLOOR),
+        *hole("dell_root", *woods.DELL_ROOT, woods.UNDER, "under_pond_root", "dell_root", "down the root, under the pond"),
+        sign("dell_root_sign", woods.DELL_ROOT[0] + 32, FLOOR - 150, "DOWN (the stars know the way)", 260),
+        *woods.on_the_pond(LILY_PADS, POND_WATER + 2),
         solid("ground_east", x1, FLOOR, w - x1, H - FLOOR),
         solid("pond_bed", x0, POND_BED, x1 - x0, H - POND_BED),
         water("dell_pond", x0, POND_WATER, x1 - x0, POND_BED - POND_WATER),
@@ -461,7 +471,8 @@ def hollow():
         solid("roof_west", 0, 0, hatch[0], top),
         solid("roof_middle", hatch[1], 0, well[0] - hatch[1], top),
         solid("roof_east", well[1], 0, w - well[1], top),
-        solid("west_wall", 0, top, WALL, g - top),
+        solid("west_wall", 0, top, WALL, g - 96 - top),
+        edge("hollow_west", "west into the Low Wood", 0, g, woods.LOW, "low_wood_east"),
         solid("east_wall", w - WALL, top, WALL, g - top),
         entity("LoadingZone", hatch[0], 0, hatch[1] - hatch[0], 16, id="hollow_hatch_shaft", name="up to the gate garden",
                activation="EdgeExit", target_room=GARDEN, target_zone="garden_hatch", bidirectional=True),
@@ -948,7 +959,19 @@ def wastes():
     return void_room(rid, e, WASTES_AT, (w, h), "THE WASTES", "sparse_theme", dangerous=True)
 
 
-ROOMS = (dell, pond_cottage, garden, square, hollow, road, heights, keep, bridge, rift, gallery, falls, heart, nursery, ledges, coliseum, wastes)
+def low_wood():
+    return woods.low_wood(GENERATOR, GARDEN, HOLLOW)
+
+
+def under_pond():
+    return woods.under_pond(GENERATOR, DELL, DELL_AT[0])
+
+
+def old_oak():
+    return woods.old_oak(GENERATOR)
+
+
+ROOMS = (low_wood, under_pond, old_oak, dell, pond_cottage, garden, square, hollow, road, heights, keep, bridge, rift, gallery, falls, heart, nursery, ledges, coliseum, wastes)
 
 
 def main(argv):
@@ -963,6 +986,10 @@ def main(argv):
         return 0
     if code := ensure_world(WORLD, UID_OFFSET):
         return code
+    for kind, field in (("Switch", "dialogue_id"), ("Switch", "present_when"), ("LoadingZone", "presentation")):
+        code, out = run("def", "update-entity", kind, str(WORLD), "--add-field", f"{field}:String:", "--in-place")
+        if code and "already" not in out:
+            return code
     if code := make_rooms(WORLD, paths):
         return code
     # The ladders: up each shaft of the hollow and on up through its hole.
@@ -972,6 +999,8 @@ def main(argv):
                  (SQUARE, "Climbable", 1, BEANSTALK[0] + 16, 0, 32, FLOOR),
                  (HEIGHTS, "Climbable", 1, BEANSTALK[0] + 16, FLOOR - 64, 32, H - FLOOR + 64),
                  (SQUARE, "Climbable", 1, WELL[0] + 16, FLOOR - 64, 32, H - FLOOR + 64),
+                 (GARDEN, "Climbable", 1, woods.GARDEN_HATCH[0] + 16, FLOOR - 64, 32, H - FLOOR + 64),
+                 (DELL, "Climbable", 1, woods.DELL_ROOT[0] + 16, FLOOR - 64, 32, H - FLOOR + 64),
                  (HOLLOW, "Climbable", 1, hatch0 + 16, 0, 32, HOLLOW_FLOOR),
                  (HOLLOW, "Climbable", 1, well0 + 16, 0, 32, HOLLOW_FLOOR),
                  *((KEEP, "Climbable", 1, x + 16, FLOOR - 64, 32, H - FLOOR + 64) for x, _ in (STAIR_WEST, STAIR_EAST)),
