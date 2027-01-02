@@ -33,6 +33,8 @@ SCENERY = {
         # The old well (`targets/props/pirate_cellars_props.py`).
         ("plaza_well", 16, 596),
         ("port_harbour_bunting", 1238, 406),
+        ("port_arrivals_board", 88, 400),
+        ("port_well_board", 18, 564),
     ],
     # The cellars under customs, down the well.
     "pirate_customs_cellars": [("cellars_vault", 16, 16), ("cellars_still_fire", 1216, 520)],
@@ -94,6 +96,10 @@ SCENERY = {
         ("cargo_barrel", 196, 734, True),
         ("cargo_net_heap", 352, 738),
         ("reef_wreck", 860, 280),
+        ("port_name_board", 1000, 642),
+        ("port_name_board", 150, 586),
+        ("reef_rock", 2380, 638),
+        ("reef_rock", 2460, 638, True),
     ],
     # The Lighthouse Point (`targets/props/pirate_lighthouse_props.py`).
     "pirate_lighthouse_point": [
@@ -117,6 +123,7 @@ SCENERY = {
         ("port_gantry_crane", 784, 224),
         ("port_brig_pennants", 1518, 416),
         ("port_brig_flag", 2257, 198),
+        ("port_name_board", 2010, 686),
     ],
 }
 

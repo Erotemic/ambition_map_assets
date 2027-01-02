@@ -198,7 +198,7 @@ def shrine():
                gated_by=f"world.switch_on {SLAB_LEVER}", look="ninja_shrine_slab"),
         entity("LoadingZone", s0, h - 16, s1 - s0, 16, id="shrine_slab", name="down under the slab",
                activation="EdgeExit", target_room=WAY, target_zone="way_shrine", bidirectional=True),
-        solid("west_wall", 0, 0, WALL, floor),
+        entity("Solid", 0, 0, WALL, floor, name="west_wall", color="#00000000"),
         # The arrival is the zone of the gate ring (`gate_interface.yaml`, written
         # by specs/gate_network/make_gates.py), added after the rooms are made.
         start(rid, 336, floor),

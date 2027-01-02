@@ -45,6 +45,7 @@ SPEC_OUT.mkdir(exist_ok=True)
 sys.path.insert(0, str(TOOL_SPECS))
 sys.path.insert(0, str(HERE))
 
+from district_scenery import piece  # noqa: E402
 from district_kit import (  # noqa: E402
     HUB_ROOM, SANDBOX_LDTK, WALL, WORLDS, add_entities, breakable_prop, door, edge, ensure_world, entity, ledge, make_rooms, paint, resident, room, run, sign, solid, start, water,
 )
@@ -170,6 +171,17 @@ def build(rid, entities, title, music=TOWN_MUSIC, **kw):
     return rid, room(rid, entities, at=at, size=size, biome=BIOME, music=music, bg=BG, title=title, generator=GENERATOR, **kw)
 
 
+def clear_wall(name, x, y, w, h):
+    """A solid that the room's art draws, or the end of a room under open sky."""
+    return entity("Solid", x, y, w, h, name=name, color="#00000000")
+
+
+def stake_board(name, cx, ground, first, second):
+    """Two lines of words on a board on stakes: a sign under open sky."""
+    return [piece("hill_stake_board", cx - 100, ground - 100, name=name),
+            sign(f"{name}_1", cx, ground - 92, first, 180), sign(f"{name}_2", cx, ground - 68, second, 180)]
+
+
 def plaza():
     """The gate plaza. Floor 704. The ring stands on the clear floor of the
     west end (x 160..512 is kept clear to 224 over the floor); the clerk's
@@ -185,8 +197,9 @@ def plaza():
         solid("ground_east", WELL[1], floor, w - WELL[1], h - floor),
         entity("LoadingZone", WELL[0], h - 16, WELL[1] - WELL[0], 16, id="plaza_well", name="down the old well",
                activation="EdgeExit", target_room=CELLARS, target_zone="cellars_shaft", bidirectional=True),
-        sign("plaza_sign_well", 84, 566, "OLD WELL: dry", 136),
-        solid("west_wall", 0, 0, WALL, h),
+        sign("plaza_sign_well", 70, 565, "OLD WELL: dry", 104),
+        clear_wall("west_end", 0, 0, WALL, floor),
+        solid("west_wall", 0, floor, WALL, h - floor),
         # The arrival is the zone of the gate ring (`gate_interface.yaml`, written
         # by specs/gate_network/make_gates.py), added after the rooms are made.
         start(rid, 336, floor),
@@ -197,7 +210,7 @@ def plaza():
         resident("npc_port_ines", "pirate_port_ines", 656, floor),
         resident("npc_port_tomas", "pirate_port_tomas", 880, floor),
         sign("plaza_sign_freight", 700, floor - 200, "RING FREIGHT: declare all cargo, livestock and curses", 420),
-        sign("plaza_sign_arrivals", 336, floor - 300, "SAILING: arrivals, mind the step and the nausea", 380),
+        sign("plaza_sign_arrivals", 258, floor - 300, "SAILING: arrivals, mind the step and the nausea", 380),
         # The stair to the balcony.
         ledge("stair_1", 1000, floor - 64, 96),
         ledge("stair_2", 1080, floor - 128, 96),
@@ -392,12 +405,12 @@ def docks():
         resident("npc_charley_beagle_svg", "voyage_charlie_docks", 1040, DECK, h=80, present_when=ON_THE_PIER),
         resident("npc_carmen_canary", "voyage_cam_docks", 1130, DECK, h=72, present_when=ON_THE_PIER),
         *shark_line(rid, 336, 2, 70),
-        sign("docks_sign_sharks", 420, GANTRY - 130, "SHARK LINE: hop on. No smoking.", 300),
+        *stake_board("docks_sign_sharks", 620, GANTRY, "SHARK LINE", "NO SMOKING"),
         # The people of the pier.
         resident("npc_port_jory", "pirate_port_jory", 420, DECK),
         resident("npc_port_bram", "pirate_port_bram", 2640, DECK),
         door("docks_cove_door", "to the cove", 2720, DECK, COVE, COVE_DOOR),
-        sign("docks_sign_brig", 2160, SHIP_DECK - 420, "THE BRIG PERSISTENCE: do not climb the rigging", 380),
+        sign("docks_sign_brig", 2160, SHIP_DECK + 48, "THE BRIG PERSISTENCE: do not climb the rigging", 380),
         sign("docks_sign_warehouse", 1180, WAREHOUSE_ROOF + 120, "BONDED WAREHOUSE: ring freight awaiting a clerk", 420),
     ]
     return build(rid, e, "THE DOCKS", music=DOCK_MUSIC, **OUTDOORS)
@@ -450,15 +463,16 @@ def reef():
         entity("SurfaceChain", *REEF_SPAR[0], 16, 16, name="fallen mast",
                points="; ".join(f"{x},{y}" for x, y in REEF_SPAR), visual="none"),
         ledge("mast_stump", x0, top, x1 - x0),
-        solid("east_rocks", REEF_EAST[0], REEF_EAST[2], REEF_EAST[1] - REEF_EAST[0], SEA_FLOOR - REEF_EAST[2]),
+        # Two `reef_rock` draw them.
+        clear_wall("east_rocks", REEF_EAST[0], REEF_EAST[2], REEF_EAST[1] - REEF_EAST[0], SEA_FLOOR - REEF_EAST[2]),
         solid("east_wall_low", w - WALL, REEF_EAST[2], WALL, SEA_FLOOR - REEF_EAST[2]),
         edge("reef_east", "on to the lighthouse point", w - WALL, REEF_EAST[2], POINT, "point_west", open_from=0),
         edge("reef_west", "back along the shore to the docks", 0, DECK, DOCKS, "docks_east", open_from=0),
         start(rid, 120, DECK),
         # Nell Brine, beachcombing the shore (`pirate_port.yarn`).
         resident("npc_port_brine", "pirate_port_brine", 240, DECK),
-        sign("reef_sign", 300, DECK - 300, "WRECKERS' REEF: the lighthouse is lying", 400),
-        sign("reef_sign_wreck", 1150, sd - 170, "THE GOOD SHIP PROBABLY (late)", 320),
+        sign("reef_sign", 300, 588, "WRECKERS' REEF: the lighthouse is lying", 400),
+        sign("reef_sign_wreck", 1150, sd + 28, "THE GOOD SHIP PROBABLY (late)", 320),
         chest(REEF_AFT[0] + 78, REEF_AFT[2], "the captain's strongbox", "currency:100"),
         reef_enemy(1, "npc_pirate_cutlass_viper", 1000, sd, 32, 68),
         reef_enemy(2, "npc_pirate_quartermaster", 1200, sd, 34, 71),
@@ -544,8 +558,7 @@ def point():
         chest(gx0 + 34, gy, "the keeper's oil money", "currency:60"),
         entity("Switch", 1096, gy - 32, 24, 32, id=LIGHT_ROPE, name="the cloth's rope", prompt="Pull the rope", action="ToggleFlag",
                on_activate=f"world.set_flag {LIGHT_FREE} true"),
-        sign("point_sign", 1000, 180, "THE LIGHTHOUSE: the honest one", 380),
-        sign("point_sign_cottage", 520, g - 200, "KEEPER'S COTTAGE. Wreckers: no.", 320),
+        *stake_board("point_sign", 286, g, "THE HONEST LIGHT", "WRECKERS: NO"),
         sign("point_sign_landing", 1300, jetty - 72, "LIGHT CLOSED FOR REPAIRS (signed, not wreckers)", 340),
         # The wreckers: one watches the boat, one the oil, and two have the light.
         point_enemy(1, "npc_pirate_cutlass_viper", 1400, jetty, 32, 68),
@@ -702,7 +715,8 @@ LADDERS = [
     (DOCKS, MAINMAST - 16, 304 - 16, SHIP_DECK),
     (REEF, (REEF_STERN[1] + 15) // 16 * 16, REEF_STERN[2] - 16, SEA_FLOOR),
     (REEF, REEF_BOW[0] - 32, REEF_BOW[2] - 16, SEA_FLOOR),
-    (REEF, REEF_STUMP[1], REEF_STUMP[2] - 16, REEF_BOW[2]),
+    # On the mast, as on the brig.
+    (REEF, (REEF_STUMP[0] + REEF_STUMP[1]) // 2 - 16, REEF_STUMP[2] - 16, REEF_BOW[2]),
     # Out of the sea on each side of the point's gap, and from the tower's
     # rock down to the wreckers' landing.
     (POINT, POINT_BLUFF, POINT_FLOOR - 16, POINT_SEA_FLOOR),
