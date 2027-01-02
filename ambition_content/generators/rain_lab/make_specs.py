@@ -24,10 +24,10 @@ def spec():
         solid("floor", 0, FLOOR, W, H - FLOOR),
         solid("west wall", 0, 0, 32, FLOOR),
         solid("east wall", W - 32, 0, 32, FLOOR),
-        start(LAB, 536, FLOOR),
+        start(LAB, 570, FLOOR),
         door("rain_lab_entry", "Sandbox basement", 64, FLOOR, "central_hub_complex", "rain_lab_door"),
         prop("Directions", "workshop_slate_300", 372, 76, 344, 36, draw="Structure"),
-        sign("instructions", 544, 82, "Start with drizzle. Clear the sky to draw again.", 340),
+        sign("instructions", 544, 82, "Press the active switch again to clear the sky.", 340),
     ]
     # Leave the top open to the sky. Both pictures sit above the travellers.
     for x, kind, title in [(340, "chalk_sketch", "Open to the rain"), (748, "chalk_portrait", "Under glass")]:
@@ -35,11 +35,22 @@ def spec():
             pieces.append(prop("Slate support", "western_post", post - 11, 366, 22, FLOOR - 366, draw="Structure"))
         pieces.append(prop(title, kind, x - 180, 164, 360, 208, id=kind, draw="Structure"))
         pieces.append(sign(kind, x, 130, title, 300))
-    for x, sky, label in [(310, "clear", "Clear and redraw"), (544, "drizzle", "Drizzle"), (778, "storm", "Storm")]:
-        pieces.append(sign(f"{sky} label", x, FLOOR - 100, label, 180))
-        pieces.append(entity("Switch", x - 12, FLOOR - 32, 24, 32, id=f"rain_lab_{sky}",
-                             name=label, prompt=label, action="ToggleFlag",
-                             on_activate=f"world.set_region weather_rain_lab {sky}"))
+    region = "weather_rain_lab"
+    for x, sky, label in [
+        (166, "clear", "Clear and redraw"),
+        (310, "drizzle", "Drizzle now"),
+        (442, "storm", "Storm now"),
+        (570, "drizzle_in", "Build drizzle"),
+        (730, "storm_in", "Build storm"),
+        (932, "storm_intro", "Lightning first"),
+    ]:
+        pieces.append(prop(f"{sky} plate", "workshop_slate_300", x - 62, FLOOR - 104, 124, 32, draw="Structure"))
+        pieces.append(sign(f"{sky} label", x, FLOOR - 100, label, 122))
+        pieces.append(entity("Switch", x - 12, FLOOR - 32, 24, 32, id=f"region.{region}.{sky}",
+                             name=label, prompt=label, action="ShowFlag",
+                             requires=f"world.region_is {region} {sky}",
+                             on_activate=f"world.set_region {region} clear",
+                             otherwise=f"world.set_region {region} {sky}"))
     return room(LAB, pieces, at=(196000, 0), size=(W, H), biome="lab", parallax_theme=LAB,
                 backdrop="hobford", title="Rain Lab", music="tech_bros_disruption",
                 zoom=1.80, view_lift=184, bg="#29374a", generator=GENERATOR)
