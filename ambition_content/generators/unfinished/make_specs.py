@@ -51,7 +51,7 @@ sys.path.insert(0, str(TOOL_SPECS))
 sys.path.insert(0, str(TOOL_SPECS / "gate_network"))
 sys.path.insert(0, str(HERE))
 
-from district_kit import WALL, WORLDS, door, edge, ensure_world, entity, ledge, make_rooms, resident, room, run, sign, solid, start  # noqa: E402
+from district_kit import WALL, WORLDS, door, edge, ensure_world, entity, ledge, make_rooms, prop, resident, room, run, sign, solid, start  # noqa: E402
 
 import gates  # noqa: E402
 from blurbs import BLURB  # noqa: E402
@@ -67,6 +67,7 @@ OFFICE = "unfinished_site_office"
 TOWN = "mara_town"
 TAVERN = "mara_tavern"
 LIGHT = "mara_light"
+UNDER = "mara_under_street"
 
 BG = "#C8CED8"
 MUSIC = "something_worth_building"
@@ -81,6 +82,7 @@ ROOMS_AT = {
     TOWN: ((4800, -384), (3600, 1152)),
     TAVERN: ((6000, -1104), (1280, 576)),
     LIGHT: ((8400, -768), (1600, 1536)),
+    UNDER: ((5400, 832), (2400, 512)),
 }
 
 #: The Staging Area (`targets/props/unfinished_props.py` draws to these).
@@ -193,6 +195,11 @@ def staging():
     return build(rid, e, "THE STAGING AREA", "unfinished")
 
 
+#: The top left of each drawing over the painter, and the flag that the painter sets.
+DRAWN = ((1664, 484), (1536, 404), (1376, 340))
+PAINTED = "world.flag_set unfinished_drawing_painted"
+
+
 def draft():
     rid = DRAFT
     w, h = ROOMS_AT[rid][1]
@@ -209,6 +216,14 @@ def draft():
         *[ledge(name, x0, top, x1 - x0) for name, x0, x1, top in INSPECTION_DECKS],
         resident("npc_unfinished_geppetto_tester", "unfinished_geppetto_tester", 830, 800, w=28, h=40),
         sign("draft_sign_idea", 1800, 820, "NOT YET BUILT. PLEASE DO NOT STAND ON THE IDEA.", 460),
+        # Three platforms that are a drawing until the painter paints them
+        # (`unfinished_painter`), and the first draft that they go up to.
+        *[part for n, (x, y) in enumerate(DRAWN) for part in (
+            prop(f"drawn_platform_{n}", "unfinished_platform_outline", x, y, 80, 24, present_when=f"not {PAINTED}"),
+            entity("BreakablePlatform", x, y, 80, 24, id=f"painted_platform_{n}", name=f"painted platform {n}", max_hp=9999.0, respawn="OnRoomReload",
+                   collision="OneWayUp", trigger="OnHit", look="unfinished_painted_platform", present_when=PAINTED))],
+        solid("first_draft", 1150, 300, 160, 32), chest("the first draft", "currency:80", 1210, 300),
+        sign("draft_sign_first", 1230, 210, "DRAFT 1. DO NOT READ.", 230),
         # The built corner at the east end.
         solid("built_corner", CORNER, FLOOR, w - CORNER, h - FLOOR),
         solid("east_wall", w - WALL, 0, WALL, FLOOR - 96),
@@ -303,6 +318,11 @@ def mara_town():
         # The Works.
         ledge("works_step", x0 - 96, g - 112, 80),
         ledge("works_deck", x0, g - 224, x1 - x0),
+        # The way under the street, and the plinth on its plinth.
+        door("mara_town_cellar_west", "under the street", 716, g, UNDER, "under_west"),
+        door("mara_town_cellar_east", "under the street", 2480, g, UNDER, "under_east"),
+        prop("plinth_on_a_plinth", "mara_plinths", 1164 - 46, g - 136, 92, 136),
+        sign("mara_sign_plinth", 1164, g - 166, "PLINTH, ON PLINTH", 190),
         door("mara_town_tavern_door", "into the Copper Cog", HOUSES[TAVERN_HOUSE] - 116, g, TAVERN, "mara_tavern_door"),
         # Everyone who lives here. Two who talk stand 56 to 110 apart and look
         # at each other (`overheard.ron`).
@@ -334,6 +354,23 @@ def mara_town():
         sign("mara_sign_works_why", (x0 + x1) // 2, g - 272, "WE DO NOT KNOW WHAT IT DOES.", 400),
     ]
     return build(rid, e, "MARA TOWN", "unfinished")
+
+
+def under_street():
+    """Under the street: where each gear's axle ends."""
+    rid = UNDER
+    w, h = ROOMS_AT[rid][1]
+    g = 448
+    e = [
+        solid("ground", 0, g, w, h - g), solid("roof", 0, 0, w, 32), solid("west_wall", 0, 32, WALL, g - 32), solid("east_wall", w - WALL, 32, WALL, g - 32),
+        door("under_west", "up to the street", 96, g, TOWN, "mara_town_cellar_west"), door("under_east", "up to the street", w - 150, g, TOWN, "mara_town_cellar_east"),
+        start(rid, 200, g),
+        *[ledge(f"axle_{n}", x - 64, g - up, 128) for n, (x, up) in enumerate(((420, 80), (620, 160), (980, 160), (1260, 80), (1560, 160), (1800, 224), (2050, 144)))],
+        resident("npc_mara_voss", "mara_voss_under", 1300, g, id="mara_voss_under"),
+        sign("under_sign_gears", 1300, g - 200, "GEARS, OTHER ENDS OF", 260), sign("under_sign_way", 300, g - 150, "THIS WAY UP", 160),
+        chest("the gear that was left over", "currency:60", 1800, g - 224),
+    ]
+    return build(rid, e, "UNDER THE STREET", "unfinished")
 
 
 def mayor(seat, x, floor, guest):
@@ -392,7 +429,7 @@ def mara_light():
     return build(rid, e, "THE LIGHT", "unfinished_void")
 
 
-ROOMS = (staging, draft, site_office, mara_town, mara_tavern, mara_light)
+ROOMS = (staging, draft, site_office, mara_town, mara_tavern, mara_light, under_street)
 
 
 def main(argv):

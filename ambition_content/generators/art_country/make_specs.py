@@ -202,9 +202,11 @@ def ultramarine_street():
         way("E", 0, "street_east", "to the gate square", "art_painters_plaza", "plaza_west", w, old=True),
         hole("street_sky", "from the roofs", 2000, 2128, 0, "art_ultramarine_roofs", "roofs_gap"),
         *house("ultramarine_a", 330, G), *house("ultramarine_cafe", 740, G, "THE ARTISTS' CAFE"),
-        *house("ultramarine_b", 1120, G), *house("ultramarine_gallery", 1610, G, "SALON OF THE REJECTED"), *house("ultramarine_a", 2240, G),
+        *house("ultramarine_b", 1120, G), *house("ultramarine_gallery", 1610, G, "SALON OF THE REJECTED"), *house("museum_front", 2270, G),
+        sign("museum_name", 2270, G - 290, "THE MUSEUM OF SUPERSEDED THINGS", 440), words("museum_rule", 2270, G, "ADMISSION: FREE, IN THIS VERSION", 170),
+        door("street_museum_door", "into the museum", 2270 - 24, G, "museum_first_gallery", "museum_front_door"),
         door("street_cafe_door", "into the artists' cafe", 740 - 24, G, "art_ultramarine_cafe", "cafe_door"),
-        *[art("lamp", x, G) for x in (540, 960, 1310, 1930, 2500)], art("tree_blossom", 2040, G), art("bench", 1960, G), art("tree_blossom", 110, G),
+        *[art("lamp", x, G) for x in (540, 960, 1310, 2640)], art("bench", 1905, G), art("tree_blossom", 110, G),
         # Over the street, from roof to roof.
         ledge("line_a", 1296, G - 400, 112), ledge("line_b", 1904, G - 384, 96),
         door("street_salon_door", "into the salon", 1610 - 24, G, "art_ultramarine_salon", "salon_door"),

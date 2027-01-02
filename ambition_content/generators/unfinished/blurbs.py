@@ -27,4 +27,7 @@ BLURB = {
     "mara_light": (
         "WHERE: the Light, east of Mara Town, over the void. WHEN: the light is lit all day.",
         "FACT: there is no sea."),
+    "mara_under_street": (
+        "WHERE: under the street of Mara Town. WHEN: whenever nobody is looking up.",
+        "FACT: each gear has an axle, and each axle has an end."),
 }

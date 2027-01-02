@@ -111,6 +111,7 @@ SCENERY = {
         mara("tavern_table", 560, 512),
         ("mara_tavern_bar", 744, 276),
     ],
+    "mara_under_street": [("mara_cellar", 1200 * n, 0, 2.0, f"cellar_{n}") for n in range(2)],
     "mara_light": [
         mara("light_beam", LIGHT_X, LIGHT_FLOOR - 886),
         mara("lighthouse", LIGHT_X, LIGHT_FLOOR),

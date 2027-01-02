@@ -85,6 +85,8 @@ def grand_hall(w, floor):
     yield prop("Studio threshold", "museum_shelf", mid - 40, floor - 12, 80, 12)
     yield door("museum_studio_door", "Curator's studio", mid - 24, floor,
                "art_curators_studio", "studio_museum_door")
+    yield door("museum_front_door", "to Ultramarine", mid - 144, floor,
+               "art_ultramarine_street", "street_museum_door")
     yield tour_stop(mid + 104, floor)
     yield resident("npc_geppetto", "art_museum_geppetto", mid + 104, floor, h=70)
     yield prop("Director's register", "museum_register", mid + 138, floor - 88, 64, 88)

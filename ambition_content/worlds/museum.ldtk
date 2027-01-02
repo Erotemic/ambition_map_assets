@@ -11,7 +11,7 @@
 	"iid": "ambition-museum-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 2116271,
+	"nextUid": 2116401,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "Free",
@@ -15526,6 +15526,41 @@
 								{ "__identifier": "target_zone", "__type": "String", "__value": "studio_museum_door", "__tile": null, "defUid": 3006, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["studio_museum_door"]
+								}] },
+								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "LoadingZone",
+							"__grid": [45,42],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFD166",
+							"__worldX": 720,
+							"__worldY": 480,
+							"iid": "LoadingZone-2116328",
+							"width": 48,
+							"height": 96,
+							"defUid": 2002,
+							"px": [720,672],
+							"fieldInstances": [
+								{ "__identifier": "id", "__type": "String", "__value": "museum_front_door", "__tile": null, "defUid": 3002, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["museum_front_door"]
+								}] },
+								{ "__identifier": "name", "__type": "String", "__value": "to Ultramarine", "__tile": null, "defUid": 3003, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["to Ultramarine"]
+								}] },
+								{ "__identifier": "activation", "__type": "String", "__value": "Door", "__tile": null, "defUid": 3004, "realEditorValues": [] },
+								{ "__identifier": "target_room", "__type": "String", "__value": "art_ultramarine_street", "__tile": null, "defUid": 3005, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["art_ultramarine_street"]
+								}] },
+								{ "__identifier": "target_zone", "__type": "String", "__value": "street_museum_door", "__tile": null, "defUid": 3006, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["street_museum_door"]
 								}] },
 								{ "__identifier": "bidirectional", "__type": "Bool", "__value": true, "__tile": null, "defUid": 3007, "realEditorValues": [] }
 							]
