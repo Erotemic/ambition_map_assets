@@ -113,7 +113,7 @@ def roost(kit):
 
 
 #: The people of Sedgemoot: who, the post and the far end of their round.
-PEOPLE = (("marsha_fenn", 2560, 2400), ("pete_bogge", 620, 820), ("sedge", 1990, 2120))
+PEOPLE = (("marsha_fenn", 2470, 2350), ("pete_bogge", 620, 820), ("sedge", 1990, 2120))
 
 
 def sedgemoot(kit):
@@ -126,8 +126,8 @@ def sedgemoot(kit):
         *[kit.ledge(f"boardwalk_{n}", x, g, wide) for n, (x, wide) in enumerate(walk)], kit.supports(960, g, 960, 80, rails=False),
         kit.unseen(kit.solid("west_end", 0, 0, 16, g)), kit.unseen(kit.solid("east_over", w - 16, 0, 16, g - 448)), kit.edge("sedgemoot_to_ferry", "east to Reed Ferry", w - 16, g, "fantasy_reed_ferry", "ferry_to_sedgemoot", h=448),
         kit.start(rid, w - 170, g),
-        kit.piece("hill_village_cottage", 2640, g - 212, name="Marsha's house"), kit.piece("hill_village_cottage", 2100, g - 212, name="the longhouse"), kit.piece("hill_village_cottage", 660, g - 212, name="Pete's house"),
-        kit.front(LONGHOUSE, 2216, g), art("fantasy_market_canopy", 2400, g, 198, 106), art("history_country_boat", 1500, g + 34, 176, 62), art("history_country_boat", 1080, g + 34, 176, 62, name="the other boat"),
+        kit.piece("hill_village_cottage", 2500, g - 212, name="Marsha's house"), kit.piece("hill_village_cottage", 2050, g - 212, name="the longhouse"), kit.piece("hill_village_cottage", 660, g - 212, name="Pete's house"),
+        kit.front(LONGHOUSE, 2166, g), art("fantasy_market_canopy", 2335, g, 198, 106), art("history_country_boat", 1500, g + 34, 176, 62), art("history_country_boat", 1080, g + 34, 176, 62, name="the other boat"),
         *[art("fantasy_moor_sedge", x, y, 126, 76, name=f"reeds {x}") for x, y in ((880, g), (1290, g + 60), (1720, g + 60), (1930, g), (500, g), (2930, g))],
         # Over the water, along the drying poles.
         *[kit.ledge(f"pole_walk_{n}", x, y, wide) for n, (x, y, wide) in enumerate(((1040, 640, 128), (1210, 576, 160), (1440, 512, 192), (1700, 576, 144)))], kit.supports(1040, 512, 804, 192, rails=False),
@@ -138,7 +138,7 @@ def sedgemoot(kit):
         kit.sign("sedgemoot_boat_sign", 1590, g - 64, "BOATS: ask. They are all Pete's.", 260), *kit.stake_board("sedgemoot_waymark", 2920, g, "SEDGEMOOT", "FEET DRY, MOSTLY"),
         kit.sign("sedgemoot_weir_sign", 358, g - 210, "THE WEIR: it was here first", 260),
     ]
-    return kit.kit_room(rid, e, at=ROOMS_AT[rid][0], size=(w, h), biome=kit.WOODS_LOOK, backdrop="forest_shared_floodplain", music=SUNDAY, bg="#98b8b3", title="SEDGEMOOT", generator=kit.GENERATOR, zoom=1.1)
+    return kit.kit_room(rid, e, at=ROOMS_AT[rid][0], size=(w, h), biome=kit.COUNTRY_LOOK, music=SUNDAY, bg="#98b8b3", title="SEDGEMOOT", generator=kit.GENERATOR, zoom=1.1)
 
 
 def _marks(kit, who, g, **at):
