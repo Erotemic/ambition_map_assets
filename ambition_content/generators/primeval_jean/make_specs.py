@@ -1,6 +1,7 @@
 """Build the house of Jean, Garrett's mother, west of the primeval trailhead.
 
-Four rooms: her garden, which meets the trailhead at its east edge, and behind
+Four rooms: her garden, which meets the trailhead at its east edge and the town
+(`generators/monroeville/`) at its west one, and behind
 the front door her kitchen, her parlour and her bedroom. She is a sauropod and
 she walks through all of the house, so each arch is 400 high, and a finch-sized
 door in the great door is the way in for a small visitor. Her day is
@@ -74,7 +75,8 @@ BEDROOM_ART = (
 
 def garden():
     return room(GARDEN, [
-        solid("ground", 0, GROUND, W, H - GROUND), solid("sky", 0, 0, W, 16), solid("west", 0, 16, 16, GROUND - 16),
+        solid("ground", 0, GROUND, W, H - GROUND), solid("sky", 0, 0, W, 16),
+        edge("jeans_garden_west", "to Monroeville", 0, GROUND, "monroeville_street", "street_to_garden", open_from=16),
         *(piece(kind, x + HOUSE, y) for kind, x, y in GARDEN_ART), piece("jean_garden_fence", 150, 326),
         *(ledge(f"cabbage {i}", x + HOUSE, y, w) for i, (x, y, w) in enumerate(CABBAGES)), ledge("window sill", SILL[0] + HOUSE, *SILL[1:]),
         start(GARDEN, W - 120, GROUND),

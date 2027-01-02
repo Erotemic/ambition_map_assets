@@ -200,8 +200,12 @@ FLATS = {
     "cliff_block_0_1": (1, "green", "clay", ("tinsmith",), (("work_bench", 200, 0, 112, 44), ("pans", 176, 96, 104, 62), ("palm", 360, 0, 44, 84))),
     "cliff_block_0_2": (-1, "green", "paper", ("shopkeeper",), (("papers", 200, 0, 44, 60), ("bench", 280, 0, 96, 36), ("palm", 420, 0, 44, 84))),
     "cliff_block_1_0": (-1, "blue", "public", ("merritt",), (("tack_box", 200, 0, 48, 64), ("tack_box", 254, 0, 48, 64), ("bench", 340, 0, 96, 36))),
-    "ward_1_upper_house": (-1, "red", "paper", ("bookseller",), (("papers", 200, 0, 44, 60), ("papers", 252, 0, 44, 60), ("papers", 304, 0, 44, 60), ("desk", 370, 0, 128, 44))),
-    "rail_workers_house": (1, "green", "clay", ("potter",), (("wheel", 210, 0, 50, 46), ("pots", 290, 0, 96, 100), ("wash_tub", 410, 0, 52, 40))),
+    "ward_1_upper_house": (-1, "red", "paper", ("bookseller", "mrs_mangle"), (("papers", 420, 0, 44, 60), ("papers", 470, 0, 44, 60), ("papers", 520, 0, 44, 60))),
+    "rail_workers_house": (1, "green", "clay", ("potter", "ballast", "finn_plate"), (("wheel", 470, 0, 50, 46), ("pots", 526, 0, 96, 100))),
+    "cliff_block_1_1": (-1, "green", "clay", ("penny_black", "wick_tallow"), (("letter_boxes", 410, 58, 88, 60), ("lantern", 530, 0, 18, 36))),
+    "cliff_block_1_2": (1, "red", "paper", ("verdi_gris", "flo_sluice"), (("pans", 400, 96, 104, 62), ("work_bench", 400, 0, 112, 44), ("bucket", 530, 0, 18, 22))),
+    "cliff_block_2_0": (1, "green", "public", ("shammy", "otis_downes"), (("wash_tub", 410, 0, 52, 40), ("tall_clock", 490, 0, 28, 92), ("umbrellas", 540, 0, 24, 46))),
+    "cliff_block_2_2": (1, "blue", "clay", ("corbel_stone", "colonel_prospect"), (("stone_head", 400, 0, 40, 56), ("desk", 460, 0, 128, 44), ("desk_things", 498, 44, 52, 26))),
 }
 FLAT_BAYS = 4
 FLAT_W = 2 * 16 + BAY * FLAT_BAYS

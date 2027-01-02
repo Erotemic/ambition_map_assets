@@ -20,7 +20,6 @@ each of its awnings, balconies and cornices (`pieces.json`, which
 """
 from __future__ import annotations
 
-import json
 import sys
 import tempfile
 from pathlib import Path
@@ -32,11 +31,12 @@ SPEC_OUT.mkdir(exist_ok=True)
 sys.path.insert(0, str(TOOL_ROOT / "specs"))
 
 from district_kit import WALL, WORLDS, door, edge, entity, ledge, make_rooms, prop, room, run, sign, solid, start, supports  # noqa: E402
-from district_scenery import body_box, piece, pixels_per_unit  # noqa: E402
+from town_kit import Town, chest, scaled, spot, unseen, words  # noqa: E402
 
 WORLD = WORLDS / "art.ldtk"
 GENERATOR = "game/ambition_map_assets/ambition_content/generators/art_country/make_specs.py"
-PIECES = json.loads((HERE / "pieces.json").read_text())
+TOWNS = Town(HERE / "pieces.json", "art_town", "art")
+art, house, lives, beds, evenings = TOWNS.art, TOWNS.house, TOWNS.lives, TOWNS.beds, TOWNS.evenings
 
 #: The world y of row 0, the height of a row, and the floor in a row.
 TOP, ROW, G = 176, 1024, 960
@@ -71,7 +71,12 @@ AT = {
 }
 #: The rooms inside the buildings. They are in the empty places of the map: a
 #: row under it makes each town smaller on the map page.
-INSIDE = {"art_ultramarine_cafe": (-5000, 400), "art_press_hall": (-1500, 6450), "art_sad_purple_clinic": (6300, 6450)}
+INSIDE = {
+    "art_ultramarine_cafe": (-5000, 400), "art_press_hall": (-1500, 6450), "art_sad_purple_clinic": (6300, 6450),
+    "art_ultramarine_salon": (-6650, 400), "art_lawn_green_house": (-4450, 5396), "art_orchard_farmhouse": (-6100, 5396),
+    "art_press_books": (5800, 7092), "art_crimson_stage": (3400, 7092), "art_chartreuse_factory": (9650, 366),
+    "art_alabaster_cathedral": (9650, 1200), "art_umber_shop": (10050, 4560),
+}
 IN_W, IN_H, IN_G = 1600, 640, 576
 
 CITY, LAWN, STONE, VIOLET, BRICK, LEAF = "art_city", "art_lawn", "art_marble", "art_violet", "art_crimson", "art_umber"
@@ -103,42 +108,9 @@ LOOK = {
 # ---------------------------------------------------------------- the parts
 
 
-def unseen(line):
-    """A block that the art draws: it draws nothing itself."""
-    return line.replace("fields: ( ", 'fields: ( color: "#00000000", ', 1)
-
-
-def art(kind, x, y, n=0):
-    """A piece of a town with the middle of its foot at `x`, `y`."""
-    x0, y0, _x1, _y1 = PIECES[kind]["frame"]
-    return piece(f"art_town_{kind}", x + x0, y + y0, name=f"{kind}_{n or round(x)}")
-
-
-def house(kind, x, floor, name=""):
-    """A building: its picture, its walks, and the name on its board."""
-    e = [art(kind, x, floor)]
-    for i, (a, b, up) in enumerate(PIECES[kind]["walks"]):
-        x0, x1 = -(-(x + a) // 16) * 16, (x + b) // 16 * 16
-        e.append(unseen(ledge(f"{kind}_{round(x)}_walk_{i}", x0, floor - up, x1 - x0)))
-    if name:
-        # The board is on the side that the first balcony is not on.
-        half = PIECES[kind]["frame"][2] - 32
-        side = -1 if PIECES[kind]["walks"][0][0] < 0 else 1
-        e.append(sign(f"{kind}_name", round(x + side * (half + 12) / 2), floor - 156, name, half - 20))
-    return e
-
-
-def words(name, x, floor, text, up=250):
-    return sign(name, round(x), floor - up, text, max(160, min(640, len(text) * 10)))
-
-
 def post(x, floor, west, east):
     """A road sign: the way west on the upper board, the way east below."""
     return [art("fingerpost", x, floor), sign(f"post_{round(x)}_west", round(x - 46), floor - 140, west, 104), sign(f"post_{round(x)}_east", round(x + 46), floor - 106, east, 104)]
-
-
-def chest(name, reward, x, floor):
-    return entity("ChestSpawn", x - 38, floor - 58, 76, 58, name=name, reward=reward)
 
 
 BOX = {"doodle_imp": (32, 42), "ink_wisp": (36, 44), "origami_bird": (36, 30), "brush_knight": (56, 84), "living_statue": (110, 150),
@@ -230,11 +202,13 @@ def ultramarine_street():
         way("E", 0, "street_east", "to the gate square", "art_painters_plaza", "plaza_west", w, old=True),
         hole("street_sky", "from the roofs", 2000, 2128, 0, "art_ultramarine_roofs", "roofs_gap"),
         *house("ultramarine_a", 330, G), *house("ultramarine_cafe", 740, G, "THE ARTISTS' CAFE"),
-        *house("ultramarine_b", 1120, G), *house("ultramarine_salon", 1610, G, "SALON OF THE REJECTED"), *house("ultramarine_a", 2240, G),
+        *house("ultramarine_b", 1120, G), *house("ultramarine_gallery", 1610, G, "SALON OF THE REJECTED"), *house("ultramarine_a", 2240, G),
         door("street_cafe_door", "into the artists' cafe", 740 - 24, G, "art_ultramarine_cafe", "cafe_door"),
         *[art("lamp", x, G) for x in (540, 960, 1310, 1930, 2500)], art("tree_blossom", 2040, G), art("bench", 1960, G), art("tree_blossom", 110, G),
         # Over the street, from roof to roof.
         ledge("line_a", 1296, G - 400, 112), ledge("line_b", 1904, G - 384, 96),
+        door("street_salon_door", "into the salon", 1610 - 24, G, "art_ultramarine_salon", "salon_door"),
+        *lives("basketch", 2380, G, 2460), *lives("gertrude_stain", 1500, G, 1740), *lives("salvador_dolly", 1180, G, 1030),
         start(rid, 2640, G),
         words("street_salon", 1610, G, "TODAY: EVERYTHING THE GALLERIES SENT BACK", 464),
         words("street_east_sign", 2590, G, "TO THE GATE SQUARE", 200),
@@ -322,10 +296,13 @@ def lawn_green():
         way("W", 0, "lawn_west", "to the shore road", "art_phthalo_shore", "shore_lawn", w),
         way("E", 0, "lawn_east", "to the Great Lawn", "art_great_lawn", "great_lawn_west", w),
         hole("lawn_gap", "down to the orchard", *gap, ROW - 16, "art_yellow_orchard", "orchard_sky"),
-        *house("lawngreen_a", 360, G), *house("lawngreen_b", 820, G), *house("lawngreen_a", 1270, G), *house("lawngreen_b", 2180, G),
+        *house("lawngreen_a", 360, G), *house("lawngreen_home", 820, G), *house("lawngreen_a", 1270, G), *house("lawngreen_b", 2180, G),
         *[art("tree_apple", x, G) for x in (140, 1040, 2460)], art("tree_blossom", 590, G), art("tree_blossom", 1560, G), art("sunflowers", 1090, G), art("sunflowers", 1690, G), art("sunflowers", 2600, G),
         art("bench", 600, G), art("lamp", 1480, G), art("lamp", 1960, G),
         ledge("hedge_a", 528, G - 224, 96), ledge("hedge_b", 1056, G - 240, 64), ledge("hedge_c", 1456, G - 224, 96), ledge("hedge_d", 1616, G - 272, 96), ledge("hedge_e", 1808, G - 304, 112),
+        door("lawn_house_door", "into Frida's house", 820 - 24, G, "art_lawn_green_house", "lawn_house_inside"),
+        art("bench", 1400, G), prop("easel_rob", "art_easel", 2340, G - 88, 64, 88), prop("easel_t71", "art_easel", 2540, G - 88, 64, 88), prop("fanny_pots", "art_paint_pots", 1220, G - 48, 72, 48),
+        *lives("frida_collage", 700, G, 930), *lives("fanny_rabble", 1180, G, 1330), *lives("rob_boss", 2300, G, 2420, h=74), *lives("t71", 2500, G, 2640, h=74), *lives("ndr115", 2080, G, 1980, h=69),
         start(rid, 120, G),
         words("lawn_sign", 820, G, "LAWN GREEN: please walk on everything", 400),
         words("lawn_judged", 1620, G, "THIS LAWN WAS PAINTED. IT STILL CAME SECOND.", 350),
@@ -380,6 +357,8 @@ def yellow_orchard():
         *[art("wheat", x, f1) for x in (1000, 1256, 1512, 1768, 2024)], *[art("sunflowers", x, f1) for x in (140, 2240)], art("tree_gold", 2440, f1),
         supports(1024, f1 - 256, 1104, 256, rails=False),
         *[ledge(f"rack_{n}", x, y, 128) for n, (x, y) in enumerate(((1040, f1 - 64), (1216, f1 - 128), (1408, f1 - 192), (1600, f1 - 256), (1792, f1 - 192), (1984, f1 - 128)))],
+        door("orchard_farm_door", "into the farmhouse", 1060 - 24, f0, "art_orchard_farmhouse", "farmhouse_door"),
+        *lives("vincent_van_goat", 1580, f0, 1700), *lives("fran_millet", 2000, f0, 2090), *lives("clementine", 1380, f0, 1290), prop("easel_vincent", "art_easel", 1620, f0 - 88, 64, 88),
         start(rid, 2680, f0),
         enemy("doodle_imp", 1200, f1), enemy("doodle_imp", 1900, f1), enemy("origami_bird", 1660, f1 - 420),
         words("orchard_sign", 2220, f0, "YELLOW ORCHARD: grown, then painted, then grown", 480),
@@ -398,10 +377,12 @@ def chartreuse():
         *shell(rid, (("W", 0, True),), gaps=(gap,)),
         way("W", 0, "chartreuse_west", "to the resonant reach", "art_resonant_reach", "reach_east", w, old=True),
         hole("chartreuse_gap", "down into the marble canyon", *gap, ROW - 16, "art_marble_canyon", "canyon_sky"),
-        *house("chartreuse_club", 360, G), *house("chartreuse_factory", 850, G, "THE FACTORY"), *house("chartreuse_club", 1350, G), *house("chartreuse_factory", 2200, G, "THE WAR HALL"),
+        *house("chartreuse_club", 360, G), *house("chartreuse_works", 850, G, "THE FACTORY"), *house("chartreuse_club", 1350, G), *house("chartreuse_factory", 2200, G, "THE WAR HALL"),
         *[art("lamp", x, G) for x in (190, 560, 1160, 1540, 1830, 2540)],
         ledge("cable_a", 544, G - 384, 64), ledge("cable_b", 1136, G - 400, 80), ledge("cable_c", 1552, G - 352, 128), ledge("cable_d", 1744, G - 384, 128),
         prop("grand_piano", "art_grand_piano", 2580, G - 96, 128, 96),
+        door("chartreuse_factory_door", "into the Factory", 850 - 24, G, "art_chartreuse_factory", "factory_door"),
+        *lives("andy_warhorse", 720, G, 960), *lives("who_reed", 1330, G, 1230), *lives("john_kale", 2440, G, 2540), *lives("josephine_barker", 380, G, 480),
         start(rid, 120, G),
         words("chartreuse_sign", 360, G, "CHARTREUSE: quiet hours are from noon to one", 440),
         words("chartreuse_factory", 850, G, "FIFTEEN MINUTES. NO REFUNDS.", 440),
@@ -420,6 +401,8 @@ def alabaster():
         *house("cathedral", 620, G), *house("alabaster_a", 1210, G), *house("alabaster_b", 1900, G), *house("marble_arch", 2370, G),
         *house("marble_blocks", 1560, G), art("begun_statue", 1380, G), art("begun_statue", 2680, G), art("lamp", 1050, G), art("lamp", 2120, G),
         ledge("gantry_a", 1376, G - 384, 112), ledge("gantry_b", 1536, G - 432, 128), ledge("gantry_c", 2096, G - 400, 96),
+        door("cathedral_door", "into the cathedral", 620 - 24, G, "art_alabaster_cathedral", "cathedral_inside"),
+        *lives("antoni_gaudy", 740, G, 480, h=66), *lives("chip_ashlar", 1300, G, 1180), *lives("marge_inal", 2240, G, 2140),
         start(rid, 2600, G),
         words("alabaster_cathedral", 620, G, "TO THE GOD OF SMALL THINGS. Nearly done.", 190),
         words("alabaster_sign", 1900, G, "ALABASTER: every mistake is load-bearing", 560),
@@ -445,9 +428,13 @@ def marble_canyon():
         solid("mound_w", 480, f1 - 64, 240, 64), solid("mound_w2", 544, f1 - 128, 128, 64), solid("mound_e", 1024, f1 - 64, 240, 64), solid("mound_e2", 1072, f1 - 128, 128, 64),
         *[ledge(f"west_{n}", 704 if n % 2 == 0 else 560, f1 - 192 - 64 * n, 80) for n in range(13)],
         *[ledge(f"east_{n}", 960 if n % 2 == 0 else 1104, f1 - 192 - 64 * n, 80) for n in range(13)],
-        *house("marble_blocks", 260, f0), art("begun_statue", 440, f0), art("begun_statue", 1380, f0), *house("marble_blocks", 1420, f1), *house("marble_blocks", 200, f1),
+        *house("marble_blocks", 260, f0), art("begun_statue", 440, f0), art("begun_statue", 1380, f0), *house("marble_blocks", 1420, f1),
+        # The baker's cave is the low road's west end, under the rim.
+        prop("playdough_oven", "bakery_brick_oven", 336, f1 - 112, 112, 112), prop("playdough_table", "art_potters_wheel", 110, f1 - 64, 80, 64),
+        *lives("playdough", 260, f1, 190, brain="keeps_to_its_tasks"),
+        words("canyon_bakery", 250, f1, "BREAD (NEARLY)", 190),
         start(rid, 120, f0),
-        enemy("living_statue", 1420, f0), enemy("clay_golem", 380, f1), enemy("origami_bird", 860, f0 - 300), enemy("brush_knight", 1310, f1),
+        enemy("living_statue", 1420, f0), enemy("clay_golem", 1000, f1 - 64), enemy("origami_bird", 860, f0 - 300), enemy("brush_knight", 1310, f1),
         words("canyon_sign", 260, f0, "MARBLE CANYON: nobody carved this", 200),
         chest("a flawless block (sold)", "currency:90", 1500, f0),
     ]
@@ -489,6 +476,7 @@ def sad_purple():
         *[art("gravestones", x, G) for x in (1760, 2040)], art("tree_purple", 1900, G), art("tree_purple", 2210, G), art("tree_purple", 480, G), art("bench", 1900, G),
         *[art("lamp", x, G) for x in (150, 870, 1340, 2660)],
         ledge("wake_a", 448, G - 384, 64), ledge("wake_b", 832, G - 400, 96), ledge("wake_c", 1312, G - 352, 64),
+        *lives("friedrich_niche", 1400, G, 1300), spot("art_immanuel_cant_walk", 2300, G), *lives("mort_tise", 760, G, 560), *lives("ella_gee", 1980, G, 2120),
         start(rid, 120, G),
         words("purple_sign", 660, G, "SAD PURPLE: it is allowed to be", 560),
         words("purple_clinic", 1120, G, "DOCTORS OF PHILOSOPHY. No rashes.", 460),
@@ -513,10 +501,12 @@ def press_row():
         way("W", 0, "press_west", "to the story stacks", "art_story_stacks", "stacks_east", w, old=True),
         way("E", 0, "press_east", "to the Umber road", "art_umber_road", "umber_road_west", w),
         hole("press_ladder", "up to the amphitheatre", *TRAP, 0, "art_amphitheatre", "amphi_ladder"),
-        *house("offwhite_books", 300, G), *house("offwhite_press", 1240, G, "ASSOCIATIVE"), *house("offwhite_rival", 1760, G, "COMMUTATIVE"), *house("offwhite_books", 2200, G),
+        *house("offwhite_bookshop", 300, G), *house("offwhite_press", 1240, G, "ASSOCIATIVE"), *house("offwhite_rival", 1760, G, "COMMUTATIVE"), *house("offwhite_books", 2200, G),
         door("press_hall_door", "into the press hall", 1240 - 24, G, "art_press_hall", "hall_door"),
         *[art("lamp", x, G) for x in (110, 620, 1540, 2400)], art("news_stand", 520, G), art("news_stand", 2560, G), art("bench", 720, G),
         ledge("wire_a", 1488, G - 384, 96), ledge("wire_b", 1936, G - 400, 112), ledge("wire_c", 448, G - 272, 128),
+        door("press_books_door", "into the bookshop", 300 - 24, G, "art_press_books", "books_door"),
+        *lives("ada_paren", 1100, G, 1360), *lives("ann_abel", 1680, G, 1860), *lives("scoop", 620, G, 800),
         start(rid, 120, G),
         words("press_motto", 1240, G, "The facts remain the same, regardless of how we group them.", 450),
         words("press_rival_motto", 1760, G, "News for your community. In some order.", 600),
@@ -563,6 +553,9 @@ def umber():
         art("tree_umber", 130, G), art("tree_umber", 990, G), art("tree_umber", 1440, G), art("tree_umber", 1850, G), art("tree_umber", 2290, G),
         *[art("lamp", x, G) for x in (520, 1010, 1420)], art("bench", 540, G),
         ledge("loft_a", 480, G - 240, 64), ledge("loft_b", 960, G - 352, 112), ledge("loft_c", 1792, G - 240, 96),
+        door("umber_shop_door", "into the shop", 760 - 24, G, "art_umber_shop", "shop_door"),
+        *lives("matt_bevel", 660, G, 860), *lives("sienna_rawlings", 1120, G, 1320), *lives("char_cole", 2200, G, 2120),
+        *[scaled("incidental_camp_firewood_pile", x, G, 44) for x in (2270,)],
         start(rid, 120, G),
         words("umber_sign", 1230, G, "UMBER: last town before the trees", 520),
         chest("a tin of good brown", "currency:60", 1230, G - 320),
@@ -643,6 +636,8 @@ def crimson():
         sign("crimson_marquee", 1160, G - 216, "THE PICTURE PALACE: now showing", 320),
         *[art("lamp", x, G) for x in (430, 880, 1420, 1800, 2460)], art("cypress", 1790, G), art("cypress", 2560, G), art("bench", 860, G),
         ledge("rig_a", 432, G - 384, 64), ledge("rig_b", 800, G - 432, 96), ledge("rig_c", 1408, G - 368, 80), ledge("rig_d", 1776, G - 288, 96),
+        door("crimson_stage_door", "onto Stage 4", 2140 - 24, G, "art_crimson_stage", "stage_door"),
+        *lives("tommy_wiseowl", 2020, G, 2280), *lives("wanda_drobe", 760, G, 900), *lives("rhubarb", 1360, G, 1500),
         start(rid, 120, G),
         words("crimson_sign", 620, G, "CRIMSON: everybody here is somebody's extra", 590),
         words("crimson_stage", 2140, G, "STAGE 4: THE ROOM (it is about a room)", 390),
@@ -682,13 +677,6 @@ def _inside(rid, e, title, out_zone, out_name, to_room, to_zone, *, biome, backd
     return rid, room(rid, e, at=INSIDE[rid], size=(IN_W, IN_H), biome=biome, backdrop=backdrop, music=music, bg=bg, title=title, generator=GENERATOR, zoom=1.15, view_lift=60)
 
 
-def scaled(kind, x, floor, high, n=0):
-    """An existing prop, `high` tall, its foot on `floor`."""
-    _x, _y, bw, bh = body_box(kind)
-    w = bw * high / bh
-    return prop(f"{kind}_{n or round(x)}", kind, round(x - w / 2), floor - high, round(w), high)
-
-
 def cafe():
     g = IN_G
     e = [
@@ -696,6 +684,7 @@ def cafe():
         scaled("math_cafe_shelf", 1120, g - 96, 80), scaled("math_cafe_counter", 1120, g, 60),
         scaled("art_easel", 300, g, 88), scaled("tavern_upright_piano", 1440, g, 76), *[scaled("household_floor_lamp", x, g, 90) for x in (570, 860)],
         ledge("balcony", 320, g - 128, 448), ledge("balcony_step", 800, g - 64, 96), scaled("art_easel_fruit", 420, g - 128, 88), scaled("art_easel_block", 560, g - 128, 88),
+        *lives("remy", 1020, g, 880, brain="keeps_to_its_tasks"),
         sign("cafe_sign", 1120, g - 290, "WE TAKE PAINTINGS. WE PREFER MONEY.", 400),
         sign("cafe_wall", 560, g - 270, "TONIGHT: ANONYMOUS CARTOONS, SIGNED", 400),
         chest("an unpaid bill", "currency:30", 700, g - 128),
@@ -722,7 +711,8 @@ def clinic():
     g = IN_G
     e = [
         scaled("eureka_patent_counter", 420, g, 64), scaled("eureka_patent_coat_stand", 260, g, 92), *[scaled("court_bench", x, g, 46) for x in (640, 820)],
-        scaled("eureka_patent_cabinets", 1040, g, 110), scaled("business_records_desk", 1240, g, 52), scaled("lodging_futon_indigo", 1430, g, 40),
+        scaled("eureka_patent_cabinets", 1040, g, 110), *lives("immanuel_cant", 340, g, 480), spot("art_immanuel_cant_evening", 560, g),
+        *beds(("friedrich_niche", "immanuel_cant", "mort_tise", "ella_gee"), 1130, g, 112), *evenings(("friedrich_niche", "mort_tise", "ella_gee"), 640, g, 120),
         scaled("art_library_book_shelves", 1180, g - 192, 96), ledge("gallery_step", 912, g - 64, 80), ledge("gallery_step_b", 976, g - 128, 80), ledge("gallery", 1072, g - 192, 400),
         sign("clinic_hours", 420, g - 250, "RECEPTION: how do you know you are next?", 420),
         sign("clinic_doors", 880, g - 290, "1 DOUBT   2 DUTY   3 BEING   4 CONTRADICTIONS (and not)", 560),
@@ -733,8 +723,140 @@ def clinic():
                    biome="art_violet", backdrop="interior_waiting_room", music="between_objectives", bg="#3C3058")
 
 
+def salon():
+    """The Salon of the Rejected: two floors of pictures, and the painters who
+    sleep behind them."""
+    g, people = IN_G, ("basketch", "salvador_dolly", "gertrude_stain", "piet_mondriangle")
+    e = [
+        *[scaled(kind, x, g, 88) for kind, x in (("art_easel", 300), ("art_easel_fruit", 420), ("art_easel_block", 540), ("art_easel_fruit_begun", 660))],
+        ledge("hang_step", 224, g - 64, 80), ledge("hang_step_b", 304, g - 128, 80), ledge("hang", 400, g - 192, 560), ledge("hang_step_c", 976, g - 128, 80), ledge("hang_step_d", 1040, g - 64, 80),
+        *[scaled(kind, x, g - 192, 88) for kind, x in (("art_easel_fruit_begun", 470), ("art_easel", 600), ("art_easel_block", 740), ("art_easel_fruit", 880))],
+        scaled("art_garden_bust", 1080, g, 54), scaled("court_bench", 860, g, 46), scaled("household_floor_lamp", 980, g, 90),
+        *beds(people, 1120, g, 112), *evenings(people, 560, g, 90),
+        sign("salon_sign", 680, g - 350, "THE SALON OF THE REJECTED: every letter on display", 520),
+        sign("salon_letter_a", 1260, g - 250, "'We regret that the cow is upside down.'", 420),
+        sign("salon_letter_b", 1260, g - 210, "'It is the right way up.' (the painter)", 420),
+        chest("a returned deposit", "currency:50", 900, g - 192),
+    ]
+    return _inside("art_ultramarine_salon", e, "THE SALON OF THE REJECTED", "salon_door", "out to the street", "art_ultramarine_street", "street_salon_door",
+                   biome="art", backdrop="interior_sash_windows", music="artists_guild_chiaroscuro", bg="#3A3A5C")
+
+
+def lawn_green_house():
+    """Frida's house: a kitchen table that is a school, and a room at the back."""
+    g, people = IN_G, ("frida_collage", "fanny_rabble", "rob_boss")
+    e = [
+        *[scaled("math_cafe_table", x, g, 40) for x in (420, 540)], *[scaled("math_cafe_chair", x, g, 48) for x in (360, 480, 600)], scaled("math_cafe_shelf", 260, g - 96, 80),
+        scaled("art_easel_fruit_begun", 720, g, 88), scaled("art_easel", 820, g, 88), scaled("household_floor_lamp", 650, g, 90), scaled("art_paint_pots", 900, g, 44),
+        ledge("loft_step", 944, g - 64, 80), ledge("loft_step_b", 864, g - 128, 80), ledge("loft", 352, g - 192, 512), scaled("art_library_book_shelves", 460, g - 192, 96), scaled("art_costume_trunk", 640, g - 192, 56),
+        *beds(people, 1050, g, 116),
+        *evenings((*people, "t71", "ndr115"), 400, g, 110), spot("art_t71_night", 1450, g), spot("art_ndr115_night", 1400, g),
+        sign("house_sign", 480, g - 260, "THURSDAY: DRAW YOURSELF. THEN SUPPER.", 420),
+        sign("house_rule", 1200, g - 220, "WHOEVER IS LAST IN FEEDS THE PARROT", 400),
+        chest("the supper fund", "currency:40", 780, g - 192),
+    ]
+    return _inside("art_lawn_green_house", e, "FRIDA'S HOUSE", "lawn_house_inside", "out to the lawn", "art_lawn_green", "lawn_house_door",
+                   biome="art", backdrop="interior_domestic_room", music="a_possible_morning", bg="#4A5A3C")
+
+
+def farmhouse():
+    g, people = IN_G, ("vincent_van_goat", "fran_millet", "clementine")
+    e = [
+        scaled("math_cafe_table", 460, g, 40), *[scaled("math_cafe_chair", x, g, 48) for x in (390, 530)], *[scaled("fracture_stave_barrel", x, g, 60) for x in (260, 760)], scaled("art_fruit_stand", 640, g, 72),
+        scaled("art_easel_fruit", 900, g, 88), scaled("household_floor_lamp", 980, g, 90),
+        ledge("store_step", 704, g - 64, 80), ledge("store_step_b", 784, g - 128, 80), ledge("store", 400, g - 192, 368), *[scaled("breakable_wood_crate", x, g - 192, 48) for x in (440, 500)], scaled("fracture_stave_barrel", 580, g - 192, 60),
+        *beds(people, 1080, g, 136), *evenings(people, 420, g, 110),
+        sign("farm_sign", 480, g - 330, "BOOTS OFF. PAINT OFF. THEN SOUP.", 360),
+        sign("farm_sale", 1240, g - 220, "PICTURES SOLD: 1", 240),
+        chest("egg money", "currency:40", 700, g - 192),
+    ]
+    return _inside("art_orchard_farmhouse", e, "THE FARMHOUSE", "farmhouse_door", "out to the orchard", "art_yellow_orchard", "orchard_farm_door",
+                   biome="art", backdrop="interior_timber_lodging", music="a_possible_morning", bg="#5A4428")
+
+
+def books():
+    """The bookshop of Press Row. Both of the editors lodge over it."""
+    g, people = IN_G, ("quentin_leaf", "ada_paren", "ann_abel", "scoop")
+    e = [
+        scaled("business_records_desk", 440, g, 52), *[scaled("art_book_tower", x, g, 150) for x in (230, 700)], *[scaled("art_library_book_shelves", x, g, 120) for x in (880,)],
+        ledge("stack_step", 560, g - 64, 80), ledge("stack_step_b", 640, g - 128, 80), ledge("stack", 736, g - 192, 448), *[scaled("art_library_book_shelves", x, g - 192, 96) for x in (820, 1010)],
+        ledge("stack_top", 480, g - 256, 224), scaled("art_lectern", 540, g - 256, 72),
+        *lives("quentin_leaf", 360, g, 620, brain="keeps_to_its_tasks"),
+        *beds(people, 1090, g, 116), *evenings(people, 460, g, 120),
+        sign("books_sign", 440, g - 160, "NEW, OLD, AND RETURNED", 300),
+        sign("books_larder", 1310, g - 130, "ADA'S SHELF / S'NNA SHELF", 300),
+        chest("a late fee", "currency:50", 660, g - 256),
+    ]
+    return _inside("art_press_books", e, "THE LAST PAGE BOOKSHOP", "books_door", "out to Press Row", "art_press_row", "press_books_door",
+                   biome="art_stacks", backdrop="interior_bookcases", music="graphite_and_rain", bg="#4A4038")
+
+
+def stage():
+    """Stage 4. The set is a room, and the people of the film live in it."""
+    g, people = IN_G, ("tommy_wiseowl", "wanda_drobe", "rhubarb")
+    e = [
+        scaled("art_film_camera", 300, g, 128), scaled("art_directors_chair", 400, g, 60), scaled("art_clapperboard", 220, g, 70), *[scaled("art_studio_light", x, g, 128) for x in (480, 1010)],
+        scaled("court_bench", 640, g, 46), scaled("household_table_lamp", 760, g, 44), scaled("household_floor_lamp", 560, g, 90), scaled("household_crt_tv_front", 860, g, 56), scaled("art_costume_trunk", 940, g, 56),
+        ledge("rig_step", 384, g - 64, 80), ledge("rig_step_b", 304, g - 128, 80), ledge("rig", 400, g - 192, 720),
+        *beds(people, 1070, g, 130), *evenings(people, 620, g, 110),
+        sign("stage_sign", 720, g - 290, "THE ROOM, scene 41: the sofa, again", 400),
+        sign("stage_marks", 640, g - 110, "SOFA: LEFT", 160), sign("stage_rule", 1230, g - 200, "CAST ASLEEP. PLEASE ACT QUIETLY.", 360),
+        chest("the lighting budget", "currency:70", 1070, g - 192),
+    ]
+    return _inside("art_crimson_stage", e, "STAGE 4", "stage_door", "out to Crimson", "art_crimson", "crimson_stage_door",
+                   biome="art", backdrop="interior_plaster_wall", music="eternal_cosmic", bg="#5A3438")
+
+
+def factory():
+    g, people = IN_G, ("andy_warhorse", "who_reed", "john_kale", "josephine_barker")
+    e = [
+        *[scaled("art_easel_fruit", x, g, 88) for x in (280, 370, 460, 550)],
+        ledge("line_step", 624, g - 64, 80), ledge("line_step_b", 704, g - 128, 80), ledge("line", 256, g - 192, 432), *[scaled("art_easel_fruit", x, g - 192, 88) for x in (300, 390, 480, 570)],
+        scaled("tavern_drum_kit", 840, g, 80), scaled("art_spotlight", 960, g, 110), scaled("art_metronome", 740, g, 50),
+        *beds(people, 1080, g, 118), *evenings(people, 460, g, 120),
+        sign("factory_sign", 420, g - 330, "FRUIT. FRUIT. FRUIT. FRUIT.", 300),
+        sign("factory_band", 840, g - 210, "REHEARSAL: ONE CHORD, ALL DAY", 300),
+        chest("fifteen minutes' pay", "currency:60", 640, g - 192),
+    ]
+    return _inside("art_chartreuse_factory", e, "THE FACTORY", "factory_door", "out to Chartreuse", "art_chartreuse", "chartreuse_factory_door",
+                   biome="art_resonance", backdrop="interior_enamel_wall", music="everything_is_fine_please_dance", bg="#3C4048")
+
+
+def cathedral():
+    """The nave of the cathedral to the God of Small Things. It is in use, and
+    its masons sleep in the aisle."""
+    g, people = IN_G, ("antoni_gaudy", "chip_ashlar", "marge_inal")
+    shelf_things = ("art_pigment_cyan", "art_pigment_magenta", "art_pigment_yellow", "art_forge_firing_pot", "fracture_glass_flask", "art_metronome")
+    e = [
+        *[ledge(f"niche_{i}", x, g - up, 96) for i, (x, up) in enumerate(((288, 64), (400, 128), (512, 192), (640, 256), (784, 256), (912, 192), (1024, 128)))],
+        *[scaled(kind, x, g - up, 24) for kind, (x, up) in zip(shelf_things, ((336, 64), (448, 128), (560, 192), (832, 256), (960, 192), (1072, 128)))],
+        *[scaled("court_bench", x, g, 46) for x in (480, 660, 840)], scaled("art_garden_bust", 300, g, 54), scaled("art_crane", 980, g, 150),
+        *beds(people, 1090, g, 132), *evenings(people, 420, g, 150),
+        sign("nave_sign", 740, g - 370, "FOR THE GOD OF SMALL THINGS: leave something", 460),
+        sign("nave_snail", 560, g - 226, "(the snail)", 120), sign("nave_rule", 1290, g - 180, "MASONS ASLEEP. NOT FOR CARVING.", 340),
+        chest("a thimble of silver", "currency:60", 690, g - 256),
+    ]
+    return _inside("art_alabaster_cathedral", e, "THE CATHEDRAL OF SMALL THINGS", "cathedral_inside", "out to Alabaster", "art_alabaster", "cathedral_door",
+                   biome="art_marble", backdrop="interior_vaulted_bays", music="something_worth_building", bg="#4C5470")
+
+
+def umber_shop():
+    g, people = IN_G, ("matt_bevel", "sienna_rawlings", "char_cole")
+    e = [
+        scaled("business_records_desk", 420, g, 52), *[scaled("art_paint_pots", x, g, 48) for x in (260, 560, 640)], *[scaled("art_easel", x, g, 88) for x in (740,)], scaled("art_potters_wheel", 860, g, 64), scaled("household_floor_lamp", 960, g, 90),
+        ledge("store_step", 704, g - 64, 80), ledge("store_step_b", 624, g - 128, 80), ledge("store", 240, g - 192, 368), *[scaled("fracture_olive_jar", x, g - 192, 48) for x in (280, 340, 400)], *[scaled("fracture_stave_barrel", x, g - 192, 56) for x in (470,)],
+        *beds(people, 1080, g, 136), *evenings(people, 440, g, 120),
+        sign("shop_sign", 420, g - 290, "BROWN, NUMBERS 1 TO 31", 300),
+        sign("shop_frame", 740, g - 130, "THE FRAME", 140), sign("shop_green", 1260, g - 200, "DO NOT EAT THE GREEN", 260),
+        chest("the blue drawer", "currency:80", 560, g - 192),
+    ]
+    return _inside("art_umber_shop", e, "PIGMENTS AND FRAMES", "shop_door", "out to Umber", "art_umber", "umber_shop_door",
+                   biome="art_umber", backdrop="interior_timber_workshop", music="morning_on_the_eaves", bg="#4A3424")
+
+
 ROOMS = (ultramarine_street, ultramarine_roofs, phthalo_shore, phthalo_lake, lawn_green, great_lawn, yellow_orchard, chartreuse, alabaster, marble_canyon,
-         silver_mountains, sad_purple, press_row, umber_road, umber, sap_green_forest, sap_green_deep, crimson_hills, crimson, midnight_black, cafe, press_hall, clinic)
+         silver_mountains, sad_purple, press_row, umber_road, umber, sap_green_forest, sap_green_deep, crimson_hills, crimson, midnight_black, cafe, press_hall, clinic,
+         salon, lawn_green_house, farmhouse, books, stage, factory, cathedral, umber_shop)
 
 
 def main(argv):

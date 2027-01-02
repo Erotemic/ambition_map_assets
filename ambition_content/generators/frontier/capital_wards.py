@@ -22,6 +22,7 @@ import json
 from pathlib import Path
 
 import capital_lobbies
+import capital_people
 import landforms
 from district_kit import WALL, door, entity, prop, room, sign, solid, start
 from rail_line import hidden
@@ -336,6 +337,13 @@ def ward(rid, spec):
     return (left, top, w, h), entities, paint, doors
 
 
+def stair_house(zone, label, center, floor, to_room, to_zone):
+    """A way with a stair house, as the street rooms of the capital have."""
+    return [prop(f"{zone}_house", "frontier_capital_loading_bay", center - 105, floor - 150, 210, 150),
+            entity("LoadingZone", center - 38, floor - 104, 76, 104, id=zone, name=label, activation="Door",
+                   presentation="SceneArt", target_room=to_room, target_zone=to_zone, bidirectional=True)]
+
+
 def lobby(entrance, ward_rid, ward_zone, at):
     rid = lobby_id(entrance)
     w, h, floor = LOBBY_W, LOBBY_H, LOBBY_FLOOR
@@ -345,6 +353,7 @@ def lobby(entrance, ward_rid, ward_zone, at):
         solid("east_wall", w - WALL, 0, WALL, floor),
         solid("ceiling", 0, 0, w, WALL),
         *capital_lobbies.furnish(rid),
+        *capital_people.of(rid),
         entity("LoadingZone", w // 2 - 38, floor - 104, 76, 104, id=f"{rid}_door", name="out to the street", activation="Door",
                presentation="SceneArt", target_room=ward_rid, target_zone=ward_zone, bidirectional=True),
         *capital_lobbies.way_to_flat(rid),
@@ -396,7 +405,7 @@ LINKS = [
 TOP_DOOR = (RAIL_WORKERS, "rail_workers_heights", 10060, -686, "frontier_capital_heights", "heights_rail_workers", "up to the Civic Heights")
 #: The ladder from the arcade's street down to the desert road, and its zone
 #: on the belt.
-DESERT_LADDER = (LOWER_WARDS, "lower_wards_desert", -3480, "frontier_belt", "frontier_capital_desert_ladder", "down to the desert road")
+DESERT_LADDER = (LOWER_WARDS, "lower_wards_desert", -3538, "frontier_belt", "frontier_capital_desert_ladder", "down to the desert road")
 
 
 def rooms(generator, market_door):
@@ -426,11 +435,12 @@ def rooms(generator, market_door):
                 entities.append(door(zone, name, x, floor, to_room, to_zone))
         if rid == TOP_DOOR[0]:
             _, zone, x, y, *way = TOP_DOOR
-            entities.append(door(zone, way[2], x - left, round(top - y), way[0], way[1]))
+            entities += stair_house(zone, way[2], x - left + 24, round(top - y), way[0], way[1])
         if rid == DESERT_LADDER[0]:
             _, zone, x, to_room, to_zone, name = DESERT_LADDER
             floor = round(top - GROUPS["arcade-commercial-row"]["ground_elevation"])
-            entities.append(door(zone, name, x - left - 24, floor, to_room, to_zone))
+            entities += stair_house(zone, name, x - left, floor, to_room, to_zone)
+        entities += capital_people.of(rid)
         yield rid, room(rid, entities, at=(CITY_AT[0] + left, CITY_AT[1] - TOP), size=(w, h), biome="frontier", music="leaden_saddle",
                         bg="#634852", title=spec["title"], generator=generator, zoom=2.1,
                         extra='backdrop: "frontier_capital",' + paint_climbable(paint) if paint else 'backdrop: "frontier_capital",')

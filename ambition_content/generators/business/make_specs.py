@@ -78,7 +78,14 @@ RECORDS = "business_records_processing"
 COLLEGE = "business_college_lecture_hall"
 
 BG = "#2A2438"
+#: The track of a district, for the rooms of the modules that draw it. The
+#: plaza, the supply rooms and the exchange keep the first one.
 MUSIC = "series_a_bloodbath"
+DISTRICT_MUSIC = {
+    **dict.fromkeys(associates.ROOMS_AT, "iron_toccata"),
+    **dict.fromkeys(slop.ROOMS_AT, "phrygian_furnace"),
+    **dict.fromkeys(write_off.ROOMS_AT, "the_fire_escape"),
+}
 
 #: Each room: where it is on the flat map, and its size. The plaza and
 #: Records are side by side, their floors at one height where they join;
@@ -136,7 +143,7 @@ OPEN_WINDOWS = (associates.LOBBY, associates.OFFICES, COLLEGE, "business_trading
 def build(rid, e, title, biome="business", extra=""):
     at, size = ROOMS_AT[rid]
     words = blurb(rid, size[0] // 2) if rid in BLURB else []
-    text = room(rid, scenery(rid) + e + words, at=at, size=size, biome=biome, music=MUSIC, bg=BG, title=title,
+    text = room(rid, scenery(rid) + e + words, at=at, size=size, biome=biome, music=DISTRICT_MUSIC.get(rid, MUSIC), bg=BG, title=title,
                 generator=GENERATOR,
                 backdrop="business" if rid in OPEN_WINDOWS else None, extra=extra)
     return rid, text

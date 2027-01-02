@@ -11,7 +11,7 @@ The world file is `authority.ldtk`. The gate (address LEGAL, the one
 address every terminal posts) stands in the Concourse. The Concourse and the Plaza join by an edge; the Manifest
 Office is a room you go into, so its way in is a door:
 
- [ the Concourse ] ==== [ Authority Plaza ]
+ [ the Concourse ] ==== [ Authority Plaza ] ==== the old street (`generators/goodhart/`)
    (the baggage              |
     hall below)            door
                       [ the Manifest Office ]
@@ -72,7 +72,7 @@ MUSIC = "terms_and_conditions"
 #: the Plaza are side by side, their floors at one height where they join;
 #: the Manifest Office is above the Plaza.
 ROOMS_AT = {
-    HOLDING: ((5008, -1600), (1200, 768)),
+    HOLDING: ((3200, -1700), (1200, 768)),
     CONCOURSE: ((0, 0), (2400, 1088)),
     PLAZA: ((2400, 0), (3040, 768)),
     OFFICE: ((3200, -800), (1600, 768)),
@@ -192,7 +192,9 @@ def plaza():
     e = [
         solid("floor", 0, FLOOR, w, h - FLOOR),
         solid("west_wall", 0, 0, WALL, FLOOR - 96),
-        solid("east_wall", w - WALL, 0, WALL, FLOOR),
+        solid("east_wall", w - WALL, 0, WALL, FLOOR - 96),
+        edge("plaza_to_street", "to the old street", w - WALL, FLOOR, "goodhart_old_street", "street_to_plaza"),
+        sign("plaza_sign_street", w - 150, FLOOR - 142, "THE OLD CITY", 160),
         edge("plaza_to_concourse", "west, to the Concourse", 0, FLOOR, CONCOURSE, "concourse_to_plaza"),
         start(rid, 120, FLOOR),
         # The street passes under the clock stairs and the raised walk.

@@ -119,7 +119,10 @@ def carrier(id, name, look, w, a, b, speed):
 def yard():
     g, w, h = 704, 2112, 832
     e = [
-        floor(w, g, h), solid("west_cut", 0, 0, WALL, g),
+        floor(w, g, h), solid("west_cut", 0, 0, WALL, g - 96),
+        # The towns west of the mine (`generators/two_towns/`).
+        edge("mine_yard_to_town", "west to the town", 0, g, "study_east_town", "town_to_yard"),
+        sign("yard_town", 130, g - 130, "THE TOWN  ←", 190),
         solid("east_cut_head", w - WALL, 0, WALL, g - 112),
         edge("mine_yard_to_range", "east to the Eureka Test Range", w - WALL, g,
              "eureka_test_range", "range_to_mine", h=112),
