@@ -11,7 +11,7 @@
 	"iid": "ambition-intro-world",
 	"jsonVersion": "1.5.3",
 	"appBuildId": 473703,
-	"nextUid": 130439,
+	"nextUid": 130444,
 	"identifierStyle": "Free",
 	"toc": [],
 	"worldLayout": "GridVania",
@@ -12744,6 +12744,191 @@
 					"acceptFileTypes": null,
 					"tilesetUid": null,
 					"defaultOverride": { "id": "V_Int", "params": [0] },
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
+				}
+			]
+		},
+		{
+			"identifier": "SoundSource",
+			"uid": 130443,
+			"tags": [],
+			"exportToToc": false,
+			"allowOutOfBounds": true,
+			"doc": "A loop at the center of the box. Distances use room pixels.",
+			"tileOpacity": 1.0,
+			"lineOpacity": 1.0,
+			"fillOpacity": 0.08,
+			"hollow": false,
+			"color": "#45C6BD",
+			"renderMode": "Rectangle",
+			"showName": true,
+			"tilesetId": null,
+			"tileRenderMode": "FitInside",
+			"tileRect": null,
+			"uiTileRect": null,
+			"nineSliceBorders": [],
+			"maxCount": 0,
+			"limitScope": "PerLevel",
+			"limitBehavior": "MoveLastOne",
+			"pivotX": 0,
+			"pivotY": 0,
+			"tileId": null,
+			"width": 24,
+			"height": 24,
+			"resizableX": true,
+			"resizableY": true,
+			"minWidth": null,
+			"maxWidth": null,
+			"minHeight": null,
+			"maxHeight": null,
+			"keepAspectRatio": false,
+			"fieldDefs": [
+				{
+					"identifier": "cue",
+					"doc": null,
+					"__type": "String",
+					"uid": 130439,
+					"type": "F_String",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
+				},
+				{
+					"identifier": "full",
+					"doc": null,
+					"__type": "Float",
+					"uid": 130440,
+					"type": "F_Float",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": { "id": "V_Float", "params": [96.0] },
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
+				},
+				{
+					"identifier": "silent",
+					"doc": null,
+					"__type": "Float",
+					"uid": 130441,
+					"type": "F_Float",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": { "id": "V_Float", "params": [640.0] },
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefsEntityUid": null,
+					"allowedRefTags": [],
+					"exportToToc": false,
+					"searchable": true
+				},
+				{
+					"identifier": "gain",
+					"doc": null,
+					"__type": "Float",
+					"uid": 130442,
+					"type": "F_Float",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorDisplayScale": 1.0,
+					"editorDisplayColor": null,
+					"editorAlwaysShow": false,
+					"editorCutLongValues": true,
+					"editorShowInWorld": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"editorLinkStyle": "CurvedArrow",
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"tilesetUid": null,
+					"defaultOverride": { "id": "V_Float", "params": [1.0] },
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -32232,6 +32417,31 @@
 						},
 						{
 							"__identifier": "DebugLabel",
+							"__grid": [100,31],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 12896,
+							"__worldY": 3967,
+							"iid": "DebugLabel-129373",
+							"width": 1,
+							"height": 1,
+							"defUid": 2007,
+							"px": [1600,511],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "rusk_mill_wall", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["rusk_mill_wall"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [""]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
 							"__grid": [83,31],
 							"__pivot": [0,0],
 							"__tags": [],
@@ -32355,31 +32565,6 @@
 									"params": ["THE MILLSTREAM"]
 								}] },
 								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [100,31],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 12896,
-							"__worldY": 3967,
-							"iid": "DebugLabel-129373",
-							"width": 1,
-							"height": 1,
-							"defUid": 2007,
-							"px": [1600,511],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "rusk_mill_wall", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["rusk_mill_wall"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": [""]
-								}] }
 							]
 						}
 					]
@@ -33613,6 +33798,54 @@
 								"id": "V_String",
 								"params": ["intro_millstream_spawn"]
 							}] }]
+						},
+						{
+							"__identifier": "SoundSource",
+							"__grid": [122,26],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#45C6BD",
+							"__worldX": 13248,
+							"__worldY": 3884,
+							"iid": "SoundSource-130203",
+							"width": 24,
+							"height": 24,
+							"defUid": 130443,
+							"px": [1952,428],
+							"fieldInstances": [
+								{ "__identifier": "cue", "__type": "String", "__value": "ambient.water.river_loop", "__tile": null, "defUid": 130439, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["ambient.water.river_loop"]
+								}] },
+								{ "__identifier": "full", "__type": "Float", "__value": 130.0, "__tile": null, "defUid": 130440, "realEditorValues": [{ "id": "V_Float", "params": [130.0] }] },
+								{ "__identifier": "silent", "__type": "Float", "__value": 650.0, "__tile": null, "defUid": 130441, "realEditorValues": [{ "id": "V_Float", "params": [650.0] }] },
+								{ "__identifier": "gain", "__type": "Float", "__value": 0.42, "__tile": null, "defUid": 130442, "realEditorValues": [{ "id": "V_Float", "params": [0.42] }] }
+							]
+						},
+						{
+							"__identifier": "SoundSource",
+							"__grid": [122,26],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#45C6BD",
+							"__worldX": 13248,
+							"__worldY": 3884,
+							"iid": "SoundSource-130204",
+							"width": 24,
+							"height": 24,
+							"defUid": 130443,
+							"px": [1952,428],
+							"fieldInstances": [
+								{ "__identifier": "cue", "__type": "String", "__value": "ambient.machinery.hum_loop", "__tile": null, "defUid": 130439, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["ambient.machinery.hum_loop"]
+								}] },
+								{ "__identifier": "full", "__type": "Float", "__value": 70.0, "__tile": null, "defUid": 130440, "realEditorValues": [{ "id": "V_Float", "params": [70.0] }] },
+								{ "__identifier": "silent", "__type": "Float", "__value": 375.0, "__tile": null, "defUid": 130441, "realEditorValues": [{ "id": "V_Float", "params": [375.0] }] },
+								{ "__identifier": "gain", "__type": "Float", "__value": 0.24, "__tile": null, "defUid": 130442, "realEditorValues": [{ "id": "V_Float", "params": [0.24] }] }
+							]
 						}
 					]
 				},
@@ -78472,6 +78705,56 @@
 						},
 						{
 							"__identifier": "DebugLabel",
+							"__grid": [48,21],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 14460,
+							"__worldY": 863,
+							"iid": "DebugLabel-129376",
+							"width": 1,
+							"height": 1,
+							"defUid": 2007,
+							"px": [780,351],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "temper_hearth", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["temper_hearth"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [""]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
+							"__grid": [35,21],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#FFFFFF",
+							"__worldX": 14255,
+							"__worldY": 863,
+							"iid": "DebugLabel-129377",
+							"width": 1,
+							"height": 1,
+							"defUid": 2007,
+							"px": [575,351],
+							"fieldInstances": [
+								{ "__identifier": "name", "__type": "String", "__value": "temper_shelf", "__tile": null, "defUid": 3015, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["temper_shelf"]
+								}] },
+								{ "__identifier": "text", "__type": "String", "__value": "", "__tile": null, "defUid": 3016, "realEditorValues": [{
+									"id": "V_String",
+									"params": [""]
+								}] }
+							]
+						},
+						{
+							"__identifier": "DebugLabel",
 							"__grid": [52,13],
 							"__pivot": [0,0],
 							"__tags": [],
@@ -78520,56 +78803,6 @@
 									"params": ["Gate Goods"]
 								}] },
 								{ "__identifier": "category", "__type": "String", "__value": "Custom", "__tile": null, "defUid": 3017, "realEditorValues": [] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [48,21],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 14460,
-							"__worldY": 863,
-							"iid": "DebugLabel-129376",
-							"width": 1,
-							"height": 1,
-							"defUid": 2007,
-							"px": [780,351],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "temper_hearth", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["temper_hearth"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": [""]
-								}] }
-							]
-						},
-						{
-							"__identifier": "DebugLabel",
-							"__grid": [35,21],
-							"__pivot": [0,0],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#FFFFFF",
-							"__worldX": 14255,
-							"__worldY": 863,
-							"iid": "DebugLabel-129377",
-							"width": 1,
-							"height": 1,
-							"defUid": 2007,
-							"px": [575,351],
-							"fieldInstances": [
-								{ "__identifier": "name", "__type": "String", "__value": "temper_shelf", "__tile": null, "defUid": 3015, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["temper_shelf"]
-								}] },
-								{ "__identifier": "text", "__type": "String", "__value": "", "__tile": null, "defUid": 3016, "realEditorValues": [{
-									"id": "V_String",
-									"params": [""]
-								}] }
 							]
 						}
 					]
@@ -79411,6 +79644,30 @@
 								"id": "V_String",
 								"params": ["hobford_gate_goods_spawn"]
 							}] }]
+						},
+						{
+							"__identifier": "SoundSource",
+							"__grid": [50,17],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#45C6BD",
+							"__worldX": 14485,
+							"__worldY": 785,
+							"iid": "SoundSource-130202",
+							"width": 24,
+							"height": 24,
+							"defUid": 130443,
+							"px": [805,273],
+							"fieldInstances": [
+								{ "__identifier": "cue", "__type": "String", "__value": "ambient.fire.torch_loop", "__tile": null, "defUid": 130439, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["ambient.fire.torch_loop"]
+								}] },
+								{ "__identifier": "full", "__type": "Float", "__value": 76.0, "__tile": null, "defUid": 130440, "realEditorValues": [{ "id": "V_Float", "params": [76.0] }] },
+								{ "__identifier": "silent", "__type": "Float", "__value": 392.0, "__tile": null, "defUid": 130441, "realEditorValues": [{ "id": "V_Float", "params": [392.0] }] },
+								{ "__identifier": "gain", "__type": "Float", "__value": 0.45, "__tile": null, "defUid": 130442, "realEditorValues": [{ "id": "V_Float", "params": [0.45] }] }
+							]
 						}
 					]
 				},
@@ -87413,6 +87670,30 @@
 								"id": "V_String",
 								"params": ["millstream_mill_spawn"]
 							}] }]
+						},
+						{
+							"__identifier": "SoundSource",
+							"__grid": [57,15],
+							"__pivot": [0,0],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#45C6BD",
+							"__worldX": 15876,
+							"__worldY": 1234,
+							"iid": "SoundSource-130205",
+							"width": 24,
+							"height": 24,
+							"defUid": 130443,
+							"px": [916,242],
+							"fieldInstances": [
+								{ "__identifier": "cue", "__type": "String", "__value": "ambient.machinery.hum_loop", "__tile": null, "defUid": 130439, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["ambient.machinery.hum_loop"]
+								}] },
+								{ "__identifier": "full", "__type": "Float", "__value": 84.0, "__tile": null, "defUid": 130440, "realEditorValues": [{ "id": "V_Float", "params": [84.0] }] },
+								{ "__identifier": "silent", "__type": "Float", "__value": 535.0, "__tile": null, "defUid": 130441, "realEditorValues": [{ "id": "V_Float", "params": [535.0] }] },
+								{ "__identifier": "gain", "__type": "Float", "__value": 0.47, "__tile": null, "defUid": 130442, "realEditorValues": [{ "id": "V_Float", "params": [0.47] }] }
+							]
 						}
 					]
 				},
