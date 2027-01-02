@@ -61,12 +61,12 @@ if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
 from ambition_ldtk_tools.ldtk.paths import default_worlds_dir  # noqa: E402
-from ambition_ldtk_tools.area.structure import intgrid_ron, trestle  # noqa: E402
+from ambition_ldtk_tools.area.structure import intgrid_ron  # noqa: E402
 
 sys.path.insert(0, str(TOOL_SPECS))
 sys.path.insert(0, str(TOOL_SPECS / "gate_network"))
 from district_scenery import body_box, piece  # noqa: E402
-from district_kit import make_rooms, run, supports  # noqa: E402
+from district_kit import make_rooms, run  # noqa: E402
 import gates  # noqa: E402
 
 EVIL_LDTK = default_worlds_dir() / "evil.ldtk"
@@ -271,6 +271,20 @@ def standing(name, kind, x, floor):
 BAY_W, LAB_BAY = 320, (512, 448)
 
 
+#: How far the top of a corbel is under the top of its ledge, and how far it is
+#: from the ledge's end.
+CORBEL_DOWN, CORBEL_IN = 8, 6
+
+
+def held(name, x, y, w, look="corbel"):
+    """A ledge, and what holds it: a corbel of the wall under each end, or one
+    under the middle of a short ledge. `look`: "corbel", or the lab's "bracket"."""
+    kind = f"castle_ledge_{look}"
+    wide = body_box(kind)[2] / PROP_PX
+    at = [x + (w - wide) / 2] if w < 100 else [x + CORBEL_IN, x + w - CORBEL_IN - wide]
+    return [piece(kind, round(left), y + CORBEL_DOWN, name=f"{name}_{look}_{i}") for i, left in enumerate(at)] + [ledge(name, x, y, w)]
+
+
 def bays(kinds, stem="castle_bay"):
     """The wall behind a room: the bays `kinds`, side by side from its west
     end, each `BAY_W` wide. They touch, and go down past the floor."""
@@ -420,11 +434,11 @@ def gatehouse():
         hang("poster_obey", "castle_propaganda_poster_a", 800, floor - 112),
         hang("poster_papers", "castle_propaganda_poster_c", 1142, floor - 208),
         standing("searchlight_gate", "castle_searchlight", 1460, floor),
-        ledge("dais", 560, floor - 64, 192),
-        ledge("gallery_west_step", 752, floor - 112, 112),
-        ledge("gallery_west", 880, floor - 160, 224),
-        ledge("gallery_watch_step", 1104, floor - 208, 80),
-        ledge("gallery_east", 1200, floor - 256, 192),
+        *held("dais", 560, floor - 64, 192),
+        *held("gallery_west_step", 752, floor - 112, 112),
+        *held("gallery_west", 880, floor - 160, 224),
+        *held("gallery_watch_step", 1104, floor - 208, 80),
+        *held("gallery_east", 1200, floor - 256, 192),
         # The dead at the gate, a soldier on the dais and one on the gallery,
         # a dog, and a crawler under the far searchlight.
         soldier(rid, 1, 380, floor, ZOMBIE),
@@ -443,16 +457,7 @@ def gatehouse():
         lock_wall(f"{rid}_drain_mouth", pit_x, floor, pit_w, pit_d, f"world.flag_set {WAY_OUT_OPEN}", "the cracked floor over the old drain",
                   look="castle_cracked_floor"),
     ]
-    # The dais and the gallery stand on steel trestles; the gallery has a rail.
-    holes = ((pit_x, pit_x + pit_w), (s0, s1))
-    structure = [
-        *trestle(560, floor - 64, 192, floor, skip=holes),
-        *trestle(752, floor - 112, 112, floor, skip=holes),
-        *trestle(880, floor - 160, 224, floor, rails=True, skip=holes),
-        *trestle(1104, floor - 208, 80, floor, skip=holes),
-        *trestle(1200, floor - 256, 192, floor, rails=True, skip=holes),
-    ]
-    return rid, castle(rid, e, "Castle Godwin: the gatehouse.", music=GATEHOUSE_MUSIC, structure=structure)
+    return rid, castle(rid, e, "Castle Godwin: the gatehouse.", music=GATEHOUSE_MUSIC)
 
 
 def barracks():
@@ -486,7 +491,6 @@ def barracks():
               ledge(f"bunk_{i}_low", x, floor - 112, 224), ledge(f"bunk_{i}_high", x, floor - 224, 224)]
     e += [
         standing("lockers_west", "castle_locker_row", 160, floor),
-        supports(287, 591, 1362, 113),
         standing("mess_table", "castle_mess_table", 1250, floor),
         standing("lockers_east", "castle_locker_row", 1900, floor),
         # Beside the pillar that hangs in the middle of its bay.
@@ -494,8 +498,8 @@ def barracks():
         hang("wanted_barracks", "castle_wanted_poster", 2080, floor),
         hang("poster_obey_barracks", "castle_propaganda_poster_a", 2400, floor),
         ledge("barracks_footlocker", 288, floor - 64, 64),
-        ledge("barracks_bunk_walk_west", 656, floor - 112, 336),
-        ledge("barracks_bunk_walk_east", 1296, floor - 112, 336),
+        *held("barracks_bunk_walk_west", 656, floor - 112, 336),
+        *held("barracks_bunk_walk_east", 1296, floor - 112, 336),
     ]
     for i, x in enumerate((760, 1400, 2040)):
         e.append(solid(f"pillar_{i}", x, 48, 64, floor - 240))
@@ -538,21 +542,21 @@ def tower():
         # its foot.
         *wall_with_ways("west_wall", 0, 48, floor, (TOWER_FROM_BARRACKS, TOWER_FROM_CELLS)),
         *wall_with_ways("east_wall", w - WALL, 48, floor, (top_floor, floor)),
-        ledge("landing_barracks", WALL, TOWER_FROM_BARRACKS, 80),
-        ledge("landing_cells", WALL, TOWER_FROM_CELLS, 80),
+        *held("landing_barracks", WALL, TOWER_FROM_BARRACKS, 80, "bracket"),
+        *held("landing_cells", WALL, TOWER_FROM_CELLS, 80, "bracket"),
         edge(f"{rid}_barracks", "back to the barracks", 0, TOWER_FROM_BARRACKS, BARRACKS, f"{BARRACKS}_east"),
         edge(f"{rid}_cells", "into the cells", 0, TOWER_FROM_CELLS, CELLS, "cells_east"),
         solid("top_floor", w - 384, top_floor, 384 - WALL, 32),
         edge(f"{rid}_top", "into the great hall", w - WALL, top_floor, GREAT_HALL, f"{GREAT_HALL}_west"),
         edge(f"{rid}_foot", "into the workshop", w - WALL, floor, WORKSHOP, "workshop_west"),
-        supports(16, 237, 874, 1491),
     ]
     walks = (
         (160, 1552, 288), (576, 1376, 288), (160, 1200, 704),
         (576, 1024, 288), (160, 848, 288), (160, 672, 704),
         (160, 448, 288), (544, 400, 320),
     )
-    e.extend(ledge(f"ledge_{i}", x, y, width) for i, (x, y, width) in enumerate(walks))
+    for i, (x, y, width) in enumerate(walks):
+        e.extend(held(f"ledge_{i}", x, y, width, "bracket"))
     e.extend(soldier(rid, i, 704, y, character)
              for i, (y, character) in enumerate(((1376, SOLDIER), (1024, CRAWLER), (672, SOLDIER)), 1))
     # The lab on the floor of the tower: the vats the prototypes came out of,
@@ -593,9 +597,8 @@ def great_hall():
         (f'( type: "EncounterTrigger", px: [320, 48], size: [64, {floor - 48}], fields: ( id: "{MUSTER}", '
          f'name: "{MUSTER}_trigger", camera_zoom: 1.2 ) ),'),
         lever(f"{rid}_again", "the gong of the muster", "Strike the gong", 128, floor, target=MUSTER),
-        supports(400, 447, 1120, 385),
-        ledge("gallery_west", 448, floor - 192, 320),
-        ledge("gallery_east", w - 768, floor - 192, 320),
+        *held("gallery_west", 448, floor - 192, 320),
+        *held("gallery_east", w - 768, floor - 192, 320),
         solid("dais", w // 2 - 160, floor - 48, 320, 48),
         # The rally: the podium on the dais, searchlights at its sides, posters.
         standing("rally_podium", "castle_rally_podium", w // 2 - 64, floor - 48),
@@ -603,12 +606,12 @@ def great_hall():
         standing("searchlight_east", "castle_searchlight", w // 2 + 196, floor),
         hang("poster_hall_obey", "castle_propaganda_poster_a", 480, floor - 192),
         hang("poster_hall_order", "castle_propaganda_poster_b", 1440, floor - 192),
-        ledge("balcony", w // 2 - 192, floor - 352, 384),
+        *held("balcony", w // 2 - 192, floor - 352, 384),
     ]
     steps = ((400, 64, 112), (448, 128, 112), (720, 256, 112), (800, 304, 96))
     for index, (x, rise, width) in enumerate(steps, 1):
-        e.append(ledge(f"gallery_step_west_{index}", x, floor - rise, width))
-        e.append(ledge(f"gallery_step_east_{index}", w - x - width, floor - rise, width))
+        e.extend(held(f"gallery_step_west_{index}", x, floor - rise, width))
+        e.extend(held(f"gallery_step_east_{index}", w - x - width, floor - rise, width))
     return rid, castle(rid, e, "Castle Godwin: the great hall.")
 
 

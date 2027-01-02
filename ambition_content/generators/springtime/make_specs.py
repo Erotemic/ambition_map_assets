@@ -149,6 +149,16 @@ def belt(name, x0, x1, y):
     return covered(name, x0, x1, y).replace("fields: ( ", f"fields: ( belt_speed: {BELT_SPEED}, ", 1)
 
 
+def mark(name, x, floor):
+    """A place that a routine names (`npc_lives.ron`)."""
+    return entity("DebugLabel", x, floor - 1, 1, 1, name=f"springtime_{name}", category="Custom")
+
+
+def resident_of_the_day(who, x, floor, other, **fields):
+    """A resident at their post, and the other end of their round."""
+    return [resident(f"npc_springtime_{who}", f"springtime_{who}", x, floor, brain="walks_to_town", **fields), mark(f"{who}_post", x, floor), mark(f"{who}_round", other, floor)]
+
+
 def chest(name, reward, x, floor):
     return entity("ChestSpawn", x - 38, floor - 58, 76, 58, name=name, reward=reward)
 
@@ -196,7 +206,9 @@ def avenue():
         unseen(ledge("statue_scaffold", X_STATUE - 58, G - 320, 112)),
         chest("the weather fund", "currency:60", X_MINISTRY, G - ROOF),
         chest("a gilded finial", "currency:80", X_GALLERY + 246, G - ROOF),
-        resident("npc_springtime_kerchief", "springtime_kerchief", X_BOOTH - 112, G),
+        *resident_of_the_day("kerchief", X_BOOTH - 112, G, X_BOOTH - 220),
+        # After the galleries shut, people walk here to be seen.
+        *[mark(f"{who}_evening", X_STATUE + side, G) for who, side in (("cartouche", -130), ("frith", 130), ("laurel", 200))],
         door("avenue_ministry_door", "into the Ministry (staff only)", X_MINISTRY - 24, G, MINISTRY, "ministry_door"),
         pad("avenue_ministry_window", "from the Ministry's window", X_MINISTRY + 170, G - ROOF),
         sign("sign_gate", X_GATE, G - 314, "SPRINGTIME", 230),
@@ -250,7 +262,7 @@ def gardens():
         covered("fountain_rim", 2200 - 160, 2200 + 160, G - 48),
         covered("fountain_bowl", 2200 - 58, 2200 + 58, G - 128),
         chest("the bandstand money", "currency:40", 1400, G - 160),
-        resident("npc_springtime_thorne", "springtime_thorne", 420, G),
+        *resident_of_the_day("thorne", 420, G, 560),
         *notice("sign_gardens", 2600, G - 90, "KEEP OFF THE SPRING"),
         *notice("sign_fountain", 2200, G - 18, "Do not dab with the water."),
         *notice("sign_topiary", 1620, G - 200, "GOOD DOG (APPROVED)"),
@@ -282,7 +294,7 @@ def academy():
         apprentice("robot_astray", 1400, g),
         door("academy_door", "out to the Avenue", 72, g, AVENUE, "avenue_academy_door"),
         start(rid, 180, g),
-        resident("npc_springtime_laurel", "springtime_laurel", 262, g),
+        *resident_of_the_day("laurel", 262, g, 420),
         *notice("sign_valley", 582, 296, "THE VALLEY, CORRECTED. Apprentice 3"),
         *notice("sign_procession", 922, 296, "ALL TOGETHER. Apprentice 1"),
         *notice("sign_rule", 262, 370, "PAINT WHAT IS BEAUTIFUL. SEE LIST."),
@@ -347,7 +359,7 @@ def gallery():
         door("gallery_door", "out to the Avenue", 72, g, AVENUE, "avenue_gallery_door"),
         door("gallery_cellar_door", "down to the basement (please do not)", 1480, g, CELLAR, "cellar_stair"),
         start(rid, 180, g),
-        resident("npc_springtime_cartouche", "springtime_cartouche", 690, g),
+        *resident_of_the_day("cartouche", 690, g, 860),
         sign("sign_house", 284, 312, "A HOUSE. The Leader.", 260),
         sign("sign_house_low", 284, 334, "Note the confidence of the roof.", 300),
         sign("sign_hound", 800, 312, "BLONDIE. The Leader.", 260),
@@ -368,8 +380,8 @@ def cellar():
         *[art("rope", x, g, n) for n, x in enumerate((1130, 690))],
         door("cellar_stair", "up to the State Gallery", 1480, g, GALLERY, "gallery_cellar_door"),
         start(rid, 1420, g),
-        resident("npc_springtime_frith", "springtime_frith", 960, g, facing="Left"),
-        resident("npc_springtime_smudge", "springtime_smudge", 290, g),
+        *resident_of_the_day("frith", 960, g, 1060, facing="Left"),
+        *resident_of_the_day("smudge", 290, g, 400),
         *notice("sign_show", 1388, 200, "EXHIBITION OF UNACCEPTABLE ART"),
         *notice("sign_show_low", 1388, 240, "Extended again, by popular disgust."),
         *notice("sign_faces", 1130, 352, "TWO FRIENDS. Angles."),

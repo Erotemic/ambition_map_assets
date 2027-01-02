@@ -319,7 +319,7 @@ HOTEL_BACKDROPS = {
 
 #: Pixels of a town prop's frame to one world unit, for a sheet that does not
 #: state it (`math_town_facades.PX`, `math_town_terraces.PX`).
-PROP_PX = {"math_olive": 4}
+PROP_PX = {"math_olive": 4, "math_tessellation_pavilion": 4}
 
 
 #: What stands on a piece stands at its top. The writing desk's top is under
@@ -810,6 +810,21 @@ def east_district(rid, west, west_zone, east, east_zone):
     ]
 
 
+def keeper(who, x, floor, other):
+    """A resident of the country, and the two ends of their round (`npc_lives.ron`)."""
+    return [
+        f'( type: "NpcSpawn", px: [{x - 16}, {floor - 64}], size: [32, 64], fields: ( character_id: "npc_math_{who}", '
+        f'brain_override: "keeps_to_its_tasks", prompt: "Talk", dialogue_id: "math_{who}" ) ),',
+        *[f'( type: "DebugLabel", px: [{at}, {floor - 1}], size: [1, 1], fields: ( name: "math_{who}_{end}", text: "", category: "Custom" ) ),'
+          for end, at in (("post", x), ("round", other))],
+    ]
+
+
+def find(name, reward, x, floor):
+    """A chest with its middle at `x`."""
+    return f'( type: "ChestSpawn", px: [{x - 38}, {floor - 58}], size: [76, 58], fields: ( name: "{name}", reward: "{reward}" ) ),'
+
+
 def tessellation_commons():
     """Place cupolas and public walks on the ridge east of Euclid Street."""
     rid = COMMONS
@@ -827,6 +842,8 @@ def tessellation_commons():
         still("commons_gallery_step_east", 986, SUMMIT - 83, 80, 4),
         standing("commons_west_olive", "math_olive", 85, SUMMIT)[0],
         standing("commons_east_olive", "math_olive", 1644, SUMMIT)[0],
+        *keeper("tess_elation", 1060, SUMMIT, 900),
+        find("the piece that fits nowhere", "currency:60", 1510, SUMMIT),
         label("commons_entry_sign", 128, SUMMIT - 162, "Tessellation Commons", 290),
         label("commons_walk_sign", 542, SUMMIT - 192, "The Upper Gallery", 230),
         label("commons_east_sign", 1470, SUMMIT - 108, "Counting Gardens →", 252),
@@ -854,6 +871,8 @@ def counting_gardens():
                                   (504, SUMMIT - 105), (728, SUMMIT - 105), (816, SUMMIT - 153),
                                   (1110, SUMMIT - 153), (1198, SUMMIT - 105), (1544, SUMMIT - 105),
                                   (1660, SUMMIT)]),
+        *keeper("adam_upp", 480, SUMMIT, 250),
+        find("a basket of primes", "currency:53", 1364, SUMMIT - 96),
         label("garden_entry_sign", 42, SUMMIT - 218, "Counting Gardens", 270),
         label("garden_east_sign", 1608, SUMMIT - 220, "Fractal Woods →", 200),
     ]
@@ -2404,7 +2423,7 @@ def fibonacci_meadow():
     return rid, room(rid, e, "The Fibonacci Meadow: it adds up.", backdrop="scenery_math_fibonacci_meadow")
 
 
-def mountain_room(rid, spans, zero_y, spawn_x, spawn_y, exits):
+def mountain_room(rid, spans, zero_y, spawn_x, spawn_y, exits, extra=()):
     """Convert the study rectangles to room-local Collision cells."""
     proposal = json.loads(MOUNTAIN_COLLISION.read_text())
     if proposal["grid"] != WALL or proposal["rectangle_order"] != ["left", "right", "top", "bottom"]:
@@ -2428,13 +2447,20 @@ def mountain_room(rid, spans, zero_y, spawn_x, spawn_y, exits):
         top = max(0, ROOMS_Y[target] - ROOMS_Y[rid]) if open_sky else floor - 96
         entities.append(edge(f"{rid}_{side}", title, x, top, floor - top, target,
                              f"{target}_{target_side}", continuous=True))
-    return rid, room(rid, entities, "", paint=paint, backdrop=f"scenery_{rid}")
+    return rid, room(rid, entities + list(extra), "", paint=paint, backdrop=f"scenery_{rid}")
+
+
+def mountain_enemy(rid, n, x, feet_y):
+    return (f'( type: "EnemySpawn", px: [{x}, {feet_y - 52}], size: [40, 52], fields: ( name: "{rid}_mite_{n}", '
+            f'brain: "dividing_mite", character_id: "npc_dividing_mite", respawn: "OnRoomReenter" ) ),')
 
 
 def takagi_ascent():
     return mountain_room(TAKAGI_ASCENT, [("takagi", TAKAGI_WEST, TAKAGI_CREST)], TAKAGI_ZERO_Y, 144, 0, (
         ("west", "back to the Fibonacci Meadow", 0, MEADOW, True),
         ("east", "across the Takagi summit", TAKAGI_SUMMIT, TAKAGI_SADDLE, True),
+    ), (
+        find("half of a climber's lunch", "health:2", 1290, 928), mountain_enemy(TAKAGI_ASCENT, 1, 300, 1472),
     ))
 
 
@@ -2443,12 +2469,19 @@ def takagi_saddle():
     return mountain_room(TAKAGI_SADDLE, spans, TAKAGI_ZERO_Y, 48, TAKAGI_SUMMIT, (
         ("west", "back across the Takagi summit", TAKAGI_SUMMIT, TAKAGI_ASCENT, True),
         ("east", "to Cantor Gorge", 0, CANTOR_GORGE, False),
+    ), (
+        *keeper("tanya_gent", 720, 416, 790), mountain_enemy(TAKAGI_SADDLE, 1, 1450, 992), mountain_enemy(TAKAGI_SADDLE, 2, 2180, 1472),
     ))
 
 
 def cantor_gorge():
     return mountain_room(CANTOR_GORGE, [("cantor", CANTOR_SEAM, CANTOR_EAST)], CANTOR_ZERO_Y, 80, 0, (
         ("west", "back to the Takagi Mountains", 0, TAKAGI_SADDLE, False),
+    ), (
+        # The low road ends at Dusty's camp. The two tops are the reward of the climb up the knot.
+        *keeper("dusty_third", 1480, 1408, 1640), mountain_enemy(CANTOR_GORGE, 1, 240, 1408),
+        find("what was left of the middle", "currency:243", 968, 320), find("the other uncountable half", "currency:81", 368, 320),
+        label("gorge_sign_east", 1560, 1408 - 150, "THE ROAD WAS HERE. SO WAS THE MIDDLE THIRD.", 250),
     ))
 
 

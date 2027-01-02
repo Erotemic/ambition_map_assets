@@ -81,6 +81,7 @@ from district_kit import (  # noqa: E402
 )
 from district_scenery import body_box, piece, pixels_per_unit  # noqa: E402
 from ambition_ldtk_tools.area.structure import intgrid_ron, post  # noqa: E402
+from town_kit import Town, scaled  # noqa: E402
 import gates  # noqa: E402
 
 #: The noodle dimension's world file: the temple's rooms are in it too.
@@ -91,6 +92,10 @@ SQUARE = "noodle_village_square"
 MARKET = "noodle_village_market"
 CURRY = "noodle_village_curry_house"
 ARENA = "noodle_village_kitchen_arena"
+REST = "noodle_pilgrims_rest"
+#: The villagers: their posts, their evenings and their beds (`npc_lives.ron`).
+VILLAGE = Town(None, "noodle", "noodle")
+LODGERS = ("penny_ricotta", "mac_aroni", "lin_guini", "colin_dur")
 TERRACES = "noodle_durum_terraces"
 STAIR = "noodle_temple_stair"
 FLATS = "noodle_fizzy_flats"
@@ -109,6 +114,11 @@ RING_TERMINAL = "noodle_village_gate_terminal"
 
 BIOME = "noodly"
 BG = "#15131F"
+#: What stands behind each room out of doors: a recipe of `room_themes.json`.
+BEHIND = {
+    SQUARE: "brothlehem_rooftops", MARKET: "brothlehem_drying_market", TERRACES: "noodly_durum_terraces", STAIR: "noodly_pilgrim_overlook",
+    FLATS: "fizzuvius_fizzy_flats", SLOPES: "fizzuvius_rock_candy_slopes", CALDERA: "fizzuvius_spring_overlook",
+}
 VILLAGE_MUSIC = "pastafarian"
 WAY_MUSIC = "ai_dente"
 ARENA_MUSIC = "allez_quison"
@@ -128,6 +138,7 @@ ROOMS_AT = {
     MARKET: ((67840, 2048), (1920, 640)),
     CURRY: ((67840, 2880), (1024, 512)),
     ARENA: ((67840, 3520), (1360, 672)),
+    REST: ((65920, 2880), (1360, 512)),
     FLATS: ((69760, 2112), (1920, 640)),
     SLOPES: ((71680, 1408), (1920, 1280)),
     CALDERA: ((73600, 1408), (1920, 1024)),
@@ -142,7 +153,7 @@ def local(rid, world_y):
 def build(rid, entities, title, music, dangerous=False, extra="", zoom=None):
     at, size = ROOMS_AT[rid]
     return rid, room(rid, entities, at=at, size=size, biome=BIOME, music=music, bg=BG, title=title,
-                     generator=GENERATOR, dangerous=dangerous, extra=extra, zoom=zoom)
+                     generator=GENERATOR, dangerous=dangerous, extra=extra, zoom=zoom, backdrop=BEHIND.get(rid))
 
 
 def blurb(rid, text, x, y, w=620):
@@ -173,9 +184,16 @@ BROTH = []
 
 
 def soda(rid, n, x0, y0, x1, y1):
-    """A pool of soda: murky water (painted later) and the sting of its acid."""
+    """A pool of soda: murky water (painted later), the sting of its acid, and
+    the waves that show both. The acid draws nothing of its own."""
     SODA.append((rid, x0, y0, x1, y1))
-    return entity("DamageVolume", x0, y0, x1 - x0, y1 - y0, name=f"{rid} soda acid {n}", damage=1.0)
+    # The art's water line is 18 under the top of the cap (`noodle_liquid_loops.py`).
+    cap, body = y0 - 18, y0 + 14
+    return [
+        entity("DamageVolume", x0, y0, x1 - x0, y1 - y0, name=f"{rid} soda acid {n}", damage=1.0, look="none"),
+        *([prop(f"soda_body_{n}", "noodle_soda_body", x0, body, x1 - x0, y1 - body)] if y1 > body else []),
+        prop(f"soda_waves_{n}", "noodle_soda_wave_cap", x0, cap, x1 - x0, 32),
+    ]
 
 
 def broth(rid, x0, y0, x1, y1):
@@ -247,6 +265,8 @@ def square():
         sign("square_sign_board", 676, g - 146, "WEST: Pilgrims' Way. EAST: Market and Mount Fizzuvius.", 560),
         sign("square_sign_mints", 676, g - 121, "NO MINTS ON THE MOUNTAIN.", 280),
         sign("square_sign_rest", 1500, g - 110, "THE PILGRIMS' REST: full (it is always full)", 380),
+        door("square_rest_door", "into the Pilgrims' Rest", 1476, g, REST, "rest_door"),
+        *VILLAGE.lives("penny_ricotta", 1420, g, 1580), *VILLAGE.lives("colin_dur", 1040, g, 700),
     ]
     return build(rid, e + [blurb(rid, "A town of pilgrims under the hill of the Noodly Temple. Everyone here came "
                                  "to see Him. Most of them stayed for lunch.", w // 2, 72)],
@@ -306,6 +326,7 @@ def market():
         entity("Switch", 1198, g - 72, 60, 72, id="noodle_dill_away", name="Dill's message",
                prop="Dill's note", prompt="Read the note", dialogue_id="noodle_dill_away",
                present_when="party.has player_dill"),
+        *VILLAGE.lives("mac_aroni", 620, g, 760), *VILLAGE.lives("lin_guini", 1560, g, 1680),
         sign("market_sign_pickles", 1112, g - 150, "PARADISE LOST PICKLES", 200),
         # Chairman Quison's arena is behind the red arch, under the racks.
         piece("noodle_arena_entrance", ARENA_DOOR_X - 56, g - 224),
@@ -348,6 +369,23 @@ def curry_house():
                respawn="Never", sprite="noodle_curry_udon_pickup"),
     ]
     return build(rid, e, "THE CURRY HOUSE", VILLAGE_MUSIC)
+
+
+def pilgrims_rest():
+    """The Pilgrims' Rest. Four people live in it, and each came for one night."""
+    rid = REST
+    _, (w, h) = ROOMS_AT[rid]
+    g = 448
+    e = [
+        ground("floor", 0, w, g, h), solid("ceiling", 0, 0, w, 32), solid("west_wall", 0, 32, WALL, g - 32), solid("east_wall", w - WALL, 32, WALL, g - 32),
+        door("rest_door", "out to the square", 72, g, SQUARE, "square_rest_door"), start(rid, 170, g),
+        scaled("math_cafe_table", 420, g, 40), *[scaled("math_cafe_chair", x, g, 48) for x in (350, 490)], scaled("household_floor_lamp", 620, g, 90),
+        ledge("loft_step", 640, g - 64, 80), ledge("loft_step_b", 560, g - 128, 80), ledge("loft", 240, g - 192, 304), scaled("art_costume_trunk", 300, g - 192, 52),
+        *VILLAGE.beds(LODGERS, 760, g, 140), *VILLAGE.evenings(LODGERS, 330, g, 80),
+        sign("rest_sign", 420, g - 130, "ONE NIGHT ONLY (ninth year)", 320), sign("rest_grace", 1020, g - 210, "BLESS THIS BOWL AND THE ONE AFTER IT", 420),
+        chest("the offering plate, licked clean", "currency:45", 440, g - 192),
+    ]
+    return rid, room(rid, e, at=ROOMS_AT[rid][0], size=(w, h), biome=BIOME, music=VILLAGE_MUSIC, bg="#5C4430", title="THE PILGRIMS' REST", generator=GENERATOR, backdrop="interior_empty_plaster")
 
 
 #: The arena's walks, as its hall is drawn
@@ -576,7 +614,7 @@ def flats():
     for n, (x0, x1) in enumerate(SPRINGS):
         e.append(ground(f"crust_{n}", x, x0, g, h))
         e.append(ground(f"spring_{n}_bed", x0, x1, SPRING_BED, h))
-        e.append(soda(rid, n, x0, g + 16, x1, SPRING_BED))
+        e += soda(rid, n, x0, g + 16, x1, SPRING_BED)
         x = x1
     e += [
         ground(f"crust_{len(SPRINGS)}", x, w, g, h),
@@ -644,7 +682,7 @@ def slopes():
     _, (w, h) = ROOMS_AT[rid]
     e = [ground(f"shelf_{n}", x0, x1, top, h) for n, (x0, x1, top) in enumerate(SLOPE_SHELVES)]
     for n, (x0, x1, surface, bed) in enumerate(SLOPE_CHANNELS):
-        e += [ground(f"channel_{n}_bed", x0, x1, bed, h), soda(rid, n, x0, surface, x1, bed)]
+        e += [ground(f"channel_{n}_bed", x0, x1, bed, h), *soda(rid, n, x0, surface, x1, bed)]
     e += [ledge(f"outcrop_{n}", x, y, 160) for n, (x, y) in enumerate(SLOPE_OUTCROPS)]
     e += [ledge(f"slope_landing_{n}", x0, top, x1 - x0) for n, (x0, x1, top) in enumerate(SLOPE_LANDINGS)]
     e += [
@@ -702,7 +740,7 @@ def caldera():
     e = [
         ground("west_shore", 0, x0, TUBE, h),
         ground("lake_bed", x0, x1, bed, h),
-        soda(rid, 0, x0, surface, x1, bed),
+        *soda(rid, 0, x0, surface, x1, bed),
         ground("east_shore", x1, w, TUBE, h),
         solid("west_rim", 0, RIM, 320, 32),
         ledge("east_rim", EAST_RIM_X0, RIM, w - WALL - EAST_RIM_X0),
@@ -746,7 +784,7 @@ def caldera():
                  "MOUNT FIZZUVIUS: THE CALDERA", CRATER_MUSIC, dangerous=True)
 
 
-ROOMS = (square, market, curry_house, kitchen_arena, terraces, stair, flats, slopes, caldera)
+ROOMS = (square, market, pilgrims_rest, curry_house, kitchen_arena, terraces, stair, flats, slopes, caldera)
 
 
 def main(argv):

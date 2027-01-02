@@ -4076,9 +4076,11 @@ def slatewater():
         object_art("fantasy_service_counter", 1280, g, 168, 26),
         object_art("fantasy_strata", 1584, g, 160, 124),
         *grass("quarry", ((245, g), (514, g), (1056, g), (1720, g))),
-        npc("kobold_miner", "fantasy_slatewater_miner", "Talk to the miner", 1104, g, w=35, h=42),
-        npc("kobold_merchant", "fantasy_slatewater_merchant", "Talk at the stall", 1350, g, w=35, h=42),
-        npc("kobold_inventor", "fantasy_slatewater_inventor", "Talk to the toolmaker", 820, g, w=35, h=43),
+        *[part for who, node, prompt, x, other in (
+            ("chert", "miner", "Talk to Chert", 1104, 1226), ("mica", "merchant", "Talk at the stall", 1350, 1420), ("gneiss", "inventor", "Talk to Gneiss", 972, 740))
+          for part in (npc(f"npc_slatewater_{who}", f"fantasy_slatewater_{node}", prompt, x, g, w=35, h=42, brain="walks_to_town"),
+                       entity("DebugLabel", x, g - 1, 1, 1, name=f"slatewater_{who}_post", text=""), entity("DebugLabel", other, g - 1, 1, 1, name=f"slatewater_{who}_round", text=""))],
+        front("slatewater_bunkhouse", 868, g),
         entity("ShrineSpawn", 520, g - 80, 44, 80, id="slatewater_bench", name="The quarry bench", after_rest="bench_rest"),
         object_art("fantasy_shelter_face", 1520, g, 192, 144),
         threshold("slatewater_to_adit", "Enter the quarry adit", 1622, g, ADIT,

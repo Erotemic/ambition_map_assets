@@ -11,7 +11,7 @@ HOUSES = {
     "hobford_watch_house": ("intro_hobford", "Hobford Watch House", "hobford_iron", 960),
     "millstream_mill": ("intro_millstream", "The Mill", "hobford_iron", 1120),
     "meadow_bothy": ("intro_high_meadow", "The Shepherd's Bothy", "hobford", 800),
-    "clearing_gate_office": ("intro_gate_clearing", "Hobford Gate Office", "hobford_iron", 960),
+    "clearing_gate_office": ("intro_gate_clearing", "Hobford Gate Office", "military_tower", 960),
     "brackenford_cottage": ("fantasy_brackenford", "Nell's Outfitter", "hobford_blue", 896),
     "brackenford_inn": ("fantasy_brackenford", "The Alder Arms", "hobford_red", 1152),
     "brackenford_cooperage": ("fantasy_brackenford", "The Cooperage", "hobford_iron", 1024),
@@ -23,7 +23,8 @@ HOUSES = {
     "hobford_tailor_home": ("hobford_downtown", "Purl and Bobbin's Home", "hobford_red", 736),
     "hobford_practice_yard": ("hobford_downtown", "Jean-Claude's Practice Yard", "hobford_iron", 880),
     "millstream_goose_cottage": ("intro_millstream", "Goose's Cottage", "hobford_blue", 720),
-    "clearing_barracks": ("intro_gate_clearing", "The Barracks", "hobford_iron", 1152),
+    "clearing_barracks": ("intro_gate_clearing", "The Barracks", "military_tower", 1152),
+    "slatewater_bunkhouse": ("fantasy_slatewater", "The Quarry Bunkhouse", "hobford_iron", 832),
 }
 
 FLOOR, CEILING, HEIGHT = 352, 48, 432
@@ -54,7 +55,7 @@ WINDOWS = {
     "millstream_mill": (315,), "meadow_bothy": (220,), "clearing_gate_office": (362,),
     "brackenford_cottage": (283,), "brackenford_inn": (273, 601), "brackenford_cooperage": (333,),
     "hobford_rented_home": (288,), "hobford_mayor_home": (322,), "hobford_town_office": (630,),
-    "hobford_forge_home": (291,), "millstream_goose_cottage": (294,), "clearing_barracks": (278, 438),
+    "hobford_forge_home": (291,), "millstream_goose_cottage": (294,), "clearing_barracks": (278, 438), "slatewater_bunkhouse": (330,),
 }
 #: Windows over a loft: the sill is higher on the wall.
 HIGH_WINDOWS = {("hobford_plough", 524), ("hobford_forge_home", 291), ("hobford_watch_house", 632), ("meadow_bothy", 220)}
@@ -63,6 +64,7 @@ OUTSIDE = {
     "intro_hobford": "window_hobford", "hobford_gate_goods": "window_hobford",
     "intro_millstream": "window_hobford_pasture", "intro_high_meadow": "window_hobford_pasture",
     "intro_gate_clearing": "window_gate_clearing", "fantasy_brackenford": "window_brackenford",
+    "fantasy_slatewater": "window_brackenford",
 }
 
 
@@ -225,6 +227,20 @@ def sleeping_loft(key, beds):
 
 def stock(key):
     g = FLOOR
+    if key == "slatewater_bunkhouse":
+        # Kobolds do not use beds: each one curls up near the stove.
+        return [
+            *hearth(key, 590, w=150),
+            furniture("bunkhouse_table", 300, 150, g - 30),
+            *[prop("port_tavern_stool", x, g, 28, 18, name=f"bunkhouse_seat_{i}") for i, x in enumerate((268, 454))],
+            prop("fantasy_trade_tool_rack", 420, 196, 142, 67, name="the picks of the day shift"),
+            prop("hill_guild_register", 350, g - 30, 46, 17, name="the tally of slate"),
+            furnishing("bunkhouse_crock", "ceramic_lidded_crock", 205, 36, 37),
+            *wall_slate("bunkhouse_rules", 660, 78, "BOOTS OFF. TAILS IN.", width=260),
+            *[entity("DebugLabel", x, g - 1, 1, 1, name=f"slatewater_{who}_{what}", text="")
+              for what, places in (("table", (282, 380, 470)), ("nest", (540, 612, 724))) for who, x in zip(("chert", "mica", "gneiss"), places)],
+            lamp("bunkhouse_stove_light", 665, 302),
+        ]
     if key == "hobford_schoolhouse":
         return [
             *sleeping_loft("school", ("thimble", "cricket")),
@@ -617,7 +633,9 @@ def build_house(key, generator):
     new_houses = ("hobford_rented_home", "hobford_mayor_home", "hobford_town_office", "hobford_forge_home",
                   "hobford_schoolhouse", "hobford_tailor_home", "hobford_practice_yard", "millstream_goose_cottage",
                   "clearing_barracks")
-    if key in new_houses:
+    if key == "slatewater_bunkhouse":
+        at = (31104, 64)
+    elif key in new_houses:
         at = (31104 + new_houses.index(key) * 896, 512)
     else:
         at = (12400 + (n % 4) * 1280, 512 + (n // 4) * 480)
