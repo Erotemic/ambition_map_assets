@@ -100,7 +100,7 @@ def summit():
         *bays("summit_wall", 0, 0, 288, 8), *bays("summit_wall", 0, 512, 288, 8),
         *[art("summit_chandelier", x, 32) for x in (420, 1000, 1580)],
         on("summit_stage", stage, g), art("summit_slide", stage + 162, g - 244),
-        solid("floor", 0, g, w, h - g), solid("ceiling", 0, 0, w, 32), solid("west_wall", 0, 32, WALL, g - 32), solid("east_wall", w - WALL, 32, WALL, g - 32),
+        solid("floor", 0, g, w, h - g), solid("ceiling", 0, 0, w, 32), solid("west_wall", 0, 32, WALL, g - 32), solid("east_wall_over", w - WALL, 32, WALL, 512 - 96 - 32), solid("east_wall", w - WALL, 512, WALL, g - 512),
         solid("stage", stage, g - 52, 640, 52),
         way_out("summit_door", "out to Exchange Street", 72, g, STREET, "exchange_summit_door"),
         start(SUMMIT, 150, g),
@@ -108,7 +108,8 @@ def summit():
         resident("npc_business_annette_works", "business_annette", 830, g),
         on("summit_badges", 200, g), *[on("summit_table", x, g) for x in (560, 900, 1200)],
         # The mezzanine and the gallery over it, by the glass lift.
-        *walk("gilt", "mezzanine_west", WALL, 512, 1008), *walk("gilt", "mezzanine_east", 1152, 512, 1136), *lift("summit_lift", "business_summit_lift", ((1088, g - 8), (1088, 280)), 112),
+        *walk("gilt", "mezzanine_west", WALL, 512, 1008), *walk("gilt", "mezzanine_east", 1152, 512, 1136), sign("summit_mountain", 2180, 470 - 84, "THE SUMMIT  →", 180),
+        edge("summit_to_mountain", "out to the mountain", w - WALL, 512, "business_mountain", "mountain_to_summit"), *lift("summit_lift", "business_summit_lift", ((1088, g - 8), (1088, 280)), 112),
         *walk("gilt", "gallery_west", 420, 272, 604), *walk("gilt", "gallery_east", 1152, 272, 700), *walk("gilt", "mezzanine_step", 290, 392, 120),
         chest("a gift bag", "currency:45", 1700, 272),
     ]

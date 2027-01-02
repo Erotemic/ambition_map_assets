@@ -63,6 +63,7 @@ import associates  # noqa: E402
 import exchange  # noqa: E402
 import floors  # noqa: E402
 import gates  # noqa: E402
+import mountain  # noqa: E402
 import slop  # noqa: E402
 import supplies  # noqa: E402
 import write_off  # noqa: E402
@@ -94,7 +95,7 @@ ROOMS_AT = {
     PLAZA: ((0, 0), (2560, 768)),
     RECORDS: ((2560, -320), (2560, 1088)),
     COLLEGE: ((1504, -1008), (1600, 640)),
-    **associates.ROOMS_AT, **supplies.ROOMS_AT, **slop.ROOMS_AT, **exchange.ROOMS_AT, **write_off.ROOMS_AT, **floors.ROOMS_AT,
+    **associates.ROOMS_AT, **supplies.ROOMS_AT, **slop.ROOMS_AT, **exchange.ROOMS_AT, **write_off.ROOMS_AT, **floors.ROOMS_AT, **mountain.ROOMS_AT,
 }
 
 #: Founders' Plaza (`targets/props/business_props.py` draws to these).
@@ -326,7 +327,12 @@ def firm(rid, entities, title, biome):
     return lambda: build(rid, entities(), title, biome=biome)
 
 
-ROOMS = (founders_plaza, records_processing, college_lecture_hall, arms_length_lane, supply_row, slop_campus, exchange_street, the_write_off, paper_trail,
+def the_mountain():
+    # Its rock is marble, as the brochure says.
+    return build(mountain.MOUNTAIN, mountain.mountain(exchange.SUMMIT), "THE MOUNTAIN", biome="art_marble", extra='\n    backdrop: "business",')
+
+
+ROOMS = (the_mountain, founders_plaza, records_processing, college_lecture_hall, arms_length_lane, supply_row, slop_campus, exchange_street, the_write_off, paper_trail,
          *(firm(*row) for district in (associates, supplies, slop, exchange, write_off, floors) for row in district.INSIDE))
 
 
