@@ -106,8 +106,8 @@ def lane(plaza, plaza_zone, row, row_zone):
     return [
         art("lane_brokerage", 60, 952), art("lane_door", 335, 1238),
         art("associates_fire_escape", 632, 512),
-        art("associates_front", 744, 464),
-        art("associates_roof_hut", 784, 356),
+        art("associates_front", 744, 464), art("associates_front_doors", 1192, 1244),
+        art("associates_roof_hut", 784, 356), art("associates_roof_door", 820, 387),
         art("associates_billboard", 936, 136),
         solid("paving", 0, g, w, h - g),
         solid("west_wall", 0, 0, WALL, g - 96),
@@ -123,10 +123,10 @@ def lane(plaza, plaza_zone, row, row_zone):
         ledge("broker_roof", 82, 976, 524),
         *[ledge(f"escape_{n}", 640, y, 120) for n, y in enumerate((896, 832, 752, 688, 608, 544))],
         # The firm.
-        door("lane_front_door", "into Sybil & Associates", 1216, g, LOBBY, "lobby_door"),
+        painted(door("lane_front_door", "into Sybil & Associates", 1216, g, LOBBY, "lobby_door")),
         ledge("canopy", 1100, 1216, 280),
         ledge("roof", 754, ROOF, 972),
-        door("lane_roof_door", "down into the offices", 828, ROOF, OFFICES, "offices_roof_door"),
+        painted(door("lane_roof_door", "down into the offices", 828, ROOF, OFFICES, "offices_roof_door")),
         ledge("billboard_walk", 944, 416, 720),
         *[ledge(f"billboard_rung_{n}", 1656, y, 84) for n, y in enumerate((352, 288, 224, 160))],
         ledge("billboard_top", 952, 144, 704),
