@@ -25,6 +25,7 @@ HOUSES = {
     "millstream_goose_cottage": ("intro_millstream", "Goose's Cottage", "hobford_blue", 720),
     "clearing_barracks": ("intro_gate_clearing", "The Barracks", "military_tower", 1152),
     "slatewater_bunkhouse": ("fantasy_slatewater", "The Quarry Bunkhouse", "hobford_iron", 832),
+    "sedgemoot_longhouse": ("fantasy_sedgemoot", "The Longhouse", "hobford_blue", 1024),
 }
 
 FLOOR, CEILING, HEIGHT = 352, 48, 432
@@ -55,7 +56,7 @@ WINDOWS = {
     "millstream_mill": (315,), "meadow_bothy": (220,), "clearing_gate_office": (362,),
     "brackenford_cottage": (283,), "brackenford_inn": (273, 601), "brackenford_cooperage": (333,),
     "hobford_rented_home": (288,), "hobford_mayor_home": (322,), "hobford_town_office": (630,),
-    "hobford_forge_home": (291,), "millstream_goose_cottage": (294,), "clearing_barracks": (278, 438), "slatewater_bunkhouse": (330,),
+    "hobford_forge_home": (291,), "millstream_goose_cottage": (294,), "clearing_barracks": (278, 438), "slatewater_bunkhouse": (330,), "sedgemoot_longhouse": (300,),
 }
 #: Windows over a loft: the sill is higher on the wall.
 HIGH_WINDOWS = {("hobford_plough", 524), ("hobford_forge_home", 291), ("hobford_watch_house", 632), ("meadow_bothy", 220)}
@@ -64,7 +65,7 @@ OUTSIDE = {
     "intro_hobford": "window_hobford", "hobford_gate_goods": "window_hobford",
     "intro_millstream": "window_hobford_pasture", "intro_high_meadow": "window_hobford_pasture",
     "intro_gate_clearing": "window_gate_clearing", "fantasy_brackenford": "window_brackenford",
-    "fantasy_slatewater": "window_brackenford",
+    "fantasy_slatewater": "window_brackenford", "fantasy_sedgemoot": "window_brackenford",
 }
 
 
@@ -240,6 +241,16 @@ def stock(key):
             *[entity("DebugLabel", x, g - 1, 1, 1, name=f"slatewater_{who}_{what}", text="")
               for what, places in (("table", (282, 380, 470)), ("nest", (540, 612, 724))) for who, x in zip(("chert", "mica", "gneiss"), places)],
             lamp("bunkhouse_stove_light", 665, 302),
+        ]
+    if key == "sedgemoot_longhouse":
+        # One table and one fire for the village. The kobolds sleep by it.
+        marks = [entity("DebugLabel", 330 + 66 * n, g - 1, 1, 1, name=f"sedgemoot_{who}_table", text="") for n, who in enumerate(("marsha_fenn", "pete_bogge", "sedge", "skerry"))]
+        return [
+            furniture("longhouse_table", 300, 300, g - 30), *[prop("port_tavern_stool", x, g, 28, 18, name=f"longhouse_seat_{i}") for i, x in enumerate((268, 620))],
+            prop("port_tavern_meal", 400, g - 30, 59, 17), prop("ceramic_water_pitcher", 500, g - 30, 24, 29), *hearth(key, 660, w=130),
+            *marks, *[entity("DebugLabel", x, g - 1, 1, 1, name=f"sedgemoot_{who}_nest", text="") for who, x in (("sedge", 640), ("skerry", 812))],
+            bed("marsha_fenn_bed", 846, g), bed("pete_bogge_bed", 186, g, quilt=1), prop("fantasy_textile_rack", 470, 190, 130, 84, name="reeds, drying"),
+            *wall_slate("longhouse_rules", 880, 120, "WIPE WHAT YOU WALK ON", width=230), lamp("longhouse_light", 560, 250),
         ]
     if key == "hobford_schoolhouse":
         return [
@@ -635,6 +646,8 @@ def build_house(key, generator):
                   "clearing_barracks")
     if key == "slatewater_bunkhouse":
         at = (31104, 64)
+    elif key == "sedgemoot_longhouse":
+        at = (32000, 64)
     elif key in new_houses:
         at = (31104 + new_houses.index(key) * 896, 512)
     else:

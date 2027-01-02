@@ -127,7 +127,7 @@ def old_oak(generator):
         solid("floor", 0, FLOOR, w, H - FLOOR), unseen(solid("over_west", 0, 0, root, WALL)), unseen(solid("over_east", root + 64, 0, w - root - 64, WALL)),
         unseen(solid("west_over", 0, WALL, WALL, FLOOR - 112)), solid("east_bank", w - WALL, WALL, WALL, FLOOR - WALL),
         shaft("root", root, "old_oak_root", "up the root to the Low Wood", LOW, "low_wood_root"), edge("old_oak_west", "west, to the foot of the pond", 0, FLOOR, UNDER, "under_pond_foot"),
-        *[ledge(f"bough_{n}", x, y, wide) for n, (x, y, wide) in enumerate(((1120, 496, 144), (1300, 416, 144), (1080, 336, 160), (720, 288, 240), (420, 352, 176), (240, 432, 144)))],
+        *[ledge(f"bough_{n}", x, y, wide) for n, (x, y, wide) in enumerate(((1120, 496, 144), (1300, 416, 144), (1080, 336, 160), (720, 288, 240), (420, 352, 176), (240, 432, 144), (80, 504, 128)))],
         *sleeper("mint", 840, 288), chest("what the oak was keeping", "health:3", 510, 352),
         sign("old_oak_sign", 820, FLOOR - 120, "THE OLD OAK (knock; it is hollow, not rude)", 400),
         slop(rid, 1, 560, FLOOR), slop(rid, 2, 1240, FLOOR), slop(rid, 3, 1500, FLOOR), wisp(rid, 1, 1180, 230), start(rid, 130, FLOOR),

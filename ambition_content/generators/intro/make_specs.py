@@ -55,6 +55,8 @@ from ambition_ldtk_tools.ldtk.locate import worlds_for_levels  # noqa: E402
 from district_scenery import piece  # noqa: E402
 from ambition_ldtk_tools.area.structure import intgrid_ron, post  # noqa: E402
 
+import far_west  # noqa: E402
+from town_kit import unseen  # noqa: E402
 from country_houses import (  # noqa: E402
     HOUSES as COUNTRY_HOUSES,
     build_house, watch_cellar, framed_walk, front, prop as house_prop, threshold,
@@ -331,6 +333,7 @@ ROOMS_AT = {
     REED_FERRY: ((-21472, 1536), (1792, 640)),
     REED_CHAPEL: ((-20736, 2240), (1408, 576)),
     REED_UNDERCROFT: ((-22144, 2240), (1408, 576)),
+    **far_west.ROOMS_AT,
     # The dragon's cave: under the west half of Brackenford. Its roof is 96 px
     # below the village's floor slab, and its floor is 224 px under the street.
     DRAGON_CAVE: ((-9872, 2176), (1792, 704)),
@@ -4043,6 +4046,7 @@ def slatepine():
         *mountain_terraces(rid, terraces),
         open_edge("slatepine_to_watch", "back to the Old Watch", w - WALL, g, OLD_WATCH, "watch_to_slatepine"),
         open_edge("slatepine_to_slatewater", "down the quarry road", 0, g, SLATEWATER, "slatewater_to_slatepine"),
+        *far_west.slatepine_rope(sys.modules[__name__]),
         start(rid, 2000, g),
         object_art("fantasy_pines", 1800, g, 212, 178),
         object_art("fantasy_pines", 380, g, 178, 156),
@@ -4199,7 +4203,9 @@ def reedwater():
 def reed_ferry():
     rid, w, g = REED_FERRY, 1792, 448
     e = [
-        solid("west_wall", 0, 0, WALL, g),
+        open_edge("ferry_to_sedgemoot", "west to Sedgemoot", 0, g, far_west.SEDGEMOOT, "sedgemoot_to_ferry"),
+        *far_west.ferry_rope(sys.modules[__name__]), *far_west.ferry_stall(sys.modules[__name__], g),
+        npc("npc_sedgemoot_skerry", "sedgemoot_skerry", "Talk", 1010, g, brain="walks_to_town", w=35, h=42),
         *mountain_road(rid, [(0, w, g)]),
         open_edge("ferry_to_reedwater", "out along the reed banks", w - WALL, g, REEDWATER, "reedwater_to_ferry"),
         start(rid, 1616, g),
@@ -4254,8 +4260,9 @@ def reed_undercroft():
     rid, g = REED_UNDERCROFT, 416
     at, (w, h) = ROOMS_AT[rid]
     e = [
-        *chamber_shell(w, h, west=None, east=g, roof_slot=None),
+        *chamber_shell(w, h, west=g, east=g, roof_slot=None),
         solid("crypt_floor", 0, g, w, h - g),
+        edge("undercroft_to_hold", "west, to a grate", 0, g, far_west.HOLD, "hold_to_undercroft"),
         edge("undercroft_to_chapel", "toward the choir arch", w - WALL, g, REED_CHAPEL, "chapel_to_undercroft"),
         object_art("fantasy_burial_entry", 68, g, 182, 154),
         threshold("undercroft_to_ferry", "Up the ferry stairs", 158, g, REED_FERRY, "ferry_to_undercroft",
@@ -4410,6 +4417,8 @@ ROOMS = {
 }
 
 
+for far, make_far in far_west.MAKERS.items():
+    ROOMS[far] = lambda far=far, make_far=make_far: (far, make_far(sys.modules[__name__]))
 ROOMS["brackenford_inn_cellar"] = lambda: watch_cellar(GENERATOR)
 for house in COUNTRY_HOUSES:
     ROOMS[house] = lambda house=house: build_house(house, GENERATOR)
@@ -4461,6 +4470,10 @@ def main(argv):
     for rid, x0, y0, x1, y1 in SUMP:
         if code := paint(owners[rid], rid, "Water", 2, x0, y0, x1 - x0, y1 - y0):
             return code
+    for rid, x, y, rope_w, rope_h in far_west.ladders():
+        if not selected or rid in selected:
+            if code := paint(owners[rid], rid, "Climbable", 1, x, y, rope_w, rope_h):
+                return code
     if not selected or HALL_TOMB in selected:
         if code := add_entities(HALL_DOOR_YAML, HALL_OF_BOSSES_LDTK, SPEC_OUT / "hall_barrow_king.yaml", unless=HALL_DOOR):
             return code

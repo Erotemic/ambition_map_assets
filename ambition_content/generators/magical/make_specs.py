@@ -85,7 +85,6 @@ from district_kit import WALL, WORLDS, breakable_wall, door, edge, ensure_world,
 import gates  # noqa: E402
 from district_scenery import piece  # noqa: E402
 import woods  # noqa: E402
-from town_kit import spot  # noqa: E402
 
 WORLD = WORLDS / "magical.ldtk"
 GENERATOR = "game/ambition_map_assets/ambition_content/generators/magical/make_specs.py"
@@ -396,11 +395,7 @@ def pond_cottage():
         drawn_by_art(ledge("loft", x0, loft_y, x1 - x0)),
         door("pond_cottage_door", "out to the dell", COTTAGE_IN_DOOR_X - 24, f, DELL, "dell_house_door").replace(
             "activation:", 'presentation: "SceneArt", activation:'),
-        resident("npc_toad_theo", "magical_theo_toad", 420, f, h=54, brain="walks_to_town"),
-        # Their beds, and the places of their day (`npc_lives.ron`).
-        prop("theo_bed", "lodging_cot_moss", 368, f - 42, 104, 42, draw="Structure"),
-        prop("fred_bed", "lodging_cot_slate", 900, f - 42, 104, 42, draw="Structure"),
-        *[spot(f"cottage_{name}", x, f) for name, x in (("theo_post", 404), ("theo_round", 760), ("theo_night", 420), ("fred_evening", 560), ("fred_night", 950))],
+        resident("npc_toad_theo", "magical_theo_toad", 420, f, h=54),
         start(rid, COTTAGE_IN_DOOR_X + 80, f),
     ]
     paint = [("Climbable", 1, (LOFT_LADDER_X - 16, loft_y - 16), (32, f - loft_y + 16))]
