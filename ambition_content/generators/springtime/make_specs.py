@@ -207,6 +207,10 @@ def avenue():
         chest("the weather fund", "currency:60", X_MINISTRY, G - ROOF),
         chest("a gilded finial", "currency:80", X_GALLERY + 246, G - ROOF),
         *resident_of_the_day("kerchief", X_BOOTH - 112, G, X_BOOTH - 220),
+        # The check that goes badly (`cutscenes/springtime.ron`). The loaf stays.
+        *[resident(f"npc_springtime_{who}", f"springtime_{who}", X_BOOTH + dx, G, facing="Left")
+          for who, dx in (("trott", 130), ("brow", 260))],
+        prop("the_loaf", "noodle_ingredient_bread_loaf", X_BOOTH + 96, G - 22, 40, 22, present_when="world.flag_set springtime_trott_taken"),
         # After the galleries shut, people walk here to be seen.
         *[mark(f"{who}_evening", X_STATUE + side, G) for who, side in (("cartouche", -130), ("frith", 130), ("laurel", 200))],
         door("avenue_ministry_door", "into the Ministry (staff only)", X_MINISTRY - 24, G, MINISTRY, "ministry_door"),
