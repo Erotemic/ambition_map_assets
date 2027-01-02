@@ -16,6 +16,9 @@ Office is a room you go into, so its way in is a door:
     hall below)            door
                       [ the Manifest Office ]
 
+Under the catwalk of the Concourse, two doors go to the rooms for travelers:
+the travel office, with the medical store behind it, and the transfer lounge.
+
 - `authority_concourse`: the gate and terminal; the information booth and
   Ottilie; the catwalk of freight (a chest on it). A grate in the floor over
   the stairwell; under the floor, the baggage hall: the conveyor, the claw,
@@ -52,7 +55,9 @@ sys.path.insert(0, str(HERE))
 from district_kit import WALL, WORLDS, pad, door, edge, ensure_world, entity, ledge, make_rooms, resident, room, run, sign, solid, start  # noqa: E402
 
 import gates  # noqa: E402
+from town_kit import Town, scaled, spot, words  # noqa: E402
 from blurbs import BLURB  # noqa: E402
+from district_scenery import piece  # noqa: E402
 from props import (bench, lamp, scenery, office_chair_row, office_service_counter,
                    office_stamp, office_cabinet, office_file_tray)  # noqa: E402
 
@@ -64,6 +69,8 @@ CONCOURSE = "authority_concourse"
 PLAZA = "authority_plaza"
 OFFICE = "authority_manifest_office"
 HOLDING = "authority_holding"
+TRAVEL, LOUNGE, STORE = "authority_travel_office", "authority_transfer_lounge", "authority_medical_store"
+CITY = Town(None, "goodhart", "goodhart")
 
 BG = "#AFC6EA"
 MUSIC = "terms_and_conditions"
@@ -76,6 +83,9 @@ ROOMS_AT = {
     CONCOURSE: ((0, 0), (2400, 1088)),
     PLAZA: ((2400, 0), (3040, 768)),
     OFFICE: ((3200, -800), (1600, 768)),
+    TRAVEL: ((0, -800), (1600, 768)),
+    STORE: ((1680, -800), (1200, 768)),
+    LOUNGE: ((0, -1696), (2400, 768)),
 }
 
 #: The Concourse (`targets/props/authority_props.py` draws to these).
@@ -87,6 +97,8 @@ STAIR_GAP = (1800, 2140)
 STEPS = ((1936, 2048, 704), (2040, 2140, 768), (1940, 2040, 832), (1840, 1940, 896), (1740, 1840, 960))
 LIFT_SHAFT = (1120, 1280)
 CONVEYOR = (300, LIFT_SHAFT[0], 984)
+#: The doors under the catwalk.
+TRAVEL_DOOR_X, LOUNGE_DOOR_X = 1330, 1640
 #: Authority Plaza.
 BALCONY = (16, 520, 448)
 PLAZA_STEPS = ((520, 600, 512), (600, 680, 576))
@@ -162,6 +174,9 @@ def concourse():
         # The catwalk of freight.
         ledge("catwalk", c0, walk, c1 - c0),
         chest("a lost umbrella", "currency:30", 1080, walk),
+        # Under the catwalk: the rooms for travelers.
+        door("concourse_travel_door", "into the travel office", TRAVEL_DOOR_X, FLOOR, TRAVEL, "travel_door"),
+        door("concourse_lounge_door", "into the transfer lounge", LOUNGE_DOOR_X, FLOOR, LOUNGE, "lounge_door"),
         # The grate over the stairwell, and the steps down.
         ledge("stairwell_grate", g0, FLOOR, g1 - g0),
         *[ledge(f"stair_{n}", x0, top, x1 - x0) for n, (x0, x1, top) in enumerate(STEPS)],
@@ -286,7 +301,97 @@ def holding():
     return build(HOLDING, e, "THE HOLDING ROOM", "authority_hall")
 
 
-ROOMS = (concourse, plaza, manifest_office, holding)
+def _indoors(rid, e, title, backdrop, music=MUSIC):
+    """A room for travelers: a floor, a ceiling and two walls, with no climb for a guard."""
+    at, (w, h) = ROOMS_AT[rid]
+    e = [
+        solid("floor", 0, FLOOR, w, h - FLOOR), solid("ceiling", 0, 0, w, 32),
+        solid("west_wall", 0, 32, WALL, FLOOR - 32), solid("east_wall", w - WALL, 32, WALL, FLOOR - 32), *e,
+    ]
+    return rid, room(rid, e, at=at, size=(w, h), biome="authority_hall", backdrop=backdrop, music=music, bg=BG, title=title,
+                     generator=GENERATOR, zoom=1.4, view_lift=90)
+
+
+#: The rows of the departure board: where to, and what the board says of it.
+DEPARTURES = ("HOBFORD . . . . . . WHEN WELL", "EUREKA . . . . . . . WHEN WELL", "HALFWAY SIDING . . VIA HERE", "MATH TOWN . . . . . ONE SEAT, AISLE", "PIRATE PORT . . . AT OWN RISK")
+
+
+def departure_board(name, x, y, rows=DEPARTURES):
+    """The hung board with its top left at `x`, `y`, and a sign on each of its rows."""
+    return [piece("authority_departure_board", x, y, name=name), sign(f"{name}_head", x + 250, y + 28, "DEPARTURES", 200),
+            *[sign(f"{name}_row_{n}", x + 244, y + 60 + 31 * n, text, 440) for n, text in enumerate(rows)]]
+
+
+def travel_office():
+    """Where a traveler buys a permission. The filing cabinets are a climb to the board."""
+    f = FLOOR
+    e = [
+        door("travel_door", "out to the Concourse", 64, f, CONCOURSE, "concourse_travel_door"), start(TRAVEL, 150, f),
+        piece("authority_ticket_dispenser", 180, f - 158), sign("travel_sign_ticket", 216, f - 192, "TAKE A NUMBER", 150),
+        *office_chair_row("travel_chairs", 300, 550, f - 25, f),
+        *departure_board("travel_board", 330, 270),
+        *office_service_counter("travel_counter", 880, 1216, f - 56, f),
+        *CITY.lives("tess_tination", 1040, f, 1150, brain="keeps_to_its_tasks"),
+        sign("travel_sign_desk", 1048, f - 236, "PERMISSIONS, ROUTES, CONDOLENCES", 330),
+        sign("travel_sign_rule", 1048, f - 212, "One crossing a day. Your stomach is not exempt.", 420),
+        *office_cabinet("travel_cabinet_low", 1260, 1420, f - 128, f, size="low"),
+        ledge("travel_shelf", 1120, 384, 128), ledge("travel_shelf_end", 896, 320, 160),
+        chest("a refund nobody claimed", "currency:45", 940, 320),
+        door("travel_store_door", "into the medical store", 1480, f, STORE, "store_door"),
+        sign("travel_sign_store", 1490, f - 142, "MEDICAL STORE", 150),
+    ]
+    return _indoors(TRAVEL, e, "THE TRAVEL OFFICE", "interior_waiting_room")
+
+
+def transfer_lounge():
+    """Where people wait to be well between two crossings. A gallery over the beds is for the well."""
+    f = FLOOR
+    beds = ("wendy_stops", "hugh_gurgle")
+    pails = (502, 642, 782, 1730, 2010)
+    e = [
+        door("lounge_door", "out to the Concourse", 64, f, CONCOURSE, "concourse_lounge_door"), start(LOUNGE, 150, f),
+        sign("lounge_sign", 330, f - 300, "TRANSFER LOUNGE: REST BETWEEN WORLDS", 380),
+        *CITY.beds(beds, 380, f, 140), *[scaled("lodging_cot_rust", x, f, 42) for x in (712, 852)],
+        *[piece("authority_sick_pail", x - 16, f - 34, name=f"lounge_pail_{x}") for x in pails],
+        *CITY.evenings(beds, 900, f, 90),
+        spot("goodhart_wendy_stops_post", 980, f), spot("goodhart_wendy_stops_round", 1130, f),
+        spot("goodhart_hugh_gurgle_post", 1560, f), spot("goodhart_hugh_gurgle_round", 1690, f),
+        resident("npc_goodhart_wendy_stops", "goodhart_wendy_stops", 980, f, brain="keeps_to_its_tasks"),
+        resident("npc_goodhart_hugh_gurgle", "goodhart_hugh_gurgle", 1560, f, brain="keeps_to_its_tasks"),
+        *departure_board("lounge_board", 1040, 270),
+        *office_chair_row("lounge_chairs", 1480, 1680, f - 25, f), *office_chair_row("lounge_chairs_b", 1780, 1980, f - 25, f),
+        piece("authority_tea_trolley", 1290, f - 82, name="lounge_trolley"),
+        *CITY.lives("pepper_mint", 1250, f, 1420, brain="keeps_to_its_tasks"),
+        sign("lounge_menu", 1336, f - 116, "DRY TOAST 20 · FLAT GINGER 20", 290),
+        sign("lounge_sign_pails", 800, f - 130, "PAILS ARE NOT LUGGAGE", 230),
+        # The stairs are at the far end, so that nobody ill goes up them.
+        *[ledge(f"gallery_step_{n}", x, f - 64 * (n + 1), 80) for n, x in enumerate((2240, 2128, 2240))],
+        ledge("gallery", 1680, f - 256, 528), sign("lounge_sign_gallery", 1900, f - 400, "THE UPPER DECK (for those who can look down)", 420),
+        chest("somebody's lunch, untouched", "currency:55", 1740, f - 256),
+    ]
+    return _indoors(LOUNGE, e, "THE TRANSFER LOUNGE", "interior_plain_service_room", music="between_objectives")
+
+
+def medical_store():
+    """A store behind a customs counter: a case goes out when it has its stamp."""
+    f = FLOOR
+    e = [
+        door("store_door", "out to the travel office", 64, f, TRAVEL, "travel_store_door"), start(STORE, 150, f),
+        *office_chair_row("store_chairs", 170, 270, f - 25, f),
+        *[piece("authority_medical_shelves", x, f - 196, name=f"store_shelves_{x}") for x in (760, 960)],
+        *office_service_counter("customs_counter", 340, 676, f - 56, f), office_stamp("customs_stamp", 580, f - 56),
+        piece("authority_medical_case", 420, f - 56 - 42, name="the waiting case"),
+        spot("store_case", 452, f),
+        *CITY.lives("phil_script", 620, f, 860, brain="keeps_to_its_tasks"),
+        sign("store_sign", 508, f - 236, "MEDICAL STORE", 180), sign("store_rule", 508, f - 212, "NO STAMP, NO CASE. NO CASE, NO STAMP.", 380),
+        sign("store_sign_shelves", 960, f - 228, "BLOOD IS TO REST ONE DAY AFTER A CROSSING. SO ARE YOU.", 440),
+        *[scaled("authority_freight_crate_small", x, f, 36, n) for n, x in enumerate((700, 738))],
+        ledge("store_shelf", 720, f - 260, 420), chest("a sweet for being brave", "item:healthcell", 1060, f - 260), ledge("store_step", 656, f - 128, 80),
+    ]
+    return _indoors(STORE, e, "THE MEDICAL STORE", "interior_enamel_wall")
+
+
+ROOMS = (concourse, plaza, manifest_office, holding, travel_office, transfer_lounge, medical_store)
 
 
 def main(argv):
